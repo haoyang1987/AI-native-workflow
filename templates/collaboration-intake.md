@@ -10,11 +10,20 @@
 - `needs_ai_continuous_work`: `yes | no`
 - `target_existing_task`:
 - `codex_thread_id`:
+- `github_branch`:
+- `task_open_phrase`:
 - `new_task_required`: `yes | no`
 - `new_task_reason`: `new_project | different_branch | independent_parallel | null`
 - `status`: `backlog`
 - `review_date`:
 - `owner`:
+
+## 派发回执
+
+- `dispatched_at`:
+- `dispatch_result`: `accepted | rejected | not-sent`
+- `target_status_after_dispatch`: `todo | in-progress | waiting | null`
+- `receipt_verified_at`:
 
 ## 目标
 
@@ -34,4 +43,4 @@
 
 ## 分流结论
 
-只记录一个结论：留在来源系统、发送到已有 Codex 任务，或以明确理由创建新任务。
+只记录一个结论：留在来源系统、发送到已有 Codex 任务，或以明确理由创建新任务。不得把本机文件路径或 `thread_id` 猜测为可点击的 Codex 深链。

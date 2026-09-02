@@ -35,4 +35,6 @@
 
 ## 运行协作试点
 
-跨系统收件、任务分流、状态映射和每周复盘按 `docs/collaboration-pilot.md` 执行。使用 `templates/collaboration-intake.md` 冻结进入 Codex 的原因、目标任务与人工门禁；使用 `templates/collaboration-review.md` 做第 7 天和第 14 天复盘。试点只同步摘要、状态和来源身份，不同步原文或正式业务事实。
+跨系统收件、任务分流、状态映射和每周复盘按 `docs/collaboration-pilot.md` 执行。使用 `templates/collaboration-intake.md` 冻结进入 Codex 的原因、目标任务、派发回执与人工门禁；使用 `templates/collaboration-status-update.md` 记录经核对的状态变化；使用 `templates/collaboration-review.md` 做第 7 天和第 14 天复盘。试点只同步摘要、状态和来源身份，不同步原文或正式业务事实。
+
+Codex 任务当前不使用猜测的深链。Obsidian 中保存任务名、`thread_id` 和 `task_open_phrase`；用户在 Codex 里说“打开 K1 任务”等口令后，由 Codex 核对目标并使用应用内导航。Obsidian 页面通过 vault 内 Wikilink 或 Obsidian CLI 打开，本机 GitHub 文件通过当前 checkout 打开。
