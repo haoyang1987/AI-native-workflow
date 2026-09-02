@@ -8,7 +8,7 @@
 - `data_routes`: `authorized DataLens/K2 single source; AdClaw gamecode=k2 blocked; KOA semantics controlled by ownership`
 - `status`: `adclaw_data_query_blocked_registration_pending`
 - `project_discovery_status`: `interview_in_progress`
-- `shared_baseline_commit`: `6794f3bd872e82a994a4de8765dba37abceea8b8`
+- `shared_baseline_commit`: `ef566b5a579eff9962cb7d0b587290062f9dada9`
 
 ## 任务职责
 

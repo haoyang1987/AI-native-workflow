@@ -2,7 +2,10 @@
 
 - `run_id`: `20260902-k2-project-interview`
 - `project_key`: `K2`
-- `shared_baseline_commit`: `6794f3bd872e82a994a4de8765dba37abceea8b8`
+- `shared_baseline_commit`: `ef566b5a579eff9962cb7d0b587290062f9dada9`
+- `initial_shared_baseline_commit`: `6794f3bd872e82a994a4de8765dba37abceea8b8`
+- `baseline_updated_at`: `2026-09-03T00:20:19+08:00`
+- `baseline_update_reason`: `saved interview round one, then explicitly merged main per shared handoff`
 - `status`: `waiting_human`
 - `objective`: 通过分轮用户访谈建立 K2 的项目身份、产品、市场、数据、素材与协作事实基线
 - `created_at`: `2026-09-02T23:45:31+08:00`
