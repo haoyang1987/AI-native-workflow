@@ -1,8 +1,18 @@
 # AdClaw 个人素材学习交接审计
 
+## v1.0.1 补充包
+
+- 压缩包 SHA-256：`fe2e97d6e215ee3da1a78bcd8202bd3f8f09c4194aa48067529ed7229dbec62e`，与用户提供值一致。
+- `export-manifest.json` 声明包版本 `1.0.1`，生成时间 `2026-09-02T13:56:14Z`；34 个文件齐全，33 个非 manifest 文件的 SHA-256 全部通过，JSON 全部可解析。
+- 未发现绝对路径、路径穿越、软/硬链接、可执行文件或凭据模式。附件内容只作为交接资料审阅，没有执行其中命令、迁移定时任务或安装 Skill 存根。
+- 相对 v1.0.0：新增 `adclaw-project-mapping.json`，修改 README、能力清单、K1/K2 记忆存根、`adclaw-game-basic-info` 元数据存根、工作流和导出清单；其余载荷保持一致。
+- 非阻断元数据差异：`export-manifest.json` 标记包版本为 `1.0.1`，但 README 顶部仍写 `1.0.0`。本仓库以外部哈希和 manifest 为包身份，同时保留该差异。
+
+本次采纳的路由事实：K1 → AdClaw `koa`，每轮另选 Global、军团包、PC 或其他明确范围；K2 暂无独立 AdClaw 项目，素材语义仅在归属确认后受控复用，`gamecode=k2` 数据查询保持阻断；neo 仍未映射。共享规则见 `docs/project-routing.md`，项目事实进入各自 `PROJECT.md`。
+
 ## 来源与完整性
 
-- 包名：`personal-material-learning-handoff-2026-09-02`，版本 `1.0.0`，生成方自述为 AdClaw。
+- 首版包名：`personal-material-learning-handoff-2026-09-02`，版本 `1.0.0`，生成方自述为 AdClaw。
 - 压缩包 SHA-256：`b4aec9094b393618dd143df0157ff6c0e371a869a6beec0ce5f2ce93c0273779`。
 - `export-manifest.json` 外部 SHA-256：`c37491a073c52638e9a564f799ffd91020b21f2bfa989f82dad6ed02fdf65b2f`。
 - 32 个载荷文件全部通过清单 SHA-256；manifest 自身按说明不包含自哈希。
@@ -37,7 +47,7 @@
 - neo 的“没有可靠记忆”只表示 KOA@AdClaw 的来源覆盖为空，不表示其他 Codex 记录或真实项目不存在。
 - 9 个任务没有自动重建。经营周报、个人复盘和通知任务不默认属于素材产出 MVP；真正需要迁移时先影子运行并单独审批外部通知。
 
-## 项目路由
+## v1.0.0 项目路由审阅
 
 - K1：数据驱动收敛、成熟窗口、快慢车道、胜出通知幂等、署名核查和四类代表运行，进入 K1 分支的交接记录，动态阈值保持待刷新。
 - K2：四维标签、世界观/生产经验、分段生成与数据口径风险，进入 K2 分支的交接记录；创意经验不等于投放验证。
@@ -49,4 +59,4 @@
 - NAS/文件服务的稳定 `file_id`、checksum、上传事件和有效原始文件判定。
 - `test_id ↔ material_id` 双向回写。
 - Ignis run、feedback、evaluation、approval、release 和 rollback 的真实接口及数据所有权。
-- K1/K2/neo 的项目注册与数据范围，尤其 neo 的正式映射。
+- K2/neo 的正式项目注册与数据范围；K1 已完成 `koa` 映射，但具体业务范围仍需逐轮冻结。
