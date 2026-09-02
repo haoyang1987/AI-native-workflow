@@ -2,6 +2,7 @@
 
 - `run_id`:
 - `project_key`:
+- `shared_baseline_commit`:
 - `status`: `draft`
 - `objective`:
 - `created_at`:
@@ -28,4 +29,3 @@
 - 外部投放/发布通过：`pending`
 
 ## 完成状态
-
