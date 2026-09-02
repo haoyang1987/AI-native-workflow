@@ -15,6 +15,10 @@
 
 本机用户级 DataLens CLI 同样可供四个任务调用，但只共享 CLI 能力和登录状态，不共享工作区绑定、查询结论或项目事实；当前只配置 CLI，不接入 Codex MCP。
 
+## 跨系统协作
+
+跨系统事项先按 [协作试运行协议](collaboration-pilot.md) 决定事实源和 Codex 路由。Codex 的 `active` / `idle` 是运行状态，不作为业务完成状态；Obsidian 只保存摘要投影，飞书继续保存组织负责人、截止时间、提醒、审批与完成状态，GitHub 保存稳定规则与项目分支证据。
+
 ## 项目与数据路由
 
 - K1 已映射到 AdClaw `koa`，但每次运行仍需冻结 Global、军团包、PC 或其他明确 `business_scope`。
