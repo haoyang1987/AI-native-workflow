@@ -2,6 +2,8 @@
 
 验收日期：2026-09-02。以下每一行均已检查：目录名等于 `SKILL.md` 的 `name`；Codex 与 Claude 链接均解析到 AdClaw 的 `current` 目录。
 
+KOA@AdClaw 交接包 `1.0.0` 另提供了 14 项 release 元数据；与本机当前目录逐项比对后全部一致。交接包中的 `SKILL.md` 仅是元数据存根，没有安装或覆盖本机受管正文。
+
 | `SKILL.md` name | Codex 受管链接 | Claude 受管链接 | 目标 |
 |---|---|---|---|
 | `adclaw-aggclaw` | `~/.agents/skills/adclaw-aggclaw` | `~/.claude/skills/adclaw-aggclaw` | `~/.adclaw/skills/current/adclaw-aggclaw` |
@@ -18,4 +20,3 @@
 | `adclaw-query-pc-data` | `~/.agents/skills/adclaw-query-pc-data` | `~/.claude/skills/adclaw-query-pc-data` | `~/.adclaw/skills/current/adclaw-query-pc-data` |
 | `adclaw-query-remote-data` | `~/.agents/skills/adclaw-query-remote-data` | `~/.claude/skills/adclaw-query-remote-data` | `~/.adclaw/skills/current/adclaw-query-remote-data` |
 | `adclaw-sensortower-intelligence` | `~/.agents/skills/adclaw-sensortower-intelligence` | `~/.claude/skills/adclaw-sensortower-intelligence` | `~/.adclaw/skills/current/adclaw-sensortower-intelligence` |
-

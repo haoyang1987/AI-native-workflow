@@ -24,14 +24,18 @@ Codex 是调度层，不是事实源。AdClaw 提供市场、素材与投放证�
 
 ```text
 direction_id → concept_id → asset_id
-                              ├─ generation_id / Ignis IDs
-                              ├─ file_id（可多文件）
-                              └─ 人工选择与 QC → material_id
-                                                     ├─ 投放对象
-                                                     ├─ 指标结果
+                              ├─ generation_id
+                              ├─ provider_file_ref（Ignis 等）
+                              └─ 人工选择与 QC → file_id + checksum
+                                                     ↓ 自动叫号
+                                          material_number（作品）
+                                                     ↓
+                                          material_id（可投放变体）
+                                                     ├─ 多个文件角色/编码
+                                                     ├─ 投放对象与指标
                                                      └─ 标签级复盘
 ```
 
-`material_id` 是正式编号后的跨系统聚合键，不在素材生成阶段虚构。项目分支之间不自动同步运行数据。共享规则的升级路径是：项目运行证据 → 项目内复盘 → 总控任务登记 `LEARNING-CANDIDATES` → 人工确认 → 晋升到共享基线。
+Ignis `file_id` 等提供方句柄在跨系统账本中记录为 `provider_file_ref`，不直接冒充企业稳定 `file_id`。`material_id` 是正式编号后的可投放变体主键，不在素材生成阶段虚构。项目分支之间不自动同步运行数据。共享规则的升级路径是：项目运行证据 → 项目内复盘 → 总控任务登记 `LEARNING-CANDIDATES` → 人工确认 → 晋升到共享基线。
 
 详细的任务职责、记忆分层与同步协议见 [任务与记忆契约](task-contract.md)。
