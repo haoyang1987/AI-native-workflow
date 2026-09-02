@@ -24,10 +24,11 @@ Copy the matching files from `templates/run/`; do not link to the templates. Upd
 - `evidence_id`: stable reference used by direction and conclusion documents.
 - `concept_id`: stable across concept, production, test, and result files.
 - `asset_id`: workflow-local identity assigned before formal material numbering. One concept can produce multiple assets.
-- Provider `generation_id` plus Ignis `session_id`, `turn_id`, `file_id`, and `canvas_id`: record when returned; never record credentials or signed/temporary access URLs.
-- `material_id`: record only after the automatic numbering system assigns it. It becomes the downstream aggregate key; one `material_id` may map to multiple files or variants represented by multiple manifest rows.
+- Provider `generation_id` plus Ignis `session_id`, `turn_id`, provider file reference, and `canvas_id`: record when returned; never record credentials or signed/temporary access URLs. An Ignis `file_id` is stored as `provider_file_ref` in this cross-system contract.
+- Enterprise `file_id` and checksum: record only when a stable file service assigns them; never infer them from a filename or provider handle.
+- `material_number` and `material_id`: record only after the automatic numbering system assigns them. `material_number` is the work container; each `material_id` is a deployable variant and becomes the downstream aggregate key. One `material_id` may map to multiple file roles or encodings represented by multiple manifest rows.
 
-Identity continuity is `concept_id → asset_id / generation_id / file_id → material_id`. Preserve the pre-number identifiers after `material_id` exists so results remain traceable to the producing concept and generation.
+Identity continuity is `concept_id → asset_id / generation_id / provider_file_ref → file_id → material_number / material_id`. Preserve the pre-number identifiers after `material_id` exists so results remain traceable to the producing concept and generation.
 
 ## Status vocabulary
 
