@@ -5,6 +5,12 @@
 - `adclaw_project`: `null`
 - `status`: `mapping_required`
 
+## 任务职责
+
+- 使用与 `project_key` 对应的独立 Codex 项目任务。
+- 只写本项目的 `PROJECT.md` 与 `runs/`；共享 Skill、模板和个人规则由“通用工作流优化”任务在 `main` 维护。
+- 每次运行记录 `shared_baseline_commit`，项目反馈按 `docs/task-contract.md` 回流。
+
 ## 隔离规则
 
 - 本分支只承载当前项目的事实、Session、运行记录和结论。
@@ -15,4 +21,3 @@
 ## 当前项目事实
 
 首次运行时由人工补充；未知项保留为未知，不用推断填充。
-
