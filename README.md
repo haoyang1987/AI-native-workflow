@@ -1,6 +1,6 @@
 # AI Native Workflow
 
-个人素材学习闭环仓库。它不提供统一前端，而是让 Codex 调度 AdClaw、Ignis 与人工审核，完成：
+个人素材学习闭环仓库。它不提供统一前端，而是让 Codex 调度 DataLens、AdClaw、Ignis 与人工审核，完成：
 
 `市场证据 → 标签级方向 → 概念 → 素材 → 测试计划 → 结果 → 洞察 → 下一轮`
 
@@ -15,7 +15,7 @@
 | `project/K2` | K2 独立运行记录 | 只使用 K2 的 `PROJECT.md` 与 `runs/` |
 | `project/neo` | neo 独立运行记录 | 只使用 neo 的 `PROJECT.md` 与 `runs/` |
 
-三个项目分支共享本机已登录的 AdClaw / Ignis 账号与仓库内 Skill，但不共享项目事实、Session、素材记录或实验结论。项目分支需要共享能力更新时，从 `main` 合并；项目经验只有经过人工确认后才回灌到 `main` 的 `personal/`。
+三个项目分支共享本机已登录的 DataLens / AdClaw / Ignis CLI 能力与仓库内 Skill，但不共享项目事实、Session、素材记录或实验结论。项目分支需要共享能力更新时，从 `main` 合并；项目经验只有经过人工确认后才回灌到 `main` 的 `personal/`。
 
 ## 任务模型
 
@@ -27,8 +27,8 @@
 
 1. 在目标项目分支开启独立 Codex 任务。
 2. 让 Codex 运行“个人素材学习闭环”，并说明本轮目标。
-3. 若 `PROJECT.md` 中的 `adclaw_project` 尚未映射，先人工确认对应的已登记 AdClaw 项目。
+3. 先按 [项目与数据路由](docs/project-routing.md) 冻结 `business_scope`：K1 选 Global、军团包、PC 或其他明确范围；K2 和 neo 遵守各自阻断条件。
 4. Codex 从 `templates/run/` 初始化 `runs/<run-id>/`，先形成证据与测试计划，再在人工门禁后进行素材制作或外部写操作。
 5. 将真实结果、失败与主观反馈写回该次运行；可复用规律先作为候选，不自动升级为长期规则。
 
-凭据只保存在各 CLI 的用户级安全配置中，不进入 Git。详见 [安全与边界](docs/security-and-boundaries.md)。
+数据分析在权限和口径允许时使用 DataLens 与 AdClaw 独立取数交叉校验，不预设任一结果为真值。凭据只保存在各 CLI 的用户级安全配置中，不进入 Git。详见 [安全与边界](docs/security-and-boundaries.md)。

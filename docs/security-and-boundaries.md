@@ -2,7 +2,7 @@
 
 ## 永不入库
 
-- AdClaw、Ignis、GitHub 或广告平台的 Token、Cookie、私钥与完整身份信息。
+- DataLens、AdClaw、Ignis、GitHub 或广告平台的 Token、Cookie、私钥与完整身份信息。
 - 临时登录/配置链接及其查询参数。
 - CLI 用户目录下的配置文件。
 - 未确认授权的内部素材原文件、用户数据或第三方版权资产。
@@ -12,6 +12,7 @@
 ## 默认只读
 
 - AdClaw 数据查询、素材库存/理解/演进、竞品与 Sensor Tower 情报、平台实时数据读取。
+- DataLens 语义检索、只读 SQL、工作区/会话历史和数据分析读取；任务、Skill、Memory 管理不属于默认只读范围。
 - Campaign 命名解析和指标波动分析。
 - Ignis 身份、健康、Skill 列表、Session/Turn/File 元数据查询。
 
@@ -23,4 +24,3 @@
 - 向团队、供应商或其他外部人员发送内容。
 
 已安装命令并不等于具备相应业务授权；工具发现、登录成功也不等于端到端写操作已验证。
-

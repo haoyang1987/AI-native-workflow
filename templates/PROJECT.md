@@ -3,6 +3,9 @@
 - `project_key`: `REPLACE_ME`
 - `branch`: `project/REPLACE_ME`
 - `adclaw_project`: `null`
+- `adclaw_mapping_status`: `mapping_required`
+- `business_scope_rule`: `required_each_run`
+- `data_routes`: `unresolved`
 - `status`: `mapping_required`
 
 ## 任务职责
@@ -14,7 +17,7 @@
 ## 隔离规则
 
 - 本分支只承载当前项目的事实、Session、运行记录和结论。
-- `adclaw_project` 未映射前可以做不依赖项目身份的准备，不得猜测数据视图或执行项目数据查询。
+- 项目路由按 `docs/project-routing.md` 解析；`adclaw_project` 未映射或数据路由被阻断时，只能做不依赖项目身份的准备。
 - 一次运行使用一个显式 Ignis Session；所有 Session/Turn/File/Canvas ID 写入对应 `runs/<run-id>/run.md`。
 - 外部写操作和可能计费的生成在每次执行前取得人工批准。
 

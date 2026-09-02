@@ -7,6 +7,7 @@
 - AdClaw CLI `0.3.17`：登录状态有效；账号已发布 Skill 14 个；本机受管当前 Skill 14 个。
 - 14 个 AdClaw Skill 的 `SKILL.md` 名称与目录一致，Codex/Claude 受管链接均指向 AdClaw 当前版本目录。
 - Ignis CLI `0.12.3`：`whoami`、`doctor`、`skills` 均成功；当前可发现 34 个平台 Skill。
+- DataLens CLI `1.0.10`：按官方 Skill 安装，`auth whoami` 成功；仅配置 CLI，Codex MCP 配置未改动。
 - GitHub：目标私有仓库管理权限与认证推送链路已验证。
 
 ## 已安装但未端到端验证
@@ -16,10 +17,13 @@
 - AdClaw 各业务 Skill：同步、名称和链接已验证；未逐个执行真实业务查询。
 - `adclaw-material-push`：已同步，但任何素材推送均未执行。
 - Ignis 自我进化：当前只验证了运行、人工反馈和人工更新规则/Skill 的治理路径；自动读取历史、自动改 Skill、自动发布、评估与回滚均未证实。
+- DataLens 数据分析：安装和登录已验证；尚未在 K1/K2/neo 中执行真实语义、SQL 或与 AdClaw 的端到端交叉校验。
 
 ## 尚未安装或配置
 
-- K1、K2、neo 到 AdClaw 已登记项目的映射：保持为空，首次数据运行前人工确认。
+- K1 已映射到 AdClaw `koa`，但每次调用前必须明确 Global、军团包、PC 或其他业务范围。
+- K2 尚无独立 AdClaw 项目注册；仅允许对服务确认归属的 K2 素材受控复用 KOA 语义能力，`gamecode=k2` 数据查询保持阻断。
+- neo 尚未映射，所有依赖项目身份的 AdClaw 调用保持阻断。
 - 自动投放、自动预算变更与自动发布连接：未配置。
 - 跨项目经验自动晋升：刻意不安装；只允许人工确认后合并。
 - KOA@AdClaw 机器人工作区中的素材生成/修复、经营报告、飞书协作和投放预检 Skill 家族：交接包只提供能力目录，未提供可分发正文或调用授权，因此没有安装。
@@ -32,6 +36,7 @@
 - 交接包列出的 14 个受管 Skill release 与本机当前目录全部一致；交接内 `SKILL.md` 是元数据存根，不替换本机正式受管版本。
 - 本机复核：AdClaw 登录有效、已发布 Skill 14 个；Ignis `0.12.3` 健康检查通过，可见平台 Skill 34 个。复核未读取或输出任何身份值、Token 或配置内容。
 - 审计与导入边界见 `docs/handoffs/adclaw-2026-09-02-audit.md`。
+- v1.0.1 补充包的外部 SHA-256 为 `fe2e97d6e215ee3da1a78bcd8202bd3f8f09c4194aa48067529ed7229dbec62e`；34 个文件齐全，33 个非 manifest 文件哈希全部通过，JSON 全部可解析，未发现链接、可执行文件或凭据模式。
 
 ## 受管 AdClaw Skill 清单
 
