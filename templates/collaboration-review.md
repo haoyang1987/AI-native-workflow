@@ -4,7 +4,7 @@
 - `window_start`:
 - `window_end`:
 - `reviewer`:
-- `decision`: `keep | adjust | extend | stop | evaluate-platform`
+- `decision`: `keep | adjust | extend | stop | expand-taskboard`
 
 ## 指标
 
@@ -27,6 +27,7 @@
 - 下一步能找到：`yes | no`
 - 正式来源能找到：`yes | no`
 - 实际耗时：
+- 正确 Taskboard Issue 能打开：`yes | no | not-applicable`
 - 正确 Codex 任务能打开：`yes | no | not-applicable`
 - 正确 Obsidian 页面能打开：`yes | no | not-applicable`
 - 本机正式文件能打开：`yes | no | not-applicable`

@@ -35,6 +35,8 @@
 
 ## 运行协作试点
 
-跨系统收件、任务分流、状态映射和每周复盘按 `docs/collaboration-pilot.md` 执行。使用 `templates/collaboration-intake.md` 冻结进入 Codex 的原因、目标任务、派发回执与人工门禁；使用 `templates/collaboration-status-update.md` 记录经核对的状态变化；使用 `templates/collaboration-review.md` 做第 7 天和第 14 天复盘。试点只同步摘要、状态和来源身份，不同步原文或正式业务事实。
+跨系统收件、任务分流、状态映射和每周复盘按 `docs/collaboration-pilot.md` 执行。Taskboard 是 AI 工作状态、优先级和 Codex 绑定的事实源；Codex 保存执行过程，Obsidian 只保存摘要投影，飞书继续保存组织负责人、提醒与审批。试点只同步摘要、状态和来源身份，不同步原文或正式业务事实。
 
-Codex 任务当前不使用猜测的深链。Obsidian 中保存任务名、`thread_id` 和 `task_open_phrase`；用户在 Codex 里说“打开 K1 任务”等口令后，由 Codex 核对目标并使用应用内导航。Obsidian 页面通过 vault 内 Wikilink 或 Obsidian CLI 打开，本机 GitHub 文件通过当前 checkout 打开。
+本机运行 `codex-taskboard` 启动面板；服务固定监听 `127.0.0.1`，不启用云端或局域网共享。任务写操作使用 `taskctl`，写前先读取版本并携带当前 Codex 会话归属；长期入口必须保存完整 Codex 绑定，不能只写一个 `thread_id`。不要把 `localhost` 地址、猜测的 `codex://` 深链或本机路径作为需要用户点击的长期链接。
+
+当前 Taskboard 项目为 `ai-workbench`，只初始化五个入口：`AI-1` 通用工作流优化、`AI-2` K1、`AI-3` K2、`AI-4` neo、`AI-5` AI发行工作台优化。没有迁移历史。`done` 只能在用户明确验收后设置；归档不代替完成。

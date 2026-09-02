@@ -17,7 +17,7 @@
 
 ## 跨系统协作
 
-跨系统事项先按 [协作试运行协议](collaboration-pilot.md) 决定事实源和 Codex 路由。Codex 的 `active` / `idle` 是运行状态，不作为业务完成状态；Obsidian 只保存摘要投影，飞书继续保存组织负责人、截止时间、提醒、审批与完成状态，GitHub 保存稳定规则与项目分支证据。
+跨系统事项先按 [协作试运行协议](collaboration-pilot.md) 决定事实源和 Codex 路由。Taskboard 保存 AI 工作状态、优先级和完整 Codex 绑定；Codex 的 `active` / `idle` 只是运行状态，不作为业务完成状态；Obsidian 只保存摘要投影，飞书继续保存组织负责人、截止时间、提醒、审批与完成状态，GitHub 保存稳定规则与项目分支证据。
 
 ## 项目与数据路由
 
