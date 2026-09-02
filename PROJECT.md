@@ -7,7 +7,7 @@
 - `business_scope_rule`: `unresolved`
 - `data_routes`: `project-dependent AdClaw calls blocked`
 - `status`: `mapping_required`
-- `shared_baseline_commit`: `a6eeed7ca0195197a80159872513ba65a81618e0`
+- `shared_baseline_commit`: `d7008cbc6dab2cfba3bc94915cf1b78dbbc44ae2`
 
 ## 任务职责
 
