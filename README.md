@@ -4,7 +4,7 @@
 
 `市场证据 → 标签级方向 → 概念 → 素材 → 测试计划 → 结果 → 洞察 → 下一轮`
 
-素材编号采用过渡映射：`concept_id → asset_id / generation_id / file_id → material_id`。编号前保留素材草稿身份，人工选择与质检后再接入自动叫号；获得编号后以 `material_id` 串联文件、投放、指标与复盘。
+素材编号采用过渡映射：`concept_id → asset_id / generation_id / provider_file_ref → file_id → material_number / material_id`。编号前保留素材草稿和提供方引用，人工选择与质检后再接入自动叫号；`material_number` 是作品容器，获得编号后以具体变体的 `material_id` 串联文件、投放、指标与复盘。
 
 ## 分支模型
 

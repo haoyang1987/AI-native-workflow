@@ -61,14 +61,17 @@ KOA@AdClaw、历史 Codex 任务或其他中台导出的记忆和运行记录，
 ```text
 direction_id → concept_id → asset_id
                               ├─ generation_id
-                              └─ file_id / canvas_id
+                              └─ provider_file_ref / canvas_id
                                       ↓ 人工选择与 QC
-                                  material_id
+                              file_id + checksum
+                                      ↓ 自动叫号
+                       material_number → material_id
                                       ↓
                           文件、推送、投放、指标、复盘
 ```
 
 - `asset_id` 是项目运行内、编号前的稳定身份。
-- `material_id` 只接受自动叫号系统返回值，是编号后的跨系统聚合键。
-- 一个 Concept 可生成多个 `asset_id`；一个 `material_id` 可关联多个文件或变体。
+- `provider_file_ref` 保存 Ignis 等提供方返回的句柄；企业稳定 `file_id` 另行分配，并携带 checksum。
+- `material_number` 是作品容器；`material_id` 只接受自动叫号系统返回值，是具体可投放变体的跨系统主键。
+- 一个 Concept 可生成多个 `asset_id`；一个 `material_number` 可包含多个 `material_id`；一个 `material_id` 可关联多个文件角色或编码。
 - 任何映射修正都保留原因和历史，不用静默覆盖破坏溯源。

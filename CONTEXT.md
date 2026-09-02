@@ -36,6 +36,18 @@ _Avoid_: 会话、任务
 尚未获得正式素材编号的产出，以 `asset_id` 作为本次工作流内的稳定身份，并记录生成服务返回的 ID。
 _Avoid_: 正式素材、已入库素材
 
+**提供方文件引用**：
+Ignis 或其他生成服务返回的资产句柄，只在对应提供方调用链中使用；记录为 `provider_file_ref`，不冒充企业稳定 `file_id`。
+_Avoid_: file_id、material_id
+
+**文件记录**：
+企业工作流对一个文件分配的稳定 `file_id`，同时保存 checksum、媒体角色和存储引用；当前接口未接通时保持为空。
+_Avoid_: 提供方文件引用、文件名
+
+**作品编号**：
+自动叫号系统分配的 `material_number`，表示一件作品容器，可以包含多个可投放变体。
+_Avoid_: material_id、asset_id
+
 **正式素材**：
-经过人工选择与质检并由自动叫号系统分配 `material_id` 的素材聚合；一个 `material_id` 可以关联多个文件或变体。
+经过人工选择与质检并由自动叫号系统分配 `material_id` 的可投放变体；一个 `material_id` 可以关联多个文件角色或编码，但不同业务变体使用不同 `material_id` 并归属同一 `material_number`。
 _Avoid_: 生成文件、Concept
