@@ -20,8 +20,9 @@ Read the repository `AGENTS.md` and [task contract](../../../docs/task-contract.
 1. Separate confirmed user preferences, capability facts, and evidence-backed learning candidates.
 2. Keep one source of truth on `main`; distribute a verified commit to project branches instead of copying prompts between tasks.
 3. Accept project feedback only with source runs, scope, failure conditions, and a proposed scheduling change. Register it as pending; promote it only after explicit user confirmation.
-4. Record external capability contracts without credentials. Mark unverified platform behavior, including Ignis self-evolution, as pending rather than inferring it.
-5. Validate changed Skills and templates, then provide the shared baseline commit to each project task.
+4. Audit imported bot or historical memory before routing it: stable preferences become candidates, project facts stay on the matching project branch, and capability contracts go to `docs/`. Preserve conflicts and provenance; do not commit raw secrets or unrelated chat history.
+5. Record external capability contracts without credentials. Mark unverified platform behavior, including Ignis self-evolution, as pending rather than inferring it.
+6. Validate changed Skills and templates, then provide the shared baseline commit to each project task.
 
 ## Start project execution safely
 
