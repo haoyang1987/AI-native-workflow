@@ -2,9 +2,12 @@
 
 - `project_key`: `K1`
 - `branch`: `project/K1`
-- `adclaw_project`: `null`
-- `status`: `mapping_required`
-- `shared_baseline_commit`: `64d302c7c988f8086bf74ba8c92d0692ad79db62`
+- `adclaw_project`: `koa`
+- `adclaw_mapping_status`: `mapped_scope_required`
+- `business_scope_rule`: `required_each_run: Global / current Legion / legacy Legion / PC / explicit other package`
+- `data_routes`: `DataLens + AdClaw cross-check when scope and definitions align`
+- `status`: `ready_scope_required`
+- `shared_baseline_commit`: `a6eeed7ca0195197a80159872513ba65a81618e0`
 
 ## 任务职责
 
@@ -15,10 +18,13 @@
 ## 隔离规则
 
 - 本分支只承载 K1 的项目事实、Ignis Session、运行记录和结论。
-- 首次需要项目数据时，通过 `adclaw-game-basic-info` 查看已登记项目，并由用户确认映射；不得猜测。
+- AdClaw 项目固定为 `koa`，但每次项目调用前必须显式冻结 Global、当前军团包、历史军团包、PC 或其他包体；实际身份字段由 `adclaw-game-basic-info` 实时解析，不默认合并。
+- DataLens 与 AdClaw 都可回答同一问题时，先对齐业务范围、日期、时区、归因窗口、成熟队列、维度和指标定义，再独立复核；冲突不取平均。
 - 每次运行使用一个显式 Ignis Session，记录 Session/Turn/File/Canvas ID，不记录临时授权链接。
 - 所有可能计费的生成和外部写操作都需要当次人工批准。
 
 ## 当前项目事实
 
-尚未录入。未知项保持未知，等待首次运行由人工补充。
+- 2026-09-02 用户确认并由 AdClaw v1.0.1 交接包复核：K1 映射到 AdClaw `koa`。
+- 包体和数据范围不设默认值，每次运行在 `business_scope` 中单独确认。
+- 除上述映射外，其他项目事实仍保持未知，等待具体运行补充。
