@@ -7,8 +7,12 @@
 - `objective`:
 - `created_at`:
 - `adclaw_cli_version`:
+- `datalens_cli_version`:
 - `ignis_cli_version`:
 - `adclaw_project`:
+- `adclaw_mapping_status`:
+- `business_scope`:
+- `data_routes`:
 - `ignis_session_id`:
 - `human_owner`:
 
