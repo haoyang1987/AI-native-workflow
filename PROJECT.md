@@ -1,0 +1,18 @@
+# K2 项目上下文
+
+- `project_key`: `K2`
+- `branch`: `project/K2`
+- `adclaw_project`: `null`
+- `status`: `mapping_required`
+
+## 隔离规则
+
+- 本分支只承载 K2 的项目事实、Ignis Session、运行记录和结论。
+- 首次需要项目数据时，通过 `adclaw-game-basic-info` 查看已登记项目，并由用户确认映射；不得猜测。
+- 每次运行使用一个显式 Ignis Session，记录 Session/Turn/File/Canvas ID，不记录临时授权链接。
+- 所有可能计费的生成和外部写操作都需要当次人工批准。
+
+## 当前项目事实
+
+尚未录入。未知项保持未知，等待首次运行由人工补充。
+
