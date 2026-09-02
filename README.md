@@ -22,7 +22,7 @@
 - “通用工作流优化”是总控任务，负责 `main` 与共享基线。
 - K1、K2、neo 各有独立项目任务，只处理对应分支中的业务内容。
 - Codex 对话之间不依赖隐式记忆共享；能力下发和经验回流遵循 [任务与记忆契约](docs/task-contract.md)。
-- Codex、Obsidian、飞书与 GitHub 的最小分流、状态投影和人工审核遵循 [协作试运行协议](docs/collaboration-pilot.md)。
+- Taskboard、Codex、Obsidian、飞书与 GitHub 的最小分流、状态投影和人工审核遵循 [协作试运行协议](docs/collaboration-pilot.md)。Taskboard 只管理 AI 工作状态和任务绑定，不替代项目事实源。
 
 ## 开始一次运行
 
