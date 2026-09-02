@@ -4,6 +4,7 @@
 - `branch`: `project/K1`
 - `adclaw_project`: `null`
 - `status`: `mapping_required`
+- `shared_baseline_commit`: `e3b902c94035cfa3a034a17f3010108e83b1cba4`
 
 ## 任务职责
 
