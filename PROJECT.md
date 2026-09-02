@@ -7,7 +7,8 @@
 - `business_scope_rule`: `verified K2 scope required`
 - `data_routes`: `authorized DataLens/K2 single source; AdClaw gamecode=k2 blocked; KOA semantics controlled by ownership`
 - `status`: `adclaw_data_query_blocked_registration_pending`
-- `shared_baseline_commit`: `d7008cbc6dab2cfba3bc94915cf1b78dbbc44ae2`
+- `project_discovery_status`: `interview_in_progress`
+- `shared_baseline_commit`: `6794f3bd872e82a994a4de8765dba37abceea8b8`
 
 ## 任务职责
 
@@ -28,4 +29,20 @@
 
 - 2026-09-02 用户确认并由 AdClaw v1.0.1 交接包复核：K2/LOB 暂无独立 AdClaw 项目注册，已知数据 `gamecode=k2`。
 - AdClaw 项目数据查询保持阻断；素材语义复用必须逐素材或逐集合核验 K2 归属。
-- 除上述路由边界外，其他项目事实仍保持未知，等待具体运行补充。
+
+### 产品身份与目标
+
+- 2026-09-02 用户访谈确认：K2 本质是 KOA2，是 KOA 项目组的新孵化项目，内部简称 K2。
+- 目标玩家同时覆盖核心 SLG + RPG 用户，以及休闲 RPG / 模拟类用户。
+- 核心循环是通过休闲 RPG / 搜打撤战斗关卡收集物资，升级英雄和基地，并在大地图上组成联盟对抗敌人。
+- 核心乐趣由三部分组成：RPG 关卡战斗体验、英雄与建筑数值成长的成就感、SLG 社交对抗。
+- 长期产品目标是以前期更轻度的 RPG 和休闲战斗体验获客，通过英雄成长与基地成长把玩家承接到大地图社交 SLG 框架，形成长期 SLG 用户和长线稳定运营。
+- 当前已有相对明确方向；版本阶段正在验证 D7 LTV 增长倍率等核心数据，同时探索素材与题材包装方式，以寻找更大的放量空间。
+- 未来 1–3 个月的首要目标是找到具有获客优势的素材方向和包装方向，同时调优游戏体验与核心产品数据。
+
+### 历史方向的当前关系
+
+- “现代战争 + 骷髅末日”是当前项目希望继续用于素材探索的题材包装方向，不等同于全部正式 Canon 已完成。
+- “Team RPG + 泛 4X”是素材表达与产品承接思路的核心探索课题。
+- `K2-Blender` 话题当前暂时废弃；除非用户重新确认，不得把旧 Blender 管线作为后续默认执行入口。
+- 正式 Canon、当前可复用资产与授权、具体包体和数据口径等其余事实仍等待后续访谈或可验证来源补充。
