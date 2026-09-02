@@ -18,6 +18,8 @@
 | `status_drift_count` |  |  |
 | `duplicate_fact_count` |  |  |
 | `external_gate_violation_count` |  |  |
+| `dispatch_receipt_complete_rate` |  |  |
+| `navigation_success_rate` |  |  |
 
 ## 两分钟检索检查
 
@@ -25,6 +27,9 @@
 - 下一步能找到：`yes | no`
 - 正式来源能找到：`yes | no`
 - 实际耗时：
+- 正确 Codex 任务能打开：`yes | no | not-applicable`
+- 正确 Obsidian 页面能打开：`yes | no | not-applicable`
+- 本机正式文件能打开：`yes | no | not-applicable`
 
 ## 有效做法
 
@@ -36,4 +41,3 @@
 
 
 ## 决策与下一步
-
