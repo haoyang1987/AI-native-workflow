@@ -7,7 +7,7 @@
 - `business_scope_rule`: `verified K2 scope required`
 - `data_routes`: `authorized DataLens/K2 single source; AdClaw gamecode=k2 blocked; KOA semantics controlled by ownership`
 - `status`: `adclaw_data_query_blocked_registration_pending`
-- `shared_baseline_commit`: `a6eeed7ca0195197a80159872513ba65a81618e0`
+- `shared_baseline_commit`: `d7008cbc6dab2cfba3bc94915cf1b78dbbc44ae2`
 
 ## 任务职责
 
