@@ -3,8 +3,11 @@
 - `project_key`: `neo`
 - `branch`: `project/neo`
 - `adclaw_project`: `null`
+- `adclaw_mapping_status`: `unmapped`
+- `business_scope_rule`: `unresolved`
+- `data_routes`: `project-dependent AdClaw calls blocked`
 - `status`: `mapping_required`
-- `shared_baseline_commit`: `64d302c7c988f8086bf74ba8c92d0692ad79db62`
+- `shared_baseline_commit`: `a6eeed7ca0195197a80159872513ba65a81618e0`
 
 ## 任务职责
 
@@ -15,10 +18,12 @@
 ## 隔离规则
 
 - 本分支只承载 neo 的项目事实、Ignis Session、运行记录和结论。
-- 首次需要项目数据时，通过 `adclaw-game-basic-info` 查看已登记项目，并由用户确认映射；不得猜测。
+- neo 尚未映射；所有依赖项目身份的 AdClaw 调用保持阻断，等待正式项目注册、数据范围与权限确认。
+- 不继承 K1/K2 的项目映射、业务范围、标签、阈值或数据结论。
 - 每次运行使用一个显式 Ignis Session，记录 Session/Turn/File/Canvas ID，不记录临时授权链接。
 - 所有可能计费的生成和外部写操作都需要当次人工批准。
 
 ## 当前项目事实
 
-尚未录入。未知项保持未知，等待首次运行由人工补充。
+- 2026-09-02 用户确认并由 AdClaw v1.0.1 交接包复核：neo 尚未映射。
+- 其他项目事实仍保持未知，等待项目发现与具体运行补充。
