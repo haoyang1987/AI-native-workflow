@@ -5,6 +5,12 @@
 - `adclaw_project`: `null`
 - `status`: `mapping_required`
 
+## 任务职责
+
+- 本项目固定由 K1 独立项目任务处理。
+- 只写 K1 的 `PROJECT.md` 与 `runs/`；共享能力由“通用工作流优化”任务在 `main` 维护并下发。
+- 每次运行记录 `shared_baseline_commit`；跨项目建议写入本次运行的 `personal-feedback.md`，不直接修改共享策略。
+
 ## 隔离规则
 
 - 本分支只承载 K1 的项目事实、Ignis Session、运行记录和结论。
@@ -15,4 +21,3 @@
 ## 当前项目事实
 
 尚未录入。未知项保持未知，等待首次运行由人工补充。
-
