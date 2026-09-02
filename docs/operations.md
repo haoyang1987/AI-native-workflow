@@ -32,3 +32,7 @@
 - 测试有渠道角色、预算/止损、成功指标和后端承接指标。
 - 结果使用同源成熟队列；失败同样落盘。
 - 形成下一轮动作和一条可被证伪的学习候选。
+
+## 运行协作试点
+
+跨系统收件、任务分流、状态映射和每周复盘按 `docs/collaboration-pilot.md` 执行。使用 `templates/collaboration-intake.md` 冻结进入 Codex 的原因、目标任务与人工门禁；使用 `templates/collaboration-review.md` 做第 7 天和第 14 天复盘。试点只同步摘要、状态和来源身份，不同步原文或正式业务事实。

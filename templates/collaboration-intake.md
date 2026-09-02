@@ -1,0 +1,37 @@
+# AI 事项分流
+
+- `intake_id`:
+- `received_at`:
+- `source_system`:
+- `source_title`:
+- `source_url`:
+- `source_of_truth`:
+- `project_scope`: `shared | K1 | K2 | neo | other`
+- `needs_ai_continuous_work`: `yes | no`
+- `target_existing_task`:
+- `codex_thread_id`:
+- `new_task_required`: `yes | no`
+- `new_task_reason`: `new_project | different_branch | independent_parallel | null`
+- `status`: `backlog`
+- `review_date`:
+- `owner`:
+
+## 目标
+
+
+## 完成标准
+
+
+## 必要上下文与正式来源
+
+
+## 人工门禁
+
+- 外部写入：`not-authorized`
+- 通知或审批：`not-authorized`
+- 费用或付费能力：`not-authorized`
+- 投放或发布：`not-authorized`
+
+## 分流结论
+
+只记录一个结论：留在来源系统、发送到已有 Codex 任务，或以明确理由创建新任务。
