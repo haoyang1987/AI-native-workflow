@@ -16,9 +16,15 @@
 
 仓库内 `.agents/skills/ignis-cli/SKILL.md` 是经校验的 Skill 文档副本。正文保持来源文档内容，frontmatter 只做 Codex 兼容化处理，原文 SHA-256 记录在 `metadata.source_sha256`。CLI 登录配置只保存在用户目录，权限应保持为仅本人可读写。更新后检查 `whoami`、`doctor` 与 `skills`，但不输出身份值、Token 或配置内容。
 
+## 更新 DataLens
+
+只按 DataLens 官方 Skill 文档安装或升级 CLI，并使用一次性 Config URL 登录；不把 URL、Token、身份值或配置文件写入命令记录、聊天或 Git。当前环境只配置 DataLens CLI，不写 Codex MCP 配置。验收只记录 CLI 版本、`auth whoami` 成功状态和配置模式。
+
+数据分析前先读取 `docs/project-routing.md`，冻结 `business_scope` 与数据路由。DataLens 和 AdClaw 都可用时独立查询并记录各自证据；K2 在 AdClaw 独立注册前只能把已授权的 DataLens 结果标记为单源。
+
 ## 一次运行的最小完成条件
 
-- 有唯一 `run_id`、目标、项目和版本快照。
+- 有唯一 `run_id`、目标、项目、`business_scope`、数据路由和版本快照。
 - 市场结论可追溯到证据；推断与假设单独标记。
 - 方向拆到四维标签及权重，并写明成熟/拓荒/空白分类。
 - 素材有输入、生成 ID、权利状态与人工 QC。

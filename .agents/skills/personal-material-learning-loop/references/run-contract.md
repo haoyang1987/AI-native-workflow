@@ -21,6 +21,7 @@ Copy the matching files from `templates/run/`; do not link to the templates. Upd
 ## Required identifiers
 
 - `run_id`: stable and unique inside the project branch.
+- `project_key` and `business_scope`: freeze the project and package/data boundary before any project-dependent call. Record the selected DataLens/AdClaw route and why any route is blocked.
 - `evidence_id`: stable reference used by direction and conclusion documents.
 - `concept_id`: stable across concept, production, test, and result files.
 - `asset_id`: workflow-local identity assigned before formal material numbering. One concept can produce multiple assets.
@@ -29,6 +30,8 @@ Copy the matching files from `templates/run/`; do not link to the templates. Upd
 - `material_number` and `material_id`: record only after the automatic numbering system assigns them. `material_number` is the work container; each `material_id` is a deployable variant and becomes the downstream aggregate key. One `material_id` may map to multiple file roles or encodings represented by multiple manifest rows.
 
 Identity continuity is `concept_id → asset_id / generation_id / provider_file_ref → file_id → material_number / material_id`. Preserve the pre-number identifiers after `material_id` exists so results remain traceable to the producing concept and generation.
+
+For data evidence, record provider, query or request hash, observation cutoff, timezone, attribution window, dimensions, filters, row count, pagination/truncation state, and success/failure separately for DataLens and AdClaw. A comparison is not a cross-check unless both sides are successful, complete, and definition-aligned.
 
 ## Status vocabulary
 
