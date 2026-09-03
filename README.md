@@ -19,10 +19,10 @@
 
 ## 任务模型
 
-- “通用工作流优化”是总控任务，负责 `main` 与共享基线。
-- K1、K2、neo 各有独立项目任务，只处理对应分支中的业务内容。
+- Taskboard 的通用工作流、K1、K2、neo 是四个项目层上下文；每一件具体工作单独建立议题。
+- “通用工作流优化”是通用项目默认 Codex 任务，负责 `main` 与共享基线；K1、K2、neo 各复用一个默认 Codex 项目任务，只处理对应分支中的业务内容。
 - Codex 对话之间不依赖隐式记忆共享；能力下发和经验回流遵循 [任务与记忆契约](docs/task-contract.md)。
-- Taskboard、Codex、Obsidian、飞书与 GitHub 的最小分流、状态投影和人工审核遵循 [协作试运行协议](docs/collaboration-pilot.md)。Taskboard 只管理 AI 工作状态和任务绑定，不替代项目事实源。
+- Taskboard 的对象关系、自动认领和状态流转见 [Taskboard 推荐工作流](docs/taskboard-workflow.md)；Taskboard、Codex、Obsidian、飞书与 GitHub 的分流和事实源边界遵循 [协作试运行协议](docs/collaboration-pilot.md)。
 - 本机运行 `codex-taskboard` 打开桌面启动器；首次显示左侧入口需要完全退出普通 Codex，再由 Codex Taskboard App 重新启动。
 
 ## 开始一次运行

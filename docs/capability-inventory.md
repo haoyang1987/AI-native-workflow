@@ -10,7 +10,7 @@
 - DataLens CLI `1.0.10`：按官方 Skill 安装，`auth whoami` 成功；仅配置 CLI，Codex MCP 配置未改动。
 - GitHub：目标私有仓库管理权限与认证推送链路已验证。
 - Codex Taskboard `1.1.20`：源码固定到 release commit `5b43434d7ab7430dcc15751e832239c0d307c134`；依赖安装、类型检查、构建和测试通过（371 通过、1 跳过、0 失败）。公证的 universal macOS App 已安装到 `/Applications/Codex Taskboard.app`，Developer ID 签名与 Apple 公证验收通过；只使用本机环回服务，未配置云端或局域网入口。
-- `taskctl` 与 `manage-taskboard` Skill：已安装；命令入口现指向桌面 App 内置包装器。`ai-workbench` 项目和五个长期入口已迁移到桌面数据目录，SQLite 完整性为 `ok`，全部保存完整 Codex 绑定及对应分支/工作树上下文；源码试用数据库保留为回退副本。
+- `taskctl` 与 `manage-taskboard` Skill：已安装；命令入口现指向桌面 App 内置包装器。Taskboard 已按通用工作流、K1、K2、neo 四个项目层上下文整理，各项目 README 保存默认 Codex 绑定及对应分支/worktree 路由；源码试用数据库保留为回退副本。
 
 ## 已安装但未端到端验证
 
@@ -20,7 +20,7 @@
 - `adclaw-material-push`：已同步，但任何素材推送均未执行。
 - Ignis 自我进化：当前只验证了运行、人工反馈和人工更新规则/Skill 的治理路径；自动读取历史、自动改 Skill、自动发布、评估与回滚均未证实。
 - DataLens 数据分析：安装和登录已验证；尚未在 K1/K2/neo 中执行真实语义、SQL 或与 AdClaw 的端到端交叉校验。
-- Taskboard 面板：源码试用模式的后台、CLI、五个入口及绑定已验证；桌面 App 安装、签名、公证、数据迁移和重启后的左侧入口注入均已验证。注入状态为入口已挂载，面板页在用户首次点击前尚未加载；仍需一次人工点击验收 Taskboard 页面和任务跳转。
+- Taskboard 面板：桌面 App、左侧入口、页面打开、议题创建/拖动、CLI 状态回写和既有对话绑定均已实际使用；四项目映射和新版自动调度配置已验证。仍需用一次新建的跨项目 `todo` 验证“读取项目 README 默认绑定 → 自动认领 → 派发到对应既有项目任务”的完整新路径。
 
 ## 尚未安装或配置
 
