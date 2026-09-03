@@ -84,7 +84,7 @@ Obsidian 不复制会议原文、项目证据、素材、Token、临时授权链
 ## 入口与跳转契约
 
 - Taskboard Issue 以 `project_id + issue_identifier` 作为面板身份，并保存完整 Codex 绑定：`thread_id`、Codex project identity、host 与 workspace path。只有完整绑定才能作为跳转依据。
-- 本地面板通过 `codex-taskboard` 启动并由 Codex 原生打开机制展示；不把 `localhost` 地址当作需要用户点击的长期链接。
+- 本地面板通过 `codex-taskboard` 打开桌面启动器；专用 Codex 实例可显示左侧 Taskboard 入口，普通 Codex 则只能使用原生浏览面板。不把动态 `localhost` 地址当作需要用户点击的长期链接。
 - Obsidian 不拼接猜测的 `codex://` 深链。Taskboard 不可用时，每个长期 AI 事项仍保留 `task_open_phrase` 作为人工导航后备。
 - Obsidian 笔记使用 vault 内部 Wikilink 导航；从 Codex 回复直接指向 iCloud vault 的本机绝对路径不作为长期入口。需要打开时由 Obsidian CLI 按 vault 名和相对路径执行。
 - GitHub URL 只代表远端正式来源。打开失败时先核对分支是否已推送、仓库权限和浏览器登录；本机阅读优先让 Codex 打开当前 checkout 中的对应文件。
@@ -135,6 +135,6 @@ Obsidian 不复制会议原文、项目证据、素材、Token、临时授权链
 
 ## 当前实现边界
 
-- 已实现：GitHub 协作协议和模板；Obsidian 摘要驾驶舱；本机 Taskboard 项目与五个长期入口；每个入口的 Codex 会话、项目身份、host、workspace 与分支/工作树绑定。
-- 尚未验证：锁屏解除后的面板点击跳转、连续 7/14 天真实使用、飞书提醒与状态回写、入口成功率的连续统计。
+- 已实现：GitHub 协作协议和模板；Obsidian 摘要驾驶舱；本机 Taskboard 项目与五个长期入口；每个入口的 Codex 会话、项目身份、host、workspace 与分支/工作树绑定；公证的 macOS 桌面启动器与数据迁移。
+- 尚未验证：手动重启后的左侧入口和任务点击跳转、连续 7/14 天真实使用、飞书提醒与状态回写、入口成功率的连续统计。
 - 本试点不做：历史会话批量迁移、飞书全量导入、系统间自动双向同步、Taskboard 云端或局域网共享、自动创建或领取 Codex 任务。
