@@ -37,6 +37,8 @@
 
 跨系统收件、任务分流、状态映射和每周复盘按 `docs/collaboration-pilot.md` 执行。Taskboard 是 AI 工作状态、优先级和 Codex 绑定的事实源；Codex 保存执行过程，Obsidian 只保存摘要投影，飞书继续保存组织负责人、提醒与审批。试点只同步摘要、状态和来源身份，不同步原文或正式业务事实。
 
-本机运行 `codex-taskboard` 启动面板；服务固定监听 `127.0.0.1`，不启用云端或局域网共享。任务写操作使用 `taskctl`，写前先读取版本并携带当前 Codex 会话归属；长期入口必须保存完整 Codex 绑定，不能只写一个 `thread_id`。不要把 `localhost` 地址、猜测的 `codex://` 深链或本机路径作为需要用户点击的长期链接。
+本机运行 `codex-taskboard` 会打开 `/Applications/Codex Taskboard.app`。首次启用左侧入口时，先用 `⌘Q` 完全退出普通 Codex，再从 Codex Taskboard App 重新打开 Codex；启动器会在有可用 CDP 的专用 Codex 实例中注入左侧 Taskboard 入口。服务只监听 `127.0.0.1`，不启用云端或局域网共享。任务写操作使用 App 内置 `taskctl`，写前先读取版本并携带当前 Codex 会话归属；长期入口必须保存完整 Codex 绑定，不能只写一个 `thread_id`。不要把动态 `localhost` 地址、猜测的 `codex://` 深链或本机路径作为需要用户点击的长期链接。
 
 当前 Taskboard 项目为 `ai-workbench`，只初始化五个入口：`AI-1` 通用工作流优化、`AI-2` K1、`AI-3` K2、`AI-4` neo、`AI-5` AI发行工作台优化。没有迁移历史。`done` 只能在用户明确验收后设置；归档不代替完成。
+
+桌面数据保存在 `~/Library/Application Support/Codex Taskboard`；源码试用副本仍在 `~/.local/share/codex-taskboard/.data`。若试点停止，先退出 Codex Taskboard App，再删除 App；数据目录单独保留，只有用户明确要求清除数据时才删除。
