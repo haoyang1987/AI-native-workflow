@@ -1,33 +1,10 @@
 ---
 type: task
-kind: task
-status: planned
-date:
-time:
-project:
-priority: P2
-next_action:
+status: open
 summary:
-taskboard_url:
-source: personal
-source_url:
-owner: Haoyang
-sensitivity: internal
 created: "{{date}}"
 ---
 
 # {{title}}
 
-## 完成标准
-
-
-## 当前进展
-
-
-## 工作记录
-
-- 
-
-## 来源
-
-Taskboard 或飞书链接：
+想到什么就直接写在这里。日期、项目、来源和下一步只在确实需要整理时再补充，不作为新建便签的必填项。
