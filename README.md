@@ -34,3 +34,5 @@
 5. 将真实结果、失败与主观反馈写回该次运行；可复用规律先作为候选，不自动升级为长期规则。
 
 数据分析在权限和口径允许时使用 DataLens 与 AdClaw 独立取数交叉校验，不预设任一结果为真值。凭据只保存在各 CLI 的用户级安全配置中，不进入 Git。详见 [安全与边界](docs/security-and-boundaries.md)。
+
+K1/K2 使用 Sozai 素材助手时，先按 [Sozai 接入契约](docs/sozai-integration.md) 冻结项目身份、四维标签、参考资产与外部写操作门禁；当前完整 Sozai Web 链路尚未作为 Ignis CLI Skill 暴露，不把网页能力误报为 Codex 已可自动调用。

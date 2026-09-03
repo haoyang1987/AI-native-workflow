@@ -10,7 +10,7 @@
 - DataLens CLI `1.0.10`：按官方 Skill 安装，`auth whoami` 成功；仅配置 CLI，Codex MCP 配置未改动。
 - GitHub：目标私有仓库管理权限与认证推送链路已验证。
 - Codex Taskboard `1.1.20`：源码固定到 release commit `5b43434d7ab7430dcc15751e832239c0d307c134`；依赖安装、类型检查、构建和测试通过（371 通过、1 跳过、0 失败）。公证的 universal macOS App 已安装到 `/Applications/Codex Taskboard.app`，Developer ID 签名与 Apple 公证验收通过；只使用本机环回服务，未配置云端或局域网入口。
-- `taskctl` 与 `manage-taskboard` Skill：已安装；命令入口现指向桌面 App 内置包装器。Taskboard 已按通用工作流、K1、K2、neo 四个项目层上下文整理，各项目 README 保存默认 Codex 绑定及对应分支/worktree 路由；源码试用数据库保留为回退副本。
+- `taskctl` 与 `manage-taskboard` Skill：已安装；命令入口现指向桌面 App 内置包装器。Taskboard 已按通用工作流、K1、K2、neo 四个项目层上下文整理，各项目 README 保存默认 Codex 绑定及对应分支/worktree 路由；AI-7 已验证“未绑定 todo → 读取项目 README → 自动认领 → 派发到既有任务”，且没有新建 Codex 会话。源码试用数据库保留为回退副本。
 
 ## 已安装但未端到端验证
 
@@ -20,7 +20,7 @@
 - `adclaw-material-push`：已同步，但任何素材推送均未执行。
 - Ignis 自我进化：当前只验证了运行、人工反馈和人工更新规则/Skill 的治理路径；自动读取历史、自动改 Skill、自动发布、评估与回滚均未证实。
 - DataLens 数据分析：安装和登录已验证；尚未在 K1/K2/neo 中执行真实语义、SQL 或与 AdClaw 的端到端交叉校验。
-- Taskboard 面板：桌面 App、左侧入口、页面打开、议题创建/拖动、CLI 状态回写和既有对话绑定均已实际使用；四项目映射和新版自动调度配置已验证。仍需用一次新建的跨项目 `todo` 验证“读取项目 README 默认绑定 → 自动认领 → 派发到对应既有项目任务”的完整新路径。
+- Sozai 素材助手：当前账号已只读打开 KOA1/KOA2 独立项目首页，飞书文档所述的创意发现、Agent 搜索、创意源、方案、成片、编辑、反馈和创意基因链路已完成结构核验；本次未创建 Agent、上传素材、生成或反馈，历史案例不代表效果验证。
 
 ## 尚未安装或配置
 
@@ -30,6 +30,7 @@
 - 自动投放、自动预算变更与自动发布连接：未配置。
 - 跨项目经验自动晋升：刻意不安装；只允许人工确认后合并。
 - KOA@AdClaw 机器人工作区中的素材生成/修复、经营报告、飞书协作和投放预检 Skill 家族：交接包只提供能力目录，未提供可分发正文或调用授权，因此没有安装。
+- Sozai Web 产品的 Codex/CLI 调度能力：当前 Ignis CLI Skill 列表中未发现 Sozai、KOA、热点搜索、竞品融合或创意基因对应 Skill；需要中台提供受管 Skill/CLI 与只读、写入、费用、幂等和审计契约。
 - KOA@AdClaw 当前 9 个定时任务：没有迁移、创建、修改或触发；任务与机器人身份、会话及通知路由仍留在原环境。
 
 ## AdClaw 交接包审计
