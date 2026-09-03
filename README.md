@@ -20,6 +20,7 @@
 ## 任务模型
 
 - Taskboard 的通用工作流、K1、K2、neo 是四个项目层上下文；每一件具体工作单独建立议题。
+- 工作可从 Taskboard 拖入“等待认领”，也可在对应项目会话首行输入 `派发任务` 直接建卡并开始；普通聊天不进入面板。
 - “通用工作流优化”是通用项目默认 Codex 任务，负责 `main` 与共享基线；K1、K2、neo 各复用一个默认 Codex 项目任务，只处理对应分支中的业务内容。
 - Codex 对话之间不依赖隐式记忆共享；能力下发和经验回流遵循 [任务与记忆契约](docs/task-contract.md)。
 - Taskboard 的对象关系、自动认领和状态流转见 [Taskboard 推荐工作流](docs/taskboard-workflow.md)；Taskboard、Codex、Obsidian、飞书与 GitHub 的分流和事实源边界遵循 [协作试运行协议](docs/collaboration-pilot.md)。
