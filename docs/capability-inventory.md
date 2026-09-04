@@ -14,6 +14,7 @@
 
 ## 已安装但未端到端验证
 
+- Taskboard 手动拖动 `todo → in_progress` 立即派发：2026-09-04 经用户允许，已切换到用户目录的 `1.1.20+manual-dispatch-trial`，健康检查返回该版本；现有 Codex 未重启，7 个项目及各项目议题数量与切换前一致。类型检查、网页构建、隔离 API + 模拟 Codex 链路通过；真实 Codex 主窗口拖动验收仍待用户操作。正式 App 未修改，备份与回退入口见 `docs/taskboard-manual-dispatch.md`。
 - `personal-material-learning-loop`：结构和指令可验证；尚未用 K1/K2/neo 的真实数据完整跑一轮。
 - Ignis 素材生成：CLI/账号/Skill 发现已验证；本次未产生计费素材，也未验证下载、人工 QC 与投放承接。
 - AdClaw 各业务 Skill：同步、名称和链接已验证；未逐个执行真实业务查询。
@@ -24,7 +25,6 @@
 
 ## 尚未安装或配置
 
-- Taskboard 手动拖动 `todo → in_progress` 立即派发：2026-09-04 已完成本地源码补丁、类型检查、网页构建、隔离 API + 模拟 Codex 链路及真实网页入口验证；未加载到正式 App，未完成真实 Codex 任务启动验收。不能列为已安装或已验证可运行。见 `docs/taskboard-manual-dispatch.md`。
 - K1 已映射到 AdClaw `koa`，但每次调用前必须明确 Global、军团包、PC 或其他业务范围。
 - K2 尚无独立 AdClaw 项目注册；仅允许对服务确认归属的 K2 素材受控复用 KOA 语义能力，`gamecode=k2` 数据查询保持阻断。
 - neo 尚未映射，所有依赖项目身份的 AdClaw 调用保持阻断。
