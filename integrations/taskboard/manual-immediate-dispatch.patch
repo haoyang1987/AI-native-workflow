@@ -1,8 +1,8 @@
 diff --git a/inject/codex-taskboard.user.js b/inject/codex-taskboard.user.js
-index 110c392..c9c800a 100644
+index 110c392..0adfc18 100644
 --- a/inject/codex-taskboard.user.js
 +++ b/inject/codex-taskboard.user.js
-@@ -1330,6 +1330,68 @@
+@@ -1330,6 +1330,70 @@
      postFrameChallenge();
    }
 
@@ -28,7 +28,7 @@ index 110c392..c9c800a 100644
 +        if (message.message.error) finish(Object.assign(new Error(message.message.error.message || "Codex request failed"), { uncertain: false }));
 +        else finish(null, message.message.result);
 +      };
-+      const timer = window.setTimeout(() => finish(Object.assign(new Error("Codex request timed out"), { uncertain: true })), 30_000);
++      const timer = window.setTimeout(() => finish(Object.assign(new Error(`Codex request timed out (${method})`), { uncertain: true })), 30_000);
 +      window.addEventListener("message", receive, true);
 +      Promise.resolve().then(() => bridge.sendMessageFromView({
 +        type: "mcp-request", hostId, request: { id, method, params },
@@ -45,7 +45,9 @@ index 110c392..c9c800a 100644
 +    try {
 +      if (!binding || ![binding.threadId, binding.codexProjectId, binding.codexHostId, binding.workspacePath, prompt].every((value) => typeof value === "string" && value.trim())
 +        || !["local", "remote"].includes(binding.codexProjectKind)) throw new Error("Incomplete Codex task binding");
-+      const read = await dispatchRpc(binding.codexHostId, "thread/read", { threadId: binding.threadId, includeTurns: true });
++      // This raw bridge consumes inline responses. Full histories can use the
++      // host's chunk transport instead; routing needs only live thread metadata.
++      const read = await dispatchRpc(binding.codexHostId, "thread/read", { threadId: binding.threadId, includeTurns: false });
 +      const normalize = (value) => typeof value === "string" ? value.replace(/\/+$/, "") : "";
 +      if (read?.thread?.id !== binding.threadId || normalize(read.thread.cwd) !== normalize(binding.workspacePath)) {
 +        throw new Error("绑定任务的工作区不匹配，未启动。");
@@ -53,7 +55,7 @@ index 110c392..c9c800a 100644
 +      if (read.thread.status?.type === "active" || read.thread.turns?.some((turn) => turn.status === "inProgress")) {
 +        throw new Error("绑定的 Codex 任务正在运行，未重复启动；议题稍后仍可自动认领。");
 +      }
-+      await dispatchRpc(binding.codexHostId, "thread/resume", { threadId: binding.threadId });
++      await dispatchRpc(binding.codexHostId, "thread/resume", { threadId: binding.threadId, excludeTurns: true });
 +      sending = true;
 +      const started = await dispatchRpc(binding.codexHostId, "turn/start", {
 +        threadId: binding.threadId, input: [{ type: "text", text: prompt }],
@@ -71,7 +73,7 @@ index 110c392..c9c800a 100644
    function onFrameMessage(event) {
      if (!frame || event.source !== frame.contentWindow || event.origin !== frameOrigin) return;
      const message = event.data;
-@@ -1372,6 +1434,10 @@
+@@ -1372,6 +1436,10 @@
        void handleAutomationRequest(message.payload);
        return;
      }
@@ -82,6 +84,106 @@ index 110c392..c9c800a 100644
      if (message.type === "taskboard:open-external") {
        handleExternalOpen(message.payload);
        return;
+diff --git a/test/manual-dispatch-transport.test.mjs b/test/manual-dispatch-transport.test.mjs
+new file mode 100644
+index 0000000..d694d58
+--- /dev/null
++++ b/test/manual-dispatch-transport.test.mjs
+@@ -0,0 +1,94 @@
++import assert from "node:assert/strict";
++import { readFileSync } from "node:fs";
++import { randomUUID } from "node:crypto";
++import test from "node:test";
++import vm from "node:vm";
++
++const source = readFileSync(new URL("../inject/codex-taskboard.user.js", import.meta.url), "utf8");
++const dispatchSource = source.slice(source.indexOf("  function dispatchRpc("), source.indexOf("  function onFrameMessage("));
++const binding = {
++  threadId: "fixture-thread", codexProjectId: "fixture-project", codexProjectKind: "local",
++  codexHostId: "local", workspacePath: "/fixture/workspace",
++};
++
++async function runDispatch({ active = false, chunkRead = true, chunkResume = true, offline = false, startTimeout = false, cwd = binding.workspacePath } = {}) {
++  const calls = [], responses = [], listeners = new Set();
++  const emit = (data) => {
++    for (const listener of [...listeners]) listener({ data, stopImmediatePropagation() {} });
++  };
++  const window = {
++    // Virtualize the production 30-second deadline; no real app or task is used.
++    setTimeout: (callback) => setTimeout(callback, 5), clearTimeout,
++    addEventListener: (_name, listener) => listeners.add(listener),
++    removeEventListener: (_name, listener) => listeners.delete(listener),
++    electronBridge: { async sendMessageFromView({ hostId, request }) {
++      calls.push(request);
++      if (offline || (startTimeout && request.method === "turn/start")) return;
++      const hydratesHistory = (request.method === "thread/read" && chunkRead && request.params.includeTurns)
++        || (request.method === "thread/resume" && chunkResume && !request.params.excludeTurns);
++      if (hydratesHistory) {
++        // Codex preload delivers large replies as chunk packets, not a raw
++        // mcp-response event. The normal app decoder handles these separately.
++        // Model that wire boundary without accessing any personal thread history.
++        for (const [sequence, kind] of ["start", "chunk", "end"].entries()) {
++          emit({ marker: "codex-host-chunked-message-v1", transferId: request.id, sequence, kind,
++            ...(kind === "chunk" ? { tokens: [{ kind: "value", value: null }] } : {}) });
++        }
++        return;
++      }
++      const result = request.method === "turn/start" ? { turn: { id: "fixture-turn" } }
++        : { thread: { id: binding.threadId, cwd, status: { type: active ? "active" : "idle" }, turns: [] } };
++      emit({ type: "mcp-response", hostId, message: { id: request.id, result } });
++    } },
++  };
++  const context = vm.createContext({ window, crypto: { randomUUID }, postToFrame: (response) => responses.push(response) });
++  vm.runInContext(dispatchSource, context);
++  await context.dispatchTask({ requestId: "fixture-request", binding, prompt: "Synthetic test only" });
++  assert.equal(listeners.size, 0, "RPC listeners must be cleaned up");
++  assert.equal(responses.length, 1);
++  return { calls, response: responses[0].payload };
++}
++
++test("long idle thread dispatches without full history hydration", async () => {
++  const { calls, response } = await runDispatch();
++  assert.equal(response.ok, true, response.error);
++  assert.equal(response.turnId, "fixture-turn");
++  assert.deepEqual(calls.map(({ method }) => method), ["thread/read", "thread/resume", "turn/start"]);
++  assert.equal(calls[0].params.includeTurns, false);
++  assert.equal(calls[1].params.excludeTurns, true);
++});
++
++test("busy long thread is rejected immediately without starting another turn", async () => {
++  const { calls, response } = await runDispatch({ active: true });
++  assert.equal(response.ok, false);
++  assert.match(response.error, /正在运行/);
++  assert.equal(response.uncertain, false);
++  assert.deepEqual(calls.map(({ method }) => method), ["thread/read"]);
++});
++
++test("resume also avoids full history even when the read response is small", async () => {
++  const { response } = await runDispatch({ chunkRead: false });
++  assert.equal(response.ok, true, response.error);
++});
++
++test("unreachable host fails before sending and remains safe to requeue", async () => {
++  const { calls, response } = await runDispatch({ offline: true });
++  assert.equal(response.ok, false);
++  assert.match(response.error, /timed out/);
++  assert.equal(response.uncertain, false);
++  assert.deepEqual(calls.map(({ method }) => method), ["thread/read"]);
++});
++
++test("lost turn-start receipt is uncertain and must not be requeued", async () => {
++  const { response } = await runDispatch({ chunkRead: false, chunkResume: false, startTimeout: true });
++  assert.equal(response.ok, false);
++  assert.equal(response.uncertain, true);
++});
++
++test("wrong workspace never starts a turn", async () => {
++  const { calls, response } = await runDispatch({ chunkRead: false, cwd: "/another/workspace" });
++  assert.equal(response.ok, false);
++  assert.match(response.error, /工作区不匹配/);
++  assert.equal(response.uncertain, false);
++  assert.deepEqual(calls.map(({ method }) => method), ["thread/read"]);
++});
 diff --git a/web/src/App.tsx b/web/src/App.tsx
 index f89613d..9a9270b 100644
 --- a/web/src/App.tsx

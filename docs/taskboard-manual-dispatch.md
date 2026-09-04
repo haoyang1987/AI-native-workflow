@@ -1,6 +1,6 @@
 # 手动拖动立即派发：实现与启用记录
 
-日期：2026-09-04。状态：**用户已允许切换，本机试用服务已启用；真实 Codex 端到端验收待完成**。
+日期：2026-09-04。状态：**真实拖动曾报超时；已安装元数据读取修复，真实 Codex 端到端验收仍待完成**。
 
 ## 用户意图与范围
 
@@ -34,7 +34,7 @@
 - 来源仓库：`https://github.com/chuspeeism/dashi-taskboard.git`。
 - 起点：`8eff36f54a9dc5728da085d7a0aca690a7fcf91d`（读取时的 `origin/main`）。
 - 本地分支：`codex/manual-immediate-dispatch`。
-- 本地提交：`1f7a37709e200f30b14f4893927e03deea763289`。
+- 本地提交：功能 `1f7a37709e200f30b14f4893927e03deea763289`，超时修复 `2a9997d172c17f227b94a277618073ced948ae02`。
 - 源码工作区：`/Users/zhaohaoyang/.local/share/taskboard-manual-dispatch`。
 - 个人仓库内补丁：`integrations/taskboard/manual-immediate-dispatch.patch`。
 - 未向原作者仓库或个人 GitHub 推送，也未创建 PR。
@@ -48,6 +48,7 @@
 切换由个人仓库内 `integrations/taskboard/trial-runtime.mjs` 管理：
 
 - `start` 先通过已安装 App 的准确 `taskctl` 核对项目快照，再备份 SQLite 并验证完整性，停止精确识别的旧面板进程，启动用户目录中的源码服务。
+- `restart` 只接受一个精确识别的已有试用服务，重新备份并安全重载该服务；不会创建第二个服务或重启 Codex。当前试用标识为 `1.1.20+manual-dispatch-metadata-fix`。
 - 上游 watcher 的普通退出会连带关闭其管理的 Codex，因此切换时暂停面板 watcher、正常关闭数据库服务，再终止精确识别的面板 watcher 和启动器；不向 Codex 进程发送退出信号。
 - 新服务继续使用 `/Users/zhaohaoyang/Library/Application Support/Codex Taskboard`，由启动器正常重新发布运行描述符；现有 packaged `taskctl` 自动跟随。不复制登录文件、浏览器配置或密钥，不记录带身份信息的面板 URL。
 - 启动输出被丢弃，切换脚本只记录白名单状态。未修改开机自启动设置；重新打开正式 App 会恢复正式运行。不要同时运行两个启动器。
@@ -65,3 +66,19 @@
 - 回到正式版：`integrations/taskboard/恢复正式版.command`。只停止本试用服务并打开保留的正式 App，继续使用最新数据库，不自动恢复旧备份，避免丢失试用期间新增工作。该回退入口已静态核对，但本次没有再执行一次往返切换。
 
 待验收：用户在 Codex 左侧任务面板拖动一条需要执行的 `todo` 到 `in_progress`，然后核对完整绑定、真实 turn 回执、对应 Codex 任务收到议题及进展回写。当前 Computer Use 工具明确不允许操作 Codex 主窗口，因此没有绕过限制用其他手段代替真实拖动。通过前不将此能力标为端到端已验证，不停用现有 todo 调度，也不把模拟回执作为验收证据。
+
+## 2026-09-04 手动派发超时诊断
+
+已验证事实：AI-13 的失败评论记录 `Codex request timed out`，约 30 秒后退回等待认领，没有成功 turn 回执。随后人工再次变更为 `in_progress`；诊断和安装修复后仍为 version 8，未改状态、绑定或评论，未重发业务指令。K1 当时有另一轮执行，当前查询为 idle；卡片位置不能证明 AI-13 已开始。
+
+确认的代码缺陷：直接监听 `mcp-response` 的桥接未处理 Codex 的大响应分块协议。旧代码请求 `thread/read includeTurns:true`，且 `thread/resume` 默认返回历史；读取长历史时可能只收到 `codex-host-chunked-message-v1` 包并超时。证据来自本机安装的 Codex 静态 preload/主进程代码与本机 CLI 生成的参数 schema，没有读取用户完整历史、配置或凭据。
+
+归因边界：分块传输是可复现的缺陷，也是这次真实失败的高概率原因；没有捕获本次真实 RPC 回执，因此不能排除同通道不可达等其他原因。目标忙碌本应返回明确提示，不应表现为超时。
+
+修复：只读取派发所需元数据，`thread/read includeTurns:false` 与 `thread/resume excludeTurns:true`；保留工作区校验、忙碌保护、完整绑定和不确定回执保护。超时错误追加具体 RPC 阶段，便于区分未发送与回执未知。没有延长派发超时，也没有默认重试 `turn/start`。
+
+验证：`node --test test/manual-dispatch-transport.test.mjs` 在旧代码下复现 3 个失败，修改后 6/6 通过；覆盖长历史读取、长历史恢复、忙碌目标、不可达主机、启动回执丢失及工作区不匹配。注入与宿主相关既有测试 43/43 通过，语法检查、类型检查、网页构建和补丁兼容检查通过。测试使用合成分块协议数据，不等于真实宿主端到端验收。
+
+安装：试用分支已移植修复为 `8e3cf6e`。首次重载因旧服务正常退出超过 15 秒而被保护逻辑中止，原 supervisor 自动恢复了服务；改为最多等待 45 秒后重载成功，不强杀数据库服务。当前 watcher PID `53578`，Codex PID `19127` 保持不变；7 个项目快照一致。新备份为 `/Users/zhaohaoyang/.local/state/taskboard-trial/backups/2026-09-04T08-38-19-333Z/taskboard.sqlite`，未提交 Git。重载工具的服务失败输出亦改为隐藏端点详情。
+
+下一步只需一次受控真实拖动验证：在 K1 空闲、议题没有新执行或新评论时，把待执行议题从 `todo` 拖到 `in_progress`，以真实 turn 回执和项目任务收到指令为准；若失败，读取新增错误阶段，不盲目循环重试。

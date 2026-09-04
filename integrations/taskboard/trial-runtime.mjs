@@ -15,7 +15,7 @@ const dataDirectory = `${userRoot}/Library/Application Support/Codex Taskboard`;
 const controlDirectory = `${userRoot}/.local/state/taskboard-trial`;
 const taskctl = `${appRoot}/Contents/Resources/bin/taskctl`;
 const mode = process.argv[2];
-if (!["start", "rollback"].includes(mode)) throw new Error("Usage: trial-runtime.mjs start|rollback");
+if (!["start", "restart", "rollback"].includes(mode)) throw new Error("Usage: trial-runtime.mjs start|restart|rollback");
 
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 function processes() {
@@ -29,7 +29,9 @@ function args(pid) {
   return execFileSync("/bin/ps", ["-ww", "-p", String(pid), "-o", "args="], { encoding: "utf8" });
 }
 function fingerprint() {
-  const result = JSON.parse(execFileSync(taskctl, ["project", "list", "--json"], { encoding: "utf8", timeout: 4000, stdio: ["ignore", "pipe", "ignore"] }));
+  let result;
+  try { result = JSON.parse(execFileSync(taskctl, ["project", "list", "--json"], { encoding: "utf8", timeout: 4000, stdio: ["ignore", "pipe", "ignore"] })); }
+  catch { throw new Error("Taskboard project snapshot unavailable; endpoint details suppressed."); }
   const projects = result.projects.map(({ id, workspacePath, issueCount }) => ({ id, workspacePath, issueCount })).sort((a, b) => a.id.localeCompare(b.id));
   return { count: projects.length, hash: createHash("sha256").update(JSON.stringify(projects)).digest("hex") };
 }
@@ -40,7 +42,7 @@ function signal(record, value, allowOrphan = false) {
   process.kill(record.pid, value);
 }
 async function waitExit(record) {
-  for (let attempt = 0; attempt < 150; attempt++) {
+  for (let attempt = 0; attempt < 450; attempt++) {
     if (!processes().some((candidate) => candidate.pid === record.pid)) return;
     let state;
     try { state = execFileSync("/bin/ps", ["-p", String(record.pid), "-o", "stat="], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); }
@@ -89,7 +91,9 @@ if (mode === "rollback") {
   console.log("Official launcher requested. Existing database retained; no snapshot restored.");
 } else {
   await access(path.join(trialRoot, "dist/web/index.html"));
-  if (initial.some((record) => record.executable === node && args(record.pid).includes(`${trialRoot}/scripts/codex-injector.mjs`))) {
+  const trialRuntimes = initial.filter((record) => record.executable === node && args(record.pid).includes(`${trialRoot}/scripts/codex-injector.mjs`));
+  if (mode === "restart" && trialRuntimes.length !== 1) throw new Error("Restart requires exactly one existing trial runtime; no process changed.");
+  if (mode === "start" && trialRuntimes.length) {
     console.log("Trial already running; no duplicate launcher started.");
     process.exit(0);
   }
@@ -101,7 +105,7 @@ if (mode === "rollback") {
   await chmod(backup, 0o600);
   const integrity = execFileSync("/usr/bin/sqlite3", [backup, "PRAGMA integrity_check;"], { encoding: "utf8" }).trim();
   if (integrity !== "ok") throw new Error("Backup integrity check failed; no process changed.");
-  await stopPanelRuntime(officialRoot, initial);
+  await stopPanelRuntime(mode === "restart" ? trialRoot : officialRoot, initial);
   const env = { ...process.env };
   for (const key of Object.keys(env)) if (key.startsWith("CODEX_TASKBOARD_")) delete env[key];
   delete env.CODEX_API_KEY;
@@ -110,7 +114,7 @@ if (mode === "rollback") {
     CODEX_TASKBOARD_RUNTIME_FILE: path.join(dataDirectory, "launcher-runtime.json"),
     CODEX_TASKBOARD_HOST: "127.0.0.1",
     CODEX_TASKBOARD_PORT: "47823",
-    CODEX_TASKBOARD_VERSION: "1.1.20+manual-dispatch-trial",
+    CODEX_TASKBOARD_VERSION: "1.1.20+manual-dispatch-metadata-fix",
     CODEX_TASKBOARD_SKILL_PATH: `${userRoot}/.agents/skills/manage-taskboard/SKILL.md`,
     CODEX_TASKBOARD_CODEX_PROFILE: path.join(dataDirectory, "codex-profile"),
   });
