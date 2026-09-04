@@ -24,6 +24,7 @@
 
 ## 尚未安装或配置
 
+- Taskboard 手动拖动 `todo → in_progress` 立即派发：2026-09-04 已完成本地源码补丁、类型检查、网页构建、隔离 API + 模拟 Codex 链路及真实网页入口验证；未加载到正式 App，未完成真实 Codex 任务启动验收。不能列为已安装或已验证可运行。见 `docs/taskboard-manual-dispatch.md`。
 - K1 已映射到 AdClaw `koa`，但每次调用前必须明确 Global、军团包、PC 或其他业务范围。
 - K2 尚无独立 AdClaw 项目注册；仅允许对服务确认归属的 K2 素材受控复用 KOA 语义能力，`gamecode=k2` 数据查询保持阻断。
 - neo 尚未映射，所有依赖项目身份的 AdClaw 调用保持阻断。
