@@ -14,6 +14,8 @@
 
 ## 已安装但未端到端验证
 
+- Taskboard 议题专属记忆：2026-09-05 本机试用；新议题独立 memory.md/state.json、版本化评论落实记录及 AI 待验收门禁。隔离 API/CLI 双议题测试与实际演示页展示已验证，真实 Codex 执行仍待验收。已有议题、原生 Codex 记忆及签名 App 不改；详见 `docs/taskboard-issue-memory.md`。
+
 - Taskboard 项目串行队列：2026-09-05 修复同项目多议题混入同一执行轮。面板、详情、CLI、会话派发统一入队；独占项目及目标任务，持久化回执，当前议题评论定向修正。队列和服务相关回归 44/44 通过，类型检查和网页构建通过；真实 Codex 双议题端到端仍待验收，不标为已验证可运行。正式 App 未修改；安装、备份和回退见 `docs/taskboard-serial-queue.md`。
 - `personal-material-learning-loop`：结构和指令可验证；尚未用 K1/K2/neo 的真实数据完整跑一轮。
 - Ignis 素材生成：CLI/账号/Skill 发现已验证；本次未产生计费素材，也未验证下载、人工 QC 与投放承接。
