@@ -14,7 +14,7 @@
 
 ## 已安装但未端到端验证
 
-- Taskboard 手动拖动 `todo → in_progress` 立即派发：2026-09-04 真实使用报告超时，已安装 `1.1.20+manual-dispatch-metadata-fix` 修复长历史响应兼容问题；现有 Codex 未重启，7 个项目快照保持一致。定向回归 6/6、宿主/注入回归 43/43、类型检查和网页构建通过；真实 Codex 成功派发仍待验收，不能标为端到端已验证。正式 App 未修改，备份与回退入口见 `docs/taskboard-manual-dispatch.md`。
+- Taskboard 项目串行队列：2026-09-05 修复同项目多议题混入同一执行轮。面板、详情、CLI、会话派发统一入队；独占项目及目标任务，持久化回执，当前议题评论定向修正。队列和服务相关回归 44/44 通过，类型检查和网页构建通过；真实 Codex 双议题端到端仍待验收，不标为已验证可运行。正式 App 未修改；安装、备份和回退见 `docs/taskboard-serial-queue.md`。
 - `personal-material-learning-loop`：结构和指令可验证；尚未用 K1/K2/neo 的真实数据完整跑一轮。
 - Ignis 素材生成：CLI/账号/Skill 发现已验证；本次未产生计费素材，也未验证下载、人工 QC 与投放承接。
 - AdClaw 各业务 Skill：同步、名称和链接已验证；未逐个执行真实业务查询。

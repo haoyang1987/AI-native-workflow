@@ -114,7 +114,8 @@ if (mode === "rollback") {
     CODEX_TASKBOARD_RUNTIME_FILE: path.join(dataDirectory, "launcher-runtime.json"),
     CODEX_TASKBOARD_HOST: "127.0.0.1",
     CODEX_TASKBOARD_PORT: "47823",
-    CODEX_TASKBOARD_VERSION: "1.1.20+manual-dispatch-metadata-fix",
+    CODEX_TASKBOARD_VERSION: "1.1.20+project-serial-queue",
+    CODEX_TASKBOARD_SERIAL_DISPATCH: "1",
     CODEX_TASKBOARD_SKILL_PATH: `${userRoot}/.agents/skills/manage-taskboard/SKILL.md`,
     CODEX_TASKBOARD_CODEX_PROFILE: path.join(dataDirectory, "codex-profile"),
   });
