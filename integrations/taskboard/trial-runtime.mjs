@@ -114,11 +114,15 @@ if (mode === "rollback") {
     CODEX_TASKBOARD_RUNTIME_FILE: path.join(dataDirectory, "launcher-runtime.json"),
     CODEX_TASKBOARD_HOST: "127.0.0.1",
     CODEX_TASKBOARD_PORT: "47823",
-    CODEX_TASKBOARD_VERSION: "1.1.20+issue-memory",
+    CODEX_TASKBOARD_VERSION: "1.1.20+memory-worktree-routing",
     CODEX_TASKBOARD_SERIAL_DISPATCH: "1",
     CODEX_TASKBOARD_ISSUE_MEMORY_WORKSPACES: JSON.stringify({
       "ai-workbench": `${userRoot}/Documents/ChatGPT/AI 工作台`,
-      k1: `${userRoot}/.codex/worktrees/bff3/AI 工作台`,
+      k1: [
+        `${userRoot}/.codex/worktrees/bff3/AI 工作台`,
+        `${userRoot}/.codex/worktrees/1727/AI 工作台`,
+        `${userRoot}/.codex/worktrees/de7d/AI 工作台`,
+      ],
       k2: `${userRoot}/.codex/worktrees/dc87/AI 工作台`,
       neo: `${userRoot}/.codex/worktrees/10b5/AI 工作台`,
       "temp-fc4c971c-4e66-4e8d-b892-ae90f643cbca": `${userRoot}/Documents/ChatGPT/旅游攻略`,
