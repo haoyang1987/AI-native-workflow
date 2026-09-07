@@ -114,8 +114,9 @@ if (mode === "rollback") {
     CODEX_TASKBOARD_RUNTIME_FILE: path.join(dataDirectory, "launcher-runtime.json"),
     CODEX_TASKBOARD_HOST: "127.0.0.1",
     CODEX_TASKBOARD_PORT: "47823",
-    CODEX_TASKBOARD_VERSION: "1.1.20+memory-worktree-routing",
+    CODEX_TASKBOARD_VERSION: "1.1.20+model-routing-pilot",
     CODEX_TASKBOARD_SERIAL_DISPATCH: "1",
+    CODEX_TASKBOARD_MODEL_PILOT_PATH: `${userRoot}/Documents/ChatGPT/AI 工作台/integrations/taskboard/model-routing-pilot.json`,
     CODEX_TASKBOARD_ISSUE_MEMORY_WORKSPACES: JSON.stringify({
       "ai-workbench": `${userRoot}/Documents/ChatGPT/AI 工作台`,
       k1: [
@@ -130,7 +131,8 @@ if (mode === "rollback") {
     CODEX_TASKBOARD_SKILL_PATH: `${userRoot}/.agents/skills/manage-taskboard/SKILL.md`,
     CODEX_TASKBOARD_CODEX_PROFILE: path.join(dataDirectory, "codex-profile"),
   });
-  // No profile import, credential copy, URL logging, model or permission overrides.
+  // No profile import, credential copy, URL logging or permission overrides.
+  // Only future allowlisted issue turns use the approved model pilot; active turns are untouched.
   const child = spawn(node, [path.join(trialRoot, "scripts/codex-injector.mjs"), "--launch", "--watch", "--attach-existing", "--open", "--port", String(codex[0].port)], {
     cwd: trialRoot, env, detached: true, stdio: "ignore",
   });
