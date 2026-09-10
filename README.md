@@ -1,5 +1,7 @@
 # AI Native Workflow
 
+两个账号使用 GitHub 交接时，先读 [轻量同步说明](docs/github-sync.md)。当前采用按需检查、拉取和审阅后推送，不自动同步账号凭据、原生对话或 Taskboard 数据库。
+
 个人素材学习闭环仓库。它不提供统一前端，而是让 Codex 调度 DataLens、AdClaw、Ignis 与人工审核，完成：
 
 `市场证据 → 标签级方向 → 概念 → 素材 → 测试计划 → 结果 → 洞察 → 下一轮`
