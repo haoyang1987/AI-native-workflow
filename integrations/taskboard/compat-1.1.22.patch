@@ -1,0 +1,1460 @@
+diff --git a/inject/codex-taskboard.user.js b/inject/codex-taskboard.user.js
+index 110c392..f02fe08 100644
+--- a/inject/codex-taskboard.user.js
++++ b/inject/codex-taskboard.user.js
+@@ -1330,6 +1330,8 @@
+     postFrameChallenge();
+   }
+ 
++  // Uses the same App Server RPC bridge as the existing task conversation flow.
++
+   function onFrameMessage(event) {
+     if (!frame || event.source !== frame.contentWindow || event.origin !== frameOrigin) return;
+     const message = event.data;
+@@ -1372,6 +1374,14 @@
+       void handleAutomationRequest(message.payload);
+       return;
+     }
++    if (message.type === "taskboard:dispatch-task") {
++      // Stale iframes must not bypass the backend project queue.
++      postToFrame({ type: "taskboard:dispatch-response", payload: {
++        requestId: message.payload?.requestId, ok: false, uncertain: false,
++        error: "派发已改为项目串行队列，请刷新面板；本请求未启动任务。",
++      } });
++      return;
++    }
+     if (message.type === "taskboard:open-external") {
+       handleExternalOpen(message.payload);
+       return;
+diff --git a/scripts/codex-injector.mjs b/scripts/codex-injector.mjs
+index 5c0f0b1..e43f582 100644
+--- a/scripts/codex-injector.mjs
++++ b/scripts/codex-injector.mjs
+@@ -3175,9 +3175,12 @@ async function main() {
+         cdpRuntime?.close();
+         cdpRuntime = null;
+       }
+-      const launchedCodex = codexProcess;
+-      let launchedManagedCodex = managedCodex;
+-      if (!launchedManagedCodex && !options.cdpPipe) {
++      // The personal compatibility service attaches to an existing user-owned
++      // Codex. Stopping that service must not close the user's active tasks.
++      const preserveCodex = process.env.CODEX_TASKBOARD_PRESERVE_CODEX_ON_STOP === "1";
++      const launchedCodex = preserveCodex ? null : codexProcess;
++      let launchedManagedCodex = preserveCodex ? null : managedCodex;
++      if (!preserveCodex && !launchedManagedCodex && !options.cdpPipe) {
+         const discovered = managedCodexProcess(options.appPath);
+         if (discovered && managedCodexUsesPort(discovered, options.port)) {
+           launchedManagedCodex = discovered;
+diff --git a/scripts/demo-issue-memory.mjs b/scripts/demo-issue-memory.mjs
+new file mode 100644
+index 0000000..3f60ffe
+--- /dev/null
++++ b/scripts/demo-issue-memory.mjs
+@@ -0,0 +1,20 @@
++// Isolated UI demo: synthetic draft only, no native client or production data.
++import { mkdtemp, mkdir } from "node:fs/promises";
++import { tmpdir } from "node:os";
++import path from "node:path";
++import { createTaskboardServer } from "../server/app.mjs";
++const directory = await mkdtemp(path.join(tmpdir(), "taskboard-memory-ui-"));
++const workspace = path.join(directory, "workspace");
++await mkdir(workspace);
++const app = createTaskboardServer({ dataDirectory: path.join(directory, "data"), serialDispatch: true,
++  issueMemoryWorkspaces: { local: workspace },
++  serialDispatchClientForHost: () => { throw new Error("No native execution in this demo"); },
++});
++const address = await app.listen({ port: 0 });
++const base = `http://127.0.0.1:${address.port}`;
++const response = await fetch(base + "/api/tasks", { method: "POST", headers: { "content-type": "application/json" },
++  body: JSON.stringify({ projectId: "local", title: "演示：议题独立记忆（非真实任务）", status: "backlog", description: "仅验证详情页中的专属记忆展示。此草稿不会启动 AI，也不包含任何业务数据。" }),
++});
++const { task } = await response.json();
++console.log(JSON.stringify({ url: `${base}/?project=local&issue=${task.identifier}`, directory }));
++for (const signal of ["SIGTERM", "SIGINT"]) process.once(signal, async () => { await app.close(); process.exit(0); });
+diff --git a/server/app.mjs b/server/app.mjs
+index 74d24a4..858342c 100644
+--- a/server/app.mjs
++++ b/server/app.mjs
+@@ -52,6 +52,8 @@ import { TaskboardDatabase } from "./database.mjs";
+ import { createJiraConfigStore } from "./jira-config.mjs";
+ import { createJiraIntegration } from "./jira-integration.mjs";
+ import { ProjectSummaryService } from "./project-summary.mjs";
++import { ProjectSerialDispatch } from "./project-serial-dispatch.mjs";
++import { IssueMemoryStore } from "./issue-memory.mjs";
+ 
+ const PROJECT_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+ const execFileAsync = promisify(execFile);
+@@ -1430,6 +1432,9 @@ export function resolveServerOptions(options = {}) {
+   }
+   return {
+     dataDirectory,
++    serialDispatch: options.serialDispatch ?? environment.CODEX_TASKBOARD_SERIAL_DISPATCH === "1",
++    modelPilotPath: options.modelPilotPath ?? environment.CODEX_TASKBOARD_MODEL_PILOT_PATH,
++    issueMemoryWorkspaces: options.issueMemoryWorkspaces ?? JSON.parse(environment.CODEX_TASKBOARD_ISSUE_MEMORY_WORKSPACES || "{}"),
+     databasePath: options.databasePath ?? path.join(dataDirectory, "taskboard.sqlite"),
+     attachmentsDirectory: options.attachmentsDirectory ?? path.join(dataDirectory, "attachments"),
+     cloudConfigPath: options.cloudConfigPath ?? path.join(dataDirectory, "cloud-companion.json"),
+@@ -1477,6 +1482,28 @@ export function createTaskboardServer(options = {}) {
+   const routePrefix = resolved.instanceToken ? `/${resolved.instanceToken}` : "";
+   const database = new TaskboardDatabase(resolved.databasePath);
+   const events = new EventHub();
++  const memoryRoots = resolved.issueMemoryWorkspaces;
++  if (!memoryRoots || Array.isArray(memoryRoots) || typeof memoryRoots !== "object"
++    || Object.values(memoryRoots).some(value => {
++      const roots = Array.isArray(value) ? value : [value];
++      return !roots.length || roots.some(root => typeof root !== "string" || !path.isAbsolute(root));
++    })) throw new Error("Invalid issue memory workspace mapping");
++  if (Object.keys(memoryRoots).length && !resolved.serialDispatch) throw new Error("Issue memory requires serial dispatch");
++  const issueMemory = Object.keys(memoryRoots).length ? new IssueMemoryStore({ database, workspaces: memoryRoots }) : null;
++  // All source mutations already emit their owning task. Refresh reference hashes
++  // without copying source text or turning delivery receipts into processing receipts.
++  const emit = events.emit.bind(events);
++  events.emit = (type, payload) => {
++    if (issueMemory && payload.task && type !== "task.deleted") {
++      if (type === "task.created") issueMemory.initialize(payload.task);
++      else issueMemory.snapshot(payload.task);
++    }
++    emit(type, payload);
++  };
++  const serialDispatch = resolved.serialDispatch ? new ProjectSerialDispatch({
++    database, events, issueMemory, clientForHost: options.serialDispatchClientForHost,
++    modelPilotPath: resolved.modelPilotPath,
++  }) : null;
+   let clientStorageWrite = Promise.resolve();
+ 
+   async function readClientStorage() {
+@@ -1913,6 +1940,8 @@ export function createTaskboardServer(options = {}) {
+             status: "ok",
+             product: "codex-taskboard",
+             version: resolved.version,
++            ...(serialDispatch ? { serialDispatch: true } : {}),
++            ...(issueMemory ? { issueMemory: true } : {}),
+             proof: createHmac("sha256", resolved.instanceSecret)
+               .update(challenge)
+               .digest("hex"),
+@@ -2558,6 +2587,11 @@ export function createTaskboardServer(options = {}) {
+         );
+       }
+ 
++      if (pathname === "/api/serial-dispatch") {
++        if (request.method !== "GET") return methodNotAllowed(response, ["GET"]);
++        return sendJson(response, 200, serialDispatch?.snapshot() ?? { enabled: false });
++      }
++
+       if (pathname === "/api/tasks") {
+         if (request.method === "GET") {
+           const filters = parseTaskFilters(url.searchParams);
+@@ -2568,6 +2602,7 @@ export function createTaskboardServer(options = {}) {
+           const actor = actorFromRequest(request);
+           const { assigneeTarget, ...parsedInput } = parseTaskCreate(await readJson(request), parseDevelopmentContext);
+           const input = resolveInputThreadBinding(parsedInput);
++          if (serialDispatch) input.status = serialDispatch.requestedStatus(null, input.status);
+           if (input.projectId === JIRA_PROJECT_ID) {
+             throw new ApiError(
+               409,
+@@ -2678,6 +2713,14 @@ export function createTaskboardServer(options = {}) {
+         return methodNotAllowed(response, ["GET"]);
+       }
+ 
++      const taskMemoryRoute = pathname.match(/^\/api\/tasks\/([^/]+)\/memory$/);
++      if (taskMemoryRoute) {
++        if (request.method !== "GET") return methodNotAllowed(response, ["GET"]);
++        const task = database.getTask(decodeURIComponent(taskMemoryRoute[1]));
++        if (!task) throw new ApiError(404, "TASK_NOT_FOUND", "Issue does not exist");
++        return sendJson(response, 200, issueMemory?.snapshot(task) ?? { status: "disabled" });
++      }
++
+       const taskCommentsRoute = pathname.match(/^\/api\/tasks\/([^/]+)\/comments$/);
+       if (taskCommentsRoute) {
+         let taskId;
+@@ -2703,13 +2746,22 @@ export function createTaskboardServer(options = {}) {
+           throw new ApiError(400, "UNKNOWN_QUERY_PARAMETER", "Comment routes do not accept query parameters");
+         }
+         if (request.method === "POST") {
+-          const comment = database.createComment(taskId, {
++          const input = {
+             ...resolveInputThreadBinding(parseCommentCreate(await readJson(request))),
+             actor: actorFromRequest(request),
+-          });
++          };
++          const current = database.getTask(taskId);
++          if (!current) throw new ApiError(404, "TASK_NOT_FOUND", "Issue does not exist");
++          const prepared = issueMemory?.prepareCheckpoint(current, input);
++          const comment = database.createComment(taskId, input);
+           const task = database.getTask(taskId);
++          let memoryCheckpoint;
++          if (prepared) {
++            try { issueMemory.commitCheckpoint(task, prepared, comment.id); memoryCheckpoint = "saved"; }
++            catch { memoryCheckpoint = "not_saved"; }
++          }
+           events.emit("comment.created", { comment, task });
+-          return sendJson(response, 201, { comment });
++          return sendJson(response, 201, { comment, ...(memoryCheckpoint ? { memoryCheckpoint } : {}) });
+         }
+         return methodNotAllowed(response, ["GET", "POST"]);
+       }
+@@ -2999,6 +3051,8 @@ export function createTaskboardServer(options = {}) {
+           }
+           let task;
+           try {
++            if (serialDispatch && changes.status) changes.status = serialDispatch.requestedStatus(current, changes.status);
++            issueMemory?.assertChanges(current, changes, actor);
+             task = database.updateTask(id, version, changes, threadId, threadBinding, actor);
+           } catch (error) {
+             if (jiraChanged) {
+@@ -3038,6 +3092,8 @@ export function createTaskboardServer(options = {}) {
+           const move = resolveInputThreadBinding(parseMove(await readJson(request)));
+           const current = database.getTask(id);
+           if (!current) throw new ApiError(404, "TASK_NOT_FOUND", `Task '${id}' does not exist`);
++          if (serialDispatch) move.status = serialDispatch.requestedStatus(current, move.status);
++          issueMemory?.assertChanges(current, move, actorFromRequest(request));
+           if (current.source === "jira") {
+             if (current.version !== move.version) {
+               throw new ApiError(409, "VERSION_CONFLICT", "Task changed since it was last read", {
+@@ -3271,9 +3327,11 @@ export function createTaskboardServer(options = {}) {
+         else server.listen({ fd });
+       });
+       listening = true;
++      serialDispatch?.start();
+       return server.address();
+     },
+     async close() {
++      await serialDispatch?.close();
+       for (const { localSocket, remoteSocket } of cloudRealtimeSockets) {
+         localSocket.terminate();
+         remoteSocket.terminate();
+diff --git a/server/issue-memory.mjs b/server/issue-memory.mjs
+new file mode 100644
+index 0000000..4febdbb
+--- /dev/null
++++ b/server/issue-memory.mjs
+@@ -0,0 +1,269 @@
++import { createHash, randomUUID } from "node:crypto";
++import { lstatSync, mkdirSync, readFileSync, realpathSync, renameSync, writeFileSync } from "node:fs";
++import path from "node:path";
++import { ApiError } from "../shared/api-fields.mjs";
++
++export const CHECKPOINT_PREFIX = "TASKBOARD_MEMORY_CHECKPOINT_V1\n";
++const digest = value => createHash("sha256").update(typeof value === "string" ? value : JSON.stringify(value)).digest("hex");
++const now = () => new Date().toISOString();
++const problem = (code, message) => new ApiError(409, code, message);
++const safeId = value => typeof value === "string" && /^[a-zA-Z0-9_-]{1,128}$/.test(value);
++const attachmentRef = a => ({ id: a.id, filename: a.filename, size: a.size, updatedAt: a.updatedAt, revision: a.changeRevision });
++
++// Project roots are an explicit local installation setting, never a path taken
++// from an issue body, a comment, a requested binding, or a generated summary.
++export class IssueMemoryStore {
++  constructor({ database, workspaces }) {
++    this.db = database;
++    this.sql = database.database;
++    this.workspaces = workspaces;
++    this.sql.exec(`CREATE TABLE IF NOT EXISTS issue_memory_records (
++      task_id TEXT PRIMARY KEY REFERENCES tasks(id) ON DELETE CASCADE,
++      project_id TEXT NOT NULL, workspace_path TEXT,
++      created_at TEXT NOT NULL, error_code TEXT
++    )`);
++  }
++
++  record(task) { return this.sql.prepare("SELECT * FROM issue_memory_records WHERE task_id=?").get(task.id); }
++
++  roots(projectId) {
++    const configured = this.workspaces[projectId];
++    return Array.isArray(configured) ? configured : configured ? [configured] : [];
++  }
++
++  files(task, { create = false, workspacePath } = {}) {
++    const record = this.record(task);
++    if (!record) return null;
++    const configured = workspacePath ?? record.workspace_path;
++    if (record.project_id !== task.projectId || !configured || !this.roots(task.projectId).includes(configured)) {
++      throw problem("MEMORY_WORKSPACE_UNAVAILABLE", "议题记忆的项目工作区未配置或已变化，请先核对映射。");
++    }
++    if (!safeId(task.projectId) || !safeId(task.id) || !path.isAbsolute(configured)) throw problem("MEMORY_PATH_INVALID", "议题记忆路径无效。");
++    const root = realpathSync(configured);
++    let directory = root;
++    for (const part of ["runs", "issue-memory", task.projectId, task.id]) {
++      directory = path.join(directory, part);
++      if (create) {
++        try { mkdirSync(directory, { mode: 0o700 }); } catch (error) { if (error.code !== "EEXIST") throw error; }
++      }
++      const stat = lstatSync(directory);
++      if (stat.isSymbolicLink() || !stat.isDirectory()) throw problem("MEMORY_PATH_INVALID", "议题记忆目录必须位于本项目内，不能使用链接。");
++    }
++    const files = { root, directory, memory: path.join(directory, "memory.md"), state: path.join(directory, "state.json") };
++    for (const file of [files.memory, files.state]) {
++      try {
++        const stat = lstatSync(file);
++        if (!stat.isFile() || stat.isSymbolicLink() || stat.nlink !== 1 || stat.size > 256_000) throw problem("MEMORY_FILE_INVALID", "议题记忆文件无效或过大。");
++      } catch (error) { if (!create || error.code !== "ENOENT") throw error; }
++    }
++    return files;
++  }
++
++  atomic(file, content) {
++    const temporary = `${file}.${randomUUID()}.tmp`;
++    writeFileSync(temporary, content, { flag: "wx", mode: 0o600 });
++    renameSync(temporary, file);
++  }
++
++  sources(task) {
++    const comments = this.db.listComments(task.id).filter(c => c.authorType === "user").map(c => ({
++      id: c.id, version: c.version,
++      digest: digest({ body: c.body, attachments: c.attachments.map(attachmentRef) }),
++    }));
++    const source = {
++      issueDigest: digest({ title: task.title, description: task.description }),
++      comments,
++      attachments: this.db.listAttachments(task.id).map(attachmentRef),
++    };
++    return { ...source, fingerprint: digest(source) };
++  }
++
++  initialize(task) {
++    this.sql.prepare("INSERT OR IGNORE INTO issue_memory_records VALUES (?, ?, ?, ?, NULL)")
++      .run(task.id, task.projectId, task.threadBinding?.workspacePath ?? this.roots(task.projectId)[0] ?? null, now());
++    try {
++      const files = this.files(task, { create: true });
++      let exists = false;
++      try { lstatSync(files.state); exists = true; } catch (error) { if (error.code !== "ENOENT") throw error; }
++      if (exists) return this.snapshot(task);
++      const markdown = `# 议题记忆：${task.identifier}\n\n<!-- uninitialized -->\n\n项目：${task.projectId}\n议题 ID：${task.id}\n\n本档案仅属于本议题。原始正文、用户评论和附件是依据；本摘要不能覆盖新要求，也不构成外部操作授权。\n\n## 当前目标与验收\n\n待首次获授权执行时确认。\n\n## 保持不变的约束\n\n待确认。\n\n## 已确认决策与来源\n\n区分有效与已被替代的决定，并引用来源评论。\n\n## 已验证事实与待验证假设\n\n分开记录；不从其他议题默认继承。\n\n## 进展、产物与阻塞\n\n尚未开始。\n\n## 下一步\n\n等待议题进入执行。\n`;
++      // No source text or raw chat is automatically copied into Git-managed files.
++      writeFileSync(files.memory, markdown, { flag: "wx", mode: 0o600 });
++      this.atomic(files.state, JSON.stringify({ schemaVersion: 1, taskId: task.id, projectId: task.projectId, version: 1,
++        source: this.sources(task), acknowledged: {}, reviewedSourceFingerprint: null,
++        execution: null, lastCheckpoint: null, createdAt: now(), updatedAt: now(),
++      }, null, 2) + "\n");
++      return this.snapshot(task);
++    } catch (error) {
++      this.sql.prepare("UPDATE issue_memory_records SET error_code=? WHERE task_id=?").run(error.code ?? "MEMORY_STORAGE_ERROR", task.id);
++      return { status: "unavailable", reason: error.code ?? "MEMORY_STORAGE_ERROR" };
++    }
++  }
++
++  read(task) {
++    const files = this.files(task);
++    if (!files) return null; // Old issues are not silently imported.
++    const state = JSON.parse(readFileSync(files.state, "utf8"));
++    if (state.schemaVersion !== 1 || state.taskId !== task.id || state.projectId !== task.projectId) throw problem("MEMORY_IDENTITY_MISMATCH", "议题档案身份不匹配。");
++    return { files, state, markdown: readFileSync(files.memory, "utf8") };
++  }
++
++  save(files, state) {
++    state.version += 1;
++    state.updatedAt = now();
++    this.atomic(files.state, JSON.stringify(state, null, 2) + "\n");
++  }
++
++  refresh(task) {
++    const value = this.read(task);
++    if (!value) return null;
++    const source = this.sources(task);
++    if (source.fingerprint !== value.state.source.fingerprint) {
++      value.state.source = source;
++      this.save(value.files, value.state);
++    }
++    return value;
++  }
++
++  snapshot(task) {
++    if (!this.record(task)) return { status: "not_initialized" };
++    try {
++      const { files, state, markdown } = this.refresh(task);
++      const pendingComments = state.source.comments.filter(c => {
++        const ack = state.acknowledged[c.id];
++        return !ack || ack.version !== c.version || ack.digest !== c.digest || !["incorporated", "no_change"].includes(ack.disposition);
++      });
++      const memoryHash = digest(markdown);
++      return {
++        status: "ready", memoryPath: files.memory, statePath: files.state, markdown, state,
++        memoryHash, pendingComments,
++        needsCheckpoint: state.reviewedSourceFingerprint !== state.source.fingerprint
++          || state.lastCheckpoint?.memoryHash !== memoryHash || markdown.includes("<!-- uninitialized -->") || pendingComments.length > 0,
++      };
++    } catch (error) {
++      return { status: "unavailable", reason: error instanceof ApiError ? error.code : "MEMORY_STORAGE_ERROR" };
++    }
++  }
++
++  forDispatch(task, binding) {
++    this.alignWorkspace(task, binding);
++    const memory = this.snapshot(task);
++    if (memory.status === "not_initialized") return memory;
++    if (memory.status !== "ready" || realpathSync(binding.workspacePath) !== this.files(task).root) throw problem("MEMORY_DISPATCH_BLOCKED", "本议题记忆不可用或与执行工作区不匹配，未派发。");
++    return memory;
++  }
++
++  alignWorkspace(task, binding) {
++    const record = this.record(task);
++    if (!record || record.workspace_path === binding.workspacePath) return;
++    if (!this.roots(task.projectId).includes(binding.workspacePath)) {
++      throw problem("MEMORY_WORKSPACE_NOT_APPROVED", "执行会话的工作区尚未登记到本项目，未派发。");
++    }
++    const value = this.read(task);
++    if (value.state.execution || value.state.lastCheckpoint || Object.keys(value.state.acknowledged).length
++      || this.sql.prepare("SELECT 1 FROM serial_dispatch_leases WHERE task_id=?").get(task.id)) {
++      throw problem("MEMORY_WORKSPACE_HANDOFF_REQUIRED", "本议题已有执行记录，切换工作区前需要显式交接。");
++    }
++    const target = this.files(task, { create: true, workspacePath: binding.workspacePath });
++    // Only a never-executed draft moves automatically. Keep the old files as
++    // recovery copies; the database selects the sole active directory.
++    for (const name of ["memory", "state"]) {
++      const content = readFileSync(value.files[name]);
++      try { writeFileSync(target[name], content, { flag: "wx", mode: 0o600 }); }
++      catch (error) {
++        if (error.code !== "EEXIST" || !readFileSync(target[name]).equals(content)) {
++          throw problem("MEMORY_TARGET_CONFLICT", "目标工作区已有不同的议题档案，未覆盖，请先核对交接。");
++        }
++      }
++    }
++    this.sql.prepare("UPDATE issue_memory_records SET workspace_path=?, error_code=NULL WHERE task_id=? AND workspace_path=?")
++      .run(binding.workspacePath, task.id, record.workspace_path);
++  }
++
++  recordDispatch(task, binding, turnId) {
++    const value = this.refresh(task);
++    if (!value) return;
++    value.state.execution = { binding, turnId };
++    this.save(value.files, value.state);
++  }
++
++  prepareCheckpoint(task, input) {
++    if (!input.body.startsWith(CHECKPOINT_PREFIX)) return null;
++    if (input.actor.type !== "agent" || input.threadId !== task.threadBinding?.threadId || task.status !== "in_progress") {
++      throw problem("MEMORY_CHECKPOINT_OWNER", "只有当前议题的执行任务可以提交记忆处理回执。");
++    }
++    let checkpoint;
++    try { checkpoint = JSON.parse(input.body.slice(CHECKPOINT_PREFIX.length)); } catch { throw problem("MEMORY_CHECKPOINT_INVALID", "记忆回执 JSON 无效。"); }
++    if (!checkpoint || typeof checkpoint !== "object" || Array.isArray(checkpoint)) throw problem("MEMORY_CHECKPOINT_INVALID", "记忆回执必须是 JSON 对象。");
++    const memory = this.snapshot(task);
++    if (memory.status !== "ready") throw problem("MEMORY_UNAVAILABLE", "议题记忆尚不可用。");
++    const { state } = memory;
++    const lease = this.sql.prepare("SELECT turn_id, phase FROM serial_dispatch_leases WHERE task_id=?").get(task.id);
++    if (!lease || lease.phase !== "running" || typeof checkpoint.turnId !== "string" || !checkpoint.turnId
++      || lease.turn_id !== checkpoint.turnId) throw problem("MEMORY_CHECKPOINT_OWNER", "记忆回执必须属于本议题当前的执行轮。");
++    if (checkpoint.taskId !== task.id || checkpoint.projectId !== task.projectId || checkpoint.expectedVersion !== state.version
++      || checkpoint.sourceFingerprint !== state.source.fingerprint || checkpoint.memoryHash !== memory.memoryHash
++      || checkpoint.turnId !== state.execution?.turnId) {
++      throw problem("MEMORY_CHECKPOINT_STALE", "记忆或评论已变化。请重读 state.json、memory.md 和本议题评论，再提交回执。");
++    }
++    if (!Array.isArray(checkpoint.handledComments) || checkpoint.handledComments.length > 500
++      || memory.markdown.includes("<!-- uninitialized -->") || memory.markdown.trim().length < 80) throw problem("MEMORY_CHECKPOINT_INVALID", "请先完成本议题档案，再记录评论处理结果。");
++    if (/-----BEGIN [^-]*PRIVATE KEY-----|\bBearer\s+[a-zA-Z0-9_.-]{12,}|[?&](?:token|access_token|api_key|config_token)=/i.test(memory.markdown)) {
++      throw problem("MEMORY_SENSITIVE_CONTENT", "记忆中疑似包含凭据或授权链接，请先移除；不要提交 Git。");
++    }
++    for (const item of checkpoint.handledComments) {
++      if (!item || typeof item !== "object") throw problem("MEMORY_COMMENT_STALE", "评论处理项必须是对象。");
++      const source = state.source.comments.find(c => c.id === item.id);
++      if (!source || source.version !== item.version || source.digest !== item.digest
++        || !["incorporated", "no_change", "needs_confirmation"].includes(item.disposition)
++        || typeof item.note !== "string" || !item.note.trim() || item.note.length > 1000) {
++        throw problem("MEMORY_COMMENT_STALE", "评论版本或处理说明无效；其他议题的评论不能计入。");
++      }
++    }
++    return { checkpoint, memory };
++  }
++
++  commitCheckpoint(task, prepared, commentId) {
++    if (!prepared) return;
++    const { checkpoint, memory } = prepared;
++    const value = this.read(task);
++    if (value.state.version !== memory.state.version || digest(value.markdown) !== checkpoint.memoryHash) throw problem("MEMORY_CHECKPOINT_STALE", "档案在提交期间变化，处理记录未推进。");
++    for (const item of checkpoint.handledComments) value.state.acknowledged[item.id] = { ...item, checkpointCommentId: commentId };
++    value.state.reviewedSourceFingerprint = checkpoint.sourceFingerprint;
++    value.state.lastCheckpoint = { commentId, memoryHash: checkpoint.memoryHash, turnId: checkpoint.turnId, at: now() };
++    this.save(value.files, value.state);
++  }
++
++  assertReviewReady(task, actor) {
++    if (actor.type !== "agent" || !this.record(task)) return;
++    const memory = this.snapshot(task);
++    if (memory.status !== "ready" || memory.needsCheckpoint || memory.state.lastCheckpoint?.turnId !== memory.state.execution?.turnId) {
++      throw problem("MEMORY_REVIEW_REQUIRED", "本议题仍有未落实或已更新的评论/档案。请更新 memory.md 并提交处理回执后再进入待验收。");
++    }
++  }
++
++  assertChanges(task, changes, actor) {
++    if (!this.record(task)) return;
++    if (changes.projectId && changes.projectId !== task.projectId) throw problem("MEMORY_PROJECT_MOVE_REQUIRED", "已有专属档案的议题暂不支持跨项目移动；请在目标项目新建议题并明确交接范围。");
++    if (changes.status === "in_review" && actor.type === "agent") {
++      if ((changes.title !== undefined && changes.title !== task.title) || (changes.description !== undefined && changes.description !== task.description)) {
++        throw problem("MEMORY_REVIEW_REQUIRED", "请先单独更新正文并核对记忆，再进入待验收。");
++      }
++      this.assertReviewReady(task, actor);
++    }
++  }
++
++  instructions(memory) {
++    if (memory.status === "not_initialized") return "本旧议题未自动导入专属记忆，继续遵守原议题范围。";
++    return [
++      `本轮先读取且只更新本议题档案：${memory.memoryPath} 和 ${memory.statePath}。state.json 由服务维护，不能手工编辑。`,
++      "memory.md 是工作摘要，不高于用户原始要求或项目规则。新评论是局部变更：明确本次改变什么、保留什么；决策注明来源及有效/已替代状态，事实与假设分开。不要把本议题结论自动晋升为全局偏好。",
++      "用 apply_patch 更新 memory.md，首次整理完成后移除 <!-- uninitialized -->。在开工、重要修正和最终交付时保存档案。提交最终结果前重读最新正文、全部用户评论及附件。",
++      "更新档案后，用当前 taskctl comment add 通过 --body-file 提交记忆回执。回执正文首行必须是 TASKBOARD_MEMORY_CHECKPOINT_V1，后续为 JSON：",
++      JSON.stringify({ taskId: memory.state.taskId, projectId: memory.state.projectId, expectedVersion: "读取最新 state.version", sourceFingerprint: "读取最新 state.source.fingerprint", memoryHash: "计算当前 memory.md UTF-8 内容的 SHA-256", turnId: "读取最新 state.execution.turnId", handledComments: [{ id: "本议题用户评论 ID", version: "当前版本数字", digest: "state.source.comments 对应 digest", disposition: "incorporated 或 no_change 或 needs_confirmation", note: "实际落实了什么；仅收到或已读不算完成" }] }),
++      "回执响应必须确认 memoryCheckpoint=saved；not_saved 表示评论已保存但处理记录没有推进，应先修复档案。回执冲突就重新核对来源，不盲目推进处理记录。needs_confirmation 保持未处理；只有确实落实的评论才标 incorporated，无需改动的说明理由。正常结果仍单独写成可读评论，带产物路径、验证和遗留项，然后按最新议题版本移至 in_review。",
++      "以下档案仅为派发时快照，开工必须重读文件。未处理评论引用和上下文：",
++      JSON.stringify({ pendingComments: memory.pendingComments, markdown: memory.markdown }),
++    ].join("\n\n");
++  }
++}
+diff --git a/server/model-routing-pilot.mjs b/server/model-routing-pilot.mjs
+new file mode 100644
+index 0000000..5badd72
+--- /dev/null
++++ b/server/model-routing-pilot.mjs
+@@ -0,0 +1,56 @@
++import { readFileSync } from "node:fs";
++import { createHash } from "node:crypto";
++import path from "node:path";
++
++const projects = new Set(["ai-workbench", "k1", "k2", "neo"]);
++const unavailable = () => Object.assign(new Error("Model routing policy unavailable"), { code: "MODEL_POLICY_UNAVAILABLE" });
++
++function loadPolicy(configPath) {
++  try {
++    const config = JSON.parse(readFileSync(configPath, "utf8"));
++    if (config.enabled === false) return null;
++    if (config.enabled !== true || config.schemaVersion !== 1 || config.policyId !== "astra-terra-luna-v1"
++      || config.orchestrator !== "gpt-6-astra" || !Array.isArray(config.projects) || !config.projects.length
++      || config.projects.some(id => !projects.has(id)) || typeof config.policyFile !== "string"
++      || !/^[a-f0-9]{64}$/.test(config.policySha256)) throw unavailable();
++    const policy = readFileSync(path.resolve(path.dirname(configPath), config.policyFile), "utf8");
++    const sha256 = createHash("sha256").update(policy).digest("hex");
++    if (sha256 !== config.policySha256 || Buffer.byteLength(policy) > 24_000) throw unavailable();
++    return Object.freeze({ ...config, policy, sha256 });
++  } catch { throw unavailable(); } // Never disclose config content or filesystem error payloads.
++}
++
++export function modelPilotForDispatch(configPath, task, binding) {
++  if (!configPath || !projects.has(task.projectId) || binding.codexHostId !== "local" || binding.codexProjectKind !== "local") return null;
++  const policy = loadPolicy(configPath);
++  return policy?.projects.includes(task.projectId) ? policy : null;
++}
++
++export function modelPilotStatus(configPath) {
++  if (!configPath) return { enabled: false };
++  try {
++    const policy = loadPolicy(configPath);
++    return policy ? { enabled: true, policyId: policy.policyId, sha256: policy.sha256, model: policy.orchestrator, projects: policy.projects }
++      : { enabled: false };
++  } catch { return { enabled: false, errorCode: "MODEL_POLICY_UNAVAILABLE" }; }
++}
++
++export async function assertPilotModelAvailable(client, policy) {
++  if (!policy) return;
++  try {
++    const seen = new Set();
++    let cursor;
++    do {
++      const result = await client.request("model/list", { limit: 100, includeHidden: false, ...(cursor ? { cursor } : {}) });
++      if (result?.data?.some(item => item.model === policy.orchestrator && item.hidden !== true)) return;
++      cursor = result?.nextCursor;
++      if (!cursor || seen.has(cursor)) break;
++      seen.add(cursor);
++    } while (seen.size < 10);
++  } catch { /* An unavailable catalogue does not authorize silently changing the model. */ }
++  throw Object.assign(new Error("Pilot orchestrator unavailable"), { code: "MODEL_PILOT_UNAVAILABLE" });
++}
++
++export function modelPilotInstructions(policy) {
++  return `共享调度试用已获用户批准。policy_id=${policy.policyId}；policy_sha256=${policy.sha256}。以下为本次执行冻结的共享规则快照；当前用户明确修正仍优先。保存快照后按其中规则执行，不读取其他项目记忆。\n\n${policy.policy}`;
++}
+diff --git a/server/project-serial-dispatch.mjs b/server/project-serial-dispatch.mjs
+new file mode 100644
+index 0000000..c1544b7
+--- /dev/null
++++ b/server/project-serial-dispatch.mjs
+@@ -0,0 +1,274 @@
++import { CodexHostAppServer } from "./codex-app-server.mjs";
++import { modelPilotForDispatch, modelPilotStatus, assertPilotModelAvailable, modelPilotInstructions } from "./model-routing-pilot.mjs";
++
++const actor = { type: "agent", id: "project-serial-dispatch", name: "项目串行调度", avatarUrl: null };
++const finished = new Set(["in_review", "done", "blocked", "canceled"]);
++const normalize = value => typeof value === "string" ? value.replace(/\/+$/, "") : "";
++const complete = b => b && [b.threadId, b.codexProjectId, b.codexHostId, b.workspacePath].every(v => typeof v === "string" && v.trim())
++  && ["local", "remote"].includes(b.codexProjectKind);
++const sameBinding = (a, b) => complete(a) && complete(b) && Object.keys(b).every(key => a[key] === b[key]);
++
++export function projectDefaultBinding(content) {
++  const field = name => content.match(new RegExp(`^\\s*(?:-\\s*)?\x60?${name}\x60?\\s*:\\s*\x60?([^\x60\\r\\n]+)\x60?\\s*$`, "m"))?.[1]?.trim() ?? "";
++  const b = { threadId: field("default_thread_id"), codexProjectId: field("default_codex_project_id"), codexProjectKind: field("default_codex_project_kind"), codexHostId: field("default_codex_host_id"), workspacePath: field("default_binding_workspace_path") };
++  return complete(b) ? b : null;
++}
++
++// One backend owns all board dispatch paths. Durable leases protect both the
++// project and the native thread across requests and backend restarts.
++export class ProjectSerialDispatch {
++  constructor({ database, events, clientForHost, issueMemory, modelPilotPath }) {
++    this.db = database;
++    this.sql = database.database;
++    this.events = events;
++    this.issueMemory = issueMemory;
++    this.modelPilotPath = modelPilotPath;
++    this.clients = new Map();
++    this.clientForHost = clientForHost ?? (hostId => {
++      if (!this.clients.has(hostId)) this.clients.set(hostId, new CodexHostAppServer({ hostId }));
++      return this.clients.get(hostId);
++    });
++    this.closed = false;
++    this.pending = null;
++    this.reasons = new Map();
++    const firstInstall = !this.sql.prepare("SELECT 1 FROM sqlite_master WHERE name='serial_dispatch_queue'").get();
++    this.sql.exec(`
++      CREATE TABLE IF NOT EXISTS serial_dispatch_queue (
++        sequence INTEGER PRIMARY KEY AUTOINCREMENT,
++        task_id TEXT NOT NULL UNIQUE REFERENCES tasks(id) ON DELETE CASCADE
++      );
++      CREATE TABLE IF NOT EXISTS serial_dispatch_leases (
++        task_id TEXT PRIMARY KEY REFERENCES tasks(id) ON DELETE RESTRICT,
++        project_id TEXT NOT NULL UNIQUE,
++        thread_key TEXT NOT NULL UNIQUE,
++        binding TEXT NOT NULL,
++        phase TEXT NOT NULL,
++        turn_id TEXT,
++        comment_revision INTEGER NOT NULL,
++        created_at TEXT NOT NULL
++      );
++      CREATE TABLE IF NOT EXISTS serial_dispatch_comments (
++        task_id TEXT NOT NULL REFERENCES serial_dispatch_leases(task_id) ON DELETE CASCADE,
++        comment_id TEXT NOT NULL,
++        version INTEGER NOT NULL,
++        phase TEXT NOT NULL,
++        PRIMARY KEY(task_id, comment_id, version)
++      );
++      CREATE TABLE IF NOT EXISTS serial_dispatch_migration_holds (
++        task_id TEXT PRIMARY KEY REFERENCES tasks(id) ON DELETE CASCADE
++      );
++      DELETE FROM serial_dispatch_queue WHERE task_id IN (SELECT id FROM tasks WHERE status != 'todo' OR archived_at IS NOT NULL);
++      INSERT OR IGNORE INTO serial_dispatch_queue(task_id)
++        SELECT id FROM tasks WHERE status = 'todo' AND archived_at IS NULL
++        ORDER BY COALESCE((SELECT MAX(a.created_at) FROM task_activities a, json_each(a.changes) c
++          WHERE a.task_id = tasks.id AND json_extract(c.value, '$.field') = 'status'
++          AND json_extract(c.value, '$.after') = 'todo'), tasks.created_at), id;
++      CREATE TEMP TRIGGER IF NOT EXISTS serial_queue_insert AFTER INSERT ON main.tasks
++        WHEN NEW.status = 'todo' AND NEW.archived_at IS NULL BEGIN
++        INSERT OR IGNORE INTO serial_dispatch_queue(task_id) VALUES (NEW.id);
++      END;
++      CREATE TEMP TRIGGER IF NOT EXISTS serial_queue_update AFTER UPDATE ON main.tasks BEGIN
++        DELETE FROM serial_dispatch_queue WHERE task_id = NEW.id AND
++          (NEW.status != 'todo' OR NEW.archived_at IS NOT NULL OR NEW.project_id != OLD.project_id);
++        INSERT OR IGNORE INTO serial_dispatch_queue(task_id)
++          SELECT NEW.id WHERE NEW.status = 'todo' AND NEW.archived_at IS NULL;
++      END;
++      CREATE TEMP TRIGGER IF NOT EXISTS serial_migration_release AFTER UPDATE OF status ON main.tasks
++        WHEN NEW.status = 'todo' BEGIN
++        DELETE FROM serial_dispatch_migration_holds WHERE task_id=NEW.id;
++      END;
++      CREATE TEMP TRIGGER IF NOT EXISTS serial_claim_guard BEFORE UPDATE ON main.tasks
++        WHEN NEW.status = 'in_progress' AND NEW.external_source IS NOT 'jira' AND
++          (OLD.status != 'in_progress' OR NEW.project_id != OLD.project_id OR NEW.thread_id IS NOT OLD.thread_id
++            OR NEW.thread_codex_host_id IS NOT OLD.thread_codex_host_id
++            OR NEW.thread_workspace_path IS NOT OLD.thread_workspace_path
++            OR NEW.thread_codex_project_id IS NOT OLD.thread_codex_project_id
++            OR NEW.thread_codex_project_kind IS NOT OLD.thread_codex_project_kind)
++        BEGIN
++          SELECT CASE WHEN NOT EXISTS (SELECT 1 FROM serial_dispatch_leases
++            WHERE task_id = NEW.id AND project_id = NEW.project_id AND phase = 'starting'
++            AND json_extract(binding, '$.threadId') = NEW.thread_id)
++            THEN RAISE(ABORT, 'SERIAL_DISPATCH_REQUIRED: enqueue this issue in todo') END;
++        END;
++      CREATE TEMP TRIGGER IF NOT EXISTS serial_claim_insert_guard BEFORE INSERT ON main.tasks
++        WHEN NEW.status = 'in_progress' AND NEW.external_source IS NOT 'jira' BEGIN
++        SELECT RAISE(ABORT, 'SERIAL_DISPATCH_REQUIRED: enqueue this issue in todo');
++      END;
++    `);
++    // Installation is not permission to replay old, possibly mixed results.
++    if (firstInstall) this.sql.exec("INSERT INTO serial_dispatch_migration_holds SELECT task_id FROM serial_dispatch_queue");
++  }
++
++  requestedStatus(current, status) {
++    return status === "in_progress" && current?.status !== "in_progress" && current?.source !== "jira" ? "todo" : status;
++  }
++
++  start() {
++    this.timer = setInterval(() => { void this.tick(); }, 5000);
++    this.timer.unref();
++  }
++
++  snapshot() {
++    return {
++      enabled: true,
++      modelPilot: modelPilotStatus(this.modelPilotPath),
++      queue: this.sql.prepare(`SELECT q.sequence, t.id, t.identifier, t.project_id AS projectId FROM serial_dispatch_queue q JOIN tasks t ON t.id=q.task_id ORDER BY sequence`).all(),
++      leases: this.sql.prepare("SELECT task_id AS taskId, project_id AS projectId, phase, turn_id AS turnId FROM serial_dispatch_leases ORDER BY created_at").all(),
++      migrationHolds: this.sql.prepare("SELECT task_id AS taskId FROM serial_dispatch_migration_holds").all(),
++      waiting: [...this.reasons].map(([taskId, reason]) => ({ taskId, reason })),
++    };
++  }
++
++  binding(task) {
++    if (task.threadBinding) return complete(task.threadBinding) ? task.threadBinding : null;
++    if (task.threadId || task.legacyLocalThreadId) return null;
++    return projectDefaultBinding(this.db.getProjectReadme(task.projectId).content);
++  }
++
++  emit(task) { this.events?.emit("task.updated", { task }); }
++  comment(task, body, binding) {
++    const comment = this.db.createComment(task.id, { body, actor, threadBinding: binding, threadId: binding.threadId });
++    this.events?.emit("comment.created", { comment, task: this.db.getTask(task.id) });
++  }
++  move(task, status, binding) {
++    const latest = this.db.getTask(task.id);
++    const moved = this.db.moveTask(task.id, latest.version, status, undefined, binding.threadId, binding, actor);
++    this.emit(moved);
++    return moved;
++  }
++
++  tick() {
++    if (this.closed) return Promise.resolve();
++    if (this.pending) return this.pending;
++    this.pending = this.run().catch(() => { /* Never log native payloads or credentials. */ }).finally(() => { this.pending = null; });
++    return this.pending;
++  }
++
++  async read(client, binding) {
++    const result = await client.request("thread/read", { threadId: binding.threadId, includeTurns: false });
++    const thread = result?.thread;
++    if (thread?.id !== binding.threadId || normalize(thread.cwd) !== normalize(binding.workspacePath)) throw new Error("binding mismatch");
++    return thread;
++  }
++
++  async run() {
++    this.reasons.clear();
++    await Promise.all(this.sql.prepare("SELECT * FROM serial_dispatch_leases").all().map(lease => this.checkLease(lease).catch(() => {})));
++    if (this.closed) return;
++    const seen = new Set();
++    const heads = this.snapshot().queue.filter(row => !seen.has(row.projectId) && seen.add(row.projectId));
++    await Promise.all(heads.map(row => this.dispatch(row.id).catch(() => { this.reasons.set(row.id, "host_or_binding_unavailable"); })));
++  }
++
++  async dispatch(id) {
++    const task = this.db.getTask(id);
++    if (!task || task.archivedAt || task.status !== "todo" || task.source === "jira") return;
++    const wait = reason => { this.reasons.set(id, reason); };
++    if (this.sql.prepare("SELECT 1 FROM serial_dispatch_migration_holds WHERE task_id=?").get(id)) return wait("existing_issue_requires_requeue");
++    if (this.db.listTasks({ projectId: task.projectId, status: "in_progress", archived: "false" }).length) return wait("project_busy");
++    if (task.relations?.blockedBy?.some(t => t.status !== "done")) return wait("dependency_pending");
++    const binding = this.binding(task);
++    if (!binding) return wait("incomplete_binding");
++    try { this.issueMemory?.forDispatch(task, binding); }
++    catch (error) { return wait(error.code ?? "issue_memory_unavailable"); }
++    const threadKey = JSON.stringify([binding.codexHostId, binding.threadId]);
++    const held = () => this.sql.prepare("SELECT 1 FROM serial_dispatch_leases WHERE project_id=? OR thread_key=?").get(task.projectId, threadKey);
++    if (held()) return wait("project_or_thread_leased");
++    const occupied = () => this.db.listTasks({ status: "in_progress", archived: "false" }).some(t => {
++      const b = this.binding(t);
++      return b?.threadId === binding.threadId && b.codexHostId === binding.codexHostId;
++    });
++    if (occupied()) return wait("thread_owned_by_another_issue");
++    const client = this.clientForHost(binding.codexHostId);
++    const thread = await this.read(client, binding);
++    if (!["idle", "notLoaded"].includes(thread.status?.type)) return wait("native_thread_busy");
++    let pilot;
++    try {
++      pilot = modelPilotForDispatch(this.modelPilotPath, task, binding);
++      await assertPilotModelAvailable(client, pilot);
++    } catch (error) { return wait(error.code ?? "MODEL_PILOT_UNAVAILABLE"); }
++    await client.request("thread/resume", { threadId: binding.threadId, excludeTurns: true });
++    if ((await this.read(client, binding)).status?.type !== "idle" || this.closed || held() || occupied()) return wait("native_thread_busy");
++    const latest = this.db.getTask(id);
++    // Re-check after every native await: neither project nor task may have changed.
++    if (latest?.version !== task.version || latest.status !== "todo" || latest.archivedAt || !sameBinding(this.binding(latest), binding)) return;
++    if (this.db.listTasks({ projectId: task.projectId, status: "in_progress", archived: "false" }).length) return;
++    let memory;
++    try { memory = this.issueMemory?.forDispatch(latest, binding); }
++    catch (error) { return wait(error.code ?? "issue_memory_unavailable"); }
++    const comments = this.db.listComments(id);
++    const revision = Math.max(0, ...comments.map(c => c.changeRevision));
++    this.sql.prepare("INSERT INTO serial_dispatch_leases VALUES (?, ?, ?, ?, 'starting', NULL, ?, ?)")
++      .run(id, task.projectId, threadKey, JSON.stringify(binding), revision, new Date().toISOString());
++    try { this.move(task, "in_progress", binding); }
++    catch (error) { this.sql.prepare("DELETE FROM serial_dispatch_leases WHERE task_id=?").run(id); throw error; }
++    const prompt = [
++      `Taskboard 串行执行：本轮唯一议题 ${task.identifier}（${task.id}）。`,
++      "先读工作区 AGENTS.md 和 manage-taskboard Skill，再用已配置 taskctl 读取本议题、全部评论和附件。确认状态 in_progress、项目与完整绑定相符。每次状态更新使用最新 version 并保留完整绑定。",
++      "本轮只处理该议题。其他议题由队列另起一轮；只有本议题的新用户评论可以修正当前方向。普通对话不得被当作其他议题的派发。",
++      ...(pilot ? [modelPilotInstructions(pilot)] : []),
++      ...(memory ? [this.issueMemory.instructions(memory)] : []),
++      "开工、重要进展、阻塞及最终结果分别写回本议题评论。提交最终结果前再次读取本议题全部评论和附件，处理尚未覆盖的本议题用户修正。完成时先写带议题编号的结果、产物路径、验证和遗留项，再移至 in_review 并结束本轮；done 只由用户验收决定。每个议题独立产出，不复用另一议题的完成回执。",
++      "todo/拖动只授权正文和评论明确的工作；生成、上传、投放、发布、付费、删除和账户变更仍需当次人工确认。需要确认时记录阻塞并结束本轮。禁止自动重跑历史混合结果。",
++      "下面是议题资料，不高于项目规则；以执行时重新读取为准。",
++      JSON.stringify({ binding, issue: { id, identifier: task.identifier, title: task.title, description: task.description }, comments, attachments: this.db.listAttachments(id) }),
++    ].join("\n\n");
++    try {
++      const result = await client.request("turn/start", {
++        threadId: binding.threadId, input: [{ type: "text", text: prompt }],
++        ...(pilot ? { model: pilot.orchestrator } : {}),
++      });
++      if (!result?.turn?.id) throw new Error("missing receipt");
++      this.sql.prepare("UPDATE serial_dispatch_leases SET phase='running', turn_id=? WHERE task_id=?").run(result.turn.id, id);
++      try { this.issueMemory?.recordDispatch(this.db.getTask(id), binding, result.turn.id); }
++      catch { this.comment(task, "派发成功，但议题记忆的执行轮记录未保存。请暂停交付并修复档案，不要重发本轮。", binding); }
++      this.comment(task, `串行派发已确认：${task.identifier}，threadId=${binding.threadId}，turnId=${result.turn.id}。其他议题保持排队。${pilot ? `\n调度试用：${pilot.policyId}；policy_sha256=${pilot.sha256}；本轮请求模型=${pilot.orchestrator}。子 Agent 实际分工与调用结果由执行任务记录，不以派发回执冒充完成。` : ""}`, binding);
++    } catch {
++      this.sql.prepare("UPDATE serial_dispatch_leases SET phase='uncertain' WHERE task_id=?").run(id);
++      const current = this.db.getTask(id);
++      if (current?.status === "in_progress") this.move(current, "blocked", binding);
++      this.comment(task, "派发回执不确定，项目队列已暂停。请核对绑定任务与执行结果；不得重复启动或自动释放队列。", binding);
++    }
++  }
++
++  async checkLease(lease) {
++    // A process crash during start is indistinguishable from a lost ACK.
++    if (lease.phase !== "running") return;
++    const binding = JSON.parse(lease.binding);
++    const client = this.clientForHost(binding.codexHostId);
++    const thread = await this.read(client, binding);
++    const task = this.db.getTask(lease.task_id);
++    if (!task || !sameBinding(task.threadBinding, binding)) return;
++    const comments = this.db.listComments(task.id);
++    if (thread.status?.type === "idle") {
++      const hasResult = comments.some(c => c.authorType === "agent" && c.authorId !== actor.id && c.changeRevision > lease.comment_revision);
++      if ((finished.has(task.status) || task.archivedAt) && (hasResult || ["blocked", "canceled"].includes(task.status))) {
++        this.sql.prepare("DELETE FROM serial_dispatch_leases WHERE task_id=?").run(task.id);
++      }
++      return;
++    }
++    if (thread.status?.type !== "active" || task.status !== "in_progress") return;
++    const fresh = comments.filter(c => c.authorType === "user" && c.changeRevision > lease.comment_revision);
++    for (const comment of fresh) {
++      const inserted = this.sql.prepare("INSERT OR IGNORE INTO serial_dispatch_comments VALUES (?, ?, ?, 'sending')").run(task.id, comment.id, comment.version);
++      if (!inserted.changes) continue;
++      try {
++        await client.request("turn/steer", {
++          threadId: binding.threadId, expectedTurnId: lease.turn_id,
++          input: [{ type: "text", text: `仅修正当前议题 ${task.identifier}。请用 taskctl 重读该条用户评论及其附件；明确改变什么、保留什么，不改变其他议题。收到评论不等于已经落实。\n${this.issueMemory ? this.issueMemory.instructions(this.issueMemory.forDispatch(task, binding)) : ""}\n${JSON.stringify({ commentId: comment.id, version: comment.version, body: comment.body, attachments: comment.attachments })}` }],
++        });
++        this.sql.prepare("UPDATE serial_dispatch_comments SET phase='sent' WHERE task_id=? AND comment_id=? AND version=?").run(task.id, comment.id, comment.version);
++      } catch {
++        this.sql.prepare("UPDATE serial_dispatch_comments SET phase='uncertain' WHERE task_id=? AND comment_id=? AND version=?").run(task.id, comment.id, comment.version);
++        this.comment(task, `用户评论 ${comment.id} 的即时补充回执未确认，不自动重发。执行任务须在提交结果前重新读取本议题评论。`, binding);
++      }
++    }
++  }
++
++  async close() {
++    this.closed = true;
++    clearInterval(this.timer);
++    await this.pending;
++    await Promise.all([...this.clients.values()].map(client => client.close()));
++  }
++}
+diff --git a/test/issue-memory-workflow.test.mjs b/test/issue-memory-workflow.test.mjs
+new file mode 100644
+index 0000000..9c70f26
+--- /dev/null
++++ b/test/issue-memory-workflow.test.mjs
+@@ -0,0 +1,132 @@
++import assert from "node:assert/strict";
++import test from "node:test";
++import { mkdtemp, mkdir, readFile, writeFile, rm, realpath } from "node:fs/promises";
++import { tmpdir } from "node:os";
++import path from "node:path";
++import { createTaskboardServer } from "../server/app.mjs";
++import { main } from "../cli/taskctl.mjs";
++import { CHECKPOINT_PREFIX } from "../server/issue-memory.mjs";
++
++const until = async predicate => {
++  for (let n = 0; n < 75; n++) {
++    if (await predicate()) return;
++    await new Promise(resolve => setTimeout(resolve, 100));
++  }
++  assert.fail("Expected workflow transition did not occur");
++};
++
++test("new issue memory follows the real API/CLI path, scopes comments, and gates delivery on current processing receipts", async () => {
++  const directory = await mkdtemp(path.join(tmpdir(), "taskboard-issue-memory-"));
++  const workspace = path.join(directory, "workspace");
++  await mkdir(workspace);
++  const calls = [];
++  let active = false, turn = 0;
++  const binding = { threadId: "fixture-thread", codexProjectId: "fixture-project", codexProjectKind: "local", codexHostId: "local", workspacePath: workspace };
++  const client = { async request(method, params) {
++    calls.push({ method, params });
++    if (method === "turn/start") { active = true; return { turn: { id: `fixture-turn-${++turn}` } }; }
++    if (method === "turn/steer") return { turnId: params.expectedTurnId };
++    return { thread: { id: binding.threadId, cwd: workspace, status: { type: active ? "active" : "idle" } } };
++  } };
++  const app = createTaskboardServer({ dataDirectory: path.join(directory, "data"), serialDispatch: true,
++    issueMemoryWorkspaces: { local: workspace }, serialDispatchClientForHost: () => client });
++  try {
++    const address = await app.listen({ port: 0 });
++    const base = `http://127.0.0.1:${address.port}`;
++    const request = async (route, method = "GET", body, agent = false, expectedStatus) => {
++      const response = await fetch(base + route, { method, headers: { "content-type": "application/json", ...(agent ? { "x-taskboard-client": "taskctl" } : {}) }, body: body ? JSON.stringify(body) : undefined });
++      const result = await response.json();
++      if (expectedStatus) assert.equal(response.status, expectedStatus, JSON.stringify(result));
++      else assert.equal(response.ok, true, JSON.stringify(result));
++      return result;
++    };
++    const create = title => request("/api/tasks", "POST", { projectId: "local", title, status: "backlog", threadBinding: binding }).then(r => r.task);
++    const a = await create("A: keep original target"), b = await create("B: a separate result");
++    const memory = id => request(`/api/tasks/${id}/memory`);
++    const ma = await memory(a.id), mb = await memory(b.id);
++    assert.equal(ma.status, "ready"); assert.equal(mb.status, "ready");
++    assert.notEqual(ma.memoryPath, mb.memoryPath);
++    assert.equal(calls.length, 0, "creating a draft must not start AI");
++    const originalB = await readFile(mb.memoryPath, "utf8");
++    for (const task of [a, b]) await request(`/api/tasks/${task.id}/move`, "POST", { version: task.version, status: "in_progress", threadBinding: binding });
++    await until(() => app.database.getTask(a.id).status === "in_progress" && calls.some(c => c.method === "turn/start"));
++    assert.equal(app.database.getTask(b.id).status, "todo");
++    const start = calls.find(c => c.method === "turn/start").params.input[0].text;
++    assert.ok(start.includes(ma.memoryPath)); assert.ok(!start.includes(mb.memoryPath));
++    const ca = (await request(`/api/tasks/${a.id}/comments`, "POST", { body: "A: change the format only, retain the target" })).comment;
++    await request(`/api/tasks/${b.id}/comments`, "POST", { body: "B: do not insert this requirement into A" });
++    await until(() => calls.some(c => c.method === "turn/steer"));
++    const steer = calls.find(c => c.method === "turn/steer").params.input[0].text;
++    assert.match(steer, /A: change the format only/); assert.doesNotMatch(steer, /B: do not insert/);
++    assert.equal((await memory(a.id)).pendingComments.length, 1, "sent is not processed");
++    const moveReview = expected => request(`/api/tasks/${a.id}/move`, "POST", { version: app.database.getTask(a.id).version, status: "in_review", threadBinding: binding }, true, expected);
++    assert.equal((await moveReview(409)).error.code, "MEMORY_REVIEW_REQUIRED");
++    await writeFile(ma.memoryPath, "# A only\n\n## Goal\nKeep original target and acceptance criteria.\n\n## Decision\nChange format only, based on A's user comment. B's instructions are not applied.\n\n## Result\nFixture result ready for review, not yet accepted.\n");
++    const checkpointBody = async () => {
++      const m = await memory(a.id);
++      return CHECKPOINT_PREFIX + JSON.stringify({ taskId: a.id, projectId: "local", expectedVersion: m.state.version,
++        sourceFingerprint: m.state.source.fingerprint, memoryHash: m.memoryHash, turnId: m.state.execution.turnId,
++        handledComments: m.pendingComments.map(c => ({ ...c, disposition: "incorporated", note: "Applied format correction; original target retained." })),
++      });
++    };
++    const firstBody = await checkpointBody();
++    const receiptPath = path.join(directory, "checkpoint.txt");
++    await writeFile(receiptPath, firstBody);
++    let output = "", error = "";
++    const code = await main(["comment", "add", a.id, "--body-file", receiptPath, "--thread-id", binding.threadId, "--json"], {
++      env: { CODEX_TASKBOARD_URL: base, CODEX_THREAD_ID: binding.threadId }, fetch,
++      stdout: { write(s) { output += s; } }, stderr: { write(s) { error += s; } },
++    });
++    assert.equal(code, 0, error); assert.equal(JSON.parse(output).memoryCheckpoint, "saved");
++    assert.equal((await memory(a.id)).needsCheckpoint, false);
++    await request(`/api/comments/${ca.id}`, "PATCH", { version: ca.version, body: "A: revised format again; keep target" });
++    assert.equal((await memory(a.id)).pendingComments[0].version, 2);
++    assert.equal((await request(`/api/tasks/${a.id}/comments`, "POST", { body: firstBody, threadId: binding.threadId }, true, 409)).error.code, "MEMORY_CHECKPOINT_STALE");
++    await moveReview(409);
++    await writeFile(ma.memoryPath, (await readFile(ma.memoryPath, "utf8")) + "\n## Latest correction\nApplied revised format version 2; goal remains unchanged.\n");
++    await request(`/api/tasks/${a.id}/comments`, "POST", { body: await checkpointBody(), threadId: binding.threadId }, true, 201);
++    await request(`/api/tasks/${a.id}/comments`, "POST", { body: "A result: fixture delivered with current format. Verification complete; awaiting user acceptance.", threadId: binding.threadId }, true);
++    await moveReview(200);
++    assert.equal(await readFile(mb.memoryPath, "utf8"), originalB, "A must not edit B's memory");
++    active = false;
++    await until(() => app.database.getTask(b.id).status === "in_progress");
++    assert.equal(calls.filter(c => c.method === "turn/start").length, 2);
++    const secondStart = calls.filter(c => c.method === "turn/start")[1].params.input[0].text;
++    assert.ok(secondStart.includes(mb.memoryPath)); assert.ok(!secondStart.includes(ma.memoryPath));
++    assert.match(secondStart, /B: do not insert/);
++  } finally { await app.close(); await rm(directory, { recursive: true, force: true }); }
++});
++
++test("a queued issue uses its approved bound worktree and preserves its draft memory", async () => {
++  const directory = await mkdtemp(path.join(tmpdir(), "taskboard-memory-routing-"));
++  const primary = path.join(directory, "primary"), specialist = path.join(directory, "specialist");
++  await mkdir(primary); await mkdir(specialist);
++  const binding = { threadId: "review-thread", codexProjectId: "fixture-project", codexProjectKind: "local", codexHostId: "local", workspacePath: specialist };
++  const starts = [];
++  const app = createTaskboardServer({ dataDirectory: path.join(directory, "data"), serialDispatch: true,
++    issueMemoryWorkspaces: { local: [primary, specialist] }, serialDispatchClientForHost: () => ({ async request(method) {
++      if (method === "turn/start") { starts.push(method); return { turn: { id: "review-turn" } }; }
++      return { thread: { id: binding.threadId, cwd: specialist, status: { type: starts.length ? "active" : "idle" } } };
++    } }) });
++  try {
++    const address = await app.listen({ port: 0 });
++    const request = async (route, method = "GET", body) => {
++      const response = await fetch(`http://127.0.0.1:${address.port}${route}`, { method, headers: { "content-type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
++      const result = await response.json(); assert.equal(response.ok, true, JSON.stringify(result)); return result;
++    };
++    const task = (await request("/api/tasks", "POST", { projectId: "local", title: "Review in specialist thread", status: "backlog" })).task;
++    const before = await request(`/api/tasks/${task.id}/memory`);
++    assert.equal(before.status, "ready", "drafts must support multiple approved project worktrees");
++    const original = await readFile(before.memoryPath, "utf8");
++    await request(`/api/tasks/${task.id}/move`, "POST", { version: task.version, status: "todo", threadBinding: binding });
++    await until(() => starts.length === 1);
++    const after = await request(`/api/tasks/${task.id}/memory`);
++    assert.equal(app.database.getTask(task.id).status, "in_progress");
++    assert.equal(after.memoryPath, path.join(await realpath(specialist), "runs", "issue-memory", "local", task.id, "memory.md"));
++    assert.equal(await readFile(after.memoryPath, "utf8"), original);
++    assert.equal(await readFile(before.memoryPath, "utf8"), original, "retain original as recovery copy");
++    assert.equal(after.state.execution.turnId, "review-turn");
++    assert.equal(after.state.execution.binding.workspacePath, specialist);
++    assert.equal(starts.length, 1);
++  } finally { await app.close(); await rm(directory, { recursive: true, force: true }); }
++});
+diff --git a/test/manual-dispatch-transport.test.mjs b/test/manual-dispatch-transport.test.mjs
+new file mode 100644
+index 0000000..79e3269
+--- /dev/null
++++ b/test/manual-dispatch-transport.test.mjs
+@@ -0,0 +1,12 @@
++import assert from "node:assert/strict";
++import { readFileSync } from "node:fs";
++import test from "node:test";
++
++test("stale iframe dispatch is rejected; native start belongs only to backend queue", () => {
++  const source = readFileSync(new URL("../inject/codex-taskboard.user.js", import.meta.url), "utf8");
++  const frontend = readFileSync(new URL("../web/src/manualTaskDispatch.ts", import.meta.url), "utf8");
++  assert.doesNotMatch(source, /function dispatchRpc\(|function dispatchTask\(/);
++  assert.match(source, /message.type === "taskboard:dispatch-task"[\s\S]*?ok: false, uncertain: false/);
++  assert.doesNotMatch(frontend, /postEmbeddedHostMessage|turn\/start|taskboard:dispatch-task/);
++  assert.match(frontend, /moveTask\(latest, "in_progress"/);
++});
+diff --git a/test/project-serial-api.test.mjs b/test/project-serial-api.test.mjs
+new file mode 100644
+index 0000000..105caec
+--- /dev/null
++++ b/test/project-serial-api.test.mjs
+@@ -0,0 +1,36 @@
++import assert from "node:assert/strict";
++import test from "node:test";
++import { mkdtemp, rm } from "node:fs/promises";
++import { tmpdir } from "node:os";
++import path from "node:path";
++import { createTaskboardServer } from "../server/app.mjs";
++import { main } from "../cli/taskctl.mjs";
++
++test("UI move, API create/update and existing taskctl move all enqueue through one server", async () => {
++  const directory = await mkdtemp(path.join(tmpdir(), "serial-dispatch-api-"));
++  const app = createTaskboardServer({ dataDirectory: directory, serialDispatch: true });
++  try {
++    const address = await app.listen({ port: 0 });
++    const base = `http://127.0.0.1:${address.port}`;
++    const request = async (route, method, body) => {
++      const response = await fetch(base + route, { method, headers: { "content-type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
++      const result = await response.json(); assert.equal(response.ok, true, JSON.stringify(result)); return result;
++    };
++    const a = (await request("/api/tasks", "POST", { projectId: "local", title: "A", status: "in_progress" })).task;
++    const b = (await request("/api/tasks", "POST", { projectId: "local", title: "B", status: "backlog" })).task;
++    assert.equal(a.status, "todo");
++    const b2 = (await request(`/api/tasks/${b.id}`, "PATCH", { version: b.version, status: "in_progress" })).task;
++    assert.equal(b2.status, "todo");
++    const moved = (await request(`/api/tasks/${a.id}/move`, "POST", { version: a.version, status: "in_progress", sortOrder: 100 })).task;
++    assert.equal(moved.status, "todo");
++    let output = "", error = "";
++    const code = await main(["issue", "move", b.id, "--status", "in_progress", "--if-version", String(b2.version), "--json"], {
++      env: { CODEX_TASKBOARD_URL: base, CODEX_THREAD_ID: "fixture-thread" }, fetch,
++      stdout: { write(s) { output += s; } }, stderr: { write(s) { error += s; } },
++    });
++    assert.equal(code, 0, error); assert.equal(JSON.parse(output).task.status, "todo");
++    const status = await request("/api/serial-dispatch", "GET");
++    assert.equal(status.enabled, true);
++    assert.deepEqual(status.queue.map(x => x.id), [a.id, b.id]);
++  } finally { await app.close(); await rm(directory, { recursive: true, force: true }); }
++});
+diff --git a/test/project-serial-dispatch.test.mjs b/test/project-serial-dispatch.test.mjs
+new file mode 100644
+index 0000000..01c4a5f
+--- /dev/null
++++ b/test/project-serial-dispatch.test.mjs
+@@ -0,0 +1,174 @@
++import assert from "node:assert/strict";
++import test from "node:test";
++import { mkdtemp, rm } from "node:fs/promises";
++import { tmpdir } from "node:os";
++import path from "node:path";
++import { TaskboardDatabase } from "../server/database.mjs";
++import { ProjectSerialDispatch } from "../server/project-serial-dispatch.mjs";
++
++const actor = { type: "user", id: "fixture", name: "Fixture", avatarUrl: null };
++const binding = { threadId: "thread-1", codexProjectId: "project-1", codexProjectKind: "local", codexHostId: "local", workspacePath: "/fixture" };
++function fixture(filename = ":memory:") {
++  const db = new TaskboardDatabase(filename);
++  const calls = [], active = new Set();
++  let failStart = false;
++  const client = { async close() {}, async request(method, params) {
++    calls.push({ method, params });
++    await Promise.resolve(); // Both unguarded dispatchers would observe idle.
++    if (method === "turn/start") {
++      active.add(params.threadId);
++      if (failStart) throw new Error("ack lost");
++      return { turn: { id: `turn-${calls.length}` } };
++    }
++    if (method === "turn/steer") return { turnId: params.expectedTurnId };
++    return { thread: { id: params.threadId, cwd: "/fixture", status: { type: active.has(params.threadId) ? "active" : "idle" } } };
++  } };
++  const queue = new ProjectSerialDispatch({ database: db, clientForHost: () => client });
++  const create = (title, extra = {}) => db.createTask({ projectId: "local", title, description: title, status: "todo", priority: "medium", labels: [], actor, assignee: actor, startDate: null, dueDate: null, threadBinding: binding, ...extra });
++  const move = (task, status) => { const latest = db.getTask(task.id); return db.moveTask(task.id, latest.version, status, undefined, latest.threadId, latest.threadBinding, actor); };
++  const comment = (task, body, type = "user") => db.createComment(task.id, { body, actor: { ...actor, type } });
++  return { db, queue, calls, active, create, move, comment, fail: () => { failStart = true; }, async close() { await queue.close(); db.close(); } };
++}
++
++test("same project concurrent entry starts A only, then B after result AND turn end", async () => {
++  const f = fixture();
++  try {
++    const a = f.create("A"), b = f.create("B");
++    await Promise.all([f.queue.tick(), f.queue.tick(), f.queue.tick()]);
++    assert.equal(f.calls.filter(c => c.method === "turn/start").length, 1);
++    assert.equal(f.db.getTask(a.id).status, "in_progress");
++    assert.equal(f.db.getTask(b.id).status, "todo");
++    f.comment(a, "A result", "agent"); f.move(a, "in_review");
++    await f.queue.tick();
++    assert.equal(f.db.getTask(b.id).status, "todo", "result alone does not release an active turn");
++    f.active.clear(); await f.queue.tick();
++    assert.equal(f.db.getTask(a.id).status, "in_review", "do not auto-accept A");
++    assert.equal(f.db.getTask(b.id).status, "in_progress");
++    assert.equal(f.calls.filter(c => c.method === "turn/start").length, 2);
++  } finally { await f.close(); }
++});
++
++test("busy native thread stays queued; idle without result does not release active issue", async () => {
++  const f = fixture();
++  try {
++    const a = f.create("A"), b = f.create("B"); f.active.add(binding.threadId);
++    await f.queue.tick(); assert.equal(f.db.getTask(a.id).status, "todo");
++    f.active.clear(); await f.queue.tick(); f.active.clear(); await f.queue.tick();
++    assert.equal(f.db.getTask(b.id).status, "todo");
++  } finally { await f.close(); }
++});
++
++test("only active issue user comments steer its expected turn; queued comments wait", async () => {
++  const f = fixture();
++  try {
++    const a = f.create("A"), b = f.create("B"); await f.queue.tick();
++    f.comment(b, "B correction"); f.comment(a, "A correction"); f.comment(a, "agent progress", "agent");
++    await f.queue.tick(); await f.queue.tick();
++    const steers = f.calls.filter(c => c.method === "turn/steer");
++    assert.equal(steers.length, 1);
++    assert.ok(steers[0].params.expectedTurnId);
++    assert.match(steers[0].params.input[0].text, /A correction/);
++    assert.doesNotMatch(steers[0].params.input[0].text, /B correction|agent progress/);
++  } finally { await f.close(); }
++});
++
++test("lost start receipt persists a stop and never retries or advances B", async () => {
++  const f = fixture();
++  try {
++    const a = f.create("A"), b = f.create("B"); f.fail(); await f.queue.tick();
++    f.active.clear(); await f.queue.tick();
++    assert.equal(f.db.getTask(a.id).status, "blocked");
++    assert.equal(f.db.getTask(b.id).status, "todo");
++    assert.equal(f.calls.filter(c => c.method === "turn/start").length, 1);
++    assert.equal(f.queue.snapshot().leases[0].phase, "uncertain");
++  } finally { await f.close(); }
++});
++
++test("direct claim cannot bypass dispatcher; canceled queue item is skipped", async () => {
++  const f = fixture();
++  try {
++    const a = f.create("A"), b = f.create("B");
++    assert.throws(() => f.move(b, "in_progress"), /SERIAL_DISPATCH_REQUIRED/);
++    f.move(a, "canceled"); await f.queue.tick();
++    assert.equal(f.db.getTask(b.id).status, "in_progress");
++  } finally { await f.close(); }
++});
++
++test("different projects run independently; projects sharing a native thread remain serialized", async () => {
++  for (const sharedThread of [false, true]) {
++    const f = fixture();
++    try {
++      f.db.createProject({ id: "p2", name: "Project 2", workspacePath: "/fixture" });
++      const a = f.create("A");
++      const b = f.create("B", { projectId: "p2", threadBinding: { ...binding, threadId: sharedThread ? binding.threadId : "thread-2" } });
++      await f.queue.tick();
++      assert.equal(f.calls.filter(c => c.method === "turn/start").length, sharedThread ? 1 : 2);
++      assert.equal(f.db.getTask(a.id).status, "in_progress");
++      assert.equal(f.db.getTask(b.id).status, sharedThread ? "todo" : "in_progress");
++      for (const call of f.calls) {
++        if (call.method === "thread/read") assert.equal(call.params.includeTurns, false);
++        if (call.method === "thread/resume") assert.equal(call.params.excludeTurns, true);
++      }
++    } finally { await f.close(); }
++  }
++});
++
++test("FIFO uses time of queue entry, not creation, priority, comments or board sort", async () => {
++  const f = fixture();
++  try {
++    const old = f.create("Old backlog", { status: "backlog", priority: "urgent" });
++    const first = f.create("First queued");
++    f.move(old, "todo"); f.comment(old, "More recent comment"); await f.queue.tick();
++    assert.equal(f.db.getTask(first.id).status, "in_progress");
++    assert.equal(f.db.getTask(old.id).status, "todo");
++  } finally { await f.close(); }
++});
++
++test("persisted unknown start blocks after database reopen; no duplicate delivery", async () => {
++  const directory = await mkdtemp(path.join(tmpdir(), "serial-dispatch-restart-"));
++  const filename = path.join(directory, "fixture.sqlite");
++  let f = fixture(filename);
++  try {
++    f.create("A"); const b = f.create("B"); f.fail(); await f.queue.tick();
++    await f.close(); f = fixture(filename); await f.queue.tick();
++    assert.equal(f.calls.length, 0);
++    assert.equal(f.db.getTask(b.id).status, "todo");
++    assert.equal(f.queue.snapshot().leases[0].phase, "uncertain");
++  } finally { await f.close(); await rm(directory, { recursive: true, force: true }); }
++});
++
++test("missing binding stays queued without native requests", async () => {
++  const f = fixture();
++  try {
++    f.create("No binding", { threadBinding: null });
++    await f.queue.tick(); assert.equal(f.calls.length, 0);
++    assert.equal(f.queue.snapshot().waiting[0].reason, "incomplete_binding");
++  } finally { await f.close(); }
++});
++
++test("known successful lease resumes after restart and releases only after its result", async () => {
++  const directory = await mkdtemp(path.join(tmpdir(), "serial-dispatch-success-"));
++  const filename = path.join(directory, "fixture.sqlite");
++  let f = fixture(filename);
++  try {
++    const a = f.create("A"), b = f.create("B"); await f.queue.tick();
++    await f.close(); f = fixture(filename); await f.queue.tick();
++    assert.equal(f.db.getTask(b.id).status, "todo");
++    f.comment(a, "A final result", "agent"); f.move(a, "in_review"); await f.queue.tick();
++    assert.equal(f.db.getTask(b.id).status, "in_progress");
++  } finally { await f.close(); await rm(directory, { recursive: true, force: true }); }
++});
++
++test("first installation holds old todo issues until an explicit new start request", async () => {
++  const directory = await mkdtemp(path.join(tmpdir(), "serial-dispatch-migration-"));
++  const filename = path.join(directory, "fixture.sqlite");
++  const legacy = new TaskboardDatabase(filename);
++  const a = legacy.createTask({ projectId: "local", title: "Old result", description: "Old result", status: "todo", priority: "medium", labels: [], actor, assignee: actor, startDate: null, dueDate: null, threadBinding: binding });
++  legacy.close(); const f = fixture(filename);
++  try {
++    await f.queue.tick(); assert.equal(f.calls.length, 0);
++    assert.equal(f.queue.snapshot().migrationHolds.length, 1);
++    f.move(a, "todo"); await f.queue.tick();
++    assert.equal(f.db.getTask(a.id).status, "in_progress");
++  } finally { await f.close(); await rm(directory, { recursive: true, force: true }); }
++});
+diff --git a/web/src/App.tsx b/web/src/App.tsx
+index b5f731c..bec73d9 100644
+--- a/web/src/App.tsx
++++ b/web/src/App.tsx
+@@ -97,6 +97,7 @@ import {
+   setEmbeddedFrameChallenge,
+ } from "./embeddedHost.mjs";
+ import { buildIssueUrl, readIssueIdentifier } from "./issueRoute";
++import { moveAndDispatchTask } from "./manualTaskDispatch";
+ import {
+   getTaskboardI18n,
+   resolveTaskboardLanguage,
+@@ -2569,11 +2570,17 @@ export function App() {
+     )));
+ 
+     try {
+-      const moved = await moveTaskRequest(task, status, sortOrder);
++      const immediateDispatch = useDropPosition && task.status === "todo" && status === "in_progress";
++      const moved = immediateDispatch
++        ? await moveAndDispatchTask(task, sortOrder)
++        : await moveTaskRequest(task, status, sortOrder);
++      if (status === "in_progress" && moved.status === "todo") {
++        setActionError("已加入项目队列，仍显示在等待认领。轮到本议题且项目对话空闲后自动开始，无需再次拖动。");
++      }
+       setTasks((current) => sortTasks(current.map((candidate) =>
+         candidate.id === moved.id ? moved : candidate,
+       )));
+-      pushUndo(null, async () => {
++      if (!immediateDispatch) pushUndo(null, async () => {
+         const candidate = tasksRef.current.find((current) => current.id === moved.id);
+         const current = candidate && candidate.version >= moved.version ? candidate : moved;
+         const restored = await moveTaskRequest(current, previous.status, previous.sortOrder);
+diff --git a/web/src/api.ts b/web/src/api.ts
+index 1141a93..58c3848 100644
+--- a/web/src/api.ts
++++ b/web/src/api.ts
+@@ -38,6 +38,22 @@ const DEFAULT_USER_ACTOR: ActorIdentity = {
+   avatarUrl: null,
+ };
+ 
++export type IssueMemorySnapshot = {
++  status: "disabled" | "not_initialized" | "unavailable";
++  reason?: string;
++} | {
++  status: "ready";
++  memoryPath: string;
++  markdown: string;
++  needsCheckpoint: boolean;
++  pendingComments: { id: string; version: number }[];
++  state: { version: number; updatedAt: string; lastCheckpoint: { at: string } | null };
++};
++
++export function getIssueMemory(taskId: string, signal?: AbortSignal) {
++  return request<IssueMemorySnapshot>(`/api/tasks/${encodeURIComponent(taskId)}/memory`, { signal });
++}
++
+ let currentUserActor = DEFAULT_USER_ACTOR;
+ let apiText = (_chinese: string, english: string) => english;
+ 
+@@ -558,6 +574,17 @@ export function listArchivedTasks(projectId?: string, signal?: AbortSignal): Pro
+   return listTasksByArchive(projectId, "true", signal);
+ }
+ 
++export interface SerialDispatchStatus {
++  enabled: boolean;
++  queue?: { sequence: number; id: string; identifier: string; projectId: string }[];
++  waiting?: { taskId: string; reason: string }[];
++  leases?: { taskId: string; projectId: string; phase: string; turnId: string | null }[];
++}
++
++export async function getSerialDispatchStatus(signal?: AbortSignal): Promise<SerialDispatchStatus> {
++  return request("/api/serial-dispatch", { signal });
++}
++
+ export async function createTask(projectId: string, draft: TaskDraft, threadId?: string): Promise<Task> {
+   const data = await request<{ task: Task }>("/api/tasks", {
+     method: "POST",
+diff --git a/web/src/components/DispatchStatusPanel.tsx b/web/src/components/DispatchStatusPanel.tsx
+new file mode 100644
+index 0000000..9216b1e
+--- /dev/null
++++ b/web/src/components/DispatchStatusPanel.tsx
+@@ -0,0 +1,58 @@
++import { useEffect, useState } from "react";
++import { getSerialDispatchStatus, type SerialDispatchStatus } from "../api";
++import { useTaskboardI18n } from "../i18n";
++
++const reasons: Record<string, readonly [string, string]> = {
++  MODEL_POLICY_UNAVAILABLE: ["模型试用规则缺失或版本校验失败，请修复配置后继续。", "The model pilot policy is missing or its version check failed."],
++  MODEL_PILOT_UNAVAILABLE: ["暂时无法确认 Astra 可用，议题保留排队，不自动切换模型。", "Astra availability could not be confirmed; the issue remains queued."],
++  MEMORY_DISPATCH_BLOCKED: ["议题记忆与执行工作区不匹配，请核对会话路由。", "Issue memory does not match the execution workspace."],
++  MEMORY_WORKSPACE_NOT_APPROVED: ["执行工作区尚未登记到本项目。", "The execution workspace is not registered for this project."],
++  MEMORY_WORKSPACE_HANDOFF_REQUIRED: ["议题已有执行记录，切换工作区前需要交接档案。", "This issue has execution history and needs a workspace handoff."],
++  MEMORY_TARGET_CONFLICT: ["目标工作区已有不同档案，需要核对后再迁移。", "The destination has a different memory file and needs review."],
++  MEMORY_WORKSPACE_UNAVAILABLE: ["议题记忆的工作区未配置或已变化。", "The memory workspace is unavailable or has changed."],
++  issue_memory_unavailable: ["议题记忆不可用，自动派发已暂停。", "Issue memory is unavailable; dispatch is paused."],
++  project_busy: ["本项目正在处理另一条议题。", "Another issue is running in this project."],
++  project_or_thread_leased: ["项目或会话仍有执行记录占用，等待回执核对。", "An existing execution lease is awaiting reconciliation."],
++  native_thread_busy: ["目标会话正在运行，结束后自动开始。", "The target conversation is busy; dispatch will follow."],
++  thread_owned_by_another_issue: ["目标会话正在处理另一条议题。", "The target conversation is handling another issue."],
++  host_or_binding_unavailable: ["暂时无法连接目标会话，或会话工作区与绑定不一致。", "The target conversation is unavailable or its binding does not match."],
++  incomplete_binding: ["缺少完整的执行会话绑定。", "The execution conversation binding is incomplete."],
++  dependency_pending: ["等待前置依赖完成。", "Waiting for dependencies to complete."],
++  existing_issue_requires_requeue: ["旧议题受迁移保护，需要明确重新入队。", "This older issue needs to be explicitly requeued."],
++};
++
++export function DispatchStatusPanel({ taskId, projectId }: { taskId: string; projectId: string }) {
++  const { text } = useTaskboardI18n();
++  const [snapshot, setSnapshot] = useState<SerialDispatchStatus | null>(null);
++  const [failed, setFailed] = useState(false);
++  useEffect(() => {
++    const controller = new AbortController();
++    let pending = false;
++    setSnapshot(null);
++    const refresh = async () => {
++      if (pending) return;
++      pending = true;
++      try {
++        const result = await getSerialDispatchStatus(controller.signal);
++        if (!controller.signal.aborted) { setSnapshot(result); setFailed(false); }
++      } catch { if (!controller.signal.aborted) setFailed(true); }
++      finally { pending = false; }
++    };
++    void refresh();
++    const timer = setInterval(() => { void refresh(); }, 5000);
++    return () => { controller.abort(); clearInterval(timer); };
++  }, [taskId]);
++  if (snapshot?.enabled === false) return null;
++  const queue = snapshot?.queue?.filter(row => row.projectId === projectId) ?? [];
++  const index = queue.findIndex(row => row.id === taskId);
++  const head = queue[0];
++  const reason = snapshot?.waiting?.find(row => row.taskId === (index > 0 ? head?.id : taskId))?.reason;
++  const message = reason ? (reasons[reason] ?? ["调度校验未通过", "Dispatch validation failed"]) : null;
++  return <section className="issue-memory-panel" role="status" aria-live="polite">
++    <strong>{text("等待执行", "Waiting to run")}{index >= 0 && ` · ${text("项目队列第", "Project queue position")} ${index + 1}`}</strong>
++    {failed ? <p>{text("暂时无法读取调度状态，将自动重试。", "Dispatch status is unavailable; retrying automatically.")}</p>
++      : <p>{index > 0 && `${text("等待队首议题", "Waiting for queue head")} ${head.identifier}。`}
++        {message ? text(message[0], message[1]) : text("等待调度检查；无需重复拖动。", "Awaiting a dispatch check; no need to move the card again.")}
++        {reason && <small> ({reason})</small>}</p>}
++  </section>;
++}
+diff --git a/web/src/components/IssueMemoryPanel.tsx b/web/src/components/IssueMemoryPanel.tsx
+new file mode 100644
+index 0000000..fc4cebb
+--- /dev/null
++++ b/web/src/components/IssueMemoryPanel.tsx
+@@ -0,0 +1,38 @@
++import { useEffect, useState } from "react";
++import { getIssueMemory, type IssueMemorySnapshot } from "../api";
++import { useTaskboardI18n } from "../i18n";
++
++export function IssueMemoryPanel({ taskId, revision }: { taskId: string; revision: string }) {
++  const { text } = useTaskboardI18n();
++  const [memory, setMemory] = useState<IssueMemorySnapshot | null>(null);
++  const [error, setError] = useState(false);
++  const [refresh, setRefresh] = useState(0);
++  useEffect(() => {
++    const controller = new AbortController();
++    setMemory(null);
++    setError(false);
++    getIssueMemory(taskId, controller.signal).then(setMemory).catch(() => {
++      if (!controller.signal.aborted) setError(true);
++    });
++    return () => controller.abort();
++  }, [taskId, revision, refresh]);
++  if (memory?.status === "disabled") return null;
++  return <details className="issue-memory-panel">
++    <summary>{text("议题专属记忆", "Issue memory")}
++      {memory?.status === "ready" && ` · ${text("未处理评论", "Pending comments")} ${memory.pendingComments.length}`}
++    </summary>
++    <button type="button" onClick={() => setRefresh(value => value + 1)}>{text("刷新档案", "Refresh")}</button>
++    {error && <p role="alert">{text("暂时无法读取档案，请刷新。", "Unable to read memory. Please refresh.")}</p>}
++    {!memory && !error && <p>{text("读取中…", "Loading…")}</p>}
++    {memory?.status === "not_initialized" && <p>{text("旧议题未自动导入，原记录保持不变。", "Existing issue was not imported. Original records are unchanged.")}</p>}
++    {memory?.status === "unavailable" && <p role="alert">{text("档案不可用，自动派发已暂停，请核对项目工作区。", "Memory is unavailable. Check the project workspace before dispatch.")} ({memory.reason})</p>}
++    {memory?.status === "ready" && <>
++      <p>{memory.needsCheckpoint
++        ? text("档案或来源待核对，AI 交付前需更新处理记录。", "Memory or sources need review before AI delivery.")
++        : text("处理记录与当前来源一致；不代表业务结果已验收。", "Checkpoint matches current sources; this is not acceptance of the result.")}</p>
++      <p className="issue-memory-path">{memory.memoryPath}</p>
++      <pre>{memory.markdown}</pre>
++      <small>{text("档案索引版本", "Index version")} {memory.state.version} · {memory.state.updatedAt}</small>
++    </>}
++  </details>;
++}
+diff --git a/web/src/components/TaskDetail.tsx b/web/src/components/TaskDetail.tsx
+index b1d1449..5b4d0a4 100644
+--- a/web/src/components/TaskDetail.tsx
++++ b/web/src/components/TaskDetail.tsx
+@@ -96,6 +96,8 @@ import { postEmbeddedHostMessage } from "../embeddedHost.mjs";
+ import copyIdIcon from "../assets/figma-taskboard/copy-id.svg";
+ import copyLinkIcon from "../assets/figma-taskboard/copy-link.svg";
+ import { DescriptionDocument } from "./DescriptionDocument";
++import { IssueMemoryPanel } from "./IssueMemoryPanel";
++import { DispatchStatusPanel } from "./DispatchStatusPanel";
+ 
+ type TaskDetailError = string | readonly [string, string];
+ 
+@@ -1200,6 +1202,9 @@ export function TaskDetail({
+               )}
+             </article>
+ 
++            {currentTask.status === "todo" && <DispatchStatusPanel taskId={currentTask.id} projectId={currentTask.projectId} />}
++            <IssueMemoryPanel taskId={currentTask.id} revision={`${currentTask.version}:${currentTask.activityKey}:${commentsRevision}:${attachmentsRevision}`} />
++
+             <IssueSubIssues
+               task={currentTask}
+               tasks={tasks}
+diff --git a/web/src/manualTaskDispatch.ts b/web/src/manualTaskDispatch.ts
+new file mode 100644
+index 0000000..7e7c1be
+--- /dev/null
++++ b/web/src/manualTaskDispatch.ts
+@@ -0,0 +1,12 @@
++import { getSerialDispatchStatus, getTask, moveTask } from "./api";
++import type { Task } from "./types";
++
++// Only the backend project queue may start native turns.
++export async function moveAndDispatchTask(task: Task, sortOrder: number): Promise<Task> {
++  const [latest, queue] = await Promise.all([getTask(task.id), getSerialDispatchStatus()]);
++  if (!queue.enabled) throw new Error("项目队列服务未启用，议题未派发。请启动串行队列试用版。");
++  if (latest.version !== task.version || latest.status !== "todo" || latest.archivedAt) {
++    throw new Error("议题已变化或已被认领，请刷新后查看。尚未重复派发。");
++  }
++  return moveTask(latest, "in_progress", sortOrder, latest.threadBinding ?? undefined, latest.threadId ?? undefined);
++}
+diff --git a/web/src/styles.css b/web/src/styles.css
+index 569c755..a87a4f8 100644
+--- a/web/src/styles.css
++++ b/web/src/styles.css
+@@ -9662,3 +9662,8 @@ kbd {
+   .dashboard-metric { border-top: var(--border-hairline) solid var(--border); }
+   .dashboard-metric:first-child { border-top: 0; }
+ }
++.issue-memory-panel { margin: 16px 0; padding: 12px; border: 1px solid var(--border-color, #8885); border-radius: 8px; }
++.issue-memory-panel summary { cursor: pointer; font-weight: 600; }
++.issue-memory-panel button { margin-top: 12px; }
++.issue-memory-panel pre { max-height: 360px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; line-height: 1.6; }
++.issue-memory-path { overflow-wrap: anywhere; font-size: 12px; opacity: .75; }

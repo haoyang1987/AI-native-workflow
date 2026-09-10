@@ -1,6 +1,6 @@
 # Run Contract
 
-Create one immutable directory per attempt:
+For a new authorized project attempt, create one directory with a stable identity. Continue that directory for follow-up work on the same attempt. The full loop can use the files below; record authorized stages and completion criteria in `run.md`, and create the other files only when their stages apply:
 
 ```text
 runs/<YYYYMMDD-HHMM-short-goal>/
@@ -16,7 +16,7 @@ runs/<YYYYMMDD-HHMM-short-goal>/
 └── personal-feedback.md
 ```
 
-Copy the matching files from `templates/run/`; do not link to the templates. Updates are append-oriented: correct an earlier claim by recording the correction and reason instead of silently erasing the history.
+Copy the matching files from `templates/run/`; do not link to the templates. Record stages outside the request as not started or not applicable in `run.md`, rather than creating empty result files. Updates are append-oriented: correct an earlier claim by recording the correction and reason instead of silently erasing the history.
 
 ## Required identifiers
 
@@ -25,7 +25,7 @@ Copy the matching files from `templates/run/`; do not link to the templates. Upd
 - `evidence_id`: stable reference used by direction and conclusion documents.
 - `concept_id`: stable across concept, production, test, and result files.
 - `asset_id`: workflow-local identity assigned before formal material numbering. One concept can produce multiple assets.
-- Provider `generation_id` plus Ignis `session_id`, `turn_id`, provider file reference, and `canvas_id`: record when returned; never record credentials or signed/temporary access URLs. An Ignis `file_id` is stored as `provider_file_ref` in this cross-system contract.
+- Provider generation/task IDs plus Ignis `session_id`, `turn_id`, provider file reference, and `canvas_id`: record actual values when returned. Mark unsupported fields N/A and expected fields not yet returned as pending; `imagine` does not acquire session/canvas IDs merely to fill this manifest. Record inputs and authorization before submission, then human QC after the generated media can be inspected; until then QC is pending. Never record credentials or signed/temporary access URLs. An Ignis `file_id` is stored as `provider_file_ref` in this cross-system contract.
 - Enterprise `file_id` and checksum: record only when a stable file service assigns them; never infer them from a filename or provider handle.
 - `material_number` and `material_id`: record only after the automatic numbering system assigns them. `material_number` is the work container; each `material_id` is a deployable variant and becomes the downstream aggregate key. One `material_id` may map to multiple file roles or encodings represented by multiple manifest rows.
 

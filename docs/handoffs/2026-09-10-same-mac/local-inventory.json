@@ -1,0 +1,1357 @@
+{
+  "schema": 1,
+  "capturedAt": "2026-09-10T14:16:54.986Z",
+  "purpose": "same Mac account switch; original folders remain authoritative",
+  "skillInventoryScope": "direct entries in three listed user/project roots; excludes system and plugin-cache skills",
+  "worktrees": [
+    {
+      "path": "/Users/zhaohaoyang/Documents/ChatGPT/AI 工作台",
+      "head": "9dec883f01921ba7f4764b3483bf56109999ec10",
+      "branch": "refs/heads/main",
+      "detached": false,
+      "changes": [
+        " M .agents/skills/ignis-cli/SKILL.md",
+        " M .agents/skills/personal-material-learning-loop/SKILL.md",
+        " M .agents/skills/personal-material-learning-loop/references/run-contract.md",
+        " M AGENTS.md",
+        " M README.md",
+        " M docs/collaboration-pilot.md",
+        " M docs/task-contract.md",
+        " M docs/taskboard-workflow.md",
+        " M integrations/taskboard/trial-runtime.mjs",
+        " M personal/POLICY.md",
+        "?? docs/github-sync.md",
+        "?? docs/handoffs/2026-09-10-same-mac/",
+        "?? docs/reviews/",
+        "?? docs/rollouts/2026-09-09-taskboard-1.1.22-compatibility.md",
+        "?? docs/rollouts/2026-09-09-taskboard-update-recovery.md",
+        "?? docs/rollouts/2026-09-10-github-sync-v1.md",
+        "?? integrations/github-sync/",
+        "?? integrations/taskboard/build-compat.mjs",
+        "?? integrations/taskboard/compat-1.1.22.patch",
+        "?? integrations/taskboard/flock_supervisor.py",
+        "?? integrations/taskboard/test_flock_supervisor.py",
+        "?? integrations/taskboard/upgrade-compat.test.mjs",
+        "?? integrations/taskboard/verify-compat.mjs",
+        "?? integrations/taskboard/verify-compat.test.mjs",
+        "?? output/",
+        "?? runs/",
+        "?? templates/account-handoff.md"
+      ]
+    },
+    {
+      "path": "/Users/zhaohaoyang/.codex/worktrees/10b5/AI 工作台",
+      "head": "af32397de7154485f22b1567a881894e464b0cc4",
+      "branch": "refs/heads/project/neo",
+      "detached": false,
+      "changes": []
+    },
+    {
+      "path": "/Users/zhaohaoyang/.codex/worktrees/1727/AI 工作台",
+      "head": "134f3f8aa2354bc8159a821e92a7e1e48ccae492",
+      "branch": null,
+      "detached": true,
+      "changes": [
+        "?? runs/20260906-koa-identity-hook-handoff/"
+      ]
+    },
+    {
+      "path": "/Users/zhaohaoyang/.codex/worktrees/bff3/AI 工作台",
+      "head": "134f3f8aa2354bc8159a821e92a7e1e48ccae492",
+      "branch": "refs/heads/project/K1",
+      "detached": false,
+      "changes": [
+        " M runs/20260904-1526-creative-methodology-review/run.md",
+        "?? runs/20260904-1106-feishu-script-share/",
+        "?? runs/20260904-2244-original-storyboard/",
+        "?? runs/20260905-0332-ai10-scope-gate/",
+        "?? runs/20260905-0355-ai13-top10-method-demo/",
+        "?? runs/20260905-1156-ai13-evidence-html-feishu/",
+        "?? runs/20260905-1630-ai10-decision-card/",
+        "?? runs/20260905-1635-ai13-decision-card/",
+        "?? runs/20260906-2047-ai10-sozai-plan-first/",
+        "?? runs/issue-memory/"
+      ]
+    },
+    {
+      "path": "/Users/zhaohaoyang/.codex/worktrees/dc87/AI 工作台",
+      "head": "93fe8a2f78f6bf23507c8f6dd55189d37b8c6c9b",
+      "branch": "refs/heads/project/K2",
+      "detached": false,
+      "changes": [
+        " M runs/20260903-2056-k2-team-rpg-intake/generation-attempts.jsonl",
+        " M runs/20260903-2056-k2-team-rpg-intake/generation-qc.md",
+        " M runs/20260903-2056-k2-team-rpg-intake/results.md",
+        " M runs/20260903-2056-k2-team-rpg-intake/run.md",
+        " M runs/issue-memory/k2/9f3b060d-6aaf-4139-a3a4-252d156ebe81/memory.md",
+        "?? runs/20260903-2056-k2-team-rpg-intake/IGNIS-FINAL-REFERENCE-READ-REQUEST.txt",
+        "?? runs/20260903-2056-k2-team-rpg-intake/IGNIS-FINAL-REFERENCE-RESKIN-REQUEST.txt",
+        "?? runs/20260903-2056-k2-team-rpg-intake/ai11-final-production-long-running.md",
+        "?? runs/20260903-2056-k2-team-rpg-intake/ai11-final-production-submitted.md",
+        "?? runs/20260903-2056-k2-team-rpg-intake/ai11-final-production-two-hour.md",
+        "?? runs/20260903-2056-k2-team-rpg-intake/ai11-final-source-analysis-progress.md",
+        "?? runs/20260903-2056-k2-team-rpg-intake/ai11-final-source-production-opening.md",
+        "?? runs/20260903-2056-k2-team-rpg-intake/ai11-final-source-production-progress.md",
+        "?? runs/20260903-2056-k2-team-rpg-intake/final-reference-production-receipt.json",
+        "?? runs/20260903-2056-k2-team-rpg-intake/final-reference-qc-checklist.md",
+        "?? runs/20260910-ai15-account-handoff/AI15-Blender-Handoff.zip",
+        "?? runs/20260910-ai15-followup-intake/",
+        "?? runs/20260910-ai18-pipeline-feasibility/",
+        "?? runs/issue-memory/k2/3bf3ae3e-c0f3-4963-b536-d44b13e6c4a6/",
+        "?? runs/issue-memory/k2/9f3b060d-6aaf-4139-a3a4-252d156ebe81/model-routing/01a08b8f-e1b7-7fd2-b537-f6f08ee4b074/",
+        "?? runs/issue-memory/k2/9f3b060d-6aaf-4139-a3a4-252d156ebe81/state.json",
+        "?? runs/skill-pilots/",
+        "?? runs/skill-reviews/"
+      ]
+    },
+    {
+      "path": "/Users/zhaohaoyang/.codex/worktrees/de7d/AI 工作台",
+      "head": "134f3f8aa2354bc8159a821e92a7e1e48ccae492",
+      "branch": "refs/heads/codex/k1-material-product-review",
+      "detached": false,
+      "changes": [
+        "?? runs/20260906-ai14-label-validation/",
+        "?? runs/20260907-ai14-rebuild-review/",
+        "?? runs/20260907-label-system-design-draft/",
+        "?? runs/20260907-material-tagging-market-research/",
+        "?? runs/20260907-top30-lightweight-review/",
+        "?? runs/20260908-ai14-dictionary-revision-dispatch/",
+        "?? runs/20260908-ai14-dictionary-revision/",
+        "?? runs/20260908-ai14-feishu-edit-guidance/",
+        "?? runs/20260908-ai14-top30-dictionary-calibration/",
+        "?? runs/20260908-ai14-top30-dispatch/",
+        "?? runs/20260908-feishu-tag-feedback/",
+        "?? runs/20260908-team-tag-dictionary/",
+        "?? runs/20260908-top30-tag-match-review/",
+        "?? runs/20260908-two-level-tagging-proposal/",
+        "?? runs/20260909-ai14-closeout/",
+        "?? runs/20260909-ai14-dictionary-regression/",
+        "?? runs/20260909-ai14-scifi-mecha-edit/",
+        "?? runs/20260910-ai17-queue-check/",
+        "?? runs/20260910-ai17-top80-calibration/",
+        "?? runs/20260910-material-tagging-handoff/",
+        "?? runs/issue-memory/"
+      ]
+    }
+  ],
+  "otherProjects": [
+    {
+      "path": "/Users/zhaohaoyang/Documents/ChatGPT/旅游攻略",
+      "head": null,
+      "changes": [
+        "?? .gitignore",
+        "?? README.md",
+        "?? docs/",
+        "?? handbook/",
+        "?? research/"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "path": "/Users/zhaohaoyang/.codex/AGENTS.md",
+      "sha256": "3de0918d89ddfdd670655f63bf96692760167db0b44f9a6cb090f8f112513057",
+      "copied": false,
+      "reason": "authoritative_original_retained"
+    },
+    {
+      "path": "/Users/zhaohaoyang/.codex/instructions/managed-skills.md",
+      "sha256": "80f24910b0912af154cfca473805b2f8572ef4df13dea7a47706e41056a2a6ea",
+      "copied": false,
+      "reason": "authoritative_original_retained"
+    }
+  ],
+  "skills": [
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/agents-sdk",
+      "name": "agents-sdk",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/agents-sdk/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/agents-sdk/SKILL.md",
+      "sha256": "59332861a1dabef069b0cb9a0fb1e34505501f43bec3bd0247a4914b577a0680",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/appgrowing-material-tags",
+      "name": "appgrowing-material-tags",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/appgrowing-material-tags/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/appgrowing-material-tags/SKILL.md",
+      "sha256": "2117921f5d0f9d30d78cf1004208253fd9f14b1b7df992c8f3c7bf0f27a9641c",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/ask-matt",
+      "name": "ask-matt",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/ask-matt/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/ask-matt/SKILL.md",
+      "sha256": "b25d86fb36b1d294eeead5d7db529f86135f9671f2afcd607579a63bb2213769",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/build-personalized-travel-guide-open-source",
+      "name": "build-personalized-travel-guide-open-source",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/build-personalized-travel-guide-open-source/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/build-personalized-travel-guide-open-source/SKILL.md",
+      "sha256": "a3ebd8dd08d5896dde43bfbd93261dba5c9d1f607c7d2bf794973a724725fd0c",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/chronicle",
+      "name": "chronicle",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/chronicle/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/chronicle/SKILL.md",
+      "sha256": "f3b9600033ec22509be81ca13753e9c0c685a5bdc376459deaade18c1db738fe",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/claude-handoff",
+      "name": "claude-handoff",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/claude-handoff/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/claude-handoff/SKILL.md",
+      "sha256": "6738e8b7c7899ea0038fb7a5c859ca1b90c7b1eb40123dcdbe94c51b5b119f12",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/cloudflare",
+      "name": "cloudflare",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/cloudflare/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/cloudflare/SKILL.md",
+      "sha256": "e40dcff732efb55aa59e0f7281b1a27509a3c1871a864a03b863d4b822036aaf",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/cloudflare-email-service",
+      "name": "cloudflare-email-service",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/cloudflare-email-service/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/cloudflare-email-service/SKILL.md",
+      "sha256": "5b4c4317a51dbb65afb4bd599d73ffe542d471ed9dc09c61d033f3a5a689ef40",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/cloudflare-one",
+      "name": "cloudflare-one",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/cloudflare-one/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/cloudflare-one/SKILL.md",
+      "sha256": "86e48146f0984904051742cd524ea687e07ac87bf3c3a4a399e254bd2985bf0c",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/cloudflare-one-migrations",
+      "name": "cloudflare-one-migrations",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/cloudflare-one-migrations/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/cloudflare-one-migrations/SKILL.md",
+      "sha256": "be0c7d370c4061f3a8e51a812c4570fb181880eab87f15a96cd369fe657450b8",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/code-review",
+      "name": "code-review",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/code-review/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/code-review/SKILL.md",
+      "sha256": "d1b6656eee6a4a738f67254b7667082c089e78745d0a14152e56f4363d14c36c",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/codebase-design",
+      "name": "codebase-design",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/codebase-design/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/codebase-design/SKILL.md",
+      "sha256": "2c20617f87ec8af6a434859f381b2f061a69b530444e74eb39e78bb016a6d1e2",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/deep-research",
+      "name": "deep-research",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/deep-research/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/deep-research/SKILL.md",
+      "sha256": "428879c969a9a506dbec660559e089aee09f186fe8dbf34b16978f97aa191161",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/defuddle",
+      "name": "defuddle",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/defuddle/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/defuddle/SKILL.md",
+      "sha256": "10673a4dc70a0a057612d443243ab7a5aa4abdd4a0fadc3f6eec5fd71ad5a971",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/diagnosing-bugs",
+      "name": "diagnosing-bugs",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/diagnosing-bugs/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/diagnosing-bugs/SKILL.md",
+      "sha256": "6fe0397f05e837ab350ebb2c1903f1c8ce6910c4ebdc0b18d064a1a4cbf73452",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/domain-modeling",
+      "name": "domain-modeling",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/domain-modeling/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/domain-modeling/SKILL.md",
+      "sha256": "327a2b50620e2fd70abc6893cd6965e76b20f8d0adb0dc2c8d5eb3845efb643e",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/ds-vision-skill",
+      "name": "ds-vision-skill",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/ds-vision-skill/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/ds-vision-skill/SKILL.md",
+      "sha256": "9b188d9991d11f7de67e14f9f89374c91d821d4558965fc98ab63da367db1828",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/durable-objects",
+      "name": "durable-objects",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/durable-objects/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/durable-objects/SKILL.md",
+      "sha256": "bd2ef83fd539c9a33d2baefae7ed5bd6ae1bdeb234f14452cdcbee50414d1a7c",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/eli5",
+      "name": "eli5",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/eli5/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/eli5/SKILL.md",
+      "sha256": "a671efd44a818aee7dbe4ea2ec634079401c3f578c08cb634c2b6181ced2dbe9",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/git-guardrails-claude-code",
+      "name": "git-guardrails-claude-code",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/git-guardrails-claude-code/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/git-guardrails-claude-code/SKILL.md",
+      "sha256": "69b291d655626a01602b998a1836fcb93c058ede68dfafddfd71e87f17074764",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/grill-me",
+      "name": "grill-me",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/grill-me/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/grill-me/SKILL.md",
+      "sha256": "caaf8b8de1684f96e26b28f3c29189db5c89cce4b73e1c93d86164f66ef88637",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/grill-with-docs",
+      "name": "grill-with-docs",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/grill-with-docs/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/grill-with-docs/SKILL.md",
+      "sha256": "7de372c13488f1ee96cc11cd8907b56b6809cc93eef776eeddd37de6b6cbe3fe",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/grilling",
+      "name": "grilling",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/grilling/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/grilling/SKILL.md",
+      "sha256": "9ac9e9a99c6fa884d399e0d19a6c57b7871ccda4c98b8ec03086a69bd284b42f",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/handoff",
+      "name": "handoff",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/handoff/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/handoff/SKILL.md",
+      "sha256": "7c62de979fdc7ac32fb5ddb2146156c917f80ee070d30fadc9d40343c4b6ed25",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/implement",
+      "name": "implement",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/implement/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/implement/SKILL.md",
+      "sha256": "6d3fd9e83b8f36e5213854779db49b256a457a7ebb4a503e53fa7dcff696adc3",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/implement-spec",
+      "name": "implement-spec",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/implement-spec/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/implement-spec/SKILL.md",
+      "sha256": "f703b5f41df9c2202e19540d203e0d5fc32613572a838a070136cc22e712b129",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/improve-codebase-architecture",
+      "name": "improve-codebase-architecture",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/improve-codebase-architecture/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/improve-codebase-architecture/SKILL.md",
+      "sha256": "d1ac25511a936ff4250a48dbcefda363837d6bb9321b3cba73df99fa37270a75",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/json-canvas",
+      "name": "json-canvas",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/json-canvas/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/json-canvas/SKILL.md",
+      "sha256": "97d1ae0728955c4203922753d5656890e5e4dd371b8306ea11884f9b510f1b85",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/loop-me",
+      "name": "loop-me",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/loop-me/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/loop-me/SKILL.md",
+      "sha256": "e44d1cc3e760fb86ac42964c2a5f1fcac511715db50fb375f3f7be814de1eaa7",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/migrate-to-shoehorn",
+      "name": "migrate-to-shoehorn",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/migrate-to-shoehorn/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/migrate-to-shoehorn/SKILL.md",
+      "sha256": "de4da4c11d924fac79c924b2ee3d2db4a5cb98386eb490a599119463d036ae72",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/nextjs-on-cloudflare",
+      "name": "nextjs-on-cloudflare",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/nextjs-on-cloudflare/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/nextjs-on-cloudflare/SKILL.md",
+      "sha256": "c50143ab00aeb8ab388b32f0e9c84b7b3e9cad1b5b39d364e1e4573d68ec8d32",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/obsidian-bases",
+      "name": "obsidian-bases",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/obsidian-bases/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/obsidian-bases/SKILL.md",
+      "sha256": "c0037f20926c7d8591cdd040365e4c0e4c0c4146386a506f28f241faee9a27d9",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/obsidian-cli",
+      "name": "obsidian-cli",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/obsidian-cli/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/obsidian-cli/SKILL.md",
+      "sha256": "b54257cdc0e5d04488b35b0c797bfe427b24359f0848d3c73924dcacf8da6358",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/obsidian-markdown",
+      "name": "obsidian-markdown",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/obsidian-markdown/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/obsidian-markdown/SKILL.md",
+      "sha256": "7ad72e1f0a9081ed325e76b6402ad5de50a00e63e2341fd403a92f147234a007",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/prototype",
+      "name": "prototype",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/prototype/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/prototype/SKILL.md",
+      "sha256": "6eba27b3446c04e05f44208b1b2ae164eb153bc6b52b8586333a1c582141eb53",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/research",
+      "name": "research",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/research/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/research/SKILL.md",
+      "sha256": "cd81d6157a4fa6ad216c5c8cef6eebf4eefdf2f369c3842292654bd2f240bad5",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/resolving-merge-conflicts",
+      "name": "resolving-merge-conflicts",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/resolving-merge-conflicts/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/resolving-merge-conflicts/SKILL.md",
+      "sha256": "90c0353a13194a3c819657d0dfcf08d1b8d244055befb45e34277eda81caa5aa",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/sandbox-migrate-to-next",
+      "name": "sandbox-migrate-to-next",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/sandbox-migrate-to-next/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/sandbox-migrate-to-next/SKILL.md",
+      "sha256": "10ceb97d57656e03a91b78e5bd65782f5a781aa5fe23f228459ee8abf12c41a1",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/sandbox-next",
+      "name": "sandbox-next",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/sandbox-next/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/sandbox-next/SKILL.md",
+      "sha256": "43041846f203c4ef3d2b04b2892539b449b5e298f20ed8ef3f619e556044642e",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/sandbox-stable",
+      "name": "sandbox-stable",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/sandbox-stable/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/sandbox-stable/SKILL.md",
+      "sha256": "4083e3bd6d1345a19c42037930750a84ef92af2a440dbac939efd9c2c9a41b3f",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/scaffold-exercises",
+      "name": "scaffold-exercises",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/scaffold-exercises/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/scaffold-exercises/SKILL.md",
+      "sha256": "75f5c9d771606fb9762f16522efc954df11c324f87148d8ff069bce166257de9",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/setup-matt-pocock-skills",
+      "name": "setup-matt-pocock-skills",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/setup-matt-pocock-skills/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/setup-matt-pocock-skills/SKILL.md",
+      "sha256": "2bcd89e97777cdb705914424e39c97d5db524c8eb4eafac8120778a07774f0ec",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/setup-pre-commit",
+      "name": "setup-pre-commit",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/setup-pre-commit/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/setup-pre-commit/SKILL.md",
+      "sha256": "c9819d7f1e3b198064edc1faa3154224ed67395e9f07f5d3cea4b67cf0a11a98",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/setup-ts-deep-modules",
+      "name": "setup-ts-deep-modules",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/setup-ts-deep-modules/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/setup-ts-deep-modules/SKILL.md",
+      "sha256": "29acca66ac99d4532e2a6f0370d8125d7cba1e87c9ac66573203c75189d3e6c7",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/sora",
+      "name": "sora",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/sora/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/sora/SKILL.md",
+      "sha256": "4e83510be2203188e02e6c8eca9e53d714a1e689e8aeef2eb37be42bbeab7eee",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/tdd",
+      "name": "tdd",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/tdd/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/tdd/SKILL.md",
+      "sha256": "3ebcae5f9184a24127291fe81a148d9471f84098af2e3462ecf7b67a953e4540",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/teach",
+      "name": "teach",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/teach/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/teach/SKILL.md",
+      "sha256": "a32df9dcdfc0c4fdc1c98e1ed3940c5f56b84c1aa90ff60346f32b8b53915b43",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/to-questionnaire",
+      "name": "to-questionnaire",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/to-questionnaire/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/to-questionnaire/SKILL.md",
+      "sha256": "b5eb929842ee0e93d867c5e906d183d350f2f2d149eaeaa86967d94d8eda1d3b",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/to-spec",
+      "name": "to-spec",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/to-spec/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/to-spec/SKILL.md",
+      "sha256": "43ad9cf318e5e7d3d1fa360253a37021796dc87a0c2e595ad262661a10f85088",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/to-tickets",
+      "name": "to-tickets",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/to-tickets/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/to-tickets/SKILL.md",
+      "sha256": "5c9fba69845c2519b9b35b9af42ae5142c21f8ca15ac2123dc2722002c8058ae",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/triage",
+      "name": "triage",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/triage/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/triage/SKILL.md",
+      "sha256": "623a2ed692bdc77d2090e2a3dea3b627dd722ad3bbaca0be83aada75292c8fc4",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/turnstile-spin",
+      "name": "turnstile-spin",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/turnstile-spin/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/turnstile-spin/SKILL.md",
+      "sha256": "7d48437fa6bf484ece9aa2bf675e6a4bdbecf186ccb165dd838095fe5b0c3d5b",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/wait-what",
+      "name": "wait-what",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/wait-what/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/wait-what/SKILL.md",
+      "sha256": "e3f44e3ccbc0e7b62f20ba70b295fc9c9f4aa3f96c77168faee1c71bacbf4215",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/wayfinder",
+      "name": "wayfinder",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/wayfinder/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/wayfinder/SKILL.md",
+      "sha256": "fee6e1d0c50f0e736b4ef8a599060c959afae904c9a97d82c97f049fcc3aa0f1",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/web-perf",
+      "name": "web-perf",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/web-perf/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/web-perf/SKILL.md",
+      "sha256": "79c531e95ca4d96a7de920c28c127c2c09ec55cd452a92222267d2954580be23",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/wizard",
+      "name": "wizard",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/wizard/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/wizard/SKILL.md",
+      "sha256": "bdf31d48211ea559878f95a4f344aeabf8d85897488ba564382bab0b000daac1",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/workers-best-practices",
+      "name": "workers-best-practices",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/workers-best-practices/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/workers-best-practices/SKILL.md",
+      "sha256": "8406eabf6375a3e79c77b951d00f3996f4c703c1a852579c38b171188bd19f1f",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/wrangler",
+      "name": "wrangler",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/wrangler/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/wrangler/SKILL.md",
+      "sha256": "bb0cbafd6083bd35e904941aff83264fd6edef8814ba1d629bdc55292b16ef50",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/writing-beats",
+      "name": "writing-beats",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/writing-beats/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/writing-beats/SKILL.md",
+      "sha256": "a96abafa2372eede8267d770138b322d6125da8adaa7ccf0a5e08e4ee13ee71e",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/writing-for-agents",
+      "name": "writing-for-agents",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/writing-for-agents/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/writing-for-agents/SKILL.md",
+      "sha256": "d247e0a5964136824dfd4ae6e8afa4a800de3a5534297ab63aa5cfbadbbc7ea7",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/writing-fragments",
+      "name": "writing-fragments",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/writing-fragments/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/writing-fragments/SKILL.md",
+      "sha256": "298b0edd23df229183630de592ed8aa4289233560f2040691f6eb77caeaad4ea",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.codex/skills/writing-shape",
+      "name": "writing-shape",
+      "skillFile": "/Users/zhaohaoyang/.codex/skills/writing-shape/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.codex/skills/writing-shape/SKILL.md",
+      "sha256": "f5e6c57bdd85178ace4a260c92f46da6b64ddee18215b461d875739c68976f72",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.agents/skills/adclaw-aggclaw",
+      "name": "adclaw-aggclaw",
+      "skillFile": "/Users/zhaohaoyang/.agents/skills/adclaw-aggclaw/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.adclaw/skills/releases/adclaw-aggclaw/R2-d8ff4a769fa2/SKILL.md",
+      "sha256": "50ad28bc9c1d2607dcf1c40c603f1893ced7470500dd4006810a536bdf7cdcac",
+      "isLink": true
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.agents/skills/adclaw-campaign-naming",
+      "name": "adclaw-campaign-naming",
+      "skillFile": "/Users/zhaohaoyang/.agents/skills/adclaw-campaign-naming/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.adclaw/skills/releases/adclaw-campaign-naming/R1-6e14a7100c03/SKILL.md",
+      "sha256": "a8478fe4ebbf385afbb7ef984b149376d2b7c27d62f241d119ed84dec5937193",
+      "isLink": true
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.agents/skills/adclaw-funplus-data-query",
+      "name": "adclaw-funplus-data-query",
+      "skillFile": "/Users/zhaohaoyang/.agents/skills/adclaw-funplus-data-query/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.adclaw/skills/releases/adclaw-funplus-data-query/R2-d8ff4a769fa2/SKILL.md",
+      "sha256": "6a656081477ec2da1af48973bb313991b33a8477c0f7bddebbf38c91e1bd490f",
+      "isLink": true
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.agents/skills/adclaw-game-basic-info",
+      "name": "adclaw-game-basic-info",
+      "skillFile": "/Users/zhaohaoyang/.agents/skills/adclaw-game-basic-info/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.adclaw/skills/releases/adclaw-game-basic-info/R4-2c00c074e409/SKILL.md",
+      "sha256": "79d584e1c45f44eb274ea8d3fd862947b0b4c4081558fad21fedc4f6c038bfd6",
+      "isLink": true
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.agents/skills/adclaw-gameplay-analysis",
+      "name": "adclaw-gameplay-analysis",
+      "skillFile": "/Users/zhaohaoyang/.agents/skills/adclaw-gameplay-analysis/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.adclaw/skills/releases/adclaw-gameplay-analysis/R2-d8ff4a769fa2/SKILL.md",
+      "sha256": "39bcb42b1f49893a70f4a4dd0acad106c8212f393c2095d1c57fcf5192a00d70",
+      "isLink": true
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.agents/skills/adclaw-material-evolution",
+      "name": "adclaw-material-evolution",
+      "skillFile": "/Users/zhaohaoyang/.agents/skills/adclaw-material-evolution/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.adclaw/skills/releases/adclaw-material-evolution/R2-d8ff4a769fa2/SKILL.md",
+      "sha256": "a79d98a125980c84c07cf616ecb4f256e735586911859ef14edc197d861fad7d",
+      "isLink": true
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.agents/skills/adclaw-material-inventory",
+      "name": "adclaw-material-inventory",
+      "skillFile": "/Users/zhaohaoyang/.agents/skills/adclaw-material-inventory/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.adclaw/skills/releases/adclaw-material-inventory/R2-d8ff4a769fa2/SKILL.md",
+      "sha256": "7fa60771bb8cd7c20b9f8848c4345b76052836e551d910e1f3e618f4b6bcf7cb",
+      "isLink": true
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.agents/skills/adclaw-material-push",
+      "name": "adclaw-material-push",
+      "skillFile": "/Users/zhaohaoyang/.agents/skills/adclaw-material-push/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.adclaw/skills/releases/adclaw-material-push/R2-d8ff4a769fa2/SKILL.md",
+      "sha256": "ac5984096270de869cbe42b46182d7e9fda3378675a751a8a4d7c803f6e33434",
+      "isLink": true
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.agents/skills/adclaw-material-understanding",
+      "name": "adclaw-material-understanding",
+      "skillFile": "/Users/zhaohaoyang/.agents/skills/adclaw-material-understanding/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.adclaw/skills/releases/adclaw-material-understanding/R3-d8ff4a769fa2/SKILL.md",
+      "sha256": "854c2e8787a3e52b4dd9714bd6b63b9346b4409c88d5010f508d5d454deb52d8",
+      "isLink": true
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.agents/skills/adclaw-mcp-gateway",
+      "name": "adclaw-mcp-gateway",
+      "skillFile": "/Users/zhaohaoyang/.agents/skills/adclaw-mcp-gateway/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.adclaw/skills/releases/adclaw-mcp-gateway/R3-d8ff4a769fa2/SKILL.md",
+      "sha256": "f44739ab075354a0c0b64bc5dc342de104ecf8d69ce9f645362ced8d2a519e41",
+      "isLink": true
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.agents/skills/adclaw-metric-fluctuation-analysis",
+      "name": "adclaw-metric-fluctuation-analysis",
+      "skillFile": "/Users/zhaohaoyang/.agents/skills/adclaw-metric-fluctuation-analysis/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.adclaw/skills/releases/adclaw-metric-fluctuation-analysis/R2-d8ff4a769fa2/SKILL.md",
+      "sha256": "7956421766f9b184b5682b7e34c2fe04dbc7b3c380c81b43aed78c90634334a6",
+      "isLink": true
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.agents/skills/adclaw-query-pc-data",
+      "name": "adclaw-query-pc-data",
+      "skillFile": "/Users/zhaohaoyang/.agents/skills/adclaw-query-pc-data/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.adclaw/skills/releases/adclaw-query-pc-data/R2-d8ff4a769fa2/SKILL.md",
+      "sha256": "1776b982d982d6f1de7b1adb950b40f14f87aceab17fc5202921e58852212d5b",
+      "isLink": true
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.agents/skills/adclaw-query-remote-data",
+      "name": "adclaw-query-remote-data",
+      "skillFile": "/Users/zhaohaoyang/.agents/skills/adclaw-query-remote-data/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.adclaw/skills/releases/adclaw-query-remote-data/R2-d8ff4a769fa2/SKILL.md",
+      "sha256": "1db4f2c1a2dcf97d853b590142d1ed19e451be642786848a363293f8e083edd8",
+      "isLink": true
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.agents/skills/adclaw-sensortower-intelligence",
+      "name": "adclaw-sensortower-intelligence",
+      "skillFile": "/Users/zhaohaoyang/.agents/skills/adclaw-sensortower-intelligence/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.adclaw/skills/releases/adclaw-sensortower-intelligence/R3-d8ff4a769fa2/SKILL.md",
+      "sha256": "0dccab4d04df74c7f7c88c36808a1802df2be54791800f4429055525b23da63d",
+      "isLink": true
+    },
+    {
+      "entry": "/Users/zhaohaoyang/.agents/skills/manage-taskboard",
+      "name": "manage-taskboard",
+      "skillFile": "/Users/zhaohaoyang/.agents/skills/manage-taskboard/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/.agents/skills/manage-taskboard/SKILL.md",
+      "sha256": "552465dc8bd8be3e37b3b7c68f9bb10522b0252ef586cd1403328619f97a70fc",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/Documents/ChatGPT/AI 工作台/.agents/skills/ignis-cli",
+      "name": "ignis-cli",
+      "skillFile": "/Users/zhaohaoyang/Documents/ChatGPT/AI 工作台/.agents/skills/ignis-cli/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/Documents/ChatGPT/AI 工作台/.agents/skills/ignis-cli/SKILL.md",
+      "sha256": "44bc978b59852af884114aab1b251ab41c2c62a38199a0a09296b2e3fc4a6da9",
+      "isLink": false
+    },
+    {
+      "entry": "/Users/zhaohaoyang/Documents/ChatGPT/AI 工作台/.agents/skills/personal-material-learning-loop",
+      "name": "personal-material-learning-loop",
+      "skillFile": "/Users/zhaohaoyang/Documents/ChatGPT/AI 工作台/.agents/skills/personal-material-learning-loop/SKILL.md",
+      "resolvedSkillFile": "/Users/zhaohaoyang/Documents/ChatGPT/AI 工作台/.agents/skills/personal-material-learning-loop/SKILL.md",
+      "sha256": "c90588baa26e8a16cac66bec6df3f55c28a6894a4d1d2f15c9d24831c2359813",
+      "isLink": false
+    }
+  ],
+  "tools": [
+    {
+      "name": "git",
+      "path": "/usr/bin/git",
+      "login": "not_checked"
+    },
+    {
+      "name": "gh",
+      "path": "/Users/zhaohaoyang/.local/bin/gh",
+      "login": "not_checked"
+    },
+    {
+      "name": "node",
+      "path": "/usr/local/bin/node",
+      "login": "not_checked"
+    },
+    {
+      "name": "adclaw-cli",
+      "path": "/Users/zhaohaoyang/.local/bin/adclaw-cli",
+      "login": "not_checked"
+    },
+    {
+      "name": "datalens",
+      "path": "/Users/zhaohaoyang/.local/bin/datalens",
+      "login": "not_checked"
+    },
+    {
+      "name": "ignis",
+      "path": "/Users/zhaohaoyang/.local/bin/ignis",
+      "login": "not_checked"
+    },
+    {
+      "name": "lark-cli",
+      "path": null,
+      "login": "not_checked"
+    },
+    {
+      "name": "obsidian",
+      "path": "/Users/zhaohaoyang/.local/bin/obsidian",
+      "login": "not_checked"
+    },
+    {
+      "name": "taskctl",
+      "path": "/Users/zhaohaoyang/.local/bin/taskctl",
+      "login": "not_checked"
+    }
+  ],
+  "excludedFromCopy": [
+    "auth and provider configs",
+    "native .codex memories/sessions/state",
+    "Taskboard database/leases/state.json",
+    "project runs/raw attachments/media",
+    "travel orders"
+  ],
+  "mainHistoryAudit": {
+    "commits": 0,
+    "flags": []
+  },
+  "sharedFiles": [
+    {
+      "path": ".agents/skills/ignis-cli/SKILL.md",
+      "bytes": 33467,
+      "mode": 420,
+      "sha256": "44bc978b59852af884114aab1b251ab41c2c62a38199a0a09296b2e3fc4a6da9"
+    },
+    {
+      "path": ".agents/skills/personal-material-learning-loop/SKILL.md",
+      "bytes": 8095,
+      "mode": 420,
+      "sha256": "c90588baa26e8a16cac66bec6df3f55c28a6894a4d1d2f15c9d24831c2359813"
+    },
+    {
+      "path": ".agents/skills/personal-material-learning-loop/references/run-contract.md",
+      "bytes": 3709,
+      "mode": 420,
+      "sha256": "36beb919be5b21dcac023ceafa9d9ab826b44ce97f20f34a51966b225e73aa56"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 161,
+      "mode": 420,
+      "sha256": "4d21213920f450867668ac92d3a626141cc441e87c56a60a474873cf6208fae2"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 6798,
+      "mode": 420,
+      "sha256": "e248e08afac42134d76cb1dc5d78c3a5eb075785d8d78f21cacf623ed84182dd"
+    },
+    {
+      "path": "CONTEXT.md",
+      "bytes": 3065,
+      "mode": 420,
+      "sha256": "662637e9f491926a6a24a295604f1b2dda7e80ba5f4eb76f9f62c40764c30cc7"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3782,
+      "mode": 420,
+      "sha256": "f3e2feb7a0507332b809bf728ba50880fdbeb3acc8f0d9c2842d52ded162cbc0"
+    },
+    {
+      "path": "docs/adclaw-managed-skills.md",
+      "bytes": 2967,
+      "mode": 420,
+      "sha256": "564a5c771bb89abf284576e515286d342ba04d0e5d05d0f4c450faee85fdbc62"
+    },
+    {
+      "path": "docs/adr/0001-separate-shared-and-project-tasks.md",
+      "bytes": 443,
+      "mode": 420,
+      "sha256": "54232008881cf434e958960aa67c7927c4845a42d18b66a0a15a9d3ac6233908"
+    },
+    {
+      "path": "docs/adr/0002-separate-provider-file-and-material-identities.md",
+      "bytes": 473,
+      "mode": 420,
+      "sha256": "5abeffbfca5a8bc1ca0279e7164775640033be71e504b05cf5216570963e1410"
+    },
+    {
+      "path": "docs/ai-initiative-weekly-review.md",
+      "bytes": 4657,
+      "mode": 420,
+      "sha256": "4c028705af2070e31086fce38bf4c69291f3ac1cc7840942f3ba58bc96fd57fb"
+    },
+    {
+      "path": "docs/architecture.md",
+      "bytes": 3081,
+      "mode": 420,
+      "sha256": "76998e6173b715feee4f89fffb7f1a10c06242d8a8eaeac4dad413a4166b5069"
+    },
+    {
+      "path": "docs/capability-inventory.md",
+      "bytes": 5998,
+      "mode": 420,
+      "sha256": "260370e660498ed4a0c4fdac975a6c1532750bfe74ac719601ec303825f69188"
+    },
+    {
+      "path": "docs/collaboration-pilot.md",
+      "bytes": 13935,
+      "mode": 420,
+      "sha256": "ddb9b8bc16e1b95bbb9b81eca470c9d9dec26d549e6d0bf6ead60504b8047118"
+    },
+    {
+      "path": "docs/handoffs/adclaw-2026-09-02-audit.md",
+      "bytes": 5455,
+      "mode": 420,
+      "sha256": "d4042f5b0c13e011a60ca2734ffb6d61b0c3efb7925e72a521ac89528dd5e4ea"
+    },
+    {
+      "path": "docs/handoffs/adclaw-2026-09-02-global-memory-review.md",
+      "bytes": 2823,
+      "mode": 420,
+      "sha256": "619a2a1b2befd99fc1efcb77135fa05cf5655c52f58bb69a3ae00a41933dc19a"
+    },
+    {
+      "path": "docs/model-routing-pilot-v1.md",
+      "bytes": 6270,
+      "mode": 420,
+      "sha256": "5c52fec0e28e2c72cd25d7a8c4b4033440b26e5b8151b23af47fcd68785d5969"
+    },
+    {
+      "path": "docs/operations.md",
+      "bytes": 4407,
+      "mode": 420,
+      "sha256": "1477bcda8cbdf4d32532abeff40b4fbacab0634633ac62e1ecde1b029aa1845c"
+    },
+    {
+      "path": "docs/project-routing.md",
+      "bytes": 1884,
+      "mode": 420,
+      "sha256": "51c397985540f409a92f73a713d8cca86f42059bb4aac23eb7b146e41ffef992"
+    },
+    {
+      "path": "docs/rollouts/2026-09-07-model-routing-pilot.md",
+      "bytes": 4540,
+      "mode": 420,
+      "sha256": "6a69d09aa6a03c9534ea899cb2fed7419fb3c00962b9501e28d0292551ad607a"
+    },
+    {
+      "path": "docs/security-and-boundaries.md",
+      "bytes": 1320,
+      "mode": 420,
+      "sha256": "571dd5f0cf9a6c8f5b5eed3a8230fd1b9ea580b9558167d1dde5f4c3c81a946f"
+    },
+    {
+      "path": "docs/shared-baseline-20260905-issue-memory.md",
+      "bytes": 1035,
+      "mode": 420,
+      "sha256": "6ba052989b17e203c68f851cc430011cca458f972f485cb5674e00f78fa41d9b"
+    },
+    {
+      "path": "docs/shared-baseline-20260905-serial-queue.md",
+      "bytes": 1090,
+      "mode": 420,
+      "sha256": "a59d0a7938510fb0d786779d4160bec50b8569faf61a32194174a416e989fb35"
+    },
+    {
+      "path": "docs/sozai-integration.md",
+      "bytes": 7427,
+      "mode": 420,
+      "sha256": "65a05307d9b1d747b4e8be3421359bd4038ff377e57b7b4080fcc6404092a01c"
+    },
+    {
+      "path": "docs/task-contract.md",
+      "bytes": 8547,
+      "mode": 420,
+      "sha256": "d5d24d59c8e5224818977ad7a9e13a7ac8dfa18b5cd6712615d0562f782d6e3e"
+    },
+    {
+      "path": "docs/taskboard-issue-memory.md",
+      "bytes": 10493,
+      "mode": 420,
+      "sha256": "32d0b751b12b863517ffe8d5df56cbf7c50e710e99c44a7931f5b7c5646879bd"
+    },
+    {
+      "path": "docs/taskboard-manual-dispatch.md",
+      "bytes": 10162,
+      "mode": 420,
+      "sha256": "222fb580d5f0b55d36e80e1a66f1193b4b780267207ff3d1690c0553977b4545"
+    },
+    {
+      "path": "docs/taskboard-projects/k1.md",
+      "bytes": 828,
+      "mode": 420,
+      "sha256": "af87b4ae907f99c9013fa30d6b4072f1167063760e7a120410d6064d9cf362bc"
+    },
+    {
+      "path": "docs/taskboard-projects/k2.md",
+      "bytes": 856,
+      "mode": 420,
+      "sha256": "4c3fefe5ee9c7710b6b46eae08c014d13d5f3f9bb5ebf3cbfe50d4cc391296db"
+    },
+    {
+      "path": "docs/taskboard-projects/neo.md",
+      "bytes": 828,
+      "mode": 420,
+      "sha256": "f67d2db1d5c4ee114cff1116e4a2effcc29488d5aee27268983a830bee3a290d"
+    },
+    {
+      "path": "docs/taskboard-projects/shared.md",
+      "bytes": 871,
+      "mode": 420,
+      "sha256": "be0780579758a21c3f3fe8ed0a120f04da5dea103a6f8bff3e86115883cc95a8"
+    },
+    {
+      "path": "docs/taskboard-serial-queue.md",
+      "bytes": 5228,
+      "mode": 420,
+      "sha256": "5d1f54838fd6f0c83bd36ef0015dc4acecc7cadb92947102cb991ac550462e78"
+    },
+    {
+      "path": "docs/taskboard-workflow.md",
+      "bytes": 6924,
+      "mode": 420,
+      "sha256": "4b34ee7deb494bdf1d8fc159354956fa3c11ca02685f535a3192feb3b8b66aa2"
+    },
+    {
+      "path": "integrations/taskboard/issue-memory-worktree-routing.patch",
+      "bytes": 16636,
+      "mode": 420,
+      "sha256": "b76b7370e41527aa2fc943b89f50a038dbf49ba5d75c608a6c59e0cc1cc48614"
+    },
+    {
+      "path": "integrations/taskboard/issue-memory.patch",
+      "bytes": 72574,
+      "mode": 420,
+      "sha256": "485bc54a7c0b909e78fd966507d99e4e813566039a1cacb623d78d15f0757766"
+    },
+    {
+      "path": "integrations/taskboard/manual-immediate-dispatch.patch",
+      "bytes": 17145,
+      "mode": 420,
+      "sha256": "ffc4d95e77998d30d90ed7b919f5fb39b64c1698d7b5d14e4a6f0280ad4bd055"
+    },
+    {
+      "path": "integrations/taskboard/model-routing-pilot.json",
+      "bytes": 307,
+      "mode": 420,
+      "sha256": "ba27036329582074ad49faa3580ac166620ad5d2d92d591502761990d567413b"
+    },
+    {
+      "path": "integrations/taskboard/model-routing-pilot.mjs",
+      "bytes": 3049,
+      "mode": 420,
+      "sha256": "5c44f90ff4dfe1cdf1094e15763a8f3a75f3bff772ec0933c055d76ab98220c9"
+    },
+    {
+      "path": "integrations/taskboard/model-routing-pilot.patch",
+      "bytes": 11591,
+      "mode": 420,
+      "sha256": "3ff566465eb40293485970a23fe9112ec0b9c4d6e75b4b3d4f88f3c49be65464"
+    },
+    {
+      "path": "integrations/taskboard/model-routing-pilot.test.mjs",
+      "bytes": 9115,
+      "mode": 420,
+      "sha256": "4ca623279c4573c46ad9835bbb8d02680acd83eeed05b1680ed5e9bfae26e518"
+    },
+    {
+      "path": "integrations/taskboard/project-serial-queue.patch",
+      "bytes": 38241,
+      "mode": 420,
+      "sha256": "48fa6d96355fadc330aaf807acf8d26e2646f229afe1c48af2e990b5f281a5de"
+    },
+    {
+      "path": "integrations/taskboard/trial-runtime.mjs",
+      "bytes": 10210,
+      "mode": 420,
+      "sha256": "8e68ee0e07c956bfe398546e6723b85bf691b7789117db07d315c55960505738"
+    },
+    {
+      "path": "integrations/taskboard/启动试用版.command",
+      "bytes": 115,
+      "mode": 448,
+      "sha256": "16fde180c05c9df697f79e2e5225d20127b4dcd17486adbd7f3ac8fda503a848"
+    },
+    {
+      "path": "integrations/taskboard/恢复正式版.command",
+      "bytes": 118,
+      "mode": 448,
+      "sha256": "ae554ca7c8bd0664dce8e9ecc5fb55a548a8679c8d4a1ed1c0ac139112860cee"
+    },
+    {
+      "path": "personal/LEARNING-CANDIDATES.md",
+      "bytes": 325,
+      "mode": 420,
+      "sha256": "b17285459c28ece69f65215214c76160d199bd22defdc0b88797337d8f05505c"
+    },
+    {
+      "path": "personal/POLICY.md",
+      "bytes": 1276,
+      "mode": 420,
+      "sha256": "8e974085614d35f23411adfb1720c1f4cfb67ecef7d3989ddd728971bb532a1c"
+    },
+    {
+      "path": "templates/PROJECT.md",
+      "bytes": 1141,
+      "mode": 420,
+      "sha256": "3b05ada8b26029414062d9cce90e1f1360ea9d92a6bb6684e2c00e8f27a57411"
+    },
+    {
+      "path": "templates/collaboration-intake.md",
+      "bytes": 1360,
+      "mode": 420,
+      "sha256": "678dbb86046dbdf5182e45f9a86361291d81d2dc55052a16d2c8594909b4cb4c"
+    },
+    {
+      "path": "templates/collaboration-review.md",
+      "bytes": 1097,
+      "mode": 420,
+      "sha256": "d3fcadd3509cb7bbd6dc72b63a2ff6621d19b29a06b9cfe9a6528d17498539e5"
+    },
+    {
+      "path": "templates/collaboration-status-update.md",
+      "bytes": 932,
+      "mode": 420,
+      "sha256": "1f14c32416b24d2654566fcc7090d5b8df09e03abd14c026273a14fef7ab8e51"
+    },
+    {
+      "path": "templates/obsidian-ai-initiative.md",
+      "bytes": 210,
+      "mode": 420,
+      "sha256": "a82d9609fc091f1630939d6a4990375529e279312cc949a4487ecaf4d4a2c619"
+    },
+    {
+      "path": "templates/obsidian-plan-item.md",
+      "bytes": 223,
+      "mode": 420,
+      "sha256": "8620ccf2ed59129414a54c40149c1efa03c0c4c8eaafeb157fc03a2746348f98"
+    },
+    {
+      "path": "templates/run/asset-manifest.csv",
+      "bytes": 253,
+      "mode": 420,
+      "sha256": "c6184c5abe493f7ce7a8fdc918c3d8a3a2bae0855e3b682055da49f2e76c75e8"
+    },
+    {
+      "path": "templates/run/concepts.md",
+      "bytes": 264,
+      "mode": 420,
+      "sha256": "c63066a370bf2508525e39407957848fcca449bf2be804a187d3365700876490"
+    },
+    {
+      "path": "templates/run/directions.md",
+      "bytes": 263,
+      "mode": 420,
+      "sha256": "64cc24b9441f280643d85dee919aeb036979e99d00184265984b2135a194efd2"
+    },
+    {
+      "path": "templates/run/insight.md",
+      "bytes": 185,
+      "mode": 420,
+      "sha256": "11583f2b912e0d72cc1a28c5a1384c4784948ee4e6f01ea4289351f8712db2db"
+    },
+    {
+      "path": "templates/run/market-evidence.jsonl",
+      "bytes": 172,
+      "mode": 420,
+      "sha256": "fd819a344f196a18aa495a7ae3c23f119327b051c7729f724280db782b57422e"
+    },
+    {
+      "path": "templates/run/personal-feedback.md",
+      "bytes": 341,
+      "mode": 420,
+      "sha256": "41a8ac88eedd9a8230caf11e568cffcce04deb5f60b157b4ea55ac59c4ec30a0"
+    },
+    {
+      "path": "templates/run/results.md",
+      "bytes": 129,
+      "mode": 420,
+      "sha256": "1add0b4b59b1ce1ff717d6edd4e3faaf2f4c762a3b3e1d746c45f939efcdb8ff"
+    },
+    {
+      "path": "templates/run/rights-ledger.csv",
+      "bytes": 90,
+      "mode": 420,
+      "sha256": "5485ffa19441d550c502330527d5325eea864806ebdedb225ee385b09dfcbebb"
+    },
+    {
+      "path": "templates/run/run.md",
+      "bytes": 603,
+      "mode": 420,
+      "sha256": "cea77835236fc71365445a24eaa4cec04f111eefd2a0b654d13076518d3c3dfa"
+    },
+    {
+      "path": "templates/run/test-plan.md",
+      "bytes": 237,
+      "mode": 420,
+      "sha256": "b06b16337b4d2bb1eea5187eaa899b9e16d21cdce6a88d6296f5c0932bab8e05"
+    },
+    {
+      "path": "templates/sozai-agent-intake.md",
+      "bytes": 3349,
+      "mode": 420,
+      "sha256": "d46645717c1b2236c738051f5faa4578c299a69408ad2ce40020954b012b3156"
+    },
+    {
+      "path": "docs/github-sync.md",
+      "bytes": 6175,
+      "mode": 420,
+      "sha256": "bbf0de9cf7566fb570e73321d5367990759166c20be94394d15f3112b85066bc"
+    },
+    {
+      "path": "templates/account-handoff.md",
+      "bytes": 896,
+      "mode": 420,
+      "sha256": "785327d6dc86bb85eba792b0a55a6c2d9aa8f87c0b7dc20e59422fe2a2ceeb64"
+    },
+    {
+      "path": "integrations/github-sync/sync.mjs",
+      "bytes": 7144,
+      "mode": 420,
+      "sha256": "5ab531d5d1101b55b249cc6ceb82645c5fc1ec342540836545acfa6d770114c2"
+    },
+    {
+      "path": "integrations/github-sync/sync.test.mjs",
+      "bytes": 5632,
+      "mode": 420,
+      "sha256": "20185d177d8253341b6a37de4348e4df7add6f1fbce4b648f721b2c1a3bc0450"
+    },
+    {
+      "path": "docs/rollouts/2026-09-10-github-sync-v1.md",
+      "bytes": 3206,
+      "mode": 420,
+      "sha256": "511e132a91664a97ca22b5b11a70281c94eb0428258d54cad99df4b68146774e"
+    },
+    {
+      "path": "docs/rollouts/2026-09-09-taskboard-1.1.22-compatibility.md",
+      "bytes": 5608,
+      "mode": 420,
+      "sha256": "df0271840b522a8878b0d898fe822d6d5a92f396f9c02399290f1f8ab870d57d"
+    },
+    {
+      "path": "docs/rollouts/2026-09-09-taskboard-update-recovery.md",
+      "bytes": 3739,
+      "mode": 420,
+      "sha256": "22b394fb542baa1f114fbf5a2dd612baa742dba66cd8c41bd63da827abdf8d5c"
+    },
+    {
+      "path": "integrations/taskboard/build-compat.mjs",
+      "bytes": 3595,
+      "mode": 420,
+      "sha256": "04db712024d50a42c6ada5c501e8fd3a6c12c541a21a09d600d39c6890567d08"
+    },
+    {
+      "path": "integrations/taskboard/compat-1.1.22.patch",
+      "bytes": 88148,
+      "mode": 420,
+      "sha256": "7a9bb33c3e08dffc9d374118fa871145dcaef69fb8a3ab891785f479daab3374"
+    },
+    {
+      "path": "integrations/taskboard/flock_supervisor.py",
+      "bytes": 3912,
+      "mode": 420,
+      "sha256": "fc81e2f174b8b01857a8dcf1a546e0f084be7d482453d4129686d49dafcb001b"
+    },
+    {
+      "path": "integrations/taskboard/test_flock_supervisor.py",
+      "bytes": 4057,
+      "mode": 420,
+      "sha256": "e3d0ff105efe6f00c51c65fa0c4c9a4670ab3a5292f29119c6b0bde64d3cd41c"
+    },
+    {
+      "path": "integrations/taskboard/upgrade-compat.test.mjs",
+      "bytes": 2025,
+      "mode": 420,
+      "sha256": "55beacb6cb75b56d651a60866831c44dbb46798824b736de2928360429194fb3"
+    },
+    {
+      "path": "integrations/taskboard/verify-compat.mjs",
+      "bytes": 1451,
+      "mode": 420,
+      "sha256": "8aec249a914ffeff7c9049f47af008f8adda7957d319a89e9bf8122bfcea47c5"
+    },
+    {
+      "path": "integrations/taskboard/verify-compat.test.mjs",
+      "bytes": 1545,
+      "mode": 420,
+      "sha256": "858721be7f608f7e3a7d43470caf619f92eba89e34237b423470a5003dfdd0f9"
+    },
+    {
+      "path": "docs/handoffs/2026-09-10-same-mac/START-HERE.md",
+      "bytes": 7719,
+      "mode": 420,
+      "sha256": "97d2ae8e674db39f2956ee7e8a07735a884217e954930aca6a61a2244d21bb40"
+    },
+    {
+      "path": "docs/handoffs/2026-09-10-same-mac/NEW-ACCOUNT-PROMPT.md",
+      "bytes": 2514,
+      "mode": 420,
+      "sha256": "5c3c978e31db818e58fe46953c048c60f59b0e40d3717941ba1a0fe07be7bb5a"
+    },
+    {
+      "path": "docs/handoffs/2026-09-10-same-mac/prepare.mjs",
+      "bytes": 6905,
+      "mode": 420,
+      "sha256": "9b72e356e3dafe15006fc344e3ca3c175689798815f87f8dae56195afeee8cc6"
+    },
+    {
+      "path": "docs/handoffs/2026-09-10-same-mac/check-local.mjs",
+      "bytes": 2570,
+      "mode": 420,
+      "sha256": "59a3f1daf88214ff8d91fe68de40005ed11c5122d6dccc31283ec1be2bf4b8f3"
+    },
+    {
+      "path": "docs/handoffs/2026-09-10-same-mac/DELIVERY.md",
+      "bytes": 3553,
+      "mode": 420,
+      "sha256": "d5a064f863e6016eb996ca8eb1bcae1bf3d2a03534f975ddd964f01441fd35d6"
+    },
+    {
+      "path": "docs/handoffs/2026-09-10-same-mac/app-index.json",
+      "bytes": 2858,
+      "mode": 420,
+      "sha256": "dcd8a6ee1faac190a95daf348478cd52bd0056bcbad3b347623215c8e733c2a7"
+    }
+  ],
+  "skipped": []
+}
