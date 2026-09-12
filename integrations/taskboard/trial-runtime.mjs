@@ -15,7 +15,7 @@ const dataDirectory = `${userRoot}/Library/Application Support/Codex Taskboard`;
 const controlDirectory = `${userRoot}/.local/state/taskboard-trial`;
 const taskctl = `${appRoot}/Contents/Resources/bin/taskctl`;
 const mode = process.argv[2];
-if (!["start", "restart", "rollback"].includes(mode)) throw new Error("Usage: trial-runtime.mjs start|restart|rollback");
+if (!["start", "restart", "recover", "rollback"].includes(mode)) throw new Error("Usage: trial-runtime.mjs start|restart|recover|rollback");
 
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 function processes() {
@@ -42,7 +42,8 @@ function signal(record, value, allowOrphan = false) {
   process.kill(record.pid, value);
 }
 async function waitExit(record) {
-  for (let attempt = 0; attempt < 450; attempt++) {
+  const deadline = Date.now() + 45_000;
+  while (Date.now() < deadline) {
     if (!processes().some((candidate) => candidate.pid === record.pid)) return;
     let state;
     try { state = execFileSync("/bin/ps", ["-p", String(record.pid), "-o", "stat="], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); }
@@ -92,6 +93,8 @@ if (mode === "rollback") {
 } else {
   await access(path.join(trialRoot, "dist/web/index.html"));
   const trialRuntimes = initial.filter((record) => record.executable === node && args(record.pid).includes(`${trialRoot}/scripts/codex-injector.mjs`));
+  const officialRuntimes = initial.filter((record) => record.executable === node && args(record.pid).includes(`${officialRoot}/scripts/codex-injector.mjs`));
+  if (mode === "recover" && (trialRuntimes.length !== 1 || officialRuntimes.length !== 1)) throw new Error("Recover requires one verified official runtime and one trial runtime; no process changed.");
   if (mode === "restart" && trialRuntimes.length !== 1) throw new Error("Restart requires exactly one existing trial runtime; no process changed.");
   if (mode === "start" && trialRuntimes.length) {
     console.log("Trial already running; no duplicate launcher started.");
@@ -105,7 +108,15 @@ if (mode === "rollback") {
   await chmod(backup, 0o600);
   const integrity = execFileSync("/usr/bin/sqlite3", [backup, "PRAGMA integrity_check;"], { encoding: "utf8" }).trim();
   if (integrity !== "ok") throw new Error("Backup integrity check failed; no process changed.");
-  await stopPanelRuntime(mode === "restart" ? trialRoot : officialRoot, initial);
+  if (mode === "recover") {
+    // An App update can launch the official service while the personal trial
+    // still owns the same database. Close both writers, then attach only the
+    // trial to the existing Codex process. Never downgrade the signed App.
+    await stopPanelRuntime(officialRoot, initial);
+    await stopPanelRuntime(trialRoot, processes());
+  } else {
+    await stopPanelRuntime(mode === "restart" ? trialRoot : officialRoot, initial);
+  }
   const env = { ...process.env };
   for (const key of Object.keys(env)) if (key.startsWith("CODEX_TASKBOARD_")) delete env[key];
   delete env.CODEX_API_KEY;

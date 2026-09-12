@@ -1,6 +1,8 @@
 # AI Native Workflow
 
-个人素材学习闭环仓库。它不提供统一前端，而是让 Codex 调度 DataLens、AdClaw、Ignis 与人工审核，完成：
+两个账号使用 GitHub 交接时，先读 [轻量同步说明](docs/github-sync.md)。当前采用按需检查、拉取和审阅后推送，不自动同步账号凭据、原生对话或 Taskboard 数据库。
+
+个人素材学习闭环仓库。Codex 调度 DataLens、AdClaw、Ignis 与人工审核，Taskboard 提供任务入口与进度视图，完成：
 
 `市场证据 → 标签级方向 → 概念 → 素材 → 测试计划 → 结果 → 洞察 → 下一轮`
 
@@ -15,7 +17,7 @@
 | `project/K2` | K2 独立运行记录 | 只使用 K2 的 `PROJECT.md` 与 `runs/` |
 | `project/neo` | neo 独立运行记录 | 只使用 neo 的 `PROJECT.md` 与 `runs/` |
 
-三个项目分支共享本机已登录的 DataLens / AdClaw / Ignis CLI 能力与仓库内 Skill，但不共享项目事实、Session、素材记录或实验结论。项目分支需要共享能力更新时，从 `main` 合并；项目经验只有经过人工确认后才回灌到 `main` 的 `personal/`。
+三个项目分支复用已获授权的 CLI 能力与仓库内 Skill，但不共享项目事实、Session、素材记录或实验结论。共享能力更新按 [任务与记忆契约](docs/task-contract.md) 显式下发，不把 `main` 整体合并进正在工作的项目；项目经验只有经过人工确认后才回灌到 `main` 的 `personal/`。
 
 ## 任务模型
 
@@ -24,7 +26,14 @@
 - “通用工作流优化”是通用项目默认 Codex 任务，负责 `main` 与共享基线；K1、K2、neo 各复用一个默认 Codex 项目任务，只处理对应分支中的业务内容。
 - Codex 对话之间不依赖隐式记忆共享；能力下发和经验回流遵循 [任务与记忆契约](docs/task-contract.md)。
 - Taskboard 的对象关系、自动认领和状态流转见 [Taskboard 推荐工作流](docs/taskboard-workflow.md)；Taskboard、Codex、Obsidian、飞书与 GitHub 的分流和事实源边界遵循 [协作试运行协议](docs/collaboration-pilot.md)。
-- 本机运行 `codex-taskboard` 打开桌面启动器；首次显示左侧入口需要完全退出普通 Codex，再由 Codex Taskboard App 重新启动。
+- 日常使用已配置的「AI 工作台 Taskboard」受控入口；当前安装与回退依据见 [兼容版上线记录](docs/rollouts/2026-09-12-taskboard-compat5-production.md)，不要把历史首次安装步骤当成每次使用都要重启 Codex。
+
+## 仓库与进展入口
+
+- 本仓库：共享工作流、项目契约、Skill、模板和经过审阅的文本记录。
+- [AI-codex-taskboard](https://github.com/haoyang1987/AI-codex-taskboard)：独立私有看板软件仓库；候选分支和预览不等于已上线版本。
+- [Skill 卡片预览](docs/rollouts/2026-09-12-skill-catalog-cards.md)：类型分组、卡片与详情已完成预览，未作为生产版本启用。
+- Obsidian「个人工作台 → AI工作流专项规划和推进」：当前结论、项目进展、议题与规则单向镜像；每周五 22:30 复盘。
 
 ## 开始一次运行
 

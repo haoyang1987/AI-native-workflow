@@ -1,0 +1,285 @@
+--- a/web/src/components/SkillCatalog.tsx
++++ b/web/src/components/SkillCatalog.tsx
+@@ -1,4 +1,4 @@
+-import { useEffect, useMemo, useState } from "react";
++import { useEffect, useMemo, useRef, useState } from "react";
+ import { resolveTaskboardUrl } from "../api";
+ import { useTaskboardI18n } from "../i18n";
+ import "./SkillCatalog.css";
+@@ -34,6 +34,18 @@
+   { id: "worker-20x", zh: "20X Worker", en: "20X Worker" },
+ ];
+ 
++// Browsing categories only; never used for execution or capability routing.
++const CATEGORIES = [
++  { id: "insight", zh: "市场与研究", en: "Market & research", mark: "◎", hint: ["市场机会、竞品与专题研究", "Opportunities, competitors, and research"], names: /(?:adclaw-(?:aggclaw|sensortower|gameplay-analysis)|^(?:deep-research|research|defuddle))/i },
++  { id: "data", zh: "数据与分析", en: "Data & analytics", mark: "▥", hint: ["数据查询、指标归因与表格处理", "Queries, metrics, and spreadsheets"], names: /(?:adclaw-(?:query-|funplus-data|mcp-gateway|metric-|campaign-)|datalens|spreadsheets|excel-live)/i },
++  { id: "creative", zh: "素材与创意", en: "Creative & media", mark: "◇", hint: ["素材理解、制作与创意迭代", "Material understanding, production, and iteration"], names: /(?:adclaw-material-|^ignis|^imagegen$|^sora$|^appgrowing-material)/i },
++  { id: "design", zh: "设计与文档", en: "Design & documents", mark: "▧", hint: ["设计、演示、文档与知识整理", "Designs, presentations, and knowledge"], names: /(?:figma|canva|documents|presentations|^pdf(?::|$)|^visualize|^obsidian|^json-canvas$)/i },
++  { id: "development", zh: "开发与部署", en: "Development", mark: "⌘", hint: ["代码实现、检查与部署工具", "Implementation, checks, and deployment"], names: /^(?:agents-sdk|cloudflare|code-review|codebase-design|diagnosing-bugs|domain-modeling|durable-objects|git-guardrails|migrate-to-|nextjs-|ponytail-review|prototype|resolving-|sandbox-|scaffold-|setup-pre-commit|sites:|tdd$|turnstile-|web-perf|workers-|wrangler)/i },
++  { id: "workflow", zh: "工作流与协作", en: "Workflow & collaboration", mark: "⇄", hint: ["任务编排、Skill 管理与协作", "Task orchestration, skills, and collaboration"], names: /^(?:personal-material-learning-loop|manage-taskboard|adclaw-game-basic-info|skill-|plugin-|openai-docs|writing-for-agents|template-creator|chronicle|ds-vision-skill|wizard)/i },
++  { id: "other", zh: "其他工具", en: "Other tools", mark: "＋", hint: ["通用工具与尚未归类的能力", "General tools and uncategorized skills"], names: /.*/ },
++] as const;
++const categoryFor = (skill: CatalogSkill) => CATEGORIES.find((category) => category.names.test(skill.name))!;
++
+ export function SkillCatalog({ projectId }: SkillCatalogProps) {
+   const { text } = useTaskboardI18n();
+   const [backend, setBackend] = useState<SkillBackend>("desktop");
+@@ -43,12 +55,21 @@
+   const [error, setError] = useState<string | null>(null);
+   const [search, setSearch] = useState("");
+   const [refreshRequest, setRefreshRequest] = useState(0);
++  const [category, setCategory] = useState("all");
++  const [selectedId, setSelectedId] = useState<string | null>(null);
++  const dialogRef = useRef<HTMLDialogElement>(null);
++  const selectedSkill = catalog?.skills.find((skill) => skill.id === selectedId);
+ 
+   useEffect(() => {
++    if (selectedSkill && !dialogRef.current?.open) dialogRef.current?.showModal();
++  }, [selectedSkill]);
++
++  useEffect(() => {
+     const controller = new AbortController();
+     setLoading(true);
+     setError(null);
+     setCatalog(null);
++    setSelectedId(null);
+ 
+     const params = new URLSearchParams({ backend, scope });
+     fetch(resolveTaskboardUrl(`/api/projects/${encodeURIComponent(projectId)}/skill-catalog?${params}`), {
+@@ -80,8 +101,17 @@
+     ));
+   }, [catalog?.skills, search]);
+ 
++  const groups = CATEGORIES.map((type) => ({
++    ...type, skills: visibleSkills.filter((skill) => categoryFor(skill).id === type.id),
++  })).filter((type) => type.skills.length > 0);
++  const shownGroups = groups.filter((type) => category === "all" || category === type.id);
++
+   return (
+     <section className="skill-catalog" aria-label={text("技能目录", "Skill catalog")}>
++      <header className="skill-catalog-heading">
++        <div><p className="skill-catalog-eyebrow">SKILL LIBRARY</p><h2>{text("找到需要的能力", "Find the right skill")}</h2></div>
++        <span className="skill-catalog-readonly">{text("只读目录", "Read-only catalog")}</span>
++      </header>
+       <div className="skill-catalog-controls">
+         <div className="skill-catalog-group" role="group" aria-label={text("执行环境", "Execution environment")}>
+           {BACKENDS.map((option) => (
+@@ -122,42 +152,62 @@
+         </button>
+       </div>
+ 
+-      <p className="skill-catalog-note">
+-        {text("目录仅展示已发现的元数据；未触发技能执行。", "The catalog shows discovered metadata only; no skill has been executed.")}
+-      </p>
+-
+       {loading ? <p className="skill-catalog-state">{text("正在加载技能目录…", "Loading skill catalog…")}</p>
+         : error ? <p className="skill-catalog-state error" role="alert">{text("无法加载技能目录：", "Unable to load skill catalog: ")}{error}</p>
+           : catalog?.availability === "unavailable" ? <p className="skill-catalog-state unavailable" role="status">
+             {text("此执行环境不可用", "This execution environment is unavailable")}{catalog.reason ? `：${catalog.reason}` : ""}
+           </p>
+             : <>
+-              <p className="skill-catalog-summary">
+-                {text(`已发现 ${catalog?.skills.length ?? 0} 个技能。`, `${catalog?.skills.length ?? 0} skills discovered.`)}
+-                {catalog?.updatedAt ? ` ${text("目录更新时间：", "Catalog updated: ")}${new Date(catalog.updatedAt).toLocaleString()}` : ""}
++              <nav className="skill-catalog-categories" aria-label={text("技能类型", "Skill types")}>
++                <button type="button" className={category === "all" ? "active" : ""} aria-pressed={category === "all"} onClick={() => setCategory("all")}>
++                  {text("全部", "All")} <span>{visibleSkills.length}</span>
++                </button>
++                {groups.map((type) => <button key={type.id} type="button" className={category === type.id ? "active" : ""} aria-pressed={category === type.id} onClick={() => setCategory(type.id)}>
++                  {text(type.zh, type.en)} <span>{type.skills.length}</span>
++                </button>)}
++              </nav>
++              <p className="skill-catalog-summary" role="status">
++                {text(`显示 ${shownGroups.reduce((count, type) => count + type.skills.length, 0)} / ${catalog?.skills.length ?? 0} 个技能`, `Showing ${shownGroups.reduce((count, type) => count + type.skills.length, 0)} / ${catalog?.skills.length ?? 0} skills`)}
++                <span>{text("点击卡片查看详情", "Select a card for details")}</span>
+               </p>
+-              {visibleSkills.length === 0 ? <p className="skill-catalog-state">{text("没有匹配的技能。", "No matching skills.")}</p>
+-                : <ul className="skill-catalog-list">
+-                  {visibleSkills.map((skill) => (
+-                    <li key={skill.id} className="skill-catalog-item">
+-                      <details>
+-                        <summary>
+-                          <span className="skill-catalog-name">{skill.name}</span>
+-                          <span className="skill-catalog-description">{skill.description || text("未提供描述。", "No description provided.")}</span>
+-                          {!skill.enabled && <span className="skill-catalog-badge">{text("未启用", "Disabled")}</span>}
+-                        </summary>
+-                        <p>{skill.description || text("未提供描述。", "No description provided.")}</p>
+-                        <dl>
+-                          <div><dt>{text("技能标识", "Skill ID")}</dt><dd>{skill.id}</dd></div>
+-                          <div><dt>{text("来源路径", "Source path")}</dt><dd>{skill.path}</dd></div>
+-                          <div><dt>{text("目录范围", "Catalog scope")}</dt><dd>{skill.scope}</dd></div>
+-                          <div><dt>{text("端到端验证", "End-to-end verification")}</dt><dd>{text("尚无端到端验证记录", "No end-to-end verification record")}</dd></div>
+-                        </dl>
+-                      </details>
+-                    </li>
+-                  ))}
+-                </ul>}
++              {shownGroups.length === 0 ? <div className="skill-catalog-empty">
++                <p>{text("没有匹配的技能。", "No matching skills.")}</p>
++                <button type="button" className="button secondary" onClick={() => { setSearch(""); setCategory("all"); }}>{text("清除筛选", "Clear filters")}</button>
++              </div> : shownGroups.map((type) => <section key={type.id} className={`skill-type-section skill-type-${type.id}`} aria-label={text(type.zh, type.en)}>
++                <header className="skill-type-heading"><span className="skill-type-symbol" aria-hidden="true">{type.mark}</span><div><h3>{text(type.zh, type.en)} <span>{type.skills.length}</span></h3><p>{text(type.hint[0], type.hint[1])}</p></div></header>
++                <ul className="skill-catalog-list">
++                  {type.skills.map((skill) => <li key={skill.id}>
++                    <button type="button" className="skill-catalog-card" aria-label={text(`查看 ${skill.name} 详情`, `View ${skill.name} details`)} aria-haspopup="dialog" onClick={() => setSelectedId(skill.id)}>
++                      <span className="skill-card-top"><span className="skill-card-icon" aria-hidden="true">{type.mark}</span><span className="skill-card-origin">{skill.scope}</span>{!skill.enabled && <span className="skill-catalog-badge">{text("未启用", "Disabled")}</span>}</span>
++                      <span className="skill-catalog-name">{skill.name}</span>
++                      <span className="skill-catalog-description">{skill.description || text("未提供描述。", "No description provided.")}</span>
++                      <span className="skill-card-footer">{text("查看详情", "View details")}<span aria-hidden="true">↗</span></span>
++                    </button>
++                  </li>)}
++                </ul>
++              </section>)}
++              <footer className="skill-catalog-note">
++                <span>{text("按用途归类，仅用于浏览，不改变技能调度。", "Categories are for browsing only, not execution routing.")}</span>
++                {catalog?.updatedAt && <span>{text("更新于 ", "Updated ")}{new Date(catalog.updatedAt).toLocaleString()}</span>}
++              </footer>
+             </>}
++      {selectedSkill && <dialog ref={dialogRef} className={`skill-detail-dialog skill-type-${categoryFor(selectedSkill).id}`} aria-labelledby="skill-detail-title" onClose={() => setSelectedId(null)} onClick={(event) => { if (event.target === event.currentTarget) dialogRef.current?.close(); }}>
++        <div className="skill-detail-shell">
++          <header className="skill-detail-heading"><span className="skill-detail-category">{text(categoryFor(selectedSkill).zh, categoryFor(selectedSkill).en)}</span><button type="button" className="skill-detail-close" aria-label={text("关闭详情", "Close details")} onClick={() => dialogRef.current?.close()}>×</button></header>
++          <span className="skill-card-icon skill-detail-icon" aria-hidden="true">{categoryFor(selectedSkill).mark}</span>
++          <h2 id="skill-detail-title">{selectedSkill.name}</h2>
++          <p className="skill-detail-description">{selectedSkill.description || text("未提供描述。", "No description provided.")}</p>
++          <dl className="skill-detail-metadata">
++            <div><dt>{text("执行环境", "Execution environment")}</dt><dd>{text(BACKENDS.find((item) => item.id === backend)!.zh, BACKENDS.find((item) => item.id === backend)!.en)}</dd></div>
++            <div><dt>{text("启用状态", "Enabled status")}</dt><dd>{selectedSkill.enabled ? text("已启用（目录标记）", "Enabled in catalog") : text("未启用", "Disabled")}</dd></div>
++            <div><dt>{text("目录范围", "Catalog scope")}</dt><dd>{selectedSkill.scope}</dd></div>
++            <div><dt>{text("来源路径", "Source path")}</dt><dd>{selectedSkill.path}</dd></div>
++            <div><dt>{text("技能标识", "Skill ID")}</dt><dd>{selectedSkill.id}</dd></div>
++            <div><dt>{text("端到端验证", "End-to-end verification")}</dt><dd>{text("尚无端到端验证记录", "No end-to-end verification record")}</dd></div>
++          </dl>
++          <p className="skill-detail-note">{text("目录仅展示已发现的元数据；未触发技能执行。", "The catalog shows discovered metadata only; no skill has been executed.")}</p>
++        </div>
++      </dialog>}
+     </section>
+   );
+ }
+--- a/web/src/components/SkillCatalog.css
++++ b/web/src/components/SkillCatalog.css
+@@ -1,20 +1,68 @@
+-.skill-catalog { padding: 4px 0 28px; color: var(--text-primary); }
++.project-readme-content:has(> .skill-catalog) { width: min(1160px, 100%); }
++.skill-catalog { padding: 8px 0 32px; color: var(--text-primary); }
++.skill-catalog-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
++.skill-catalog-eyebrow { margin: 0 0 7px; color: var(--text-tertiary); font-size: 10px; font-weight: 600; letter-spacing: .16em; }
++.skill-catalog-heading h2 { margin: 0; font-size: 23px; font-weight: 600; letter-spacing: -.025em; }
++.skill-catalog-readonly { padding: 5px 9px; border: 1px solid var(--border); border-radius: 6px; color: var(--text-secondary); font-size: 11px; white-space: nowrap; }
+ .skill-catalog-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+-.skill-catalog-group { display: inline-flex; padding: 2px; border: 1px solid var(--border); border-radius: 7px; }
+-.skill-catalog-toggle { border: 0; border-radius: 5px; padding: 5px 9px; background: transparent; color: var(--text-secondary); font: inherit; font-size: 12px; cursor: pointer; }
+-.skill-catalog-toggle.active { background: var(--accent, #5e6ad2); color: white; }
+-.skill-catalog-search { flex: 1 1 220px; min-width: 0; padding: 7px 9px; border: 1px solid var(--border); border-radius: 6px; background: var(--background, transparent); color: inherit; font: inherit; font-size: 13px; }
+-.skill-catalog-note, .skill-catalog-summary, .skill-catalog-state { margin: 14px 0; color: var(--text-tertiary); font-size: 13px; }
+-.skill-catalog-state.error { color: #dc2626; }
+-.skill-catalog-state.unavailable { color: var(--text-secondary); }
+-.skill-catalog-list { display: grid; gap: 8px; padding: 0; margin: 0; list-style: none; }
+-.skill-catalog-item { border: 1px solid var(--border); border-radius: 7px; background: var(--background-secondary, transparent); }
+-.skill-catalog-item summary { display: flex; align-items: baseline; gap: 8px; padding: 11px 12px; cursor: pointer; }
+-.skill-catalog-name { font-size: 14px; font-weight: 600; }
+-.skill-catalog-description { min-width: 0; overflow: hidden; color: var(--text-tertiary); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+-.skill-catalog-badge { margin-left: auto; color: var(--text-tertiary); font-size: 12px; }
+-.skill-catalog-item p { margin: 0 12px 10px; color: var(--text-secondary); font-size: 13px; white-space: pre-wrap; }
+-.skill-catalog-item dl { margin: 0; padding: 0 12px 12px; font-size: 12px; }
+-.skill-catalog-item dl div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 8px; padding-top: 6px; }
+-.skill-catalog-item dt { color: var(--text-tertiary); }
+-.skill-catalog-item dd { margin: 0; overflow-wrap: anywhere; color: var(--text-secondary); }
++.skill-catalog-group { display: inline-flex; padding: 3px; background: var(--surface-muted); border: 1px solid var(--border); border-radius: 8px; }
++.skill-catalog-toggle { border: 0; border-radius: 5px; padding: 6px 9px; background: transparent; color: var(--text-secondary); font: inherit; font-size: 12px; cursor: pointer; }
++.skill-catalog-toggle.active { background: var(--surface-raised); color: var(--text-primary); box-shadow: 0 1px 3px #00000012; }
++.skill-catalog-search { flex: 1 1 240px; min-width: 0; padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: inherit; font: inherit; font-size: 13px; }
++.skill-catalog-categories { display: flex; flex-wrap: wrap; gap: 6px; margin: 20px 0 12px; }
++.skill-catalog-categories button { display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px; border: 1px solid transparent; border-radius: 7px; background: transparent; color: var(--text-secondary); font: inherit; font-size: 12px; cursor: pointer; }
++.skill-catalog-categories button:hover { background: var(--surface-hover); }
++.skill-catalog-categories button.active { color: var(--accent); background: var(--accent-soft); }
++.skill-catalog-categories button span { font-size: 10px; font-variant-numeric: tabular-nums; opacity: .8; }
++.skill-catalog-summary { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin: 0 0 24px; color: var(--text-tertiary); font-size: 12px; }
++.skill-type-section { margin: 0 0 28px; }
++.skill-type-insight { --skill-color: #9b85d8; }
++.skill-type-data { --skill-color: #558be2; }
++.skill-type-creative { --skill-color: #cb7c4d; }
++.skill-type-design { --skill-color: #bc75ac; }
++.skill-type-development { --skill-color: #519f98; }
++.skill-type-workflow { --skill-color: #889957; }
++.skill-type-other { --skill-color: #8b8c98; }
++.skill-type-heading { display: flex; align-items: center; gap: 10px; margin-bottom: 13px; }
++.skill-type-symbol { color: var(--skill-color); font-size: 20px; width: 25px; text-align: center; }
++.skill-type-heading h3 { margin: 0; font-size: 14px; font-weight: 600; }
++.skill-type-heading h3 span { margin-left: 5px; color: var(--text-tertiary); font-size: 11px; font-weight: 400; }
++.skill-type-heading p { margin: 4px 0 0; color: var(--text-tertiary); font-size: 12px; }
++.skill-catalog-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 12px; padding: 0; margin: 0; list-style: none; }
++.skill-catalog-list li { min-width: 0; }
++.skill-catalog-card { display: flex; flex-direction: column; width: 100%; height: 100%; min-height: 202px; padding: 17px; text-align: left; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-raised); color: var(--text-primary); font: inherit; cursor: pointer; transition: border-color .15s, background .15s; }
++.skill-catalog-card:hover { border-color: var(--skill-color); background: var(--surface-hover); }
++.skill-catalog-card:focus-visible, .skill-catalog-categories button:focus-visible, .skill-catalog-toggle:focus-visible, .skill-detail-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
++.skill-card-top { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
++.skill-card-icon { display: inline-grid; place-items: center; flex-shrink: 0; width: 32px; height: 32px; border-radius: 9px; color: var(--skill-color); background: color-mix(in srgb, var(--skill-color) 12%, transparent); font-size: 20px; }
++.skill-card-origin { margin-left: auto; color: var(--text-tertiary); font-size: 10px; }
++.skill-catalog-name { font-size: 14px; font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }
++.skill-catalog-description { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; color: var(--text-secondary); font-size: 12px; line-height: 1.7; margin: 8px 0 14px; }
++.skill-catalog-badge { padding: 2px 5px; border-radius: 4px; color: var(--text-tertiary); border: 1px solid var(--border); font-size: 10px; }
++.skill-card-footer { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 11px; border-top: 1px solid var(--border); color: var(--text-tertiary); font-size: 11px; }
++.skill-catalog-card:hover .skill-card-footer { color: var(--skill-color); }
++.skill-catalog-note { display: flex; flex-wrap: wrap; gap: 8px 20px; padding-top: 16px; margin: 0; border-top: 1px solid var(--border); color: var(--text-tertiary); font-size: 11px; line-height: 1.6; }
++.skill-catalog-state, .skill-catalog-empty { margin: 22px 0; padding: 24px; border-radius: 10px; background: var(--surface-muted); color: var(--text-secondary); font-size: 13px; }
++.skill-catalog-state.error { color: #d66464; }
++.skill-catalog-empty { text-align: center; }
++.skill-detail-dialog { box-sizing: border-box; width: min(620px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); margin: auto; padding: 0; overflow: auto; border: 1px solid var(--border-strong); border-radius: 16px; background: var(--surface-raised); color: var(--text-primary); box-shadow: 0 24px 90px #0005; }
++.skill-detail-dialog::backdrop { background: #0008; backdrop-filter: blur(3px); }
++.skill-detail-shell { padding: 26px; }
++.skill-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
++.skill-detail-category { font-size: 12px; color: var(--skill-color); }
++.skill-detail-close { width: 30px; height: 30px; border: 0; border-radius: 7px; background: var(--surface-muted); color: var(--text-secondary); font-size: 22px; cursor: pointer; }
++.skill-detail-icon { width: 42px; height: 42px; font-size: 26px; }
++.skill-detail-dialog h2 { margin: 15px 0 12px; font-size: 22px; line-height: 1.35; letter-spacing: -.02em; overflow-wrap: anywhere; }
++.skill-detail-description { margin: 0 0 24px; font-size: 14px; line-height: 1.85; color: var(--text-secondary); white-space: pre-wrap; overflow-wrap: anywhere; }
++.skill-detail-metadata { margin: 0; border-top: 1px solid var(--border); font-size: 12px; }
++.skill-detail-metadata div { display: grid; grid-template-columns: 108px minmax(0, 1fr); gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--border); line-height: 1.6; }
++.skill-detail-metadata dt { color: var(--text-tertiary); }
++.skill-detail-metadata dd { margin: 0; overflow-wrap: anywhere; }
++.skill-detail-note { margin: 18px 0 0; color: var(--text-tertiary); font-size: 11px; line-height: 1.6; }
++@media (max-width: 560px) {
++  .project-readme-container:has(.skill-catalog) { padding: 24px 12px 60px; }
++  .skill-catalog-heading h2 { font-size: 20px; }
++  .skill-catalog-controls > .skill-catalog-search { flex-basis: 100%; }
++  .skill-detail-shell { padding: 20px; }
++  .skill-detail-metadata div { grid-template-columns: 86px minmax(0, 1fr); gap: 10px; }
++}
+--- a/web/src/components/SkillCatalog.test.tsx
++++ b/web/src/components/SkillCatalog.test.tsx
+@@ -1,5 +1,5 @@
+ import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+-import { afterEach, describe, expect, it, vi } from "vitest";
++import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+ import { SkillCatalog } from "./SkillCatalog";
+ 
+ vi.mock("../api", () => ({ resolveTaskboardUrl: (path: string) => path }));
+@@ -21,6 +21,18 @@
+ };
+ 
+ describe("SkillCatalog", () => {
++  const showModal = Object.getOwnPropertyDescriptor(HTMLDialogElement.prototype, "showModal");
++  beforeAll(() => {
++    // jsdom lacks the native dialog API; browser preview checks real modal behavior.
++    Object.defineProperty(HTMLDialogElement.prototype, "showModal", {
++      configurable: true,
++      value() { this.setAttribute("open", ""); },
++    });
++  });
++  afterAll(() => {
++    if (showModal) Object.defineProperty(HTMLDialogElement.prototype, "showModal", showModal);
++    else Reflect.deleteProperty(HTMLDialogElement.prototype, "showModal");
++  });
+   afterEach(() => {
+     cleanup();
+     vi.unstubAllGlobals();
+@@ -36,6 +48,8 @@
+       "/api/projects/ai-workbench/skill-catalog?backend=desktop&scope=project",
+       expect.objectContaining({ signal: expect.any(AbortSignal) }),
+     );
++    fireEvent.click(screen.getByRole("button", { name: "View Skill A details" }));
++    expect(screen.getByRole("dialog", { name: "Skill A" })).toBeTruthy();
+     expect(screen.getByText("The catalog shows discovered metadata only; no skill has been executed.")).toBeTruthy();
+     expect(screen.getByText("End-to-end verification")).toBeTruthy();
+   });

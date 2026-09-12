@@ -1,0 +1,63 @@
+// Explicit user-authorized stage-three installation. Never dispatches a task.
+import fs from 'node:fs';
+import path from 'node:path';
+import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {probe,WORKER_ROOT,DESKTOP_ROOT,BINARY,assertDifferentAccounts} from './worker.mjs';
+const base='/Users/zhaohaoyang/Documents/ChatGPT/AI 工作台';
+const source='/Users/zhaohaoyang/.local/share/ai-codex-taskboard/source';
+const configPath='/Users/zhaohaoyang/.local/state/ai-codex-taskboard/launcher.json';
+const runtime='/Users/zhaohaoyang/.local/share/ai-codex-taskboard/releases/1.1.22-personal-compat.2';
+const workerConfigPath='/Users/zhaohaoyang/.local/state/ai-codex-taskboard/worker-20x.json';
+const bundle=path.join(base,'output/20260911-executor-stage2');
+const digest=v=>createHash('sha256').update(v).digest('hex');
+const run=(file,args)=>execFileSync(file,args,{encoding:'utf8',stdio:['ignore','pipe','pipe'],timeout:60000});
+const ctl=args=>JSON.parse(run('/Applications/Codex Taskboard.app/Contents/Resources/bin/taskctl',[...args,'--json']));
+const launch=(mode,cfg=configPath)=>JSON.parse(run(process.execPath,[path.join(source,'launcher/runtime.mjs'),mode,cfg]));
+const json=(p,v)=>{const tmp=p+'.stage3.tmp';fs.writeFileSync(tmp,JSON.stringify(v,null,2)+'\n',{mode:0o600,flag:'wx'});fs.renameSync(tmp,p);};
+const codexPids=()=>run('/bin/ps',['-axo','pid=,comm=']).trim().split('\n').filter(x=>/\/Contents\/MacOS\/(Codex|ChatGPT)$/.test(x)).map(x=>x.trim().split(/\s+/)[0]);
+let report={stage:'preflight',success:false,authorizedBy:'User: switch production board; user will dispatch test tasks',createdAt:new Date().toISOString(),noTestDispatched:true};
+const reportPath=path.join(base,'output/20260911-executor-stage3-activation.json');
+try {
+ if(fs.existsSync(runtime)||fs.existsSync(reportPath))throw Error('ACTIVATION_ALREADY_PREPARED_REVIEW_REQUIRED');
+ for(const [name,expected] of [['candidate-source-final.tar.gz','c8b6361f10aea1a6b65b0aa7c7ffffafb8bb3a74491d4bd2dcf41bb7c9a9aad4'],['runtime-final.tar.gz','0a703a850029e336333ef2ae00d8432196183e22062f0bb2c15b11efbd540d58']])if(digest(fs.readFileSync(path.join(bundle,name)))!==expected)throw Error('REVIEWED_ARCHIVE_CHANGED');
+ const c=JSON.parse(fs.readFileSync(configPath,'utf8'));
+ for(const status of ['in_progress','todo'])if(ctl(['issue','list','--status',status]).tasks.length)throw Error('TASKS_NOT_IDLE');
+ const before=ctl(['issue','list','--archived','all']).tasks.map(t=>({id:t.id,version:t.version,status:t.status,projectId:t.projectId,binding:t.threadBinding})).sort((a,b)=>a.id.localeCompare(b.id));
+ const projects=ctl(['project','list']).projects;
+ const db=path.join(c.dataDirectory,'taskboard.sqlite');
+ if(run('/usr/bin/sqlite3',['-readonly',db,'SELECT count(*) FROM serial_dispatch_leases;']).trim()!=='0')throw Error('EXECUTION_LEASES_PRESENT');
+ const d=(await probe(DESKTOP_ROOT)).account,w=(await probe(WORKER_ROOT)).account;assertDifferentAccounts(d,w);
+ if(d.identityHash!=='299948fdcad876adc5e6205c6b52e68da7a276b7b916d83a9e4f5f219732e79c'||w.identityHash!=='a38b8d991de8ba39bd4b3c9c640165311c3adacb5779b362ecd325b78e6ac756')throw Error('ACCOUNT_IDENTITY_CHANGED');
+ report.codexPids=codexPids();report.before={taskCount:before.length,taskBindingHash:digest(JSON.stringify(before)),projectCount:projects.length};
+ const worker={enabled:true,cliPath:BINARY,stateRoot:WORKER_ROOT,desktopAccountHash:d.identityHash,accountHash:w.identityHash,model:'gpt-6-astra',observationIntervalMs:300000,projects:{}};
+ for(const id of ['ai-workbench','k1','k2','neo']){const project=projects.find(p=>p.id===id);const allowed=[c.memoryWorkspaces[id]].flat();if(!project?.workspacePath||!allowed.includes(project.workspacePath))throw Error('PROJECT_WORKSPACE_UNVERIFIED');fs.realpathSync(project.workspacePath);worker.projects[id]={workspacePath:project.workspacePath};}
+ const backup=path.join(c.controlDirectory,'backups','stage3-'+new Date().toISOString().replace(/[:.]/g,'-'));fs.mkdirSync(backup,{mode:0o700});report.backupDirectory=backup;
+ fs.copyFileSync(configPath,path.join(backup,'launcher.json'));fs.chmodSync(path.join(backup,'launcher.json'),0o600);
+ run('/usr/bin/sqlite3',['-cmd','.timeout 5000',db,`.backup '${path.join(backup,'taskboard.sqlite')}'`]);fs.chmodSync(path.join(backup,'taskboard.sqlite'),0o600);
+ if(run('/usr/bin/sqlite3',[path.join(backup,'taskboard.sqlite'),'PRAGMA integrity_check;']).trim()!=='ok')throw Error('BACKUP_INTEGRITY_FAILED');
+ run('/usr/bin/tar',['--exclude=.git','--exclude=node_modules','-czf',path.join(backup,'controller-source.tar.gz'),'-C',source,'.']);
+ fs.mkdirSync(runtime);run('/usr/bin/tar',['-xzf',path.join(bundle,'runtime-final.tar.gz'),'-C',runtime]);
+ const newConfig={...c,runtimeRoot:runtime,approvedManifestSha256:digest(fs.readFileSync(path.join(runtime,'compat-manifest.json'))),worker20xConfigPath:workerConfigPath};
+ json(workerConfigPath,worker);
+ const pending=path.join(backup,'next-launcher.json');json(pending,newConfig);
+ const candidate='/private/tmp/taskboard-worker-stage2-JTqYQo/candidate';
+ const checked=JSON.parse(run(process.execPath,[path.join(candidate,'launcher/runtime.mjs'),'check',pending]));if(!checked.ready)throw Error('CANDIDATE_PREFLIGHT_FAILED');
+ report.stage='backup-ready';json(reportPath,report);
+ // No tasks may enter while preparing the archive; recheck immediately before stop.
+ for(const status of ['in_progress','todo'])if(ctl(['issue','list','--status',status]).tasks.length)throw Error('TASKS_CHANGED_BEFORE_SWITCH');
+ report.stopped=launch('stop');report.stage='old-service-stopped';json(reportPath,report);
+ run('/usr/bin/tar',['-xzf',path.join(bundle,'candidate-source-final.tar.gz'),'-C',source]);
+ json(configPath,newConfig);report.stage='candidate-installed';json(reportPath,report);
+ report.start=launch('start');report.status=launch('status');
+ if(report.status.health?.version!=='1.1.22+personal-compat.2'||report.status.matchingWatchers!==1)throw Error('NEW_SERVICE_NOT_HEALTHY');
+ const after=ctl(['issue','list','--archived','all']).tasks.map(t=>({id:t.id,version:t.version,status:t.status,projectId:t.projectId,binding:t.threadBinding})).sort((a,b)=>a.id.localeCompare(b.id));
+ report.dataPreserved=digest(JSON.stringify(after))===report.before.taskBindingHash;
+ report.codexPreserved=report.codexPids.every(id=>codexPids().includes(id));
+ if(!report.dataPreserved||!report.codexPreserved)throw Error('POST_SWITCH_VERIFICATION_REQUIRED');
+ report.workerProjects=Object.keys(worker.projects);report.k1Scope='Default workspace bff3; specialized K1 workspaces remain blocked on worker, never desktop fallback';
+ report.success=true;report.stage='production-enabled-user-testing-pending';
+}catch(e){report.error=/^[A-Z][A-Z0-9_]+$/.test(e.message)?e.message:'ACTIVATION_FAILED_REVIEW_REQUIRED';}
+report.finishedAt=new Date().toISOString();json(reportPath,report);
+console.log(JSON.stringify({success:report.success,stage:report.stage,error:report.error,backupDirectory:report.backupDirectory,status:report.status,workerProjects:report.workerProjects,dataPreserved:report.dataPreserved,codexPreserved:report.codexPreserved,reportPath}));
+if(!report.success)process.exitCode=1;
