@@ -32,7 +32,12 @@ export function expectedWorkerConfig(text) {
   if (text === CONFIG) return true;
   const base = CONFIG.trimEnd();
   if (!text.startsWith(base)) return false;
-  return /^\s*\[projects\."\/private\/tmp\/taskboard-worker-stage2-JTqYQo\/candidate"\]\s*\ntrust_level = "trusted"\s*$/.test(text.slice(base.length));
+  const blocks = text.slice(base.length).trim().split(/\n\s*\n/).filter(Boolean);
+  const allowed = new Set([
+    '[projects."/private/tmp/taskboard-worker-stage2-JTqYQo/candidate"]\ntrust_level = "trusted"',
+    '[projects."/Users/zhaohaoyang/Documents/ChatGPT/AI 工作台"]\ntrust_level = "trusted"',
+  ]);
+  return blocks.length > 0 && blocks.length === new Set(blocks).size && blocks.every(block => allowed.has(block));
 }
 
 // CODEX_HOME is used only for its documented child-process state location.
