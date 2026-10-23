@@ -1,14 +1,15 @@
 # K2_003P01 WOS1 冻熊烤肉店
 > 本卡是该任务唯一准的版本。查不到写"待补"，不编；区分 事实 / 假设 / 待验证。
 - 编号：K2_003P01　项目：K2　类型：P（试玩）　序号：01
-- 状态：进行中（v1.2.8 创意静音门过，待浩洋实拖；玩法/CONFIG 冻 v1.2.7）
-- 更新：2026-10-21 01:20（UTC+8）by Jarvis（Three 例外搁置）
+- 状态：进行中（v1.2.10 创意静音门过，待浩洋实拖；玩法/CONFIG 冻 v1.2.7）
+- 更新：2026-10-23 18:09（UTC+8）by Jarvis（创意过 v1.2.10）
 - 来源：`/workspace/playable/wos1/STATUS_v1.2*.md`、`/workspace/playable/wos1/K2_003P01_v1.2.4_expansion_spec.html`、`/workspace/playable/wos1/_v12/run6/`、`/workspace/playable/wos1/shots_K2_003P01_v1.2.5/real_play.out`。镜头 y300 等历史见 `/workspace/playable/wos1/STATUS_v1.1.7.md`、`STATUS_v1.1.8.md`。
 
 ## 当前版本
-- 版本：**v1.2.8**（创意静音门过，待浩洋实拖）
-- 包：`/workspace/playable/wos1/K2_003P01_v1.2.8.html`
-- SHA256：`64070ab20c416c6ed7aeffe4bb8f27ce33ad53416fd032939f3e16bdf54a75ac`　CONFIG：`4f8969caa1fc34acae5d4e33d2a24de3bc5eafbb23829519e93bf97707738db3`（未改，冻 v1.2.7）
+- 版本：**v1.2.10**（创意静音门过，待浩洋实拖）
+- 包：`/workspace/playable/wos1/K2_003P01_v1.2.10.html`
+- SHA256：`da239bed13c0ae1aabae3f6522e59a6f7d313c207ca0a5859cf96c7f986b16da`　CONFIG：`4f8969caa1fc34acae5d4e33d2a24de3bc5eafbb23829519e93bf97707738db3`（未改，冻 v1.2.7）
+  - 相对 v1.2.9：土色 + 栅栏孤桩修正；玩法/坐标不动
   - 只改观感：白熊更亮朝向+巨熊放大；cutter/rawBoard/grill 可辨低模；腿肉可读；桌面/堆肉显示 ×1.3（背堆不放大）
   - 未做：坐标/经济/投料时长/地贴/镜头/围栏雪地 Logo/栅栏碰撞
 - 上一稳定玩法：**v1.2.7**（包 `ed03c5a4…`，CONFIG 同冻）
@@ -151,3 +152,8 @@
 - 磁盘最新包：**v1.2.10** `/workspace/playable/wos1/K2_003P01_v1.2.10.html` SHA `da239bed…` CONFIG 仍冻 `4f8969ca…`（只修土色+栅栏显示角）。
 - Web STATUS 写「未发群」；创意静音门（#23）**尚未回群**——按验收口径，过门后再当定稿实拖。
 - 卡头「待浩洋实拖 v1.2.8」已过期（16:19 已判太糙）；以本条为准。
+
+
+## 2026-10-23 18:09 创意静音过 v1.2.10
+- 创意策划群聊：静音已过；包 `/workspace/playable/wos1/K2_003P01_v1.2.10.html` SHA `da239bed…`；CONFIG 冻 `4f8969ca…`。
+- 相对 v1.2.9：土色 + 栅栏孤桩修正。可交浩洋实拖。
