@@ -80,3 +80,13 @@
 - 看过：#23 连续播 B 0–31.83s；A 抽查同病。不交浩洋。
 - 阻塞：①23s 起全画幅压暗锁死至片尾；②23–28s 空转；③~25.6 无第二次升级；④无 CTA。
 - 素材根因：endcard 仍按旧 T_END≈22.75s，NFR 已 955 → 对齐 CTA≈29.13 后重渲再交连看。
+
+
+## 2026-10-23 18:05 v07A 全片 r2（修 endcard 压暗）
+- 修法：链 endcard `T_END` 22.75→**29.1333**（与 CTA 对齐）；23–28.7s A 亮度约 208（不再 ~100）；CTA 段才压暗。config SHA `62c2f2fc…` 未改。
+- 目录仍 `/workspace/neo/b10/v19a/v07/full/`（已覆盖）
+  - A SHA `7f67de10…`
+  - B SHA `bd8073a0…`
+  - 拼图 `SHEET_v07A_full.jpg`
+- 机检 failures=0（含 C_NO_EARLY_DIM_23_28 / C_ENDCARD_T_END / C_UPGRADE2_FINGER / C_CTA_WINDOW_PRESENT）。
+- 下一步：创意 #23 连看（重点 23–28s 是否还空、升级2≈25.6–26.1、CTA≥29.13）→ 过后再交 Jarvis 发卡请浩洋本机连看。
