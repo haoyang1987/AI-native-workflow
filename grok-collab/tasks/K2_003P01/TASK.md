@@ -228,3 +228,7 @@
 ### 2026-10-28 01:28 浩洋原话
 「已经在做的就还是继续推进，全部在codex上跑」
 - Jarvis：K2-B / Inc-B 试玩线继续；执行交 Codex。视频仍暂停至 Blender 流程跑通。K2-B 细则已齐，等浩洋醒批解冻后再派 Web/Codex 改包。
+
+### 2026-10-28 Inc-B 试玩规则已交（并行分叉）
+- Inc-B 试玩规则已写入 `/workspace/tasks/INC_B_VID01/TASK.md`（节「2026-10-28 Inc-B 试玩规则」）；规格 `/workspace/playable/wos1/INC_B_P01_playable_rules.html`；布局 `/workspace/playable/wos1/INC_B_P01_playable_layout.png`。
+- 与本卡 K2-B（投币升建筑）并行、规则分叉：Inc-B 不做三栋升级贴/累计里程碑。
