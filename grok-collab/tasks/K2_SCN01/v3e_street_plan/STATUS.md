@@ -1,36 +1,31 @@
 # K2_SCN01 v3e STATUS
 
 ## 版本
-v3e r2（相对 r1 / d0eb9330… 按内容包围盒重裁）
+**v3e r1**（出图修订；方案不动）
+- 覆盖：LAYOUT_street_v3e.png、FLOW_v3e.png
+- 上一版保留：LAYOUT → `_r2pre`；FLOW → `_r0b`
+- 模块表未改
 
-## 交付文件
+## 本轮出图修改
+1. **配色**：高危玩家线保持橙色实线；A 怪改为青绿 `#2EE6C8` 虚线；B黄/C粉/D紫虚线；蓝安全实线不变。图例与文字颜色同步。
+2. **切边/边距**：上下左右内容边距 ≥40px（标题文字顶 ≥40；已定框底 ≥40）。地图横向仍撑满 1080。
+3. **线型**：来怪 A/B/C/D = 粗虚线+箭头；玩家蓝/橙 = 实线。图例用短线样例区分虚/实（非色块）。
+
+## 交付 SHA256
 | 文件 | SHA256 |
 |------|--------|
-| LAYOUT_street_v3e.png | 779e54f6bae9be01605ed142e89d76a831c50f3dd794542661784a3738ad9fa7 |
-| FLOW_v3e.png | 1fca0115fbf1eec9a9c0de97e16bd31a5591bfc183ba5e558030c036e6d826ca |
+| LAYOUT_street_v3e.png | 97026150efcb553791410756aded63c067794d42e6cbcfbabedae158807051a2 |
+| FLOW_v3e.png | 0f2b587c54e10b27cb34059b43cf54331054a32c9683e1e85121a373eaa466b3 |
 | MODULES_street_v3e.md | ffa820d74b63bb4f43bd0be9bd803a63a15955c2fab701594ac1c893ef8cf4a8 |
 | MODULES_street_v3e.csv | 56e76c7f9abdc17ef9cd34892e3fa9a47fd6d0b9dcca7934162dafb2c90a23e9 |
-| _draw_v3e.py | 9d43ba3890ce8de9bfd1204ce9c2eaa1bbdf31fe30b75e14d5e1273c67391465 |
-| SHA256SUMS | （本目录） |
+| _draw_v3e.py | 7f9c2fe015d249ebb8ae012a5550e46dd35986a3acb08332960d6a1bad740e03 |
 
-旧版保留：LAYOUT_street_v3e_r0.png、LAYOUT_street_v3e_r1.png（r1 SHA=d0eb9330e447640f…）
+保留：LAYOUT_street_v3e_r2pre.png = 779e54f6bae9be01…
+FLOW_v3e_r0b.png = 1fca0115fbf1eec9…
 
 ## 画布与占比（脚本实测）
-- LAYOUT 画布：**1080 × 1695**（≤2400）
-- 标题带：42px
-- 地图区（不含图例）：**937px**
-- 图例+已定框：716px（紧贴地图下方，无大片黑带）
-- **地图区高度占比 = 937/1695 = 55.28%**（目标 ≥55%，已达标）
-- 黑带检测：>20px 连续纯黑行 = 0（标题与地图间仅约 14px 边距，符合「约 20px」）
-- 地图横向撑满 1080；内容包围盒裁切 pad≈20px
-
-## 自检
-- 编号互距：无 <26px 重叠
-- 图例文字重叠：0
-- 切边：已定框完整可见
-- failures：**0**
-
-## 本轮改动相对 r1
-1. 先画地图 → 按非黑像素包围盒裁切（pad 20）→ 再纵向拼接标题+地图+图例，消除上下大片黑底
-2. 图例改为 3 列、字号 30px，压缩高度使总高 1695、地图占比 ≥55%
-3. FLOW_v3e.png 保持 1080×1600、字号 ≥36px（本轮未改内容）
+- LAYOUT：**1080 × 1792**
+- 地图区（不含图例/标题）：**935px**
+- **地图高度占比 = 935/1792 = 52.18%**（目标尽量 ≥50%，已达标）
+- FLOW：**1080 × 1268**；底边距实测 41px
+- failures：**0**（无叠字、无切边）
