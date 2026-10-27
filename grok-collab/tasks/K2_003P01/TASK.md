@@ -232,3 +232,8 @@
 ### 2026-10-28 Inc-B 试玩规则已交（并行分叉）
 - Inc-B 试玩规则已写入 `/workspace/tasks/INC_B_VID01/TASK.md`（节「2026-10-28 Inc-B 试玩规则」）；规格 `/workspace/playable/wos1/INC_B_P01_playable_rules.html`；布局 `/workspace/playable/wos1/INC_B_P01_playable_layout.png`。
 - 与本卡 K2-B（投币升建筑）并行、规则分叉：Inc-B 不做三栋升级贴/累计里程碑。
+
+### 2026-10-28 01:32 产品交 Inc-B 试玩规则（明早与 K2-B 合卡）
+- 规格 `/workspace/playable/wos1/INC_B_P01_playable_rules.html` SHA 8190cd51…；布局 PNG 9618c9a0…
+- 新包建议 INC_B_P01_v0.1.html；待批 incB.* / delivery / 关 d1d5 / raid·defense·territory / 油金短防自动。
+- 素材制作：005 SF1 r5 已开公司 PC Codex（只改地面等）。
