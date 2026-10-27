@@ -3,7 +3,7 @@
 > 由 `/workspace/tasks/_sync_github.sh` 自动生成。规则：只收文本（md/json/txt/html/py/js/csv 等）；单个文件超过 1MB、或图片/视频/二进制，一律不进仓库，只在此登记。原文件留在 Grok box 上。
 > 任务卡里引用的 `/workspace/playable`、`/workspace/k2`、`/workspace/neo` 等路径下的文件也都不在本仓库，引用原样保留。
 
-共 242 个。
+共 254 个。
 
 | box 路径 | 大小（字节） | sha256 前 12 位 | 原因 |
 |---|---|---|---|
@@ -65,16 +65,20 @@
 | `/workspace/tasks/K2_SCN01/v3d_street_plan/LAYOUT_street_v3d_r0.png` | 264,585 | `202bc82cef49` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3d_street_plan/REF_street_haoyang_20261027.png` | 1,331,716 | `a3b630a94c50` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3d_street_plan/SHA256SUMS` | 432 | `9b27274525aa` | 图片/视频/二进制或非白名单类型 |
-| `/workspace/tasks/K2_SCN01/v3e_build/CMP_layout_vs_panorama_v3e.png` | 2,233,938 | `f4987e7f3d41` | 图片/视频/二进制或非白名单类型 |
-| `/workspace/tasks/K2_SCN01/v3e_build/K2_SCN01_assembled_v3e.blend` | 817,643 | `86e94f5749e8` | 图片/视频/二进制或非白名单类型 |
-| `/workspace/tasks/K2_SCN01/v3e_build/K2_SCN01_closeup_clinic_v3e.png` | 1,150,849 | `0c0c935d4b39` | 图片/视频/二进制或非白名单类型 |
-| `/workspace/tasks/K2_SCN01/v3e_build/K2_SCN01_closeup_police_v3e.png` | 1,119,581 | `98c15821cd4e` | 图片/视频/二进制或非白名单类型 |
-| `/workspace/tasks/K2_SCN01/v3e_build/K2_SCN01_closeup_warehouse_v3e.png` | 1,095,302 | `4454b003ab3c` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_build/CMP_layout_vs_panorama_v3e.png` | 2,240,707 | `a1575133a6e6` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_build/K2_SCN01_assembled_v3e.blend` | 762,116 | `54c441f0ba37` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_build/K2_SCN01_closeup_clinic_v3e.png` | 1,140,924 | `6cac1e955377` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_build/K2_SCN01_closeup_police_v3e.png` | 1,104,682 | `aa43925c22cc` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_build/K2_SCN01_closeup_warehouse_v3e.png` | 1,088,887 | `e3200380c1f7` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3e_build/K2_SCN01_modules_v3e.blend` | 511,873 | `a5101cad55a0` | 图片/视频/二进制或非白名单类型 |
-| `/workspace/tasks/K2_SCN01/v3e_build/K2_SCN01_street_grey_panorama_v3e.png` | 1,969,578 | `e9311131573f` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_build/K2_SCN01_street_grey_panorama_v3e.png` | 1,949,925 | `87255498d529` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3e_build/SHA256SUMS` | 868 | `5bce4e22fee6` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3e_build/_probe_red_edge_faces.png` | 630,912 | `be408f6e6815` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3e_build/_probe_red_pad_faces.png` | 628,038 | `37ba1313f567` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_build/_r8_clinic_cu.png` | 493,354 | `4e98b2522be7` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_build/_r8_pan_thumb.png` | 783,271 | `c9d2bf984197` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_build/_r8_police_cu.png` | 468,282 | `6ac6d3bd2d00` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_build/_r8_warehouse_cu.png` | 450,511 | `32ecc6513690` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3e_build/_review_pan_thumb.png` | 792,185 | `4eb7a8bfc984` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3e_build/_review_spur_cmp.png` | 33,186 | `e966b6a92ef5` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3e_build/_review_spur_crop.png` | 21,459 | `86a354f7d55c` | 图片/视频/二进制或非白名单类型 |
@@ -228,6 +232,14 @@
 | `/workspace/tasks/K2_SCN01/v3e_build/_r6_bad/K2_SCN01_closeup_warehouse_v3e.png` | 1,100,869 | `079f7ac7797f` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3e_build/_r6_bad/K2_SCN01_street_grey_panorama_v3e.png` | 1,974,303 | `207a30261a04` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3e_build/_r6_bad/SHA256SUMS` | 3,727 | `114c3ab2fba3` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_build/_r7/CMP_layout_vs_panorama_v3e.png` | 2,233,938 | `f4987e7f3d41` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_build/_r7/K2_SCN01_assembled_v3e.blend` | 817,643 | `86e94f5749e8` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_build/_r7/K2_SCN01_closeup_clinic_v3e.png` | 1,150,849 | `0c0c935d4b39` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_build/_r7/K2_SCN01_closeup_police_v3e.png` | 1,119,581 | `98c15821cd4e` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_build/_r7/K2_SCN01_closeup_warehouse_v3e.png` | 1,095,302 | `4454b003ab3c` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_build/_r7/K2_SCN01_modules_v3e.blend` | 511,873 | `a5101cad55a0` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_build/_r7/K2_SCN01_street_grey_panorama_v3e.png` | 1,969,578 | `e9311131573f` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_build/_r7/SHA256SUMS` | 868 | `5bce4e22fee6` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3e_build/logs/attempts.log` | 1,110 | `e041051e748f` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3e_build/logs/attempts_r2.log` | 272 | `ae228e3241f0` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3e_build/logs/fix_r7_ray.log` | 15,118 | `9b94c849e5e1` | 图片/视频/二进制或非白名单类型 |
