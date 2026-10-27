@@ -1,0 +1,69 @@
+﻿# K2_SCN01 v1 灰模块库 + ASH Studio 两厅全景（Codex 执行，公司 PC BJQJPC-0853）
+
+你是浩洋团队素材制作岗在公司 PC 上的执行者。全部产出与日志用简体中文写注释/说明。工作根目录 W = `C:\Users\Administrator\k2_scn01\v1`。只写 W 及其子目录；输入只读 `C:\Users\Administrator\k2_scn01\input\`。
+
+## 0. 工具（绝对路径）
+- Python：`C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe`
+- Blender：`C:\Program Files\Blender Foundation\Blender 5.2\blender.exe`
+- **一律**后台：`blender.exe --background --factory-startup --python <脚本.py>`（需要参数时用 `--` 分隔），stdout/stderr 重定向到 `W\logs\blender_*.log`
+- 不开 GUI。能用 GPU/EEVEE 就用 EEVEE；不行就 Cycles CPU。崩了先看 `W\logs\` 与 `%TEMP%\blender.crash.txt` 再修。
+- 等待用 `ping -n N+1 127.0.0.1 >nul`，不要 timeout。
+- **禁止**贴图、彩色、视频、分镜、上传/发布。不改 TASK.md。
+
+## 1. 只读输入
+- `..\input\modules_ash_studio_v0.csv` / `.md`：43 个模块定义（墙9/地板5/门破口5/家具16/街道户外8）
+- `..\input\layout_ash_studio_v0.png`：布局示意图（房间划分、推进路线）
+- `..\input\ref1_ASH_Studio.jpg`：参考视角（斜45°俯视、去屋顶、全灰阶）
+- `..\input\TASK.md`：任务卡（浩洋已批：玩法室内清剿；来怪四向错开；布局过，建灰模块）
+
+## 2. 灰阶材质（无贴图）
+用 Principled BSDF，Roughness=0.5，Base Color 按代号（RGB 同值）：
+- G1=0.85 外墙 | G2=0.70 内墙 | G3=0.55 前厅地板 | G4=0.45 后厅地板
+- G5=0.35 门窗框 | G6=0.25 家具 | G7=0.15 小道具 | G8=0.60 街道 | G9=0.40 植被 | G-BRK=0.30 破墙
+材质命名 `MAT_<代号>`，可复用。禁止 Image Texture。
+
+## 3. 交付 A：模块库 `W\K2_SCN01_modules_v1.blend`
+按 CSV 逐个建 **43** 个独立 mesh 对象（或对象组），命名 = CSV「模块名」列（如 WALL_STR_2M）。约束：
+1. 尺寸照表（单位 m，Blender 1u=1m）；1m 网格对齐。
+2. 互不焊死；各自独立对象。复杂件（门框+扇、碎块套件、杂物套件）可用同名前缀空物体/集合收纳，但主对象名必须精确等于表内编号；子件用 `模块名__partN`。
+3. 原点：墙段=墙底外侧角；地板=片中心；家具/道具=底面中心；街道同理。
+4. 墙有厚度（0.3m），门洞/窗洞/破墙口保留厚度，禁止纸片墙。
+5. WALL_BREACH_DEBRIS：6–8 块碎石；PROP_CLUTTER：若干 ≤0.3m 小件；TREE_BLOB_M：风格化树冠+树干灰块即可。
+6. 全部放在 Collection `MODULES`；另建 Empty 于原点旁作库标记。
+7. 建模脚本建议 `W\scripts\build_modules_v1.py`，日志 `W\logs\blender_build_modules.log`。
+8. 建完后用脚本校验：对象名集合 == CSV 43 名；缺则补。写 `W\module_checklist_v1.json`（name→verts/dims/ok）。
+
+CSV 模块名清单（必须全部出现）：
+WALL_STR_2M, WALL_STR_1M, WALL_CORNER_OUT, WALL_CORNER_IN, WALL_T_JUNC, WALL_DOOR_2M, WALL_WIN_2M, WALL_BREACH_3M, WALL_BREACH_DEBRIS,
+FLOOR_TILE_1M_A, FLOOR_TILE_1M_B, FLOOR_TILE_1M_BR, FLOOR_SIDEWALK_2M, FLOOR_ASPHALT_2M,
+DOOR_DOUBLE, DOOR_SINGLE, SIGN_ASH, BREACH_FRAME, WINDOW_SASH,
+DESK_WORK, CHAIR_OFFICE, CABINET_FILE, DESK_EXEC, SOFA_3S, TABLE_COFFEE, RUG_RECT, SHELF_TALL, SAFE_OPEN, MONITOR_DESK, PLANT_POT_M, PLANT_POT_S, BOX_STACK, PROP_CLUTTER, WATER_COOLER, DUMPSTER,
+CURB_2M, CROSSWALK_STRIP, CONTAINER_20FT, CAR_SEDAN, FENCE_WOOD_2M, LAMP_STREET, TREE_BLOB_M, BUSH_S
+
+## 4. 交付 B：拼装全景 + PNG
+1. 脚本 `W\scripts\assemble_ash_studio_v1.py`：打开模块库（或 link/append），用复制对象按布局拼 ASH Studio：
+   - 建筑：X=0..10，Y=0..14（R1 Y=0..7，R2 Y=7..14）；R1a 隔间约 X=0..3.2，Y≈3.5..6.5（对照 layout 图）
+   - E1 正门在前立面（Y≈0）中部；E2 隔间门；B1 破墙在 Y≈7 中段；W1–W2 前立面，W3–W4 右立面
+   - 地板：R1 用 FLOOR_TILE_1M_A；R2 用 B；R1a 用 BR；外人行道/沥青用对应板
+   - 家具：R1 三工位+椅+文件柜+纸箱等；R2 沙发/茶几/地毯/大桌/书架/保险柜等
+   - 街道：右侧马路+货柜+轿车+路灯+斑马线；左侧木栅栏；周圈树/灌木
+   - **去屋顶**；矮墙可见室内
+2. 另存拼装场景 `W\K2_SCN01_ash_studio_assembled_v1.blend`（推荐）。
+3. 相机：斜 45° 俯视，类似 ref1（从右前上方看向建筑中心），覆盖两厅+部分街道。
+4. 渲染一张全灰阶 PNG：`W\K2_SCN01_ash_studio_grey_panorama_v1.png`
+   - 分辨率 1920×1080 或 2048×1152；EEVEE 优先；失败则 Cycles CPU
+   - 简单三灯/世界光；无彩色 HDRI；背景深灰
+   - 日志 `W\logs\blender_render_panorama.log`
+
+## 5. 交付 C：校验与 STATUS
+1. Python 算每个产物 SHA256，写 `W\SHA256SUMS.txt`（小写 hex，路径相对 W）。
+2. 写 `W\STATUS_v1.md`（简体中文）：结论一行；模块数=43 检查与缺失/偏差；渲染设置；日志路径；failures 计数；已知问题。
+3. 不要打包；产物散落在 W 根与 logs/scripts。
+
+## 6. 完成判据
+- `K2_SCN01_modules_v1.blend` 存在且含 43 个命名模块
+- `K2_SCN01_ash_studio_grey_panorama_v1.png` 存在且非空
+- `STATUS_v1.md` + `SHA256SUMS.txt` 齐全
+- 最后一条消息用简体中文汇报：产物绝对路径、SHA256、模块数、failures、已知问题
+
+开工：先读 input 的 csv/md/layout/ref，再写脚本、跑 Blender、校验、写 STATUS。
