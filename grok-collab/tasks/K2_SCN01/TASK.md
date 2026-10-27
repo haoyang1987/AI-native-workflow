@@ -1,5 +1,5 @@
 # K2_SCN01 Blender 场景模块库试点（ASH Studio 两间房）
-- 状态：v0 布局已批（浩洋 2026-10-27 12:09），开建灰模块
+- 状态：v1 灰模块已出，待浩洋看全景帧（2026-10-27 12:38）
 - 负责人：素材制作（布局图、模块表）；建模交公司 PC Codex（6.1 sol 最高推理档 + fast）
 - 浩洋原话：11:58「看看用这样的场景先做一个blender场景模型怎么样」；11:59 选「先拿 ASH Studio 两间房试点，出布局示意图」
 - 参考图：`ref/ref1_ASH_Studio.jpg`（试点对象）；ref2 日式街资产拆分图作模块清单参考；ref3 警察局、ref4 超市暂不做
@@ -17,3 +17,9 @@
 - 来怪：A 正门 T0–3s，B 左侧翼 T2–6s，C 街道货柜经 W3 T5–10s，D 后厅后 +W4 T8–14s。
 - 分镜图：本阶段只建场景，等出视频时再按 AGENTS §2 每个分镜出一张图。
 - 下一步：素材制作交公司 PC Codex（6.1 sol 最高推理档 + fast，Blender 用后台模式并留日志），先出模块库 .blend 和按参考视角拼的一张灰模全景帧，再交 Jarvis 核，之后给浩洋看。
+
+## 2026-10-27 12:38 v1 灰模块出包
+- 模块库 `v1/K2_SCN01_modules_v1.blend` SHA `a4593c8b…`（43 独立模块、不焊死、无贴图；missing/extra/texture=0）
+- 全景帧 `v1/K2_SCN01_ash_studio_grey_panorama_v1.png` SHA `ed65664d…`（1920×1080，斜 45° 俯视去顶）
+- 拼装场景 `v1/K2_SCN01_ash_studio_assembled_v1.blend` SHA `7c2e7098…`
+- 公司 PC Codex 6.1 sol ultra + fast，Blender 5.2.1 后台 EEVEE；failures=0
