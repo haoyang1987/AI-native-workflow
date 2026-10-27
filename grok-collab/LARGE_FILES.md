@@ -3,7 +3,7 @@
 > 由 `/workspace/tasks/_sync_github.sh` 自动生成。规则：只收文本（md/json/txt/html/py/js/csv 等）；单个文件超过 1MB、或图片/视频/二进制，一律不进仓库，只在此登记。原文件留在 Grok box 上。
 > 任务卡里引用的 `/workspace/playable`、`/workspace/k2`、`/workspace/neo` 等路径下的文件也都不在本仓库，引用原样保留。
 
-共 254 个。
+共 258 个。
 
 | box 路径 | 大小（字节） | sha256 前 12 位 | 原因 |
 |---|---|---|---|
@@ -76,6 +76,10 @@
 | `/workspace/tasks/K2_SCN01/v3e_build/_probe_red_edge_faces.png` | 630,912 | `be408f6e6815` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3e_build/_probe_red_pad_faces.png` | 628,038 | `37ba1313f567` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3e_build/_r8_clinic_cu.png` | 493,354 | `4e98b2522be7` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_build/_r8_cmp_clinic.png` | 638,161 | `9920d2017be0` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_build/_r8_cmp_pan.png` | 469,293 | `f86b70e9773d` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_build/_r8_cmp_police.png` | 610,329 | `9b0020fc80d8` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_build/_r8_cmp_warehouse.png` | 596,058 | `a129cb0c2160` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3e_build/_r8_pan_thumb.png` | 783,271 | `c9d2bf984197` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3e_build/_r8_police_cu.png` | 468,282 | `6ac6d3bd2d00` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3e_build/_r8_warehouse_cu.png` | 450,511 | `32ecc6513690` | 图片/视频/二进制或非白名单类型 |
