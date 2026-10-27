@@ -1,8 +1,13 @@
 # -*- coding: utf-8 -*-
-"""v3e r1: CMP with numbered keypoint markers on panorama + STATUS/SHA."""
-import hashlib, json, os, math
+"""v3e r3 finalize: CMP uses Blender-projected px; bigger labels; north arrow."""
+import hashlib, json, os, math, sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+except Exception:
+    pass
 
 W = Path(r"C:\Users\Administrator\k2_scn01\v3e_build")
 IN = Path(r"C:\Users\Administrator\k2_scn01\input_v3e")
@@ -21,7 +26,7 @@ def sha(p: Path):
     return h.hexdigest()
 
 def font(sz):
-    for p in [r"C:\Windows\Fonts\msyh.ttc", r"C:\Windows\Fonts\simhei.ttf", r"C:\Windows\Fonts\arial.ttf"]:
+    for p in [r"C:\Windows\Fonts\msyhbd.ttc", r"C:\Windows\Fonts\msyh.ttc", r"C:\Windows\Fonts\simhei.ttf"]:
         if os.path.exists(p):
             try: return ImageFont.truetype(p, sz)
             except Exception: pass
@@ -30,108 +35,81 @@ def font(sz):
 failures = []
 for p in [PAN, W/"K2_SCN01_modules_v3e.blend", W/"K2_SCN01_assembled_v3e.blend", META]:
     if not p.exists() or p.stat().st_size < 500:
-        failures.append(f"missing_or_tiny:{p.name}")
+        failures.append(f"missing:{p.name}")
 
-meta = {}
-if META.exists():
-    meta = json.loads(META.read_text(encoding="utf-8"))
+meta = json.loads(META.read_text(encoding="utf-8")) if META.exists() else {}
 
-# greyscale check
 if PAN.exists():
     im = Image.open(PAN).convert("RGB")
     px = list(im.getdata())
     sample = px[:: max(1, len(px)//4000)]
     md = max(abs(r-g)+abs(g-b)+abs(r-b) for r,g,b in sample)
-    if md > 40:
-        failures.append(f"panorama_color_diff={md}")
+    if md > 40: failures.append(f"color_diff={md}")
     print("PAN", im.size, "rgb_diff", md)
 
-# project world -> image using same ortho camera math as assemble
-# Blender ortho: ortho_scale = full width of view; aspect = res_x/res_y
-# Camera looks at TARGET with az=-20 dep=55; screen coords via look rotation
+labels = {
+    "10_spawn": "10 进场",
+    "11_safe_extract": "11 西撤离",
+    "12_hot_extract": "12 东撤离",
+    "7_main_house": "7 主屋",
+    "4_police": "4 警局",
+    "5_warehouse": "5 仓库",
+    "6_clinic": "6 诊所",
+}
 
-def world_to_pan_px(xw, yw, zw, cam):
-    """Approximate projection matching Blender ortho look_at -Z/Y."""
-    import math
-    target = cam["target"]; ortho = float(cam["ortho_scale"])
-    az = math.radians(float(cam["azimuth_deg"])); dep = math.radians(float(cam["depression_deg"]))
-    # camera location
-    H = 62.0
-    cl = (
-        target[0] + H*math.cos(az),
-        target[1] + H*math.sin(az),
-        target[2] + H*math.tan(dep),
-    )
-    # build camera basis: forward = normalize(target-cam), up approx Z then re-ortho
-    fx,fy,fz = target[0]-cl[0], target[1]-cl[1], target[2]-cl[2]
-    fl = math.sqrt(fx*fx+fy*fy+fz*fz)+1e-9
-    fx,fy,fz = fx/fl, fy/fl, fz/fl
-    # right = forward × world_up(0,0,1)  — Blender track -Z with Y up is different;
-    # use: right = normalize(cross(forward, (0,0,1))); up = cross(right, forward)
-    rx,ry,rz = fy*1 - fz*0, fz*0 - fx*1, fx*0 - fy*0  # cross(f, up_z)? wait cross(f,(0,0,1))=(fy,-fx,0)
-    rx,ry,rz = fy, -fx, 0.0
-    rl = math.sqrt(rx*rx+ry*ry+rz*rz)+1e-9
-    rx,ry,rz = rx/rl, ry/rl, rz/rl
-    ux,uy,uz = ry*fz-rz*fy, rz*fx-rx*fz, rx*fy-ry*fx
-    # vector from cam to point
-    dx,dy,dz = xw-cl[0], yw-cl[1], zw-cl[2]
-    # camera space: Blender camera looks down local -Z; X right, Y up
-    # local_x = dot(d, right); local_y = dot(d, up)
-    lx = dx*rx + dy*ry + dz*rz
-    ly = dx*ux + dy*uy + dz*uz
-    # ortho: NDC x = 2*lx/ortho, y = 2*ly/(ortho/aspect) with aspect=w/h
-    Wpx, Hpx = 1920, 1080
-    aspect = Wpx/Hpx
-    ndc_x = (2.0 * lx) / ortho
-    ndc_y = (2.0 * ly) / (ortho / aspect)
-    px = (ndc_x * 0.5 + 0.5) * Wpx
-    py = (1.0 - (ndc_y * 0.5 + 0.5)) * Hpx
-    return px, py
-
-# CMP
 if PAN.exists() and LAY.exists():
     left = Image.open(LAY).convert("RGB")
     right = Image.open(PAN).convert("RGB")
-    # annotate keypoints on RIGHT copy
-    cam = meta.get("camera", {"target":[17.5,15.5,0.5],"ortho_scale":68,"azimuth_deg":-20,"depression_deg":55})
-    kps = meta.get("keypoints_world", {})
-    labels = {
-        "10_spawn":"⑩进场",
-        "11_safe_extract":"⑪撤离",
-        "12_hot_extract":"⑫撤离",
-        "7_main_house":"⑦主屋",
-        "4_police":"④警局",
-        "5_warehouse":"⑤仓库",
-        "6_clinic":"⑥诊所",
-    }
     draw = ImageDraw.Draw(right)
-    fnum = font(22)
+    fbig = font(36)
+    fnote = font(28)
+    kp = meta.get("keypoints_px", {})
     for key, lab in labels.items():
-        if key not in kps: continue
-        xw,yw,zw = kps[key]
-        px,py = world_to_pan_px(xw,yw,zw,cam)
-        px=int(px); py=int(py)
-        # clamp into frame with note
-        on = 0 <= px < right.width and 0 <= py < right.height
-        px=max(8,min(right.width-8,px)); py=max(8,min(right.height-8,py))
-        r=14
-        draw.ellipse([px-r,py-r,px+r,py+r], outline=(230,230,230), width=2)
-        # thin leader line
-        draw.line([(px,py),(px+28,py-22)], fill=(200,200,200), width=2)
-        draw.text((px+30,py-34), lab, font=fnum, fill=(240,240,240))
-        print("mark", lab, "px", px, py, "on_frame", on)
+        info = kp.get(key)
+        if not info:
+            failures.append(f"no_px:{key}"); continue
+        px, py = info["px"]
+        px, py = int(px), int(py)
+        on = info.get("on_frame", True)
+        print("mark", key, "px", px, py, "on", on)
+        px = max(20, min(right.width-20, px))
+        py = max(20, min(right.height-20, py))
+        r = 18
+        draw.ellipse([px-r, py-r, px+r, py+r], outline=(245,245,245), width=3)
+        # leader
+        lx, ly = px+36, py-28
+        draw.line([(px, py), (lx, ly)], fill=(230,230,230), width=3)
+        # text bg
+        bb = draw.textbbox((lx+4, ly-22), lab, font=fbig)
+        pad=4
+        draw.rectangle([bb[0]-pad, bb[1]-pad, bb[2]+pad, bb[3]+pad], fill=(20,22,28))
+        draw.text((lx+4, ly-22), lab, font=fbig, fill=(250,250,250))
+
+    # North arrow: from house-ish center toward layout_north projected point
+    ninfo = kp.get("layout_north")
+    cinfo = kp.get("7_main_house")
+    if ninfo and cinfo:
+        x0,y0 = cinfo["px"]; x1,y1 = ninfo["px"]
+        draw.line([(x0,y0),(x1,y1)], fill=(200,220,255), width=3)
+        ang = math.atan2(y1-y0, x1-x0)
+        ah=22
+        for da in (-0.45, 0.45):
+            draw.line([(x1,y1),(x1-ah*math.cos(ang+da), y1-ah*math.sin(ang+da))], fill=(200,220,255), width=3)
+        note = "布局北向(LAYOUT +Y)  镜头方位-20°致画面旋转"
+        draw.rectangle([20, right.height-70, 20+780, right.height-18], fill=(20,22,28))
+        draw.text((28, right.height-62), note, font=fnote, fill=(200,220,255))
 
     H = 1080
     def fit_h(im, H):
         w = int(im.width * H / im.height)
         return im.resize((w, H), Image.Resampling.LANCZOS)
     L = fit_h(left, H); R = fit_h(right, H)
-    gap = 16; title_h = 48
+    gap = 16; title_h = 52
     canvas = Image.new("RGB", (L.width + gap + R.width, H + title_h), (24, 26, 30))
     d = ImageDraw.Draw(canvas)
-    f = font(26)
-    d.text((12, 10), "LAYOUT v3e r1", font=f, fill=(230,230,230))
-    d.text((L.width + gap + 12, 10), "PANORAMA v3e r1  55°/-20°  编号仅对照", font=f, fill=(230,230,230))
+    ft = font(28)
+    d.text((12, 12), "LAYOUT v3e r1（北向上）", font=ft, fill=(230,230,230))
+    d.text((L.width + gap + 12, 12), "PANORAMA v3e r3  55°/-20°  标注=世界坐标投影", font=ft, fill=(230,230,230))
     canvas.paste(L, (0, title_h))
     canvas.paste(R, (L.width + gap, title_h))
     canvas.save(CMP)
@@ -139,9 +117,8 @@ if PAN.exists() and LAY.exists():
 else:
     failures.append("cmp_inputs_missing")
 
-# read codex retry log if any
 retry_log = []
-att = W / "logs" / "attempts.log"
+att = W / "logs" / "attempts_r3.log"
 if att.exists():
     retry_log = att.read_text(encoding="utf-8", errors="replace").splitlines()
 
@@ -153,38 +130,34 @@ deliver = [
     "module_checklist_v3e.json",
     "layout_metrics_v3e.json",
 ]
-existing = {}
-for name in deliver:
-    p = W / name
-    if p.exists():
-        existing[name] = sha(p)
-    else:
-        failures.append(f"no_sha:{name}")
+existing = {n: sha(W/n) for n in deliver if (W/n).exists()}
+for n in deliver:
+    if n not in existing: failures.append(f"no:{n}")
 
-status = f"""# K2_SCN01 v3e r1 街区灰模 STATUS
+cam = meta.get("camera", {})
+status = f"""# K2_SCN01 v3e r3 STATUS
 
 ## 结论
 failures={len(failures)} {'PASS' if not failures else 'NEED_FIX'}
 
-## Codex 重试记录（UTC+8）
-见 `logs/attempts.log` 与下方摘要：
-""" + ("\n".join(f"- {line}" for line in retry_log) if retry_log else "- （finalize 时尚未写入，由外层批处理补）") + f"""
+## Codex
+""" + ("\n".join("- "+x for x in retry_log) if retry_log else "- （见 logs/attempts_r3.log）") + f"""
 
-## 交付
+## 交付 SHA
 | 文件 | SHA256 |
 |------|--------|
 """ + "\n".join(f"| {k} | {v} |" for k,v in existing.items()) + f"""
 
-## 参数
-- 灰阶：墙 0.78/0.66，地 0.38/0.30；物资 L=0.42 圆筒 / M=0.16 方盒 / H=0.08 菱锥
-- v2.3 主屋：(12,0) 冻结，含 SIGN_ASH
-- 镜头：55°/-20°；target≈(17.5,15.5,0.5)；ortho_scale≈68（扩画避免切边）
-- CMP：全景上细线标注 ⑩⑪⑫⑦④⑤⑥
+## 镜头
+- 俯角 55° / 方位 -20°（不变）
+- target={cam.get('target')} ortho_scale={cam.get('ortho_scale')} H_DIST={cam.get('H_DIST')}
+
+## 街道分层
+- 车行道/场地外缘=连续多边形 mesh（无 2m tile 锯齿）；人行道垫层 0.38；沥青≈0.16；院子 0.32；短车道虚线仅在车行道内
+- 外缘一圈连续围墙收住；CMP 编号改用阿拉伯数字（避圈号缺字）
 
 ## 偏差
-- 街道为 LAYOUT 多边形填充近似，非样条马路
-- 墙段折线近似建筑轮廓
-- failures：{failures if failures else '无'}
+{failures if failures else '无（其余见人工自审）'}
 """
 STATUS.write_text(status, encoding="utf-8")
 existing["STATUS.md"] = sha(STATUS)

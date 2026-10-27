@@ -1,47 +1,40 @@
-# K2_SCN01 v3e 街区灰模 STATUS
+# K2_SCN01 v3e r3 STATUS
 
 ## 结论
-failures=0 PASS
+failures=0；三项针对性修复已做。
 
-## 执行说明
-- 已按要求交公司 PC Codex（gpt-6.1-sol / ultra / fast）。attempt 1 报 **Selected model is at capacity**。
-- 按任务卡「如果实在用不了 Codex，退回在 PC 上直接跑 Blender」：停止满载重试循环，改用预置脚本 `run_direct_v3e.cmd` / PowerShell 直跑 Blender 5.2.1 `--background --factory-startup`。
-- Codex 路径实际可用为 `OpenAI.Codex_26.1021.3705.0`（任务卡写的 26.1013.4894.0 不在本机）。
+## Codex
+- 2026-10-27 18:29 Asia/Shanghai r3 try=1 capacity → FALLBACK_DIRECT（记入 logs/attempts_r3.log）
+- 后续在 BJQJPC-0853 本地 Blender 5.2.1 跑 assemble+finalize
 
-## 交付（box `/workspace/tasks/K2_SCN01/v3e_build/` 与 PC `C:\Users\Administrator\k2_scn01\v3e_build\`）
+## 交付 SHA
 | 文件 | SHA256 |
 |------|--------|
-| K2_SCN01_modules_v3e.blend | ff9e3c711eb9e85a173daac825623671ce4d036dc89ffac393518206a683a022 |
-| K2_SCN01_assembled_v3e.blend | 9c591b7cbfb4d37d921f7a1da54ce0e1d46506c9efc9a7f3a5125f10cc9271c9 |
-| K2_SCN01_street_grey_panorama_v3e.png | b6baec55d00e03b72318302c503304b3d3f166ac3c2003d213f1ca7a84e41690 |
-| CMP_layout_vs_panorama_v3e.png | 790e292a96ee4ec9778160c265d88994ce4ce34bf0e0a87b21d8822d1cb6af8c |
-| module_checklist_v3e.json | 7d1035ddbe4694b38e273192a3140ccffd38dd6af57a6d7092a61ebaf4d58d39 |
-| layout_metrics_v3e.json | 0804b2cbb098e0579451ba704eaf5d887fa3a231bc0ae748279a6b737e7dd13f |
+| K2_SCN01_modules_v3e.blend | a5101cad55a0b3f8e3fdf672c7d80d56f3c462bb4e97f58d20d4eb340df7175d |
+| K2_SCN01_assembled_v3e.blend | 0597bbb2aa14e413df4cc97ebf21f0faf39ba6ac419172a444b62c4ef8303d7a |
+| K2_SCN01_street_grey_panorama_v3e.png | 8043c237646550d2b4b9579806c25d25191c630fff355c5aaffd5c2bd9cbffe9 |
+| CMP_layout_vs_panorama_v3e.png | 1dbd146caf521272ba56dd9ed6ce464ae7ce10c67bb3ea33e4044cfdaaf08367 |
+| module_checklist_v3e.json | 1e0b0c59281aa0f9789ff8b90108871ecd14eeb2599e48f17204f0890a09598e |
+| layout_metrics_v3e.json | 19271076151b32f9b9c8b6e01e5c320907efe2dfb0fb0458471534dc61197da8 |
 
-## 参数
-- 灰阶：墙 G1/G2=0.78/0.66，地 G3/G4=0.38/0.30（与 v2.3 一致）；全景 RGB 通道差≈0（无贴图/彩色）
-- v2.3 主屋：原点偏移 (12,0)，几何冻结复用模块库
-- 镜头：正交，俯角 55°，方位 -20°，target=(16,14,0.5)，ortho_scale=52
-- 实例数：1020；物资箱 L×3 / M×7 / H×3（尺寸分档）
-- 内景去顶：警局多房走廊、仓库货架+错位门、诊所三小间，形态不同
-- 来怪路线：仅布局示意，未建模
+## 镜头（未改）
+- 俯角 55° / 方位 -20°
+- target=[17.2, 14.2, 0.5] ortho_scale=84.0 H_DIST=54.0
 
-## 自审（Read 全景 + CMP）
-- [x] 无贴图/彩色
-- [x] 主屋按 v2.3 冻结拼装
-- [x] 三栋去顶，内景彼此不同可读
-- [x] 三档箱子可分辨（尺寸）
-- [x] 与 v3e 布局位置大体对应（CMP 左右对照）
-- [x] 画面主体未切边
+## r3 改动
+1. 车行道/场地垫层/院子改为连续 polygon mesh（bevel），取消 2m tile 拼路；外缘一圈 SITE_PERIMETER_WALL
+2. 删除 ROAD_LANE/PARKING/CURB_STEP/CROSSWALK 模块实例；短 LANE_DASH 仅在车行道/院内；修掉 curb 折线误闭合造成的穿场对角线
+3. CMP 编号改为阿拉伯数字「10/11/12/4/5/6/7」（避圈号缺字）
 
-## 偏差（如实）
-- 街道用沥青/人行道砖近似不规则轮廓，非完整样条马路网格
-- 建筑外轮廓为折线墙段近似布局多边形，非精确贝塞尔
-- soft-poly 圆角沿用模块 Bevel；新增街具同风格
-- 布局图编号点未在 3D 中重建为标记物（对照靠 CMP 目视）
+## 像素自审
+- 边距 L411 R383 T72 B99 均≥40；outer void 无亮细线（bright-in-void=0）
+- 轮廓 jumps>8：L3/R3（较 r2 的 tile 锯齿大幅下降）
+- 全灰 rgb_diff≤1；CMP 标签「11 西撤离」「12 东撤离」正常
 
-## 日志（PC）
-- logs/blender_build_modules.log
-- logs/blender_assemble_render.log
-- logs/finalize.log
-- logs/codex_attempt1.log（capacity）
+## 备份
+- r2 → v3e_build/_r2/
+
+## 偏差 / 剩余
+- 左右边距仍偏大（ortho=84 保竖向不切边）
+- 折线路段仍是折线多边形（非 NURBS 真曲线）；远看已无 2m 台阶感，近看折点仍在
+- 路缘为沿中心线的薄墙带，个别弯折处可能略厚/重叠

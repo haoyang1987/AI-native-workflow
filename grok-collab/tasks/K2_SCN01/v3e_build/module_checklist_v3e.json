@@ -1,7 +1,7 @@
 {
   "v23": 43,
-  "new": 12,
-  "total": 55,
+  "new": 13,
+  "total": 56,
   "items": {
     "ROAD_LANE_MARK": {
       "verts": 56,
@@ -84,11 +84,11 @@
       "source": "new"
     },
     "LOOT_CRATE_L": {
-      "verts": 56,
+      "verts": 140,
       "dims": [
-        0.5,
-        0.5,
-        0.4
+        0.542,
+        0.533,
+        0.35
       ],
       "ok": true,
       "source": "new"
@@ -98,17 +98,17 @@
       "dims": [
         0.7,
         0.7,
-        0.6
+        0.7
       ],
       "ok": true,
       "source": "new"
     },
     "LOOT_CRATE_H": {
-      "verts": 56,
+      "verts": 54,
       "dims": [
-        0.9,
-        0.9,
-        0.8
+        0.881,
+        0.881,
+        0.964
       ],
       "ok": true,
       "source": "new"
@@ -119,6 +119,16 @@
         0.5,
         0.5,
         0.7
+      ],
+      "ok": true,
+      "source": "new"
+    },
+    "CURB_STEP_2M": {
+      "verts": 56,
+      "dims": [
+        2.0,
+        0.2,
+        0.15
       ],
       "ok": true,
       "source": "new"
@@ -244,24 +254,14 @@
       "source": "v2.3"
     },
     "FLOOR_SIDEWALK_2M": {
-      "verts": 96,
-      "dims": [
-        2.05,
-        2.05,
-        0.12
-      ],
       "ok": true,
-      "source": "v2.3"
+      "source": "r2_rebuild",
+      "gray": 0.38
     },
     "FLOOR_ASPHALT_2M": {
-      "verts": 96,
-      "dims": [
-        2.05,
-        2.05,
-        0.12
-      ],
       "ok": true,
-      "source": "v2.3"
+      "source": "r2_rebuild",
+      "gray": 0.22
     },
     "DOOR_DOUBLE": {
       "verts": 480,
@@ -553,5 +553,10 @@
       "ok": true,
       "source": "v2.3"
     }
+  },
+  "loot_shapes": {
+    "L": "cyl light G7L",
+    "M": "cube G7",
+    "H": "diamond dark G7H"
   }
 }

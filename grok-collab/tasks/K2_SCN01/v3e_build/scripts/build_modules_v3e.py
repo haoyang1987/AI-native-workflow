@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""K2_SCN01 v3e: append v2.3 modules + new street/loot modules into modules_v3e.blend"""
+"""K2_SCN01 v3e r1: append v2.3 + new street/loot (L/M/H shape+gray distinct)."""
 import bpy, json, math, os
 
 W = r"C:\Users\Administrator\k2_scn01\v3e_build"
@@ -18,8 +18,8 @@ NEW_NAMES = [
     "ROAD_LANE_MARK","PARKING_STALL_MARK","BARRIER_BOLLARD","GUARD_BOOTH","GATE_YARD_3M",
     "CAR_VAN_ABANDON","CAR_WRECK","FLOOR_YARD_2M","LOOT_CRATE_L","LOOT_CRATE_M","LOOT_CRATE_H","TRASH_BIN_S"
 ]
-GRAY = {"G1":0.78,"G2":0.66,"G3":0.38,"G4":0.30,"G5":0.34,"G6":0.25,"G7":0.16,"G8":0.52,"G8b":0.58,"G8L":0.72,"G9":0.40,"G-YARD":0.28,"G-BRK":0.30}
-WH, WT = 1.20, 0.50
+# L light round / M mid cube / H dark tall diamond — grayscale only
+GRAY = {"G1":0.78,"G2":0.66,"G3":0.38,"G4":0.30,"G5":0.34,"G6":0.25,"G7":0.16,"G7L":0.42,"G7H":0.08,"G8":0.52,"G8b":0.58,"G8L":0.72,"G9":0.40,"G-YARD":0.28,"G-BRK":0.30}
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene=bpy.context.scene; scene.unit_settings.system='METRIC'; scene.unit_settings.length_unit='METERS'
@@ -32,13 +32,11 @@ def mat(code):
     return m
 MATS={k:mat(k) for k in GRAY}
 
-# Append v2.3 modules
 with bpy.data.libraries.load(V23, link=False) as (src, dst):
     dst.objects = [n for n in src.objects if n in V23_NAMES]
 missing = sorted(set(V23_NAMES) - {o.name for o in dst.objects if o})
 if missing:
     raise RuntimeError('v2.3 missing: '+str(missing))
-# keep them in scene
 for o in list(dst.objects):
     if o and o.name not in scene.collection.objects:
         try: scene.collection.objects.link(o)
@@ -59,6 +57,21 @@ class B:
         self.f.append([b+sides+i for i in range(sides)]); self.mi.append(mi)
         for i in range(sides):
             j=(i+1)%sides; self.f.append([b+i,b+j,b+sides+j,b+sides+i]); self.mi.append(mi)
+    def cone(self,cx,cy,z0,z1,r,sides=8,mi=0):
+        b=len(self.v); tip=len(self.v)
+        self.v.append((cx,cy,z1))
+        base=len(self.v)
+        for i in range(sides):
+            a=2*math.pi*i/sides; self.v.append((cx+r*math.cos(a),cy+r*math.sin(a),z0))
+        self.f.append([base+i for i in range(sides-1,-1,-1)]); self.mi.append(mi)
+        for i in range(sides):
+            j=(i+1)%sides; self.f.append([tip, base+j, base+i]); self.mi.append(mi)
+    def diamond(self,cx,cy,cz,sx,sy,sz,mi=0):
+        # octahedron-like: tall diamond silhouette
+        b=len(self.v)
+        self.v += [(cx,cy,cz+sz/2),(cx+sx/2,cy,cz),(cx,cy+sy/2,cz),(cx-sx/2,cy,cz),(cx,cy-sy/2,cz),(cx,cy,cz-sz/2)]
+        for tri in ((0,1,2),(0,2,3),(0,3,4),(0,4,1),(5,2,1),(5,3,2),(5,4,3),(5,1,4)):
+            self.f.append([b+i for i in tri]); self.mi.append(mi)
 
 def make(name,b,codes,bevel=.08):
     me=bpy.data.meshes.new(name+'_MESH'); me.from_pydata(b.v,[],b.f); me.update(); ob=bpy.data.objects.new(name,me)
@@ -84,34 +97,25 @@ def build_new(name):
     elif name=='BARRIER_BOLLARD':
         use('G6'); b.cyl(0,0,0,0.8,0.12,12,0); bevel=.05
     elif name=='GUARD_BOOTH':
-        use('G1','G6')
-        b.box(0.9,0.9,1.1,1.8,1.8,2.2,0)  # shell
-        b.box(0.9,0.9,0.05,1.6,1.6,0.1,1)  # floor
-        bevel=.1
+        use('G1','G6'); b.box(0.9,0.9,1.1,1.8,1.8,2.2,0); b.box(0.9,0.9,0.05,1.6,1.6,0.1,1); bevel=.1
     elif name=='GATE_YARD_3M':
-        use('G1','G6')
-        b.box(0.15,0.2,0.75,0.3,0.4,1.5,0); b.box(2.85,0.2,0.75,0.3,0.4,1.5,0)
-        b.box(1.5,0.2,1.35,2.4,0.15,0.3,1); bevel=.08
+        use('G1','G6'); b.box(0.15,0.2,0.75,0.3,0.4,1.5,0); b.box(2.85,0.2,0.75,0.3,0.4,1.5,0); b.box(1.5,0.2,1.35,2.4,0.15,0.3,1); bevel=.08
     elif name=='CAR_VAN_ABANDON':
-        use('G6')
-        b.box(2.5,1.0,0.7,5.0,2.0,1.4,0)
-        b.box(1.5,1.0,1.6,2.2,1.8,0.9,0)
-        b.cyl(1.0,0.15,0.0,0.45,0.35,10,0); b.cyl(1.0,1.85,0.0,0.45,0.35,10,0)
-        b.cyl(4.0,0.15,0.0,0.45,0.35,10,0); b.cyl(4.0,1.85,0.0,0.45,0.35,10,0)
-        bevel=.12
+        use('G6'); b.box(2.5,1.0,0.7,5.0,2.0,1.4,0); b.box(1.5,1.0,1.6,2.2,1.8,0.9,0)
+        b.cyl(1.0,0.15,0.0,0.45,0.35,10,0); b.cyl(1.0,1.85,0.0,0.45,0.35,10,0); b.cyl(4.0,0.15,0.0,0.45,0.35,10,0); b.cyl(4.0,1.85,0.0,0.45,0.35,10,0); bevel=.12
     elif name=='CAR_WRECK':
-        use('G6','G7')
-        b.box(2.2,0.95,0.55,4.4,1.9,1.1,0)
-        b.box(1.6,0.95,1.2,1.8,1.6,0.5,1)
-        bevel=.14
+        use('G6','G7'); b.box(2.2,0.95,0.55,4.4,1.9,1.1,0); b.box(1.6,0.95,1.2,1.8,1.6,0.5,1); bevel=.14
     elif name=='FLOOR_YARD_2M':
         use('G-YARD'); b.box(1,1,0.04,2,2,0.08); bevel=.03
     elif name=='LOOT_CRATE_L':
-        use('G7'); b.box(0.25,0.25,0.2,0.5,0.5,0.4); bevel=.06  # small
+        # small round drum — light gray, short
+        use('G7L'); b.cyl(0,0,0,0.35,0.28,10,0); bevel=.05
     elif name=='LOOT_CRATE_M':
-        use('G7'); b.box(0.35,0.35,0.3,0.7,0.7,0.6); bevel=.07
+        # medium cube — mid gray
+        use('G7'); b.box(0,0,0.35,0.7,0.7,0.7); bevel=.07
     elif name=='LOOT_CRATE_H':
-        use('G7'); b.box(0.45,0.45,0.4,0.9,0.9,0.8); bevel=.08  # largest
+        # large tall diamond — darkest
+        use('G7H'); b.diamond(0,0,0.55,1.0,1.0,1.1); bevel=.06
     elif name=='TRASH_BIN_S':
         use('G6'); b.box(0.25,0.25,0.35,0.5,0.5,0.7); bevel=.08
     else:
@@ -123,16 +127,12 @@ for n in NEW_NAMES:
     if bpy.data.objects.get(n):
         bpy.data.objects.remove(bpy.data.objects[n], do_unlink=True)
     ob=build_new(n)
-    dims=[round(d,3) for d in ob.dimensions]
-    checklist[n]={'verts':len(ob.data.vertices),'dims':dims,'ok':True,'source':'new'}
-
+    checklist[n]={'verts':len(ob.data.vertices),'dims':[round(d,3) for d in ob.dimensions],'ok':True,'source':'new'}
 for n in V23_NAMES:
     ob=bpy.data.objects.get(n)
-    if not ob:
-        checklist[n]={'ok':False,'missing':True}; continue
+    if not ob: checklist[n]={'ok':False,'missing':True}; continue
     checklist[n]={'verts':len(ob.data.vertices),'dims':[round(d,3) for d in ob.dimensions],'ok':True,'source':'v2.3'}
 
-# Collection
 col=bpy.data.collections.get('MODULES') or bpy.data.collections.new('MODULES')
 if col.name not in [c.name for c in scene.collection.children]:
     scene.collection.children.link(col)
@@ -145,6 +145,7 @@ for n in V23_NAMES+NEW_NAMES:
 
 os.makedirs(W, exist_ok=True)
 with open(CHECK,'w',encoding='utf-8') as f:
-    json.dump({'v23':len(V23_NAMES),'new':len(NEW_NAMES),'total':len(V23_NAMES)+len(NEW_NAMES),'items':checklist},f,ensure_ascii=False,indent=2)
+    json.dump({'v23':len(V23_NAMES),'new':len(NEW_NAMES),'total':len(V23_NAMES)+len(NEW_NAMES),'items':checklist,
+               'loot_shapes':{'L':'cyl light G7L','M':'cube G7','H':'diamond dark G7H'}},f,ensure_ascii=False,indent=2)
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
 print('MODULES_V3E_DONE', OUT, 'count', len(V23_NAMES)+len(NEW_NAMES))

@@ -1,25 +1,12 @@
-﻿# K2_SCN01 v3e r1 街区灰模（Codex，公司 PC BJQJPC-0853）
+﻿# K2_SCN01 v3e r2
+W=`C:\Users\Administrator\k2_scn01\v3e_build`
+Blender: `C:\Program Files\Blender Foundation\Blender 5.2\blender.exe` --background --factory-startup --python
+Python: `C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe`
 
-工作根 W=`C:\Users\Administrator\k2_scn01\v3e_build`。输入只读 `..\input_v3e\` 与 `..\v2_3\`。
-
-## 工具
-- Python：`C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe`
-- Blender：`C:\Program Files\Blender Foundation\Blender 5.2\blender.exe`（必须 `--background --factory-startup --python`）
-- 等待用 `ping -n N+1 127.0.0.1 >nul`
-
-## 任务（相对 r0 必改）
-1. 全景不切边：只调 target 与 ortho_scale（俯角55°方位-20°不变），整块街区入画留余量。建议 target≈(17.5,15.5,0.5) ortho≈68。
-2. 按 LAYOUT_street_v3e.png / layout 坐标落位：不规则街道多边形、西侧死巷、南街进场⑩、东侧废车撤离⑫；v2.3 主屋在 (12,0) 冻结可辨（SIGN_ASH）。
-3. LOOT_CRATE_L/M/H：形状+尺寸+灰阶明显区分（L 浅灰圆筒、M 中灰方盒、H 深灰菱锥），禁止彩色。
-4. finalize 生成 CMP：在全景上细线标注 ⑩⑪⑫⑦④⑤⑥（场景内不建编号物体）。
-5. 跑预置脚本（优先）：
-   ```
-   blender --background --factory-startup --python scripts\build_modules_v3e.py
-   blender --background --factory-startup --python scripts\assemble_street_v3e.py
-   python scripts\finalize_v3e.py
-   ```
-   或 `run_direct_v3e.cmd`。失败则修脚本重跑。
-
-## 交付
-modules/assembled .blend、panorama PNG、CMP PNG、STATUS.md、SHA256SUMS、checklist/metrics json。
-最后用中文汇报路径与 SHA、failures、偏差。
+优先直接跑：
+```
+blender --background --factory-startup --python scripts\build_modules_v3e.py
+blender --background --factory-startup --python scripts\assemble_street_v3e.py
+python scripts\finalize_v3e.py
+```
+或 run_direct_v3e.cmd。修好可读街道分层、机位填满(≥40px边)、CMP 用 metrics 投影点。全灰，主屋冻结，55°/-20°。

@@ -16,10 +16,10 @@ V23_NAMES = [
 ]
 NEW_NAMES = [
     "ROAD_LANE_MARK","PARKING_STALL_MARK","BARRIER_BOLLARD","GUARD_BOOTH","GATE_YARD_3M",
-    "CAR_VAN_ABANDON","CAR_WRECK","FLOOR_YARD_2M","LOOT_CRATE_L","LOOT_CRATE_M","LOOT_CRATE_H","TRASH_BIN_S"
+    "CAR_VAN_ABANDON","CAR_WRECK","FLOOR_YARD_2M","LOOT_CRATE_L","LOOT_CRATE_M","LOOT_CRATE_H","TRASH_BIN_S","CURB_STEP_2M"
 ]
 # L light round / M mid cube / H dark tall diamond — grayscale only
-GRAY = {"G1":0.78,"G2":0.66,"G3":0.38,"G4":0.30,"G5":0.34,"G6":0.25,"G7":0.16,"G7L":0.42,"G7H":0.08,"G8":0.52,"G8b":0.58,"G8L":0.72,"G9":0.40,"G-YARD":0.28,"G-BRK":0.30}
+GRAY = {"G1":0.78,"G2":0.66,"G3":0.38,"G4":0.30,"G5":0.34,"G6":0.25,"G7":0.16,"G7L":0.42,"G7H":0.08,"G8":0.22,"G8b":0.38,"G8L":0.70,"G9":0.40,"G-YARD":0.32,"G-BRK":0.30,"G-CURB":0.45}
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene=bpy.context.scene; scene.unit_settings.system='METRIC'; scene.unit_settings.length_unit='METERS'
@@ -41,6 +41,24 @@ for o in list(dst.objects):
     if o and o.name not in scene.collection.objects:
         try: scene.collection.objects.link(o)
         except Exception: pass
+
+# r2: force street material values on reused v2.3 asphalt/sidewalk
+def recolor(mat_name, v):
+    m=bpy.data.materials.get(mat_name)
+    if not m: return
+    m.use_nodes=True
+    bs=m.node_tree.nodes.get('Principled BSDF')
+    if bs: bs.inputs['Base Color'].default_value=(v,v,v,1)
+# v2.3 asphalt/sidewalk often use MAT_G8 / custom — also set on objects' first mat slots after ensure
+for oname, code in [('FLOOR_ASPHALT_2M','G8'),('FLOOR_SIDEWALK_2M','G8b'),('FLOOR_YARD_2M','G-YARD')]:
+    ob=bpy.data.objects.get(oname)
+    if not ob: continue
+    m=MATS[code]
+    if ob.data.materials:
+        ob.data.materials[0]=m
+    else:
+        ob.data.materials.append(m)
+
 
 class B:
     def __init__(self): self.v=[]; self.f=[]; self.mi=[]
@@ -118,6 +136,8 @@ def build_new(name):
         use('G7H'); b.diamond(0,0,0.55,1.0,1.0,1.1); bevel=.06
     elif name=='TRASH_BIN_S':
         use('G6'); b.box(0.25,0.25,0.35,0.5,0.5,0.7); bevel=.08
+    elif name=='CURB_STEP_2M':
+        use('G-CURB'); b.box(1.0,0.1,0.075,2.0,0.2,0.15); bevel=.04
     else:
         raise ValueError(name)
     return make(name,b,codes,bevel)
@@ -142,6 +162,18 @@ for n in V23_NAMES+NEW_NAMES:
     if ob.name not in col.objects:
         try: col.objects.link(ob)
         except Exception: pass
+
+
+# r2: replace asphalt/sidewalk meshes with explicit gray so street reads
+for kill in ('FLOOR_ASPHALT_2M','FLOOR_SIDEWALK_2M'):
+    ob=bpy.data.objects.get(kill)
+    if ob:
+        bpy.data.objects.remove(ob, do_unlink=True)
+# asphalt dark plate
+b=B(); b.box(1,1,0.03,2,2,0.06); make('FLOOR_ASPHALT_2M',b,['G8'],.03)
+b=B(); b.box(1,1,0.04,2,2,0.08); make('FLOOR_SIDEWALK_2M',b,['G8b'],.03)
+checklist['FLOOR_ASPHALT_2M']={'ok':True,'source':'r2_rebuild','gray':GRAY['G8']}
+checklist['FLOOR_SIDEWALK_2M']={'ok':True,'source':'r2_rebuild','gray':GRAY['G8b']}
 
 os.makedirs(W, exist_ok=True)
 with open(CHECK,'w',encoding='utf-8') as f:

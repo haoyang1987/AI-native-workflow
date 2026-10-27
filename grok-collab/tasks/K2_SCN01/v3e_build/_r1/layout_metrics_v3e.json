@@ -1,0 +1,203 @@
+{
+  "version": "v3e_r1",
+  "instances": 1329,
+  "furniture_inventory": {
+    "DESK_EXEC": 3,
+    "CHAIR_OFFICE": 16,
+    "MONITOR_DESK": 13,
+    "DESK_WORK": 9,
+    "CABINET_FILE": 7,
+    "WATER_COOLER": 1,
+    "SOFA_3S": 2,
+    "TABLE_COFFEE": 3,
+    "RUG_RECT": 2,
+    "SHELF_TALL": 15,
+    "SAFE_OPEN": 3,
+    "BOX_STACK": 8,
+    "PROP_CLUTTER": 3
+  },
+  "loot_inventory": {
+    "LOOT_CRATE_M": 7,
+    "LOOT_CRATE_L": 3,
+    "LOOT_CRATE_H": 3
+  },
+  "keypoints_world": {
+    "10_spawn": [
+      8.5,
+      -2.5,
+      0
+    ],
+    "11_safe_extract": [
+      -3.2,
+      15.2,
+      0
+    ],
+    "12_hot_extract": [
+      37.0,
+      19.5,
+      0
+    ],
+    "7_main_house": [
+      17.0,
+      7.0,
+      0
+    ],
+    "4_police": [
+      9.0,
+      23.0,
+      0
+    ],
+    "5_warehouse": [
+      31.0,
+      12.0,
+      0
+    ],
+    "6_clinic": [
+      5.0,
+      7.0,
+      0
+    ]
+  },
+  "buildings": {
+    "main_house_v2_3": {
+      "origin": [
+        12.0,
+        0.0
+      ],
+      "size": [
+        10,
+        14
+      ],
+      "frozen": true,
+      "sign": "SIGN_ASH"
+    },
+    "police": {
+      "poly": [
+        [
+          4,
+          18
+        ],
+        [
+          14,
+          17
+        ],
+        [
+          16,
+          22
+        ],
+        [
+          15,
+          28
+        ],
+        [
+          8,
+          29
+        ],
+        [
+          3,
+          25
+        ],
+        [
+          2,
+          20
+        ],
+        [
+          4,
+          18
+        ]
+      ],
+      "rooms": [
+        "lobby",
+        "corridor",
+        "office",
+        "interrogation",
+        "monitor",
+        "locker"
+      ]
+    },
+    "warehouse": {
+      "poly": [
+        [
+          24,
+          8
+        ],
+        [
+          36,
+          6
+        ],
+        [
+          38,
+          16
+        ],
+        [
+          26,
+          18
+        ],
+        [
+          24,
+          8
+        ]
+      ],
+      "rooms": [
+        "shelf_hall",
+        "side_A",
+        "side_B"
+      ]
+    },
+    "clinic": {
+      "poly": [
+        [
+          0,
+          4
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "rooms": [
+        "waiting",
+        "consult",
+        "pharmacy"
+      ]
+    }
+  },
+  "camera": {
+    "location": [
+      83.7785,
+      -7.9414,
+      100.4704
+    ],
+    "target": [
+      18.0,
+      16.0,
+      0.5
+    ],
+    "type": "ORTHO",
+    "ortho_scale": 82.0,
+    "depression_deg": 55.0,
+    "azimuth_deg": -20.0
+  },
+  "gray": {
+    "wall_G1": 0.78,
+    "wall_G2": 0.66,
+    "floor_G3": 0.38,
+    "floor_G4": 0.3,
+    "loot_L": 0.42,
+    "loot_M": 0.16,
+    "loot_H": 0.08
+  },
+  "notes": "enemy paths not modeled; irregular street polys from LAYOUT; cutaway no roofs"
+}
