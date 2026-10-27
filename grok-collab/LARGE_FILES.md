@@ -3,7 +3,7 @@
 > 由 `/workspace/tasks/_sync_github.sh` 自动生成。规则：只收文本（md/json/txt/html/py/js/csv 等）；单个文件超过 1MB、或图片/视频/二进制，一律不进仓库，只在此登记。原文件留在 Grok box 上。
 > 任务卡里引用的 `/workspace/playable`、`/workspace/k2`、`/workspace/neo` 等路径下的文件也都不在本仓库，引用原样保留。
 
-共 66 个。
+共 67 个。
 
 | box 路径 | 大小（字节） | sha256 前 12 位 | 原因 |
 |---|---|---|---|
@@ -67,9 +67,10 @@
 | `/workspace/tasks/K2_SCN01/v3d_street_plan/SHA256SUMS` | 432 | `9b27274525aa` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3e_street_plan/FLOW_v3e.png` | 223,604 | `1fca0115fbf1` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3e_street_plan/FLOW_v3e_r0.png` | 249,850 | `e63991aeb4c0` | 图片/视频/二进制或非白名单类型 |
-| `/workspace/tasks/K2_SCN01/v3e_street_plan/LAYOUT_street_v3e.png` | 288,647 | `b08386ea8dcc` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_street_plan/LAYOUT_street_v3e.png` | 246,810 | `779e54f6bae9` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3e_street_plan/LAYOUT_street_v3e_r0.png` | 271,483 | `642a89787f07` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_street_plan/LAYOUT_street_v3e_r1.png` | 320,473 | `d0eb9330e447` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3e_street_plan/REF_interior_police_station.png` | 4,322,855 | `a0ca65a2c47f` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3e_street_plan/REF_interior_warehouse_extraction.png` | 1,285,545 | `1a43106b337a` | 图片/视频/二进制或非白名单类型 |
-| `/workspace/tasks/K2_SCN01/v3e_street_plan/SHA256SUMS` | 420 | `6cd010ace5a2` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_street_plan/SHA256SUMS` | 681 | `d28cc5249625` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/_rules/refs/NEO_v18l_station_redbox_20261021.png` | 263,426 | `b84d032a70e3` | 图片/视频/二进制或非白名单类型 |
