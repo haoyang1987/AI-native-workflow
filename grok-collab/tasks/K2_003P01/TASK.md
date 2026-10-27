@@ -1,7 +1,7 @@
 # K2_003P01 WOS1 冻熊烤肉店
 > 本卡是该任务唯一准的版本。查不到写"待补"，不编；区分 事实 / 假设 / 待验证。
 - 编号：K2_003P01　项目：K2　类型：P（试玩）　序号：01
-- 状态：v1.2.10 体验过关；浩洋选推 K2-B + Inc-B（2026-10-28 01:15）
+- 状态：v1.2.10 体验过关；浩洋选推 K2-B + Inc-B；探索线 K2-B 细则待批（2026-10-28）
 - 更新：2026-10-23 18:09（UTC+8）by Jarvis（创意过 v1.2.10）
 - 来源：`/workspace/playable/wos1/STATUS_v1.2*.md`、`/workspace/playable/wos1/K2_003P01_v1.2.4_expansion_spec.html`、`/workspace/playable/wos1/_v12/run6/`、`/workspace/playable/wos1/shots_K2_003P01_v1.2.5/real_play.out`。镜头 y300 等历史见 `/workspace/playable/wos1/STATUS_v1.1.7.md`、`STATUS_v1.1.8.md`。
 
@@ -191,3 +191,22 @@
 - 编号 INC_B_VID01（挂孵化）；主推末日公路补给站食堂；20–25s；首 3s 投肉烤熟。
 - 任务卡：/workspace/tasks/INC_B_VID01/TASK.md
 - 已 @创意策划 开布局示意+分镜。
+
+### 2026-10-28 K2-B 投币升建筑细则（产品，待浩洋批）
+- **结论摘要**：首收后同帧亮 3 块升级地贴（切肉台/烤炉/售卖桌），持续投币升到 Lv3；原 200/300/600 保留数字语义作累计投币里程碑自动奖励（不再作买断贴主路径）；设施坐标本版不动。一类变量=升级经济+升级贴站位。不做 K2-A/C；与 Inc-B 错开。
+- **档位表【假设】**（数值待批）
+  | 栋 | Lv0→1 | Lv1→2 | Lv2→3 | 效果要点 |
+  |---|---|---|---|---|
+  | 切肉台 | **200** | 350 | 550 | legsPerRaw 3→2→2→1；切时倍率 1→0.70→0.50→0.35 |
+  | 烤炉 | **300** | 450 | 650 | roast 倍率 1→0.75→0.55→0.40；grillSlots 仍 14 |
+  | 售卖桌 | **200** | 400 | **600** | 单客实收倍率 1→1.25→1.50→2.00；buyPerCustomer 仍 4 |
+- **里程碑【假设】**：累计投币 ≥200→油金；≥300→两段传送带；≥600 出 d2（主推：付清外观/cost=0，踩一下进结算）。d3/d4 仍仅展示。
+- **布局【假设】**：u_cutter (16.8,2.8)；u_grill (24.5,11.2)；u_counter (24.0,0.7)；firstCashReveal→三升级贴；d2 仍 (8.0,1.8) 仅里程碑后出。
+- **解冻键要点**：`stickers.firstCashReveal`；新增 u_* + upgrades.levelEffects；`milestones.cumSpend`；d1/d5 移出首收买断；d2 出现改 milestone；**不改** stations/camera/hero/bear/payStep；proc 基线保留+runtime mul。
+- **规格 HTML**：`/workspace/playable/wos1/K2_003P01_K2B_upgrade_spec.html`
+- **布局图**：`/workspace/playable/wos1/K2_003P01_K2B_upgrade_layout.png`
+- **【需浩洋批】**：解冻 CONFIG（上表键）+ 档位/倍率数值 + 三升级贴布局坐标。
+- **下一步**：Jarvis 合卡 → 浩洋批后 Web 改包（先试玩）→ 创意静音 → 浩洋实拖。
+- SHA（2026-10-28 Asia/Shanghai 实测）：
+  - 规格 HTML SHA256：`095ce3c084804c847841cc5b6835d92d112cdcfbd8d96727497f06b17d851927`
+  - 布局 PNG SHA256：`e579a54410feea816905846a2bdc17d8d33d77a93bc8f34ed70e7df59f08ab60`
