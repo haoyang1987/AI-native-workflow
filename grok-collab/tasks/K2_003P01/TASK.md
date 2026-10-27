@@ -218,3 +218,9 @@
 ### 2026-10-28 01:26 浩洋原话
 「在blender建模流程跑通前，暂时不做视频了，这两个还是做网页游戏」
 - Jarvis：K2-B 与 Inc-B 均走网页试玩；INC_B 视频/灰模停。产品继续 K2-B 细则并补 Inc-B 试玩规则；创意视频分镜搁置。
+
+### 2026-10-28 01:27 产品补交 K2-B（浩洋睡，明早发卡）
+- 布局图 `/workspace/playable/wos1/K2_003P01_K2B_upgrade_layout.png` SHA e579a544…
+- 规格 HTML 095ce3c0…；卡节「2026-10-28 K2-B」
+- 待批：解冻 firstCashReveal→三升级贴 + u_* + milestones；档位切200/350/550 烤300/450/650 售200/400/600；坐标 u_cutter(16.8,2.8) u_grill(24.5,11.2) u_counter(24.0,0.7)；累计≥600 出 d2 结算。不改 stations/camera/hero/bear/payStep。
+- Inc-B 试玩规则产品写完另交。
