@@ -3,7 +3,7 @@
 > 由 `/workspace/tasks/_sync_github.sh` 自动生成。规则：只收文本（md/json/txt/html/py/js/csv 等）；单个文件超过 1MB、或图片/视频/二进制，一律不进仓库，只在此登记。原文件留在 Grok box 上。
 > 任务卡里引用的 `/workspace/playable`、`/workspace/k2`、`/workspace/neo` 等路径下的文件也都不在本仓库，引用原样保留。
 
-共 22 个。
+共 38 个。
 
 | box 路径 | 大小（字节） | sha256 前 12 位 | 原因 |
 |---|---|---|---|
@@ -27,5 +27,21 @@
 | `/workspace/tasks/K2_SCN01/v2/logs/blender_build_modules.log` | 2,072 | `b22a1d49b2a7` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v2/logs/blender_render_panorama.log` | 3,500 | `e110467f9098` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v2/logs/blender_verify_v2.log` | 1,688 | `e8d478d7d690` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v2_1/CMP_ref1_vs_v2_1.jpg` | 262,128 | `760e77936804` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v2_1/CMP_ref1_vs_v2_1_cam1.jpg` | 276,289 | `59fb93266f3a` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v2_1/CMP_ref1_vs_v2_1_cam2.jpg` | 223,124 | `0644ea3b60cf` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v2_1/K2_SCN01_ash_studio_grey_panorama_v2_1.png` | 2,042,891 | `642ed8fcc7c1` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v2_1/K2_SCN01_ash_studio_grey_panorama_v2_1_cam1.png` | 1,936,546 | `d4c8b576c512` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v2_1/K2_SCN01_ash_studio_grey_panorama_v2_1_cam2.png` | 1,740,903 | `4b6c92cf3c21` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v2_1/K2_SCN01_assembled_v2_1.blend` | 668,081 | `21810f80a476` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v2_1/K2_SCN01_assembled_v2_1_cam1.blend` | 698,295 | `c7be8ea6380a` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v2_1/K2_SCN01_assembled_v2_1_cam2.blend` | 667,928 | `c62c65bb8c99` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v2_1/K2_SCN01_modules_v2_1.blend` | 529,298 | `5ca046366089` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v2_1/logs/blender_build_modules.log` | 557 | `60809db56fb0` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v2_1/logs/blender_render_panorama.log` | 1,028 | `e6f66ce0d6e8` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v2_1/logs/blender_rerender_cam2.log` | 3,136 | `6bfc47670971` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v2_1/logs/run_direct.log` | 268 | `e21080b70d58` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v2_1_staging/run_codex_v2_1.cmd` | 1,442 | `29d69a75ed68` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v2_1_staging/run_direct_v2_1.cmd` | 1,143 | `1c85ef93e312` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v2_staging/run_codex_v2.cmd` | 1,420 | `9ede3626f30f` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/_rules/refs/NEO_v18l_station_redbox_20261021.png` | 263,426 | `b84d032a70e3` | 图片/视频/二进制或非白名单类型 |
