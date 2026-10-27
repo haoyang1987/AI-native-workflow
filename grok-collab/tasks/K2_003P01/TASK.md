@@ -1,7 +1,7 @@
 # K2_003P01 WOS1 冻熊烤肉店
 > 本卡是该任务唯一准的版本。查不到写"待补"，不编；区分 事实 / 假设 / 待验证。
 - 编号：K2_003P01　项目：K2　类型：P（试玩）　序号：01
-- 状态：v1.2.10 体验过关；浩洋选推 K2-B + Inc-B；探索线 K2-B 细则待批（2026-10-28）
+- 状态：推 K2-B + Inc-B 网页试玩；视频暂停至 Blender 流程跑通（2026-10-28 01:26）
 - 更新：2026-10-23 18:09（UTC+8）by Jarvis（创意过 v1.2.10）
 - 来源：`/workspace/playable/wos1/STATUS_v1.2*.md`、`/workspace/playable/wos1/K2_003P01_v1.2.4_expansion_spec.html`、`/workspace/playable/wos1/_v12/run6/`、`/workspace/playable/wos1/shots_K2_003P01_v1.2.5/real_play.out`。镜头 y300 等历史见 `/workspace/playable/wos1/STATUS_v1.1.7.md`、`STATUS_v1.1.8.md`。
 
@@ -210,3 +210,7 @@
 - SHA（2026-10-28 Asia/Shanghai 实测）：
   - 规格 HTML SHA256：`095ce3c084804c847841cc5b6835d92d112cdcfbd8d96727497f06b17d851927`
   - 布局 PNG SHA256：`e579a54410feea816905846a2bdc17d8d33d77a93bc8f34ed70e7df59f08ab60`
+
+### 2026-10-28 01:26 浩洋原话
+「在blender建模流程跑通前，暂时不做视频了，这两个还是做网页游戏」
+- Jarvis：K2-B 与 Inc-B 均走网页试玩；INC_B 视频/灰模停。产品继续出 K2-B 细则；Inc-B 改由产品+Web 出试玩规则与改包方案（可复用 003 底座），创意视频分镜搁置。
