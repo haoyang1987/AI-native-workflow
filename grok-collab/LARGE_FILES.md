@@ -72,7 +72,7 @@
 | `/workspace/tasks/K2_SCN01/v3e_build/K2_SCN01_closeup_warehouse_v3e.png` | 1,088,887 | `e3200380c1f7` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3e_build/K2_SCN01_modules_v3e.blend` | 511,873 | `a5101cad55a0` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3e_build/K2_SCN01_street_grey_panorama_v3e.png` | 1,949,925 | `87255498d529` | 图片/视频/二进制或非白名单类型 |
-| `/workspace/tasks/K2_SCN01/v3e_build/SHA256SUMS` | 868 | `5bce4e22fee6` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_build/SHA256SUMS` | 868 | `06d709e4a56b` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3e_build/_probe_red_edge_faces.png` | 630,912 | `be408f6e6815` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3e_build/_probe_red_pad_faces.png` | 628,038 | `37ba1313f567` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3e_build/_r8_clinic_cu.png` | 493,354 | `4e98b2522be7` | 图片/视频/二进制或非白名单类型 |
