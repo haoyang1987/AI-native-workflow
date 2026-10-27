@@ -1,7 +1,7 @@
 # K2_002P01 K2 Phaser 英雄圈
 > 本卡是该任务唯一准的版本。查不到写"待补"，不编；区分 事实 / 假设 / 待验证。
 - 编号：K2_002P01　项目：K2　类型：P（试玩）　序号：01
-- 状态：进行中（v3.6.7 r5 布局已批，等调参方案）
+- 状态：浩洋已批 r6c+B+升圈灰锁，等创意过灰锁后改包（2026-10-28 01:41）
 - 更新：2026-10-22 23:13（UTC+8）by Jarvis（浩洋批 r5 + 解冻 CONFIG）
 - 来源：`/workspace/playable/k2_v3_6_7/NEW_r5.json`、`/workspace/playable/k2_v3_6_7/web_probe/r5/REPORT_v3_6_7r5_probe.md`、群聊选项卡
 
@@ -159,3 +159,8 @@
 ### 2026-10-28 01:31 Web｜灰锁截图走 Codex
 - 此前未交付（探针仍 padLock=!hq）；已按浩洋 01:28 在公司 PC Codex（6.1 sol+ultra fast）重开，出完 t=1s/t=3s 标注图交创意过门 → Jarvis 合 r6c+调参卡。
 - K2-B：批前不改包；Inc-B 等产品规则。
+
+### 2026-10-28 01:41 浩洋群卡（网页试玩原型）
+原话：「r6c+B waveHpMul，升圈地贴0–3s灰锁，改包」
+- 批：r6c 布局 + 方案 B（waveHpMul）+ 升圈地贴 0–3s 灰锁；授权改包。
+- Web 已出灰锁 t=1s/t=3s（9cab7696… / 11185bfd…），等创意过门后 Web/Codex 改正式包。
