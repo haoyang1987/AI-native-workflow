@@ -1,0 +1,48 @@
+已完成，结论：**K2_SCN01 v2 通过**。模块库、同布局拼装场景、灰阶全景、状态台账与 SHA256 均已生成，最后一次校验 `failures=0`。
+
+主要交付物：
+
+- [K2_SCN01_modules_v2.blend](<C:\Users\Administrator\k2_scn01\v2\K2_SCN01_modules_v2.blend>)  
+  SHA256：`65e3290193738ab7588be837b51667af7c58354e80e3729278d360ea7aa094b6`
+- [module_checklist_v2.json](<C:\Users\Administrator\k2_scn01\v2\module_checklist_v2.json>)  
+  SHA256：`caee58e5420a8e8f0bba898bac96be222e8f5a7c0288f7b0922703762c334278`
+- [K2_SCN01_ash_studio_assembled_v2.blend](<C:\Users\Administrator\k2_scn01\v2\K2_SCN01_ash_studio_assembled_v2.blend>)  
+  SHA256：`64dadd954be462475063916231b3b1f50758fb1b0ba4239edd6e5172f853eefd`
+- [K2_SCN01_ash_studio_grey_panorama_v2.png](<C:\Users\Administrator\k2_scn01\v2\K2_SCN01_ash_studio_grey_panorama_v2.png>)  
+  SHA256：`0065c0c345a4da4f01399a2b7294fc7215341fa74648e0c4c5698fe5372a118c`
+- [STATUS_v2.md](<C:\Users\Administrator\k2_scn01\v2\STATUS_v2.md>)  
+  SHA256：`0eb55ffa0cf03adcb7201d6e55b508676044254a01afa4afe497984da4d0cc14`
+- [validation_v2.json](<C:\Users\Administrator\k2_scn01\v2\validation_v2.json>)  
+  SHA256：`d7cc7528f0089d7e4f1ff5085c0ea83358e88ac5c42f1cf429d8c44934e1ff6a`
+- 完整哈希清单：[SHA256SUMS.txt](<C:\Users\Administrator\k2_scn01\v2\SHA256SUMS.txt>)
+
+校验结果：
+
+- `MODULES` Collection 独立 Mesh：`43`
+- 模块名精确匹配：`43/43`
+- 缺失模块：`0`
+- 额外模块：`0`
+- 拼装 Mesh 实例：`297`
+- PNG：`1920×1080`，非空，`1,800,199 bytes`
+- 渲染引擎：`BLENDER_EEVEE`
+- 相机：位置 `(24,-24,22)`，48mm，保持 v1 斜 45° 俯视去顶构图
+- 拼装场景贴图节点：`0`
+- `failures_count=0`
+
+相对 v1 的比例改动：
+
+- 墙体：厚度统一约 `0.50m`，相对 v1 的 `0.30m` 约 `1.67x`；墙角与连续墙段加入明显倒角。
+- 门窗：门洞净宽约 `1.50m`、净高约 `2.20m`；窗洞约 `1.55×1.35m`；门窗框加厚到约 `0.22–0.32m`，双开门扇厚约 `0.12m`。
+- 家具：桌、椅、柜、沙发等边框和腿部采用约 `1.4–2.0x` 的敦实比例，减少细杆细脚，并应用 Bevel。
+- 破墙：洞缘改为圆钝厚块，碎块改为 7 个较大的圆润块体。
+- 户外：树冠改为多球 blob，树干更粗更短；灌木球状放大；轿车、货柜、路灯与栅栏均采用更厚的 stylized 块面。
+- 全部使用灰阶材质，Principled Roughness=`0.5`，无 Image Texture。
+
+日志：
+
+- [blender_build_modules.log](<C:\Users\Administrator\k2_scn01\v2\logs\blender_build_modules.log>)
+- [blender_render_panorama.log](<C:\Users\Administrator\k2_scn01\v2\logs\blender_render_panorama.log>)
+- [blender_verify_v2.log](<C:\Users\Administrator\k2_scn01\v2\logs\blender_verify_v2.log>)
+
+已知问题仅有 Blender 后台 OpenImageIO 临时 thumbnail 路径提示，不影响 `.blend`、PNG 或校验结果；未进行贴图、视频、分镜、上传或发布。
+
