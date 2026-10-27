@@ -29,6 +29,8 @@
 
 - **布局示意图先行**：之后所有视频素材和网页试玩，开工改包或渲染之前，必须先出布局示意图（建筑/设施/角色站位、来怪或兵线方向、视频另附镜头动线；每个分镜一张），交浩洋看过再做。（2026-10-22 16:23｜浩洋原话「后边出的视频和试玩还是得先有布局示意图。」）
 
+- 复刻方案以 GitHub 为准（2026-10-27｜浩洋 10-26 经 Codex 更新）：仓库 `haoyang1987/AI-native-workflow` main 分支 `playable_reference_workflow/`。试玩广告复刻看 `playable_reference_dismantle_reverse_workflow_v1.md`（拆解与反推）；视频广告复刻看 `playable_ad_video_understanding_blender_seedance_workflow_v1.md`（参考理解→Blender 灰模→Seedance 成片）。开新复刻任务前先按这两份走，本文件和任务卡不另抄细则。
+
 ## 3. 授权与拍板
 - 真实上传 / 提交 / 发布需浩洋明确授权。（2026-10-20 汇总｜原始日期待补）
 - Jarvis 拍板边界：不改 CONFIG 的表达、布局类小项由 Jarvis 定；解冻 CONFIG 或改任何数值（含坐标、价格等 CONFIG 内的值）须浩洋批。（2026-10-20 19:12｜浩洋拍板评审 D1）
