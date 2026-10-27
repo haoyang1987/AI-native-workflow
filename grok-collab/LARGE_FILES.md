@@ -3,7 +3,7 @@
 > 由 `/workspace/tasks/_sync_github.sh` 自动生成。规则：只收文本（md/json/txt/html/py/js/csv 等）；单个文件超过 1MB、或图片/视频/二进制，一律不进仓库，只在此登记。原文件留在 Grok box 上。
 > 任务卡里引用的 `/workspace/playable`、`/workspace/k2`、`/workspace/neo` 等路径下的文件也都不在本仓库，引用原样保留。
 
-共 69 个。
+共 86 个。
 
 | box 路径 | 大小（字节） | sha256 前 12 位 | 原因 |
 |---|---|---|---|
@@ -65,6 +65,23 @@
 | `/workspace/tasks/K2_SCN01/v3d_street_plan/LAYOUT_street_v3d_r0.png` | 264,585 | `202bc82cef49` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3d_street_plan/REF_street_haoyang_20261027.png` | 1,331,716 | `a3b630a94c50` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3d_street_plan/SHA256SUMS` | 432 | `9b27274525aa` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_build/CMP_layout_vs_panorama_v3e.png` | 2,138,635 | `790e292a96ee` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_build/K2_SCN01_assembled_v3e.blend` | 849,250 | `9c591b7cbfb4` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_build/K2_SCN01_modules_v3e.blend` | 502,280 | `ff9e3c711eb9` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_build/K2_SCN01_street_grey_panorama_v3e.png` | 1,990,027 | `b6baec55d00e` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_build/SHA256SUMS` | 929 | `260bc869df4a` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_build/_r0/CMP_layout_vs_panorama_v3e.png` | 2,138,635 | `790e292a96ee` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_build/_r0/K2_SCN01_assembled_v3e.blend` | 849,250 | `9c591b7cbfb4` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_build/_r0/K2_SCN01_modules_v3e.blend` | 502,280 | `ff9e3c711eb9` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_build/_r0/K2_SCN01_street_grey_panorama_v3e.png` | 1,990,027 | `b6baec55d00e` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_build/_r0/SHA256SUMS` | 929 | `260bc869df4a` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_build_staging/run_codex_v3e.cmd` | 3,288 | `1647f54402df` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_build_staging/run_direct_v3e.cmd` | 865 | `ef13178d95d9` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_build_staging/input/FLOW_v3e.png` | 238,132 | `0f2b587c54e1` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_build_staging/input/K2_SCN01_ash_studio_grey_panorama_v2_3.png` | 1,877,025 | `75ecdc5a0fba` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_build_staging/input/K2_SCN01_assembled_v2_3.blend` | 568,459 | `17a4ef1e3822` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_build_staging/input/K2_SCN01_modules_v2_3.blend` | 454,871 | `c5e4a1e0184a` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_build_staging/input/LAYOUT_street_v3e.png` | 268,356 | `97026150efcb` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3e_street_plan/FLOW_v3e.png` | 238,132 | `0f2b587c54e1` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3e_street_plan/FLOW_v3e_r0.png` | 249,850 | `e63991aeb4c0` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3e_street_plan/FLOW_v3e_r0b.png` | 223,604 | `1fca0115fbf1` | 图片/视频/二进制或非白名单类型 |
