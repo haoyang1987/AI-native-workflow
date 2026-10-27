@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""v3e r3 finalize: CMP uses Blender-projected px; bigger labels; north arrow."""
+"""v3e r5 finalize: CMP uses Blender-projected px; bigger labels; north arrow."""
 import hashlib, json, os, math, sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
@@ -109,7 +109,7 @@ if PAN.exists() and LAY.exists():
     d = ImageDraw.Draw(canvas)
     ft = font(28)
     d.text((12, 12), "LAYOUT v3e r1（北向上）", font=ft, fill=(230,230,230))
-    d.text((L.width + gap + 12, 12), "PANORAMA v3e r3  55°/-20°  标注=世界坐标投影", font=ft, fill=(230,230,230))
+    d.text((L.width + gap + 12, 12), "PANORAMA v3e r5  55°/-20°  标注=世界坐标投影", font=ft, fill=(230,230,230))
     canvas.paste(L, (0, title_h))
     canvas.paste(R, (L.width + gap, title_h))
     canvas.save(CMP)
@@ -118,7 +118,7 @@ else:
     failures.append("cmp_inputs_missing")
 
 retry_log = []
-att = W / "logs" / "attempts_r3.log"
+att = W / "logs" / "attempts_r5.log"
 if att.exists():
     retry_log = att.read_text(encoding="utf-8", errors="replace").splitlines()
 
@@ -127,6 +127,9 @@ deliver = [
     "K2_SCN01_assembled_v3e.blend",
     "K2_SCN01_street_grey_panorama_v3e.png",
     "CMP_layout_vs_panorama_v3e.png",
+    "K2_SCN01_closeup_police_v3e.png",
+    "K2_SCN01_closeup_warehouse_v3e.png",
+    "K2_SCN01_closeup_clinic_v3e.png",
     "module_checklist_v3e.json",
     "layout_metrics_v3e.json",
 ]
@@ -135,13 +138,13 @@ for n in deliver:
     if n not in existing: failures.append(f"no:{n}")
 
 cam = meta.get("camera", {})
-status = f"""# K2_SCN01 v3e r3 STATUS
+status = f"""# K2_SCN01 v3e r5 STATUS
 
 ## 结论
 failures={len(failures)} {'PASS' if not failures else 'NEED_FIX'}
 
 ## Codex
-""" + ("\n".join("- "+x for x in retry_log) if retry_log else "- （见 logs/attempts_r3.log）") + f"""
+""" + ("\n".join("- "+x for x in retry_log) if retry_log else "- （见 logs/attempts_r5.log）") + f"""
 
 ## 交付 SHA
 | 文件 | SHA256 |
@@ -153,8 +156,8 @@ failures={len(failures)} {'PASS' if not failures else 'NEED_FIX'}
 - target={cam.get('target')} ortho_scale={cam.get('ortho_scale')} H_DIST={cam.get('H_DIST')}
 
 ## 街道分层
-- 车行道/场地外缘=连续多边形 mesh（无 2m tile 锯齿）；人行道垫层 0.38；沥青≈0.16；院子 0.32；短车道虚线仅在车行道内
-- 外缘一圈连续围墙收住；CMP 编号改用阿拉伯数字（避圈号缺字）
+- 室内地板冻结 0.38/0.30；人行道 0.52；院子 0.46；车行道≈0.16；墙 1.2×0.5 @0.78/0.66
+- 人行道挖建筑洞；画幅 1600×1290；近景三张 ortho≈25.5；CMP 阿拉伯数字+北向箭头
 
 ## 偏差
 {failures if failures else '无（其余见人工自审）'}

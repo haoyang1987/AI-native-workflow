@@ -1,20 +1,21 @@
 {
-  "version": "v3e_r2",
-  "instances": 803,
+  "version": "v3e_r4",
+  "instances": 822,
   "furniture_inventory": {
     "DESK_EXEC": 3,
-    "CHAIR_OFFICE": 16,
+    "CHAIR_OFFICE": 18,
     "MONITOR_DESK": 13,
     "DESK_WORK": 9,
-    "CABINET_FILE": 7,
-    "WATER_COOLER": 1,
-    "SOFA_3S": 2,
-    "TABLE_COFFEE": 3,
-    "RUG_RECT": 2,
-    "SHELF_TALL": 15,
+    "CABINET_FILE": 11,
+    "WATER_COOLER": 2,
+    "SOFA_3S": 4,
+    "TABLE_COFFEE": 4,
+    "RUG_RECT": 3,
+    "SHELF_TALL": 18,
     "SAFE_OPEN": 3,
-    "BOX_STACK": 8,
-    "PROP_CLUTTER": 3
+    "BOX_STACK": 11,
+    "PROP_CLUTTER": 3,
+    "PLANT_POT_M": 1
   },
   "loot_inventory": {
     "LOOT_CRATE_M": 7,
@@ -71,13 +72,13 @@
         0.2
       ],
       "px": [
-        533.3,
-        497.8
+        247.1,
+        603.1
       ],
       "ndc": [
-        0.2778,
-        0.5391,
-        95.8049
+        0.1544,
+        0.5325,
+        95.5402
       ],
       "on_frame": true
     },
@@ -88,13 +89,13 @@
         0.2
       ],
       "px": [
-        822.0,
-        178.6
+        608.0,
+        204.1
       ],
       "ndc": [
-        0.4281,
-        0.8346,
-        105.5834
+        0.38,
+        0.8418,
+        105.3186
       ],
       "on_frame": true
     },
@@ -105,13 +106,13 @@
         0.5
       ],
       "px": [
-        1228.6,
-        854.4
+        1116.3,
+        1048.8
       ],
       "ndc": [
-        0.6399,
-        0.2089,
-        84.5139
+        0.6977,
+        0.1869,
+        84.2492
       ],
       "on_frame": true
     },
@@ -122,13 +123,13 @@
         0.5
       ],
       "px": [
-        803.8,
-        582.6
+        585.2,
+        709.0
       ],
       "ndc": [
-        0.4186,
-        0.4606,
-        92.8415
+        0.3658,
+        0.4504,
+        92.5767
       ],
       "on_frame": true
     },
@@ -139,13 +140,13 @@
         0.5
       ],
       "px": [
-        1084.9,
-        339.4
+        936.6,
+        405.0
       ],
       "ndc": [
-        0.5651,
-        0.6858,
-        100.2922
+        0.5854,
+        0.686,
+        100.0274
       ],
       "on_frame": true
     },
@@ -156,13 +157,13 @@
         0.5
       ],
       "px": [
-        1020.6,
-        796.9
+        856.3,
+        976.9
       ],
       "ndc": [
-        0.5316,
-        0.2621,
-        86.2765
+        0.5352,
+        0.2427,
+        86.0118
       ],
       "on_frame": true
     },
@@ -173,13 +174,13 @@
         0.5
       ],
       "px": [
-        710.0,
-        371.5
+        467.9,
+        445.1
       ],
       "ndc": [
-        0.3698,
-        0.6561,
-        99.3093
+        0.2925,
+        0.6549,
+        99.0446
       ],
       "on_frame": true
     },
@@ -190,13 +191,13 @@
         0.2
       ],
       "px": [
-        1391.5,
-        431.2
+        1319.9,
+        519.8
       ],
       "ndc": [
-        0.7248,
-        0.6007,
-        97.8449
+        0.8249,
+        0.597,
+        97.5802
       ],
       "on_frame": true
     }
@@ -289,13 +290,17 @@
     }
   },
   "street_layers": {
-    "asphalt_G8": 0.16,
+    "asphalt": 0.16,
+    "sidewalk": 0.52,
+    "yard": 0.46,
+    "interior_floor_A": 0.38,
+    "interior_floor_B": 0.3,
+    "wall_G1": 0.78,
+    "wall_G2": 0.66,
+    "wall_h": 1.2,
+    "wall_t": 0.5,
     "road_mesh": "continuous_poly",
-    "sidewalk_G8b": 0.38,
-    "sidewalk_z": 0.15,
-    "curb_h": 0.15,
-    "yard": 0.32,
-    "lane": 0.7
+    "sidewalk_z": 0.15
   },
   "content_aabb": {
     "min": [
@@ -313,19 +318,71 @@
   },
   "camera": {
     "location": [
-      67.9434,
-      -4.2691,
+      67.7434,
+      -3.4691,
       77.62
     ],
     "target": [
-      17.2,
-      14.2,
+      17.0,
+      15.0,
       0.5
     ],
     "type": "ORTHO",
-    "ortho_scale": 84.0,
+    "ortho_scale": 56.0,
     "depression_deg": 55.0,
     "azimuth_deg": -20.0,
-    "H_DIST": 54.0
-  }
+    "H_DIST": 54.0,
+    "resolution": [
+      1600,
+      1290
+    ]
+  },
+  "closeups": [
+    {
+      "file": "K2_SCN01_closeup_police_v3e.png",
+      "target": [
+        9.0,
+        23.0,
+        0.6
+      ],
+      "ortho_scale": 25.5,
+      "depression_deg": 55.0,
+      "azimuth_deg": -20.0,
+      "resolution": [
+        1080,
+        1080
+      ]
+    },
+    {
+      "file": "K2_SCN01_closeup_warehouse_v3e.png",
+      "target": [
+        31.0,
+        12.0,
+        0.6
+      ],
+      "ortho_scale": 25.5,
+      "depression_deg": 55.0,
+      "azimuth_deg": -20.0,
+      "resolution": [
+        1080,
+        1080
+      ]
+    },
+    {
+      "file": "K2_SCN01_closeup_clinic_v3e.png",
+      "target": [
+        5.0,
+        7.0,
+        0.6
+      ],
+      "ortho_scale": 25.5,
+      "depression_deg": 55.0,
+      "azimuth_deg": -20.0,
+      "resolution": [
+        1080,
+        1080
+      ]
+    }
+  ],
+  "frame_choice": "custom_1600x1290_fit_aabb"
 }
