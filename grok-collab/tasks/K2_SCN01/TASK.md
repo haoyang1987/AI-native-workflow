@@ -1,5 +1,5 @@
 # K2_SCN01 Blender 场景模块库试点（ASH Studio 两间房）
-- 状态：v1 灰模块已出，待浩洋看全景帧（2026-10-27 12:38）
+- 状态：v1 不过（浩洋 2026-10-27 12:40），待问原因
 - 负责人：素材制作（布局图、模块表）；建模交公司 PC Codex（6.1 sol 最高推理档 + fast）
 - 浩洋原话：11:58「看看用这样的场景先做一个blender场景模型怎么样」；11:59 选「先拿 ASH Studio 两间房试点，出布局示意图」
 - 参考图：`ref/ref1_ASH_Studio.jpg`（试点对象）；ref2 日式街资产拆分图作模块清单参考；ref3 警察局、ref4 超市暂不做
@@ -23,3 +23,6 @@
 - 全景帧 `v1/K2_SCN01_ash_studio_grey_panorama_v1.png` SHA `ed65664d…`（1920×1080，斜 45° 俯视去顶）
 - 拼装场景 `v1/K2_SCN01_ash_studio_assembled_v1.blend` SHA `7c2e7098…`
 - 公司 PC Codex 6.1 sol ultra + fast，Blender 5.2.1 后台 EEVEE；failures=0
+
+## 2026-10-27 12:40 浩洋判 v1
+- 卡片原话：「K2_SCN01 v1 不过」。原因待浩洋说明，v2 先不开。
