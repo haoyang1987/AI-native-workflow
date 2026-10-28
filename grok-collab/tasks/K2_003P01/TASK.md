@@ -249,3 +249,5 @@
 - K2-B：规格 095ce3c0… 布局 e579a544…；解冻 firstCashReveal→三升级贴、u_*、upgrades.levelEffects、milestones.cumSpend；档位切 200/350/550、烤 300/450/650、售 200/400/600；坐标 u_cutter(16.8,2.8) u_grill(24.5,11.2) u_counter(24.0,0.7)；不改 stations/camera/hero/bear/payStep。基于 v1.2.10 出新包（建议 K2_003P01_K2B_v0.1.html），不覆盖 v1.2.10。
 - Inc-B：规格 8190cd51… 布局 9618c9a0…；解冻/新增 incB.*；delivery(32.0,0.7)；关 d1/d5 首亮；raid 4敌/hp4/一次；defense 45s+超时自动清场；territory→1.35；油金短防开始自动给（按规格主推）。新包 INC_B_P01_v0.1.html。
 - 下一步：Web 交 Codex（6.1 sol 最高档+ultra fast；满载每 10 分钟重试）改包 → 自测+报新 CONFIG SHA → 创意静音 → 浩洋实拖。两包并行、规则分叉。
+
+- 2026-10-28 20:32 Web 交 K2B v0.1.1（SHA 725d507a…，CONFIG 3a94b0be… 未变，自测 21/21）；②描边部分过，仍像线框。Jarvis 定：不转创意，开 v0.1.2。描边只描外轮廓（反向外壳），Lv1 不描、Lv2 细金边、Lv3 粗金边加发光；刀图标放大；Lv 角标不压价格。CONFIG 不动。
