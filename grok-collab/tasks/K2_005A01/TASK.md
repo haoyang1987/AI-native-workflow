@@ -187,3 +187,9 @@
 「K2_005A01 SF1 r5 画风过，开 SF2/SF3」
 - Jarvis：v06 SF1 r5 画风定为 SF2/SF3 基线（CMP 0c2c9c0c… / SF1 e880ed37…）；已知偏差（锥形低模树、路宽 1.2）浩洋未要求改，本轮不动。
 - 下一步：素材制作交公司 PC Codex（6.1 sol 最高档+ultra fast；Blender 后台；满载每 10 分钟重试；不自跑）按 SF1 r5 同画风出 SF2/SF3（与 SF1 同机位规则、楼/机位冻）→ 自审 → 创意对构图 → Jarvis 发卡浩洋；SF2/SF3 过前不开全片。
+
+### 2026-10-28 10:17 浩洋批 SF1 r5 画风过，开 SF2/SF3
+- 口径：同 SF1 r5 画风（CMP `0c2c9c0c…` / SF1 `e880ed37…`）；建筑与机位（CAM_OBL）冻结；锥形树与路宽 1.2 本轮不改；SF2/SF3 过前不开全片。
+- 取帧（r9 时间线 24fps，沿用 v04 风格帧定义）：SF2_P4 = **18.25s f438**（P4 停留段 18.14–20.64s，亮起瞬间，C 已亮）；SF3_end = **26.50s f636**（片尾全亮，自 25.42s/f610 起 B1/B2/C/G/M/R 全亮）。
+- 已核：r9_sim.json f438 lit=[C]（C 自 18.00s/f432 亮）、英雄在 P4 (1.16,3.78)；f636 lit=全 6 栋、英雄在 P6；r9 mp4 抽帧与 v04 src 帧逐像素一致（diff=0）。
+- 执行：素材制作 → 公司 PC Codex（gpt-6.1-sol / ultra / fast），Blender 后台由 Codex 跑；目录 `reskin_v06_official/sf23/`。
