@@ -215,3 +215,5 @@
 - 2026-10-28 ~22:00 UE 导出 ③：动作 FBX 48 个 Take + 贴图 23 张过；9 个 SkeletalMesh 全部失败（UE 5.8.4 Assertion MeshObject）。Jarvis 定：不装旧版，先在 5.8 试 GUI / Interchange / Raw mesh / Alembic 四种导出（先以骷髅小兵_01 探针），通了再全量；全失败再发卡给浩洋。④⑤停。
 
 - 2026-10-28 22:21 素材交 SF2_X r3 自审过（开灯 e50fe93c… / 全灭 fb7beee5…，只改灯光；C 比 1.331，R 楼 1.134&lt;1.15）。Jarvis 已一对一转创意审：①全灭 8 暗窗洞能否接受 ②2×4 厚窗棂气质是否过。过则 SF3 统一 WINDOW_LIGHT_SPEC；不过先不开全片。
+
+- 2026-10-28 22:23 创意过 SF2_X r3 灯光（开灯 e50fe93c… / 全灭 fb7beee5…）。①全灭 8 暗窗洞可接受；②2×4 厚窗棂过；R 楼 1.134 作余量不挡门。WINDOW_LIGHT_SPEC 冻结；SF3 按同规格同档亮度推进（astra ultra）→ 创意审 → 合卡浩洋；全片仍等 SF2/SF3 都过。
