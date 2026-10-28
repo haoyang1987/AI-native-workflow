@@ -1,7 +1,7 @@
 # K2_003P01 WOS1 冻熊烤肉店
 > 本卡是该任务唯一准的版本。查不到写"待补"，不编；区分 事实 / 假设 / 待验证。
 - 编号：K2_003P01　项目：K2　类型：P（试玩）　序号：01
-- 状态：推 K2-B + Inc-B 网页试玩；视频暂停至 Blender 流程跑通（2026-10-28 01:26）
+- 状态：K2-B+Inc-B 合卡已发等批（2026-10-28 08:21）；视频暂停至 Blender 流程跑通
 - 更新：2026-10-23 18:09（UTC+8）by Jarvis（创意过 v1.2.10）
 - 来源：`/workspace/playable/wos1/STATUS_v1.2*.md`、`/workspace/playable/wos1/K2_003P01_v1.2.4_expansion_spec.html`、`/workspace/playable/wos1/_v12/run6/`、`/workspace/playable/wos1/shots_K2_003P01_v1.2.5/real_play.out`。镜头 y300 等历史见 `/workspace/playable/wos1/STATUS_v1.1.7.md`、`STATUS_v1.1.8.md`。
 
@@ -237,3 +237,9 @@
 - 规格 `/workspace/playable/wos1/INC_B_P01_playable_rules.html` SHA 8190cd51…；布局 PNG 9618c9a0…
 - 新包建议 INC_B_P01_v0.1.html；待批 incB.* / delivery / 关 d1d5 / raid·defense·territory / 油金短防自动。
 - 素材制作：005 SF1 r5 已开公司 PC Codex（只改地面等）。
+
+
+### 2026-10-28 08:21 Jarvis｜K2-B + Inc-B 合卡已发
+- 规格/布局 SHA 复核与卡一致：K2-B 规格 095ce3c0… 布局 e579a544…；Inc-B 规格 8190cd51… 布局 9618c9a0…
+- 已 1:1 发卡（选项：两条都批 / 只批 K2-B / 只批 Inc-B / 还要改数值）并在网页试玩原型群、K2 群 @浩洋；Inc-B 同步孵化群。
+- 等批后：K2-B → Web 改包（003 衍生）；Inc-B → Web 出 INC_B_P01_v0.1.html。不重提昨夜 002/005 卡。
