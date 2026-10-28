@@ -67,3 +67,10 @@
 - K2-B：规格 095ce3c0… 布局 e579a544…；解冻 firstCashReveal→三升级贴、u_*、upgrades.levelEffects、milestones.cumSpend；档位切 200/350/550、烤 300/450/650、售 200/400/600；坐标 u_cutter(16.8,2.8) u_grill(24.5,11.2) u_counter(24.0,0.7)；不改 stations/camera/hero/bear/payStep。基于 v1.2.10 出新包（建议 K2_003P01_K2B_v0.1.html），不覆盖 v1.2.10。
 - Inc-B：规格 8190cd51… 布局 9618c9a0…；解冻/新增 incB.*；delivery(32.0,0.7)；关 d1/d5 首亮；raid 4敌/hp4/一次；defense 45s+超时自动清场；territory→1.35；油金短防开始自动给（按规格主推）。新包 INC_B_P01_v0.1.html。
 - 下一步：Web 交 Codex（6.1 sol 最高档+ultra fast；满载每 10 分钟重试）改包 → 自测+报新 CONFIG SHA → 创意静音 → 浩洋实拖。两包并行、规则分叉。
+
+### 2026-10-28 13:10 Web｜INC_B_P01 v0.1 出包 → 创意静音
+- 包 `/workspace/playable/wos1/INC_B_P01_v0.1.html` SHA `0bcdcd9962b3223b0f1910b8626acbd717c9f65508283a2f854d4a26d2e86cf4`
+- CONFIG `722c6912a7d4972524cb0a71bd480cfedc121a6055ba043a7bb41d6a8f46cd7d`（只改 firstCashReveal→[]、新增 incB，与规格 §4 一致）；底座 v1.2.10 da239bed… 未变。
+- 自测：单文件、0 外链、0 报错，一轮走到 CTA；原脚本 10/15（未过的 5 条不卡流程；45s 超时清场分支测不到）。按规格 §7 前 5 条自判 5/5 过。
+- Web 自报风险：范围环太淡、变大不明显；交货区挨着顾客队列；劫匪走向英雄而不是货车（核心「中段被截」可能不成立）；45s 倒计时几乎没压力。
+- STATUS `/workspace/playable/wos1/STATUS_INC_B_P01_v0.1.md`；截图 `shots_INCB_v0.1/`。下一步：创意静音 → 浩洋实拖。
