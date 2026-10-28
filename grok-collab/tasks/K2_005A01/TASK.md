@@ -211,3 +211,5 @@
 - 结论：Blender 任务 astra ultra 不差于 6.1 sol，SF3 用 astra ultra，不补 6.1 sol 版。
 - SF2_X r2 只改灯光：暖光收进 C 楼框内；去掉点光投影黑影；窗灯条贴到立面窗位；灰桩外挪，不挡窗。楼、机位、占位、地坪冻结。
 - 亮灯口径（创意确认，Jarvis 定）：亮楼暖色只在外框 +8px 内，框外暖色为 0；全灭时全图暖色为 0；洋红为 0。SF2/SF3 同一窗灯样式、同一档亮度。机检用框 +8px 掩膜。
+
+- 2026-10-28 ~22:00 UE 导出 ③：动作 FBX 48 个 Take + 贴图 23 张过；9 个 SkeletalMesh 全部失败（UE 5.8.4 Assertion MeshObject）。Jarvis 定：不装旧版，先在 5.8 试 GUI / Interchange / Raw mesh / Alembic 四种导出（先以骷髅小兵_01 探针），通了再全量；全失败再发卡给浩洋。④⑤停。
