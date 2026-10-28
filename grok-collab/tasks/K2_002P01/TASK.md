@@ -1,18 +1,18 @@
 # K2_002P01 K2 Phaser 英雄圈
 > 本卡是该任务唯一准的版本。查不到写"待补"，不编；区分 事实 / 假设 / 待验证。
 - 编号：K2_002P01　项目：K2　类型：P（试玩）　序号：01
-- 状态：v3.6.7 浩洋实拖不过（2026-10-28 10:26）→ 开 v3.6.8：下移布局图待浩洋看 + 创意出美术规格
-- 更新：2026-10-28 01:54（UTC+8）by Jarvis（创意静音过，发卡实拖）
+- 状态：v3.6.8.2 已出（六项①–⑥全过，CONFIG 未动），转创意静音；过后再交浩洋实拖
+- 更新：2026-10-28 22:53（UTC+8）by Jarvis（Web 交 v3.6.8.2，转创意静音）
 - 来源：`/workspace/playable/k2_v3_6_7/NEW_r5.json`、`/workspace/playable/k2_v3_6_7/web_probe/r5/REPORT_v3_6_7r5_probe.md`、群聊选项卡
 
 ## 当前版本
-- 版本：**v3.6.7**（r6c 布局 + 方案 B `waveHpMul` + 升圈 0–3s 灰锁）
-- 正式包：`/workspace/playable/k2_v3_6/K2_002P01_v3.6.7.html`　包 SHA `D7DF13E6…`（全长 `D7DF13E68693B72BD7311806464E348F8DF3D2F957E84357FF3E73F1778ED2F1`）　1,439,073 B　自测 **29/29 PASS**
-- CONFIG SHA `5C8B374C…`（全长 `5C8B374C7CDCA8218DA9F00C6193C38CA402EF5FA8333166CA6CAB59F6EFDB29`）：r6c 五建筑 + hero(240,1160) + base(360,900) hp=1000 + `waveHpMul=[0.75,1.0,1.2]` + 升圈 0–3s 灰锁
-- 上一可玩包（未覆盖）：**v3.6.6.1** `/workspace/playable/k2_v3_6/K2_002P01_v3.6.6.1.html`　包 SHA `3506D996…`　CONFIG `21A1E8A0…`
-- 执行机：公司 PC BJQJPC-0853 Codex（6.1 sol + ultra fast）　工程：`C:\Users\Administrator\playable_k2\k2_phaser_v3_6`
-- STATUS：`/workspace/playable/k2_v3_6/STATUS_v3_6_7.md`；截图：`/workspace/playable/k2_v3_6_7/shots_v3_6_7/`；自测：`/workspace/playable/k2_v3_6_7/selftest/`
-- 假设：本轮未重跑多档 bot 胜率，沿用 r6b 组 B；`t=3.0` 仍属 intro（`t<3`）。
+- 版本：**v3.6.8.2**（相对 v3.6.8：修 ②手指演示 / ③端枪+后坐+枪口闪光 / ⑤局中 PLAY NOW y=1210；顺手修骷髅血条出生淡入；CONFIG 未动）
+- 正式包：`/workspace/playable/k2_v3_6/K2_002P01_v3.6.8.2.html`　包 SHA `6D82E56D…`（全长 `6D82E56D55CA2E9BA37F3FB6C1A10FB322A27570549EA6699B03D6B3C8A3C389`）　1,764,028 B　自测 **45/45 PASS**
+- CONFIG SHA `05EFC3D5…`（全长 `05EFC3D550DAC938514343AAD470BB4FAF64C242C04F1FE94B4CB15E65956952`）：`fixedCam.y=478`（底部留白≈50px）；世界坐标/波次/`waveHpMul` 相对 v3.6.7 未另解冻键；胜率与 v3.6.8 逐局一致（allSame）
+- 上一可玩包（未覆盖）：**v3.6.8.1** `/workspace/playable/k2_v3_6/K2_002P01_v3.6.8.1.html`　包 SHA `4DEF6602…`；**v3.6.8** `A2B369A8…`；**v3.6.7** `D7DF13E6…` CONFIG `5C8B374C…`；**v3.6.6.1** `3506D996…`
+- 执行机：公司 PC BJQJPC-0853 Codex（收尾 r11 gpt-6-astra/ultra；后续小改走 6.1 sol max）　工程：`C:\Users\Administrator\playable_k2\k2_phaser_v3_6_8_2`
+- STATUS：`/workspace/playable/k2_v3_6/STATUS_v3_6_8_2.md`；截图：`/workspace/playable/k2_v3_6_8/shots_v3_6_8_2/`；自测：`/workspace/playable/k2_v3_6_8/selftest/`
+- 事实：六项①–⑥全过；未发群。Inc-B / K2B 仍在 PC 满载重试。
 - **r5 坐标**（事实，`NEW_r5.json` SHA `e6ccfa5a…`；示意图 `K2_002P01_v3.6.7_layout_r5.png` `f27cbc6c…`）：
   - 前排 y=780：喷火 (90,780)、冰冻 (360,780)、炮塔 (600,780)
   - 机枪 (240,1020)；兵营 (80,1090)；资源 (630,1190)
@@ -38,7 +38,7 @@
 - 2026-10-20 时间待补："英雄换成红格子衬衫的村民吧，因为他没有攻击能力"
 
 ## 待浩洋决定
-- **v3.6.7 实拖**：创意静音过后再交；本版已按 01:41 批落地（r6c+B+灰锁）。
+- **v3.6.8.2 实拖**：等创意静音过后再发卡；v3.6.7 已实拖不过（10:26）。
 - **v3.6.9 美术卡**（并行，未结）：英雄保留 npc_man_02 还是换格子衫主角（并排图已出）；UE 5.5 装在哪台机（导出动作用）。其余美术项创意已定：只出演示档、官方带动作模型、失败落版用官方骷髅小兵渲一张。
 - **规则与循环补全清单**（玩法原型定位）：产品出后发卡批。
 
@@ -83,6 +83,8 @@
 | 自测 | v3.6.7 | Web前端开发 | **29/29 PASS**（01:53） | 自测+灰锁/布局 | `/workspace/playable/k2_v3_6/STATUS_v3_6_7.md` |
 | 创意门 | v3.6.7 | 创意策划 | **过**（01:54） | t1s 灰锁、t3s、开场全景 + STATUS/自测 29/29；未实拖 | `/workspace/playable/k2_v3_6_7/shots_v3_6_7/` |
 
+| 自测 | v3.6.8.2 | Web前端开发 | **45/45 PASS**（22:52） | 六项①–⑥+胜率 allSame | `/workspace/playable/k2_v3_6/STATUS_v3_6_8_2.md` |
+
 ## 分工（与 README 默认分工不同的、本轮事项）
 | 事项 | 做 | 批 |
 |---|---|---|
@@ -103,8 +105,8 @@
 - [ ] Whiteout 对照路径、执行机机器名、创意门看过范围与证据路径待补
 
 ## 下一步（每步写负责人）
-1. 浩洋：实拖 v3.6.7（r6c+B+灰锁）定稿；留意前两波压力（本轮未重跑多档胜率）
-2. 定稿后再排美术（原 v3.6.9 线）与击退 v3.7；规则/循环补全清单仍待产品出
+1. 创意策划：静音审 v3.6.8.2（看 STATUS + 七帧截图；CONFIG 未动；六项全过）
+2. 静音过 → Jarvis 发卡浩洋实拖；定稿后再排击退 v3.7 / 规则补全清单
 
 
 ## 版本历史（一行一版）
@@ -117,6 +119,9 @@
 | v3.6.4 | 10-21 | `eb241263d701ffda96f0f680eb28abc9ffa86c0e765227e28428c5eb0f7dea65` | `C84F068374997F2F3A47E088B5020C18B66590BE549A35B61E7C8CA638E2729B` | 只改 barracksA/B+repair 坐标 | 创意静音过；浩洋实拖：太挤，要单向来怪 |
 | v3.6.5 | 10-22 | `eeec75495c5019d58f8ceedb00b8dd043a9bbc9b936c2a0e586142d62de9be43` | `88258BAE01398BAFE4C5041F3C22AB0B79DC836CE44DA080D2CB363C330F88C5` | 单向布局+波次全 top（主方案） | 产品核过；创意静音过；交浩洋实拖 |
 | v3.6.7 | 10-28 | `D7DF13E68693B72BD7311806464E348F8DF3D2F957E84357FF3E73F1778ED2F1` | `5C8B374C7CDCA8218DA9F00C6193C38CA402EF5FA8333166CA6CAB59F6EFDB29` | r6c 布局 + waveHpMul B + 升圈 0–3s 灰锁（未覆盖 3.6.6.1） | 自测过；创意静音过；等浩洋实拖 |
+| v3.6.8 | 10-28 | `A2B369A8…`（全长待补 STATUS） | `05EFC3D550DAC938514343AAD470BB4FAF64C242C04F1FE94B4CB15E65956952` | fixedCam.y→478（底空≈50px）+ 美术三项 | 出包 |
+| v3.6.8.1 | 10-28 | `4DEF6602…` | `05EFC3D5…`（未动） | 修显示层；②⑤部分过、③不过 | 不转创意，开 .2 |
+| v3.6.8.2 | 10-28 | `6D82E56D55CA2E9BA37F3FB6C1A10FB322A27570549EA6699B03D6B3C8A3C389` | `05EFC3D550DAC938514343AAD470BB4FAF64C242C04F1FE94B4CB15E65956952` | 只修②③⑤（+骷髅血条）；六项全过 | 自测过；转创意静音 |
 
 > 包 SHA 为 2026-10-20 19:30（UTC+8）前后在 box 上 sha256sum 实测全长。v3.6.2 一行把 4 类改动放在一版里，是历史事实，未改。
 
@@ -232,3 +237,8 @@
 - 下一步：Web 交 Codex 一次改包 v3.6.8（下移 + 创意 ①②③ 美术规格；UE 动作帧导不出就先用代码做特效）→ bot 对比 v3.6.7 → 创意静音 → 浩洋实拖。
 
 - 2026-10-28 18:36 Web 交 v3.6.8.1（SHA 4DEF6602…，CONFIG 05EFC3D5… 未变，胜率与 v3.6.8 逐局一致）；自检 ①④⑥过，②⑤部分过，③不过。Jarvis 定：不转创意，开 v3.6.8.2，只修三项。②手指演示循环到首次操作为止；③去掉 T 字姿势，改静态端枪姿势，枪口闪光对准枪口，完整动作等 UE 导出；⑤局中 PLAY NOW 移到底部留白，结尾卡才用 y≈560。CONFIG 不动。
+
+### 2026-10-28 22:52 Web｜v3.6.8.2 收尾
+- 包 `/workspace/playable/k2_v3_6/K2_002P01_v3.6.8.2.html` SHA `6D82E56D…` CONFIG `05EFC3D5…`（fixedCam.y=478）未动；自测 **45/45**；胜率与 v3.6.8 allSame；六项①–⑥全过。
+- 截图 `/workspace/playable/k2_v3_6_8/shots_v3_6_8_2/`；STATUS `/workspace/playable/k2_v3_6/STATUS_v3_6_8_2.md`。未发群。
+- Jarvis 22:53：卡已更新；一对一转创意静音；过后再发卡浩洋实拖。Inc-B/K2B 仍满载重试。
