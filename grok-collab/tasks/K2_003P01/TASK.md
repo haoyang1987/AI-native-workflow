@@ -1,7 +1,7 @@
 # K2_003P01 WOS1 冻熊烤肉店
 > 本卡是该任务唯一准的版本。查不到写"待补"，不编；区分 事实 / 假设 / 待验证。
 - 编号：K2_003P01　项目：K2　类型：P（试玩）　序号：01
-- 状态：K2-B+Inc-B 合卡已发等批（2026-10-28 08:21）；视频暂停至 Blender 流程跑通
+- 状态：K2-B 浩洋批（2026-10-28 10:18），解冻 CONFIG，Web 改包中；视频暂停
 - 更新：2026-10-23 18:09（UTC+8）by Jarvis（创意过 v1.2.10）
 - 来源：`/workspace/playable/wos1/STATUS_v1.2*.md`、`/workspace/playable/wos1/K2_003P01_v1.2.4_expansion_spec.html`、`/workspace/playable/wos1/_v12/run6/`、`/workspace/playable/wos1/shots_K2_003P01_v1.2.5/real_play.out`。镜头 y300 等历史见 `/workspace/playable/wos1/STATUS_v1.1.7.md`、`STATUS_v1.1.8.md`。
 
@@ -243,3 +243,9 @@
 - 规格/布局 SHA 复核与卡一致：K2-B 规格 095ce3c0… 布局 e579a544…；Inc-B 规格 8190cd51… 布局 9618c9a0…
 - 已 1:1 发卡（选项：两条都批 / 只批 K2-B / 只批 Inc-B / 还要改数值）并在网页试玩原型群、K2 群 @浩洋；Inc-B 同步孵化群。
 - 等批后：K2-B → Web 改包（003 衍生）；Inc-B → Web 出 INC_B_P01_v0.1.html。不重提昨夜 002/005 卡。
+
+### 2026-10-28 10:18 浩洋（卡片）
+「两条都批」——K2-B 投币升建筑 + Inc-B 商路被截试玩规则及 CONFIG 解冻数值全部按产品规格批准。
+- K2-B：规格 095ce3c0… 布局 e579a544…；解冻 firstCashReveal→三升级贴、u_*、upgrades.levelEffects、milestones.cumSpend；档位切 200/350/550、烤 300/450/650、售 200/400/600；坐标 u_cutter(16.8,2.8) u_grill(24.5,11.2) u_counter(24.0,0.7)；不改 stations/camera/hero/bear/payStep。基于 v1.2.10 出新包（建议 K2_003P01_K2B_v0.1.html），不覆盖 v1.2.10。
+- Inc-B：规格 8190cd51… 布局 9618c9a0…；解冻/新增 incB.*；delivery(32.0,0.7)；关 d1/d5 首亮；raid 4敌/hp4/一次；defense 45s+超时自动清场；territory→1.35；油金短防开始自动给（按规格主推）。新包 INC_B_P01_v0.1.html。
+- 下一步：Web 交 Codex（6.1 sol 最高档+ultra fast；满载每 10 分钟重试）改包 → 自测+报新 CONFIG SHA → 创意静音 → 浩洋实拖。两包并行、规则分叉。
