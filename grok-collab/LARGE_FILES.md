@@ -3,7 +3,7 @@
 > 由 `/workspace/tasks/_sync_github.sh` 自动生成。规则：只收文本（md/json/txt/html/py/js/csv 等）；单个文件超过 1MB、或图片/视频/二进制，一律不进仓库，只在此登记。原文件留在 Grok box 上。
 > 任务卡里引用的 `/workspace/playable`、`/workspace/k2`、`/workspace/neo` 等路径下的文件也都不在本仓库，引用原样保留。
 
-共 306 个。
+共 308 个。
 
 | box 路径 | 大小（字节） | sha256 前 12 位 | 原因 |
 |---|---|---|---|
@@ -272,6 +272,8 @@
 | `/workspace/tasks/K2_SCN01/v3e_build_staging/input/K2_SCN01_assembled_v2_3.blend` | 568,459 | `17a4ef1e3822` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3e_build_staging/input/K2_SCN01_modules_v2_3.blend` | 454,871 | `c5e4a1e0184a` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3e_build_staging/input/LAYOUT_street_v3e.png` | 268,356 | `97026150efcb` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_r9_build/run_codex_r9_build.cmd` | 1,611 | `a000c2770bdd` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_r9_build/run_codex_r9_resume.cmd` | 1,577 | `c97575cb99d2` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3e_r9_plan/CMP_r8_vs_r9plan.png` | 3,407,801 | `f40f5af8e10a` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3e_r9_plan/SHA256SUMS` | 1,212 | `f3e2a1f3a86c` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3e_r9_plan/_pc/bottom.png` | 486,374 | `52b8f1dbb2d5` | 图片/视频/二进制或非白名单类型 |

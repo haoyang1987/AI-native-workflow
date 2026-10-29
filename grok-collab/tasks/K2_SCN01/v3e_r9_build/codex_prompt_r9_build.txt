@@ -1,0 +1,92 @@
+﻿你是 K2_SCN01 素材制作的执行者。全程简体中文写文档和标注。本轮任务：v3e r9 灰模建模——在 r8 母版上**新增** ref5 元素，不替换任何 r8 模块。
+
+## 浩洋批（2026-10-29 23:10）
+- 规划过，开始建模。
+- 民房留在墙外（不要挪进墙内）。
+- 街道路线 / 进出点 / 波次仍冻 v3e。
+- r8 内景不退回（保持疏开）。
+- 不替换任何 r8 模块（只新增实例/新模块）。
+
+## 进程安全（必须遵守）
+- **不要结束/杀掉任何已有进程**（包括其他 Blender / Codex / sandbox / command-runner）。
+- 只管理自己本轮启动的 Blender 进程；结束后只杀自己启动的那些。
+- 不碰其他任务目录：playable_k2、k2b_v0_2_1、k2_v3_6_9_1、k2_005a01、D:\K2_AssetLib\_src、_UE原始、D:\k2_unpack。
+- 遇登录/UAC/密码立即停止并写 STATUS；不安装软件/包。
+
+## 只读基线（禁止改写任何文件）
+`C:\Users\Administrator\k2_scn01\v3e_build\` 只读：
+- assembled `K2_SCN01_assembled_v3e.blend` SHA 必须仍是 `448c369dd9610d8950f968db2c6c6d7a745bc1b7ae3cc7d2d352edebb7022c0b`
+- modules `a5101cad55a0b3f8e3fdf672c7d80d56f3c462bb4e97f58d20d4eb340df7175d`
+- 全景 `89947fb4d95fc3915fdf6dcfbe79899dd2925c967bf1ed8d8f6ecd70ea6d9523`
+完成前必须再核一次上述三文件 SHA 未变。
+
+## 工作目录（只在这里写）
+`C:\Users\Administrator\k2_scn01\v3e_r9_build\`
+已复制：
+- `K2_SCN01_assembled_v3e_r8src.blend`（r8 assembled 副本，SHA 448c369d…）
+- `K2_SCN01_modules_v3e_r8src.blend`（r8 modules 副本，SHA a5101cad…）
+- `K2_SCN01_street_grey_panorama_v3e_r8.png`、三近景、layout_metrics、module_checklist、r8_verification、PLAN_r9.md、STATUS_r9_plan.md、CMP_r8_vs_r9plan.png
+- `ref\ref5_suburban_street_greybox.png`（SHA 736662a8…）
+
+做法：从 r8src **复制**出工作 blend，再改；禁止覆盖 v3e_build；禁止覆盖 *_r8src.blend。
+
+## 必读
+1. `PLAN_r9.md`（完整元素表、锚点、尺度、色板、冻结项、建模顺序）
+2. `STATUS_r9_plan.md`
+3. `CMP_r8_vs_r9plan.png`（SHA f40f5af8…）
+4. `ref\ref5_suburban_street_greybox.png`
+5. `layout_metrics_v3e.json`、`r8_verification.json`、`module_checklist_v3e.json`
+
+## 建模范围（按 PLAN_r9.md；不替换 r8）
+新增：
+1. 橙瓦坡顶民房 ×2 —— **墙外**（YARD_NORTH 东北外环/仓库东侧空地），门口朝人行道；檐口 3.0m / 屋脊 4.5m；占地约 6×8；候选约 (29.5,32.0)、(34.5,27.5)，以 PLAN 为准复核净距
+2. 咖啡馆遮阳伞 ×2 + 桌组 ×1 —— 北缘人行道，不进 ROAD；候选 (23.5,31.2)、(26.5,31.2)
+3. 围栏公园 ×1 组（树篱+铁栏+长椅+喷泉+树）—— YARD_NORTH，围栏外沿距路线 ≥1m；约 x18–32,y29.5–33，锚 (25,31.5)
+4. 车辆 ×5（可减至 3–4）：优先复用 CAR_SEDAN / CAR_VAN_ABANDON **新实例**；路缘外，不伸入 ROAD，不挡 ⑩⑪⑫；锚 (38,14)(38,17)(24,-1)(28,-1)(-2,13)
+5. 路灯 ×8：复用 LAMP_STREET **新实例**；sidewalk/路缘，每 6–8m
+6. 人物尺度占位 ×6–8（高 1.7–1.8m）：路缘/公园边，不当战斗点
+7. 灰棕白盒色板按 PLAN（新增件接入；r8 既有灰阶语义保留）
+
+冻结（绝对不动）：
+- 街道折线 SOUTH_RD/BEND_E/NORTH_RD/LINK_W/WEST_RD/MID_S
+- 进出点 ⑩⑪⑫
+- 波次 A/B/C/D
+- 四栋内景（警局/仓库/诊所/主屋）几何与通道宽度
+- 全景相机：target (17,15,0.5)、ortho 56、1600×1290、俯角 55°、方位 -20°；外轮廓不外扩
+
+若 YARD_NORTH 余量不足：优先缩小公园/民房占地或减少车辆，**禁止**挪冻结路线/进出点/内景。
+细节微调（窗灯像素级、喷泉姿态等）留最后一环；本轮做到「街边/空地/路缘边界清晰、路线净距、入口可见、内景仍疏开、新增物可读」即可。
+
+## Blender 规则
+- Blender：`C:\Program Files\Blender Foundation\Blender 5.2\blender.exe`
+- 一律：`blender.exe --background --factory-startup --python 脚本.py > 日志 2>&1`，不开 GUI。
+- 全灰阶无贴图 soft-poly；模块独立可隐藏、不焊死。
+- 首选提权在沙盒外跑以用 GPU/EEVEE；若无法提权则 Cycles+CPU，脚本内设置，不碰 Metal/不适用的 GPU 断言。
+- 脚本与日志全部放在本工作目录 `scripts\` / `logs\`。
+
+建议流程：
+1. 复制 r8src → `K2_SCN01_modules_v3e_r9.blend` 与 `K2_SCN01_assembled_v3e_r9.blend`（或从 modules 定义 + assembled 实例化；保持可隐藏独立模块）。
+2. 在 modules 中新增 HOUSE_ORANGE_ROOF、CAFE_UMBRELLA、CAFE_TABLE、PARK_*、PERSON_SCALE 等定义；车辆/路灯优先 link/append 已有 CAR_SEDAN、CAR_VAN_ABANDON、LAMP_STREET 再 new instance。
+3. 在 assembled 中按 PLAN 锚点放置实例，做净距校验（不进室内 slab、不挡进出点、不压车道折线、民房在墙外）。
+4. 同机位渲染全景；可选三近景（警局/仓库/诊所）证明内景未退回。
+5. 用 PIL/已有 Python 做 `CMP_r8_vs_r9.png`（左 r8 全景 / 右 r9 全景，可标新增）。
+6. 写 STATUS_r9.md + SHA256SUMS；failures=0。
+
+## 交付物（全部在本工作目录，failures=0）
+1. `K2_SCN01_modules_v3e_r9.blend`
+2. `K2_SCN01_assembled_v3e_r9.blend`
+3. `K2_SCN01_street_grey_panorama_v3e_r9.png`（同机位 1600×1290）
+4. `CMP_r8_vs_r9.png`
+5. 建议：`K2_SCN01_closeup_police_v3e_r9.png` / `warehouse` / `clinic`（ortho≈25.5）
+6. `STATUS_r9.md`：Codex session id、Blender 命令与日志路径、新增清单、自审、偏差；failures=0
+7. `SHA256SUMS`（不含自身）
+
+## 自审硬门
+- v3e_build 下 r8 文件 SHA 与基线一致（尤其 assembled 448c369d…）
+- 民房在墙外
+- 新物件不进四栋室内 slab、不挡 ⑩⑪⑫、不压车道折线
+- 全景尺寸与相机参数符合冻结
+- STATUS failures=0
+- 最终回复列出各产物完整 SHA256 与 session id
+
+开始执行。先读 PLAN 与 metrics，再写脚本、跑 Blender、自审、出包。

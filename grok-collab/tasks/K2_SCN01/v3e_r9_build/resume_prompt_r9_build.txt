@@ -1,0 +1,21 @@
+﻿同一会话继续（resume session 01a18839-d4b6-7a12-bb10-70613e8ef808）。不要重做已完成的建模/渲染；不要结束/杀掉任何已有进程；不改 v3e_build；不装软件。
+
+## 已完成（勿覆盖除非自审失败需修）
+工作目录：C:\Users\Administrator\k2_scn01\v3e_r9_build\
+- K2_SCN01_modules_v3e_r9.blend
+- K2_SCN01_assembled_v3e_r9.blend（几何自审 failures=0，见 logs/build_assembled_r9.log / r9_geometry_report.json）
+- K2_SCN01_street_grey_panorama_v3e_r9.png（1600×1290）
+- K2_SCN01_closeup_police/warehouse/clinic_v3e_r9.png
+- scripts/build_r9.py、scripts/render_r9.py
+
+## 本轮只补交付尾项
+1. 用已有 Python/PIL（不装包）生成 `CMP_r8_vs_r9.png`：左 = `K2_SCN01_street_grey_panorama_v3e_r8.png`，右 = `K2_SCN01_street_grey_panorama_v3e_r9.png`；可在右侧用短标签标新增（民房/伞/公园/车/灯/人），中文字体 C:\Windows\Fonts\msyh.ttc。
+2. 写 `STATUS_r9.md`：Codex session id `01a18839-d4b6-7a12-bb10-70613e8ef808`、Blender 命令与日志路径、新增清单（模块定义+实例数）、自审硬门结果、偏差；failures=0。
+3. 重写本目录 `SHA256SUMS`（对本轮交付物；不含自身；覆盖旧的 r8 拷贝）。
+4. 再核 v3e_build 三基线 SHA 未变：
+   - assembled 448c369dd9610d8950f968db2c6c6d7a745bc1b7ae3cc7d2d352edebb7022c0b
+   - modules a5101cad55a0b3f8e3fdf672c7d80d56f3c462bb4e97f58d20d4eb340df7175d
+   - panorama 89947fb4d95fc3915fdf6dcfbe79899dd2925c967bf1ed8d8f6ecd70ea6d9523
+5. 若打开全景发现硬门失败（民房进墙内、挡进出点、压车道、进室内 slab、相机不对），才允许最小修补并重渲；否则不要重跑建模。
+
+完成后回复：各产物完整 SHA256 + STATUS 摘要 + 已知偏差。

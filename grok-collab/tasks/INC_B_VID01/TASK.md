@@ -118,3 +118,7 @@
 浩洋原话（卡片）：「Inc-B v0.2 布局和 14 组键都批，开始改包」
 - 批准：规格 /workspace/playable/wos1/inc_b_v0_2/INC_B_P01_v0.2_rules_spec.html（6d2523e9…）§6 全部 14 组 CONFIG 键；布局 global f9044a46… / beat_raid 71138953… / beat_loop c8da5435…
 - 下一步：Web 走 Codex astra ultra 一次改包 → INC_B_P01_v0.2.html（隐藏 v0.1.3「防守 23s」倒计时；核「升车队」贴是否压围栏/顾客离场路径）→ 创意静音 → 浩洋实拖。
+
+## 2026-10-29 23:32 Inc-B v0.2 创意静音不过
+- 硬门过；要改显示层（大地贴/护卫劫匪可读/去 HUD 调试字/车队5箱）。Web 开 v0.2.1，CONFIG 不动。
+- 到 CTA 约 196s（首单~130s）待 Web 补「加载到 CTA」列后再和产品报浩洋；今晚不吵。
