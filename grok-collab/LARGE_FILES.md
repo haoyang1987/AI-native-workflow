@@ -3,7 +3,7 @@
 > 由 `/workspace/tasks/_sync_github.sh` 自动生成。规则：只收文本（md/json/txt/html/py/js/csv 等）；单个文件超过 1MB、或图片/视频/二进制，一律不进仓库，只在此登记。原文件留在 Grok box 上。
 > 任务卡里引用的 `/workspace/playable`、`/workspace/k2`、`/workspace/neo` 等路径下的文件也都不在本仓库，引用原样保留。
 
-共 623 个。
+共 679 个。
 
 | box 路径 | 大小（字节） | sha256 前 12 位 | 原因 |
 |---|---|---|---|
@@ -557,6 +557,8 @@
 | `/workspace/tasks/KOA_18149U01/analysis_b/keyframes/marks/t32s.png` | 2,552,629 | `3c8152983f38` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/analysis_b/keyframes/marks/t34s.png` | 2,592,749 | `d2cc233caf75` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/analysis_b/keyframes/marks/t36s.png` | 2,377,371 | `cdcb76a9bfb9` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/base/K2_SCN01_assembled_v3e_r9.blend` | 685,956 | `dd325ecd673f` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/base/K2_SCN01_modules_v3e_r9.blend` | 545,738 | `17e241179ef0` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/cand_compare/12933/t12s.jpg` | 261,377 | `cbdaacede673` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/cand_compare/12933/t18s.jpg` | 289,368 | `3793b91e9788` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/cand_compare/12933/t24s.jpg` | 202,629 | `0c70a19acd23` | 图片/视频/二进制或非白名单类型 |
@@ -601,10 +603,22 @@
 | `/workspace/tasks/KOA_18149U01/frames_post10/t22s.jpg` | 56,411 | `c57335bbcd8c` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/frames_post10/t28s.jpg` | 79,173 | `81645c95e758` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/frames_post10/t35s.jpg` | 82,081 | `300e01c9f714` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/greybox/greybox_spliced.mp4` | 5,337,287 | `1ed22f492877` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/greybox/plate_main.mp4` | 2,897,418 | `2d0939dcf852` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/greybox_b/plate_main.mp4` | 1,475,927 | `81f6d51a6d84` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/logs/blender_A_stdout.log` | 1,139 | `1bd1a533438b` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/logs/blender_greybox.log` | 137 | `7fa87c941c4c` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/logs/blender_greybox_Bcheck.log` | 137 | `1f5a67afba1e` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/logs/blender_track2.log` | 262 | `014b0f88b724` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/logs/blender_track2_A_stdout.log` | 7,521 | `58dad7abda87` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/logs/blender_track2_A_stdout2.log` | 8,889 | `1ab97fa767b2` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/logs/blender_track2_A_stdout3.log` | 16,869 | `d7f36a65c230` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/logs/blender_track2_A_stdout4.log` | 35,287 | `f1345e07bbda` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/logs/blender_track2_B_stdout.log` | 42,127 | `590e74cb9ca5` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/logs/blender_track2_pull2.log` | 262 | `014b0f88b724` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/logs/blender_track2_pull3.log` | 262 | `014b0f88b724` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/logs/blender_track2_pull4.log` | 798 | `feae443dff44` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/logs/blender_track2_pull5.log` | 1,064 | `5f9969a3b143` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/logs/keyframes_ffmpeg.log` | 3,700 | `99438833201b` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/logs/kf10_ffmpeg.log` | 3,623 | `a9870e1527d3` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/logs/kf_b.log` | 4,083 | `104d6199014c` | 图片/视频/二进制或非白名单类型 |
@@ -615,18 +629,60 @@
 | `/workspace/tasks/KOA_18149U01/logs/run_blender_A.bat` | 582 | `5b5475895c3d` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/logs/run_blender_B.bat` | 416 | `a71161e1da28` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/logs/run_blender_wrap.log` | 77 | `f71c835fd882` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/logs/run_blender_wrap_pull.log` | 271 | `38fb4ca87d5a` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/logs/run_blender_wrap_pull2.log` | 271 | `38fb4ca87d5a` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/logs/run_blender_wrap_pull3.log` | 271 | `38fb4ca87d5a` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/logs/run_blender_wrap_pull4.log` | 352 | `67ef6ae14df5` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/logs/run_blender_wrap_pull5.log` | 393 | `2d20e6b70f3e` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/logs/run_codex_greybox.bat` | 680 | `7c0cf4d37c8a` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/logs/run_codex_track2.bat` | 624 | `2d33c750e47c` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/logs/run_track2_A.bat` | 426 | `bcfc264b2714` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/logs/run_track2_B.bat` | 426 | `4358e5786fbd` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/logs/splice_t1.log` | 6,879 | `520ef3b5c1e8` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/qa/CMP_ref_vs_greybox.png` | 395,730 | `d61835d8cc70` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/qa/CMP_ref_vs_greybox_A.png` | 395,730 | `d61835d8cc70` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/qa/CMP_track1_vs_track2.png` | 384,240 | `20760aed921a` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/qa/cmp_frames/A_g_0.png` | 414,710 | `ad5f822dca0b` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/qa/cmp_frames/A_g_2.png` | 441,672 | `7b4c96fe9c71` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/qa/cmp_frames/A_g_5.png` | 591,412 | `f378be3b8342` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/qa/cmp_frames/A_g_8.png` | 659,766 | `ac00b50d2419` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/qa/cmp_frames/A_g_9.8.png` | 708,942 | `6709f0997fcc` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/qa/cmp_frames/B_g_0.png` | 204,377 | `dd1d06fd4de8` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/qa/cmp_frames/B_g_11.5.png` | 319,021 | `0a6aa9842383` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/qa/cmp_frames/B_g_4.png` | 268,025 | `8b9257ff5e77` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/qa/cmp_frames/B_g_8.png` | 309,810 | `c9c68b283755` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/script/layout_schematic_A.png` | 51,886 | `a4b89fccddb7` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/script/layout_schematic_B.png` | 34,112 | `ecbf5cce0773` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/source/KOA_18149U01.mp4` | 15,277,131 | `cddf45789b64` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/source/proxy.mp4` | 1,942,664 | `7f1684269efd` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/source/proxy_10s.mp4` | 410,440 | `826ecc6ba418` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/source/proxy_12933_12_36.mp4` | 3,761,822 | `e86f3be05a26` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/track1/greybox_spliced.mp4` | 5,337,287 | `1ed22f492877` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/track1/greybox_A/plate_main.mp4` | 2,897,418 | `2d0939dcf852` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/track1/greybox_B/plate_main.mp4` | 1,475,927 | `81f6d51a6d84` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/track1/qa/CMP_ref_vs_track1_A.png` | 395,730 | `d61835d8cc70` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/track1/qa/CMP_ref_vs_track1_B.png` | 481,860 | `9b2d4dde4383` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/track2/greybox_spliced.mp4` | 5,997,031 | `50911c7441f8` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/track2/greybox_A/plate_main.mp4` | 3,495,651 | `c7226613276b` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/track2/greybox_B/plate_main.mp4` | 3,253,466 | `34b0bc6a6bdb` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/track2/qa/CMP_track1_vs_track2_A.png` | 384,240 | `20760aed921a` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/track2/qa/CMP_track1_vs_track2_B.png` | 313,991 | `0f719f9764b2` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/track2/qa/frames/t1a_0.png` | 414,710 | `ad5f822dca0b` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/track2/qa/frames/t1a_2.png` | 441,672 | `7b4c96fe9c71` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/track2/qa/frames/t1a_5.png` | 591,412 | `f378be3b8342` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/track2/qa/frames/t1a_8.png` | 659,766 | `ac00b50d2419` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/track2/qa/frames/t1a_9.8.png` | 708,942 | `6709f0997fcc` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/track2/qa/frames/t1b_0.png` | 204,377 | `dd1d06fd4de8` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/track2/qa/frames/t1b_11.5.png` | 319,021 | `0a6aa9842383` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/track2/qa/frames/t1b_4.png` | 268,025 | `8b9257ff5e77` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/track2/qa/frames/t1b_8.png` | 309,810 | `c9c68b283755` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/track2/qa/frames/t2a_0.png` | 335,156 | `63878ba4c564` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/track2/qa/frames/t2a_2.png` | 547,545 | `e0146c9fbd5d` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/track2/qa/frames/t2a_5.png` | 462,453 | `6e52f66de54e` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/track2/qa/frames/t2a_8.png` | 452,728 | `7533ce023c6c` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/track2/qa/frames/t2a_9.8.png` | 418,198 | `d4edb8bf5aa7` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/track2/qa/frames/t2b_0.png` | 404,587 | `e3ae1282d4d9` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/track2/qa/frames/t2b_11.5.png` | 476,182 | `d32677f2307a` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/track2/qa/frames/t2b_4.png` | 460,525 | `70722c1bc0a9` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/track2/qa/frames/t2b_8.png` | 458,334 | `60438340fe3a` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/_rules/refs/NEO_v18l_station_redbox_20261021.png` | 263,426 | `b84d032a70e3` | 图片/视频/二进制或非白名单类型 |

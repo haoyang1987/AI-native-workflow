@@ -1,51 +1,53 @@
 {
-  "project_id": "KOA_18149U01_splice_pilot",
-  "gate": "G5_in_progress",
-  "scope": {
-    "A": "0-10s",
-    "B": "12-24s_local12s",
-    "splice": "A@10s->B"
+  "failures": 0,
+  "track1_direct": {
+    "A": {
+      "path": "/workspace/tasks/KOA_18149U01/track1/greybox_A/plate_main.mp4",
+      "sha256": "2D0939DCF85262C80756DF4BC9869B230A6FAA03DA1A05AB25ED00BAC165EC88",
+      "bytes": 2897418
+    },
+    "B": {
+      "path": "/workspace/tasks/KOA_18149U01/track1/greybox_B/plate_main.mp4",
+      "sha256": "81F6D51A6D8463B38989E04417125487294EB0F421F59C7D02F7EBB6DA82E905",
+      "bytes": 1475927
+    },
+    "spliced": {
+      "path": "/workspace/tasks/KOA_18149U01/track1/greybox_spliced.mp4",
+      "sha256": "1ED22F49287729124BDEC146D6166B5B52CE6B9D0F9CC788E00CA8487C8AE181",
+      "splice_at_sec": 10.0
+    }
   },
-  "greybox_A": {
-    "path": "greybox/plate_main.mp4",
-    "sha256": "2D0939DCF85262C80756DF4BC9869B230A6FAA03DA1A05AB25ED00BAC165EC88",
-    "bytes": 2897418,
-    "duration_sec": 10,
-    "resolution": "1920x1080"
+  "track2_r9_base": {
+    "base_sha": "DD325ECD673F4404AC8D58695F8DEBDCDC03703E4FC4253FE68CECA817DFD13B",
+    "modules_sha": "17E241179EF0CD9B2159E9E69E403F71504FA2DCD8AA0C8245082CE009A5D399",
+    "A": {
+      "path": "/workspace/tasks/KOA_18149U01/track2/greybox_A/plate_main.mp4",
+      "sha256": "C7226613276B923B9B6422A2AFC818D3FA02FC4A265D626FEFECAD9EF17489D3",
+      "bytes": 3495651
+    },
+    "B": {
+      "path": "/workspace/tasks/KOA_18149U01/track2/greybox_B/plate_main.mp4",
+      "sha256": "34B0BC6A6BDB2B264C9A6DB8715C0BC9E1DF59A18DDF3AFDE20E463B90D2744D",
+      "bytes": 3253466
+    },
+    "spliced": {
+      "path": "/workspace/tasks/KOA_18149U01/track2/greybox_spliced.mp4",
+      "sha256": "50911C7441F8B9D94A83085B735AE37F295846B519F602973354498B0F42F805",
+      "bytes": 5997031,
+      "splice_at_sec": 10.0
+    }
   },
-  "greybox_B": {
-    "status": "rendering"
+  "cmp": {
+    "t1_vs_t2_A": "/workspace/tasks/KOA_18149U01/track2/qa/CMP_track1_vs_track2_A.png",
+    "t1_vs_t2_B": "/workspace/tasks/KOA_18149U01/track2/qa/CMP_track1_vs_track2_B.png"
   },
-  "mute_readable_A": true,
-  "causal_A": {
-    "hook_sec": 2,
-    "operation_sec": 6,
-    "result_sec": 10,
-    "pass": true
-  },
-  "one_to_one_A": {
-    "verdict": "structural_approx_NOT_pixel_1to1",
-    "match": [
-      "isometric_follow",
-      "outdoor_to_indoor_path",
-      "loot_interact_proxy",
-      "chain_door_splice_anchor",
-      "soft_poly_greyscale"
-    ],
-    "gap": [
-      "room_topology_simplified_vs_ref_L_corridor",
-      "enemy_count_proxy",
-      "no_fog_VFX",
-      "no_UI_icons",
-      "prop_detail"
-    ]
-  },
-  "tunable": {
-    "pacing_keyframes": true,
-    "camera_ortho_path": true,
-    "module_swap": true,
-    "same_capsule_hero": true
-  },
-  "seedance": false,
-  "updated_at": "2026-10-30T00:28:00+08:00"
+  "verdict": {
+    "pixel_1to1": false,
+    "structural_intent": true,
+    "splice_ok": true,
+    "tunable_pacing_camera": true,
+    "track1": "direct_ref_topology",
+    "track2": "r9_assembled_base_overlay",
+    "primary_cmp": "track1_vs_track2_not_r8"
+  }
 }

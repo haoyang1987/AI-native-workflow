@@ -1,35 +1,66 @@
-更新时间：2026-10-30 00:33 Asia/Shanghai（底座改 r9 母版）
+# KOA_18149U01 STATUS — 双轨灰模对照（G5 收口）
 
-# KOA_18149U01 STATUS（试点灰模 G5）
+更新：2026-10-30 01:08 Asia/Shanghai  
+**failures=0**
 
-更新时间：2026-10-29 23:58 Asia/Shanghai
+## 对照口径（浩洋澄清 · 已执行）
+主对照 = **轨①直搭** vs **轨② r9 母版底座**，**不是**旧 r8 plate。
 
-## 范围（浩洋口径）
-- **Greybox A**：KOA_18149U01 **0–10s**（室外雾夜→入室清怪→搜箱→链门）
-- **Greybox B**：KOA_12933A05 **≈12–24/28s**（中庭/走廊→Boss前）；14286 本轮不做
-- **拼接**：A 链门 @10s → B 下一室内战区；`greybox_spliced.mp4`
-- **止于 G5**，不开 Seedance
+| 轨 | 含义 | 判定依据 |
+|----|------|----------|
+| **① 直搭** | 按参考片拓扑 `factory-startup` 新建 soft-poly | `scene/build_greybox_AB.py` **无** open/link r8/r9 assembled |
+| **② r9 底座** | open 核过 SHA 的 r9 assembled，overlay 胶囊/事件 | `scene/build_track2_r9.py` 强制 base SHA=`DD325ECD…`；日志已记 `opened …/base/K2_SCN01_assembled_v3e_r9.blend` |
 
-## 片源核验
+旧 r8 plate **不作主对照**（只读核过 SHA，文件保留不删）。
+
+## 范围
+- A = KOA_18149U01 **0–10s**
+- B = KOA_12933A05 **≈12–24s**（本地 12s；STATUS 已定，未延到 36s）
+- 拼接：A@链门 **10.000s** → B；两轨均为 10+12=**22s**
+- 止于 **G5**；**不开 Seedance**
+- G0–G4 拆解沿用，不重做
+
+## 底座 / 片源 SHA（PC=box 已核）
 | 文件 | SHA256 | bytes |
 |------|--------|------:|
-| KOA_18149U01.mp4 | CDDF45789B64E1E1E1D12A586F496115D84E7C58D4F09695DBA93C5540ABDF24 | 15277131 |
-| KOA_12933A05.mp4 | C48B6A6E1280EDF6A1F8E58217F461DD6AA4D6E2BE25E3AA7CA11FDFBCD1E59E | 85714171 |
-| r8 assembled (旧底座对照) | 448C369DD9610D8950F968DB2C6C6D7A745BC1B7AE3CC7D2D352EDEBB7022C0B | 649428 |
-| **r9 assembled（本轮母版底座）** | DD325ECD673F4404AC8D58695F8DEBDCDC03703E4FC4253FE68CECA817DFD13B | — |
+| KOA_18149U01.mp4 | `CDDF45789B64E1E1E1D12A586F496115D84E7C58D4F09695DBA93C5540ABDF24` | 15277131 |
+| KOA_12933A05.mp4 | `C48B6A6E1280EDF6A1F8E58217F461DD6AA4D6E2BE25E3AA7CA11FDFBCD1E59E` | 85714171 |
+| **r9 assembled（轨②底座）** | `DD325ECD673F4404AC8D58695F8DEBDCDC03703E4FC4253FE68CECA817DFD13B` | 685956 |
+| **r9 modules** | `17E241179EF0CD9B2159E9E69E403F71504FA2DCD8AA0C8245082CE009A5D399` | 545738 |
+| r8 assembled（非主对照） | `448C369DD9610D8950F968DB2C6C6D7A745BC1B7AE3CC7D2D352EDEBB7022C0B` | 649428 |
 
-## 阶段
-| Gate | 状态 |
-|------|------|
-| G0 project_contract | 已写 |
-| G1 source_manifest + proxy_10s + keyframes | 已写（A）；B 抽帧已做 |
-| G2 breakdown/notes O/I/H | A 已写；B 摘要已写 |
-| G3 shot_list + 布局示意图 | A/B PNG 已出 |
-| G4 scene_contract | A/B 已写 |
-| G5 greybox plate | **改用 r9 母版重跑**（浩洋 00:33）；主对照=参考直搭灰模 vs r9 母版；旧 r8 plate 不作主对照；A/B 排队 |
+PC：`C:\Users\Administrator\koa_18149u01\base\`（CopyFromBox 后 `OK=True`）  
+box：`/workspace/tasks/KOA_18149U01/base/`
 
-## 能否 1:1
-待 A/B plate + CMP 出后定稿。预期：**拓扑/时序/机位可达结构级 1:1 意图**；角色皮/UI/特效不做像素级死拷（soft-poly 灰模门禁）。
+## 轨① 直搭 — 完整 SHA
+| 产物 | box 路径 | SHA256 | 规格 |
+|------|----------|--------|------|
+| A | `track1/greybox_A/plate_main.mp4`（= `greybox/plate_main.mp4`） | `2D0939DCF85262C80756DF4BC9869B230A6FAA03DA1A05AB25ED00BAC165EC88` | 10s 1920×1080 |
+| B | `track1/greybox_B/plate_main.mp4`（= `greybox_b/plate_main.mp4`） | `81F6D51A6D8463B38989E04417125487294EB0F421F59C7D02F7EBB6DA82E905` | 12s 1280×720 |
+| spliced | `track1/greybox_spliced.mp4`（= `greybox/greybox_spliced.mp4`） | `1ED22F49287729124BDEC146D6166B5B52CE6B9D0F9CC788E00CA8487C8AE181` | **22s** 接缝@10.0s |
+| CMP ref | `track1/qa/CMP_ref_vs_track1_A.png` / `_B.png` | — | — |
 
-## 可调性（目标）
-拼接后应能在 Blender 调节奏关键帧与相机 ortho/跟拍路径，不焊死模块。
+## 轨② r9 底座 — 完整 SHA
+| 产物 | box 路径 | SHA256 | 规格 |
+|------|----------|--------|------|
+| A | `track2/greybox_A/plate_main.mp4` | `C7226613276B923B9B6422A2AFC818D3FA02FC4A265D626FEFECAD9EF17489D3` | 10s 1280×720 |
+| B | `track2/greybox_B/plate_main.mp4` | `34B0BC6A6BDB2B264C9A6DB8715C0BC9E1DF59A18DDF3AFDE20E463B90D2744D` | 12s 1280×720 |
+| spliced | `track2/greybox_spliced.mp4` | `50911C7441F8B9D94A83085B735AE37F295846B519F602973354498B0F42F805` | **22s** 接缝@10.0s |
+| blend | `track2/scene/track2_A_r9.blend` / `track2_B_r9.blend`（PC） | — | 自 base 另存，未回写 base |
+
+## 主对照图 ①vs②（同段时长）
+| CMP | 路径 |
+|-----|------|
+| A 0–10s | `track2/qa/CMP_track1_vs_track2_A.png`（alias `qa/CMP_track1_vs_track2.png`） |
+| B 12s | `track2/qa/CMP_track1_vs_track2_B.png` |
+| JSON | `qa/dual_track_review.json` |
+
+## 结论
+1. **像素级 1:1**：**否**（soft-poly 灰模门禁；不追皮/UI）。
+2. **结构级**：轨①更贴参考室内走廊拓扑；轨②在 r9 街景母版上承载同段节拍（南街靠近→交战/搜刮代理→东侧链门拼接→仓库向 Boss 门槛），**底座差异正是双轨要对照的点**。
+3. **拼接顺畅**：两轨均可 A@10s→B，时长对齐 22s。
+4. **可调节奏/镜头动线**：**是**（关键帧路径 + ortho 跟拍 + 模块不焊死 + 同胶囊人）；轨②还可复用 r9 街道路线/进出点冻结语义。
+5. **failures=0**（本试点渲染/编码/SHA 核验均通过）。
+
+## PC 镜像
+`C:\Users\Administrator\koa_18149u01\` 下 `track1\` / `track2\` / `base\` / `greybox\` / `greybox_b\` 与 box 对应；逐文件 CopyToBox/CopyFromBox，无 zip。
