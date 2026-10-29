@@ -258,3 +258,8 @@
 - 包 `/workspace/playable/wos1/K2_003P01_K2B_v0.1.3.html` SHA `2dffca7d…` CONFIG `3a94b0be…` 未变；STATUS `/workspace/playable/wos1/STATUS_K2_003P01_K2B_v0.1.3.md`。
 - 未过：①烤炉 Lv2 外轮廓覆盖率 box 剪影口径 47% / Codex 凸包口径 79%；②贴上刀被一并加粗（6.9→11.2px），超范围。另：烤炉 Lv2 金线压价格贴；售卖桌 Lv3 金框没包住盘子堆。
 - Jarvis 定（非 CONFIG）：①口径用凸包（金框是包住建筑的框，不是贴剪影描边），79% 过，本项不再返工；按 AGENTS §2 原型阶段只求一眼可读。②贴上刀退回 v0.1.1 笔画，只保留弹出刀加粗。金线让开价格贴、Lv3 金框包住盘子堆。出 **v0.1.4** 小修包（Codex 6.1 sol max）→ 创意静音 → 发卡浩洋实拖。
+
+### 2026-10-29 15:11 Web｜K2B v0.1.4 小修出包（34/34）
+- 包 `/workspace/playable/wos1/K2_003P01_K2B_v0.1.4.html` SHA `4cd85f56…88e7`（893749B）；CONFIG `3a94b0be…` 未变；STATUS `/workspace/playable/wos1/STATUS_K2_003P01_K2B_v0.1.4.md`；截图 `shots_K2B_v0.1.4/`。
+- 四改点成立：凸包覆盖率 86.5/69.3/62.8%；贴上刀退回 v0.1.1；价格框内金线 0 像素；Lv3 金框包住盘子堆 100%。
+- Jarvis 定（非 CONFIG）：烤炉 Lv2 金线左上角压到贴纸图标区（价格框外），数字和图标都能一眼看清，按 AGENTS §2 原型阶段放行，不再返工，留到正式包最后一环。下一步：一对一转创意静音 → 过后发卡浩洋实拖。
