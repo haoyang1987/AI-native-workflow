@@ -1,0 +1,16 @@
+{
+  "reference_id": "KOA_12933A05",
+  "source_version": "sha256:C48B6A6E1280EDF6A1F8E58217F461DD6AA4D6E2BE25E3AA7CA11FDFBCD1E59E",
+  "analysis_window": {"tc_in": "00:12.000", "tc_out": "00:28.000", "source_fps": 60, "greybox_fps": 30},
+  "confidence_legend": {"O": "直接观察", "I": "推断", "H": "假设"},
+  "shots": [
+    {"shot_id":"B_s01","tc_in":"00:12.000","tc_out":"00:18.000","purpose":"conflict","summary":"室内中庭清杂兵；铁笼/长椅/石砖；警察皮英雄射击骷髅怪","confidence":"O"},
+    {"shot_id":"B_s02","tc_in":"00:18.000","tc_out":"00:24.000","purpose":"operation","summary":"推进走廊 choke；向下一空间门","confidence":"O"},
+    {"shot_id":"B_s03","tc_in":"00:24.000","tc_out":"00:28.000","purpose":"goal","summary":"Boss 区门槛；大型敌人可见但本轮不打完","confidence":"O"}
+  ],
+  "gameplay_contract": {
+    "goal": "从拼接入口清中庭后推入走廊至 Boss 前",
+    "splice_in": "maps from 18149 chain_door @10s",
+    "unknowns": ["精确刷怪表","金币/塔防放置是否保留（灰模仅作占位，不实现经济）"]
+  }
+}

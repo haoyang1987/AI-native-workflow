@@ -1,0 +1,53 @@
+{
+  "scene_id": "KOA_18149U01_A_0_10_v01",
+  "source_ref": "KOA_18149U01",
+  "source_sha256": "CDDF45789B64E1E1E1D12A586F496115D84E7C58D4F09695DBA93C5540ABDF24",
+  "timeline": {"duration_sec": 10, "fps": 30, "canvas": "1920x1080", "frame_start": 1, "frame_end": 300},
+  "style": {
+    "soft_poly": true,
+    "full_greyscale": true,
+    "no_textures": true,
+    "open_top_walls": true,
+    "modules_not_welded": true,
+    "align": "K2_SCN01_r9_direction"
+  },
+  "camera": {
+    "type": "isometric_follow",
+    "axis_locked": true,
+    "lens_or_ortho": "ortho_scale_12_to_14",
+    "pitch_deg": 55,
+    "yaw_deg": -35,
+    "framing_anchor": "hero",
+    "keyframes": [
+      {"t": 0.0, "target": "outdoor_path", "ortho": 13.0},
+      {"t": 1.5, "target": "entry_door", "ortho": 12.5},
+      {"t": 3.0, "target": "corridor_mid", "ortho": 12.0},
+      {"t": 6.5, "target": "loot_chest", "ortho": 11.5},
+      {"t": 9.0, "target": "chain_door", "ortho": 11.0}
+    ]
+  },
+  "objects": [
+    {"id": "hero", "role": "player", "count": 1, "asset_slot": "capsule_hero", "height_m": 1.75},
+    {"id": "enemy_a", "role": "threat", "count": 3, "direction": "depth_to_hero", "asset_slot": "capsule_enemy"},
+    {"id": "fence", "role": "boundary", "count": 1, "asset_slot": "mod_fence"},
+    {"id": "room_walls", "role": "env", "count": 1, "asset_slot": "mod_wall_open_top"},
+    {"id": "loot_chest", "role": "interact", "count": 1, "states": ["closed", "open"], "asset_slot": "mod_chest"},
+    {"id": "chain_door", "role": "splice_exit", "count": 1, "states": ["locked"], "asset_slot": "mod_door_chain"}
+  ],
+  "events": [
+    {"id": "e01", "t": 0.0, "type": "outdoor_visible"},
+    {"id": "e02", "t": 1.6, "type": "enter_room"},
+    {"id": "e03", "t": 2.0, "type": "conflict_visible"},
+    {"id": "e04", "t": 3.2, "type": "input_visible_shoot"},
+    {"id": "e05", "t": 5.5, "type": "corridor_cleared"},
+    {"id": "e06", "t": 7.0, "type": "loot_search"},
+    {"id": "e07", "t": 9.2, "type": "chain_door_focus"},
+    {"id": "e08", "t": 10.0, "type": "splice_ready"}
+  ],
+  "layers": ["plate_main"],
+  "seedance_allowed_changes": ["material", "texture", "fog", "sparks", "lighting", "secondary_motion"],
+  "seedance_forbidden_changes": ["object_count", "topology", "route", "motion_direction", "event_time", "camera_axis", "ui_text"],
+  "acceptance_checks": {"hook_sec": 2.0, "operation_sec": 6.0, "result_sec": 10.0, "min_score": 8, "hard_fail_if_causal_zero": true},
+  "module_gauge_m": {"wall_h": 2.4, "door_w": 1.2, "corridor_w": 3.0, "hero_h": 1.75},
+  "palette": {"wall": "#C7C7C7", "floor": "#949494", "path": "#858585", "prop": "#404040", "interact": "#3DFF7A"}
+}

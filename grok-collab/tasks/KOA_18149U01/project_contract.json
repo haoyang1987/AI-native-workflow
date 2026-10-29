@@ -1,0 +1,26 @@
+{
+  "project_id": "KOA_18149U01_splice_pilot",
+  "line": "video_production",
+  "reference_id": "KOA_18149U01",
+  "splice_partner_id": "KOA_12933A05",
+  "objective": "前10s灰模A + 12933后半灰模B 顺畅拼接，验证可调节奏/镜头动线；本轮止于G5，不开Seedance",
+  "audience_channel": ["landscape_playable_ad_container_portrait_content"],
+  "scope": {
+    "greybox_A": {"ref":"KOA_18149U01","tc_in":"00:00.000","tc_out":"00:10.000"},
+    "greybox_B": {"ref":"KOA_12933A05","tc_in":"00:12.000","tc_out":"00:28.000","note":"可延到Boss前~36s；本轮主做12-28s中庭走廊战"},
+    "splice": "A链门破门瞬间切入B下一室内战区",
+    "not_in_scope": ["Seedance","14286A06","整条18149 39s 1:1"]
+  },
+  "target_duration_sec": 10,
+  "fps": 30,
+  "canvas": "1920x1080",
+  "content_crop": "portrait_center_approx_608x1080",
+  "originality_requirements": ["灰模软多边形全灰阶无贴图","同一胶囊人","墙高/门宽同模数","不复制原片Logo/UI文字进成片"],
+  "owner": "浩洋",
+  "reviewers": ["浩洋"],
+  "machineId": "d812de87-cbd5-4df2-999c-d02ba6616ca1",
+  "blender": "C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.2\\\\blender.exe",
+  "base_style": "K2_SCN01 r9 soft-poly grey open-top oblique",
+  "status": "in_progress",
+  "created_at": "2026-10-29T23:45:00+08:00"
+}
