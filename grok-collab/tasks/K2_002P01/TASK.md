@@ -275,3 +275,7 @@
 「002 v3.6.9 批主推 A」
 - 批：英雄 ×0.60（VIS_SCALE.hero 0.936）、小兵 ×0.65（3.16）、普通骷髅不变、重甲 1.5、Boss 1.4、建筑 BLD_VIS 1.76、地贴显示 vis.padSize 76（判定 pads.size 仍 64）；新增 CONFIG 纯显示块 vis.*，三处拆键按产品规格（1b3ed9e4…）。
 - 下一步：Web 交 Codex（astra ultra；满载每 10 分钟重试）一次改包：比例 A + 格子衫 SKL-0052 动作 ANM-0088 跑/0089 待机/0090 攻击（SKL-0051 排除）→ 自测 + 胜率回归应与 v3.6.8 一致 + 报新 CONFIG SHA → 创意静音 → 浩洋实拖。布局坐标、墙 710、fixedCam.y、波次、waveHpMul、怪数值、射程、费用、地贴样式不动。
+
+### 2026-10-29 19:57 v3.6.9 包到（FF5E42D7…，CONFIG 69BF31D8…）→ Jarvis 判不交创意，开 v3.6.9.1
+- 未过：①动作图集无材质，英雄灰白虚影不认格子衫；②友军小兵疑用骷髅 grunt 帧；③selftest 5 项 false（ctaClickable、pathLengthened、edgeHintLive、manualDepositPath、depositDwellRate）；④runner 用 animtest 快照 9DB0631E，未用终版 62B16F66；⑤体积 2,028,314B 超 Meta 2,000,000B。
+- Jarvis 拍板（不改 CONFIG，CONFIG 锁 69BF31D8…）：五项全修 → v3.6.9.1：基于 animtest 终版 62B16F66 重出带材质的格子衫图集；友军小兵用回友军帧；5 项 selftest 查清根因，属回归的修回 true（CTA 与手动投币不留给实拖）；压到 ≤2,000,000B 且不糊。Codex astra ultra。过后才交创意静音 → 浩洋实拖。

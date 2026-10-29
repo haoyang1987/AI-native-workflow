@@ -311,10 +311,11 @@
 - **布局图**（2026-10-29 18:23 PC Codex gpt-6-astra ultra r10 EXIT PASS；r1–r9 满载，每 600s 重试；PC 目录 `C:\Users\Administrator\playable_k2\k2b_v0_2_layout\out\`），已拉回 `/workspace/playable/wos1/k2b_v0_2/`，三张都是 720×1280，SHA 与 PC GATE 一致：
   - ① `K2_003P01_K2B_v0.2_layout_global.png` `aaff4bc87bd648d4ff9e36b999a4e3cb9b17378563d3bb5d568384d6511ee250`
   - ② `K2_003P01_K2B_v0.2_beat_steal.png` `a7641ad9c04d506e5022e4a09da5cdbea1978e47b6b3b219136a4ed26aae6be2`
-  - ③ `K2_003P01_K2B_v0.2_beat_choice.png` `22cd6ba469fc1da85f0a06129da52a33224d373f5e26b11b2e89fd0fea82f13c`
+  - ③ `K2_003P01_K2B_v0.2_beat_choice.png` **r2** `fb443a9e21d2d20958a4b092022e028202d81ed1671bfaf7e1eb1ce0d2e966c5`（2026-10-29 19:26 修正；旧图存为 `K2_003P01_K2B_v0.2_beat_choice_r1.png` `22cd6ba469fc1da85f0a06129da52a33224d373f5e26b11b2e89fd0fea82f13c`）
+  - ③ r2 小修（浩洋 18:39 批了布局和 9 组键，要求先修准③）：公司 PC Codex gpt-6.1-sol max，目录 `k2b_v0_2_choice_fix`，r3 EXIT PASS（r1/r2 满载）。只把第 (1) 格「后厨提速 $150」挪到截图里切肉机下方的后厨 (16.8,2.8)，以原 u_cutter 地贴为锚点，和 5 地标拟合结果相差 1.3px。与 ① 一致，一前一后可读。差分 12,233px，全部在第 (1) 格内，(2)(3)(4) 为 0；我已亲眼看过新图。报告 `/workspace/playable/wos1/k2b_v0_2/REPORT_choice_fix.md`。
   - 附件：`REPORT_k2b_v0_2_layout.md`、`layout_manifest.json`。投影：①② 用真实包 THREE project；③ 的底图是首收截图，标注套的是 g2 镜头的投影，点位只作示意。
-  - 产品复核：偷肉可读 ✓；守/做对比 ✓；与 Inc-B 不同 ✓（无车、货箱、金额字、血条）。✗ ③ (1) 的「后厨提速」被画在前店篝火贴正下方，没画在后厨 (16.8,2.8)；③ 底图没压暗 v0.1.4 的三张升级贴；② (3) 标签压住了狼和英雄。处理：点位以 ① 为准，③ 只看节拍；浩洋要求点位准确的话再开小修。
-- **规格 SHA**（引图后）：`b5fe07e9cb0c9dced64e6fbaa7fc56278949663998f311d154d9f42acd46fff5`
+  - 产品复核：偷肉可读 ✓；守/做对比 ✓；与 Inc-B 不同 ✓（无车、货箱、金额字、血条）。r1 的 ③ 点位错误已由 r2 修正。剩下的小问题（③ 底图没压暗 v0.1.4 的升级贴、② (3) 标签压住狼和英雄、说明框引线仍指向原坐标）放到最后一环再调。
+- **规格 SHA**（③ r2 引图后）：`c68f63140697f299d1fa0f9b2f15a8c6f0a17f347638636ec974f053f2de9a00`
 - **下一步**：Jarvis 发卡请浩洋看布局、批 9 组键 → Web 基于 K2B v0.1.4 出 `K2_003P01_K2B_v0.2.html`（不覆盖旧包）→ bot 两条线各跑 5 局量净收入差 → 创意静音 → 浩洋实拖。
 
 ## 2026-10-29 18:39 浩洋批 K2B v0.2 护店
