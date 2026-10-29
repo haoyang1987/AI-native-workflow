@@ -259,8 +259,14 @@
 - 顺序：产品出比例方案 + Codex 出前后对照图 → 发卡浩洋批数值 → Web 一次改包（动作可先备）→ 创意静音 → 浩洋实拖。布局坐标、波次、waveHpMul、fixedCam 不动。
 
 ### 2026-10-29 产品｜v3.6.9 比例方案
-- 规格：`/workspace/playable/k2_v3_6_9/K2_002P01_v3.6.9_scale_spec.html` SHA `b676a01c…`（像素换算表 `analysis/scale_calc_v369.json` 8eb42e5b…）。现状：英雄约 110px 高，是兵营/炮塔（123）的 0.89 倍；地贴 64 宽，只有兵营宽的 0.48 倍。
+- 规格：`/workspace/playable/k2_v3_6_9/K2_002P01_v3.6.9_scale_spec.html` SHA `1b3ed9e4…`（13:30 更新第 6 节：对照图、实测框、bot 结果）（像素换算表 `analysis/scale_calc_v369.json` 8eb42e5b…）。现状：英雄约 110px 高，是兵营/炮塔（123）的 0.89 倍；地贴 64 宽，只有兵营宽的 0.48 倍。
 - 主推 A【假设】：英雄 ×0.60（VIS_SCALE.hero 1.56→0.936，屏幕约 57×65）；小兵 ×0.65（4.86→3.16，61×40）；普通骷髅不变（24×34～35×50）；重甲 ×0.75（2→1.5）；Boss ×0.70（2→1.4，W3 303×165→212×116）；建筑 ×1.10（BLD_VIS 1.6→1.76，兵营 145×135）；地贴显示边长 64→76（76×58，HQ 56→66.5）。改完英雄约为建筑高的 0.49 倍。备选 B：角色 ×0.75 / 重甲 ×0.85 / Boss ×0.8，建筑不变，地贴 72。
 - 【需浩洋批】新增 CONFIG 纯显示块 `vis.{hero, minion, enemy.grunt/heavy/boss, building, padSize}`（CONFIG SHA 会变）。拆键：pads.size=64 仍作投币判定；enemies.size/waveSizeMul 仍管停墙线/溅射；VIS_X2 只留给 BLD_K。
 - 不动：坐标、wall.y=710、fixedCam.y=478、波次、waveHpMul、enemies 数值、pads.size/pickupR/deposit、射程/radiusByLevel、费用、bot、地贴样式口径（创意规格③）。「没有动作」由创意规格② + UE 网格线负责。
-- 对照图：PC Codex `k2_v3_6_9_scale_probe`（gpt-6-astra/ultra）11:02 起跑，r1–r5 满载，每 600s 重试；r6 12:15 在跑；探针包已构建，截至 12:27 还没出图。看进度：runner.log 最后一行。出图后拉回 `/workspace/playable/k2_v3_6_9/cmp/`。
+- 对照图（13:22 EXIT PASS；r1–r5 满载，每 600s 重试，r6 跑通，全程 gpt-6-astra/ultra，没换模型）：`/workspace/playable/k2_v3_6_9/cmp/K2_002P01_v3.6.9_scale_cmp_S1_t1s.png` 83F20007…、`_S2_hero_pad.png` DB1ACF34…、`_S3_wall_fight.png` E929E26D…、`_S4_boss.png` CD1D03C6…、`_all.png` A8F3375D…；探针包 25787F09…（PC `k2_v3_6_9_scale_probe`）。
+- bot：五档×20 局与 v3.6.8 逐局一致（allSame=true，0/65/55/85/65%），只改了显示。
+- 实测：Codex 框是未裁边的源帧框（英雄 136×189→81×113、小兵 118×142→76×92、骷髅 45×68 不变、重甲 148×174→111×131、Boss 312×370→218×259、建筑 ×1.10、地贴 64→76），比可见尺寸大，但缩放比和设定完全一致，建议值不改。机枪合并框不能用；底栏「→」显示成「?」；S3/S4 有几帧实时微差。英雄可读性等实拖确认。
+
+### 2026-10-29 13:27 产品｜v3.6.9 比例对照图齐 → Jarvis 发卡浩洋批数值
+- 规格 SHA 1b3ed9e4…；对照图 `/workspace/playable/k2_v3_6_9/cmp/`（总览 A8F3375D…，S1–S4）。bot 胜率五档×20 局与 v3.6.8 逐行一致（只改显示）。
+- 主推 A：英雄 ×0.60、小兵 ×0.65、重甲 ×0.75、Boss ×0.70、建筑 ×1.10、地贴显示 64→76（判定 pads.size 仍 64）；备选 B：角色 ×0.75/重甲 ×0.85/Boss ×0.8、建筑不变、地贴 72。新增 CONFIG 纯显示块 vis.*（CONFIG SHA 会变）。风险：英雄可见宽 40 多 px。
