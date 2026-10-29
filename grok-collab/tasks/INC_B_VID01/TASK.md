@@ -101,3 +101,15 @@
 - 判定：v0.1.3 实拖不过；A45 不批也不否，先搁置（抢货本身不可读，扣钱规则无从谈起）。
 - 开 v0.2，两件事：①抢货必须一眼看懂（劫匪在商路中段截车、货箱被搬走、订单数字/货量可见地减少）；②收钱后的去向：钱必须能花（例如升级商路/雇护卫/开新订单），形成「收钱→花钱→变强→再出单」闭环。
 - 流程：产品出规则补全 + 布局示意图（Codex 出图）→ Jarvis 发卡浩洋批（涉及规则/CONFIG）→ Web 改包（astra ultra）→ 创意静音 → 浩洋实拖。
+
+### 2026-10-29 产品｜v0.2 规则补全（待浩洋批；不改包）
+- **结论**：根因是规则缺失【事实，读包】——劫匪截车后去抢售卖桌存货，车上货在短防开始时被代码直接删除，没有“搬走”动作，也不扣钱；交单本身不给钱；`firstCashReveal: []` 让首收后钱无处可花。
+  - ①抢货可见：车上放实物货箱（4 箱×$30，车头标「收入 $120」），劫匪从商路右侧路边冲出，在截车点 (40.0,0.7) 拦车，逐箱扛走（每箱 −$30、货堆变矮、数字变红），打倒扛箱劫匪箱子飞回 +$30，越过逃跑线 z=−9.6 才算真丢。
+  - ②钱的去向：车开走后收入变钞票飞回钱堆 g1_cash，钱堆上方亮两个投币地贴二选一——雇护卫 $100（第二单护卫挡劫匪，0 损失）或升车队 $100（5 箱，上限 $150）；第二单自动装车；第二单收钱后自动亮“新商路”里程碑 + 环 1.0→1.35 → CTA。推算出单到 CTA 约 38–56s【假设】；首次决策点在发车后约 11.6s。
+- **劫匪方向**：由 v0.1.3 的“路底 x=56 迎面来”改为“商路右侧路边（屏幕右缘，世界 −z）横冲截车”；商路仍向屏幕下方（+x）延伸。
+- **规格**：`/workspace/playable/wos1/inc_b_v0_2/INC_B_P01_v0.2_rules_spec.html` SHA256 `e8172c9903696d67b1d8214becb8325e17dd805f0f000d37033041fe2ff6b51f`
+- **布局图**：公司 PC Codex（gpt-6-astra/ultra）13:40 出了 r1 草图，之后满载中断；已追加修改清单，runner 每 600s 自动重试（不换模型）。草图（box 同目录）：`INC_B_P01_v0.2_layout_global_r1draft.png` c1523843…、`_beat_raid_r1draft.png` 12a44e3e…、`_beat_loop_r1draft.png` b9e1439a…（线性投影，误差约 ±60px）。终版出图后去掉 `_r1draft` 后缀，SHA 另补。PC 进度：`C:\Users\Administrator\playable_k2\inc_b_v0_2_layout\codex_incb_v0_2_layout.runner.log`。
+- **【需浩洋批】CONFIG**：`order.boxValue 30`；`order.secondOrder 'autoLoad' / autoLoadInterval 0.3`；`raid.once true→perOrder true`（每单一次，共 2 次）；`raid.trigger 'firstOrderDone'→'orderDepart'`；`raid.spawnFrom 'roadEast'→'roadSideRight'`，`spawnX [39.0,39.8,40.6,41.4]`，`spawnZ −9.6`；`raid.ambushPoint [40.0,0.7]`；`raid.mode 'carryBoxes' / grabDelay 0.2 / grabInterval 0.5 / carrySpeed 3.2`；`raid.escapeZ −9.6 / rescue true / lossPerBox = boxValue`（等价 A45 的 1/4 单，A45 不再单独批）；`defense.endWhen 'allDeadOrEscaped'`；`income {landAt 'g1_cash', flySeconds 1.0}`；`shop {revealOn 'order1Return', pickOne, idleAutoPick 8s→u_guard, u_guard (21.5,−4.2) $100, u_fleet (21.5,−8.2) $100}`；`guard {count 1, followLaneZ −1.8, blockAtAmbush, atk 2, cd 0.42, range 2.35, invulnerable}`；`fleet {4→5 箱}`；`milestone {after 'order2Return', newRoute (50.0,−6.3)→(50.0,−16.0)}` + territory 环改由里程碑触发 + `cta.after 'secondOrderOrDelay'→'milestone'`。
+- **不动项**：portions 4 / revealAfter / delay 2；deliveryZone (32.0,0.7)；enemyCount 4 / hp 4；defense.timeLimit 45 / autoClearOnTimeout / grantYouJinOnStart；territory 1.0→1.35；cta.delay 3；firstCashReveal []；payStep 5 / max_num 20；cash.*（首收 48 张）；stations / camera / hero / bear / proc / queue；车速、急刹 0.22s、劫匪 5.8 / 3.2。
+- **待验证/本版不动**：短防压力（normal 1–2s 清场，下版可考虑 grantYouJinOnStart=false 或劫匪分两侧）；首收前约 142s 游戏时间（前段节奏另开一版）；地贴与围栏 x≈29.3 / 离场路径是否互压。
+- **下一步**：Jarvis 合卡发浩洋批 → Web 改包 INC_B_P01_v0.2.html（astra ultra）→ 创意静音 → 浩洋实拖。
