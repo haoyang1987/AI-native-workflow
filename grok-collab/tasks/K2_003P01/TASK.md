@@ -1,7 +1,7 @@
 # K2_003P01 WOS1 冻熊烤肉店
 > 本卡是该任务唯一准的版本。查不到写"待补"，不编；区分 事实 / 假设 / 待验证。
 - 编号：K2_003P01　项目：K2　类型：P（试玩）　序号：01
-- 状态：K2-B 浩洋批（2026-10-28 10:18），解冻 CONFIG，Web 改包中；视频暂停
+- 状态：K2B v0.1.4 创意静音过（2026-10-29 15:12）→ 等浩洋实拖
 - 更新：2026-10-23 18:09（UTC+8）by Jarvis（创意过 v1.2.10）
 - 来源：`/workspace/playable/wos1/STATUS_v1.2*.md`、`/workspace/playable/wos1/K2_003P01_v1.2.4_expansion_spec.html`、`/workspace/playable/wos1/_v12/run6/`、`/workspace/playable/wos1/shots_K2_003P01_v1.2.5/real_play.out`。镜头 y300 等历史见 `/workspace/playable/wos1/STATUS_v1.1.7.md`、`STATUS_v1.1.8.md`。
 
@@ -263,3 +263,7 @@
 - 包 `/workspace/playable/wos1/K2_003P01_K2B_v0.1.4.html` SHA `4cd85f56…88e7`（893749B）；CONFIG `3a94b0be…` 未变；STATUS `/workspace/playable/wos1/STATUS_K2_003P01_K2B_v0.1.4.md`；截图 `shots_K2B_v0.1.4/`。
 - 四改点成立：凸包覆盖率 86.5/69.3/62.8%；贴上刀退回 v0.1.1；价格框内金线 0 像素；Lv3 金框包住盘子堆 100%。
 - Jarvis 定（非 CONFIG）：烤炉 Lv2 金线左上角压到贴纸图标区（价格框外），数字和图标都能一眼看清，按 AGENTS §2 原型阶段放行，不再返工，留到正式包最后一环。下一步：一对一转创意静音 → 过后发卡浩洋实拖。
+
+### 2026-10-29 15:12 创意｜K2B v0.1.4 静音过
+- 等级一眼可分（Lv1 无框/Lv2 细金线/Lv3 粗金框+MAX）；金线让开价格；Lv3 包住盘子堆；贴上刀回 v0.1.1。小点不挡门：弹出刀特写裁偏，浩洋实拖顺看。
+- 下一步：Jarvis 网页试玩原型群 @浩洋 + 私聊卡 → 浩洋实拖。
