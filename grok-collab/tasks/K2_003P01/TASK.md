@@ -288,3 +288,25 @@
 「K2B 选方向 1 护店，批解冻 CONFIG」
 - 定：K2B v0.2 = 护店（前店肉堆被掠食者周期性叼走、肉堆可见变矮；每 10 秒决策「回去守 vs 继续做饭」；钱在店门守卫/工位加速间取舍）。方向 2 搁置。与 Inc-B 保持分叉（店内常驻偷窃，无车/订单/商路）。
 - 下一步：产品出细则+数值+布局示意图（出图交 Codex）→ Jarvis 发卡浩洋看布局（AGENTS §2）→ Web 改包（astra ultra）→ 创意静音 → 浩洋实拖。淘汰线：实拖说不出与原版哪里不同就停。
+
+### 2026-10-29 产品｜K2B v0.2 护店细则（待浩洋看布局/批数值）
+- **结论**【假设】：雪狼从左下雪地狼窝 W0 (34.5,11.5) 经左侧栅栏端口 W1 (29.6,5.4) 钻进店，站在售卖桌左前角 S (28.2,2.8)，每 0.5s 叼 1 块熟肉，最多 3 块，叼在嘴上看得见；桌上那摞肉同帧少一层，叼空的位置留灰色空盘；狼跑回 W0 出画才算真丢。英雄走进狼周围 4.0 格内，狼就松口，肉跳回桌上。不战斗、无血条、不出金额字。售卖桌出画时，屏幕下边缘亮「狼头 + !」提示（通用规范 §3）。钱在两张贴之间二选一：「篝火犬岗 $150」（前店，每只狼最多丢 1 块）和「后厨提速 $150 → Lv2 $200」（3 腿出 1 块 → 2 腿 → 1 腿）。累计投币 $300 → 油金 → d2 结算 → CTA，推算整局约 105–120s。一句话体验差：原版是安心搬运流水线，v0.2 是边做饭边护店。
+- **关键事实**：顾客只在英雄站 g2 时拿肉（CONFIG）。v1.2.5 bot 整局首收前，英雄一离开前店桌上就是 0 份，开传送带后才常有 14–33 份（play.json）。所以 v0.2 把双传送带提前到「首卖后 3s 自动开」，不然没东西可偷。bot 时间点：首张钞票 20.81s，首收 79.69s（48 张）；英雄速度 12 格/s。
+- **时序**（推算）：约 21s 走完做饭链 → 约 24s 传送带落下 → 约 34s 下边缘预警 → 35.5s 狼出现 → 37–40s 叼走或被赶回（**D0 首个护店决定**）→ 每波结束隔 12s 再来，桌上 ≥12 份来 2 只，同屏最多 2 只 → 约 58s 首收 $150、两贴同时亮（**D1 首次分钱，只够买一张**）→ 约 66–70s 第 3 波看出两条线的区别 → 约 85–100s D2 补第二张，累计满 $300 → CTA。
+- **规格**：`/workspace/playable/wos1/k2b_v0_2/K2_003P01_K2B_v0.2_rules_spec.html`（SHA 见本节末「出图状态」条，以最后一条为准）
+- **【需浩洋批】9 组 CONFIG 键**（基线 K2B v0.1.4 CONFIG `3a94b0be…7622`）：
+  1. `cash.firstPickupPromptBills` 48→**30**
+  2. `stickers.firstCashReveal` ['u_cutter','u_grill','u_counter']→**['u_guard','u_cutter']**（u_grill/u_counter 键值不动、不出现）
+  3. `stickers.u_cutter.levels` 3 档 200/350/550 → **2 档：150 legs2 ×0.70；200 legs1 ×0.50**（坐标 (16.8,2.8) 不动）
+  4. 新增 `stickers.u_guard`：pos [21.0,−3.2]、cost 150、campfireDog、firePos [28.4,4.6]、guardRadius 3.0、maxBitesInGuard 1
+  5. `milestones` cumSpend [200,300,600]→**[300,300]**，effects→['heroToYouJin','revealSettle']
+  6. 新增 `belts.autoOn` {trigger:'firstSale', delay:3}
+  7. 新增 `thief.route`：W0 [34.5,11.5]、W1 [29.6,5.4]、S [28.2,2.8]、target counter、lostAt den
+  8. 新增 `thief.pace`：biteInterval 0.5、maxCarry 3、firstSniff 1.0、speedIn 7.0、speedCarry 5.0、speedFlee 9.0、shooRadius 4.0、dropBackFly 0.35
+  9. 新增 `thief.waves`：首波 {首卖后 6s、英雄离 g2 ≥8、桌上 ≥4 份、兜底 20s}、gap 12、桌上 <12 份 1 只 / ≥12 份 2 只、stagger 0.8、maxConcurrent 2、桌上 <2 份跳过、warnLead 1.5、结算即停、edgeHint 下边缘 inset 48
+- **不动项**：stations（全部设施坐标、zones、grillSlots）、camera、hero、bear、combat、payStep 5、speed_fly_coin/max_num、proc 基线、queue（含 sellNeedsHeroInZone）、belts 几何、youjin、settle、carry 叠肉 4×12、d1/d5 继续不出现、d2/d3/d4、cash.max_coin、customer、currency。唯一沾到流程的是 #6 传送带提前，理由见上；不批 #6 的话方向 1 不成立。
+- **一版一变量**：偷肉压力 + 分钱取舍（#6 是它的前提）。**淘汰线**：浩洋实拖 ≥1 整局后能不能一句话说出和原版的不同，说不出就停掉方向 1。
+- **与 Inc-B 分叉**：Inc-B 是店外商路截车、一单一次、货箱 + 红字 ±$30、打倒劫匪、护卫/车队各 $100 并排放在钱堆旁；K2B 是店内售卖桌、常驻持续小偷、肉层 + 空盘 + 狼嘴上的肉、无金额字、靠近吓跑不战斗、篝火（前店）/提速（后厨）各 $150 一前一后。
+- **理论清单**：用 1/2/3/4/5/8/12/13/14/16/18/19；必过项 7/15/17 已过；6/9 部分用（人群画像待 UA 补，试玩没有回访）；10/11 不适用（单局试玩不测留存；放置/prestige 归 Inc-A）。
+- **布局图**：交公司 PC Codex（gpt-6-astra ultra），目录 `C:\Users\Administrator\playable_k2\k2b_v0_2_layout`，16:27 启动，满载每 600s 重试。三张图：①全局 ②偷肉节拍 4 格 ③分钱取舍 4 格。到图后拉回 `/workspace/playable/wos1/k2b_v0_2/`。
+- **下一步**：Jarvis 发卡请浩洋看布局、批 9 组键 → Web 基于 K2B v0.1.4 出 `K2_003P01_K2B_v0.2.html`（不覆盖旧包）→ bot 两条线各跑 5 局量净收入差 → 创意静音 → 浩洋实拖。
