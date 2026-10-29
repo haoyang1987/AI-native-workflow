@@ -26,7 +26,7 @@
 | G2 breakdown/notes O/I/H | A 已写；B 摘要已写 |
 | G3 shot_list + 布局示意图 | A/B PNG 已出 |
 | G4 scene_contract | A/B 已写 |
-| G5 greybox plate | **改用 r9 母版重跑**（浩洋 00:33）；旧 r8 plate 留对照；A/B 排队 |
+| G5 greybox plate | **改用 r9 母版重跑**（浩洋 00:33）；主对照=参考直搭灰模 vs r9 母版；旧 r8 plate 不作主对照；A/B 排队 |
 
 ## 能否 1:1
 待 A/B plate + CMP 出后定稿。预期：**拓扑/时序/机位可达结构级 1:1 意图**；角色皮/UI/特效不做像素级死拷（soft-poly 灰模门禁）。
