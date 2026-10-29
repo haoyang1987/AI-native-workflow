@@ -1,0 +1,51 @@
+{
+  "project_id": "KOA_18149U01_splice_pilot",
+  "gate": "G5_in_progress",
+  "scope": {
+    "A": "0-10s",
+    "B": "12-24s_local12s",
+    "splice": "A@10s->B"
+  },
+  "greybox_A": {
+    "path": "greybox/plate_main.mp4",
+    "sha256": "2D0939DCF85262C80756DF4BC9869B230A6FAA03DA1A05AB25ED00BAC165EC88",
+    "bytes": 2897418,
+    "duration_sec": 10,
+    "resolution": "1920x1080"
+  },
+  "greybox_B": {
+    "status": "rendering"
+  },
+  "mute_readable_A": true,
+  "causal_A": {
+    "hook_sec": 2,
+    "operation_sec": 6,
+    "result_sec": 10,
+    "pass": true
+  },
+  "one_to_one_A": {
+    "verdict": "structural_approx_NOT_pixel_1to1",
+    "match": [
+      "isometric_follow",
+      "outdoor_to_indoor_path",
+      "loot_interact_proxy",
+      "chain_door_splice_anchor",
+      "soft_poly_greyscale"
+    ],
+    "gap": [
+      "room_topology_simplified_vs_ref_L_corridor",
+      "enemy_count_proxy",
+      "no_fog_VFX",
+      "no_UI_icons",
+      "prop_detail"
+    ]
+  },
+  "tunable": {
+    "pacing_keyframes": true,
+    "camera_ortho_path": true,
+    "module_swap": true,
+    "same_capsule_hero": true
+  },
+  "seedance": false,
+  "updated_at": "2026-10-30T00:28:00+08:00"
+}

@@ -3,7 +3,7 @@
 > 由 `/workspace/tasks/_sync_github.sh` 自动生成。规则：只收文本（md/json/txt/html/py/js/csv 等）；单个文件超过 1MB、或图片/视频/二进制，一律不进仓库，只在此登记。原文件留在 Grok box 上。
 > 任务卡里引用的 `/workspace/playable`、`/workspace/k2`、`/workspace/neo` 等路径下的文件也都不在本仓库，引用原样保留。
 
-共 622 个。
+共 623 个。
 
 | box 路径 | 大小（字节） | sha256 前 12 位 | 原因 |
 |---|---|---|---|
@@ -604,6 +604,7 @@
 | `/workspace/tasks/KOA_18149U01/greybox/plate_main.mp4` | 2,897,418 | `2d0939dcf852` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/logs/blender_A_stdout.log` | 1,139 | `1bd1a533438b` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/logs/blender_greybox.log` | 137 | `7fa87c941c4c` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/logs/blender_greybox_Bcheck.log` | 137 | `1f5a67afba1e` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/logs/keyframes_ffmpeg.log` | 3,700 | `99438833201b` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/logs/kf10_ffmpeg.log` | 3,623 | `a9870e1527d3` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/logs/kf_b.log` | 4,083 | `104d6199014c` | 图片/视频/二进制或非白名单类型 |

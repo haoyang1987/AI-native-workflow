@@ -1,0 +1,55 @@
+---
+pid: 167504
+cwd: "C:\\Users\\Administrator"
+command: "powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Users\\Administrator\\koa_18149u01\\logs\\pc_progress_B.ps1"
+title: "Check B render progress"
+status: succeeded
+started_at: 2026-10-29T16:08:56.772Z
+running_for_ms: 54261    
+---
+stdout_bytes=5009
+--- stdout tail ---
+01:10.890  render           | Saved: 'C:\Users\Administrator\koa_18149u01\greybox_b\frames\frame_0018.png'
+01:11.172  render           | Saved: 'C:\Users\Administrator\koa_18149u01\greybox_b\frames\frame_0019.png'
+01:11.437  render           | Saved: 'C:\Users\Administrator\koa_18149u01\greybox_b\frames\frame_0020.png'
+01:11.687  render           | Saved: 'C:\Users\Administrator\koa_18149u01\greybox_b\frames\frame_0021.png'
+01:11.937  render           | Saved: 'C:\Users\Administrator\koa_18149u01\greybox_b\frames\frame_0022.png'
+01:12.172  render           | Saved: 'C:\Users\Administrator\koa_18149u01\greybox_b\frames\frame_0023.png'
+01:12.875  render           | Saved: 'C:\Users\Administrator\koa_18149u01\greybox_b\frames\frame_0024.png'
+01:13.969  render           | Saved: 'C:\Users\Administrator\koa_18149u01\greybox_b\frames\frame_0025.png'
+01:20.328  render           | Saved: 'C:\Users\Administrator\koa_18149u01\greybox_b\frames\frame_0026.png'
+01:27.031  render           | Saved: 'C:\Users\Administrator\koa_18149u01\greybox_b\frames\frame_0027.png'
+01:32.234  render           | Saved: 'C:\Users\Administrator\koa_18149u01\greybox_b\frames\frame_0028.png'
+01:39.015  render           | Saved: 'C:\Users\Administrator\koa_18149u01\greybox_b\frames\frame_0029.png'
+01:46.969  render           | Saved: 'C:\Users\Administrator\koa_18149u01\greybox_b\frames\frame_0030.png'
+01:52.187  render           | Saved: 'C:\Users\Administrator\koa_18149u01\greybox_b\frames\frame_0031.png'
+01:57.219  render           | Saved: 'C:\Users\Administrator\koa_18149u01\greybox_b\frames\frame_0032.png'
+02:03.515  render           | Saved: 'C:\Users\Administrator\koa_18149u01\greybox_b\frames\frame_0033.png'
+02:07.047  render           | Saved: 'C:\Users\Administrator\koa_18149u01\greybox_b\frames\frame_0034.png'
+02:08.390  render           | Saved: 'C:\Users\Administrator\koa_18149u01\greybox_b\frames\frame_0035.png'
+02:08.859  render           | Saved: 'C:\Users\Administrator\koa_18149u01\greybox_b\frames\frame_0036.png'
+02:09.844  render           | Saved: 'C:\Users\Administrator\koa_18149u01\greybox_b\frames\frame_0037.png'
+02:10.265  render           | Saved: 'C:\Users\Administrator\koa_18149u01\greybox_b\frames\frame_0038.png'
+02:10.734  render           | Saved: 'C:\Users\Administrator\koa_18149u01\greybox_b\frames\frame_0039.png'
+02:11.265  render           | Saved: 'C:\Users\Administrator\koa_18149u01\greybox_b\frames\frame_0040.png'
+02:15.156  render           | Saved: 'C:\Users\Administrator\koa_18149u01\greybox_b\frames\frame_0041.png'
+02:52.890  render           | Saved: 'C:\Users\Administrator\koa_18149u01\greybox_b\frames\frame_0042.png'
+--- greybox log ---
+start
+mode=B root=C:\Users\Administrator\koa_18149u01
+saved C:\Users\Administrator\koa_18149u01\scene\greybox_B.blend
+render B start
+--- frames ---
+frame_png_count=42
+blender pid=163148
+START_A 2026/10/29 周四 23:50:42.47 
+EXIT_A 0 2026/10/29 周四 23:51:08.66 
+START_A 2026/10/29 周四 23:53:43.62 
+EXIT_A 0 2026/10/30 周五  0:06:07.04 
+START_B 2026/10/30 周五  0:06:31.08 
+
+---
+exit_code: 0
+elapsed_ms: 54201
+ended_at: 2026-10-29T16:09:50.973Z
+---
