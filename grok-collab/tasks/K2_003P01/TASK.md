@@ -323,3 +323,7 @@
 - 批准：规格 /workspace/playable/wos1/k2b_v0_2/K2_003P01_K2B_v0.2_rules_spec.html（b5fe07e9…）9 组键（基线 CONFIG 3a94b0be…）；布局点位以 _layout_global.png aaff4bc8… 为准。
 - 下一步：产品用 Codex 6.1 sol max 小修 _beat_choice.png（后厨提速贴位置按 global 图）→ 交 Web 走 Codex astra ultra 改 K2_003P01_K2B_v0.2.html（含 bot 实测损失量和到 CTA 的时长）→ 创意静音 → 浩洋实拖。改包不等第三张图修完也可先开（点位以 global 图为准）。
 - 淘汰线：实拖后说不出与原版差异即停。
+
+### 2026-10-29 21:37 K2B v0.2 创意静音不过 → Web 修（不动数值）
+- ①结算未接「累计 $300→d2」，bot 只触发 d3/d4，CTA 拖到约 500s → 按规格补逻辑；补完仍远大于约 150s，Web 把数据报给 Jarvis 和产品（改数值须浩洋批）。②income30s 量法修正。③–⑤显示层：叼肉、篝火护店看不出；u_guard 价格被肉堆挡。
+- 修完创意看 6 图 + 新 bot 表，过了才发卡浩洋实拖。

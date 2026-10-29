@@ -3,7 +3,7 @@
 > 由 `/workspace/tasks/_sync_github.sh` 自动生成。规则：只收文本（md/json/txt/html/py/js/csv 等）；单个文件超过 1MB、或图片/视频/二进制，一律不进仓库，只在此登记。原文件留在 Grok box 上。
 > 任务卡里引用的 `/workspace/playable`、`/workspace/k2`、`/workspace/neo` 等路径下的文件也都不在本仓库，引用原样保留。
 
-共 296 个。
+共 306 个。
 
 | box 路径 | 大小（字节） | sha256 前 12 位 | 原因 |
 |---|---|---|---|
@@ -272,26 +272,36 @@
 | `/workspace/tasks/K2_SCN01/v3e_build_staging/input/K2_SCN01_assembled_v2_3.blend` | 568,459 | `17a4ef1e3822` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3e_build_staging/input/K2_SCN01_modules_v2_3.blend` | 454,871 | `c5e4a1e0184a` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3e_build_staging/input/LAYOUT_street_v3e.png` | 268,356 | `97026150efcb` | 图片/视频/二进制或非白名单类型 |
-| `/workspace/tasks/K2_SCN01/v3e_r9_plan/CMP_r8_vs_r9plan.png` | 3,572,187 | `e8286b02b100` | 图片/视频/二进制或非白名单类型 |
-| `/workspace/tasks/K2_SCN01/v3e_r9_plan/SHA256SUMS` | 936 | `3039c744f04b` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_r9_plan/CMP_r8_vs_r9plan.png` | 3,407,801 | `f40f5af8e10a` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_r9_plan/SHA256SUMS` | 1,212 | `f3e2a1f3a86c` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3e_r9_plan/_pc/bottom.png` | 486,374 | `52b8f1dbb2d5` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3e_r9_plan/_pc/cmp_fix_wip.png` | 3,281,707 | `28b356367591` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3e_r9_plan/_pc/draft_CMP.png` | 3,293,371 | `0c6abc3589ca` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3e_r9_plan/_pc/draft_thumb.png` | 1,058,787 | `309387c324dd` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_r9_plan/_pc/m1600.png` | 1,052,397 | `da13c7bd28a4` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_r9_plan/_pc/m_right.png` | 447,867 | `14f9452b12e4` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_r9_plan/_pc/n1600.png` | 1,028,353 | `91e1bf76b1e8` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_r9_plan/_pc/nbl.png` | 769,890 | `ba851be8232e` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3e_r9_plan/_pc/right.png` | 715,751 | `d7523154770e` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3e_r9_plan/_pc/run_codex_r9_fix1.cmd` | 1,313 | `3ec33524f7eb` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_r9_plan/_pc/run_codex_r9_fix2.cmd` | 1,313 | `a8448cb71c89` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3e_r9_plan/_pc/run_codex_r9_plan.cmd` | 1,477 | `b45aa1f92411` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3e_r9_plan/_pc/run_codex_r9_resume.cmd` | 1,313 | `50f7ee9c783e` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3e_r9_plan/_pc/top.png` | 680,268 | `6e1faac1eaa9` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3e_r9_plan/_pc/wip_b.png` | 338,750 | `5ac07503a2cc` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3e_r9_plan/_pc/wip_r.png` | 1,368,162 | `4903947668ee` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3e_r9_plan/_pc/wip_s.png` | 1,220,093 | `2b3b049e14d4` | 图片/视频/二进制或非白名单类型 |
-| `/workspace/tasks/K2_SCN01/v3e_r9_plan/ref5_crops/ref5_crop_characters.png` | 86,696 | `5939240ad8fe` | 图片/视频/二进制或非白名单类型 |
-| `/workspace/tasks/K2_SCN01/v3e_r9_plan/ref5_crops/ref5_crop_house.png` | 84,196 | `86adf87a09bb` | 图片/视频/二进制或非白名单类型 |
-| `/workspace/tasks/K2_SCN01/v3e_r9_plan/ref5_crops/ref5_crop_lamps.png` | 33,591 | `ba8f4c3390a4` | 图片/视频/二进制或非白名单类型 |
-| `/workspace/tasks/K2_SCN01/v3e_r9_plan/ref5_crops/ref5_crop_park.png` | 105,280 | `ae19b6be9a9e` | 图片/视频/二进制或非白名单类型 |
-| `/workspace/tasks/K2_SCN01/v3e_r9_plan/ref5_crops/ref5_crop_umbrellas.png` | 84,977 | `3fa7546d7512` | 图片/视频/二进制或非白名单类型 |
-| `/workspace/tasks/K2_SCN01/v3e_r9_plan/ref5_crops/ref5_crop_vehicles.png` | 70,266 | `6a1f2434f5fc` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_r9_plan/_pc/new/CMP_r8_vs_r9plan.png` | 3,402,909 | `35d1aeab9c53` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_r9_plan/_pc/new/SHA256SUMS` | 1,212 | `944a42e1314f` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_r9_plan/_pc/new2/CMP_r8_vs_r9plan.png` | 3,407,801 | `f40f5af8e10a` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_r9_plan/logs/CMP_r9plan_1600w.png` | 1,119,971 | `ac3e1cb0ea21` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_r9_plan/logs/CMP_r9plan_1800w.png` | 1,369,788 | `2b6a4442c427` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_r9_plan/ref5_crops/ref5_crop_characters.png` | 96,021 | `d66ed0195d63` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_r9_plan/ref5_crops/ref5_crop_house.png` | 106,723 | `0b3c46ab3e3f` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_r9_plan/ref5_crops/ref5_crop_lamps.png` | 78,441 | `b0a954f3e61f` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_r9_plan/ref5_crops/ref5_crop_park.png` | 114,543 | `ae7b20cec606` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_r9_plan/ref5_crops/ref5_crop_umbrellas.png` | 90,574 | `ea4f59aa51ad` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_SCN01/v3e_r9_plan/ref5_crops/ref5_crop_vehicles.png` | 114,277 | `3e52bcd36ccd` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3e_street_plan/FLOW_v3e.png` | 238,132 | `0f2b587c54e1` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3e_street_plan/FLOW_v3e_r0.png` | 249,850 | `e63991aeb4c0` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/v3e_street_plan/FLOW_v3e_r0b.png` | 223,604 | `1fca0115fbf1` | 图片/视频/二进制或非白名单类型 |
