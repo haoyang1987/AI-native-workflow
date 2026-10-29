@@ -308,5 +308,11 @@
 - **一版一变量**：偷肉压力 + 分钱取舍（#6 是它的前提）。**淘汰线**：浩洋实拖 ≥1 整局后能不能一句话说出和原版的不同，说不出就停掉方向 1。
 - **与 Inc-B 分叉**：Inc-B 是店外商路截车、一单一次、货箱 + 红字 ±$30、打倒劫匪、护卫/车队各 $100 并排放在钱堆旁；K2B 是店内售卖桌、常驻持续小偷、肉层 + 空盘 + 狼嘴上的肉、无金额字、靠近吓跑不战斗、篝火（前店）/提速（后厨）各 $150 一前一后。
 - **理论清单**：用 1/2/3/4/5/8/12/13/14/16/18/19；必过项 7/15/17 已过；6/9 部分用（人群画像待 UA 补，试玩没有回访）；10/11 不适用（单局试玩不测留存；放置/prestige 归 Inc-A）。
-- **布局图**：交公司 PC Codex（gpt-6-astra ultra），目录 `C:\Users\Administrator\playable_k2\k2b_v0_2_layout`，16:27 启动，满载每 600s 重试。三张图：①全局 ②偷肉节拍 4 格 ③分钱取舍 4 格。到图后拉回 `/workspace/playable/wos1/k2b_v0_2/`。
+- **布局图**（2026-10-29 18:23 PC Codex gpt-6-astra ultra r10 EXIT PASS；r1–r9 满载，每 600s 重试；PC 目录 `C:\Users\Administrator\playable_k2\k2b_v0_2_layout\out\`），已拉回 `/workspace/playable/wos1/k2b_v0_2/`，三张都是 720×1280，SHA 与 PC GATE 一致：
+  - ① `K2_003P01_K2B_v0.2_layout_global.png` `aaff4bc87bd648d4ff9e36b999a4e3cb9b17378563d3bb5d568384d6511ee250`
+  - ② `K2_003P01_K2B_v0.2_beat_steal.png` `a7641ad9c04d506e5022e4a09da5cdbea1978e47b6b3b219136a4ed26aae6be2`
+  - ③ `K2_003P01_K2B_v0.2_beat_choice.png` `22cd6ba469fc1da85f0a06129da52a33224d373f5e26b11b2e89fd0fea82f13c`
+  - 附件：`REPORT_k2b_v0_2_layout.md`、`layout_manifest.json`。投影：①② 用真实包 THREE project；③ 的底图是首收截图，标注套的是 g2 镜头的投影，点位只作示意。
+  - 产品复核：偷肉可读 ✓；守/做对比 ✓；与 Inc-B 不同 ✓（无车、货箱、金额字、血条）。✗ ③ (1) 的「后厨提速」被画在前店篝火贴正下方，没画在后厨 (16.8,2.8)；③ 底图没压暗 v0.1.4 的三张升级贴；② (3) 标签压住了狼和英雄。处理：点位以 ① 为准，③ 只看节拍；浩洋要求点位准确的话再开小修。
+- **规格 SHA**（引图后）：`b5fe07e9cb0c9dced64e6fbaa7fc56278949663998f311d154d9f42acd46fff5`
 - **下一步**：Jarvis 发卡请浩洋看布局、批 9 组键 → Web 基于 K2B v0.1.4 出 `K2_003P01_K2B_v0.2.html`（不覆盖旧包）→ bot 两条线各跑 5 局量净收入差 → 创意静音 → 浩洋实拖。
