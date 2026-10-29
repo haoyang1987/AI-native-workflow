@@ -21,3 +21,7 @@
 
 ## 状态
 2026-10-29 23:32 已派素材制作。
+
+## 2026-10-29 23:33
+- PC 已下载：C:\\Users\\Public\\K2_ref_videos\\KOA_18149U01.mp4（7790592B）
+- box 副本：/workspace/tasks/KOA_18149U01/KOA_18149U01.mp4
