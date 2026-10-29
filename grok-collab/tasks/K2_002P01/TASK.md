@@ -257,3 +257,10 @@
 「升级的地贴、建筑和角色的比例有问题，角色太大了，也没有动作」
 - Jarvis：v3.6.8.2 不定稿，开 **v3.6.9** 两类改动：①地贴/建筑/角色比例重定（角色缩小为主）；②角色上 UE 正式动作（网格+动作已入库）。
 - 顺序：产品出比例方案 + Codex 出前后对照图 → 发卡浩洋批数值 → Web 一次改包（动作可先备）→ 创意静音 → 浩洋实拖。布局坐标、波次、waveHpMul、fixedCam 不动。
+
+### 2026-10-29 产品｜v3.6.9 比例方案
+- 规格：`/workspace/playable/k2_v3_6_9/K2_002P01_v3.6.9_scale_spec.html` SHA `b676a01c…`（像素换算表 `analysis/scale_calc_v369.json` 8eb42e5b…）。现状：英雄约 110px 高，是兵营/炮塔（123）的 0.89 倍；地贴 64 宽，只有兵营宽的 0.48 倍。
+- 主推 A【假设】：英雄 ×0.60（VIS_SCALE.hero 1.56→0.936，屏幕约 57×65）；小兵 ×0.65（4.86→3.16，61×40）；普通骷髅不变（24×34～35×50）；重甲 ×0.75（2→1.5）；Boss ×0.70（2→1.4，W3 303×165→212×116）；建筑 ×1.10（BLD_VIS 1.6→1.76，兵营 145×135）；地贴显示边长 64→76（76×58，HQ 56→66.5）。改完英雄约为建筑高的 0.49 倍。备选 B：角色 ×0.75 / 重甲 ×0.85 / Boss ×0.8，建筑不变，地贴 72。
+- 【需浩洋批】新增 CONFIG 纯显示块 `vis.{hero, minion, enemy.grunt/heavy/boss, building, padSize}`（CONFIG SHA 会变）。拆键：pads.size=64 仍作投币判定；enemies.size/waveSizeMul 仍管停墙线/溅射；VIS_X2 只留给 BLD_K。
+- 不动：坐标、wall.y=710、fixedCam.y=478、波次、waveHpMul、enemies 数值、pads.size/pickupR/deposit、射程/radiusByLevel、费用、bot、地贴样式口径（创意规格③）。「没有动作」由创意规格② + UE 网格线负责。
+- 对照图：PC Codex `k2_v3_6_9_scale_probe`（gpt-6-astra/ultra）11:02 起跑，r1–r5 满载，每 600s 重试；r6 12:15 在跑；探针包已构建，截至 12:27 还没出图。看进度：runner.log 最后一行。出图后拉回 `/workspace/playable/k2_v3_6_9/cmp/`。
