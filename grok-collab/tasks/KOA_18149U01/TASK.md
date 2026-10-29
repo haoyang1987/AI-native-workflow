@@ -9,7 +9,7 @@
 - 本地目标：C:\\Users\\Public\\K2_ref_videos\\KOA_18149U01.mp4
 
 ## 流程
-按 GitHub haoyang1987/AI-native-workflow → playable_ad_video_understanding_blender_seedance_workflow_v1.md：参考理解 → Blender 灰模。场景底座对齐 K2_SCN01 r9（民房墙外已批）。走 Codex astra ultra。
+按 GitHub haoyang1987/AI-native-workflow → playable_ad_video_understanding_blender_seedance_workflow_v1.md：参考理解 → Blender 灰模。场景底座用 **已冻母版** `K2_SCN01/v3e_r9_build/K2_SCN01_assembled_v3e_r9.blend`（assembled dd325ecd…；modules 17e24117…）。走 Codex astra ultra。
 
 ## 负责人
 素材制作（Codex on BJQJPC-0853）
@@ -20,7 +20,7 @@
 - 明早交浩洋
 
 ## 状态
-2026-10-29 23:32 已派素材制作。
+2026-10-30 00:33 底座改 r9 母版重跑灰模（A+B 拼接）；已派素材制作。
 
 ## 2026-10-29 23:33
 - PC 已下载：C:\\Users\\Public\\K2_ref_videos\\KOA_18149U01.mp4（7790592B）
@@ -42,3 +42,8 @@
 ## 2026-10-29 23:42 Jarvis 定后半段
 - 主推 KOA_12933A05（接 18149@≈10s → 12933@≈12–18s 室内战）。次选 14286A06（须户外底座时）。
 - 已派素材制作两条灰模还原+拼接。
+
+## 2026-10-30 00:33 浩洋：用 r9 母版试做本条
+- 原话：「用这个模板也尝试下做刚才那条K2素材，看看效果」（接 r9 冻成母版）。
+- Jarvis：底座从核对用的 r8 assembled 改为 **r9 母版** `…/v3e_r9_build/K2_SCN01_assembled_v3e_r9.blend`（SHA dd325ecd…）。范围仍是 A=18149 0–10s + B=12933≈12–36s 拼接，止于 G5，不开 Seedance。
+- 已在跑的 r8 底座 plate 可留作对照；本轮主交付以 r9 底座灰模+拼接对照为准。已派素材制作。
