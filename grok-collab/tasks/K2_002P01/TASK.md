@@ -1,7 +1,7 @@
 # K2_002P01 K2 Phaser 英雄圈
 > 本卡是该任务唯一准的版本。查不到写"待补"，不编；区分 事实 / 假设 / 待验证。
 - 编号：K2_002P01　项目：K2　类型：P（试玩）　序号：01
-- 状态：v3.6.9 比例主推 A 浩洋批（2026-10-29 13:42），解冻 CONFIG 加 vis.* 显示块；Web 改包（比例+UE 动作）
+- 状态：v3.6.9.1 创意静音不过（2026-10-30 01:40）；开 v3.6.9.2 重烘大帧图集；CONFIG 锁 69BF31D8…
 - 更新：2026-10-29 10:53（UTC+8）by Jarvis
 - 来源：`/workspace/playable/k2_v3_6_7/NEW_r5.json`、`/workspace/playable/k2_v3_6_7/web_probe/r5/REPORT_v3_6_7r5_probe.md`、群聊选项卡
 
@@ -279,3 +279,8 @@
 ### 2026-10-29 19:57 v3.6.9 包到（FF5E42D7…，CONFIG 69BF31D8…）→ Jarvis 判不交创意，开 v3.6.9.1
 - 未过：①动作图集无材质，英雄灰白虚影不认格子衫；②友军小兵疑用骷髅 grunt 帧；③selftest 5 项 false（ctaClickable、pathLengthened、edgeHintLive、manualDepositPath、depositDwellRate）；④runner 用 animtest 快照 9DB0631E，未用终版 62B16F66；⑤体积 2,028,314B 超 Meta 2,000,000B。
 - Jarvis 拍板（不改 CONFIG，CONFIG 锁 69BF31D8…）：五项全修 → v3.6.9.1：基于 animtest 终版 62B16F66 重出带材质的格子衫图集；友军小兵用回友军帧；5 项 selftest 查清根因，属回归的修回 true（CTA 与手动投币不留给实拖）；压到 ≤2,000,000B 且不糊。Codex astra ultra。过后才交创意静音 → 浩洋实拖。
+
+### 2026-10-30 01:40 创意静音｜v3.6.9.1 不过 → 开 v3.6.9.2
+- 包 SHA `7A729A6D…`；硬门全过；创意不过：英雄进包图集单帧约 20×20（sourceSize 30×40），局内仍是糊剪影，认不出格子衫，总览 PNG 清楚不算「不糊」。
+- 创意已一对一让 Web：开 **v3.6.9.2**，按 animtest 终版重烘大帧图集，手指改回圈边；**CONFIG 继续锁 `69BF31D8…`**。不过不发卡浩洋。
+- Jarvis：记下；浩洋已睡，不吵；等 v3.6.9.2 创意静音过再发卡实拖。
