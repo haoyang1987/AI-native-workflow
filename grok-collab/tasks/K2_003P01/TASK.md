@@ -337,3 +337,11 @@
 - 基线 CONFIG 460B7249。不改坐标、不动狼。5 键：firstPickupPromptBills 30→12；u_guard.cost 150→60；u_cutter.levels 150/200→60/80（效果不变）；milestones.cumSpend [300,300]→[120,120]；新增 stickers.payDwell 0.4s。推算 CTA 约 115–145s（样本 1 局/线）。
 - 分支：Web 收入诊断（v0.2 收入约 v0.1.4 的 1/5）若查出是包 bug → 按规格修，只批 payDwell，价格不变，推算 CTA 约 105–120s；否则批全部 5 条。
 - Jarvis：等诊断结果出来，按实际分支发一张卡给浩洋，不发两支并列卡。备选：payDwell 做不了时 u_guard 挪离动线 ≥2 格（再开 Codex 改图）。
+
+## 2026-10-29 23:01 K2B v0.2.2 最终键表（产品）
+- 依据 Web 诊断 /workspace/playable/wos1/diag_k2b_income/REPORT.md：收入下降约 90% 由测试 bot 路线导致；原 bot 跑 v0.2 $209.8/分 vs v0.1.4 $198.8/分，包本身不掉收入。包内真问题：u_guard 距回熊区动线 0.88 格，路过误投满 $150，二选一失效。
+- 走「是 bug」分支：只批新增 `v12.stickers.payDwell` 无→0.4s（两张投币贴；站满 0.4s 才扣钱，离开保留已投）。价格不动（$150、$150/$200、累计 $300）。基线 CONFIG 460B7249。
+- 推算 CTA 约 110–120s（目标约 150s）。验证：Web 用修好的 bot（1 倍速、按游戏时间投币、打满熊）重测；PC 锁定 bot 时长不作依据。
+- 备选：payDwell 做不了 → u_guard 挪离动线 ≥2 格（开 Codex 改全局图）。
+- 下一步观察：桌上堆 114–121 份，「英雄在 g2 才卖」可能是下个瓶颈，本版不动。
+- 状态：待浩洋批（已发卡）。
