@@ -72,3 +72,5 @@
 - 2026-10-30 18:01 浩洋定：astra「xmax」即 astra max；priority 一律不开；RUNNING.lock 加 PID+心跳，90 分钟无心跳算残留、岗位记一笔可自行接管；runner 默认新会话、档位不写死、启动前核 BRIEF/TASK；明天先在一个任务 runner 上关 memories/hooks 做对比。
 
 - 2026-10-30 22:33 浩洋定 skill 采纳（对照 superpowers/agentskills 简报）：①两阶段审查只对高风险或多文件任务；②「无新鲜证据不宣称完成」先留试点 skill；③ Grok 侧 skill 命名先不动；④只学做法不复制两仓原文代码；⑤ skills-ref/压力场景先不建。不整仓接入 Superpowers；Jarvis 先在 1–2 个高风险 skill 试点（计划模板、两阶段审查、新鲜证据 checklist）。
+
+- 2026-10-30 22:35 Jarvis 落笔试点 skill：blender-greybox-delivery、phaser-playable-release（计划模板、两阶段审查、新鲜证据门）；草案见 reports/skill_pilot_*_20261030.md；Grok 侧命名不动、不 UpdateSkill。
