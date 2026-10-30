@@ -1,0 +1,9 @@
+﻿续跑（同一会话）。上一轮在 plan_paths.draw_overlay 之后、正式渲染开始时被外部中断（Codex 进程被终止，非你的错误）。目标与约束完全不变，以 r2\logs\codex_prompt_r2.txt 为准。请：
+1) 先检查 r2\ 现有产物（scene\r2_track*.blend、qa\paths.json、qa\path_overlay_*.png、qa\r1_penetration_*.csv/json、qa\r2_collision_check_*.csv、qa\r2_collision_summary.json），确认仍有效，不要重做已通过的步骤；确认 base\*.blend SHA 未变。
+2) 补齐两点再渲：
+   a) tight（角色到障碍距离 < 胶囊半径+0.15m）必须为 0，不只是 hits=0；上轮报告剩 5 条 tight，修路径后重跑审计。
+   b) 被你归入“地面类”的 track2 室内 slab/道路物体，列出物体名、包围盒顶 z/厚度和归类理由写进 qa\ground_classification.json；角色底不得低于其顶面（floor 穿插=0）。
+   c) 核对 r2 敌人被清后是原地隐藏而不是沉地；r1 火焰动画清除写进偏差/变更说明。
+3) 渲染四段（1280×720、30fps；A 300 帧、B 360 帧），编 r2\track1\greybox_A.mp4/greybox_B.mp4/greybox_spliced.mp4 与 r2\track2\ 同名（spliced 22.000s，接缝@10.000s）。渲染较慢可分段并行但别超过 2 个 Blender 同时跑；PC 上其他进程勿动。
+4) 出 CMP_r1_vs_r2_track1.png / CMP_r1_vs_r2_track2.png、r2\STATUS_r2.md（含本会话 session id、r1 统计、r2 hits=0/tight=0 证据、偏差）、r2\SHA256SUMS.txt。
+完成后输出：产物路径+SHA、r1 统计、r2 检查结果、偏差。
