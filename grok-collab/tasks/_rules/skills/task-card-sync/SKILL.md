@@ -7,7 +7,7 @@ description: 浩洋给了新原话/拍板、或一轮交付有了结论，需要
 > 占位符：`<编号>` `<时间>`（YYYY-MM-DD HH:MM，Asia/Shanghai）`<谁>`。
 
 ## 谁做
-- Jarvis（TASK、BRIEF、规则层只由 Jarvis 写；TASK 写权限与旧 README 的出入见 `_rules/README.md`「待 Jarvis 定」）。
+- Jarvis（TASK、BRIEF、规则层只由 Jarvis 写；TASK 由 Jarvis 维护，见 `_rules/README.md` §4、§9）。
 
 ## 步骤
 ### 1. 先记 TASK（§0：新决定先写进任务卡）

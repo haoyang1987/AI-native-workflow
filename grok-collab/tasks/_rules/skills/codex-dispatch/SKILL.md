@@ -20,7 +20,7 @@ description: Grok 岗位把任何执行活（改包、Blender、出图、探针�
 ### 2. 查锁、上锁（§6.1 第 4 条）
 - 动作：看 `/workspace/tasks/<编号>/RUNNING.lock`（以及 PC 上 runner 的 wrapper PID 是否还活）。
 - 通过：无锁 → 写 `RUNNING.lock`：`<会话id>`、开始时间（Asia/Shanghai）、`<阶段>`、执行机。
-- 失败：有锁且进程活 → 不开第二份，等结果；锁在但进程已死 → 报 Jarvis 后清锁再开（建议做法，规则未写，待 Jarvis 定）。
+- 失败：有锁且进程活 → 不开第二份，等结果；锁在但进程已死 → 锁超 2 小时且无对应进程 → 记一行到 STATUS 后清锁重开（README §9-7）。
 
 ### 3. 备 BRIEF / prompt
 - 输入：Jarvis 写好的 BRIEF（固定栏目见 §6.1「分层规则文件」）。

@@ -4,7 +4,7 @@ description: Blender 灰模（场景母版、视频灰模、复刻还原）每�
 ---
 # Blender 灰模交付核对（草稿 v0，2026-10-30）
 > 规则依据：AGENTS §6.3 C4/C7/C8/C9/C12/C13/C16/C19、§6.1；K2.md「灰模口径」；GitHub 视频复刻流程 `playable_ad_video_understanding_blender_seedance_workflow_v1.md` G4/G5。
-> 任务级来源（尚未升层）：穿插=0 + 俯视动线图硬门出自 `KOA_18149U01/TASK.md`「验收」（2026-10-30 起）；镜头对照参考出自同卡 2026-10-30 15:06 浩洋原话。是否升为通用硬门待 Jarvis 定。
+> 任务级来源（尚未升层）：穿插=0 + 俯视动线图硬门出自 `KOA_18149U01/TASK.md`「验收」（2026-10-30 起）；镜头对照参考出自同卡 2026-10-30 15:06 浩洋原话。10-30 Jarvis 已升为所有灰模通用硬门（README §9-6、AGENTS §2）。
 > 归纳自：KOA_18149U01 r1–r2.2、K2_SCN01 v1–r9、K2_005A01 S2a、NEO loopunload v19a。
 > 占位符：`<参考SHA>` `<底座SHA>` `<时长s>` `<帧数>` `<fps>` `<接缝s>` `<分辨率>`，从 BRIEF 取。
 
