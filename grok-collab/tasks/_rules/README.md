@@ -72,3 +72,5 @@
 6. 升层：「灰模交付逐帧穿插=0 + 俯视动线图」升为所有灰模通用硬门（10-30 11:06 后 Jarvis 已向浩洋承诺「以后灰模交付都加」）；「交浩洋视频附 H.264」两任务在用，按 §0 升为通用。NEO A/B 轨分层暂留候选。
 7. RUNNING.lock 在但进程已死：锁 90 分钟无心跳（2026-10-30 18:01 浩洋定） → 记一行到 STATUS 后清锁重开，不必等 Jarvis。
 8. 无编号的旧线（NEO loopunload、火车单点、K2 灰盒 v7）已结束或并入后继任务，不补建卡；archive 按名称保留。
+
+8. 2026-10-30 22:33 浩洋定：不整仓接入 Superpowers/agentskills；只抽做法试点。两阶段审查仅高风险/多文件；新鲜证据 checklist 先留试点 skill；Grok skill 命名不动；不复制两仓原文；skills-ref 先不建。详见 /workspace/reports/github_skills_adoption_20261030.html。
