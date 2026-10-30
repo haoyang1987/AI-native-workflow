@@ -6,6 +6,7 @@
 - 来源：`/workspace/playable/k2_v3_6_7/NEW_r5.json`、`/workspace/playable/k2_v3_6_7/web_probe/r5/REPORT_v3_6_7r5_probe.md`、群聊选项卡
 
 ## 当前版本
+- **（2026-10-30 Jarvis 更新）当前 v3.6.9.2**：`/workspace/playable/k2_v3_6/K2_002P01_v3.6.9.2.html` 包 SHA `4d9c02524e2c60c5…`（1,907,561 B）；CONFIG 锁 `69BF31D8…`；创意静音过 09:47，待浩洋实拖。下列 v3.6.8.2 信息为上一可玩包，留作历史。
 - 版本：**v3.6.8.2**（相对 v3.6.8：修 ②手指演示 / ③端枪+后坐+枪口闪光 / ⑤局中 PLAY NOW y=1210；顺手修骷髅血条出生淡入；CONFIG 未动）
 - 正式包：`/workspace/playable/k2_v3_6/K2_002P01_v3.6.8.2.html`　包 SHA `6D82E56D…`（全长 `6D82E56D55CA2E9BA37F3FB6C1A10FB322A27570549EA6699B03D6B3C8A3C389`）　1,764,028 B　自测 **45/45 PASS**
 - CONFIG SHA `05EFC3D5…`（全长 `05EFC3D550DAC938514343AAD470BB4FAF64C242C04F1FE94B4CB15E65956952`）：`fixedCam.y=478`（底部留白≈50px）；世界坐标/波次/`waveHpMul` 相对 v3.6.7 未另解冻键；胜率与 v3.6.8 逐局一致（allSame）

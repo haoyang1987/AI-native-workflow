@@ -3,12 +3,13 @@
 > 由 `/workspace/tasks/_sync_github.sh` 自动生成。规则：只收文本（md/json/txt/html/py/js/csv 等）；单个文件超过 1MB、或图片/视频/二进制，一律不进仓库，只在此登记。原文件留在 Grok box 上。
 > 任务卡里引用的 `/workspace/playable`、`/workspace/k2`、`/workspace/neo` 等路径下的文件也都不在本仓库，引用原样保留。
 
-共 750 个。
+共 751 个。
 
 | box 路径 | 大小（字节） | sha256 前 12 位 | 原因 |
 |---|---|---|---|
 | `/workspace/tasks/INC_B_VID01/layout_v01.png` | 142,985 | `881afc050496` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/INC_B_VID01/layout_v01.svg` | 9,308 | `34101d35e7b1` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_003P01/RUNNING.lock` | 323 | `057b1101b7dc` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/ref/ref1_ASH_Studio.jpg` | 4,588,077 | `f896f8dd6c02` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/ref/ref2_jp_street_asset_sheet.jpg` | 4,570,360 | `3e360e86ae7a` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_SCN01/ref/ref3_police.png` | 4,322,855 | `a0ca65a2c47f` | 图片/视频/二进制或非白名单类型 |
