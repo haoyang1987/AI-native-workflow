@@ -1,7 +1,7 @@
 # K2_003P01 WOS1 冻熊烤肉店
 > 本卡是该任务唯一准的版本。查不到写"待补"，不编；区分 事实 / 假设 / 待验证。
 - 编号：K2_003P01　项目：K2　类型：P（试玩）　序号：01
-- 状态：K2B v0.2.1 EXIT FAIL（income30=0 + d2→settleStart）；CONFIG 锁 460B7249…；Jarvis 已派 Codex sol max 按 DIAGNOSIS 修后再启 runner；v0.2.2（payDwell）box 重测中
+- 状态：K2B v0.2.2 box 重测 10/10，包 4DD97E27… 已交创意静音（2026-10-30 10:35）；v0.2.1 硬门修仍按 DIAGNOSIS 并行；CONFIG 锁见各版
 - 更新：2026-10-30 09:45（UTC+8）by Jarvis（K2B v0.2.1 硬门不过）
 - 来源：`/workspace/playable/wos1/STATUS_v1.2*.md`、`/workspace/playable/wos1/K2_003P01_v1.2.4_expansion_spec.html`、`/workspace/playable/wos1/_v12/run6/`、`/workspace/playable/wos1/shots_K2_003P01_v1.2.5/real_play.out`。镜头 y300 等历史见 `/workspace/playable/wos1/STATUS_v1.1.7.md`、`STATUS_v1.1.8.md`。
 
@@ -355,3 +355,7 @@
 - 诊断：`/workspace/playable/wos1/_diag_k2b021/DIAGNOSIS.md`
 - Jarvis 拍板（不改 CONFIG）：Web 用 Codex **6.1 sol max** 按诊断修 income30sAfterChoice + 稳 d2→settleStart；修完再启 `start_k2b_v0_2_1.ps1`；本轮禁止偷偷重启
 - 同轮 E2 v0.2.2：ACC 过、包 `4DD97E27…`；PC bot FAIL 非硬挡；Web 正派 box 1× 重测两线各 5 局，表齐再交创意静音
+
+## 2026-10-30 10:35 Web｜K2B v0.2.2 交创意静音
+- box 1× 重测 10/10 过；包 `/workspace/playable/wos1/K2_003P01_K2B_v0.2.2.html` SHA `4DD97E27…`
+- 已一对一交创意静音；过了再报 Jarvis 发卡浩洋实拖
