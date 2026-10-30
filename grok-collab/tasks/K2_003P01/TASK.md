@@ -1,8 +1,8 @@
 # K2_003P01 WOS1 冻熊烤肉店
 > 本卡是该任务唯一准的版本。查不到写"待补"，不编；区分 事实 / 假设 / 待验证。
 - 编号：K2_003P01　项目：K2　类型：P（试玩）　序号：01
-- 状态：K2B 改走方向 1 护店（浩洋 2026-10-29 16:17 选定并批解冻 CONFIG）→ 产品出细则+布局图
-- 更新：2026-10-23 18:09（UTC+8）by Jarvis（创意过 v1.2.10）
+- 状态：K2B v0.2.1 EXIT FAIL（income30=0 + d2→settleStart）；CONFIG 锁 460B7249…；Jarvis 已派 Codex sol max 按 DIAGNOSIS 修后再启 runner；v0.2.2（payDwell）box 重测中
+- 更新：2026-10-30 09:45（UTC+8）by Jarvis（K2B v0.2.1 硬门不过）
 - 来源：`/workspace/playable/wos1/STATUS_v1.2*.md`、`/workspace/playable/wos1/K2_003P01_v1.2.4_expansion_spec.html`、`/workspace/playable/wos1/_v12/run6/`、`/workspace/playable/wos1/shots_K2_003P01_v1.2.5/real_play.out`。镜头 y300 等历史见 `/workspace/playable/wos1/STATUS_v1.1.7.md`、`STATUS_v1.1.8.md`。
 
 ## 当前版本
@@ -348,3 +348,10 @@
 
 ## 2026-10-29 23:09 浩洋批 K2B v0.2.2
 - 批：新增 v12.stickers.payDwell=0.4s；价格不动。已派 Web 走 Codex astra ultra 改包 → 创意静音。
+
+## 2026-10-30 09:45 Jarvis｜K2B v0.2.1 EXIT FAIL → 修后再跑
+- EXIT @03:10 hard_gate：`acc_new`（income30 窗口内仍 0）+ bot d2→settleStart 不齐（try1 4/5·4/5，try2 更差）
+- dist `3AF07FBB…` 913360B，CONFIG 仍锁 `460B7249…`；截图 6 张有，硬门不过 → **不交创意**
+- 诊断：`/workspace/playable/wos1/_diag_k2b021/DIAGNOSIS.md`
+- Jarvis 拍板（不改 CONFIG）：Web 用 Codex **6.1 sol max** 按诊断修 income30sAfterChoice + 稳 d2→settleStart；修完再启 `start_k2b_v0_2_1.ps1`；本轮禁止偷偷重启
+- 同轮 E2 v0.2.2：ACC 过、包 `4DD97E27…`；PC bot FAIL 非硬挡；Web 正派 box 1× 重测两线各 5 局，表齐再交创意静音
