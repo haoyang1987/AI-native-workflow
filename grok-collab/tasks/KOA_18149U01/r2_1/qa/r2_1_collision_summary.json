@@ -1,0 +1,62 @@
+{
+  "schema": "koa_r2_1_collision_summary_v1",
+  "track": "track2",
+  "segments": {
+    "A": {
+      "frames": 300,
+      "total_hits": 0,
+      "tight_frames": 0,
+      "floor_penetrations": 0,
+      "min_clearance_m": 0.5,
+      "min_clearance_actor": "KOA_HERO",
+      "min_clearance_obstacle": "WALL_STR_2M_INST_000",
+      "min_clearance_frame": 90
+    },
+    "B": {
+      "frames": 360,
+      "total_hits": 0,
+      "tight_frames": 0,
+      "floor_penetrations": 0,
+      "min_clearance_m": 0.5,
+      "min_clearance_actor": "KOA_HERO",
+      "min_clearance_obstacle": "WALL_STR_2M_INST_000",
+      "min_clearance_frame": 76
+    }
+  },
+  "total_hits": 0,
+  "tight_frames": 0,
+  "floor_penetrations": 0,
+  "displacement": {
+    "A": {
+      "cumulative_horizontal_path_m": 27.72335283728161,
+      "first_last_straight_m": 3.605551275463989,
+      "first_point_world": [
+        7.4,
+        -1.8,
+        0.1
+      ],
+      "last_point_world": [
+        11.0,
+        -1.6,
+        0.1
+      ],
+      "meets_8m": true
+    },
+    "B": {
+      "cumulative_horizontal_path_m": 13.652248812712198,
+      "first_last_straight_m": 11.779643458101777,
+      "first_point_world": [
+        11.0,
+        -1.6,
+        0.1
+      ],
+      "last_point_world": [
+        20.0,
+        6.0,
+        0.1
+      ],
+      "meets_8m": true
+    }
+  },
+  "hard_gate_pass": true
+}

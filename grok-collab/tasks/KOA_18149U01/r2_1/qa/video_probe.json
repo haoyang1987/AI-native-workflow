@@ -1,0 +1,52 @@
+{
+  "schema": "koa_r2_1_video_probe_v1",
+  "videos": {
+    "greybox_A.mp4": {
+      "path": "C:\\Users\\Administrator\\koa_18149u01\\r2_1\\track2\\greybox_A.mp4",
+      "bytes": 4430077,
+      "width": 1280,
+      "height": 720,
+      "r_frame_rate": "30/1",
+      "avg_frame_rate": "30/1",
+      "nb_frames": 300,
+      "duration_s": 10.0,
+      "pix_fmt": "yuv420p",
+      "codec_name": "h264",
+      "format_duration_s": 10.0
+    },
+    "greybox_B.mp4": {
+      "path": "C:\\Users\\Administrator\\koa_18149u01\\r2_1\\track2\\greybox_B.mp4",
+      "bytes": 4485680,
+      "width": 1280,
+      "height": 720,
+      "r_frame_rate": "30/1",
+      "avg_frame_rate": "30/1",
+      "nb_frames": 360,
+      "duration_s": 12.0,
+      "pix_fmt": "yuv420p",
+      "codec_name": "h264",
+      "format_duration_s": 12.0
+    },
+    "greybox_spliced.mp4": {
+      "path": "C:\\Users\\Administrator\\koa_18149u01\\r2_1\\track2\\greybox_spliced.mp4",
+      "bytes": 8915044,
+      "width": 1280,
+      "height": 720,
+      "r_frame_rate": "30/1",
+      "avg_frame_rate": "30/1",
+      "nb_frames": 660,
+      "duration_s": 22.0,
+      "pix_fmt": "yuv420p",
+      "codec_name": "h264",
+      "format_duration_s": 22.0
+    }
+  },
+  "expected": {
+    "A_frames": 300,
+    "B_frames": 360,
+    "spliced_frames": 660,
+    "fps": "30/1",
+    "resolution": "1280x720",
+    "spliced_duration_s": 22.0
+  }
+}

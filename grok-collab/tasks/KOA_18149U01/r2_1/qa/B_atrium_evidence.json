@@ -1,0 +1,42 @@
+{
+  "schema": "koa_r2_1_atrium_evidence_v1",
+  "segment": "B",
+  "source_frames_dir": "r2_1/track2/B_frames",
+  "frames": [
+    {
+      "frame": 30,
+      "time_s": 1.0,
+      "path": "r2_1/qa/B_atrium_evidence_f0030.png",
+      "visible_elements": [
+        "INDOOR_FLOOR_SLAB_main slab",
+        "entry/splice doorway frame",
+        "interior walls and atrium columns"
+      ],
+      "enemy_visibility": "not yet visible in the camera view before entry"
+    },
+    {
+      "frame": 150,
+      "time_s": 5.0,
+      "path": "r2_1/qa/B_atrium_evidence_f0150.png",
+      "visible_elements": [
+        "INDOOR_FLOOR_SLAB_main slab",
+        "open doorway and perimeter walls",
+        "four atrium columns",
+        "three KOA enemies in the central atrium"
+      ],
+      "enemy_visibility": "visible during indoor engagement"
+    },
+    {
+      "frame": 240,
+      "time_s": 8.0,
+      "path": "r2_1/qa/B_atrium_evidence_f0240.png",
+      "visible_elements": [
+        "INDOOR_FLOOR_SLAB_main slab",
+        "atrium columns",
+        "interior/perimeter walls",
+        "KOA_BOSS threshold proxy"
+      ],
+      "enemy_visibility": "enemies hidden after clear"
+    }
+  ]
+}\n
