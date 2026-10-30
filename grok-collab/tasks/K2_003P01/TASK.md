@@ -1,7 +1,7 @@
 # K2_003P01 WOS1 冻熊烤肉店
 > 本卡是该任务唯一准的版本。查不到写"待补"，不编；区分 事实 / 假设 / 待验证。
 - 编号：K2_003P01　项目：K2　类型：P（试玩）　序号：01
-- 状态：K2B v0.2.2 box 重测 10/10，包 4DD97E27… 已交创意静音（2026-10-30 10:35）；v0.2.1 硬门修仍按 DIAGNOSIS 并行；CONFIG 锁见各版
+- 状态：K2B v0.2.4 在做（只改显示层，加驱赶反馈；CONFIG 1C83BC65… 不动，2026-10-30 15:10 浩洋定）；v0.2.3 已实拖；v0.2.1 已收口
 - 更新：2026-10-30 09:45（UTC+8）by Jarvis（K2B v0.2.1 硬门不过）
 - 来源：`/workspace/playable/wos1/STATUS_v1.2*.md`、`/workspace/playable/wos1/K2_003P01_v1.2.4_expansion_spec.html`、`/workspace/playable/wos1/_v12/run6/`、`/workspace/playable/wos1/shots_K2_003P01_v1.2.5/real_play.out`。镜头 y300 等历史见 `/workspace/playable/wos1/STATUS_v1.1.7.md`、`STATUS_v1.1.8.md`。
 
