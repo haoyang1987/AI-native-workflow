@@ -3,7 +3,7 @@
 > 由 `/workspace/tasks/_sync_github.sh` 自动生成。规则：只收文本（md/json/txt/html/py/js/csv 等）；单个文件超过 1MB、或图片/视频/二进制，一律不进仓库，只在此登记。原文件留在 Grok box 上。
 > 任务卡里引用的 `/workspace/playable`、`/workspace/k2`、`/workspace/neo` 等路径下的文件也都不在本仓库，引用原样保留。
 
-共 725 个。
+共 729 个。
 
 | box 路径 | 大小（字节） | sha256 前 12 位 | 原因 |
 |---|---|---|---|
@@ -697,6 +697,10 @@
 | `/workspace/tasks/KOA_18149U01/r2_1/track2/greybox_A.mp4` | 4,430,077 | `bebc30976f06` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/r2_1/track2/greybox_B.mp4` | 4,485,680 | `07ad2572d0d8` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/r2_1/track2/greybox_spliced.mp4` | 8,915,044 | `54b0f02cb05b` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/r2_2/logs/codex_r2_2_try.log` | 109,860 | `b340b9d01708` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/r2_2/logs/launch_r2_2.bat` | 121 | `75082230cf02` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/r2_2/logs/run_codex_r2_2.bat` | 1,515 | `af0fc803f0e0` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/r2_2/track2/greybox_spliced.mp4` | 7,204,333 | `8827ead7ccfa` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/script/layout_schematic_A.png` | 51,886 | `a4b89fccddb7` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/script/layout_schematic_B.png` | 34,112 | `ecbf5cce0773` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/source/KOA_18149U01.mp4` | 15,277,131 | `cddf45789b64` | 图片/视频/二进制或非白名单类型 |

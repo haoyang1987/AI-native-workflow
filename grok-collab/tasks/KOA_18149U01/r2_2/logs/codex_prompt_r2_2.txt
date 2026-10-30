@@ -1,0 +1,18 @@
+﻿KOA_18149U01 r2.2 —— 只改轨② A 段；B 段原样复用 r2_1。工作根 C:\Users\Administrator\koa_18149u01。新目录 r2_2\（logs\ track2\ qa\ scene\ scripts\）；r2_1\ 与 r2\ 全部只读，不得写入。
+注意：r2_2\logs\run_codex_r2_2.bat 是启动你的 runner（我方进程），不是外部任务，不要等待它。PC 上其他进程一律不动、不结束。
+
+参考：r2_1\scene\r2_1_track2_A.blend、r2_1_track2_B.blend；r2_1\scripts\build_r2_1.py、collision_audit.py（r2 修正版：包围盒仅裁剪，min_clearance=BVHTree.find_nearest 真实距离，逻辑不得放宽）、overlay_crossing_check.py、draw_overlay_r2_1.py、render_r2.py、cmp_r2_vs_r2_1.py；r2_1\qa\paths.json、scene_edits_track2.json；r2_1\track2\greybox_B.mp4 与 B_frames\。
+
+要求：
+1) A 段改为单向突围：英雄从室内（中庭/室内房间）出发，经门洞冲到室外（可用现有 2.0m 门洞，或在另一侧墙按同样做法——隐藏墙实例+门框/门楣代理——再开一个门洞），全程无急折返（相邻路径段转角 ≤60°，不得出现反向；写出最大转角），A 首末点水平直线距离 ≥8m（硬门，不是累计路径）。敌人在室内/门口接战，节拍按 script\shot_list.csv。
+   - 接缝连贯（硬门）：读取 r2_1 B 段第 1、2 帧 KOA_HERO 世界位置与朝向（rotation_euler z / 速度方向），A 段第 300 帧英雄位置须与 B 第 1 帧一致（≤0.05m），朝向差 ≤15°，A 末 10 帧速度方向与 B 首 10 帧速度方向夹角 ≤30°；A 末端到接缝前用平滑弧线过渡，不得原地掉头。相机在接缝处也需连贯（A 末帧与 B 首帧相机位置/朝向差写进日志）。把这些数值写进 r2_2\logs\seam_check.log 和 r2_2\qa\seam_check.json。
+   - 场景：复制 r2_1\scene\r2_1_track2_A.blend → r2_2\scene\r2_2_track2_A.blend 只改副本；r9 母版 base\*.blend 不回写（前后 SHA：DD325ECD673F4404AC8D58695F8DEBDCDC03703E4FC4253FE68CECA817DFD13B / 17E241179EF0CD9B2159E9E69E403F71504FA2DCD8AA0C8245082CE009A5D399，写 qa\base_sha_before/after.json）。不碰 C:\Users\Administrator\k2_scn01\v3e_r9_build、v3e_build、D:\K2_AssetLib\_src、_UE原始、D:\k2_unpack。
+   - 路径：A*+膨胀 clearance=r+0.15m，经门洞中线；敌人在可走区。
+2) 隐藏隔墙与中庭不空：
+   - 对 r2_2 A blend 与 r2_1 B blend（只读）各自列出所有 hide_render=True 的墙/路缘/隔墙对象：名称、世界 bbox、原因（门洞/中庭视线），写 r2_2\qa\hidden_objects_track2.json（键 A、B）。
+   - 中庭不空场证据：A 段抽 2 帧（室内接战时）+ B 段（来自 r2_1 B_frames 只读，复制到 r2_2\qa）抽 3 帧，存 r2_2\qa\atrium_check_A_f####.png、atrium_check_B_f####.png；对每帧用相机视锥/射线统计可见的柱/墙/家具/掩体对象（名称与数量），写 r2_2\qa\atrium_check.json。若中庭仅剩地面、看不到任何柱/墙/家具/掩体，则在副本里恢复或添加掩体代理（不得引入碰撞），并重新审计。
+3) 硬门（任一不满足不得渲染）：A、B 两段都用 collision_audit.py 逐帧审计（B 用 r2_1 B blend 只读重审即可），hits=0、tight=0、floor=0，min_clearance 报真实最近面距离并给 actor→obstacle 与帧号 → r2_2\qa\r2_2_collision_check_track2.csv、r2_2_collision_summary.json。overlay_crossing_check：solid_obstacle_crossings=0 → r2_2\qa\overlay_crossing_check.json。俯视图 r2_2\qa\path_overlay_track2_A.png、path_overlay_track2_B.png（地面浅色底、只审计障碍画橙框、门洞绿色、标出接缝点与朝向箭头）。位移写 r2_2\logs\hero_displacement.log：每段首末直线距离、累计路径、最大转角。
+4) 渲染：Blender 一律 "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" --background --factory-startup --python ... > r2_2\logs\xxx.log 2>&1，同时最多 2 个 Blender。只渲 A：1280×720、30fps、300 帧 PNG → ffmpeg libx264 yuv420p crf18 → r2_2\track2\greybox_A.mp4。B 直接复制 r2_1\track2\greybox_B.mp4 → r2_2\track2\greybox_B.mp4（SHA 必须相同）。concat → r2_2\track2\greybox_spliced.mp4：22.000s、660 帧、1280×720、30fps、接缝 10.000s；ffprobe 写 r2_2\qa\video_probe.json。另出接缝对照图 r2_2\qa\seam_A0300_B0001.png（A 第 300 帧与 B 第 1 帧并排）。
+5) CMP：r2_2\qa\CMP_r2_1_vs_r2_2_track2.png（r2_1 vs r2_2 轨② A 段同时间点多帧 + 两版 A 俯视动线）。
+6) 不写 STATUS（由执行代理写）。改写一个纯 ASCII/英文的事实文件 r2_2\qa\status_facts_r2_2.json：session id、所有硬门数值、A/B 首末直线与累计路径与最大转角、接缝数值、隐藏对象名单、中庭帧路径与可见对象、视频探针、base SHA 前后、所有偏差（英文）。再写 r2_2\SHA256SUMS.txt："SHA256  r2_2/相对路径  bytes"，排除 *_frames\*.png、logs\、__pycache__、*.blend1。删除你自己产生的临时文件。止于 G5，不开 Seedance。
+完成后输出（英文即可）：spliced SHA、A 首末直线/累计路径/最大转角、hits/tight/floor、最小余量、接缝数值、隐藏名单、中庭帧路径、偏差。
