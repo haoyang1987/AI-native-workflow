@@ -68,3 +68,5 @@
 | K2.md | 3942 | 2884 |
 | NEO.md | 16365 | 1506 |
 - AGENTS.md 超「≤约 12KB」：重排前已 13544B；条文不删不改，只能靠归档被取代条与去重压缩，新增的 Codex 节指针与条号又加了字节。要进预算需 Jarvis 定（例：把 §5 沟通拆成 Grok 侧单独文件，或放宽预算）。
+
+- 2026-10-30 18:01 浩洋定：astra「xmax」即 astra max；priority 一律不开；RUNNING.lock 加 PID+心跳，90 分钟无心跳算残留、岗位记一笔可自行接管；runner 默认新会话、档位不写死、启动前核 BRIEF/TASK；明天先在一个任务 runner 上关 memories/hooks 做对比。
