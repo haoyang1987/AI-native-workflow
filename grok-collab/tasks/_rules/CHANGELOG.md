@@ -74,3 +74,4 @@
 - 2026-10-30 22:33 浩洋定 skill 采纳（对照 superpowers/agentskills 简报）：①两阶段审查只对高风险或多文件任务；②「无新鲜证据不宣称完成」先留试点 skill；③ Grok 侧 skill 命名先不动；④只学做法不复制两仓原文代码；⑤ skills-ref/压力场景先不建。不整仓接入 Superpowers；Jarvis 先在 1–2 个高风险 skill 试点（计划模板、两阶段审查、新鲜证据 checklist）。
 
 - 2026-10-30 22:35 Jarvis 落笔试点 skill：blender-greybox-delivery、phaser-playable-release（计划模板、两阶段审查、新鲜证据门）；草案见 reports/skill_pilot_*_20261030.md；Grok 侧命名不动、不 UpdateSkill。
+- 2026-10-30 22:40 Jarvis 落笔试点 skill：codex-dispatch（浩洋指定与 greybox 并列；草案 reports/skill_pilot_codex-dispatch_20261030.md）。
