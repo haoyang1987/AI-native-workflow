@@ -1,0 +1,130 @@
+{
+  "schema": "koa_r2_3_seam_check_v2",
+  "track1_screen": {
+    "gate_type": "screen_space",
+    "A_f300": {
+      "hero_location": [
+        10.0,
+        1.399999976158142,
+        0.0
+      ],
+      "hero_center_xy": [
+        0.5000012964010239,
+        0.5001078695058823
+      ],
+      "hero_height_frac": 0.01994648575782776,
+      "hero_rot_z_rad": 0.0,
+      "camera_name": "R23_TRACK1_A_CAM_sh05",
+      "camera_location": [
+        62.48287582397461,
+        113.94989776611328,
+        149.02000427246094
+      ]
+    },
+    "B_f001": {
+      "hero_location": [
+        -4.0,
+        -1.0,
+        0.0
+      ],
+      "hero_center_xy": [
+        0.5000001639127731,
+        0.5001081824302673
+      ],
+      "hero_height_frac": 0.019999980926513672,
+      "hero_rot_z_rad": 0.0,
+      "camera_name": "R23_TRACK1_B_CAM_sh01",
+      "camera_location": [
+        75.47059631347656,
+        78.47059631347656,
+        125.84196472167969
+      ]
+    },
+    "center_offset_norm": 1.1749260865343486e-06,
+    "center_abs_dx_norm": 1.1324882507324219e-06,
+    "center_abs_dy_norm": 3.129243850708008e-07,
+    "height_ratio_B_over_A": 1.0026819345189626,
+    "facing_angle_diff_deg": 0.0,
+    "camera_screen_motion_reversed": false,
+    "camera_screen_motion_angle_deg": 72.98429468498608,
+    "thresholds": {
+      "center_offset_norm_le": 0.05,
+      "height_ratio_range": [
+        0.8,
+        1.25
+      ],
+      "facing_angle_diff_deg_le": 30.0,
+      "screen_motion_reversed": false
+    },
+    "gates": {
+      "center_offset_pass": true,
+      "height_ratio_pass": true,
+      "facing_pass": true,
+      "screen_motion_not_reversed_pass": true
+    },
+    "pass": true
+  },
+  "track2_world": {
+    "gate_type": "world_space",
+    "A_f300": {
+      "hero_location": [
+        11.0,
+        -1.600000023841858,
+        0.10000000149011612
+      ],
+      "hero_center_xy": [
+        0.5000002235174179,
+        0.5003213733434677
+      ],
+      "hero_height_frac": 0.04800000786781311,
+      "hero_rot_z_rad": 0.0,
+      "camera_name": "R23_TRACK2_A_CAM_sh05",
+      "camera_location": [
+        48.366859436035156,
+        35.76686096191406,
+        64.09988403320312
+      ]
+    },
+    "B_f001": {
+      "hero_location": [
+        11.0,
+        -1.600000023841858,
+        0.10000000149011612
+      ],
+      "hero_center_xy": [
+        0.5000012516975403,
+        0.5000907927751541
+      ],
+      "hero_height_frac": 0.017595738172531128,
+      "hero_rot_z_rad": 0.0,
+      "camera_name": "R23_TRACK2_B_CAM_sh01",
+      "camera_location": [
+        63.77492141723633,
+        111.57617950439453,
+        139.8109588623047
+      ]
+    },
+    "hero_position_delta_m": 0.0,
+    "hero_rotation_delta_deg": 0.0,
+    "velocity_direction_angle_deg": 22.619953057318128,
+    "velocity_A_xy": [
+      0.10000038146972656,
+      0.24000000953674316
+    ],
+    "velocity_B_xy": [
+      0.0,
+      0.531818151473999
+    ],
+    "thresholds": {
+      "hero_position_delta_m_le": 0.05,
+      "hero_rotation_delta_deg_le": 15.0,
+      "velocity_direction_angle_deg_le": 30.0
+    },
+    "gates": {
+      "hero_position_pass": true,
+      "hero_rotation_pass": true,
+      "velocity_direction_pass": true
+    },
+    "pass": true
+  }
+}
