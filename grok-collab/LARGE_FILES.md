@@ -3,7 +3,7 @@
 > 由 `/workspace/tasks/_sync_github.sh` 自动生成。规则：只收文本（md/json/txt/html/py/js/csv 等）；单个文件超过 1MB、或图片/视频/二进制，一律不进仓库，只在此登记。原文件留在 Grok box 上。
 > 任务卡里引用的 `/workspace/playable`、`/workspace/k2`、`/workspace/neo` 等路径下的文件也都不在本仓库，引用原样保留。
 
-共 744 个。
+共 748 个。
 
 | box 路径 | 大小（字节） | sha256 前 12 位 | 原因 |
 |---|---|---|---|
@@ -700,7 +700,9 @@
 | `/workspace/tasks/KOA_18149U01/r2_2/logs/codex_r2_2_try.log` | 109,860 | `b340b9d01708` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/r2_2/logs/hero_displacement.log` | 262 | `73c6a07e6fb3` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/r2_2/logs/launch_r2_2.bat` | 121 | `75082230cf02` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/r2_2/logs/launch_r2_2_cam.bat` | 129 | `e7d14317720b` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/r2_2/logs/run_codex_r2_2.bat` | 1,515 | `af0fc803f0e0` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/r2_2/logs/run_codex_r2_2_cam.bat` | 1,527 | `28cce891c92d` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/r2_2/logs/seam_check.log` | 506 | `73d829d4d93f` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/r2_2/qa/CMP_r2_1_vs_r2_2_track2.png` | 500,047 | `32e92a99d5a9` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/r2_2/qa/atrium_check_A_f0060.png` | 1,006,337 | `d3f9cfb59eb0` | 图片/视频/二进制或非白名单类型 |
@@ -711,11 +713,13 @@
 | `/workspace/tasks/KOA_18149U01/r2_2/qa/path_overlay_track2_A.png` | 21,466 | `6707de7ff992` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/r2_2/qa/path_overlay_track2_B.png` | 20,753 | `1d0c70bf44f3` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/r2_2/qa/seam_A0300_B0001.png` | 973,242 | `aa71c94e871d` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/r2_2/ref/KOA_12933A05_t10-26_720p30.mp4` | 19,983,936 | `d19f2e961efd` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/r2_2/ref/KOA_12933A05_t10-26_720p30_lite.mp4` | 5,024,574 | `834b0d327fa3` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/r2_2/scene/r2_2_track2_A.blend` | 758,047 | `53cd088b31e5` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/r2_2/scene/r2_2_track2_B.blend` | 723,762 | `537c0fa0cbbb` | 图片/视频/二进制或非白名单类型 |
-| `/workspace/tasks/KOA_18149U01/r2_2/track2/greybox_A.mp4` | 3,419,103 | `3828e8d78101` | 图片/视频/二进制或非白名单类型 |
-| `/workspace/tasks/KOA_18149U01/r2_2/track2/greybox_B.mp4` | 4,485,680 | `07ad2572d0d8` | 图片/视频/二进制或非白名单类型 |
-| `/workspace/tasks/KOA_18149U01/r2_2/track2/greybox_spliced.mp4` | 7,204,333 | `8827ead7ccfa` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/r2_2/track2_v1_pathonly/greybox_A.mp4` | 3,419,103 | `3828e8d78101` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/r2_2/track2_v1_pathonly/greybox_B.mp4` | 4,485,680 | `07ad2572d0d8` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/KOA_18149U01/r2_2/track2_v1_pathonly/greybox_spliced.mp4` | 7,204,333 | `8827ead7ccfa` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/script/layout_schematic_A.png` | 51,886 | `a4b89fccddb7` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/script/layout_schematic_B.png` | 34,112 | `ecbf5cce0773` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/KOA_18149U01/source/KOA_18149U01.mp4` | 15,277,131 | `cddf45789b64` | 图片/视频/二进制或非白名单类型 |
