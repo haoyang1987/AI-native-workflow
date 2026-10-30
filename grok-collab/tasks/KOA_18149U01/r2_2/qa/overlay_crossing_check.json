@@ -1,0 +1,721 @@
+{
+  "schema": "koa_r2_2_overlay_crossing_check_v1",
+  "method": "Blender 5.2 evaluated mesh triangle XY projection sampled <=0.025m",
+  "capsule_z_interval_m": [
+    0.1,
+    1.9
+  ],
+  "segments": [
+    {
+      "segment": "A",
+      "blend": "C:\\Users\\Administrator\\koa_18149u01\\r2_2\\scene\\r2_2_track2_A.blend",
+      "crossed_objects": [
+        {
+          "object": "SITE_SIDEWALK",
+          "world_bbox_min_xyz": [
+            -4.800000190734863,
+            -3.200000047683716,
+            -0.07000000029802322
+          ],
+          "world_bbox_max_xyz": [
+            39.99405288696289,
+            35.5,
+            0.01000000536441803
+          ],
+          "ground_classification": true,
+          "audit_obstacle": false,
+          "capsule_z_overlap": false,
+          "roles": [
+            {
+              "role": "hero",
+              "crossing_intervals_frames": [
+                {
+                  "frame_start": 1,
+                  "frame_end": 40
+                },
+                {
+                  "frame_start": 40,
+                  "frame_end": 75
+                },
+                {
+                  "frame_start": 75,
+                  "frame_end": 100
+                },
+                {
+                  "frame_start": 100,
+                  "frame_end": 125
+                },
+                {
+                  "frame_start": 125,
+                  "frame_end": 150
+                },
+                {
+                  "frame_start": 150,
+                  "frame_end": 180
+                },
+                {
+                  "frame_start": 180,
+                  "frame_end": 205
+                },
+                {
+                  "frame_start": 205,
+                  "frame_end": 230
+                },
+                {
+                  "frame_start": 230,
+                  "frame_end": 250
+                },
+                {
+                  "frame_start": 250,
+                  "frame_end": 260
+                },
+                {
+                  "frame_start": 260,
+                  "frame_end": 270
+                },
+                {
+                  "frame_start": 270,
+                  "frame_end": 280
+                },
+                {
+                  "frame_start": 280,
+                  "frame_end": 288
+                },
+                {
+                  "frame_start": 288,
+                  "frame_end": 290
+                },
+                {
+                  "frame_start": 290,
+                  "frame_end": 295
+                },
+                {
+                  "frame_start": 295,
+                  "frame_end": 300
+                }
+              ]
+            },
+            {
+              "role": "enemy_0",
+              "crossing_intervals_frames": [
+                {
+                  "frame_start": 1,
+                  "frame_end": 50
+                },
+                {
+                  "frame_start": 50,
+                  "frame_end": 115
+                },
+                {
+                  "frame_start": 115,
+                  "frame_end": 159
+                }
+              ]
+            },
+            {
+              "role": "enemy_1",
+              "crossing_intervals_frames": [
+                {
+                  "frame_start": 1,
+                  "frame_end": 50
+                },
+                {
+                  "frame_start": 50,
+                  "frame_end": 115
+                },
+                {
+                  "frame_start": 115,
+                  "frame_end": 159
+                }
+              ]
+            },
+            {
+              "role": "enemy_2",
+              "crossing_intervals_frames": [
+                {
+                  "frame_start": 1,
+                  "frame_end": 50
+                },
+                {
+                  "frame_start": 50,
+                  "frame_end": 115
+                },
+                {
+                  "frame_start": 115,
+                  "frame_end": 159
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "object": "ROAD_SOUTH",
+          "world_bbox_min_xyz": [
+            5.300037384033203,
+            -3.5,
+            -0.020000003278255463
+          ],
+          "world_bbox_max_xyz": [
+            16.862167358398438,
+            15.429354667663574,
+            0.040000006556510925
+          ],
+          "ground_classification": true,
+          "audit_obstacle": false,
+          "capsule_z_overlap": false,
+          "roles": [
+            {
+              "role": "hero",
+              "crossing_intervals_frames": [
+                {
+                  "frame_start": 260,
+                  "frame_end": 270
+                },
+                {
+                  "frame_start": 270,
+                  "frame_end": 280
+                },
+                {
+                  "frame_start": 280,
+                  "frame_end": 288
+                },
+                {
+                  "frame_start": 288,
+                  "frame_end": 290
+                },
+                {
+                  "frame_start": 290,
+                  "frame_end": 295
+                },
+                {
+                  "frame_start": 295,
+                  "frame_end": 300
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "object": "ROAD_MOUTH",
+          "world_bbox_min_xyz": [
+            5.5,
+            -3.5999999046325684,
+            -0.020000003278255463
+          ],
+          "world_bbox_max_xyz": [
+            12.0,
+            -0.800000011920929,
+            0.040000006556510925
+          ],
+          "ground_classification": true,
+          "audit_obstacle": false,
+          "capsule_z_overlap": false,
+          "roles": [
+            {
+              "role": "hero",
+              "crossing_intervals_frames": [
+                {
+                  "frame_start": 260,
+                  "frame_end": 270
+                },
+                {
+                  "frame_start": 270,
+                  "frame_end": 280
+                },
+                {
+                  "frame_start": 280,
+                  "frame_end": 288
+                },
+                {
+                  "frame_start": 288,
+                  "frame_end": 290
+                },
+                {
+                  "frame_start": 290,
+                  "frame_end": 295
+                },
+                {
+                  "frame_start": 295,
+                  "frame_end": 300
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "object": "INDOOR_FLOOR_SLAB_main",
+          "world_bbox_min_xyz": [
+            12.0,
+            0.0,
+            -0.03799999877810478
+          ],
+          "world_bbox_max_xyz": [
+            22.0,
+            14.0,
+            0.041999999433755875
+          ],
+          "ground_classification": true,
+          "audit_obstacle": false,
+          "capsule_z_overlap": false,
+          "roles": [
+            {
+              "role": "hero",
+              "crossing_intervals_frames": [
+                {
+                  "frame_start": 1,
+                  "frame_end": 40
+                },
+                {
+                  "frame_start": 40,
+                  "frame_end": 75
+                },
+                {
+                  "frame_start": 75,
+                  "frame_end": 100
+                },
+                {
+                  "frame_start": 100,
+                  "frame_end": 125
+                },
+                {
+                  "frame_start": 125,
+                  "frame_end": 150
+                },
+                {
+                  "frame_start": 150,
+                  "frame_end": 180
+                }
+              ]
+            },
+            {
+              "role": "enemy_0",
+              "crossing_intervals_frames": [
+                {
+                  "frame_start": 1,
+                  "frame_end": 50
+                },
+                {
+                  "frame_start": 50,
+                  "frame_end": 115
+                },
+                {
+                  "frame_start": 115,
+                  "frame_end": 159
+                }
+              ]
+            },
+            {
+              "role": "enemy_1",
+              "crossing_intervals_frames": [
+                {
+                  "frame_start": 1,
+                  "frame_end": 50
+                },
+                {
+                  "frame_start": 50,
+                  "frame_end": 115
+                },
+                {
+                  "frame_start": 115,
+                  "frame_end": 159
+                }
+              ]
+            },
+            {
+              "role": "enemy_2",
+              "crossing_intervals_frames": [
+                {
+                  "frame_start": 1,
+                  "frame_end": 50
+                },
+                {
+                  "frame_start": 50,
+                  "frame_end": 115
+                },
+                {
+                  "frame_start": 115,
+                  "frame_end": 159
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "object": "R22_A_SOUTH_DOOR_MARKER",
+          "world_bbox_min_xyz": [
+            18.200000762939453,
+            -0.07999999821186066,
+            0.004999999888241291
+          ],
+          "world_bbox_max_xyz": [
+            19.799999237060547,
+            0.0,
+            0.02499999850988388
+          ],
+          "ground_classification": true,
+          "audit_obstacle": false,
+          "capsule_z_overlap": false,
+          "roles": [
+            {
+              "role": "hero",
+              "crossing_intervals_frames": [
+                {
+                  "frame_start": 150,
+                  "frame_end": 180
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "solid_obstacle_crossings": 0
+    },
+    {
+      "segment": "B",
+      "blend": "C:\\Users\\Administrator\\koa_18149u01\\r2_1\\scene\\r2_1_track2_B.blend",
+      "crossed_objects": [
+        {
+          "object": "SITE_SIDEWALK",
+          "world_bbox_min_xyz": [
+            -4.800000190734863,
+            -3.200000047683716,
+            -0.07000000029802322
+          ],
+          "world_bbox_max_xyz": [
+            39.99405288696289,
+            35.5,
+            0.01000000536441803
+          ],
+          "ground_classification": true,
+          "audit_obstacle": false,
+          "capsule_z_overlap": false,
+          "roles": [
+            {
+              "role": "hero",
+              "crossing_intervals_frames": [
+                {
+                  "frame_start": 1,
+                  "frame_end": 45
+                },
+                {
+                  "frame_start": 45,
+                  "frame_end": 90
+                },
+                {
+                  "frame_start": 90,
+                  "frame_end": 150
+                },
+                {
+                  "frame_start": 150,
+                  "frame_end": 210
+                },
+                {
+                  "frame_start": 210,
+                  "frame_end": 270
+                },
+                {
+                  "frame_start": 270,
+                  "frame_end": 360
+                }
+              ]
+            },
+            {
+              "role": "enemy_0",
+              "crossing_intervals_frames": [
+                {
+                  "frame_start": 1,
+                  "frame_end": 45
+                },
+                {
+                  "frame_start": 45,
+                  "frame_end": 120
+                },
+                {
+                  "frame_start": 120,
+                  "frame_end": 200
+                }
+              ]
+            },
+            {
+              "role": "enemy_1",
+              "crossing_intervals_frames": [
+                {
+                  "frame_start": 45,
+                  "frame_end": 120
+                },
+                {
+                  "frame_start": 120,
+                  "frame_end": 200
+                }
+              ]
+            },
+            {
+              "role": "enemy_2",
+              "crossing_intervals_frames": [
+                {
+                  "frame_start": 45,
+                  "frame_end": 120
+                },
+                {
+                  "frame_start": 120,
+                  "frame_end": 200
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "object": "ROAD_SOUTH",
+          "world_bbox_min_xyz": [
+            5.300037384033203,
+            -3.5,
+            -0.020000003278255463
+          ],
+          "world_bbox_max_xyz": [
+            16.862167358398438,
+            15.429354667663574,
+            0.040000006556510925
+          ],
+          "ground_classification": true,
+          "audit_obstacle": false,
+          "capsule_z_overlap": false,
+          "roles": [
+            {
+              "role": "hero",
+              "crossing_intervals_frames": [
+                {
+                  "frame_start": 1,
+                  "frame_end": 45
+                },
+                {
+                  "frame_start": 45,
+                  "frame_end": 90
+                },
+                {
+                  "frame_start": 90,
+                  "frame_end": 150
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "object": "ROAD_MID_S",
+          "world_bbox_min_xyz": [
+            3.5227530002593994,
+            0.80292147397995,
+            -0.020000003278255463
+          ],
+          "world_bbox_max_xyz": [
+            16.533578872680664,
+            6.647611618041992,
+            0.040000006556510925
+          ],
+          "ground_classification": true,
+          "audit_obstacle": false,
+          "capsule_z_overlap": false,
+          "roles": [
+            {
+              "role": "hero",
+              "crossing_intervals_frames": [
+                {
+                  "frame_start": 1,
+                  "frame_end": 45
+                },
+                {
+                  "frame_start": 45,
+                  "frame_end": 90
+                },
+                {
+                  "frame_start": 90,
+                  "frame_end": 150
+                },
+                {
+                  "frame_start": 150,
+                  "frame_end": 210
+                }
+              ]
+            },
+            {
+              "role": "enemy_0",
+              "crossing_intervals_frames": [
+                {
+                  "frame_start": 1,
+                  "frame_end": 45
+                },
+                {
+                  "frame_start": 45,
+                  "frame_end": 120
+                },
+                {
+                  "frame_start": 120,
+                  "frame_end": 200
+                }
+              ]
+            },
+            {
+              "role": "enemy_1",
+              "crossing_intervals_frames": [
+                {
+                  "frame_start": 1,
+                  "frame_end": 45
+                },
+                {
+                  "frame_start": 45,
+                  "frame_end": 120
+                }
+              ]
+            },
+            {
+              "role": "enemy_2",
+              "crossing_intervals_frames": [
+                {
+                  "frame_start": 1,
+                  "frame_end": 45
+                },
+                {
+                  "frame_start": 45,
+                  "frame_end": 120
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "object": "ROAD_MOUTH",
+          "world_bbox_min_xyz": [
+            5.5,
+            -3.5999999046325684,
+            -0.020000003278255463
+          ],
+          "world_bbox_max_xyz": [
+            12.0,
+            -0.800000011920929,
+            0.040000006556510925
+          ],
+          "ground_classification": true,
+          "audit_obstacle": false,
+          "capsule_z_overlap": false,
+          "roles": [
+            {
+              "role": "hero",
+              "crossing_intervals_frames": [
+                {
+                  "frame_start": 1,
+                  "frame_end": 45
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "object": "INDOOR_FLOOR_SLAB_main",
+          "world_bbox_min_xyz": [
+            12.0,
+            0.0,
+            -0.03799999877810478
+          ],
+          "world_bbox_max_xyz": [
+            22.0,
+            14.0,
+            0.041999999433755875
+          ],
+          "ground_classification": true,
+          "audit_obstacle": false,
+          "capsule_z_overlap": false,
+          "roles": [
+            {
+              "role": "hero",
+              "crossing_intervals_frames": [
+                {
+                  "frame_start": 45,
+                  "frame_end": 90
+                },
+                {
+                  "frame_start": 90,
+                  "frame_end": 150
+                },
+                {
+                  "frame_start": 150,
+                  "frame_end": 210
+                },
+                {
+                  "frame_start": 210,
+                  "frame_end": 270
+                },
+                {
+                  "frame_start": 270,
+                  "frame_end": 360
+                }
+              ]
+            },
+            {
+              "role": "enemy_0",
+              "crossing_intervals_frames": [
+                {
+                  "frame_start": 1,
+                  "frame_end": 45
+                },
+                {
+                  "frame_start": 45,
+                  "frame_end": 120
+                },
+                {
+                  "frame_start": 120,
+                  "frame_end": 200
+                }
+              ]
+            },
+            {
+              "role": "enemy_1",
+              "crossing_intervals_frames": [
+                {
+                  "frame_start": 1,
+                  "frame_end": 45
+                },
+                {
+                  "frame_start": 45,
+                  "frame_end": 120
+                },
+                {
+                  "frame_start": 120,
+                  "frame_end": 200
+                }
+              ]
+            },
+            {
+              "role": "enemy_2",
+              "crossing_intervals_frames": [
+                {
+                  "frame_start": 1,
+                  "frame_end": 45
+                },
+                {
+                  "frame_start": 45,
+                  "frame_end": 120
+                },
+                {
+                  "frame_start": 120,
+                  "frame_end": 200
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "solid_obstacle_crossings": 0
+    }
+  ],
+  "conclusion": {
+    "solid_obstacle_crossings": 0,
+    "ground_only_crossings": true,
+    "crossed_object_names": [
+      "INDOOR_FLOOR_SLAB_main",
+      "R22_A_SOUTH_DOOR_MARKER",
+      "ROAD_MID_S",
+      "ROAD_MOUTH",
+      "ROAD_SOUTH",
+      "SITE_SIDEWALK"
+    ]
+  }
+}

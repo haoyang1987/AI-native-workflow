@@ -1,0 +1,148 @@
+{
+  "schema": "koa_r2_2_scene_edits_v1",
+  "segment": "A",
+  "door_opening": {
+    "width_m": 2.0,
+    "height_m": 2.15,
+    "frame_clear_height_m": 2.15,
+    "world_x_range": [
+      18.0,
+      20.0
+    ],
+    "world_y": 0.25
+  },
+  "edits": [
+    {
+      "object": "WALL_DOOR_2M_INST_001",
+      "operation": "hide_render+hide_viewport",
+      "reason": "open south exit for one-way indoor-to-outdoor breakout",
+      "world_bbox": {
+        "min": [
+          18.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          20.0,
+          0.5,
+          1.2000000476837158
+        ]
+      }
+    },
+    {
+      "object": "KOA_CHAIN_DOOR",
+      "operation": "hide_render+hide_viewport",
+      "reason": "clear final outdoor seam corridor",
+      "world_bbox": {
+        "min": [
+          11.675000190734863,
+          -2.200000047683716,
+          0.10000002384185791
+        ],
+        "max": [
+          11.925000190734863,
+          -1.0,
+          2.0999999046325684
+        ]
+      }
+    },
+    {
+      "object": "LAMP_STREET_INST_001",
+      "operation": "hide_render+hide_viewport",
+      "reason": "clear final outdoor seam corridor",
+      "world_bbox": {
+        "min": [
+          10.239999771118164,
+          -2.375147581100464,
+          0.0
+        ],
+        "max": [
+          10.760000228881836,
+          -2.0248525142669678,
+          3.2300000190734863
+        ]
+      }
+    },
+    {
+      "object": "R22_A_SOUTH_DOOR_JAMB_W",
+      "operation": "add",
+      "world_bbox": {
+        "min": [
+          17.875,
+          0.0,
+          0.0
+        ],
+        "max": [
+          18.125,
+          0.5,
+          2.4000000953674316
+        ]
+      }
+    },
+    {
+      "object": "R22_A_SOUTH_DOOR_JAMB_E",
+      "operation": "add",
+      "world_bbox": {
+        "min": [
+          19.875,
+          0.0,
+          0.0
+        ],
+        "max": [
+          20.125,
+          0.5,
+          2.4000000953674316
+        ]
+      }
+    },
+    {
+      "object": "R22_A_SOUTH_DOOR_LINTEL",
+      "operation": "add",
+      "world_bbox": {
+        "min": [
+          17.875,
+          0.0,
+          2.1500000953674316
+        ],
+        "max": [
+          20.125,
+          0.5,
+          2.4000000953674316
+        ]
+      }
+    },
+    {
+      "object": "R22_A_SOUTH_DOOR_MARKER",
+      "operation": "add",
+      "world_bbox": {
+        "min": [
+          18.200000762939453,
+          -0.07999999821186066,
+          0.004999999888241291
+        ],
+        "max": [
+          19.799999237060547,
+          0.0,
+          0.02499999850988388
+        ]
+      }
+    },
+    {
+      "object": "R22_A_SOUTH_DOOR_OPENING",
+      "operation": "door_opening_contract",
+      "door_opening_m": {
+        "width": 2.0,
+        "height": 2.15
+      },
+      "world_location": [
+        19.0,
+        0.25,
+        1.2
+      ],
+      "world_y_range": [
+        18.0,
+        20.0
+      ]
+    }
+  ]
+}
