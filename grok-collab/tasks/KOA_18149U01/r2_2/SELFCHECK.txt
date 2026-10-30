@@ -1,0 +1,14 @@
+KOA_18149U01 r2.2 SELFCHECK
+generated_at=2026-10-30T11:29:53.476Z
+1 SHA256SUMS: PASS; lines=118; checked=118; missing=0; mismatches=0; excluded_present=0
+2 ffprobe: PASS; six videos 1280x720 h264 yuv420p 30/1; A=300/10s; B=360/12s; spliced=660/22s; seam f300/f301=9.966667s/10.000000s
+3 collision: PASS; hits=0 tight=0 floor=0; minima: track1/A=0.316228m, track1/B=0.474506m, track2/A=0.375m, track2/B=0.5m; sentinel_rows=0
+4 camera clearance: PASS; min per frame >=0.30m; LOS blocked ratios track1/A=0.0, track1/B=0.1, track2/A=0.04, track2/B=0.016666666666666666
+5 overlay crossings: PASS; solid_obstacle_crossings=0 for four segments
+6 hero hard gates: PASS; distances: track1_A=11.610771m, track1_B=21.000952m, track2_A=15.383758m, track2_B=11.779643m; track2_A max_turn=53.746162deg; track1 screen seam dx=0.000000119, dy=0.000332907, height_ratio=0.884616, facing_diff=0.000012deg; track2 world seam position=0.000000m, rotation=0.000000deg, velocity=26.565595deg
+6 track1_screen_gate_rationale="Track1 A and B are two separately direct-built scenes with different world origins and endpoints. Their world-space hero position delta is therefore not a comparable seam metric; the seam is judged in screen space using projected hero bbox center, projected height, projected forward angle, and fixed-world-point camera motion direction."
+6b B window: PASS; source 12-24s covered; shot_params local B 0-12s; extra ref tail after 24s is documented
+7 shot PNGs: PASS; shot_params_rows=14; pngs=14; missing=0; unexpected=0
+8 base blends: PASS; assembled=DD325ECD673F4404AC8D58695F8DEBDCDC03703E4FC4253FE68CECA817DFD13B; modules=17E241179EF0CD9B2159E9E69E403F71504FA2DCD8AA0C8245082CE009A5D399
+OVERALL=PASS
+Read-only verification only; no Blender run, no render, no process polling.
