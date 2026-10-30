@@ -36,6 +36,10 @@ PATHS={
    "old":[[1,17,-1],[45,14,8],[70,11,16],[120,10.5,20],[180,11.5,22],[220,12,22.5],[270,24,19],[300,28,18.2]],
    "events":[(0,"street"),(1.6,"door approach"),(2,"encounter"),(3.2,"shoot"),(5.5,"clear"),(7,"loot"),(9.2,"exit")],
    "obstacles":[(5.0,11.1,-3.5,15.5),(11.5,12.0,-0.1,14.0),(12.0,22.0,0.0,0.5),(12.0,22.0,13.5,14.0),(11.72,11.93,-3.5,1.43),(8.0,8.5,-3.0,1.0)],
+   # The broad south-road footprint is a classified ground surface.  The
+   # last planning box is a non-audit planning aid and must not be presented
+   # as a collision no-go region in the review overlay.
+   "ground_obstacle_indices":[0], "audit_obstacle_indices":[1,2,3,4],
    "doors":[(11.7,-1.6,"building door"),(11.7,1.8,"exit marker")]},
  "track2_B": {"track":"track2","segment":"B","bounds":(4.0,14.5,-4.5,4.5),"radius":0.40,
    "hero":[[1,11,-1.0],[90,9.8,-1.2],[180,8.8,-1.2],[270,8,-1.2],[360,7.2,-1.2]],
@@ -43,6 +47,7 @@ PATHS={
    "old":[[1,28,18],[90,30,15],[180,31.5,13.5],[270,33,12.5],[360,33.5,12.2]],
    "events":[(0,"splice"),(5,"atrium clear"),(8,"corridor"),(12,"boss threshold")],
    "obstacles":[(5.0,11.1,-3.5,15.5),(11.5,12.0,-0.1,14.0),(12.0,22.0,0.0,0.5),(11.72,11.93,-3.5,1.43),(8.0,8.5,-3.0,1.0)],
+   "ground_obstacle_indices":[0], "audit_obstacle_indices":[1,2,3],
    "doors":[(11.7,-1.6,"splice door"),(6.0,-1.6,"boss threshold")]}
 }
 
@@ -74,9 +79,22 @@ def draw_overlay(key,data,out):
     W,H=1800,1000; im=Image.new("RGB",(W,H),(238,240,242)); d=ImageDraw.Draw(im)
     x0,x1,y0,y1=data["bounds"]
     def px(x,y): return ((x-x0)/(x1-x0)*(W-120)+60, H-((y-y0)/(y1-y0)*(H-120)+60))
-    for b in data["obstacles"]:
-        q=[px(b[0],b[2]),px(b[1],b[3])]; d.rectangle((q[0][0],q[1][1],q[1][0],q[0][1]),fill=(180,185,190),outline=(75,80,85),width=3)
-    for b in data["obstacles"]:
+    ground_idx=set(data.get("ground_obstacle_indices",()))
+    audit_idx=set(data.get("audit_obstacle_indices",range(len(data["obstacles"]))))
+    for i,b in enumerate(data["obstacles"]):
+        # Ground surfaces remain visible as a pale base map.  Only mesh
+        # objects that collision_audit classifies as obstacles receive the
+        # orange inflated no-go treatment.  Unmatched planning aids are not
+        # drawn as obstacles, which avoids suggesting a wall that is absent
+        # from the evaluated scene.
+        if i not in ground_idx and i not in audit_idx:
+            continue
+        q=[px(b[0],b[2]),px(b[1],b[3])]
+        fill=(220,225,228) if i in ground_idx else (180,185,190)
+        d.rectangle((q[0][0],q[1][1],q[1][0],q[0][1]),fill=fill,outline=(75,80,85),width=3)
+    for i,b in enumerate(data["obstacles"]):
+        if i not in audit_idx:
+            continue
         a=inflate(b,data["radius"]); q=[px(a[0],a[2]),px(a[1],a[3])]; d.rectangle((q[0][0],q[1][1],q[1][0],q[0][1]),outline=(245,175,70),width=2)
     for x, y, label in data.get("doors", []):
         q=px(x,y); d.ellipse((q[0]-9,q[1]-9,q[0]+9,q[1]+9),fill=(255,215,70),outline=(80,55,0),width=2); d.text((q[0]+12,q[1]-10),label,fill=(90,60,0))
@@ -93,7 +111,7 @@ def draw_overlay(key,data,out):
     for fr,label in data["events"]:
         best=min(data["hero"],key=lambda p:abs(p[0]-fr)); q=px(best[1],best[2]); d.ellipse((q[0]-8,q[1]-8,q[0]+8,q[1]+8),fill=(20,150,70),outline=(0,0,0),width=2); d.text((q[0]+10,q[1]-18),f"f{fr} {label} {fr/30:.1f}s",fill=(20,40,60))
     d.text((60,25),f"{key}  r2 path plan  grid={GRID:.2f}m  radius={data['radius']:.2f}m",fill=(20,30,40))
-    d.text((60,H-40),"blue=hero  red=enemies  gray=r1 path  dashed orange=inflated no-go",fill=(20,30,40))
+    d.text((60,H-40),"blue=hero  red=enemies  gray=r1 path  orange=inflated audit no-go (ground excluded)",fill=(20,30,40))
     im.save(out)
 
 def main():

@@ -1,5 +1,6 @@
 {
-  "schema": "koa_r2_collision_summary_v2",
+  "schema": "koa_r2_collision_summary_v3",
+  "audit_source": "r2/qa/audit_eval_test/collision_frame_report.csv",
   "tracks": {
     "track1": {
       "segments": {
@@ -7,6 +8,9 @@
           "frames": 300,
           "total_hits": 0,
           "min_clearance_m": 0.316228,
+          "min_clearance_actor": "A_ENEMY_2",
+          "min_clearance_obstacle": "A_CHEST",
+          "min_clearance_frame": 1,
           "tight_frames": 0,
           "floor_penetrations": 0
         },
@@ -14,12 +18,17 @@
           "frames": 360,
           "total_hits": 0,
           "min_clearance_m": 0.474506,
+          "min_clearance_actor": "B_HERO",
+          "min_clearance_obstacle": "B_CAGE",
+          "min_clearance_frame": 68,
           "tight_frames": 0,
           "floor_penetrations": 0
         }
       },
       "total_hits": 0,
       "min_clearance_m": 0.316228,
+      "min_clearance_actor": "A_ENEMY_2",
+      "min_clearance_obstacle": "A_CHEST",
       "tight_frames": 0,
       "floor_penetrations": 0
     },
@@ -28,20 +37,28 @@
         "A": {
           "frames": 300,
           "total_hits": 0,
-          "min_clearance_m": 0.0,
+          "min_clearance_m": 0.60879,
+          "min_clearance_actor": "KOA_HERO",
+          "min_clearance_obstacle": "KOA_CHAIN_DOOR",
+          "min_clearance_frame": 300,
           "tight_frames": 0,
           "floor_penetrations": 0
         },
         "B": {
           "frames": 360,
           "total_hits": 0,
-          "min_clearance_m": 0.0,
+          "min_clearance_m": 0.675,
+          "min_clearance_actor": "KOA_HERO",
+          "min_clearance_obstacle": "KOA_SPLICE_DOOR",
+          "min_clearance_frame": 1,
           "tight_frames": 0,
           "floor_penetrations": 0
         }
       },
       "total_hits": 0,
-      "min_clearance_m": 0.0,
+      "min_clearance_m": 0.60879,
+      "min_clearance_actor": "KOA_HERO",
+      "min_clearance_obstacle": "KOA_CHAIN_DOOR",
       "tight_frames": 0,
       "floor_penetrations": 0
     }

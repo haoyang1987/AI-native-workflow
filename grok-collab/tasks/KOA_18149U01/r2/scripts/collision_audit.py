@@ -205,12 +205,34 @@ def obstacle_distances(point, radius, obstacles):
 
 
 def point_bbox_distance(point, bbox):
-    """Cheap world-space lower bound used for the per-frame clearance metric."""
+    """Cheap lower bound used only to cull BVH queries."""
     x0, y0, z0, x1, y1, z1 = bbox
     dx = max(x0 - point.x, 0.0, point.x - x1)
     dy = max(y0 - point.y, 0.0, point.y - y1)
     dz = max(z0 - point.z, 0.0, point.z - z1)
     return math.sqrt(dx * dx + dy * dy + dz * dz)
+
+
+def nearest_bvh_distance(point, obstacles):
+    """Return the true nearest BVH surface distance and object name.
+
+    The AABB distance is used only as a safe culling bound.  The reported
+    value always comes from BVHTree.find_nearest, so a zero AABB lower bound
+    cannot masquerade as a clearance measurement.
+    """
+    best = float("inf")
+    best_name = ""
+    for ob in obstacles:
+        if point_bbox_distance(point, ob["bbox"]) >= best:
+            continue
+        nearest = ob["tree"].find_nearest(point)
+        if nearest is None or nearest[0] is None or nearest[3] is None:
+            continue
+        dist = float(nearest[3])
+        if dist < best:
+            best = dist
+            best_name = ob["name"]
+    return best, best_name
 
 
 def ground_top_for_xy(x, y, grounds):
@@ -277,11 +299,16 @@ def audit_record(rec, out_rows, tight_rows, obstacle_names, frame_rows):
     print(f"GROUND_OBJECTS track={track} segment={segment} names={','.join(ground_names) or '-'}")
     obstacle_names.extend((track, segment, n) for n in ground_names)
 
+    segment_min_clear = float("inf")
+    segment_min_actor = ""
+    segment_min_obstacle = ""
     for frame in range(scene.frame_start, scene.frame_end + 1):
         scene.frame_set(frame)
         depsgraph.update()
         frame_hits = 0
         frame_min_clear = float("inf")
+        frame_min_actor = ""
+        frame_min_obstacle = ""
         frame_tight = 0
         frame_floor = 0
         for a in actors:
@@ -291,12 +318,17 @@ def audit_record(rec, out_rows, tight_rows, obstacle_names, frame_rows):
             local_hits = {}
             local_tight = {}
             for point in points:
-                for ob in obstacles:
-                    frame_min_clear = min(frame_min_clear, point_bbox_distance(point, ob["bbox"]))
+                nearest_clear, nearest_name = nearest_bvh_distance(point, obstacles)
+                if nearest_clear < frame_min_clear:
+                    frame_min_clear = nearest_clear
+                    frame_min_actor = a["name"]
+                    frame_min_obstacle = nearest_name
                 for ob, signed_dist, inside in obstacle_distances(point, a["radius"], obstacles):
                     dist = abs(signed_dist)
                     if dist < frame_min_clear:
                         frame_min_clear = dist
+                        frame_min_actor = a["name"]
+                        frame_min_obstacle = ob["name"]
                     key = ob["name"]
                     if dist < a["radius"] + TIGHT_EXTRA:
                         frame_tight = 1
@@ -332,17 +364,25 @@ def audit_record(rec, out_rows, tight_rows, obstacle_names, frame_rows):
                 frame_floor += 1
         if frame_min_clear == float("inf"):
             frame_min_clear = 999.0
+        if frame_min_clear < segment_min_clear:
+            segment_min_clear = frame_min_clear
+            segment_min_actor = frame_min_actor
+            segment_min_obstacle = frame_min_obstacle
         frame_rows.append({
             "track": track, "segment": segment, "frame": frame,
             "time_s": f"{(frame - scene.frame_start) / fps:.6f}",
             "hits": frame_hits, "min_clearance_m": f"{frame_min_clear:.6f}",
             "tight": int(bool(frame_tight)), "floor_penetrations": frame_floor,
+            "min_clearance_actor": frame_min_actor, "min_clearance_obstacle": frame_min_obstacle,
         })
     return {
         "track": track,
         "segment": segment,
         "frames": scene.frame_end - scene.frame_start + 1,
         "fps": fps,
+        "min_clearance_m": None if segment_min_clear == float("inf") else segment_min_clear,
+        "min_clearance_actor": segment_min_actor,
+        "min_clearance_obstacle": segment_min_obstacle,
         "actors": [a["name"] for a in actors],
         "obstacles": [o["name"] for o in obstacles],
     }
@@ -380,6 +420,9 @@ def main():
     obstacle_counts = Counter(row["obstacle"] for row in hits)
     tight_by_track = Counter(row["track"] for row in tight)
     floor_by_track = Counter(row["track"] for row in frame_rows for _ in range(int(row.get("floor_penetrations", 0))))
+    segments_by_track = defaultdict(list)
+    for seg in segment_summaries:
+        segments_by_track[seg["track"]].append(seg)
     summary = {
         "schema": "koa_collision_audit_v2",
         "hit_threshold_m": HIT_EPS,
@@ -394,8 +437,9 @@ def main():
                 "actor_hits": Counter(r["actor"] for r in rows),
                 "tight_frames": tight_by_track.get(track, 0),
                 "floor_penetrations": floor_by_track.get(track, 0),
+                "segments": segments_by_track.get(track, []),
             }
-            for track, rows in by_track.items()
+            for track, rows in ((track, by_track.get(track, [])) for track in sorted(segments_by_track))
         },
         "all": {
             "hit_frames": len({(r["track"], r["segment"], r["frame"]) for r in hits}),
@@ -410,7 +454,7 @@ def main():
     # Per-frame report is useful for r2 acceptance too; it is deliberately
     # written separately from the r1 hit-detail CSV.
     write_csv(out_dir / "collision_frame_report.csv", frame_rows,
-              ["track", "segment", "frame", "time_s", "hits", "min_clearance_m", "tight", "floor_penetrations"], args.append)
+              ["track", "segment", "frame", "time_s", "hits", "min_clearance_m", "tight", "floor_penetrations", "min_clearance_actor", "min_clearance_obstacle"], args.append)
     print(f"AUDIT_DONE segments={len(records)} total_hits={len(hits)} tight_rows={len(tight)}")
     print(f"SUMMARY={out_dir / 'r1_penetration_summary.json'}")
 
