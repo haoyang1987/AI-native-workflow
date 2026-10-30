@@ -1,0 +1,12 @@
+﻿KOA_18149U01 r2.2 SELFCHECK（新会话，只核对，不改任何产物、不渲染、不跑 Blender）。工作根 C:\Users\Administrator\koa_18149u01\r2_2。不要 wait/sleep 轮询；PC 上其他进程不动。
+只读这些：SHA256SUMS.txt、qa\status_facts_r2_2.json、qa\r2_2_collision_summary.json、qa\r2_2_collision_check_track1.csv、qa\r2_2_collision_check_track2.csv、qa\camera_clearance_track1.csv、qa\camera_clearance_track2.csv（及其 summary）、qa\overlay_crossing_check*.json、qa\seam_check*.json、qa\shot_params.csv、qa\camera_conflicts.json、qa\video_probe.json、qa\base_sha_before.json、qa\base_sha_after.json、..\base\*.blend。
+检查并逐项给 PASS/FAIL + 实测值：
+1) SHA256SUMS.txt 每行（格式 "SHA256  r2_2/相对路径  bytes"）重新计算 SHA256 与 bytes，全部一致；列出不一致/缺失。
+2) ffprobe：track1\ 与 track2\ 的 greybox_A.mp4(300帧10.000s)、greybox_B.mp4(360帧12.000s)、greybox_spliced.mp4(660帧22.000s)，1280x720，30/1，h264 yuv420p；spliced 第 300/301 帧时间戳 = 9.967s/10.000s。
+3) 两轨四段 collision csv 逐行重新加总：hits=0、tight=0、floor=0；最小 min_clearance 与 summary 一致，且无 0.0/999 哨兵行。
+4) 相机余量 csv：每帧 ≥0.30m；遮挡比例与 summary 一致。
+5) overlay solid_obstacle_crossings=0（四段）。
+6) 轨② A 首末直线 ≥8m、max_turn ≤60°；接缝 hero 位置 Δ≤0.05m、朝向 Δ≤15°（两轨）。
+7) qa\shot_cmp_track{1,2}_{A,B}_sh*.png 数量与 shot_params.csv 行数对应、文件存在。
+8) base 两个 blend SHA = DD325ECD673F4404AC8D58695F8DEBDCDC03703E4FC4253FE68CECA817DFD13B / 17E241179EF0CD9B2159E9E69E403F71504FA2DCD8AA0C8245082CE009A5D399。
+输出 r2_2\SELFCHECK.json（ASCII，键：checks[{id,name,result,measured,expected}], overall, spliced_sha{track1,track2}, generated_at）与 r2_2\SELFCHECK.txt（ASCII 一页摘要）。完成即结束。
