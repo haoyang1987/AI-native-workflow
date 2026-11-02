@@ -1,0 +1,53 @@
+{
+    "phase":  "promote_R",
+    "checks":  {
+                   "backup_exists_and_sha":  {
+                                                 "pass":  true,
+                                                 "expected_sha256":  "dd325ecd673f4404ac8d58695f8debdcdc03703e4fc4253fe68ceca817dfd13b",
+                                                 "paths":  [
+                                                               "C:\\Users\\Administrator\\k2_scn01\\v3e_r9_build\\_backup_pre_corridor\\K2_SCN01_assembled_v3e_r9_pre_corridor.blend",
+                                                               "C:\\Users\\Administrator\\k2_scn01\\v3e_r9_corridor_r1\\backup\\K2_SCN01_assembled_v3e_r9_pre_corridor.blend"
+                                                           ],
+                                                 "measured_sha256":  [
+                                                                         "dd325ecd673f4404ac8d58695f8debdcdc03703e4fc4253fe68ceca817dfd13b",
+                                                                         "dd325ecd673f4404ac8d58695f8debdcdc03703e4fc4253fe68ceca817dfd13b"
+                                                                     ]
+                                             },
+                   "mother_modules_unchanged":  {
+                                                    "pass":  true,
+                                                    "expected_sha256":  "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399",
+                                                    "measured_sha256":  "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399",
+                                                    "path":  "C:\\Users\\Administrator\\k2_scn01\\v3e_r9_build\\K2_SCN01_modules_v3e_r9.blend"
+                                                },
+                   "mother_assembled_promoted":  {
+                                                     "pass":  true,
+                                                     "new_sha256":  "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297",
+                                                     "old_sha256":  "dd325ecd673f4404ac8d58695f8debdcdc03703e4fc4253fe68ceca817dfd13b",
+                                                     "r1c_object_count":  23,
+                                                     "r1c_walk_path_present":  true,
+                                                     "path":  "C:\\Users\\Administrator\\k2_scn01\\v3e_r9_build\\K2_SCN01_assembled_v3e_r9.blend"
+                                                 },
+                   "collision_audit":  {
+                                           "pass":  true,
+                                           "hits":  0,
+                                           "tight":  0,
+                                           "min_clearance_m":  0.26000061035156252,
+                                           "threshold_m":  0.15,
+                                           "summary_path":  "C:\\Users\\Administrator\\k2_scn01\\v3e_r9_corridor_r1\\qa\\collision_summary_promote.json",
+                                           "frame_report_path":  "C:\\Users\\Administrator\\k2_scn01\\v3e_r9_corridor_r1\\qa\\collision_frame_report_promote.csv",
+                                           "frame_count":  300,
+                                           "camera_action":  "R1C_WALK_CAMERAAction.001",
+                                           "camera_animation_used":  true
+                                       },
+                   "frozen_routes":  {
+                                         "pass":  true,
+                                         "route_check_path":  "C:\\Users\\Administrator\\k2_scn01\\v3e_r9_corridor_r1\\qa\\frozen_route_check_promote.json",
+                                         "mother_tracked_count":  21,
+                                         "baseline_tracked_count":  21,
+                                         "exact_name_match_to_backup":  true
+                                     },
+                   "modules_not_modified_reason":  "Modules were not written in Promote R; the mother modules SHA was rechecked and remains exactly 17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399. Only the assembled mother was promoted, so modules remain unchanged by design."
+               },
+    "overall":  true,
+    "checked_utc":  "2026-11-01T10:44:01.4912449Z"
+}

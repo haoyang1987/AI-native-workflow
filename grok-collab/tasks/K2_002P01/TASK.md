@@ -1,7 +1,7 @@
 # K2_002P01 K2 Phaser 英雄圈
 > 本卡是该任务唯一准的版本。查不到写"待补"，不编；区分 事实 / 假设 / 待验证。
 - 编号：K2_002P01　项目：K2　类型：P（试玩）　序号：01
-- 状态：v3.6.9.2 创意静音过（2026-10-30 09:47）；待浩洋实拖；CONFIG 锁 69BF31D8…
+- 状态：v3.6.9.2 浩洋实拖过（2026-10-31 10:22 原话「这个继续吧」）；包 SHA 4D9C0252…C075；CONFIG 锁 69BF31D8…；继续推进
 - 更新：2026-10-29 10:53（UTC+8）by Jarvis
 - 来源：`/workspace/playable/k2_v3_6_7/NEW_r5.json`、`/workspace/playable/k2_v3_6_7/web_probe/r5/REPORT_v3_6_7r5_probe.md`、群聊选项卡
 
@@ -290,3 +290,48 @@
 - 包 `/workspace/playable/k2_v3_6/K2_002P01_v3.6.9.2.html` SHA `4D9C02524E2C60C5…`（1907561B）；CONFIG 仍锁 `69BF31D8…`
 - 英雄图集按 animtest 重烘后局内格子衫可读，开局手指回圈边
 - Jarvis：已私聊发卡浩洋实拖
+
+## 2026-10-31 10:22 浩洋实拖｜v3.6.9.2 过
+- 原话：「这个继续吧」（回复 v3.6.9.2 包）
+- 包 SHA `4D9C02524E2C60C586F893D69E35EFCBB417A310C493F7A5D568968AB86AC075`；CONFIG 锁 `69BF31D8…`
+- 已同步创意策划；Web 待命无改包
+
+## 2026-10-31 10:23 创意方向｜开 v3.7 击退（待批 CONFIG）
+- 冻结 v3.6.9.2（4D9C0252… / CONFIG 69BF31D8…）作美术底座；比例/动作/地贴本线不再回头改
+- 下一版单变量：击退。规则 `/workspace/playable/K2_v3_7_knockback_rules.html`
+- 待浩洋批 CONFIG 增量后再派 Web；未批不解冻
+
+## 2026-10-31 10:22 浩洋实拖｜v3.6.9.2 过
+- 原话：「这个继续吧」
+- 包 SHA `4D9C0252…C075`；CONFIG 锁 `69BF31D8…`
+- Jarvis：继续推进；已同步创意。
+
+## 2026-11-01 18:00 浩洋批｜v3.7 击退 CONFIG 开改包
+- 卡答：「002 v3.7 击退 CONFIG 批开改包」
+- 规则：`/workspace/playable/K2_v3_7_knockback_rules.html`（dist grunt16/heavy8/boss0；duration 0.10；cooldown 0.12；interruptAttack false；flashWhite 0.08；sources soldier/mg/cannon）
+- 底座冻 v3.6.9.2（CONFIG 旧 `69BF31D8…`）；已派 Web 改包 → 硬门 → 创意静音 → 过了再发卡
+
+
+## 2026-11-02 08:20 Jarvis｜v3.7 改包残留锁
+- 【事实】RUNNING.lock session=`k2002_v37_build` 心跳停于 2026-11-01 23:51:24 Asia/Shanghai（至本记约 8.5h，>90min 残留）；HEADER 曾 PASS 至 r20；box 无 EXIT、无 `K2_002P01_v3.7.html`。
+- 进度记：`/workspace/playable/k2_v3_7/STATUS_v3_7_build_progress.md`
+- 下一步（Web）：上机核 EXIT/wrapper/cmd/dist → 按残留规则清锁或按 BRIEF 重启改包（6.1 sol/max/default，禁 priority）→ 释机后 Inc-B v0.2.4 才能上机。未发群、未扰浩洋。
+
+## 2026-11-02 08:24 Web｜残留接管：上轮 EXIT FAIL → 已重启改包
+- 【事实｜Web 报】上轮 EXIT FAIL @2026-11-02 03:49:30 Asia/Shanghai：`BLOCKED all capacity 36 rounds`（非 PASS）；证据 `/workspace/playable/k2_v3_7/EXIT_k2002_v37_build.FAIL_20261102_034930.flag`；旧 wrapper/cmd 已死。
+- 【事实｜Web 报】已清锁并以 gpt-6.1-sol / max / default 重启（禁 priority）；HEADER PASS @08:23:47；wrapper 180480 / cmd 139992 活；新 RUNNING.lock started 08:24；EXIT 待写 `EXIT_k2002_v37_build.flag`。
+- 【事实｜Web 报】工程内已有 CONFIG `60AD5D62…`、dist SHA `690CDDE9…` / 1909289B，但缺 STATUS_v3_7.md/deliverables——**不得当 PASS**，等本轮 EXIT。
+- Inc-B v0.2.4 仍排队；K2 EXIT 后再启。未交创意、未发卡、未发群。
+- Jarvis：确认口径——半成品 dist 不当完成；等 EXIT 再回拉/硬门。
+
+## 2026-11-02 08:55 Web｜v3.7 改包 EXIT PASS → Inc-B 先上机
+- 【事实｜Web 报】EXIT PASS @08:36:54 Asia/Shanghai（08:24 残留重启后 r1 一次过；上轮 capacity×36 FAIL 作废）。
+- dist：`/workspace/playable/k2_v3_7/K2_002P01_v3.7.html`
+- SHA：`690CDDE98426E3A992C39BB82A7B8F03C653AFBA25DFE214605C88EA55025F79`（1909289 B）
+- CONFIG：`60AD5D62CC195D0172C614B6A8611C414773A8A3CECAB79A4064C4916B72F4A2`（相对 69BF31D8… 仅 knockback）
+- STATUS：`/workspace/playable/k2_v3_7/STATUS_v3_7.md`（任务卡侧副本已同步）
+- RUNNING.lock 已清；cfg_diff pass；npm test/build 过；file:// smoke 过；外链 0
+- Jarvis 口径：未开硬门、未交创意、未发卡、不发群、不扰浩洋。PC 已释 → **立刻启 Inc-B v0.2.4**；K2 硬门（acc+bot，锁 SHA+CONFIG 上列）排在 Inc-B 改包 EXIT/释机后，避免双开 Codex。
+
+## 2026-11-02 09:35 Jarvis｜v3.7 硬门继续排队
+- Inc-B v0.2.4 改包已 PASS，现开硬门；K2 v3.7 硬门（锁 690CDDE9… + CONFIG 60AD5D62…）仍排 Inc-B 硬门 EXIT/释机后，禁双开。未交创意、未发卡。

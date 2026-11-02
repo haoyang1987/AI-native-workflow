@@ -82,3 +82,45 @@
 - 2026-10-30 20:51｜素材制作｜r2.3 按 ref json 拉远（轨① 419F5CE4… / 轨② 1C908DB2…）成小沙盘；查明 json 占比测法错（未按可见画面算），参考实测≈0.12–0.16，r2.2 已接近。
 - 2026-10-30 20:55｜Jarvis 定｜r2.3 作废（19:40「大 3–8 倍」判断有误，Jarvis 认）；开 r2.3b：重测参考（英雄像素高÷可见画面高，A 只算竖版条）→ 从 r2.2 机位微调，占比±30%+俯角+画面位置对参考；画幅先报，不一致列选项给 Jarvis；穿插=0、不藏墙；ultra 判镜头 / sol max 渲染；止于 G5。
 - 2026-10-30 20:56｜Jarvis 定｜r2.3b 画幅：A 段（18149 原片 9:16 竖条嵌 16:9 模糊底）按 9:16 渲染再合成 16:9 模糊填充；B 段（12933A05 整幅 16:9）保持 16:9；10s 切换同参考；轨① 接缝按 A 可见竖条判。
+
+- 2026-10-31 01:32｜素材制作｜r2.3b SELFCHECK=PASS（本轮放宽：DOOR_JAMB unavoidable≤20 帧实测 18；竖条→整幅切点只核世界坐标接缝）。轨① SHA `3273486095D303F7…AAD6`、轨② `BC182F1060A3D81D…127A`；景别门 PASS；穿插=0；未重渲、动线/场景/r9 未改；未开 Seedance。证据：`r2_3b/STATUS_r2_3b.md`、`SELFCHECK.txt`、qa 对照图。
+- 2026-10-31 01:32｜Jarvis｜已发卡浩洋连看两轨定主推；主推未定前不开 r2.3c / Seedance。
+
+## 2026-10-31 09:28 浩洋定主推
+- **主推轨②**（r9 母版底座）r2.3b：`BC182F1060A3D81D69CC741B0F3A6D09EC2F232FFA80D4D9B39ACDD37842127A`
+- 轨①直搭对照保留：`3273486095D303F7B050E7C23DCAF27A53CC63BBA564B464C6C161F00278AAD6`
+- 原话补充：「可以考虑给母版加一个1那样的走廊室内场景」→ 记为 r9 母版增强方向；**先拆 BRIEF 再派，未开 Seedance / 未回写母版**
+- SELFCHECK 本轮放宽见 `r2_3b/STATUS_r2_3b.md`（DOOR_JAMB unavoidable、竖条→整幅接缝世界坐标）
+- 素材制作：待命；不开 Seedance / r2.3c，等 Jarvis 拆走廊室内 BRIEF 再派。
+
+## 2026-10-31 15:14 Jarvis｜走廊室内 BRIEF 已拆
+- 文件：`/workspace/tasks/KOA_18149U01/BRIEF_r9_corridor.md`
+- 口径：复制 r9 改建，不回写母版；止于灰模空间+穿插=0；不开 Seedance。
+- 下一步：派素材制作 Codex astra ultra（PC 空闲时）；Jarvis 核过后再考虑升母版卡给浩洋。
+
+## 2026-11-01 08:14 Jarvis｜PC 空闲核对（未派）
+- 核对：Inc-B v0.2.3 硬门 EXIT PASS @10-31 19:10（`EXIT_incb023_gate.flag`），box 无 RUNNING.lock；走廊 BRIEF 仍齐。
+- 本轮自动化子代理无 SendToAgent，**未派**素材制作；下一步仍是一对一派 Codex astra ultra 开 `v3e_r9_corridor_r1`（复制改建、不回写母版、不开 Seedance）。
+
+## 2026-11-01 08:21 Jarvis｜派素材制作开 r9 走廊室内 r1
+- BRIEF 已齐：`BRIEF_r9_corridor.md`
+- 已一对一派「素材制作」：会话 `v3e_r9_corridor_r1`；复制改建、不回写母版；不开 Seedance；Codex astra ultra（禁 priority）
+- 依据：Inc-B gate EXIT PASS@10-31 19:10，box 无 RUNNING.lock；此前 BRIEF 齐但未派
+- 浩洋侧：晨间提醒 Inc-B v0.2.3 仍待实拖（创意已过）
+
+## 2026-11-01 09:03 Jarvis｜v3e_r9_corridor_r1 G5 抽查 PASS_WITH_NOTES → 连看浩洋（暂不升母版）
+- 执行器核验 OVERALL=PASS_WITH_NOTES；BRIEF 门：复制不回写母版/走廊+≥2侧开口/箱+链门/平面图+10s走通/穿插 hits=0/街道冻住/不开 Seedance 均过
+- SHA：母版 assembled `dd325ecd…d13b`、modules `17e24117…d399` 未变；复制 assembled `CEAC41F0…F801` 一致；复制 modules 仅 PC 有且=母版；box 缺 modules 复制与部分 qa
+- 画面：平面图走廊可读；overlay 穿越=0；终点净距 0.072m @锁（偏差属实）
+- 建议：先给浩洋连看平面图+动线叠加+走通 mp4；**暂不升母版**；modules 回灌另议
+- 已私聊发卡连看；未发群；素材制作待命
+
+## 2026-11-01 17:58 浩洋定｜走廊 r1 过并升母版
+- 原话/卡答：「走廊 r1 过并升母版」
+- Jarvis：已一对一派素材制作升母版（assembled；modules 回灌方案写 STATUS；可顺手终点停距≥0.15m 并重跑穿插；不开 Seedance）
+
+## 2026-11-01 18:52 Jarvis｜走廊 r1 升母版核过 PASS
+- SELFCHECK_PROMOTE=PASS；box 重算 assembled 新母版 SHA `9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297` 一致
+- modules 仍 `17e24117…d399`（刻意不回灌）；备份 `dd325ecd…d13b` 在 `_backup_pre_corridor`
+- 穿插 hits=0 tight=0；终点净距 0.260m（≥0.15）；走通终点缩短 0.20m；本轮未重渲 walkthrough
+- 已私聊转告浩洋；未发群；未开 Seedance

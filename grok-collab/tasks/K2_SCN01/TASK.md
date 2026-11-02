@@ -170,3 +170,20 @@
 - 冻结口径：模块库以 r9 为母版基线；街道路线/进出点/波次仍冻 v3e；r8 内景不退回；r8 `v3e_build/` 只读保留。
 - 已知不返工：北院偏紧（民房略外探、公园压缩）、人物为尺度柱。
 - **先不开 Seedance**；分镜等出视频时再出。
+
+## 2026-11-01 09:03 Jarvis｜v3e_r9_corridor_r1 G5 抽查 PASS_WITH_NOTES → 连看浩洋（暂不升母版）
+- 执行器核验 OVERALL=PASS_WITH_NOTES；BRIEF 门：复制不回写母版/走廊+≥2侧开口/箱+链门/平面图+10s走通/穿插 hits=0/街道冻住/不开 Seedance 均过
+- SHA：母版 assembled `dd325ecd…d13b`、modules `17e24117…d399` 未变；复制 assembled `CEAC41F0…F801` 一致；复制 modules 仅 PC 有且=母版；box 缺 modules 复制与部分 qa
+- 画面：平面图走廊可读；overlay 穿越=0；终点净距 0.072m @锁（偏差属实）
+- 建议：先给浩洋连看平面图+动线叠加+走通 mp4；**暂不升母版**；modules 回灌另议
+- 已私聊发卡连看；未发群；素材制作待命
+
+## 2026-11-01 17:58 浩洋定｜走廊 r1 过并升母版
+- 原话/卡答：「走廊 r1 过并升母版」
+- Jarvis：已一对一派素材制作升母版（assembled；modules 回灌方案写 STATUS；可顺手终点停距≥0.15m 并重跑穿插；不开 Seedance）
+
+## 2026-11-01 18:52 Jarvis｜走廊 r1 升母版核过 PASS
+- SELFCHECK_PROMOTE=PASS；box 重算 assembled 新母版 SHA `9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297` 一致
+- modules 仍 `17e24117…d399`（刻意不回灌）；备份 `dd325ecd…d13b` 在 `_backup_pre_corridor`
+- 穿插 hits=0 tight=0；终点净距 0.260m（≥0.15）；走通终点缩短 0.20m；本轮未重渲 walkthrough
+- 已私聊转告浩洋；未发群；未开 Seedance

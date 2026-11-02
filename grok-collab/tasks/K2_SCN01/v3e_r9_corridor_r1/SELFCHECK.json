@@ -1,0 +1,57 @@
+{
+    "recorded_utc":  "2026-11-01T00:53:01.5575449Z",
+    "overall":  true,
+    "checks":  {
+                   "phase_C_done":  true,
+                   "mother_sha_unchanged":  true,
+                   "copy_blends_and_corridor_objects":  true,
+                   "collision_hits_zero":  true,
+                   "collision_tight_zero":  true,
+                   "overlay_solid_crossings_zero":  true,
+                   "layout_gate":  true,
+                   "walkthrough_gate":  true,
+                   "plan_and_overlay_images":  true,
+                   "sha256sums_reverified":  true
+               },
+    "mother_sha":  {
+                       "assembled":  "dd325ecd673f4404ac8d58695f8debdcdc03703e4fc4253fe68ceca817dfd13b",
+                       "modules":  "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399"
+                   },
+    "copy_sha":  {
+                     "assembled":  "ceac41f026efb6d2cdd2ef3bd3fa084414c757f14e844d5ec0db32fdfc5ef801",
+                     "modules":  "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399"
+                 },
+    "collision":  {
+                      "hits":  0,
+                      "tight":  0,
+                      "min_clearance_m":  0.072019,
+                      "frames":  300
+                  },
+    "overlay":  {
+                    "solid_crossings":  0,
+                    "excluded_enclosing_objects":  [
+                                                       "SITE_PERIMETER_WALL"
+                                                   ]
+                },
+    "layout":  {
+                   "main_corridor_count":  1,
+                   "side_openings":  2,
+                   "chest_count":  3,
+                   "chain_door_count":  1,
+                   "r1c_object_count":  23
+               },
+    "walkthrough":  {
+                        "path":  "qa/walkthrough_eye.mp4",
+                        "sha256":  "4e6fdaf42a266d4a386f089ee81ab0de8a4b03a9e63061c0b4da7fb89fdd51cc",
+                        "duration_s":  10,
+                        "width":  1280,
+                        "height":  720,
+                        "fps":  30,
+                        "codec":  "h264",
+                        "pix_fmt":  "yuv420p",
+                        "frames":  300
+                    },
+    "sha_failures":  [
+
+                     ]
+}

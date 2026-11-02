@@ -1,0 +1,19 @@
+Hard-gate + creative silent shots for INC_B_P01 v0.2.2. Dist ALREADY built (SHA C68DB8B6239E7ECB5025DC228619FB4B63C08C8AD06C291DCD4F0F3DE55E5948, 905163B). Do NOT rebuild dist. Do NOT modify src/** or src/config.ts (lock C8ACDEC03E4CB7256D2DCA5F2E520E6B71D369B4894680513F0C97FCB38C557E). Do NOT modify tools/*.mjs, refs_*, docs, _keep_*, _cand_*, TASK book, or other projects/processes.
+
+Read ONLY: RULES_AGENTS_S6.md beside this runner, TASK_GATE_incb022.md (UTF-8 Simplified Chinese) in C:\Users\Administrator\inc_b_v0_2_2_gate\, and this prompt. Do NOT read TASK.md full history. Do NOT read runner *.ps1/*.cmd or large *.log/*.log.err.
+
+Must:
+1) npm test PASS (no source changes if FAIL — record facts in STATUS only).
+2) Bot runs: write shots_v0_2_2/bot_runs.json with choice=guard (>=1) AND choice=fleet (>=1). Also record measured orderDepart / firstInterceptSec (target <=45s; if not reached record facts only; NEVER stealth-edit CONFIG/rhythm).
+3) Creative mute screenshots 720x1280 into shots_v0_2_2/ from THIS locked package (file:// or local static; turn OFF debug overlay / __WOS1.state JSON):
+   - V1_cam_follow_ambush.png : camera follow to ambush readable
+   - V2a_ambush_1.png / V2b_ambush_2.png / V2c_ambush_3.png : intercept triple, SHA mutually different; hard-brake shake / red X / -$30 / red flash as many as same-frame readable
+   - V3_defense_entry.png : short defense entry readable
+   - V4_cta.png : CTA
+   - shots_log.json + bot_runs.json
+4) Update STATUS_INC_B_P01_v0.2.2.md (Chinese UTF-8): package/CONFIG SHA, acc, bot, external links 0, <=2MB, screenshot list, measured times. Do NOT claim creative handoff.
+5) Rewrite box_sync_manifest.json as object {"files":[{"src":"...","box":"...","sha256":"...","bytes":N},...]} covering dist, STATUS, shots, shots_log, bot_runs. Box: package -> /workspace/playable/wos1/INC_B_P01_v0.2.2.html ; STATUS -> /workspace/playable/wos1/STATUS_INC_B_P01_v0.2.2.md ; shots/json -> /workspace/playable/wos1/shots_INC_B_v0.2.2/<name>.
+
+Forbidden: renaming old shots; identical V2 frames; leaving debug overlay; touching config.ts/src/tools; npm run build that changes SHA; creating zip/copying to box; writing EXIT yourself; claiming creative-ready.
+
+Keep responses short; edit with small patches; never print huge files or recurse node_modules.

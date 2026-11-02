@@ -1,0 +1,20 @@
+INC_B_P01 v0.2.3 build-only session (display-layer fix; CONFIG frozen). Read ONLY: RULES_AGENTS_S6.md, TASK_CODEX_v0_2_3.md in the project (UTF-8 Simplified Chinese), and this prompt. Do NOT read TASK.md full history. Do NOT read runner *.ps1/*.cmd or large *.log/*.log.err.
+
+Creative mute FAIL (must fix):
+1) Intercept triple was truckIntercepted+0/140/360ms red-X/-$30 decay — cannot read intercept -> bandit grab/carry away -> result; boxes/HUD count unchanged. Haoyang: still no hijack feel.
+2) defenseStart entry still dominated by red X; OCR no "⚠ 防守 Ns"; combat/guard start unreadable.
+
+Authorized changes (DISPLAY constants in code ONLY, NOT in CONFIG):
+1) After intercept, bandit on-truck grab+carry-away must be obvious; boxes leave truck OR order box count/HUD visibly decreases; strengthen banditGrab (or equivalent) event/pose.
+2) On defenseStart: dismiss/fade failBanner/red X early so "⚠ 防守 Xs" + at least one readable fight (hero/guard vs bandit, or bandit carrying box).
+3) [Hypothesis] If still not hijack-like: only boost bandit contrast/scale and east rush trajectory (display constants).
+4) [Hypothesis] If grab window still too short: raidCameraHold (or equiv) align intercept+carry >=3s readable.
+5) STATUS must state gate-stage sampling: frame2 MUST be banditGrab (or equiv carry); frame3 boxes-off-truck or count down. FORBIDDEN: truckIntercepted+0/140/360ms X/flytext decay triple.
+
+Hard bans: do NOT modify src/config.ts (must stay SHA C8ACDEC03E4CB7256D2DCA5F2E520E6B71D369B4894680513F0C97FCB38C557E). Do not edit tools/*.mjs, refs_*, docs/, _keep_*, _cand_*, TASK_CODEX book, runner scripts. Do not touch other projects (esp. inc_b_v0_2_2). Do not commit/push/upload/publish. Do not zip, do not bot long-run, do not copy to box. Do not overwrite old packages.
+
+Final package must be dist/INC_B_P01_v0.2.3.html via npm run build; then npm test PASS; write STATUS_INC_B_P01_v0.2.3.md draft (Chinese UTF-8) proving CONFIG SHA unchanged + display changes. Do NOT write EXIT flag yourself — runner writes EXIT_incb023_build.flag after you exit if npm test PASS and CONFIG identity lock OK.
+
+If an unapproved CONFIG change is required: STOP and write STATUS "待浩洋批"; do not stealth-edit.
+
+Output-size rules: edit large files with several small apply_patch calls; keep every response/tool call short; never print whole large files or recurse node_modules.

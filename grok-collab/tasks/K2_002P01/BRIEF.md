@@ -1,57 +1,54 @@
-# K2_002P01 BRIEF（K2 Phaser 英雄圈）
-提炼自 TASK.md（2026-10-30），两者冲突以 TASK.md 为准
+# BRIEF · K2_002P01 v3.7 击退（改包阶段）
+> 本会话只做改包；硬门（acc+bot）另开。≤8KB。冲突以 TASK.md 为准。
+> 写于 2026-11-01 18:04 Asia/Shanghai｜Jarvis 派｜Web 执行端｜档 gpt-6.1-sol / max / default（禁 priority/fast）
 
 ## 1. 目标
-K2 英雄圈网页试玩（定位：玩法原型优先、试玩广告其次），浩洋实拖能赢、观感过关后定稿。
+在底座 v3.6.9.2 上**只加击退单变量**，升版本 **v3.7**，出新包不覆盖旧包。
 
-## 2. 当前版本
-- 版本：**v3.6.9.2**（创意静音过 2026-10-30 09:47；已私聊发卡，待浩洋实拖）
-- 包：`/workspace/playable/k2_v3_6/K2_002P01_v3.6.9.2.html`　SHA `4D9C02524E2C60C5…`（1907561B）
-- CONFIG 锁：`69BF31D8…`（v3.6.9 起，Jarvis 拍板不再改）
-- 前序：v3.6.9 `FF5E42D7…`、v3.6.9.1 `7A729A6D…`（均不交）；上一可玩包 v3.6.8.2 `6D82E56D…` CONFIG `05EFC3D5…`
-- 执行机：公司 PC BJQJPC-0853 Codex
+## 2. 当前版本 / 锁
+- 底座包：`/workspace/playable/k2_v3_6/K2_002P01_v3.6.9.2.html`
+- 包 SHA：`4D9C02524E2C60C586F893D69E35EFCBB417A310C493F7A5D568968AB86AC075`（1,907,561 B）
+- CONFIG 旧锁：`69BF31D887E9F8EE81B4D29BB4406D87F77A301ABB2537F20D6FB4BFC96EC190`（相对此锁**仅增量 knockback 块**）
+- 规则锁：`/workspace/playable/K2_v3_7_knockback_rules.html`（SHA `01B7C5D070888727B2D6255096B14E12123AE80C79D13D44E69A66616B88535A`）
+- 执行机：BJQJPC-0853（machineId d812de87-cbd5-4df2-999c-d02ba6616ca1）
+- 新工程：`C:\Users\Administrator\playable_k2\k2_phaser_v3_7`（自 k2_phaser_v3_6_9_2 复制，不覆盖旧目录）
+- runner：`C:\Users\Administrator\k2_002_v3_7\`
+- EXIT：`C:\Users\Administrator\k2_002_v3_7\EXIT_k2002_v37_build.flag`
+- session：`k2002_v37_build`
+- 产物包名：`dist\K2_002P01_v3.7.html`；版本串 `K2_002P01 v3.7 (CONFIG <新SHA前8>)`
 
 ## 3. 冻结与禁改
-- CONFIG 锁 `69BF31D8…`；改 CONFIG/数值须浩洋批（不改 CONFIG 的小项 Jarvis 定）
-- 不动：布局坐标、墙 y=710、`fixedCam.y=478`、波次、`waveHpMul`、怪数值、射程、费用、地贴样式
-- 比例按浩洋批的主推 A：英雄 0.936、小兵 3.16、普通骷髅不变、重甲 1.5、Boss 1.4、BLD_VIS 1.76、`vis.padSize` 76（投币判定 `pads.size` 仍 64）
-- 动作：格子衫 SKL-0052 + ANM-0088 跑 / 0089 待机 / 0090 攻击；**SKL-0051 排除**；图集以 animtest 终版 `62B16F66` 为准；友军小兵用友军帧（不用骷髅 grunt 帧）
-- 无修理站；不做开发者调参面板、规则与循环说明页
-- 旧包不覆盖
+- 禁改：移速、血量、波次、地贴、扩圈、金币、布局坐标、wall.y、fixedCam、vis.*、射程、费用、友军/图集/绘制层美术
+- 禁叠美术；Inc-B / K2B 本轮不碰
+- 旧包/旧工程只读；不得真实上传/提交/发布（C14）
+- 其余 CONFIG 相对 v3.6.9.2 **全冻**；只许新增 `knockback` 顶层块
 
-## 4. 硬门与验收
-- 自测全 PASS（含 ctaClickable、pathLengthened、edgeHintLive、manualDepositPath、depositDwellRate 五项为 true）；CONFIG SHA 与卡一致
-- 胜率回归与 v3.6.8 逐局一致（allSame）
-- 包体 ≤2,000,000B（Meta）且局内不糊：英雄格子衫可读（总览 PNG 清楚不算）
-- 顺序：自测 → 创意静音 → 浩洋实拖；定稿必须浩洋实拖能赢
+## 4. CONFIG 增量（仅此）
+```
+knockback: {
+  dist: { grunt: 16, heavy: 8, boss: 0 },
+  duration: 0.10,
+  cooldown: 0.12,
+  interruptAttack: false,
+  flashWhite: 0.08,
+  sources: ['soldier','mg','cannon']  // 若代码英雄有直伤则并入 'hero'
+}
+```
+规则摘要：方向=伤害来源→怪推开；不打断攻击；boss 0；闪白≤0.08 + 1 帧压扁弹回；同怪 CD 内不叠；机枪「一顿一顿推」非高频抖。
 
-## 5. 浩洋最新原话（仍生效）
-- 2026-10-29 13:42（卡片）：「002 v3.6.9 批主推 A」
-- 2026-10-29 10:53（实拖 v3.6.8.2）：「升级的地贴、建筑和角色的比例有问题，角色太大了，也没有动作」→ v3.6.9 线正在解
-- 2026-10-28 11:16：「底部留白压到50PX就差不多了」（已落为 fixedCam.y=478）
-- 2026-10-28 10:26（实拖 v3.6.7）：「下半部分整体下移，底部留白太多了，角色的资产替换看起来太模糊，没有动作和打击特效，升级地贴的样式要换一下，现在看不出来是用来升级的」【Jarvis 定：仍是验收口径（不糊、有动作和打击特效、地贴看得出是升级位）】
-- 2026-10-22 23:19（回 Web 四条）：「1、2可以。3、4不用」= 放开时长/CTA、包体；不做调参面板、规则说明页【Jarvis 定：以后定的 ≤2,000,000B 门为准，10-22 的「放开」已被取代】
-- 2026-10-22 23:17：「让整体布局看上去更规整」；「…可能会做为给研发和素材团队的玩法原型，可以把规则和循环做的完善一点」
-- 2026-10-22 19:12：「修理的建筑要不然去掉吧」
-- 2026-10-20：「英雄换成红格子衬衫的村民吧，因为他没有攻击能力」
+## 5. 硬门与验收（本阶段）
+- 改包 EXIT PASS：新包存在、版本串 v3.7、cfg_diff 仅 knockback、外链 0、npm test 过、STATUS 中文 UTF-8、CONFIG 新 SHA ≠ 旧锁
+- 静音口径（写 STATUS，硬门/创意另开）：贴怪砍/扫可读「打中+往回弹」；机枪一顿一顿推
+- **本阶段不交创意、不发卡、不宣称可交浩洋实拖**
 
-## 6. 当前一步 / 下一步
-- 当前：等浩洋实拖 v3.6.9.2（Codex 无改包任务）
-- 下一步：浩洋实拖过 → 定稿；不过 → Jarvis 按原话定改点再开版
-- 排队：v3.7 击退；「规则与循环补全清单」由产品出后发卡批
+## 6. 浩洋授权
+- 2026-11-01：浩洋批 CONFIG 开改包（Jarvis 派活）→ v3.7 击退
+- 产品规则锁见上（2026-10-19）
 
-## 7. 已知软注
-- 英雄可见宽仅 40 多 px，可读性等实拖确认
-- 底栏「→」显示成「?」；机枪合并框不能用（比例对照阶段记）
-- 机器人在 HQ 边卡住（寻路问题，非数值）
-- config.ts 第 17–18 行旧注释未删
-- 待浩洋决定的 v3.6.9 美术卡：英雄保留 npc_man_02 还是换格子衫、UE 5.5 装哪台机【Jarvis 定：随 13:42 批 A、在用 SKL-0052 视为结案；如有出入以 TASK 为准】
+## 7. 当前一步 / 下一步
+- 当前（2026-11-02 08:24:09 Asia/Shanghai）：**改包已重启**。上轮 PC EXIT **FAIL** `BLOCKED all capacity 36 rounds` @ 2026-11-02 03:49:30+08；wrapper/cmd 已死。Web 清残留锁后以 gpt-6.1-sol/max/default 重启：wrapper **180480** cmd **139992**；HEADER PASS @ 08:23:47。工程续做（已有 knockback CONFIG `60AD5D62…` + dist 未过 GATE；缺 STATUS_v3_7/deliverables）。Inc-B 仍排队。
+- 下一步：等本轮 EXIT → PASS 则回拉 dist/STATUS/shots → **另开**硬门（acc+bot）；FAIL 再按项修。不交创意、不发卡。
 
-## 8. 需要时查 TASK.md 的哪一节
-- 「当前版本」（r5 坐标、旧包 SHA）
-- 「2026-10-29 产品｜v3.6.9 比例方案」
-- 「2026-10-29 13:42 浩洋（卡片）」
-- 「2026-10-29 19:57 v3.6.9 包到…开 v3.6.9.1」
-- 「2026-10-30 01:40 创意静音｜v3.6.9.1 不过 → 开 v3.6.9.2」
-- 「2026-10-28 11:16 浩洋原话（看 r2 后）」
-- 「验收口径」「版本历史（一行一版）」「已知问题与排队事项」
+## 8. 已知软注
+- 底座 selftest 软项 pathLengthened/edgeHintLive 历史 false 不挡本版（击退无关）
+- 英雄是否直伤：以代码为准，有则 sources 加 hero

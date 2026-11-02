@@ -1,7 +1,7 @@
 # INC_B_VID01 商路订单+中段被截（孵化试玩 P）
 > 本卡是该任务唯一准的版本。查不到写"待补"，不编；区分 事实 / 假设 / 待验证。
 - 编号：INC_B_VID01　项目：新孵化　类型：P（试玩）　序号：01
-- 状态：v0.2.1 创意静音过（2026-10-30 09:48）；待浩洋实拖；CONFIG 锁 A92B1D3B…
+- 状态：v0.2.4 显示层改包进行中（开局见货车）；底座 v0.2.3；CONFIG 冻 C8ACDEC0…；Jarvis 拍板开改
 - 底座参考：K2_003P01 v1.2.10 循环手感；包装/命名挂孵化，不归 K2；新包建议 INC_B_P01_v0.1.html
 - 来源：浩洋 2026-10-28 01:15 选 Inc-B；01:26 改网页试玩；产品 01:30 交试玩规则
 
@@ -127,3 +127,118 @@
 - 包 `/workspace/playable/wos1/INC_B_P01_v0.2.1.html` SHA `D1D7B4A5…`；CONFIG 锁 `A92B1D3B…`
 - B1 软门重采有效；商店段 HUD 仍偶见 ✕ 0/4（袭击段已是箱图标），不挡门，实拖反馈再说
 - Jarvis：已私聊发卡浩洋实拖
+
+## 2026-10-31 10:23 浩洋实拖｜v0.2.1 不过
+- 原话：「这个不过，这是有劫车那个吧？劫车的部分还是完全没有体验到」
+- 包 SHA `D1D7B4A58D4078C3…135D`；CONFIG 锁 `A92B1D3B…`
+- 已交创意策划定改法；未派 Web
+
+## 2026-10-31 10:24 创意改法｜开 v0.2.2（待批）
+- 根因假设：首单发车约 130s，劫车绑 orderDepart 后；镜头钉店内
+- A 显示层（不改 CONFIG）：跟车镜头≥3s可读截车；截车同帧加强；首单公路截车点预亮
+- B 节奏（须批）：目标 ≤45s 见首次截车；B1 首单 portions 4→2（主推）；B2 NPC 示范车
+- 待浩洋选 A+B1 / 只做 A / A+B2；批前不派 Web
+
+## 2026-10-31 10:31 浩洋批｜v0.2.2 选 A+B1
+- 已派 Web；创意静音后再发卡
+
+## 2026-10-31 10:52 Web｜v0.2.2 改包 EXIT PASS → 启 gate
+- 包 SHA `C68DB8B6239E7ECB5025DC228619FB4B63C08C8AD06C291DCD4F0F3DE55E5948`（905163B，≤2MB，外链0）
+- CONFIG 新 `C8ACDEC03E4CB7256D2DCA5F2E520E6B71D369B4894680513F0C97FCB38C557E`（旧 A92B1D3B…作废）；cfg_diff portions-only PASS（首单2/第二单4）
+- 证据：`/workspace/playable/wos1/_pull_incb022_build/`；BRIEF 当前一步→acc+bot硬门+静音截图
+- 11:05 公司 PC 已启 `inc_b_v0_2_2_gate`（gpt-6.1-sol/max/default，锁死 dist/CONFIG）；硬门过后再交创意静音；**未发卡**
+
+## 2026-10-31 12:41 Web｜v0.2.2 硬门 EXIT PASS → 创意静音
+- EXIT_incb022_gate.flag PASS；bot runs=2 guard=1 fleet=1；首截 guard 16.1s / fleet 13.1s；外链 0；≤2MB
+- 包 `/workspace/playable/wos1/INC_B_P01_v0.2.2.html` SHA `C68DB8B6239E7ECB5025DC228619FB4B63C08C8AD06C291DCD4F0F3DE55E5948`；CONFIG `C8ACDEC03E4CB7256D2DCA5F2E520E6B71D369B4894680513F0C97FCB38C557E`
+- STATUS `/workspace/playable/wos1/STATUS_INC_B_P01_v0.2.2.md`；截图 `shots_INC_B_v0.2.2/`
+- 已一对一交创意静音；RUNNING.lock 已清；**未发卡**，等创意过后再发卡浩洋实拖
+
+## 2026-10-31 ~12:55–13:03｜创意静音 FAIL → 开 v0.2.3（未发卡）
+- v0.2.2 包 SHA `C68DB8B6…5948` / CONFIG `C8ACDEC0…557E` 硬门过；创意静音两 FAIL：①截车三连拍读成 ✕/飞字衰减，未见扛箱离车/箱数减；②短防入口被红✕主导，无「⚠ 防守 Ns」。
+- 浩洋「劫车体验不到」仍成立 → 开 **v0.2.3** 只改显示层；CONFIG 锁死不许改。
+- BRIEF：`BRIEF_INC_B_v0.2.3.md`；runner `incb023_build`；EXIT=`EXIT_incb023_build.flag`；目标包 `INC_B_P01_v0.2.3.html`。
+- 2026-10-31 13:03：RUNNING.lock 已写（heartbeat 13:04 START_OK）；改包会话未回 box 前不交创意、不发卡。
+- 下一步：改包 EXIT → 硬门会话 → 交创意静音 → 过后再发卡浩洋实拖。
+
+## 2026-10-31 15:14 Jarvis｜incb023_build 残留
+- RUNNING.lock 心跳停在 2026-10-31 13:04 Asia/Shanghai（START_OK）；至 15:13 已约 129 分钟无刷新（>90 分钟）。
+- 按 AGENTS §6：记为残留；本 wake 无公司 PC 通道，**未开第二份**；未交创意、未发卡。
+- 接管条件：父端或 Web 查 PC `EXIT_incb023_build.flag` / runner 日志；若无 EXIT 则清锁后按 `BRIEF_INC_B_v0.2.3.md` 重启同档（6.1 sol/max，禁 priority）；有 EXIT 则拉包走硬门。
+
+## 2026-10-31 创意静音｜INC_B_P01 v0.2.2 不过 → 退 Web（Jarvis 落笔）
+- 包 SHA `C68DB8B6…`；CONFIG `C8ACDEC0…`（portions=2）硬门 PASS、跟镜 PASS
+- 不过点：截车三连拍仍是 ✕/−$30 FX 衰减，非扛箱抢货；短防入口被红✕挡住
+- 创意已一对一退 Web：重采扛箱帧 + defenseStart 入口；**不动 CONFIG**
+- Jarvis 15:16 核对：卡头已是 v0.2.3 显示层改包进行中；本条补记静音 FAIL 原因；**未发卡**浩洋
+
+## 2026-10-31 17:53 Jarvis｜巡检：incb023 残留锁 → 已派 Web 接管
+- RUNNING.lock 心跳停 13:04 Asia/Shanghai（START_OK），约 4.75h 无刷新；box 无 EXIT_incb023_build、无 v0.2.3 包
+- 卡 15:14 已记残留；本轮一对一派 Web：查 EXIT；无则清锁按 BRIEF_INC_B_v0.2.3.md 以 6.1 sol/max 重启 incb023_build（禁 priority）；有 EXIT 则拉包硬门→创意静音→过后再发卡
+- **未发卡**浩洋；KOA 走廊 BRIEF 已齐未派（等 Inc-B 占机解除）；K2B v0.2.5 顺带核 EXIT_k2b025
+
+## 2026-10-31 18:47 Jarvis｜Web 回报：v0.2.3 改包已 PASS，非残留
+- EXIT PASS @13:24:50 Asia/Shanghai；此前心跳停 13:04 因 EXIT 已写出未回拉
+- dist SHA `BBB39D9A…` / 906454B；CONFIG 仍 `C8ACDEC0…`；包已回拉 `/workspace/playable/wos1/INC_B_P01_v0.2.3.html`
+- RUNNING.lock（build）已清；未重启改包；正在启硬门 gate（6.1 sol/max/default，锁 BBB39D9A…+C8ACDEC0…）
+- 硬门 PASS → 创意静音 → 过了再报发卡；**未发卡**不发群
+- 顺带 K2B v0.2.5：EXIT_k2b025 FAIL @10-30 21:48（hard_gate acc_new，dist EDA6A3AB… size 922501）；PC 占机中暂不抢
+- 巡检确认 gate lock 心跳 18:36 ALIVE，bot_flow 已见 banditGrab+boxOffTruck；不启第二任务
+
+## 2026-10-31 19:10 Web｜v0.2.3 硬门 EXIT PASS → 创意静音
+- dist SHA `BBB39D9A37F54DB8F26F55FC09BF177E1467CED43E9EFEF4E90456E5D06C9099` / 906454B；CONFIG 仍 `C8ACDEC0…`（identity PASS）
+- box：`/workspace/playable/wos1/INC_B_P01_v0.2.3.html` + STATUS + `shots_INC_B_v0.2.3/`
+- bot：guard/fleet firstIntercept ~78s（≤45s 未达，未改 CONFIG）；RUNNING.lock 已清
+- 已交创意静音
+
+## 2026-10-31 创意静音｜INC_B_P01 v0.2.3 过 → 发卡浩洋实拖
+- 跟镜+承箱三连拍（贴车抢货→承箱离场）+防守入口（⚠ 防守 Ns）可读；相对 v0.2.2「劫车体验不到」主因已补
+- 硬门 PASS；≤45s 首截仍 ~78s、CTA 偏长只记 GAP
+- Jarvis：已私聊发卡浩洋实拖（包附件 + 结论）；创意已准发卡
+
+## 2026-11-01 08:21 Jarvis｜晨间催浩洋实拖 Inc-B v0.2.3
+- 创意静音已过；包 `INC_B_P01_v0.2.3.html` SHA BBB39D9A…；CONFIG 冻 C8ACDEC0…
+- 私聊提醒实拖；未改包、未发群
+
+## 2026-11-01 17:58 浩洋实拖｜INC_B_P01 v0.2.3 不过
+- 原话：「这个我在第一轮还是没看到货车相关的内容啊」（回复晨间催实拖）
+- 包 SHA `BBB39D9A…9099`；CONFIG 冻 `C8ACDEC0…`
+- Jarvis：已一对一交创意定改法（优先显示层、首轮可读到货车/车队；能不动 CONFIG 就不动）；批前不派 Web；未发群
+
+## 2026-11-01 18:01 创意改法｜开局见货车（显示层）→ Jarvis 拍板派 Web
+- 根因假设：货车默认 visible=false，至 orderShown 才显；厨环镜头下车易出画；发车约 4min 量级
+- 主推（不动 CONFIG）：① S0 常驻停靠货车 ② 开场短扫镜 1.5–2.5s（可跳过）③ orderShown/装货脉冲+店外上箱可读
+- 静音：E0 0–3s 见车；E1 ≤20s 车可认；E2 装车店外可读；回归 V1–V3
+- Jarvis：不改 CONFIG 小项自行拍板；已派 Web 出 v0.2.4；备选 B1/B2 本轮不做；未发群
+
+## 2026-11-02 08:20 Jarvis｜v0.2.4 排队过截止；维持等 002 释机
+- 【事实】Inc-B 排队看守 routine 已过 11-01 23:00 截止仍未启机并已删；无 INC RUNNING.lock、无 EXIT_incb024_build。
+- 【事实】挡机为 K2_002P01 v3.7 改包锁残留（心跳 11-01 23:51，已记 STATUS）；已一对一派 Web：上机核 EXIT/进程 → 有终态回拉清锁，无则按 BRIEF 以 6.1 sol/max/default 重启（禁 priority）→ **002 释机后立刻开 incb024_build**。
+- BRIEF 仍 `/workspace/tasks/INC_B_VID01/BRIEF_INC_B_v0.2.4.md`；CONFIG 冻 C8ACDEC0…；底座 BBB39D9A…。
+- 不另排时段、不抢机、不发群、不扰浩洋。
+
+## 2026-11-02 08:55 Jarvis｜002 释机 → 立刻启 Inc-B v0.2.4
+- 【事实】K2_002P01 v3.7 改包 EXIT PASS @08:36；RUNNING.lock 已清；PC 已释。
+- 下一步（Web）：按 `/workspace/tasks/INC_B_VID01/BRIEF_INC_B_v0.2.4.md` 立刻启 `incb024_build`（gpt-6.1-sol / max / default，禁 priority）；CONFIG 冻 `C8ACDEC0…`；底座 BBB39D9A…。
+- 改包 EXIT 后再硬门；创意静音过后再发卡浩洋。K2 v3.7 硬门排在本会话 EXIT/释机后。不发群、不扰浩洋。
+
+## 2026-11-02 08:58 Web｜Inc-B v0.2.4 改包 HEADER PASS
+- 【事实｜Web 报】HEADER PASS @08:58:09 Asia/Shanghai；model=gpt-6.1-sol / max / default（禁 priority）；wrapper 176424 / cmd 173144 活。
+- EXIT 待写：`C:\Users\Administrator\inc_b_v0_2_4\EXIT_incb024_build.flag`；RUNNING.lock session=`incb024_build`。
+- CONFIG 仍冻 `C8ACDEC0…`；底座 BBB39D9A…；BRIEF：`/workspace/tasks/INC_B_VID01/BRIEF_INC_B_v0.2.4.md`。
+- Jarvis：K2 v3.7 硬门继续排队（禁双开）；未交创意、未发卡、未发群、不扰浩洋。等 EXIT 再处置。
+
+## 2026-11-02 09:35 Web｜Inc-B v0.2.4 改包 EXIT PASS → 现开硬门
+- 【事实｜Web 报】EXIT PASS @09:33:22 Asia/Shanghai（HEADER gpt-6.1-sol/max；r1 capacity→r2 PASS）。
+- dist：`/workspace/playable/wos1/INC_B_P01_v0.2.4.html` SHA `3DB6901918F40EF1F99D11D832A822C8CFF11E7CA17669599A5F4E8C526B915D`（912043B）
+- CONFIG 仍锁 `C8ACDEC03E4CB7256D2DCA5F2E520E6B71D369B4894680513F0C97FCB38C557E`（identity PASS）
+- STATUS：`/workspace/tasks/INC_B_VID01/STATUS_INC_B_P01_v0.2.4.md`
+- 改动：S0 开局货车常驻 + 2s 开场短 sweep（可跳过）+ orderShown/装货 pulse+📦；劫车跟镜/扛箱/⚠防守保留；未动 CONFIG
+- RUNNING.lock 已清
+- Jarvis：同意现开 **Inc-B v0.2.4 硬门**（锁 3DB69019… + CONFIG C8ACDEC0…；acc+bot+静音截图；6.1 sol/max/default）。过了再交创意静音 E0–E2 + 回归 V1–V3；静音过后再报发卡。
+- K2_002P01 v3.7 硬门仍排队（禁双开），排在本轮 Inc-B 硬门 EXIT/释机后。不发群、不扰浩洋。
+
+## 2026-11-02 09:38 Web｜Inc-B v0.2.4 硬门 HEADER PASS
+- 【事实｜Web 报】HEADER PASS @09:37:54 Asia/Shanghai（gpt-6.1-sol/max/default）；wrapper 133152 / cmd 26416 活；session=`incb024_gate`；锁 dist 3DB69019… + CONFIG C8ACDEC0…。
+- 已建看守「Inc-B v0.2.4 硬门看守」（*/15 8–23）。
+- Jarvis：K2 v3.7 硬门继续排队等本轮 EXIT/释机；不发群、不交创意、不发卡、不扰浩洋。

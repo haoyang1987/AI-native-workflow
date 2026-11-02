@@ -1,0 +1,71 @@
+{
+  "chosen_building": "warehouse",
+  "existing_shell_bbox_m": [
+    24.0,
+    38.0,
+    6.0,
+    18.0
+  ],
+  "corridor_polyline_m": [
+    [
+      26.6,
+      12.0,
+      0.18
+    ],
+    [
+      35.2,
+      12.0,
+      0.18
+    ]
+  ],
+  "doorway_centers_m": [
+    [
+      29.25,
+      13.65,
+      0.1
+    ],
+    [
+      32.55,
+      10.35,
+      0.1
+    ]
+  ],
+  "chest_world_position_m": [
+    29.25,
+    15.35,
+    0.42
+  ],
+  "chain_door_world_position_m": [
+    35.78,
+    12.0,
+    1.18
+  ],
+  "object_names": [
+    "R1C_CHAIN_DOOR_01",
+    "R1C_CHAIN_DOOR_CHAIN_01",
+    "R1C_CHAIN_DOOR_CHAIN_02",
+    "R1C_CHAIN_DOOR_FRAME_L",
+    "R1C_CHAIN_DOOR_FRAME_R",
+    "R1C_CHAIN_DOOR_LOCK",
+    "R1C_CHEST_01_BASE",
+    "R1C_CHEST_01_LID",
+    "R1C_CHEST_01_LOCK",
+    "R1C_CORRIDOR_WALL_N_A",
+    "R1C_CORRIDOR_WALL_N_B",
+    "R1C_CORRIDOR_WALL_N_C",
+    "R1C_CORRIDOR_WALL_S_A",
+    "R1C_CORRIDOR_WALL_S_B",
+    "R1C_PLAN_CAMERA",
+    "R1C_SIDE_ROOM_N_BACK",
+    "R1C_SIDE_ROOM_N_E",
+    "R1C_SIDE_ROOM_N_W",
+    "R1C_SIDE_ROOM_S_BACK",
+    "R1C_SIDE_ROOM_S_E",
+    "R1C_SIDE_ROOM_S_W",
+    "R1C_WALK_PATH"
+  ],
+  "clear_width_m": 3.0,
+  "wall_height_m": 2.4,
+  "capsule_proxy_radius_m": 0.35,
+  "design_notes": "Extended the existing warehouse shell only. Street roads, perimeter, entry, spawn markers and wave markers were left frozen. One straight main corridor reaches a chain-lock door; north and south side-room openings are walkable doorways. Grey materials use no ImageTexture nodes."
+}

@@ -75,3 +75,9 @@
 
 - 2026-10-30 22:35 Jarvis 落笔试点 skill：blender-greybox-delivery、phaser-playable-release（计划模板、两阶段审查、新鲜证据门）；草案见 reports/skill_pilot_*_20261030.md；Grok 侧命名不动、不 UpdateSkill。
 - 2026-10-30 22:40 Jarvis 落笔试点 skill：codex-dispatch（浩洋指定与 greybox 并列；草案 reports/skill_pilot_codex-dispatch_20261030.md）。
+
+## 2026-11-02 去重（来源：AI 应用专家周一去重建议；Jarvis 拍板）
+- AGENTS.md：删「## 7. 10-30 升层」节，按主题并入：灰模穿插=0＋俯视动线 → §6.3 执行分工 C20（细则见 skill blender-greybox-delivery）；视频附 H.264 → C21；读写权限见 README → §0。其他条文未改。
+- AGENTS.md §6.1：新增一条——BRIEF 不再整份复制规则文件，只写主本路径＋SHA256；runner 确需快照须注明快照 SHA，任务结束删快照。
+- NEO.md「待 Jarvis 定」区：10-27 11:08 H.264 原句删除，换成「H.264 已升 AGENTS（10-30，见 C21）」；原句追加到 archive/NEO_task_specific.md。
+- 删除 K2_SCN01/v3e_r9_corridor_r1/_rules/ 副本（任务已完成），改记 _rules_snapshot.txt（副本 SHA＋主本路径与当前 SHA）。

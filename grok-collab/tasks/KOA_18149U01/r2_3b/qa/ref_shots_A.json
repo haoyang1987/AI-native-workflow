@@ -1,0 +1,604 @@
+{
+  "schema": "koa_ref_shots_v1",
+  "reference_id": "KOA_18149U01",
+  "source": "source/KOA_18149U01.mp4",
+  "analysis_window": {
+    "tc_in": "00:00.000",
+    "tc_out": "00:10.000",
+    "fps": 30,
+    "canvas": "1920x1080",
+    "content_aspect": "portrait_center_with_blurred_side_fill",
+    "visible_picture": "crop x=656..1263 from 1920x1080 source"
+  },
+  "method": {
+    "evidence": [
+      "r2_2/ref/reference_breakdown_A.json",
+      "r2_2/ref/reference_notes_A.md",
+      "r2_2/ref/shot_list_A.csv",
+      "r2_2/qa/_ref_work/A/s01.png..s05.png"
+    ],
+    "timestamps": "existing shot list; center/hero estimates from representative probes",
+    "confidence_legend": {
+      "O": "directly observed",
+      "I": "inferred from geometry/probe",
+      "H": "assumption"
+    }
+  },
+  "shots": [
+    {
+      "shot_id": "A_s01",
+      "tc_in": "00:00.000",
+      "tc_out": "00:01.500",
+      "view_type": "isometric_full_body_exterior",
+      "pitch_deg": 50,
+      "yaw_deg": 45,
+      "focal_est_mm": 50,
+      "projection": "orthographic_like",
+      "hero_fraction": 0.1037037037037037,
+      "hero_center_xy": [
+        0.5888157894736842,
+        0.5180555555555556
+      ],
+      "motion": "light_follow_push_toward_door",
+      "confidence": "O",
+      "motion_window": {
+        "type": "follow_push",
+        "start_s": 0.0,
+        "end_s": 1.5,
+        "amplitude_m_est": 0.5,
+        "amplitude_confidence": "I"
+      },
+      "hero_height_frac": 0.1037037037037037,
+      "pitch_est_deg": 50.0,
+      "visible_px": [
+        608,
+        1080
+      ],
+      "measure_method": "Visible picture only; A cropped source x=656..1263 (608x1080), B full 1280x720 frame. Hero bbox manually traced feet-to-top-of-head, excluding health bar, name tags and FX. Pitch is visual estimate from floor-tile convergence/wall perspective.",
+      "samples": [
+        {
+          "sample_index": 1,
+          "time_s": 0.3,
+          "bbox_px": [
+            301,
+            504,
+            415,
+            616
+          ],
+          "hero_height_frac": 0.1037037037037037,
+          "hero_center_xy": [
+            0.5888157894736842,
+            0.5185185185185185
+          ],
+          "visible_px": [
+            608,
+            1080
+          ],
+          "evidence_image": "C:\\Users\\Administrator\\koa_18149u01\\r2_3b\\qa\\ref_measure\\A_s01_00.30.png",
+          "pitch_est_deg": 50.0,
+          "source_time_s": 0.3,
+          "clip_time_s": 0.3
+        },
+        {
+          "sample_index": 2,
+          "time_s": 0.8,
+          "bbox_px": [
+            301,
+            503,
+            415,
+            616
+          ],
+          "hero_height_frac": 0.10462962962962963,
+          "hero_center_xy": [
+            0.5888157894736842,
+            0.5180555555555556
+          ],
+          "visible_px": [
+            608,
+            1080
+          ],
+          "evidence_image": "C:\\Users\\Administrator\\koa_18149u01\\r2_3b\\qa\\ref_measure\\A_s01_00.80.png",
+          "pitch_est_deg": 50.0,
+          "source_time_s": 0.8,
+          "clip_time_s": 0.8
+        },
+        {
+          "sample_index": 3,
+          "time_s": 1.2,
+          "bbox_px": [
+            302,
+            504,
+            416,
+            615
+          ],
+          "hero_height_frac": 0.10277777777777777,
+          "hero_center_xy": [
+            0.5904605263157895,
+            0.5180555555555556
+          ],
+          "visible_px": [
+            608,
+            1080
+          ],
+          "evidence_image": "C:\\Users\\Administrator\\koa_18149u01\\r2_3b\\qa\\ref_measure\\A_s01_01.20.png",
+          "pitch_est_deg": 50.0,
+          "source_time_s": 1.2,
+          "clip_time_s": 1.2
+        }
+      ],
+      "median": {
+        "hero_height_frac": 0.1037037037037037,
+        "hero_center_xy": [
+          0.5888157894736842,
+          0.5180555555555556
+        ],
+        "pitch_est_deg": 50.0,
+        "visible_px": [
+          608,
+          1080
+        ]
+      }
+    },
+    {
+      "shot_id": "A_s02",
+      "tc_in": "00:01.500",
+      "tc_out": "00:03.000",
+      "view_type": "isometric_room_entry",
+      "pitch_deg": 50,
+      "yaw_deg": 45,
+      "focal_est_mm": 50,
+      "projection": "orthographic_like",
+      "hero_fraction": 0.11851851851851852,
+      "hero_center_xy": [
+        0.5888157894736842,
+        0.5282407407407408
+      ],
+      "motion": "follow_into_room_with_short_forward_push",
+      "confidence": "O",
+      "motion_window": {
+        "type": "follow_push",
+        "start_s": 1.5,
+        "end_s": 3.0,
+        "amplitude_m_est": 0.8,
+        "amplitude_confidence": "I"
+      },
+      "hero_height_frac": 0.11851851851851852,
+      "pitch_est_deg": 50.0,
+      "visible_px": [
+        608,
+        1080
+      ],
+      "measure_method": "Visible picture only; A cropped source x=656..1263 (608x1080), B full 1280x720 frame. Hero bbox manually traced feet-to-top-of-head, excluding health bar, name tags and FX. Pitch is visual estimate from floor-tile convergence/wall perspective.",
+      "samples": [
+        {
+          "sample_index": 1,
+          "time_s": 1.8,
+          "bbox_px": [
+            296,
+            508,
+            419,
+            633
+          ],
+          "hero_height_frac": 0.11574074074074074,
+          "hero_center_xy": [
+            0.5879934210526315,
+            0.5282407407407408
+          ],
+          "visible_px": [
+            608,
+            1080
+          ],
+          "evidence_image": "C:\\Users\\Administrator\\koa_18149u01\\r2_3b\\qa\\ref_measure\\A_s02_01.80.png",
+          "pitch_est_deg": 50.0,
+          "source_time_s": 1.8,
+          "clip_time_s": 1.8
+        },
+        {
+          "sample_index": 2,
+          "time_s": 2.3,
+          "bbox_px": [
+            302,
+            508,
+            414,
+            636
+          ],
+          "hero_height_frac": 0.11851851851851852,
+          "hero_center_xy": [
+            0.5888157894736842,
+            0.5296296296296297
+          ],
+          "visible_px": [
+            608,
+            1080
+          ],
+          "evidence_image": "C:\\Users\\Administrator\\koa_18149u01\\r2_3b\\qa\\ref_measure\\A_s02_02.30.png",
+          "pitch_est_deg": 50.0,
+          "source_time_s": 2.3,
+          "clip_time_s": 2.3
+        },
+        {
+          "sample_index": 3,
+          "time_s": 2.8,
+          "bbox_px": [
+            309,
+            495,
+            424,
+            638
+          ],
+          "hero_height_frac": 0.13240740740740742,
+          "hero_center_xy": [
+            0.602796052631579,
+            0.524537037037037
+          ],
+          "visible_px": [
+            608,
+            1080
+          ],
+          "evidence_image": "C:\\Users\\Administrator\\koa_18149u01\\r2_3b\\qa\\ref_measure\\A_s02_02.80.png",
+          "pitch_est_deg": 50.0,
+          "source_time_s": 2.8,
+          "clip_time_s": 2.8
+        }
+      ],
+      "median": {
+        "hero_height_frac": 0.11851851851851852,
+        "hero_center_xy": [
+          0.5888157894736842,
+          0.5282407407407408
+        ],
+        "pitch_est_deg": 50.0,
+        "visible_px": [
+          608,
+          1080
+        ]
+      }
+    },
+    {
+      "shot_id": "A_s03",
+      "tc_in": "00:03.000",
+      "tc_out": "00:06.000",
+      "view_type": "isometric_corridor_combat",
+      "pitch_deg": 50,
+      "yaw_deg": 45,
+      "focal_est_mm": 50,
+      "projection": "orthographic_like",
+      "hero_fraction": 0.13055555555555556,
+      "hero_center_xy": [
+        0.6537828947368421,
+        0.5171296296296296
+      ],
+      "motion": "diagonal_track_push_BR_to_TL; combat recoil/FX",
+      "confidence": "O",
+      "motion_window": {
+        "type": "diagonal_track_push",
+        "start_s": 3.0,
+        "end_s": 6.0,
+        "amplitude_m_est": 2.0,
+        "amplitude_confidence": "I"
+      },
+      "hero_height_frac": 0.13055555555555556,
+      "pitch_est_deg": 50.0,
+      "visible_px": [
+        608,
+        1080
+      ],
+      "measure_method": "Visible picture only; A cropped source x=656..1263 (608x1080), B full 1280x720 frame. Hero bbox manually traced feet-to-top-of-head, excluding health bar, name tags and FX. Pitch is visual estimate from floor-tile convergence/wall perspective.",
+      "samples": [
+        {
+          "sample_index": 1,
+          "time_s": 3.5,
+          "bbox_px": [
+            340,
+            488,
+            456,
+            635
+          ],
+          "hero_height_frac": 0.1361111111111111,
+          "hero_center_xy": [
+            0.6546052631578947,
+            0.5199074074074074
+          ],
+          "visible_px": [
+            608,
+            1080
+          ],
+          "evidence_image": "C:\\Users\\Administrator\\koa_18149u01\\r2_3b\\qa\\ref_measure\\A_s03_03.50.png",
+          "pitch_est_deg": 50.0,
+          "source_time_s": 3.5,
+          "clip_time_s": 3.5
+        },
+        {
+          "sample_index": 2,
+          "time_s": 4.5,
+          "bbox_px": [
+            338,
+            488,
+            456,
+            628
+          ],
+          "hero_height_frac": 0.12962962962962962,
+          "hero_center_xy": [
+            0.6529605263157895,
+            0.5166666666666667
+          ],
+          "visible_px": [
+            608,
+            1080
+          ],
+          "evidence_image": "C:\\Users\\Administrator\\koa_18149u01\\r2_3b\\qa\\ref_measure\\A_s03_04.50.png",
+          "pitch_est_deg": 50.0,
+          "source_time_s": 4.5,
+          "clip_time_s": 4.5
+        },
+        {
+          "sample_index": 3,
+          "time_s": 5.5,
+          "bbox_px": [
+            341,
+            488,
+            454,
+            629
+          ],
+          "hero_height_frac": 0.13055555555555556,
+          "hero_center_xy": [
+            0.6537828947368421,
+            0.5171296296296296
+          ],
+          "visible_px": [
+            608,
+            1080
+          ],
+          "evidence_image": "C:\\Users\\Administrator\\koa_18149u01\\r2_3b\\qa\\ref_measure\\A_s03_05.50.png",
+          "pitch_est_deg": 50.0,
+          "source_time_s": 5.5,
+          "clip_time_s": 5.5
+        }
+      ],
+      "median": {
+        "hero_height_frac": 0.13055555555555556,
+        "hero_center_xy": [
+          0.6537828947368421,
+          0.5171296296296296
+        ],
+        "pitch_est_deg": 50.0,
+        "visible_px": [
+          608,
+          1080
+        ]
+      }
+    },
+    {
+      "shot_id": "A_s04",
+      "tc_in": "00:06.000",
+      "tc_out": "00:09.000",
+      "view_type": "isometric_room_corner_loot",
+      "pitch_deg": 50,
+      "yaw_deg": 45,
+      "focal_est_mm": 50,
+      "projection": "orthographic_like",
+      "hero_fraction": 0.12407407407407407,
+      "hero_center_xy": [
+        0.615953947368421,
+        0.49722222222222223
+      ],
+      "motion": "hold_follow_with_small_reframe_to_chest",
+      "confidence": "O",
+      "motion_window": {
+        "type": "hold_reframe",
+        "start_s": 6.0,
+        "end_s": 9.0,
+        "amplitude_m_est": 0.3,
+        "amplitude_confidence": "H"
+      },
+      "hero_height_frac": 0.12407407407407407,
+      "pitch_est_deg": 50.0,
+      "visible_px": [
+        608,
+        1080
+      ],
+      "measure_method": "Visible picture only; A cropped source x=656..1263 (608x1080), B full 1280x720 frame. Hero bbox manually traced feet-to-top-of-head, excluding health bar, name tags and FX. Pitch is visual estimate from floor-tile convergence/wall perspective.",
+      "samples": [
+        {
+          "sample_index": 1,
+          "time_s": 6.5,
+          "bbox_px": [
+            316,
+            469,
+            430,
+            605
+          ],
+          "hero_height_frac": 0.1259259259259259,
+          "hero_center_xy": [
+            0.6134868421052632,
+            0.49722222222222223
+          ],
+          "visible_px": [
+            608,
+            1080
+          ],
+          "evidence_image": "C:\\Users\\Administrator\\koa_18149u01\\r2_3b\\qa\\ref_measure\\A_s04_06.50.png",
+          "pitch_est_deg": 50.0,
+          "source_time_s": 6.5,
+          "clip_time_s": 6.5
+        },
+        {
+          "sample_index": 2,
+          "time_s": 7.5,
+          "bbox_px": [
+            319,
+            470,
+            430,
+            603
+          ],
+          "hero_height_frac": 0.12314814814814815,
+          "hero_center_xy": [
+            0.615953947368421,
+            0.49675925925925923
+          ],
+          "visible_px": [
+            608,
+            1080
+          ],
+          "evidence_image": "C:\\Users\\Administrator\\koa_18149u01\\r2_3b\\qa\\ref_measure\\A_s04_07.50.png",
+          "pitch_est_deg": 50.0,
+          "source_time_s": 7.5,
+          "clip_time_s": 7.5
+        },
+        {
+          "sample_index": 3,
+          "time_s": 8.5,
+          "bbox_px": [
+            319,
+            470,
+            430,
+            604
+          ],
+          "hero_height_frac": 0.12407407407407407,
+          "hero_center_xy": [
+            0.615953947368421,
+            0.49722222222222223
+          ],
+          "visible_px": [
+            608,
+            1080
+          ],
+          "evidence_image": "C:\\Users\\Administrator\\koa_18149u01\\r2_3b\\qa\\ref_measure\\A_s04_08.50.png",
+          "pitch_est_deg": 50.0,
+          "source_time_s": 8.5,
+          "clip_time_s": 8.5
+        }
+      ],
+      "median": {
+        "hero_height_frac": 0.12407407407407407,
+        "hero_center_xy": [
+          0.615953947368421,
+          0.49722222222222223
+        ],
+        "pitch_est_deg": 50.0,
+        "visible_px": [
+          608,
+          1080
+        ]
+      }
+    },
+    {
+      "shot_id": "A_s05",
+      "tc_in": "00:09.000",
+      "tc_out": "00:10.000",
+      "view_type": "isometric_door_focus",
+      "pitch_deg": 50,
+      "yaw_deg": 45,
+      "focal_est_mm": 50,
+      "projection": "orthographic_like",
+      "hero_fraction": 0.10555555555555556,
+      "hero_center_xy": [
+        0.6077302631578947,
+        0.5027777777777778
+      ],
+      "motion": "static_hold; orange transition flash at end",
+      "confidence": "O",
+      "motion_window": {
+        "type": "static_hold",
+        "start_s": 9.0,
+        "end_s": 10.0,
+        "amplitude_m_est": 0.0,
+        "amplitude_confidence": "O"
+      },
+      "hero_height_frac": 0.10555555555555556,
+      "pitch_est_deg": 50.0,
+      "visible_px": [
+        608,
+        1080
+      ],
+      "measure_method": "Visible picture only; A cropped source x=656..1263 (608x1080), B full 1280x720 frame. Hero bbox manually traced feet-to-top-of-head, excluding health bar, name tags and FX. Pitch is visual estimate from floor-tile convergence/wall perspective.",
+      "samples": [
+        {
+          "sample_index": 1,
+          "time_s": 9.2,
+          "bbox_px": [
+            311,
+            486,
+            428,
+            600
+          ],
+          "hero_height_frac": 0.10555555555555556,
+          "hero_center_xy": [
+            0.6077302631578947,
+            0.5027777777777778
+          ],
+          "visible_px": [
+            608,
+            1080
+          ],
+          "evidence_image": "C:\\Users\\Administrator\\koa_18149u01\\r2_3b\\qa\\ref_measure\\A_s05_09.20.png",
+          "pitch_est_deg": 50.0,
+          "source_time_s": 9.2,
+          "clip_time_s": 9.2
+        },
+        {
+          "sample_index": 2,
+          "time_s": 9.6,
+          "bbox_px": [
+            312,
+            486,
+            425,
+            596
+          ],
+          "hero_height_frac": 0.10185185185185185,
+          "hero_center_xy": [
+            0.6060855263157895,
+            0.5009259259259259
+          ],
+          "visible_px": [
+            608,
+            1080
+          ],
+          "evidence_image": "C:\\Users\\Administrator\\koa_18149u01\\r2_3b\\qa\\ref_measure\\A_s05_09.60.png",
+          "pitch_est_deg": 50.0,
+          "source_time_s": 9.6,
+          "clip_time_s": 9.6
+        },
+        {
+          "sample_index": 3,
+          "time_s": 9.9,
+          "bbox_px": [
+            313,
+            490,
+            427,
+            609
+          ],
+          "hero_height_frac": 0.11018518518518519,
+          "hero_center_xy": [
+            0.6085526315789473,
+            0.5087962962962963
+          ],
+          "visible_px": [
+            608,
+            1080
+          ],
+          "evidence_image": "C:\\Users\\Administrator\\koa_18149u01\\r2_3b\\qa\\ref_measure\\A_s05_09.90.png",
+          "pitch_est_deg": 50.0,
+          "source_time_s": 9.9,
+          "clip_time_s": 9.9
+        }
+      ],
+      "median": {
+        "hero_height_frac": 0.10555555555555556,
+        "hero_center_xy": [
+          0.6077302631578947,
+          0.5027777777777778
+        ],
+        "pitch_est_deg": 50.0,
+        "visible_px": [
+          608,
+          1080
+        ]
+      }
+    }
+  ],
+  "artifact_root": "C:\\Users\\Administrator\\koa_18149u01\\r2_3b",
+  "timebase": {
+    "description": "A sample time_s is source seconds; B sample time_s is clip seconds, with B local = clip - 2.0s and source = clip + 10.0s."
+  },
+  "measurement_scope": "in-window reference shots only; annotated evidence stored under r2_3b/qa/ref_measure"
+}
