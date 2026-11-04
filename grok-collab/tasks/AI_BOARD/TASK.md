@@ -3,7 +3,7 @@
 - 编号：AI_BOARD　项目：AI应用　类型：工具（看板前端）
 - 创建：2026-11-04 11:43 Asia/Shanghai by Jarvis
 - 当前版本：v0 文字版在线（board.haoyang-lab.org + Access）；S1 风格图已出但 EXIT FAIL 留档；**S1r2 重设计待跑**
-- 状态：S1r2 待派 Codex（astra ultra，用 Codex Skills 按工作台定位重出 2 版风格图）
+- 状态：S2 已批开工（2026-11-04 23:18 浩洋），派 Web前端开发→Codex astra max；S1r3 风格图已出待浩洋选 A/B
 - 负责人：Web前端开发（派活/验收）；执行：Codex（gpt-6-astra ultra / default）；数据层与部署：Jarvis（box）
 
 ## 工作台定位（2026-11-04 14:45 Jarvis 落笔，浩洋要求「说清楚」）

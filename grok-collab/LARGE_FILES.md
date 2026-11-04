@@ -3,14 +3,14 @@
 > 由 `/workspace/tasks/_sync_github.sh` 自动生成。规则：只收文本（md/json/txt/html/py/js/csv 等）；单个文件超过 1MB、或图片/视频/二进制，一律不进仓库，只在此登记。原文件留在 Grok box 上。
 > 任务卡里引用的 `/workspace/playable`、`/workspace/k2`、`/workspace/neo` 等路径下的文件也都不在本仓库，引用原样保留。
 
-共 1282 个。
+共 1297 个。
 
 | box 路径 | 大小（字节） | sha256 前 12 位 | 原因 |
 |---|---|---|---|
 | `/workspace/tasks/AI_APP_LANDSCAPE/RUNNING.lock.bak_delivered_landscape_ultra_20261104_1052` | 903 | `0494e9b304f0` | 图片/视频/二进制或非白名单类型 |
-| `/workspace/tasks/AI_BOARD/RUNNING.lock` | 653 | `b1245435fc68` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/AI_BOARD/RUNNING.lock.s1_fail.bak` | 1,211 | `f12dae80ccb1` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/AI_BOARD/RUNNING.lock.s1r2_stopped_noskill` | 952 | `80e6af3690fb` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/AI_BOARD/RUNNING.lock.s1r3_residual_20261104` | 653 | `b1245435fc68` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/AI_BOARD/ref_codex_skills_guide.jpg` | 594,285 | `63e21c560e8a` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/AI_BOARD/_pc_runner_s1/SHA256SUMS` | 410 | `e04599a3bac4` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/AI_BOARD/_pc_runner_s1r2/SHA256SUMS` | 883 | `c2175bfbcf57` | 图片/视频/二进制或非白名单类型 |
@@ -33,6 +33,21 @@
 | `/workspace/tasks/AI_BOARD/out_S1r2_preview/styleB.png` | 898,639 | `c2bfee856790` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/AI_BOARD/out_S1r3/AI_BOARD_S1r3_styleA.png` | 1,398,106 | `bd505b2decc3` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/AI_BOARD/out_S1r3/AI_BOARD_S1r3_styleB.png` | 1,572,614 | `a8c25314bcae` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/AI_BOARD/out_S1r3/box_sync_ai_board_s1r3.zip` | 3,066,673 | `502eec12b3de` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/AI_BOARD/out_S1r3/_unz/out_S1r3/AI_BOARD_S1r3_styleA.png` | 1,398,106 | `bd505b2decc3` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/AI_BOARD/out_S1r3/_unz/out_S1r3/AI_BOARD_S1r3_styleB.png` | 1,572,614 | `a8c25314bcae` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/AI_BOARD/out_S1r3/_unz/out_S1r3/EXIT_AI_BOARD_S1r3.flag` | 261 | `ae9d9eb95877` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/AI_BOARD/out_S1r3/_unz/runner/EXIT_runner_ai_board_s1r3.flag.tmp` | 666 | `404933c18e1e` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/AI_BOARD/out_S1r3/_unz/runner/logs/ai_board_s1r3.nohup.out` | 0 | `e3b0c44298fc` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/AI_BOARD/out_S1r3/_unz/runner/logs/ai_board_s1r3.runner.log` | 2,561 | `23d48a088a44` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/AI_BOARD/out_S1r3/_unz/runner/logs/ai_board_s1r3.wrapper.pid` | 5 | `7311c7441598` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/AI_BOARD/out_S1r3/_unz/runner/logs/codex_ai_board_s1r3.err.log` | 504,070 | `47a98328d727` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/AI_BOARD/out_S1r3/_unz/runner/logs/codex_ai_board_s1r3.out.log` | 877 | `35b3780e3f8e` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/AI_BOARD/out_S1r3/_unz/runner/logs/codex_ai_board_s1r3.pid` | 5 | `c0664591caa5` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/AI_BOARD/out_S1r3/_unz/runner/logs/gate_full_ai_board_s1r3.log` | 793 | `adb08d986cc6` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/AI_BOARD/out_S1r3/_unz/runner/logs/gate_selftest_ai_board_s1r3.log` | 1,102 | `4fbbb0272cb8` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/AI_BOARD/out_S1r3/_unz/runner/logs/post_inputs_ai_board_s1r3.log` | 437 | `1f6380f002e3` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/AI_BOARD/out_S1r3/_unz/runner/logs/preflight_ai_board_s1r3.log` | 609 | `09a7eb83c2be` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/AI_BOARD/s1r3_setup/skills_stage.tgz` | 3,276,011 | `456da1782544` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/ECHO_MERGE/BRIEF_ECHO_MERGE_S1.md.bak_pre_sol_20261103` | 6,997 | `26d4ff0c6e1c` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/ECHO_MERGE/CODEX_TASK_ECHO_MERGE_S1.md.bak_pre_sol_20261103` | 16,407 | `a37804868e37` | 图片/视频/二进制或非白名单类型 |
@@ -277,7 +292,7 @@
 | `/workspace/tasks/K2_002P01/RUNNING.lock.prev_pass_20261102_0842` | 679 | `1d56518bf9b1` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_002P01/RUNNING.lock.prev_stale_20261102_082326` | 743 | `5ba23b224e3e` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_002P01/runner_k2002_v37/EXIT_k2002_v37_build.FAIL_20261102_034930.flag` | 76 | `e69bf3d9d385` | 图片/视频/二进制或非白名单类型 |
-| `/workspace/tasks/K2_003P01/RUNNING.lock` | 774 | `90bbd47507c9` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_003P01/RUNNING.lock` | 774 | `2ae0eaad08c8` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_003P01/RUNNING.lock.v0210_finished_fail.bak` | 1,208 | `682491aa9b25` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_003P01/RUNNING.lock.v0210_running_pre_finish.bak` | 852 | `f3114a38f675` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_003P01/RUNNING.lock.v029_companypc_fail.bak` | 541 | `33ba216fcca4` | 图片/视频/二进制或非白名单类型 |
