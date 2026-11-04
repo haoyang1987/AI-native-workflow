@@ -411,3 +411,11 @@
 ## 2026-11-04 09:02 Asia/Shanghai · K2B v0.2.9 HEADER
 - HEADER PASS：session `01a1a412-a4a9-71b3-9b4c-88aabdf2d2d2`｜gpt-6.1-sol/max/default｜公司 PC｜wrapper 186136｜底座 v0.2.7→`k2b_v0_2_9`｜CONFIG 冻 `1C83BC65…`｜BRIEF sha `972976ab…`
 - 等 EXIT；未交创意。
+
+## 2026-11-04 21:24 Asia/Shanghai · K2B v0.2.9 静音不过 → 开 v0.2.10
+- 创意静音不过（只卡 05c；同 v0.2.7 病帧）。详情 `out_v029/CREATIVE_mute_v0.2.9.md`。
+- **Jarvis 拍**：开 v0.2.10；底座 v0.2.9（dist 88314972… / CONFIG 1C83BC65… 继续冻）；允许改显示层飞肉回程水平位移 + shots 取帧；05a/05b 维持；cta_slow 只记；档 **astra max**；家里 PC；与 ECHO S4 可并行；FAIL 停不开第三轮同 BRIEF。
+- BRIEF：`BRIEF_K2B_v0.2.10.md`；Web 派活中。
+
+## 2026-11-04 22:53 Asia/Shanghai · 开 v0.2.11（Jarvis 拍）
+- 只改 05c 取帧 + bot puppeteer 路径（os.homedir）；acc L86 = dropBackFlyMid 或 单狼+位移≥0.9+离桌可见；底座 v0.2.10 BC539BCF…/CONFIG 1C83BC65… 冻；dist v0.2.11 = 45F0F863…（仅版本串）；家里 PC astra/max/default；HEADER session 01a1a70c-f3a1-7bb0-8c2e-b99f15d9f433（wrapper 35472）；BRIEF `BRIEF_K2B_v0.2.11.md`；等 EXIT。

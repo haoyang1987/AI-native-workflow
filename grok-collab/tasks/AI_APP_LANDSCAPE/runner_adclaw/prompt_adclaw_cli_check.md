@@ -29,3 +29,5 @@
 6. 写 `CODEX_RESULT.txt`：首行只能是 `PASS`（①②都已有实测证据，不论 ② 结论能或不能）、`FAIL <原因>`、`NOT_INSTALLED`、`NOT_LOGGED_IN` 之一；其后每行 `项=结论 证据路径`。
 
 完成即退出。runner 会根据 `CODEX_RESULT.txt` 写 EXIT 文件。
+
+每个 evidence 文件必须包含完整命令、命令输出和退出码，只写命令行的判 FAIL。

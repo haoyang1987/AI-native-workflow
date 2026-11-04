@@ -1,0 +1,18 @@
+# WATCH_HINTS K2B v0.2.10 home（家里 PC，2026-11-04 21:30 Asia/Shanghai 启动）
+- 机：家里 PC Haoyang，machineId=bf0da956-5960-4ecc-9262-e5ad29506691（PowerShell）。并行中的 AI_BOARD S1r3（Documents\Codex\ai_board_s1r3）、ECHO_MERGE S4（Documents\Codex\echo_merge）不要碰。
+- runner 目录：C:\Users\Admin\Documents\Codex\k2b_v0_2_10\；脚本 run_k2b_v0_2_10.ps1 / start_k2b_v0_2_10.ps1 / prompt_k2b0210.txt
+- 工程：C:\Users\Admin\playable_k2\k2b_v0_2_10\
+- 档：gpt-6-astra / max / service_tier=default（无 priority）；Codex exe = npm vendor ...\npm\node_modules\@openai\codex\node_modules\@openai\codex-win32-x64\vendor\x86_64-pc-windows-msvc\bin\codex.exe（旁路有 codex-code-mode-host.exe）
+- HEADER 原文：HEADER r1 model=gpt-6-astra reasoning_effort=max session=01a1a6c0-bf9a-78f1-8d4e-604c31b74c4a 2026-11-04T21:30:27.1287074+08:00
+- session=01a1a6c0-bf9a-78f1-8d4e-604c31b74c4a；wrapper_pid=5700；cmd_pid=39424；codex_pid=9940
+- 超时：Codex 单会话 88 分钟硬杀（prompt 要求 80 分钟前写完 STATUS+ALL_DONE）→ 之后 runner 跑硬门（npm test→shots→acc_base→acc_new→bot 2×5 + v0.2.4 对照→CTA 归因）
+- 锁：C:\Users\Admin\Documents\Codex\k2b_v0_2_10\RUNNING.lock、C:\Users\Admin\playable_k2\k2b_v0_2_10\RUNNING.lock（state=running hop=1 note=v0210_meat_horiz_shots，heartbeat 每 600s）；EXIT 时删。box 锁 /workspace/tasks/K2_003P01/RUNNING.lock
+- 满载判断：runner.log 出现 `WAIT 600s capacity retry #N`（判据为 codex_k2b0210.log.err 中 `^ERROR:` 行含 at capacity / rate limit / 429 / overloaded / server is busy）；同档每 600s 重试，最多 36 次。`ERROR: Reconnecting... n/5` 不算满载。
+- 日志：runner\codex_k2b0210.runner.log（HEADER/ATTEMPT_END/WAIT/GATE/JSONGATE/EXIT）；codex_k2b0210.log.err 只 tail
+- 硬门要点：dist ≠ 底座 88314972… 且 ≠ PRE（须有显示层改动）；CONFIG = 1C83BC65…；STATUS 含 CONFIG 全 SHA + 本包 dist 全 SHA；acc_base 门槛 41；保护清单 67 项（thief.ts / shots_v0210.mjs 解锁供本阶段改）
+- EXIT：C:\Users\Admin\Documents\Codex\k2b_v0_2_10\EXIT_k2b0210.flag（ASCII；读一律 utf-8-sig + strip BOM 再判首行）
+- 产物：STATUS 工程根 STATUS_K2_003P01_K2B_v0.2.10.md；PROGRESS_v0210.md；shots_v0_2_10\（acc_v0210_base.json、acc_v0210.json、bot_v0210.json、K2B0210_05a/05b/05c、shots_log.json）
+- zip：...\k2b_v0_2_10\box_sync\xfer_k2b0210.zip + box_sync_manifest.json（硬门过才生成）
+- EXIT 后拉回：CopyToBox zip → /workspace/tasks/K2_003P01/out_v0210/xfer_k2b0210_home.zip；另拉 EXIT_k2b0210.flag、codex_k2b0210.runner.log、gate_summary_k2b0210.txt、npm_test_after_k2b0210.txt、last_msg_k2b0210.txt 到 /workspace/tasks/K2_003P01/out_v0210/home/；不覆盖旧包、不覆盖 out_v029。
+- 快查：Get-Content C:\Users\Admin\Documents\Codex\k2b_v0_2_10\codex_k2b0210.runner.log -Tail 15; Get-Process -Id 5700,9940
+- box 副本：/workspace/tasks/K2_003P01/_pc_runner_v0210_home/

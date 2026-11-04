@@ -1,0 +1,33 @@
+You are Codex on home PC Haoyang. Brand-new session (hop=1). Task: K2_003P01_K2B v0.2.11. ONE phase only: (1) retarget tools_k2b_v0211\shots_v0211.mjs 05c capture; (2) npm test once; (3) write STATUS. Reply and write all docs in Simplified Chinese.
+
+Read ONLY (UTF-8):
+1. C:\Users\Admin\Documents\Codex\k2b_v0_2_11\RULES_AGENTS_s6.md
+2. C:\Users\Admin\Documents\Codex\k2b_v0_2_11\RULES_K2.md
+3. C:\Users\Admin\Documents\Codex\k2b_v0_2_11\BRIEF_v0211.md
+You may also read (not edit) tools_k2b_v0211\acc_v0211.mjs to see the 05c assertions, and the previous v0.2.10 05c log C:\Users\Admin\playable_k2\k2b_v0_2_10\shots_v0_2_10\shots_log.json (only the 05c entry).
+Do NOT read TASK.md, older BRIEF/TASK_CODEX, runner logs (*.runner.log, codex_k2b0211.log*), or any file >1MB in full.
+Project = C:\Users\Admin\playable_k2\k2b_v0_2_11. Runner dir = C:\Users\Admin\Documents\Codex\k2b_v0_2_11 (read-only for you).
+
+Facts (Asia/Shanghai 2026-11-04):
+- v0.2.10 EXIT FAIL hard_gate acc_new 32/33. Failing check (acc L86 old): visibleWolfCount=2, dropBackFlyMid=false, delta=0.044 -> 05c frame was taken 0.044s after meatRecovered; meat already landed, target wolf still at steal (28.2,2.8), horizontalLeave=false, leaveTableVisible=false, two wolves overlapped.
+- acc_v0211.mjs L86 (pre-edited by Web per Jarvis, LOCKED): pass if dropBackFlyMid OR (visibleWolfCount===1 AND target wolf visible AND xz displacement from CONFIG route.steal >= 0.9 AND shots_log 05c entry leaveTableVisible===true). dropBackFlyMid = target state 'shoo' AND display.meatReturning AND 0.10 <= gameSec - wolfShooed <= 0.25.
+- Other 05c checks unchanged: mouth meat not visible + heroToWolfDot>0; flyingMeat.visible OR landed <=0.08s after meatRecovered; tailTucked + heroToWolfDot>0.
+- src is fully locked (thief.ts already has horizontal meat return from v0.2.10). dist after npm test must stay 45F0F8634505D0247FF9D25EB52C51323A7E832991DF5A0114795EF6C1CB7282. CONFIG src\config.ts must stay 1C83BC65C1CFF0C0F12242ED44A93BD0848D9C499A4B04C449B50DF524D582AA.
+
+Step A - shots 05c (edit tools_k2b_v0211\shots_v0211.mjs only):
+- Priority path: capture during meat horizontal return mid-flight (flying meat visible, horizontally >=0.45 from target wolf, not landed; target wolf shoo + meatReturning within 0.10-0.25 game sec after wolfShooed). Poll finely at low timeScale (0.05) so the window is not skipped.
+- Fallback: wait until target wolf real xz displacement from route.steal >= 0.9, single visible wolf preferred (two wolves must not overlap); record leaveTableVisible=true for that frame. The frame must still satisfy the other 05c checks above.
+- 05c image must visibly show meat returning or wolf away from table. Natural gameplay polling only: no state writes, no staging, no grantCash, no pause-and-pose. Keep 05a/05b as is. Outputs stay K2B0211_05a/05b/05c + shots_log.json under shots_v0_2_11\. Record in the 05c log entry which path was used (path: "dropBackFlyMid" | "singleLeave").
+- Do NOT run full shots/acc/bot yourself (runner will); one smoke <=3 min optional.
+
+Step B - bot: Web already changed line 11 of runner\bot_box1x_v0211.mjs to resolve puppeteer-core via os.homedir(). Do not touch it unless line 11 is broken; any change to other lines = watchdog FAIL.
+
+Step C - STATUS + PROGRESS:
+- Run `npm test` once in the project (<=3 min); confirm exit 0, dist SHA still 45F0F863..., CONFIG still 1C83BC65....
+- Write C:\Users\Admin\playable_k2\k2b_v0_2_11\STATUS_K2_003P01_K2B_v0.2.11.md in Chinese UTF-8 with: version; FULL dist SHA; FULL CONFIG SHA; changed file list; how 05c capture changed (both paths); facts/assumptions/to-verify separated; known gap cta_slow (gap only). Never fake PASS.
+- Append steps to PROGRESS_v0211.md; when done append `ALL_DONE <time Asia/Shanghai>`.
+
+Hard rules (violation = runner FAIL / watchdog kill):
+- Do NOT edit src\** (incl. config.ts, thief.ts), tools\*, tools_k2b_v0211\acc_*, tools_k2b_v0211\cfg_*, refs_*, runner dir (bot line 11 excepted), or any other project/package (ECHO_MERGE/AI_BOARD/Inc-B/K2_002/k2b_v0_2_10/...).
+- No installs, uploads, publishing, messaging; do not kill processes you did not start; no wait/sleep polling for long jobs; do not run bot.
+- Session hard-killed at 88 min. Finish STATUS + ALL_DONE before minute 80.

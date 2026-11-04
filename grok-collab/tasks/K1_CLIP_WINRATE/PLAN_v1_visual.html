@@ -1,0 +1,110 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K1 素材片段胜率研究 · 方案 v1 图文版</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef1f6;font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei","Noto Serif CJK SC",sans-serif;color:#1d2433;line-height:1.6}
+.w{max-width:1040px;margin:0 auto;padding:24px 20px 40px}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:20px;margin:28px 0 12px;border-left:5px solid #3b6ef5;padding-left:10px}
+.sub{color:#667;font-size:13px}
+.hero{background:linear-gradient(135deg,#1f3fae,#3b6ef5);color:#fff;border-radius:14px;padding:18px 22px;margin:16px 0;font-size:18px;font-weight:700}
+.hero small{display:block;font-weight:400;font-size:13px;opacity:.9;margin-top:6px}
+.card{background:#fff;border-radius:12px;padding:14px 16px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card h3{margin:0 0 6px;font-size:16px;color:#1f3fae}.card p,.card li{font-size:14px;margin:3px 0}.card ul{padding-left:18px;margin:4px 0}
+.ph{display:inline-block;background:#ffe9a8;color:#8a5a00;border:1px dashed #d69e00;border-radius:4px;padding:0 5px;font-weight:700;font-size:13px}
+.tag{display:inline-block;background:#e6edff;color:#1f3fae;border-radius:10px;padding:0 8px;font-size:12px;margin:2px}
+.warn{background:#fff4f2;border-left:4px solid #e5533d}
+svg{width:100%;height:auto;display:block}
+.tier{display:flex;gap:6px;margin:6px 0}.tier span{flex:1;text-align:center;border-radius:6px;padding:4px;font-weight:700;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid #eee;padding:4px;text-align:left}
+.todo{background:#fffbe6;border:2px solid #f0b400}
+</style></head><body><div class="w">
+<h1>K1 素材片段胜率研究 · 方案与计划 v1</h1><div class="sub">图文精简版 · 依据 PLAN_v1.md（含 19:13 补充） · 2026-11-04</div>
+<div class="hero">结论：用 adclaw 的两个 skill 搭 KOA 自用的「片段证据模型」，先用 MVP 样本回测验证方法，第一轮只给新作「高 / 中 / 低」三档判断，不出百分比概率。
+<small>P0 试跑已开（5 条 K1 素材）；P4 预计 11/14 出三类产出 · 日期为预估</small></div>
+
+<h2>一、架构流程</h2>
+<div class="card"><svg viewBox="0 0 1000 400" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans CJK SC,sans-serif">
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="#3b6ef5"/></marker></defs>
+<rect x="10" y="10" width="980" height="150" rx="12" fill="#f2f6ff" stroke="#9db4f7"/>
+<text x="30" y="40" font-size="20" font-weight="700" fill="#1f3fae">模块1 · 数据源处理</text>
+<rect x="30" y="58" width="450" height="88" rx="10" fill="#fff" stroke="#3b6ef5"/>
+<text x="50" y="88" font-size="18" font-weight="700">material-understanding</text>
+<text x="50" y="118" font-size="16" fill="#445">切完整片段 · 理解内容 · 搜近似片段</text>
+<rect x="520" y="58" width="450" height="88" rx="10" fill="#fff" stroke="#3b6ef5"/>
+<text x="540" y="88" font-size="18" font-weight="700">material-evolution</text>
+<text x="540" y="118" font-size="16" fill="#445">识别母版 / 前代 / 衍生 · 归素材家族</text>
+<path d="M500 162 L500 200" stroke="#3b6ef5" stroke-width="3" marker-end="url(#a)"/>
+<rect x="10" y="210" width="980" height="180" rx="12" fill="#f4fbf6" stroke="#8fd0a5"/>
+<text x="30" y="240" font-size="20" font-weight="700" fill="#1b7a3e">模块2 · 业务输出</text>
+<g font-size="16" text-anchor="middle">
+<rect x="30" y="265" width="160" height="70" rx="10" fill="#fff" stroke="#2f9e5a"/><text x="110" y="296">近似片段</text><text x="110" y="320" font-size="13" fill="#667">历史库检索</text>
+<rect x="225" y="265" width="160" height="70" rx="10" fill="#fff" stroke="#2f9e5a"/><text x="305" y="296">所属素材表现</text><text x="305" y="320" font-size="13" fill="#667">ROI-C / D360</text>
+<rect x="420" y="265" width="160" height="70" rx="10" fill="#fff" stroke="#2f9e5a"/><text x="500" y="296">家族去重</text><text x="500" y="320" font-size="13" fill="#667">同母版计一个</text>
+<rect x="615" y="265" width="160" height="70" rx="10" fill="#fff" stroke="#2f9e5a"/><text x="695" y="296">回测</text><text x="695" y="320" font-size="13" fill="#667">家族 + 时间切分</text>
+<rect x="810" y="265" width="160" height="70" rx="10" fill="#1b7a3e"/><text x="890" y="296" fill="#fff" font-weight="700">高 / 中 / 低</text><text x="890" y="320" font-size="13" fill="#d8f5e2">+ 置信度 + 证据</text>
+</g>
+<g stroke="#2f9e5a" stroke-width="3" marker-end="url(#a)"><path d="M192 300H221"/><path d="M387 300H416"/><path d="M582 300H611"/><path d="M777 300H806"/></g>
+<text x="500" y="372" font-size="14" fill="#556" text-anchor="middle">新片段 → 历史近似片段 → 所属素材表现 → 家族去重 → 回测 → 高/中/低判断（字段尽量对齐中台，便于切换）</text>
+</svg></div>
+
+<h2>二、口径</h2>
+<div class="grid">
+<div class="card"><h3>胜出</h3><p>付费桶 ROI × 同渠道成熟倍率 → 推出 <b>D360</b>（可切换参数）。D3/D7/D15 ROI-C 只作证据展示。</p><p>样本门槛：最低消耗 + 上线满 30 天，不达标标「尚不能判断」。</p></div>
+<div class="card"><h3>对照组</h3><p>同 App · 同渠道 · 同上线月 · 同测试期预算，不按消耗配。</p><p>只收「过门槛但 ROI 未达标」的；消耗 &lt; 3K 标「尚不能判断」，<b>不算失败</b>。</p></div>
+<div class="card"><h3>标签</h3><p>主标签：<span class="tag">钩子</span><span class="tag">冲突</span><span class="tag">玩法</span><span class="tag">成长</span><span class="tag">反馈</span><span class="tag">卖点</span><span class="tag">CTA</span><span class="tag">UI</span><span class="tag">节奏</span></p><p>细分：动作 / 包装 / 情绪 / 实机一致性；同时挂整条素材标签。</p></div>
+<div class="card"><h3>近似</h3><p>看<b>玩法内容</b>，不看题材皮。</p></div>
+<div class="card"><h3>去重</h3><p>同母版变体 = 一个家族。主信号：<b>跨家族</b>反复出现在胜出素材里的同类片段。</p><p>迭代版（D）、二创版（B）相对原版的差值单列，作近单变量证据。</p></div>
+<div class="card"><h3>回测与输出</h3><p>先家族切分、再时间切分（前几月训练、后几月验证）；看 Top-K 命中率、Precision、Recall、校准。</p><p>首轮只给高/中/低 + 置信度 + 正负证据；落在置信区间内写「尚不能判断」。百分比概率待校准过关、由浩洋决定。</p><p>整条素材 ROI 只算片段的「历史关联证据」，不称片段 ROI。</p></div>
+<div class="card warn"><h3>数据缺口与单源说明</h3><p>Google 资产层约 $1.28M、Incent 渠道约 $0.57M 无法归到具体素材 → 相关素材表现会被<b>低估</b>，报告中标明。</p><p>素材表现与 DataLens 交叉校对；片段切分与标签只来自 skill，标为<b>单源</b>。</p></div>
+</div>
+
+<h2>三、三类产出（示意，数字均为 <span class="ph">示例占位</span>）</h2>
+<div class="grid">
+<div class="card"><h3>① 历史胜出片段图谱</h3>
+<table><tr><th>片段簇</th><th>独立胜出家族</th><th>胜出率</th></tr>
+<tr><td>钩子·XX 类</td><td><span class="ph">示例占位</span></td><td><span class="ph">示例占位</span></td></tr>
+<tr><td>反馈·XX 类</td><td><span class="ph">示例占位</span></td><td><span class="ph">示例占位</span></td></tr></table>
+<p>附：典型素材 · ROI-C · D360 推算 <span class="ph">示例占位</span></p></div>
+<div class="card"><h3>② 新素材近似片段卡</h3>
+<div style="display:flex;gap:10px"><div style="width:90px;height:60px;background:#ccd6ea;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#556">缩略图</div>
+<div style="font-size:13px"><b>Top1 近似片段</b><br>相似度 <span class="ph">示例占位</span><br>来源素材 · 时间码 <span class="ph">示例占位</span></div></div>
+<p>谱系：母版 / D / B · 渠道/App</p><p>消耗 <span class="ph">示例占位</span> · ROI <span class="ph">示例占位</span></p><p>负证据：同类片段在未胜出素材中 <span class="ph">示例占位</span> 条</p></div>
+<div class="card"><h3>③ 成功概率判断</h3>
+<div class="tier"><span style="background:#d9f3e2;color:#1b7a3e">高</span><span style="background:#fff1c9;color:#8a5a00">中</span><span style="background:#fde0dc;color:#b3341f">低</span></div>
+<p>本条判断：<span class="ph">示例占位</span> · 置信度 <span class="ph">示例占位</span></p><p>正证据：…　负证据：…</p><p style="color:#888;font-size:12px">不出百分比；区间内写「尚不能判断」</p></div>
+</div>
+<p class="sub">MVP 样本：胜出 20–30 个家族 · 对照 20–30 个家族 · K1 新作 5–10 条 · 范围 K1（koa）近一年</p>
+
+<h2>四、计划时间线 <span style="font-size:13px;color:#b3341f">（日期为预估，每阶段有本轮证据才算过关）</span></h2>
+<div class="card"><svg viewBox="0 0 1000 330" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans CJK SC,sans-serif">
+<line x1="40" y1="60" x2="960" y2="60" stroke="#9db4f7" stroke-width="4"/>
+<g font-size="14" text-anchor="middle">
+<g><circle cx="80" cy="60" r="16" fill="#e5533d"/><text x="80" y="65" fill="#fff" font-weight="700">P0</text><text x="80" y="30" font-weight="700">11/5</text><text x="80" y="100">摸清 CLI</text><text x="80" y="120">5 条试跑</text><text x="80" y="140" fill="#667" font-size="12">(已开)</text></g>
+<g><circle cx="250" cy="60" r="16" fill="#3b6ef5"/><text x="250" y="65" fill="#fff" font-weight="700">P1</text><text x="250" y="30" font-weight="700">11/6–11/7</text><text x="250" y="100">样本库</text><text x="250" y="120">胜负标签·配对·谱系</text></g>
+<g><circle cx="420" cy="60" r="16" fill="#3b6ef5"/><text x="420" y="65" fill="#fff" font-weight="700">P2</text><text x="420" y="30" font-weight="700">11/8–11/11</text><text x="420" y="100">模块1 跑全样本</text><text x="420" y="120">创意抽检约 10%</text></g>
+<g><circle cx="590" cy="60" r="16" fill="#3b6ef5"/><text x="590" y="65" fill="#fff" font-weight="700">P3</text><text x="590" y="30" font-weight="700">11/12–11/13</text><text x="590" y="100">模块2 回测</text><text x="590" y="120">出各项指标</text></g>
+<g><circle cx="760" cy="60" r="16" fill="#3b6ef5"/><text x="760" y="65" fill="#fff" font-weight="700">P4</text><text x="760" y="30" font-weight="700">11/14</text><text x="760" y="100">三类产出</text><text x="760" y="120">上传 AdClaw</text></g>
+<g><circle cx="920" cy="60" r="16" fill="#999"/><text x="920" y="65" fill="#fff" font-weight="700">P5</text><text x="920" y="30" font-weight="700">P4 后</text><text x="920" y="100">扩到 2026</text><text x="920" y="120">1–10 月全量</text></g>
+</g>
+<g font-size="13" text-anchor="middle" fill="#1b7a3e">
+<rect x="10" y="165" width="140" height="56" rx="8" fill="#f4fbf6"/><text x="80" y="188">数据分析</text><text x="80" y="208">创意</text>
+<rect x="180" y="165" width="140" height="56" rx="8" fill="#f4fbf6"/><text x="250" y="188">数据分析</text><text x="250" y="208">UA 复核口径</text>
+<rect x="350" y="165" width="140" height="56" rx="8" fill="#f4fbf6"/><text x="420" y="188">数据分析</text><text x="420" y="208">创意</text>
+<rect x="520" y="165" width="140" height="56" rx="8" fill="#f4fbf6"/><text x="590" y="188">数据分析</text><text x="590" y="208">UA 审</text>
+<rect x="690" y="165" width="140" height="56" rx="8" fill="#f4fbf6"/><text x="760" y="188">数据分析</text><text x="760" y="208">创意转判断口径</text>
+<rect x="850" y="165" width="140" height="56" rx="8" fill="#f5f5f5"/><text x="920" y="188" fill="#666">负责待定</text><text x="920" y="208" fill="#666">概率由浩洋定</text>
+</g>
+<text x="10" y="260" font-size="14" fill="#445">负责人 ↑　　</text>
+<text x="10" y="300" font-size="14" fill="#b3341f">注：日期为预估；P0 不过就停下重排。</text>
+</svg></div>
+
+<h2>五、风险</h2>
+<div class="grid">
+<div class="card warn"><h3>CLI 能力未验证</h3><p>上一轮能力检查因 Codex 满载没跑成，今晚 21:00 后重跑。P0 不过就停下重排。</p></div>
+<div class="card warn"><h3>MVP 样本偏小</h3><p>只够验证方法，第一轮结论不作定稿依据。</p></div>
+<div class="card warn"><h3>切分质量未验证</h3><p>创意按完整片复核，不能只看抽帧。</p></div>
+</div>
+
+<h2>六、待浩洋</h2>
+<div class="card todo"><h3 style="color:#8a5a00">请提供「当前新作」清单（或所在飞书表）</h3><p>未提供则默认：AdClaw 上近 30 天上线的 K1 新素材，取 5–10 条。</p></div>
+</div></body></html>

@@ -1,0 +1,17 @@
+You are Codex on home PC Haoyang. Brand-new session (rerun2, hop=2). Task: K2_003P01_K2B v0.2.9, ONE phase only: (1) make `npm test` pass, (2) write STATUS_K2_003P01_K2B_v0.2.9.md. No game code change. Reply and write all docs in Simplified Chinese.
+
+Read ONLY (UTF-8): C:\Users\Admin\Documents\Codex\k2b_v0_2_9\RULES_AGENTS_s6.md, C:\Users\Admin\Documents\Codex\k2b_v0_2_9\RULES_K2.md, C:\Users\Admin\Documents\Codex\k2b_v0_2_9\BRIEF_v029.md (background only; its "only change 05c" phase was already done in the previous session, tools_k2b_v029\shots_v029.mjs is now FROZEN). Do NOT read TASK.md, older BRIEF/TASK_CODEX files, runner logs (*.runner.log, codex_k2b029.log*), or any file >1MB in full.
+PATH MAPPING: C:\Users\Administrator\k2b_v0_2_9\ -> C:\Users\Admin\Documents\Codex\k2b_v0_2_9\ ; C:\Users\Administrator\playable_k2\ -> C:\Users\Admin\playable_k2\ (project = C:\Users\Admin\playable_k2\k2b_v0_2_9).
+
+Facts (from runner, previous attempt 2026-11-04 Asia/Shanghai):
+- dist\K2_003P01_K2B_v0.2.9.html SHA256 88314972D920B7CA499516C0988A3D3D4EFE989EF199D970343D38D474CC25C1, 922501 B. Must stay byte-identical (npm test rebuilds it deterministically).
+- CONFIG src\config.ts SHA 1C83BC65C1CFF0C0F12242ED44A93BD0848D9C499A4B04C449B50DF524D582AA (frozen).
+- npm test failed only because tools\test_v12.mjs still targets v0.2.6 (dist name + version tag). See C:\Users\Admin\Documents\Codex\k2b_v0_2_9\prev2_npm_test_after_k2b029.txt (tail only).
+- Previous runner gate results (shots/acc_new 33/33/bot 5+5 PASS; acc_base 37/40 because old packages were missing on home PC — now restored; runner pre-run acc_base = 41/41 PASS): C:\Users\Admin\Documents\Codex\k2b_v0_2_9\prev2_codex_k2b029.runner.log is NOT for you; use C:\Users\Admin\Documents\Codex\k2b_v0_2_9\prev2_gate_summary_home.txt and preflight_acc_base_home2.json.
+
+Step 1 (npm test): in tools\test_v12.mjs replace every `v0.2.6` with `v0.2.9` (6 occurrences) in ONE single write operation, nothing else changed (no assertion change, keep line endings). Resulting file SHA256 must be 2E769890D4D10378ED1A8D0B1554CDECD880E71148366AF55B587DFEA7974F61; any other SHA = watchdog kill. Then run `npm test` once (<=3 min) in the project; confirm exit 0 and dist SHA still 88314972…. If npm test still fails for another reason, do NOT edit anything else: record it in STATUS and finish.
+Step 2 (STATUS): write C:\Users\Admin\playable_k2\k2b_v0_2_9\STATUS_K2_003P01_K2B_v0.2.9.md in Chinese UTF-8: version, full dist SHA 88314972D920B7CA499516C0988A3D3D4EFE989EF199D970343D38D474CC25C1 + size, full CONFIG SHA 1C83BC65C1CFF0C0F12242ED44A93BD0848D9C499A4B04C449B50DF524D582AA, what changed this round (test_v12.mjs version string only), npm test result, previous gate numbers marked "上一轮 runner 结果，本轮 runner 硬门重跑后以 EXIT 为准", known gap cta_slow (gap only, not tuned), facts/assumptions/to-verify separated. Never write a fake PASS.
+Also append steps to PROGRESS_v029.md (project root); when done append `ALL_DONE <time Asia/Shanghai>`.
+
+Hard rules (violation = runner FAIL): do NOT edit src\**, tools\* other than the single test_v12.mjs replacement, tools_k2b_v029\* (acc/shots/cfg all locked), refs_*, the runner dir, any old project/package. No installs, no uploads/publishing/messages, do not kill processes you did not start, do not run shots/acc/bot (runner reruns the hard gate on the existing dist). No wait/sleep polling.
+Time budget: session hard-killed at 88 min. Finish STATUS and ALL_DONE BEFORE minute 80, then end the session. Target: done in ~20 min.

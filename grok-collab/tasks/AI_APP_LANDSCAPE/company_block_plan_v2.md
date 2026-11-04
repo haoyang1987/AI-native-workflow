@@ -39,7 +39,7 @@ flowchart LR
 | P1 | 小红书需浩洋在 Jarvis 私聊登录后才能搜 | `xiaohongshu` | P0 不接；日报写一行「小红书：未登录，未采」 |
 | P2 | UX Insights 在 PC Chrome 的单点登录已过期，站内数据拉不到 | 站内竞品读数（并入 `store_public` 的补充字段） | 只用公开商店页；站内字段写「需登录态·未取」 |
 | P3 | 浩洋 AdClaw 账号无 KOA 投放数据权限（403） | 竞品素材读数 | 只用 AGG 和公开页；KOA 字段写「无权限（403）·待补」，不推测投放量 |
-| P4 | Sensor Tower 走哪条路未定（adclaw-cli 核验结果见 `adclaw_cli_check.md`，待出）：浩洋 Mac 上的 adclaw-cli 自带 Sensor Tower 查询（工作账号 haoyang.zhao，同处可查竞品素材库、aggclaw）；Mac 当前离线 | `sensortower` | 公司 PC 有可用的 adclaw-cli 前，先用公开页档（见 §2 源表） |
+| P4 | Sensor Tower 走哪条路未定（adclaw-cli 公司 PC 核验 11-04 17:33 因 Codex 满载 36 轮未跑成，仍【待验证】，见 `adclaw_cli_check.md`）：浩洋 Mac 上的 adclaw-cli 自带 Sensor Tower 查询（工作账号 haoyang.zhao，同处可查竞品素材库、aggclaw）；Mac 当前离线 | `sensortower` | 公司 PC 有可用的 adclaw-cli 前，先用公开页档（见 §2 源表） |
 
 ## 2. 源怎么接
 **统一条目格式**（每源插件都输出这一种，一行一条 JSONL；对齐卡兹克的「来源/类型/对象/摘要/回链」）：
@@ -65,7 +65,7 @@ flowchart LR
 | 源（插件名） | 内容 | 需登录 | 机器 | 频率（Asia/Shanghai） | 卡点 / 降级 | 期 |
 |---|---|---|---|---|---|---|
 | `store_public` | GP + App Store 手机 SLG 公开页（iOS ID 补齐前只盯 GP，Jarvis 11-04 定；P0 先用 UX 监测清单 v1.1 前 15 款，上限 30 款/28 款确定 SLG，见 `competitor_watchlist_v1.md`）：版本、更新说明、截图/视频区、评分 | 否 | 公司 PC Codex | 每日 06:30 抓，有变化才进日报 | 清单待定（最多 30 款，UX 出、浩洋定；K1 Steam/PC 不进；Tiles Survive! 建议作对照组待定） | P0 |
-| `sensortower` ① 经 adclaw-cli（首选） | 下载/收入/榜单；版本与商店页变化明细能否查到【待验证，见 `/workspace/tasks/AI_APP_LANDSCAPE/adclaw_cli_check.md`】 | 是（浩洋工作账号） | 要看公司 PC 有没有可用的 adclaw-cli【待验证，同上文件】；Mac 离线时不能每日自动跑 | 每日 06:30 | 见 P4 | P1 |
+| `sensortower` ① 经 adclaw-cli（首选） | 下载/收入/榜单；版本与商店页变化明细能否查到【待验证：11-04 核验因 Codex 满载未跑成，见 `/workspace/tasks/AI_APP_LANDSCAPE/adclaw_cli_check.md`】 | 是（浩洋工作账号） | 要看公司 PC 有没有可用的 adclaw-cli【待验证，同上文件】；Mac 离线时不能每日自动跑 | 每日 06:30 | 见 P4 | P1 |
 | `sensortower` ② 自有账号/API | 见下方核实结果 | 是（API token） | 公司 PC | 每日 | 账号未确认 | P1 备选 |
 | `sensortower` ③ 公开页降级 | 官方公开博客、公开报告/榜单文章 | 否 | 公司 PC Codex | 每周一 | 只有趋势，没有逐款明细 | P0 |
 | `creator_play` | 各平台游戏频道/博主今天在玩什么（标题、简介、发布时间） | 多数否；部分平台【待验证】 | 公司 PC Codex | 每日 06:30 | 频道/博主名单：UX `creator_sources_v1.md`（42 个，P0 候选 15 个，含采集方式列）；只读标题和简介，不下载、不搬运 | 免登录档（YouTube RSS、X、TapTap 榜单）P0（Jarvis 11-04 定）；Twitch（需注册开发者）、Reddit（需换出口）、B站（风控）、TikTok/抖音/小红书 留 P2 |

@@ -1,0 +1,16 @@
+# autoloop_mac_trial 状态（任务号 autoloop_mac_trial｜与 PC 的 autoloop_install 完全分开，未碰 PC，不碰飞书）
+- 来源：浩洋 2026-11-04 23:00 群里「先装在 Mac 上试一下」（已获同意）
+- 执行机：HaoyangMacBook-Pro.local（machineId 1c4e281f-300d-4b31-ae1e-6f044a08cd59），macOS arm64，Node v24.16.0，codex-cli 0.162.1（ChatGPT 已登录）
+- 目录：/Users/zhaohaoyang/agent_autoloop_mac_trial
+- runner：run_autoloop_mac_trial.sh <model> <effort>（照 ~/k2_005a01/sf3_mac/run_codex_sf3.sh 改；新会话；满载同档每 600s 重试，最多 36 次；跑完写 EXIT；有 ask 块存 ASK_install_demo.json、锁改 waiting_ask）
+- wrapper PID：98392（codex 子进程 PID 98422）
+- 会话 id：01a1a714-f383-7652-b3f4-fb2cf71bb0d2（会话头核过：gpt-6.1-sol / reasoning effort max / service_tier=default，没开 priority）
+- hop：1
+- 启动时间：2026-11-04 23:02:10（Asia/Shanghai）
+- lock：…/RUNNING.lock（state: running，每 10 分钟刷一次心跳）
+- BRIEF：…/BRIEF.md（2698 B）；prompt：…/prompt_autoloop_mac_trial.md
+- EXIT：…/EXIT_autoloop_mac_trial.txt
+- 产出：RESULT_autoloop_mac_trial.md、CODEX_RESULT.txt（首行 PASS/NEEDS_USER/FAIL）、evidence/、demo_out/、agent-autoloop/
+- 日志：logs/attempts.log、logs/codex_a1.log、logs/wrapper.out
+- 重启：cd ~/agent_autoloop_mac_trial && nohup ./run_autoloop_mac_trial.sh gpt-6.1-sol max > logs/wrapper.out 2>&1 &（PID 还活着时会报 ALREADY_RUNNING）
+- 2026-11-04 23:03 已停：浩洋改为以公司 PC 为准、Jarvis 叫停 Mac 轮；wrapper 98392/codex 98422 已结束，RUNNING.lock 已删，EXIT 写 STOPPED_BY_JARVIS_DECISION；目录保留未删。

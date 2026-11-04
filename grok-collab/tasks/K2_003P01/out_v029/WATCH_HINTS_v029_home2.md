@@ -1,0 +1,19 @@
+# WATCH_HINTS K2B v0.2.9 home2（家里 PC 补跑：只补 NPM_TEST + 写 STATUS，2026-11-04 19:06 Asia/Shanghai 启动）
+- 机：家里 PC Haoyang，machineId=bf0da956-5960-4ecc-9262-e5ad29506691（PowerShell）。并行中的 AI_BOARD S1r2（Documents\Codex\ai_board_s1r2）、ECHO_MERGE S4（Documents\Codex\echo_merge）不要碰。
+- runner 目录：C:\Users\Admin\Documents\Codex\k2b_v0_2_9\；脚本 run_k2b_v0_2_9_home2.ps1（sha 46C69A40…）/ start_k2b_v0_2_9_home2.ps1 / prompt_k2b029_home2.txt（sha 7A76B433…）
+- 工程：C:\Users\Admin\playable_k2\k2b_v0_2_9\
+- 档：gpt-6.1-sol / max / service_tier=default（无 priority）；Codex exe 改为 npm vendor 版 ...\npm\node_modules\@openai\codex\node_modules\@openai\codex-win32-x64\vendor\x86_64-pc-windows-msvc\bin\codex.exe（上一轮 .sandbox-bin\codex.exe 缺 codex-code-mode-host.exe，r1 110 分钟跑不了命令）
+- session=01a1a63d-026f-7e10-97d8-172d8c792295；wrapper_pid=22276；cmd_pid=38304；codex_pid=29480；HEADER r1 19:06:33
+- 超时：Codex 单会话 88 分钟硬杀（prompt 要求 80 分钟前写完 STATUS+ALL_DONE）→ 之后 runner 跑硬门（npm test→shots→acc_base→acc_new→bot 2×5 + v0.2.4 对照→CTA 归因），预计再 60–70 分钟
+- 锁：C:\Users\Admin\Documents\Codex\k2b_v0_2_9\RUNNING.lock、C:\Users\Admin\playable_k2\k2b_v0_2_9\RUNNING.lock（state=running hop=2 note=rerun2_patch_npmtest_status，heartbeat 每 600s）；EXIT 时删。box 锁 /workspace/tasks/K2_003P01/RUNNING.lock（上一份备份 RUNNING.lock.v029_home_fail_prev2.bak），EXIT 后改 FINISHED_*。
+- 满载判断：runner.log 出现 `WAIT 600s capacity retry #N`（判据为 codex_k2b029.log.err 中 `^ERROR:` 行含 at capacity / rate limit / 429 / overloaded / server is busy）；同档每 600s 重试，最多 36 次，用尽 `EXIT FAIL BLOCKED all capacity 36 rounds`。`ERROR: Reconnecting... n/5` 是网络重连，不算满载（19:06–19:09 已出现数次，随后回落到 HTTPS，会话在推进）。
+- 日志：runner\codex_k2b029.runner.log（HEADER/ATTEMPT_END/WAIT/GATE/JSONGATE/EXIT 行）；codex_k2b029.log.err 只 tail
+- 硬门（本轮新增/改）：dist SHA 必须 = 88314972D920B7CA499516C0988A3D3D4EFE989EF199D970343D38D474CC25C1；CONFIG = 1C83BC65…；STATUS 必须含两个全 SHA，缺则 hard FAIL；test_v12.mjs 只许 837C60FB…（原）或 2E769890…（v0.2.6→v0.2.9 精确替换）；保护清单 69 项（公司原版 67 全量 + v0.2.1 dist + shots_v029.mjs 冻结）；acc_base 门槛 41。
+- EXIT：C:\Users\Admin\Documents\Codex\k2b_v0_2_9\EXIT_k2b029.flag（ASCII；读一律 utf-8-sig + strip BOM 再判首行）
+- 产物：STATUS 工程根 STATUS_K2_003P01_K2B_v0.2.9.md；PROGRESS_v029.md；shots_v0_2_9\（acc_v029_base.json、acc_v029.json、bot_v029.json、K2B029_05a/05b/05c、shots_log.json）
+- zip：...\k2b_v0_2_9\box_sync\xfer_k2b029.zip + box_sync_manifest.json（硬门过才生成）
+- EXIT 后拉回：CopyToBox zip → /workspace/tasks/K2_003P01/out_v029/xfer_k2b029_home2.zip；另拉 EXIT_k2b029.flag、codex_k2b029.runner.log、gate_summary_k2b029.txt、npm_test_after_k2b029.txt、last_msg_k2b029.txt 到 out_v029/home2/；box 解压核 manifest sha。不覆盖旧包、不覆盖 out_v029/home/。
+- 快查：Get-Content C:\Users\Admin\Documents\Codex\k2b_v0_2_9\codex_k2b029.runner.log -Tail 15; Get-Process -Id 22276,29480
+- 留档：上一轮 PC 文件均改名 prev2_*（EXIT/runner.log/log/err/npm_test/gate_*/pid/cmd）+ prev2_shots_v0_2_9\ + prev2_gate_summary_home.txt；shots 目录内 prev2_acc_v029_base.json / prev2_acc_v029.json。19:05 第一次启动因自写自检用例 bug（.NET ReadAllText 自动剥 BOM）在 Codex 前 EXIT FAIL GATE_SELFTEST2_FAIL，已留档 home2_try1_*，修自检后 19:06 重启。
+- 预跑 acc_base（19:0x，补包后）：41/41 PASS → runner 目录 preflight_acc_base_home2.json
+- box 副本：/workspace/tasks/K2_003P01/_pc_runner_v029_home2/（stage/ 下发版，build_home2.py 改编脚本，xfer_from_company/ 补包与 manifest）

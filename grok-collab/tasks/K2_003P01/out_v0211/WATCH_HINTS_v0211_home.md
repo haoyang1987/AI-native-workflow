@@ -1,0 +1,19 @@
+# WATCH_HINTS K2B v0.2.11 home（家里 PC，2026-11-04 22:53 Asia/Shanghai 启动）
+- 机：家里 PC Haoyang，machineId=bf0da956-5960-4ecc-9262-e5ad29506691（PowerShell）。并行中的 ECHO_MERGE S4（wrapper 20900 / codex 3984，Documents\Codex\echo_merge）、AI_BOARD S1r3（Documents\Codex\ai_board_s1r3）不要碰。
+- runner 目录：C:\Users\Admin\Documents\Codex\k2b_v0_2_11\；脚本 run_k2b_v0_2_11.ps1 / start_k2b_v0_2_11.ps1 / prompt_k2b0211.txt / BRIEF_v0211.md
+- 工程：C:\Users\Admin\playable_k2\k2b_v0_2_11\（底座 v0.2.10 只读）
+- 档：gpt-6-astra / max / service_tier=default（无 priority）；Codex exe = npm vendor ...\npm\node_modules\@openai\codex\node_modules\@openai\codex-win32-x64\vendor\x86_64-pc-windows-msvc\bin\codex.exe
+- HEADER 原文：HEADER r1 model=gpt-6-astra reasoning_effort=max session=01a1a70c-f3a1-7bb0-8c2e-b99f15d9f433 2026-11-04T22:53:41.1779466+08:00
+- session=01a1a70c-f3a1-7bb0-8c2e-b99f15d9f433；wrapper_pid=35472；cmd_pid=18008；codex_pid=40300
+- 超时：Codex 单会话 88 分钟硬杀（prompt 要求 80 分钟前写完 STATUS+ALL_DONE）→ runner 跑硬门（npm test→shots→acc_base→acc_new→bot 2×5 + v0.2.4 对照→CTA 归因）
+- 锁：C:\Users\Admin\Documents\Codex\k2b_v0_2_11\RUNNING.lock、C:\Users\Admin\playable_k2\k2b_v0_2_11\RUNNING.lock（state=running hop=1 note=v0211_shots05c_botpath，heartbeat 每 600s）；EXIT 时删。box 锁 /workspace/tasks/K2_003P01/RUNNING.lock
+- 满载判断：runner.log 出现 `WAIT 600s capacity retry #N`（判据为 codex_k2b0211.log.err 中 `^ERROR:` 行含 at capacity / rate limit / 429 / overloaded / server is busy）；同档每 600s 重试，最多 36 次。`ERROR: Reconnecting... n/5` 不算满载。
+- 日志：runner\codex_k2b0211.runner.log（HEADER/ATTEMPT_END/WAIT/GATE/JSONGATE/EXIT）；codex_k2b0211.log.err 只 tail
+- 硬门要点：dist 必须 = PRE 45F0F8634505D0247FF9D25EB52C51323A7E832991DF5A0114795EF6C1CB7282（src 全锁，只升版本串）且 ≠ v0.2.10 BC539BCF…；CONFIG = 1C83BC65…；STATUS 含 CONFIG 全 SHA + dist 全 SHA；acc_base 门槛 41；保护清单 71 项（只解锁 shots_v0211.mjs；bot 改为「仅第 11 行可变」守护，其余行哈希 3B32E016…）
+- 异常门（任一出现即 FAIL/停，报 Jarvis，不开下一轮）：`HEADER_MISMATCH`/`MODEL_DOWNGRADE_HEADER`；`WATCHDOG`（含 `lock_bot_line11_only`）；`PRE dist not version-only build`；`precheck_sha_mismatch`；`EARLY_EXIT`；`BLOCKED all capacity 36 rounds`；`MODEL_UNAVAILABLE`；`hard_gate …`；ASK_*.json 出现 → state=waiting_ask 按 §6.1 第 7 条转 Jarvis。
+- EXIT：C:\Users\Admin\Documents\Codex\k2b_v0_2_11\EXIT_k2b0211.flag（ASCII；读一律 utf-8-sig + strip BOM 再判首行）
+- 产物：STATUS 工程根 STATUS_K2_003P01_K2B_v0.2.11.md；PROGRESS_v0211.md；shots_v0_2_11\（acc_v0211_base.json、acc_v0211.json、bot_v0211.json、K2B0211_05a/05b/05c、shots_log.json）
+- zip：...\k2b_v0_2_11\box_sync\xfer_k2b0211.zip + box_sync_manifest.json（硬门过才生成）
+- EXIT 后拉回：CopyToBox zip → /workspace/tasks/K2_003P01/out_v0211/xfer_k2b0211_home.zip；另拉 EXIT_k2b0211.flag、codex_k2b0211.runner.log、gate_summary_k2b0211.txt、npm_test_after_k2b0211.txt、last_msg_k2b0211.txt 到 /workspace/tasks/K2_003P01/out_v0211/home/；不覆盖旧包、不覆盖 out_v0210。
+- 快查：Get-Content C:\Users\Admin\Documents\Codex\k2b_v0_2_11\codex_k2b0211.runner.log -Tail 15; Get-Process -Id 35472,40300
+- box 副本：/workspace/tasks/K2_003P01/_pc_runner_v0211_home/
