@@ -1,0 +1,347 @@
+{
+ "schema_version": 1,
+ "generated_at": "2026-11-04T11:43:32+08:00",
+ "source_root": "/workspace/tasks",
+ "stage_order": [
+  "信息",
+  "选题",
+  "方案",
+  "布局图",
+  "Codex制作",
+  "门禁",
+  "创意审",
+  "浩洋实拖",
+  "已交付",
+  "暂停"
+ ],
+ "status_columns": [
+  "Codex 运行中",
+  "等浩洋",
+  "已交付",
+  "暂停",
+  "其他进行中"
+ ],
+ "counts": {
+  "Codex 运行中": 2,
+  "等浩洋": 2,
+  "已交付": 1,
+  "暂停": 2,
+  "其他进行中": 5
+ },
+ "tasks": [
+  {
+   "id": "AI_APP_LANDSCAPE",
+   "project": "AI应用",
+   "status_column": "Codex 运行中",
+   "stage": "Codex制作",
+   "version": null,
+   "owner": "Jarvis（总控）+ AI应用专家（研究主责）+ Web前端（HTML 定稿）+ Codex astra ultra（深度研究/成稿）",
+   "next_step": null,
+   "updated_at": "2026-11-04T10:54:41+08:00",
+   "stale_days": 0,
+   "lock": {
+    "state": "RUNNING",
+    "session": "01a1a479-815d-7fc2-afa9-71b71c6ce68b",
+    "pid": "183540",
+    "heartbeat_at": "2026-11-04T10:54:41+08:00",
+    "heartbeat_age_min": 48,
+    "residual": false
+   },
+   "latest_status": {
+    "file": "STATUS.md",
+    "mtime": "2026-11-04T09:11:15+08:00",
+    "excerpt": "# AI_APP_LANDSCAPE STATUS\nupdated: 2026-11-04T09:12:00+08:00\nstate: DELIVERED\nmachine: BJQJPC-0853 (adclaw upload)\nadclaw_id: 2e0e216d-bbbb-453c-8357-3c3964a1fc0f\nadclaw_url: https://adclaw.funplus.com.cn/creativeplus/html_report/2e0e216d-bbbb-453c-8357-3c3964a1fc0f/v1.html\nadclaw_version: v1\nuploaded_at: 2026-11-04 09:11 Asia/Shanghai\nartifacts:\n  - /workspace/echo/reports/ai_app_practice_landsca"
+   },
+   "task_md_path": "/workspace/tasks/AI_APP_LANDSCAPE/TASK.md",
+   "needs_haoyang": false,
+   "status_text": "进行中：Jarvis 执行器调研中；待岗位补料 + Codex ultra 深研",
+   "pending_decisions": [],
+   "exit_flags": []
+  },
+  {
+   "id": "AI_BOARD",
+   "project": "AI应用",
+   "status_column": "其他进行中",
+   "stage": "Codex制作",
+   "version": "v0 文字版（box 生成 index.html，已上 board.haoyang-lab.org，Access 保护）；数据层 data.json schema_version=1 已出；可视化前端 S1 待派",
+   "owner": "Web前端开发（派活/验收）；执行：Codex（建议 gpt-6-astra max / default）；数据层与部署：Jarvis（box）",
+   "next_step": "1. Web 派 Codex 跑 S1（astra max），交 2 张 PNG + STATUS → Jarvis 发卡浩洋选。",
+   "updated_at": "2026-11-04T11:43:32+08:00",
+   "stale_days": 0,
+   "lock": null,
+   "latest_status": null,
+   "task_md_path": "/workspace/tasks/AI_BOARD/TASK.md",
+   "needs_haoyang": false,
+   "status_text": "S1 待派 Codex（出 2 版风格静态图给浩洋选）",
+   "pending_decisions": [],
+   "exit_flags": []
+  },
+  {
+   "id": "ECHO_MERGE",
+   "project": "Echo",
+   "status_column": "已交付",
+   "stage": "已交付",
+   "version": "S3 v0.1 PASS（本地可开；未部署）；S2 底座冻 06047e5c…；产物 out_S3/ECHO_MERGE_S3_v0.1.html sha256=488a5936…",
+   "owner": "Web前端开发（派活/验收）；执行：Mac 上的 Codex（不占公司 PC）",
+   "next_step": "Mac 上线后 Web 派 S1；v3 场景页待浩洋反馈（若有改动并入 S1）。",
+   "updated_at": "2026-11-04T10:34:23+08:00",
+   "stale_days": 0,
+   "lock": {
+    "state": "FINISHED_PASS",
+    "session": "01a1a378-97f0-7650-ad0c-f22ce1e558d1",
+    "pid": "1770",
+    "heartbeat_at": "2026-11-04T06:36:37+08:00",
+    "heartbeat_age_min": 306,
+    "residual": false
+   },
+   "latest_status": {
+    "file": "STATUS_ECHO_MERGE_S3.md",
+    "mtime": "2026-11-04T06:55:51+08:00",
+    "excerpt": "# ECHO_MERGE_S3 状态\n\n时间（Asia/Shanghai）：2026-11-04 06:33\n阶段：S3「精读阅读理解最小样张」\n执行机：Haoyang / Win11；runner 新会话 `01a1a378-97f0-7650-ad0c-f22ce1e558d1`；`model=gpt-6-astra reasoning_effort=max tier=default`，未开 priority/fast，未 resume。\n\n## 交付结论\n\nS3 本地自证完成，候选交付包为：\n\n- 单文件：`dist/ECHO_MERGE_S3_v0.1.html`（可直接用本地浏览器打开）\n- 静态站：`dist/site/`，构建 SHA：`ded2789397016ea171a2c757787f418bddd7f2ade861da715b8dadc9da249b4b`\n- 截图"
+   },
+   "task_md_path": "/workspace/tasks/ECHO_MERGE/TASK.md",
+   "needs_haoyang": false,
+   "status_text": null,
+   "pending_decisions": [],
+   "exit_flags": [
+    "EXIT_ECHO_MERGE_S1a_PASS.flag",
+    "EXIT_ECHO_MERGE_S3.flag"
+   ]
+  },
+  {
+   "id": "INC_B_VID01",
+   "project": "孵化",
+   "status_column": "其他进行中",
+   "stage": "Codex制作",
+   "version": null,
+   "owner": null,
+   "next_step": "1. 创意：布局示意图（烤架/出货口/劫掠来向）+ 逐分镜镜头动线 → 浩洋批",
+   "updated_at": "2026-11-04T10:30:03+08:00",
+   "stale_days": 0,
+   "lock": null,
+   "latest_status": {
+    "file": "STATUS_INC_B_P01_v0.2.4.md",
+    "mtime": "2026-11-03T11:28:19+08:00",
+    "excerpt": "# INC_B_P01 v0.2.4 硬门状态\n\n更新时间：2026-11-03（Asia/Shanghai）\n\n结论：锁定包的 acc、bot 事实与静音截图证据已写入本工程；本轮不宣称 creative handoff / 可交创意。\n\n## 锁定包与 acc\n\n- package：`dist/INC_B_P01_v0.2.4.html`\n- dist SHA256：`3DB6901918F40EF1F99D11D832A822C8CFF11E7CA17669599A5F4E8C526B915D`\n- dist bytes：`912043`（≤2MB）\n- CONFIG SHA256：`C8ACDEC03E4CB7256D2DCA5F2E520E6B71D369B4894680513F0C97FCB38C557E`\n- 旧 v0.2.3 dist：只读保护，未触碰；保护 SHA256 "
+   },
+   "task_md_path": "/workspace/tasks/INC_B_VID01/TASK.md",
+   "needs_haoyang": false,
+   "status_text": "v0.2.4 显示层改包进行中（开局见货车）；底座 v0.2.3；CONFIG 冻 C8ACDEC0…；Jarvis 拍板开改",
+   "pending_decisions": [],
+   "exit_flags": [
+    "EXIT_incb023_build.flag",
+    "EXIT_incb023_gate.flag",
+    "EXIT_incb024_build.flag"
+   ]
+  },
+  {
+   "id": "K2_001A01",
+   "project": "K2",
+   "status_column": "暂停",
+   "stage": "暂停",
+   "version": "v01（S1 节拍表；冻结已作废，下一版 v02）",
+   "owner": null,
+   "next_step": "1. 补 C9–C15、C8 反例、修 P09，同步 kickoff_lock.checks SHA（素材制作）",
+   "updated_at": "2026-10-28T12:19:19+08:00",
+   "stale_days": 6,
+   "lock": null,
+   "latest_status": null,
+   "task_md_path": "/workspace/tasks/K2_001A01/TASK.md",
+   "needs_haoyang": true,
+   "status_text": "进行中——S2 暂停。2026-10-20 19:03（UTC+8）AI 应用专家复核发现节拍表校验脚本漏检，v01 冻结作废；等素材制作补 C9–C15 检查、创意清掉两处待确认字样并补 overlay_fx 事件，重新冻结为 v02 后复核。",
+   "pending_decisions": [
+    "无（超返工上限、S3 Seedance 三次都失败时才报浩洋，见 k2_replicate_review）"
+   ],
+   "exit_flags": []
+  },
+  {
+   "id": "K2_002P01",
+   "project": "K2",
+   "status_column": "等浩洋",
+   "stage": "浩洋实拖",
+   "version": "（2026-10-30 Jarvis 更新）当前 v3.6.9.2：/workspace/playable/k2_v3_6/K2_002P01_v3.6.9.2.html 包 SHA 4d9c02524e2c60c5…（1,907,561 B）；CONFIG 锁 69BF31D8…；创意静音过 09:47，待浩洋实拖。下列 v3.6.8.2 信息为上一可玩包，留作历史。",
+   "owner": null,
+   "next_step": "1. 产品策划：出 v3.6.9 比例方案（升级地贴 / 建筑 / 英雄 / 小兵 / 骷髅的显示比例前后对照，标数值；角色缩小为主）；对照图交公司 PC Codex 出图（AGENTS §4，不在 Grok 画）",
+   "updated_at": "2026-11-04T10:30:03+08:00",
+   "stale_days": 0,
+   "lock": {
+    "state": "AWAITING_HAOYANG_PLAYTEST",
+    "session": null,
+    "pid": null,
+    "heartbeat_at": "2026-11-04T05:48:00+08:00",
+    "heartbeat_age_min": 355,
+    "residual": false
+   },
+   "latest_status": {
+    "file": "STATUS_v3_7.md",
+    "mtime": "2026-11-02T08:42:37+08:00",
+    "excerpt": "# STATUS · K2_002P01 v3.7 击退改包\n\n- 阶段：改包、构建、自测与截图已完成；本阶段不交创意、不发卡、不上传、不提交、不发布。\n- 执行机：BJQJPC-0853；工程：`C:\\Users\\Administrator\\playable_k2\\k2_phaser_v3_7`。\n- 底座：v3.6.9.2；底座 CONFIG SHA256：`69BF31D887E9F8EE81B4D29BB4406D87F77A301ABB2537F20D6FB4BFC96EC190`。\n\n## 产物\n\n- 包：`dist\\K2_002P01_v3.7.html`\n- 包 SHA256：`690CDDE98426E3A992C39BB82A7B8F03C653AFBA25DFE214605C88EA55025F79`\n- 包字节：`1909289`\n- 版本串：`K2_002P01 "
+   },
+   "task_md_path": "/workspace/tasks/K2_002P01/TASK.md",
+   "needs_haoyang": true,
+   "status_text": "v3.7 创意静音过（2026-11-04 05:48）；待浩洋实拖；包 SHA 690CDDE9…；CONFIG 锁 60AD5D62…",
+   "pending_decisions": [
+    "v3.6.8.2 实拖：创意静音已过（22:54），本卡已发；v3.6.7 已实拖不过（10:26）。",
+    "v3.6.9 美术卡（并行，未结）：英雄保留 npc_man_02 还是换格子衫主角（并排图已出）；UE 5.5 装在哪台机（导出动作用）。其余美术项创意已定：只出演示档、官方带动作模型、失败落版用官方骷髅小兵渲一张。",
+    "规则与循环补全清单（玩法原型定位）：产品出后发卡批。"
+   ],
+   "exit_flags": []
+  },
+  {
+   "id": "K2_003P01",
+   "project": "K2",
+   "status_column": "Codex 运行中",
+   "stage": "Codex制作",
+   "version": "v1.2.10（创意静音门过，待浩洋实拖）",
+   "owner": null,
+   "next_step": "1. 浩洋实拖 v1.2.8（浩洋）",
+   "updated_at": "2026-11-04T11:38:24+08:00",
+   "stale_days": 0,
+   "lock": {
+    "state": "RUNNING",
+    "session": "01a1a49d-2f9a-7682-8dbc-598c3b3d588a",
+    "pid": "186136",
+    "heartbeat_at": "2026-11-04T11:32:55+08:00",
+    "heartbeat_age_min": 10,
+    "residual": false
+   },
+   "latest_status": null,
+   "task_md_path": "/workspace/tasks/K2_003P01/TASK.md",
+   "needs_haoyang": true,
+   "status_text": "K2B v0.2.4 在做（只改显示层，加驱赶反馈；CONFIG 1C83BC65… 不动，2026-10-30 15:10 浩洋定）；v0.2.3 已实拖；v0.2.1 已收口",
+   "pending_decisions": [
+    "已决（创意 21:43 定原话） 「左侧两个设施」= 加工区两台机器（B），拉开外轮廓 ≥1 英雄身位；「投放资源的方块」= 往这些设施投料的方块，跟设施一起拉开、触发框不重叠；动效=投料飞入（帧 06/07/09），不是只飞绿钞。地贴1/5 若仍要 ≥ 原版14 可同版顺带，但「设施」≠ 地贴。产品候选坐标可合包，以本条为准微调。",
+    "已决（浩洋 2026-10-20 19:42「批」，按最终坐标 (20.1,0.8)） 补批 v1.2.5 的 CONFIG 改值：stickers.d5.pos [22.0, 4.6] → [20.1, 0.8]（CONFIG 830dc6ee… → 6c9b0ffc…；另含叠肉上限入 CONFIG，数值未改）。事实：18:45 由 Jarvis 拍板，早于 19:12 定下的拍板边界；按 AGENTS §3 改 CONFIG 值须浩洋批。｜建议：补批（只为让地贴5 首收时完整入画，镜头不动）｜提出：Jarvis 2026-10-20 19:30",
+    "搁置（浩洋 2026-10-21 01:20 群聊原话「搁置：Three 例外先不定」） 引擎例外：本任务仍用 Three.js 做 v1.2.8 实拖，不正式批 PLAYABLE v1.1 §6 例外，也不迁 Phaser；结项/换引擎另开决定。创意同题卡片一并关闭。｜提出：AI 应用专家 C4；Jarvis/创意出卡"
+   ],
+   "exit_flags": []
+  },
+  {
+   "id": "K2_004P01",
+   "project": "K2",
+   "status_column": "暂停",
+   "stage": "暂停",
+   "version": "v2.6（v2.6b，表达可读性润色）",
+   "owner": null,
+   "next_step": "1. UX：找 1–2 条资源冲刺/出门捡资源回防类参考，标 0–15s 怎么玩",
+   "updated_at": "2026-10-28T12:19:19+08:00",
+   "stale_days": 6,
+   "lock": null,
+   "latest_status": null,
+   "task_md_path": "/workspace/tasks/K2_004P01/TASK.md",
+   "needs_haoyang": true,
+   "status_text": "已暂停（2026-10-20 21:43 浩洋叫停；学习门槛不过，等 UX 参考后再重启）",
+   "pending_decisions": [
+    "无"
+   ],
+   "exit_flags": []
+  },
+  {
+   "id": "K2_005A01",
+   "project": "K2",
+   "status_column": "其他进行中",
+   "stage": "创意审",
+   "version": "换皮：v06 全片已出（SF1 r5 / SF2_X r3 / SF3_end r2 风格冻；楼/机位冻）",
+   "owner": null,
+   "next_step": "1. 创意策划：#23 连续播 v06 全片 0–27.17s（路径与 SHA 见「当前版本」；重点开局/攻击段/亮楼/片尾）；注明看过范围",
+   "updated_at": "2026-10-29T23:09:23+08:00",
+   "stale_days": 5,
+   "lock": null,
+   "latest_status": null,
+   "task_md_path": "/workspace/tasks/K2_005A01/TASK.md",
+   "needs_haoyang": true,
+   "status_text": "v06 全片创意 #23 不过（2026-10-29 17:10，4 项渲染/资产问题）→ 素材修 v06.1，先交 4 帧给创意",
+   "pending_decisions": [
+    "（无阻塞项）SF1/SF2/SF3 风格已过；全片开后成片交创意→浩洋本机连看。DZQXD 动作骨骼另处理不挡本版。"
+   ],
+   "exit_flags": []
+  },
+  {
+   "id": "K2_SCN01",
+   "project": "K2",
+   "status_column": "其他进行中",
+   "stage": "Codex制作",
+   "version": null,
+   "owner": "素材制作（布局图、模块表）；建模交公司 PC Codex（astra ultra / 满载重试）",
+   "next_step": "1. ~~布局与街区灰模 r8~~：已定版冻结（2026-10-28 01:14）；保留只读。",
+   "updated_at": "2026-11-04T06:15:02+08:00",
+   "stale_days": 0,
+   "lock": null,
+   "latest_status": null,
+   "task_md_path": "/workspace/tasks/K2_SCN01/TASK.md",
+   "needs_haoyang": false,
+   "status_text": "v2.3 房间定版；v3e 布局已批；街区灰模 r9 浩洋已过并冻结为母版（2026-10-30 00:32）",
+   "pending_decisions": [],
+   "exit_flags": []
+  },
+  {
+   "id": "KOA_18149U01",
+   "project": null,
+   "status_column": "其他进行中",
+   "stage": "门禁",
+   "version": null,
+   "owner": null,
+   "next_step": "派素材制作 Codex astra ultra（PC 空闲时）；Jarvis 核过后再考虑升母版卡给浩洋。",
+   "updated_at": "2026-11-01T18:53:05+08:00",
+   "stale_days": 2,
+   "lock": null,
+   "latest_status": {
+    "file": "STATUS.md",
+    "mtime": "2026-10-30T01:08:54+08:00",
+    "excerpt": "# KOA_18149U01 STATUS — 双轨灰模对照（G5 收口）\n\n更新：2026-10-30 01:08 Asia/Shanghai  \n**failures=0**\n\n## 对照口径（浩洋澄清 · 已执行）\n主对照 = **轨①直搭** vs **轨② r9 母版底座**，**不是**旧 r8 plate。\n\n| 轨 | 含义 | 判定依据 |\n|----|------|----------|\n| **① 直搭** | 按参考片拓扑 `factory-startup` 新建 soft-poly | `scene/build_greybox_AB.py` **无** open/link r8/r9 assembled |\n| **② r9 底座** | open 核过 SHA 的 r9 assembled，overlay 胶囊/事件 | `scene/build_track2_"
+   },
+   "task_md_path": "/workspace/tasks/KOA_18149U01/TASK.md",
+   "needs_haoyang": false,
+   "status_text": "2026-10-30 11:06 浩洋否双轨灰模（角色动线不对、穿墙穿帮）→ 开 r2：按墙体重排动线 + 穿墙硬门；止于 G5。",
+   "pending_decisions": [],
+   "exit_flags": []
+  },
+  {
+   "id": "SLG_INTEL",
+   "project": null,
+   "status_column": "等浩洋",
+   "stage": "方案",
+   "version": "方案 v2（/workspace/tasks/AI_APP_LANDSCAPE/company_block_plan_v2.md），待浩洋拍板；未开例程",
+   "owner": "AI 应用专家（方案/skill）；UX（主跑采集与竞品清单）；Jarvis 落笔任务卡与例程",
+   "next_step": "UX：监测清单 ≤30 款 + 博主候选源（核真实存在）",
+   "updated_at": "2026-11-04T10:52:01+08:00",
+   "stale_days": 0,
+   "lock": null,
+   "latest_status": null,
+   "task_md_path": "/workspace/tasks/SLG_INTEL/TASK.md",
+   "needs_haoyang": true,
+   "status_text": null,
+   "pending_decisions": [
+    "1. 公司 PC 装/登 adclaw-cli？2. 日报 09:00 飞书私聊？3. 只建 slg-intel-daily + P0 手动 3 天？4. 监测清单 ≤30 款，Tiles Survive! 作对照组？"
+   ],
+   "exit_flags": []
+  }
+ ],
+ "alerts": [
+  {
+   "type": "lock_session_mismatch",
+   "task_id": "AI_APP_LANDSCAPE",
+   "text": "AI_APP_LANDSCAPE：锁会话 01a1a479-815d… 在 TASK.md 中未出现，锁与卡不符"
+  },
+  {
+   "type": "card_stale",
+   "task_id": "K2_001A01",
+   "text": "K2_001A01：TASK.md 已 6 天未更新"
+  },
+  {
+   "type": "lock_session_mismatch",
+   "task_id": "K2_003P01",
+   "text": "K2_003P01：锁会话 01a1a49d-2f9a… 在 TASK.md 中未出现，锁与卡不符"
+  },
+  {
+   "type": "card_stale",
+   "task_id": "K2_004P01",
+   "text": "K2_004P01：TASK.md 已 6 天未更新"
+  },
+  {
+   "type": "card_stale",
+   "task_id": "K2_005A01",
+   "text": "K2_005A01：TASK.md 已 5 天未更新"
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+# STATUS（runner）incb025_layout
+- 开始：��Asia/Shanghai）｜模型 ��推理 ��tier=default（未开 priority/fast）｜新会话不 resume
+- runner：/Users/zhaohaoyang/Documents/Codex/incb025_layout/runner/run_seg.sh（PID 45448）｜段目录 /Users/zhaohaoyang/Documents/Codex/incb025_layout
+- preflight：SHA 全部一致（/Users/zhaohaoyang/Documents/Codex/incb025_layout/runner/logs/preflight_incb025_layout.log）；模型 gpt-6.1-sol 在 models_cache
+- HEADER r��model=gpt-6.1-sol reasoning_effort=max session=01a1a0a8-e667-7921-ae0a-b74715447cdd
+- 满载 #1/��2026-11-03T17:06:55+08:00），同档 600s 后重试
+- HEADER r��model=gpt-6.1-sol reasoning_effort=max session=01a1a0c5-101d-7a40-a51c-7159b61cae02
+- 满载 #2/��2026-11-03T17:37:26+08:00），同档 600s 后重试
+- HEADER r��model=gpt-6.1-sol reasoning_effort=max session=01a1a0ce-72c9-77b0-a54d-c3c8fd5430c0
+- 满载 #3/��2026-11-03T17:47:41+08:00），同档 600s 后重试
+- HEADER r��model=gpt-6.1-sol reasoning_effort=max session=01a1a0d7-d4ba-7841-b51b-4ca0a6120273
+- 满载 #4/��2026-11-03T17:57:56+08:00），同档 600s 后重试
+- HEADER r��model=gpt-6.1-sol reasoning_effort=max session=01a1a0e1-38ab-70b0-a766-beb172b13d99
+- 满载 #5/��2026-11-03T18:10:42+08:00），同档 600s 后重试
+- HEADER r��model=gpt-6.1-sol reasoning_effort=max session=01a1a0ec-e594-7810-b29c-953d27943694
+- 满载 #6/��2026-11-03T18:23:12+08:00），同档 600s 后重试
+- HEADER r��model=gpt-6.1-sol reasoning_effort=max session=01a1a0f8-5919-70e1-9b1c-5300e7469dac
+- 满载 #7/��2026-11-03T18:33:42+08:00），同档 600s 后重试
+- HEADER r��model=gpt-6.1-sol reasoning_effort=max session=01a1a101-f6c3-7980-a095-593cc1dac6c3
+- 满载 #8/��2026-11-03T18:43:57+08:00），同档 600s 后重试
+- HEADER r��model=gpt-6.1-sol reasoning_effort=max session=01a1a10b-5ab8-7822-b50e-da12b2c80776
+- 满载 #9/��2026-11-03T18:54:28+08:00），同档 600s 后重试
+- HEADER r��model=gpt-6.1-sol reasoning_effort=max session=01a1a114-f76b-7561-b95e-029e46e266db
+- 满载 #10/��2026-11-03T19:06:13+08:00），同档 600s 后重试
+- HEADER r��model=gpt-6.1-sol reasoning_effort=max session=01a1a11f-b9e4-7eb2-ab73-a6490be40fd0
+- 满载 #11/��2026-11-03T19:17:58+08:00），同档 600s 后重试
+- HEADER r��model=gpt-6.1-sol reasoning_effort=max session=01a1a12a-7cd2-74b1-a71c-95482079ce7d
+- 满载 #12/��2026-11-03T19:29:43+08:00），同档 600s 后重试
+- HEADER r��model=gpt-6.1-sol reasoning_effort=max session=01a1a135-3fe3-7b80-a0e3-a1492ce13156
+- 满载 #13/��2026-11-03T19:39:58+08:00），同档 600s 后重试
+- HEADER r��model=gpt-6.1-sol reasoning_effort=max session=01a1a13e-a2e6-7192-9ce2-055dce1785bb
+- 满载 #14/��2026-11-03T19:50:29+08:00），同档 600s 后重试
+- HEADER r��model=gpt-6.1-sol reasoning_effort=max session=01a1a148-4079-7093-b18e-1c4157a32142
+- 满载 #15/��2026-11-03T20:00:44+08:00），同档 600s 后重试
+- HEADER r��model=gpt-6.1-sol reasoning_effort=max session=01a1a151-a36a-72d3-b336-8b52489690bd
+- 满载 #16/��2026-11-03T20:11:14+08:00），同档 600s 后重试
+- HEADER r��model=gpt-6.1-sol reasoning_effort=max session=01a1a15b-4203-7e12-883b-e91372d127d1
+- 满载 #17/��2026-11-03T20:21:59+08:00），同档 600s 后重试
+- HEADER r��model=gpt-6.1-sol reasoning_effort=max session=01a1a165-19c4-7ea0-b1cd-4f28ddc4e91f
+- 满载 #18/��2026-11-03T20:32:14+08:00），同档 600s 后重试
+- HEADER r��model=gpt-6.1-sol reasoning_effort=max session=01a1a16e-7bfb-7010-89a4-9b11532c1d3c
+- 满载 #19/��2026-11-03T20:42:29+08:00），同档 600s 后重试
+- HEADER r��model=gpt-6.1-sol reasoning_effort=max session=01a1a177-dec9-7cc0-846c-1b18e9d3fea8
+- 满载 #20/��2026-11-03T20:53:15+08:00），同档 600s 后重试
+- HEADER r��model=gpt-6.1-sol reasoning_effort=max session=01a1a181-b721-78e0-9be1-711b0bf43315
+- 满载 #21/��2026-11-03T21:04:00+08:00），同档 600s 后重试
+- HEADER r��model=gpt-6.1-sol reasoning_effort=max session=01a1a18b-8f0b-70a0-bf4f-18ddc1263374
+- 满载 #22/��2026-11-03T21:14:30+08:00），同档 600s 后重试
+- HEADER r��model=gpt-6.1-sol reasoning_effort=max session=01a1a195-2cb5-7e22-99d9-f80036abf409
+- 满载 #23/��2026-11-03T21:24:45+08:00），同档 600s 后重试
+- HEADER r��model=gpt-6.1-sol reasoning_effort=max session=01a1a19e-8f6d-7390-b760-1f27dc5234b1
+- 满载 #24/��2026-11-03T21:36:00+08:00），同档 600s 后重试
+- HEADER r��model=gpt-6.1-sol reasoning_effort=max session=01a1a1a8-dcef-7800-976e-ae88f885cc09
+- 满载 #25/��2026-11-03T21:47:46+08:00），同档 600s 后重试
+- HEADER r��model=gpt-6.1-sol reasoning_effort=max session=01a1a1b3-a018-77d0-8bb6-b1400efbafad
+- 满载 #26/��2026-11-03T22:00:31+08:00），同档 600s 后重试
+- HEADER r��model=gpt-6.1-sol reasoning_effort=max session=01a1a1bf-4e09-75c2-b114-69fb0aae100c
+- 满载 #27/��2026-11-03T22:11:31+08:00），同档 600s 后重试
+- HEADER r��model=gpt-6.1-sol reasoning_effort=max session=01a1a1c9-6057-7942-a2f6-66e8ecb67c6a
+- 满载 #28/��2026-11-03T22:22:46+08:00），同档 600s 后重试
+- HEADER r��model=gpt-6.1-sol reasoning_effort=max session=01a1a1d3-adf7-7ed1-bbca-52c23327ce0e
+- 满载 #29/��2026-11-03T22:33:46+08:00），同档 600s 后重试
+- HEADER r��model=gpt-6.1-sol reasoning_effort=max session=01a1a1dd-c0fe-7622-89db-a761781ce3c5
+- 满载 #30/��2026-11-03T22:46:17+08:00），同档 600s 后重试
+- HEADER r��model=gpt-6.1-sol reasoning_effort=max session=01a1a1e9-3431-7ad2-a968-01f499b26315
+- 满载 #31/��2026-11-03T22:58:02+08:00），同档 600s 后重试
+- HEADER r��model=gpt-6.1-sol reasoning_effort=max session=01a1a1f3-f777-7ef3-9675-59c750f03a83
+- 满载 #32/��2026-11-03T23:08:32+08:00），同档 600s 后重试
+- HEADER r��model=gpt-6.1-sol reasoning_effort=max session=01a1a1fd-94fe-7f73-99da-76697bb62c0e
+- 满载 #33/��2026-11-03T23:19:18+08:00），同档 600s 后重试
+- HEADER r��model=gpt-6.1-sol reasoning_effort=max session=01a1a207-6dcb-76d0-8f63-432a026a6d88
+- 满载 #34/��2026-11-03T23:31:18+08:00），同档 600s 后重试
+- HEADER r��model=gpt-6.1-sol reasoning_effort=max session=01a1a212-6bb0-7631-b105-e8e366b5f348
+- 满载 #35/��2026-11-03T23:41:33+08:00），同档 600s 后重试
+- HEADER r��model=gpt-6.1-sol reasoning_effort=max session=01a1a21b-ce91-7a73-8ee2-43be226d3925
+- 满载 #36/��2026-11-03T23:51:48+08:00），同档 600s 后重试
+- 结束：2026-11-03T23:51:48+08:00 结论 **FAIL**（BLOCKED_capacity_36_rounds）；证据 /Users/zhaohaoyang/Documents/Codex/incb025_layout/runner/logs/incb025_layout.runner.log
+---
+2026-11-03 23:55 Jarvis拍: layout_r2 夜间停；明早同档重开；capacity_36 FAIL 证据保留
+
+## Jarvis 拍板（2026-11-03 23:55 Asia/Shanghai）
+- 今晚不再重开布局图 r2（运维项，不改 CONFIG）。
+- 明早约 08:00 后容量有空再同档：gpt-6.1-sol / reasoning max / default；不开 priority、不降级。
+- 优先家里 PC（Haoyang），若 Mac 仍满载；可与 echo_merge / ai_app_landscape 并行；禁同任务（incb025_layout）双开。
+- 未产出 PNG 不当 PASS；HEADER/EXIT 各一次报 Jarvis，勿刷屏。
+- 例程：`inc-b-layout-r2-0800`（一次性）。
+
+## Jarvis 例程重开派活（2026-11-04 08:01 Asia/Shanghai）
+- 例程 `Inc-B布局图满载后重开` 已到点；核对：Web **未**自行重开；昨夜 EXIT=`FAIL BLOCKED_capacity_36_rounds`（Mac），证据见本 STATUS / `EXIT_runner_incb025_layout.flag`。
+- 并行占用：ECHO_MERGE S3 / AI_APP_LANDSCAPE 均为 FINISHED_PASS，家里 PC 锁已清，可接本任务。
+- **已一对一派 Web前端开发**重开 `incb025_layout`（r2）：档位 **gpt-6.1-sol / max / default**；禁 priority、禁降级；优先 **家里 PC（Haoyang）**，Mac 仍满载则不回 Mac；禁同任务双开。
+- 任务书：`/workspace/tasks/INC_B_VID01/CODEX_TASK_INC_B_v0.2.5_layout.md`；BRIEF=`BRIEF_INC_B_v0.2.5.md`；输入包=`_push_incb025_layout.tgz`。
+- HEADER / EXIT 各一次报 Jarvis；未出 PNG 不当 PASS；勿扰浩洋除非仍需其拍板。
+- 本条仅记 STATUS；顺利派活不私聊浩洋。
+
+## Web前端开发 家里PC重开（2026-11-04 08:04 Asia/Shanghai）
+- 机：Haoyang（machineId=bf0da956-5960-4ecc-9262-e5ad29506691）；工程 `C:\Users\Admin\Documents\Codex\incb025_layout\`
+- runner：`runner/run_seg_home.sh` wrapper_pid=928；codex_pid=959
+- 档位：gpt-6.1-sol / reasoning max / default（未开 priority/fast）
+- 任务书 sha256=`a06eb617bf3bc790f1f16f9804d5097a2f4ffdd7a73382c21afa79f881ade56b`
+- BRIEF 实文件 sha256=`1cf61d6c2e6e83f72ff35ed24f9ac02fce3c5d5832bb31ff6291c0d314cfd4e9`（任务书表旧 sha 过期，以实文件为准）
+- 输入包 tgz sha256=`c8d070ed09ad25c698f0943c0e558b711b47627371ed45517420f639fa12f837`；in/ 已覆写 BRIEF 并重算 SHA256SUMS
+- **HEADER PASS r1**：`HEADER r1 model=gpt-6.1-sol reasoning_effort=max session=01a1a3df-524a-7ac2-990b-b9d0bb4192b7 tier=default 2026-11-04T08:04:59+08:00`
+- 满载计数：0/36（本轮尚未满载）
+- PC 锁：`C:\Users\Admin\Documents\Codex\incb025_layout\RUNNING.lock`；box 锁已用真实 session/PID/心跳覆盖
+- 本阶段回报仅 HEADER PASS；**勿宣称 EXIT PASS**（尚无 EXIT+PNG）
+- 父端请建看守：等 `runner/EXIT_runner_incb025_layout.flag` + `out/*.png`

@@ -67,10 +67,10 @@
 1. Codex 新会话读取清单 = AGENTS §6 + 项目规则 + BRIEF + 所用流程 skill（skill 是流程不是规则，不算第四份规则）。
 2. Codex 子代理：只读父会话交下的那一步说明 + BRIEF「冻结与禁改」「硬门与验收」；结果交回父会话，不写 BRIEF/TASK。
 3. 档位边界：定画风/灯光/构图、首版视觉判断门 → astra ultra；按已定风格执行首次出图、换皮 → astra max；同 brief 重渲、清单小修 → 6.1 sol/terra max。
-4. 满载：Blender 任务不改手工、不由 Grok 自跑，每 10 分钟重试（10-27 浩洋定）；其他任务按 §4「等或改手工」。
+4. 满载：Blender 任务不改手工、不由 Grok 自跑，每 10 分钟重试（10-27 浩洋定）；其他任务按 §4「等或改手工」。（2026-11-04 23:19 浩洋批：同档重试满 6 轮约 1 小时未起，报 Jarvis 换机同档继续，见 AGENTS §6.2）
 5. 显示层小版（不动站位、动线、来怪方向）不必重出布局示意图；动了任一项必须先出（§2）。
 6. 升层：「灰模交付逐帧穿插=0 + 俯视动线图」升为所有灰模通用硬门（10-30 11:06 后 Jarvis 已向浩洋承诺「以后灰模交付都加」）；「交浩洋视频附 H.264」两任务在用，按 §0 升为通用。NEO A/B 轨分层暂留候选。
 7. RUNNING.lock 在但进程已死：锁 90 分钟无心跳（2026-10-30 18:01 浩洋定） → 记一行到 STATUS 后清锁重开，不必等 Jarvis。
 8. 无编号的旧线（NEO loopunload、火车单点、K2 灰盒 v7）已结束或并入后继任务，不补建卡；archive 按名称保留。
 
-8. 2026-10-30 22:33 浩洋定：不整仓接入 Superpowers/agentskills；只抽做法试点。两阶段审查仅高风险/多文件；新鲜证据 checklist 先留试点 skill；Grok skill 命名不动；不复制两仓原文；skills-ref 先不建。详见 /workspace/reports/github_skills_adoption_20261030.html。
+8. 2026-10-30 22:33 浩洋定：不整仓接入 Superpowers/agentskills；只抽做法试点。两阶段审查仅高风险/多文件；新鲜证据 checklist 先留试点 skill；Grok skill 命名不动；不复制两仓原文；skills-ref 先不建。详见 /workspace/reports/github_skills_adoption_20261030.html。（2026-11-04 23:19 更新：两阶段审查与新鲜证据 checklist 已合并为 EXIT 机器门：证据路径+SHA、runner 校验、父端抽查；截图退出 acc 硬门）
