@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="zh-CN" class="style-b">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="ai-board-height" content="2200">
+  <title>AI BOARD S1 · STYLE B / TACTICAL RADAR</title>
+  <style>:root {
+  color-scheme: dark;
+  font-family: "Microsoft YaHei","微软雅黑",sans-serif;
+  --bg: #07111f;
+  --panel: #0d1b2e;
+  --panel-2: #101f35;
+  --panel-3: #132743;
+  --line: rgba(129, 186, 232, .22);
+  --text: #eff8ff;
+  --muted: #a6bdd1;
+  --dim: #7890a6;
+  --cyan: #64e8ff;
+  --cyan-2: #1688c4;
+  --mint: #75f1c4;
+  --amber: #ffc56a;
+  --red: #ff697b;
+  --magenta: #ff72c4;
+  --violet: #9887ff;
+  --slate: #b4c0cc;
+  --shadow: 0 18px 55px rgba(0,0,0,.28);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--text); }
+body {
+  font-size: 14px;
+  letter-spacing: .01em;
+  background:
+    radial-gradient(circle at 14% 4%, rgba(33, 132, 201, .16), transparent 34%),
+    radial-gradient(circle at 92% 8%, rgba(113, 74, 193, .14), transparent 30%),
+    linear-gradient(180deg, #06101d 0%, #081525 52%, #06111f 100%);
+}
+button, input, select { font: inherit; }
+button { color: inherit; }
+.shell { width: min(100%, 1280px); min-height: 2200px; margin: 0 auto; padding: 24px 28px 32px; position: relative; overflow: hidden; }
+.shell::before {
+  content: "";
+  position: absolute; inset: 0; pointer-events: none; opacity: .38;
+  background-image: linear-gradient(rgba(124,183,222,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(124,183,222,.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: linear-gradient(180deg, #000, transparent 92%);
+}
+.topbar, .kpi-grid, .pipeline-panel, .main-grid, .footer { position: relative; z-index: 1; }
+.topbar { display:flex; align-items:flex-start; justify-content:space-between; gap:24px; padding-bottom: 22px; border-bottom:1px solid var(--line); }
+.eyebrow { color: var(--cyan); text-transform: uppercase; letter-spacing: .19em; font-size: 12px; font-weight: 700; }
+h1 { margin: 5px 0 8px; font-size: 32px; line-height: 1.12; letter-spacing: .035em; }
+.subtitle { margin:0; color:var(--muted); max-width:730px; font-size:14px; line-height:1.55; }
+.signal-box { min-width: 235px; text-align:right; }
+.signal-row { display:flex; justify-content:flex-end; align-items:center; gap:9px; color:var(--muted); font-size:13px; }
+.signal-led { width:10px; height:10px; border-radius:50%; background:var(--mint); box-shadow: 0 0 0 4px rgba(117,241,196,.12), 0 0 18px var(--mint); animation: breathe 2.4s ease-in-out infinite; }
+.signal-box .stamp { margin-top:10px; color:var(--dim); font-size:12px; }
+.kpi-grid { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap:14px; padding:20px 0 18px; }
+.kpi { min-height:116px; padding:17px 18px 15px; border:1px solid var(--line); border-radius:18px; background:linear-gradient(145deg, rgba(16,39,65,.94), rgba(10,26,46,.82)); box-shadow:var(--shadow); position:relative; overflow:hidden; }
+.kpi::after { content:""; position:absolute; width:90px; height:90px; right:-33px; top:-38px; border-radius:50%; border:1px solid rgba(130,222,255,.22); box-shadow:0 0 30px rgba(100,232,255,.12); }
+.kpi-label { color:var(--muted); font-size:13px; }
+.kpi-value { margin-top:7px; font-size:34px; font-weight:800; letter-spacing:.02em; }
+.kpi-hint { margin-top:7px; color:var(--dim); font-size:12px; }
+.kpi.wait .kpi-value { color:var(--amber); }
+.kpi.alert .kpi-value { color:var(--red); }
+.kpi.done .kpi-value { color:var(--mint); }
+.kpi .red-dot { display:inline-block; width:8px; height:8px; margin-left:5px; vertical-align:middle; border-radius:50%; background:var(--red); box-shadow:0 0 13px var(--red); }
+.panel { border:1px solid var(--line); border-radius:22px; background:rgba(9,24,42,.84); box-shadow:var(--shadow); }
+.pipeline-panel { padding:19px 18px 22px; }
+.section-head { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:16px; }
+.section-kicker { color:var(--cyan); font-size:12px; letter-spacing:.15em; text-transform:uppercase; font-weight:700; }
+.section-title { margin-top:4px; font-size:19px; font-weight:800; }
+.section-note { color:var(--muted); font-size:12px; text-align:right; }
+.pipeline-scroll { overflow-x:auto; padding: 2px 1px 8px; scrollbar-color: var(--cyan-2) rgba(0,0,0,.2); }
+.pipeline { display:grid; grid-template-columns:repeat(11, minmax(104px, 1fr)); min-width:1180px; gap:10px; position:relative; }
+.stage { min-height:197px; padding:12px 8px 10px; position:relative; border:1px solid rgba(143,199,236,.19); border-radius:18px; background:linear-gradient(180deg, rgba(17,42,68,.8), rgba(8,24,43,.72)); }
+.stage:not(:last-child)::after { content:""; position:absolute; width:17px; height:1px; top:78px; right:-14px; background:linear-gradient(90deg, var(--cyan), transparent); z-index:2; }
+.stage:not(:last-child)::before { content:""; position:absolute; width:6px; height:6px; top:75px; right:-11px; border-radius:50%; background:var(--cyan); box-shadow:0 0 15px var(--cyan); z-index:3; animation:flow 2.5s linear infinite; }
+.stage-top { display:flex; align-items:center; justify-content:space-between; gap:4px; }
+.stage-index { color:var(--dim); font-size:11px; }
+.stage-name { max-width:80px; color:var(--muted); font-size:12px; font-weight:700; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.stage-count { color:var(--cyan); font-size:12px; font-weight:800; }
+.node-zone { display:flex; flex-direction:column; align-items:center; gap:8px; padding-top:18px; }
+.node-halo { width:78px; height:78px; border-radius:50%; border:1px solid rgba(100,232,255,.17); display:grid; place-items:center; box-shadow:inset 0 0 22px rgba(100,232,255,.06); position:relative; }
+.node-halo::before { content:""; position:absolute; inset:8px; border-radius:50%; border:1px dashed rgba(100,232,255,.27); animation:spin 11s linear infinite; }
+.node-halo::after { content:""; position:absolute; width:7px; height:7px; right:7px; top:14px; border-radius:50%; background:var(--cyan); box-shadow:0 0 13px var(--cyan); }
+.dot-stack { display:flex; flex-wrap:wrap; justify-content:center; align-content:flex-start; gap:5px; max-height:84px; overflow:hidden; }
+.dot-button { width:23px; height:23px; padding:0; border:0; background:transparent; cursor:pointer; position:relative; display:grid; place-items:center; }
+.dot-core { width:17px; height:17px; border-radius:50%; border:2px solid var(--cyan); background:#0e2945; box-shadow:0 0 11px rgba(100,232,255,.65); transition:transform .2s ease; }
+.dot-button:hover .dot-core { transform:scale(1.18); }
+.dot-button.status-wait .dot-core { border-color:var(--amber); box-shadow:0 0 11px rgba(255,197,106,.65); }
+.dot-button.status-done .dot-core { border-color:var(--mint); box-shadow:0 0 11px rgba(117,241,196,.65); }
+.dot-button.status-paused .dot-core { border-color:var(--slate); box-shadow:0 0 11px rgba(180,192,204,.45); }
+.dot-button.status-other .dot-core { border-color:var(--magenta); box-shadow:0 0 11px rgba(255,114,196,.6); }
+.dot-button.needs-haoyang .dot-core { animation:breathe 1.9s ease-in-out infinite; }
+.dot-mark { position:absolute; width:6px; height:6px; right:0; top:0; background:var(--amber); border-radius:50%; box-shadow:0 0 8px var(--amber); }
+.dot-labels { margin-top:4px; color:var(--dim); font-size:10px; line-height:1.25; text-align:center; word-break:break-all; }
+.empty-stage { color:var(--dim); font-size:11px; padding-top:35px; text-align:center; }
+.main-grid { display:grid; grid-template-columns:minmax(0,1fr) 278px; gap:16px; margin-top:18px; align-items:start; }
+.board-panel { padding:19px 18px 20px; min-height:1010px; }
+.filterbar { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:12px; margin:0 0 15px; border:1px solid rgba(143,199,236,.18); border-radius:15px; background:rgba(5,17,31,.64); }
+.filterbar label { color:var(--dim); font-size:12px; }
+.filterbar select, .filterbar input { min-height:34px; border:1px solid rgba(143,199,236,.27); border-radius:9px; padding:0 10px; color:var(--text); background:#0d2035; outline:none; }
+.filterbar input { min-width:150px; }
+.filterbar select:focus, .filterbar input:focus { border-color:var(--cyan); box-shadow:0 0 0 3px rgba(100,232,255,.12); }
+.check { display:flex; align-items:center; gap:6px; color:var(--muted)!important; margin-left:auto; }
+.check input { accent-color:var(--amber); min-height:auto; }
+.task-grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:11px; }
+.task-card { min-width:0; border:1px solid rgba(143,199,236,.2); border-radius:16px; padding:13px; background:linear-gradient(145deg, rgba(18,42,69,.78), rgba(9,25,44,.86)); position:relative; overflow:hidden; }
+.task-card::before { content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--cyan); box-shadow:0 0 12px var(--cyan); }
+.task-card.status-wait::before { background:var(--amber); box-shadow:0 0 12px var(--amber); }
+.task-card.status-done::before { background:var(--mint); box-shadow:0 0 12px var(--mint); }
+.task-card.status-paused::before { background:var(--slate); box-shadow:0 0 12px var(--slate); }
+.task-card.status-other::before { background:var(--magenta); box-shadow:0 0 12px var(--magenta); }
+.task-card-head { display:flex; gap:8px; align-items:flex-start; justify-content:space-between; }
+.task-id { font-size:14px; font-weight:800; letter-spacing:.02em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.task-meta { margin-top:4px; color:var(--dim); font-size:11px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.status-badge { display:inline-flex; align-items:center; gap:5px; padding:4px 7px; border-radius:999px; border:1px solid rgba(100,232,255,.28); color:var(--cyan); font-size:11px; white-space:nowrap; }
+.status-badge::before { content:""; width:6px; height:6px; border-radius:50%; background:currentColor; box-shadow:0 0 7px currentColor; }
+.status-wait .status-badge { color:var(--amber); border-color:rgba(255,197,106,.3); }
+.status-done .status-badge { color:var(--mint); border-color:rgba(117,241,196,.3); }
+.status-paused .status-badge { color:var(--slate); border-color:rgba(180,192,204,.3); }
+.status-other .status-badge { color:var(--magenta); border-color:rgba(255,114,196,.3); }
+.task-fields { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
+.field { min-width:0; }
+.field-label { color:var(--dim); font-size:11px; }
+.field-value { margin-top:4px; color:var(--text); font-size:12px; line-height:1.42; overflow-wrap:anywhere; }
+.field-value.clamp { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+.null-state { color:#97aabc; font-style:italic; }
+.task-bottom { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:11px; padding-top:10px; border-top:1px solid rgba(143,199,236,.13); }
+.needs-badge { color:var(--amber); font-size:11px; white-space:nowrap; }
+.needs-badge::before { content:""; display:inline-block; width:7px; height:7px; margin-right:5px; border-radius:50%; background:var(--amber); box-shadow:0 0 9px var(--amber); }
+.heartbeat { width:38px; height:38px; border-radius:50%; display:grid; place-items:center; background:conic-gradient(var(--cyan) var(--ring), rgba(100,232,255,.12) 0); position:relative; flex:none; }
+.heartbeat::before { content:""; position:absolute; inset:4px; border-radius:50%; background:#0b2037; border:1px solid rgba(100,232,255,.2); }
+.heartbeat span { position:relative; z-index:1; color:var(--text); font-size:10px; }
+.heartbeat.residual { background:conic-gradient(var(--red) var(--ring), rgba(255,105,123,.12) 0); }
+.heartbeat.residual::before { border-color:rgba(255,105,123,.35); }
+.lock-empty { color:var(--dim); font-size:11px; border:1px dashed rgba(166,189,209,.3); border-radius:999px; padding:6px 9px; }
+.right-rail { display:flex; flex-direction:column; gap:16px; }
+.rail-panel { padding:17px 15px; }
+.alert-list { display:flex; flex-direction:column; gap:9px; }
+.alert-item { border-left:3px solid var(--red); border-radius:8px; padding:9px 10px; background:rgba(111,30,51,.2); }
+.alert-type { color:var(--red); font-size:10px; letter-spacing:.12em; text-transform:uppercase; }
+.alert-text { margin-top:4px; color:#ffdce1; font-size:12px; line-height:1.45; }
+.alert-empty { color:var(--dim); font-size:12px; }
+.rail-stat { display:flex; justify-content:space-between; gap:10px; padding:9px 0; border-bottom:1px solid rgba(143,199,236,.13); color:var(--muted); font-size:12px; }
+.rail-stat:last-child { border-bottom:0; }
+.rail-stat strong { color:var(--text); font-size:13px; }
+.footer { display:flex; justify-content:space-between; gap:18px; margin-top:16px; color:var(--dim); font-size:11px; line-height:1.45; }
+.drawer { position:fixed; right:20px; top:128px; width:398px; max-height:calc(100vh - 150px); overflow:auto; z-index:10; padding:20px 19px 22px; border:1px solid rgba(100,232,255,.48); border-radius:22px; background:linear-gradient(160deg, rgba(12,34,59,.98), rgba(7,20,36,.98)); box-shadow:0 24px 80px rgba(0,0,0,.55), 0 0 35px rgba(100,232,255,.17); }
+.drawer::before { content:""; position:absolute; inset:0; border-radius:22px; pointer-events:none; background:linear-gradient(120deg, rgba(100,232,255,.08), transparent 35%, rgba(117,241,196,.05)); }
+.drawer-close { position:absolute; right:13px; top:11px; width:28px; height:28px; border:1px solid rgba(143,199,236,.25); border-radius:50%; background:rgba(6,18,33,.7); color:var(--muted); cursor:pointer; }
+.drawer-kicker { color:var(--cyan); font-size:11px; letter-spacing:.16em; text-transform:uppercase; }
+.drawer-title { margin:6px 30px 3px 0; font-size:22px; line-height:1.2; }
+.drawer-sub { color:var(--muted); font-size:12px; }
+.drawer-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:15px; }
+.detail-block { padding:10px; border:1px solid rgba(143,199,236,.16); border-radius:12px; background:rgba(5,16,29,.35); }
+.detail-block.wide { grid-column:1/-1; }
+.detail-label { color:var(--dim); font-size:11px; }
+.detail-value { margin-top:5px; color:var(--text); font-size:12px; line-height:1.45; overflow-wrap:anywhere; }
+.detail-value pre { max-height:120px; margin:0; white-space:pre-wrap; font:inherit; color:var(--text); overflow:auto; }
+.drawer-lock { display:flex; align-items:center; gap:10px; margin-top:15px; padding:11px; border:1px solid rgba(100,232,255,.18); border-radius:13px; background:rgba(100,232,255,.04); }
+.drawer-lock-copy { color:var(--muted); font-size:11px; line-height:1.45; }
+.hidden { display:none!important; }
+.no-results { grid-column:1/-1; padding:34px; text-align:center; border:1px dashed rgba(143,199,236,.24); color:var(--dim); border-radius:15px; }
+@keyframes flow { from { transform:translateX(-5px); opacity:.35; } 50% { opacity:1; } to { transform:translateX(11px); opacity:.25; } }
+@keyframes breathe { 0%,100% { transform:scale(.92); opacity:.76; } 50% { transform:scale(1.12); opacity:1; } }
+@keyframes spin { to { transform:rotate(360deg); } }
+@keyframes scan { 0% { transform:translateX(-100%); } 100% { transform:translateX(100%); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration:.001ms!important; animation-iteration-count:1!important; transition:none!important; }
+}
+@media (max-width: 920px) {
+  .shell { padding:20px 18px 28px; }
+  .main-grid { grid-template-columns:1fr; }
+  .right-rail { display:grid; grid-template-columns:1fr 1fr; }
+  .drawer { right:12px; left:12px; width:auto; top:110px; }
+}
+@media (max-width: 620px) {
+  h1 { font-size:25px; }
+  .topbar { flex-direction:column; }
+  .signal-box { text-align:left; }
+  .signal-row { justify-content:flex-start; }
+  .kpi-grid { grid-template-columns:repeat(2,1fr); }
+  .task-grid { grid-template-columns:1fr; }
+  .right-rail { grid-template-columns:1fr; }
+  .check { margin-left:0; }
+}
+.style-a .pipeline-panel { border-color:rgba(100,232,255,.28); }
+.style-a .board-panel { border-color:rgba(100,232,255,.22); }
+.style-a .section-kicker { color:var(--cyan); }
+.style-b {
+  --bg: #17121c;
+  --panel: #241b27;
+  --panel-2: #2c2029;
+  --panel-3: #382530;
+  --line: rgba(255,185,112,.23);
+  --text: #fff7ed;
+  --muted: #d1b9ac;
+  --dim: #a58d86;
+  --cyan: #ffbf69;
+  --cyan-2: #9f5b36;
+  --mint: #b1f28b;
+  --amber: #ffd05e;
+  --red: #ff6e77;
+  --magenta: #ff5aa9;
+  --violet: #c18cff;
+  --slate: #c4b9bb;
+}
+.style-b body { background: radial-gradient(circle at 12% 0%, rgba(184,71,73,.18), transparent 32%), radial-gradient(circle at 95% 6%, rgba(255,90,169,.14), transparent 28%), linear-gradient(180deg,#130f16,#1a121d 58%,#120d15); }
+.style-b .shell::before { background-image: linear-gradient(rgba(255,185,112,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,185,112,.04) 1px,transparent 1px); }
+.style-b .topbar { border-bottom-color:rgba(255,185,112,.3); }
+.style-b .eyebrow, .style-b .section-kicker, .style-b .drawer-kicker { color:var(--amber); }
+.style-b .signal-led { background:var(--amber); box-shadow:0 0 0 4px rgba(255,208,94,.12),0 0 18px var(--amber); }
+.style-b .kpi, .style-b .panel { border-radius:10px; background:linear-gradient(145deg,rgba(46,31,42,.96),rgba(26,18,28,.9)); }
+.style-b .kpi::after { border-radius:10px; border-color:rgba(255,185,112,.26); }
+.style-b .pipeline { gap:7px; }
+.style-b .stage { min-height:182px; padding:9px 7px; border-radius:8px; border-color:rgba(255,185,112,.24); background:linear-gradient(180deg,rgba(51,33,43,.92),rgba(25,17,28,.82)); }
+.style-b .stage:not(:last-child)::after { background:linear-gradient(90deg,var(--magenta),transparent); }
+.style-b .stage:not(:last-child)::before { background:var(--magenta); box-shadow:0 0 12px var(--magenta); }
+.style-b .stage-name { color:#e9c8b5; }
+.style-b .node-halo { width:66px; height:66px; border-radius:0; clip-path:polygon(50% 0%,91% 23%,91% 77%,50% 100%,9% 77%,9% 23%); border:0; background:rgba(255,185,112,.11); box-shadow:inset 0 0 20px rgba(255,90,169,.16); }
+.style-b .node-halo::before { inset:6px; border-radius:0; clip-path:polygon(50% 0%,91% 23%,91% 77%,50% 100%,9% 77%,9% 23%); border:1px dashed rgba(255,185,112,.45); }
+.style-b .node-halo::after { width:5px; height:5px; right:4px; top:11px; background:var(--magenta); box-shadow:0 0 11px var(--magenta); }
+.style-b .dot-button { width:22px; height:22px; }
+.style-b .dot-core { width:15px; height:15px; border-radius:3px; transform:rotate(45deg); border-color:var(--amber); background:#3b2331; box-shadow:0 0 9px rgba(255,191,105,.52); }
+.style-b .dot-button:hover .dot-core { transform:rotate(45deg) scale(1.16); }
+.style-b .dot-mark { border-radius:1px; background:var(--magenta); box-shadow:0 0 8px var(--magenta); }
+.style-b .board-panel { min-height:1030px; padding:15px 14px 16px; border-radius:10px; }
+.style-b .main-grid { grid-template-columns:minmax(0,1fr) 300px; gap:12px; }
+.style-b .filterbar { border-radius:7px; padding:9px; background:rgba(22,13,22,.76); }
+.style-b .filterbar select, .style-b .filterbar input { min-height:31px; border-radius:5px; border-color:rgba(255,185,112,.3); background:#2c1c2a; }
+.style-b .task-grid { display:block; }
+.style-b .task-card { display:grid; grid-template-columns:minmax(160px,1.05fr) minmax(0,2fr) 68px; gap:12px; align-items:center; border-radius:7px; padding:10px 11px; margin-bottom:7px; background:linear-gradient(90deg,rgba(48,30,40,.96),rgba(29,19,29,.92)); }
+.style-b .task-card-head { display:block; }
+.style-b .status-badge { margin-top:6px; font-size:10px; }
+.style-b .task-fields { grid-template-columns:repeat(3,minmax(0,1fr)); margin-top:0; gap:8px; }
+.style-b .task-bottom { display:flex; flex-direction:column-reverse; align-items:flex-end; justify-content:center; margin-top:0; padding-top:0; border-top:0; gap:7px; }
+.style-b .task-id { font-size:13px; }
+.style-b .field-label { font-size:10px; }
+.style-b .field-value { font-size:11px; -webkit-line-clamp:2; }
+.style-b .rail-panel { border-radius:9px; }
+.style-b .drawer { width:420px; border-radius:10px; border-color:rgba(255,185,112,.52); box-shadow:0 24px 80px rgba(0,0,0,.62),0 0 35px rgba(255,90,169,.13); }
+.style-b .drawer::before { background:linear-gradient(130deg,rgba(255,185,112,.1),transparent 36%,rgba(255,90,169,.08)); }
+.style-b .heartbeat { border-radius:8px; transform:rotate(45deg); }
+.style-b .heartbeat::before { border-radius:5px; }
+.style-b .heartbeat span { transform:rotate(-45deg); }
+.style-b .footer { color:#aa9388; }</style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">AI BOARD / S1 STATIC VIEW</div>
+        <h1>任务编排指挥中心</h1>
+        <p class="subtitle">琥珀洋红战术雷达 · 真实任务快照 · 节点按 stage_order 串联，颜色按 status_column 归档</p>
+      </div>
+      <div class="signal-box">
+        <div class="signal-row"><span class="signal-led"></span><span>串行 runner · S1 只读快照</span></div>
+        <div class="stamp" id="generated-stamp">数据快照 · 未写</div>
+      </div>
+    </header>
+
+    <section class="kpi-grid" id="kpis" aria-label="KPI 计数"></section>
+
+    <section class="pipeline-panel panel">
+      <div class="section-head">
+        <div><div class="section-kicker">01 / PIPELINE</div><div class="section-title">阶段流水线</div></div>
+        <div class="section-note">节点任务点按状态着色 · 呼吸标记代表待浩洋 · 流动光点为动画示意</div>
+      </div>
+      <div class="pipeline-scroll"><div class="pipeline" id="pipeline"></div></div>
+    </section>
+
+    <div class="main-grid">
+      <main class="board-panel panel">
+        <div class="section-head">
+          <div><div class="section-kicker">02 / TASK FIELD</div><div class="section-title">任务点阵</div></div>
+          <div class="section-note" id="result-count">0 / 0 项</div>
+        </div>
+        <div class="filterbar">
+          <label for="project-filter">项目</label><select id="project-filter"></select>
+          <label for="status-filter">状态</label><select id="status-filter"></select>
+          <input id="task-search" type="search" placeholder="搜索任务 / 摘要">
+          <label class="check"><input id="needs-filter" type="checkbox"> 只看待浩洋</label>
+        </div>
+        <div class="task-grid" id="task-grid"></div>
+      </main>
+
+      <aside class="right-rail">
+        <section class="rail-panel panel">
+          <div class="section-head"><div><div class="section-kicker">03 / ALERTS</div><div class="section-title">告警</div></div></div>
+          <div class="alert-list" id="alerts"></div>
+        </section>
+        <section class="rail-panel panel">
+          <div class="section-head"><div><div class="section-kicker">04 / CONTROL</div><div class="section-title">运行刻度</div></div></div>
+          <div class="rail-stat"><span>心跳阈值</span><strong>90 min</strong></div>
+          <div class="rail-stat"><span>任务总数</span><strong id="rail-total">0</strong></div>
+          <div class="rail-stat"><span>阶段节点</span><strong id="rail-stages">0</strong></div>
+          <div class="rail-stat"><span>动画</span><strong>流动 / 呼吸 / 发光</strong></div>
+          <div class="rail-stat"><span>动效开关</span><strong>localStorage ready</strong></div>
+        </section>
+      </aside>
+    </div>
+
+    <aside class="drawer open" id="drawer" aria-label="任务详情抽屉">
+      <button class="drawer-close" id="close-drawer" aria-label="关闭抽屉">×</button>
+      <div class="drawer-kicker">DETAIL DRAWER / 展开示意</div>
+      <div class="drawer-title">未写</div>
+      <div class="drawer-sub">未写</div>
+      <div class="drawer-lock"><div class="drawer-heartbeat"></div><div class="drawer-lock-copy">未写</div></div>
+      <div class="drawer-grid"></div>
+      <div class="detail-block wide" style="margin-top:10px"><div class="detail-label">latest_status 摘要</div><div class="detail-value drawer-status"></div></div>
+    </aside>
+
+    <footer class="footer">
+      <span>AI BOARD S1 · STYLE B / TACTICAL RADAR · 1280px desktop-first</span>
+      <span>字段为 null 统一显示「未写」 · 锁由 runner 持有</span>
+    </footer>
+  </div>
+  <script id="board-data" type="application/json">{"schema_version":1,"generated_at":"2026-11-04T11:43:32+08:00","source_root":"/workspace/tasks","stage_order":["信息","选题","方案","布局图","Codex制作","门禁","创意审","浩洋实拖","已交付","暂停"],"status_columns":["Codex 运行中","等浩洋","已交付","暂停","其他进行中"],"counts":{"Codex 运行中":2,"等浩洋":2,"已交付":1,"暂停":2,"其他进行中":5},"tasks":[{"id":"AI_APP_LANDSCAPE","project":"AI应用","status_column":"Codex 运行中","stage":"Codex制作","version":null,"owner":"Jarvis（总控）+ AI应用专家（研究主责）+ Web前端（HTML 定稿）+ Codex astra ultra（深度研究/成稿）","next_step":null,"updated_at":"2026-11-04T10:54:41+08:00","stale_days":0,"lock":{"state":"RUNNING","session":"01a1a479-815d-7fc2-afa9-71b71c6ce68b","pid":"183540","heartbeat_at":"2026-11-04T10:54:41+08:00","heartbeat_age_min":48,"residual":false},"latest_status":{"file":"STATUS.md","mtime":"2026-11-04T09:11:15+08:00","excerpt":"# AI_APP_LANDSCAPE STATUS\nupdated: 2026-11-04T09:12:00+08:00\nstate: DELIVERED\nmachine: BJQJPC-0853 (adclaw upload)\nadclaw_id: 2e0e216d-bbbb-453c-8357-3c3964a1fc0f\nadclaw_url: \u0068\u0074\u0074\u0070\u0073\u003a\u002f\u002fadclaw.funplus.com.cn/creativeplus/html_report/2e0e216d-bbbb-453c-8357-3c3964a1fc0f/v1.html\nadclaw_version: v1\nuploaded_at: 2026-11-04 09:11 Asia/Shanghai\nartifacts:\n  - /workspace/echo/reports/ai_app_practice_landsca"},"task_md_path":"/workspace/tasks/AI_APP_LANDSCAPE/TASK.md","needs_haoyang":false,"status_text":"进行中：Jarvis 执行器调研中；待岗位补料 + Codex ultra 深研","pending_decisions":[],"exit_flags":[]},{"id":"AI_BOARD","project":"AI应用","status_column":"其他进行中","stage":"Codex制作","version":"v0 文字版（box 生成 index.html，已上 board.haoyang-lab.org，Access 保护）；数据层 data.json schema_version=1 已出；可视化前端 S1 待派","owner":"Web前端开发（派活/验收）；执行：Codex（建议 gpt-6-astra max / default）；数据层与部署：Jarvis（box）","next_step":"1. Web 派 Codex 跑 S1（astra max），交 2 张 PNG + STATUS → Jarvis 发卡浩洋选。","updated_at":"2026-11-04T11:43:32+08:00","stale_days":0,"lock":null,"latest_status":null,"task_md_path":"/workspace/tasks/AI_BOARD/TASK.md","needs_haoyang":false,"status_text":"S1 待派 Codex（出 2 版风格静态图给浩洋选）","pending_decisions":[],"exit_flags":[]},{"id":"ECHO_MERGE","project":"Echo","status_column":"已交付","stage":"已交付","version":"S3 v0.1 PASS（本地可开；未部署）；S2 底座冻 06047e5c…；产物 out_S3/ECHO_MERGE_S3_v0.1.html sha256=488a5936…","owner":"Web前端开发（派活/验收）；执行：Mac 上的 Codex（不占公司 PC）","next_step":"Mac 上线后 Web 派 S1；v3 场景页待浩洋反馈（若有改动并入 S1）。","updated_at":"2026-11-04T10:34:23+08:00","stale_days":0,"lock":{"state":"FINISHED_PASS","session":"01a1a378-97f0-7650-ad0c-f22ce1e558d1","pid":"1770","heartbeat_at":"2026-11-04T06:36:37+08:00","heartbeat_age_min":306,"residual":false},"latest_status":{"file":"STATUS_ECHO_MERGE_S3.md","mtime":"2026-11-04T06:55:51+08:00","excerpt":"# ECHO_MERGE_S3 状态\n\n时间（Asia/Shanghai）：2026-11-04 06:33\n阶段：S3「精读阅读理解最小样张」\n执行机：Haoyang / Win11；runner 新会话 `01a1a378-97f0-7650-ad0c-f22ce1e558d1`；`model=gpt-6-astra reasoning_effort=max tier=default`，未开 priority/fast，未 resume。\n\n## 交付结论\n\nS3 本地自证完成，候选交付包为：\n\n- 单文件：`dist/ECHO_MERGE_S3_v0.1.html`（可直接用本地浏览器打开）\n- 静态站：`dist/site/`，构建 SHA：`ded2789397016ea171a2c757787f418bddd7f2ade861da715b8dadc9da249b4b`\n- 截图"},"task_md_path":"/workspace/tasks/ECHO_MERGE/TASK.md","needs_haoyang":false,"status_text":null,"pending_decisions":[],"exit_flags":["EXIT_ECHO_MERGE_S1a_PASS.flag","EXIT_ECHO_MERGE_S3.flag"]},{"id":"INC_B_VID01","project":"孵化","status_column":"其他进行中","stage":"Codex制作","version":null,"owner":null,"next_step":"1. 创意：布局示意图（烤架/出货口/劫掠来向）+ 逐分镜镜头动线 → 浩洋批","updated_at":"2026-11-04T10:30:03+08:00","stale_days":0,"lock":null,"latest_status":{"file":"STATUS_INC_B_P01_v0.2.4.md","mtime":"2026-11-03T11:28:19+08:00","excerpt":"# INC_B_P01 v0.2.4 硬门状态\n\n更新时间：2026-11-03（Asia/Shanghai）\n\n结论：锁定包的 acc、bot 事实与静音截图证据已写入本工程；本轮不宣称 creative handoff / 可交创意。\n\n## 锁定包与 acc\n\n- package：`dist/INC_B_P01_v0.2.4.html`\n- dist SHA256：`3DB6901918F40EF1F99D11D832A822C8CFF11E7CA17669599A5F4E8C526B915D`\n- dist bytes：`912043`（≤2MB）\n- CONFIG SHA256：`C8ACDEC03E4CB7256D2DCA5F2E520E6B71D369B4894680513F0C97FCB38C557E`\n- 旧 v0.2.3 dist：只读保护，未触碰；保护 SHA256 "},"task_md_path":"/workspace/tasks/INC_B_VID01/TASK.md","needs_haoyang":false,"status_text":"v0.2.4 显示层改包进行中（开局见货车）；底座 v0.2.3；CONFIG 冻 C8ACDEC0…；Jarvis 拍板开改","pending_decisions":[],"exit_flags":["EXIT_incb023_build.flag","EXIT_incb023_gate.flag","EXIT_incb024_build.flag"]},{"id":"K2_001A01","project":"K2","status_column":"暂停","stage":"暂停","version":"v01（S1 节拍表；冻结已作废，下一版 v02）","owner":null,"next_step":"1. 补 C9–C15、C8 反例、修 P09，同步 kickoff_lock.checks SHA（素材制作）","updated_at":"2026-10-28T12:19:19+08:00","stale_days":6,"lock":null,"latest_status":null,"task_md_path":"/workspace/tasks/K2_001A01/TASK.md","needs_haoyang":true,"status_text":"进行中——S2 暂停。2026-10-20 19:03（UTC+8）AI 应用专家复核发现节拍表校验脚本漏检，v01 冻结作废；等素材制作补 C9–C15 检查、创意清掉两处待确认字样并补 overlay_fx 事件，重新冻结为 v02 后复核。","pending_decisions":["无（超返工上限、S3 Seedance 三次都失败时才报浩洋，见 k2_replicate_review）"],"exit_flags":[]},{"id":"K2_002P01","project":"K2","status_column":"等浩洋","stage":"浩洋实拖","version":"（2026-10-30 Jarvis 更新）当前 v3.6.9.2：/workspace/playable/k2_v3_6/K2_002P01_v3.6.9.2.html 包 SHA 4d9c02524e2c60c5…（1,907,561 B）；CONFIG 锁 69BF31D8…；创意静音过 09:47，待浩洋实拖。下列 v3.6.8.2 信息为上一可玩包，留作历史。","owner":null,"next_step":"1. 产品策划：出 v3.6.9 比例方案（升级地贴 / 建筑 / 英雄 / 小兵 / 骷髅的显示比例前后对照，标数值；角色缩小为主）；对照图交公司 PC Codex 出图（AGENTS §4，不在 Grok 画）","updated_at":"2026-11-04T10:30:03+08:00","stale_days":0,"lock":{"state":"AWAITING_HAOYANG_PLAYTEST","session":null,"pid":null,"heartbeat_at":"2026-11-04T05:48:00+08:00","heartbeat_age_min":355,"residual":false},"latest_status":{"file":"STATUS_v3_7.md","mtime":"2026-11-02T08:42:37+08:00","excerpt":"# STATUS · K2_002P01 v3.7 击退改包\n\n- 阶段：改包、构建、自测与截图已完成；本阶段不交创意、不发卡、不上传、不提交、不发布。\n- 执行机：BJQJPC-0853；工程：`C:\\Users\\Administrator\\playable_k2\\k2_phaser_v3_7`。\n- 底座：v3.6.9.2；底座 CONFIG SHA256：`69BF31D887E9F8EE81B4D29BB4406D87F77A301ABB2537F20D6FB4BFC96EC190`。\n\n## 产物\n\n- 包：`dist\\K2_002P01_v3.7.html`\n- 包 SHA256：`690CDDE98426E3A992C39BB82A7B8F03C653AFBA25DFE214605C88EA55025F79`\n- 包字节：`1909289`\n- 版本串：`K2_002P01 "},"task_md_path":"/workspace/tasks/K2_002P01/TASK.md","needs_haoyang":true,"status_text":"v3.7 创意静音过（2026-11-04 05:48）；待浩洋实拖；包 SHA 690CDDE9…；CONFIG 锁 60AD5D62…","pending_decisions":["v3.6.8.2 实拖：创意静音已过（22:54），本卡已发；v3.6.7 已实拖不过（10:26）。","v3.6.9 美术卡（并行，未结）：英雄保留 npc_man_02 还是换格子衫主角（并排图已出）；UE 5.5 装在哪台机（导出动作用）。其余美术项创意已定：只出演示档、官方带动作模型、失败落版用官方骷髅小兵渲一张。","规则与循环补全清单（玩法原型定位）：产品出后发卡批。"],"exit_flags":[]},{"id":"K2_003P01","project":"K2","status_column":"Codex 运行中","stage":"Codex制作","version":"v1.2.10（创意静音门过，待浩洋实拖）","owner":null,"next_step":"1. 浩洋实拖 v1.2.8（浩洋）","updated_at":"2026-11-04T11:38:24+08:00","stale_days":0,"lock":{"state":"RUNNING","session":"01a1a49d-2f9a-7682-8dbc-598c3b3d588a","pid":"186136","heartbeat_at":"2026-11-04T11:32:55+08:00","heartbeat_age_min":10,"residual":false},"latest_status":null,"task_md_path":"/workspace/tasks/K2_003P01/TASK.md","needs_haoyang":true,"status_text":"K2B v0.2.4 在做（只改显示层，加驱赶反馈；CONFIG 1C83BC65… 不动，2026-10-30 15:10 浩洋定）；v0.2.3 已实拖；v0.2.1 已收口","pending_decisions":["已决（创意 21:43 定原话） 「左侧两个设施」= 加工区两台机器（B），拉开外轮廓 ≥1 英雄身位；「投放资源的方块」= 往这些设施投料的方块，跟设施一起拉开、触发框不重叠；动效=投料飞入（帧 06/07/09），不是只飞绿钞。地贴1/5 若仍要 ≥ 原版14 可同版顺带，但「设施」≠ 地贴。产品候选坐标可合包，以本条为准微调。","已决（浩洋 2026-10-20 19:42「批」，按最终坐标 (20.1,0.8)） 补批 v1.2.5 的 CONFIG 改值：stickers.d5.pos [22.0, 4.6] → [20.1, 0.8]（CONFIG 830dc6ee… → 6c9b0ffc…；另含叠肉上限入 CONFIG，数值未改）。事实：18:45 由 Jarvis 拍板，早于 19:12 定下的拍板边界；按 AGENTS §3 改 CONFIG 值须浩洋批。｜建议：补批（只为让地贴5 首收时完整入画，镜头不动）｜提出：Jarvis 2026-10-20 19:30","搁置（浩洋 2026-10-21 01:20 群聊原话「搁置：Three 例外先不定」） 引擎例外：本任务仍用 Three.js 做 v1.2.8 实拖，不正式批 PLAYABLE v1.1 §6 例外，也不迁 Phaser；结项/换引擎另开决定。创意同题卡片一并关闭。｜提出：AI 应用专家 C4；Jarvis/创意出卡"],"exit_flags":[]},{"id":"K2_004P01","project":"K2","status_column":"暂停","stage":"暂停","version":"v2.6（v2.6b，表达可读性润色）","owner":null,"next_step":"1. UX：找 1–2 条资源冲刺/出门捡资源回防类参考，标 0–15s 怎么玩","updated_at":"2026-10-28T12:19:19+08:00","stale_days":6,"lock":null,"latest_status":null,"task_md_path":"/workspace/tasks/K2_004P01/TASK.md","needs_haoyang":true,"status_text":"已暂停（2026-10-20 21:43 浩洋叫停；学习门槛不过，等 UX 参考后再重启）","pending_decisions":["无"],"exit_flags":[]},{"id":"K2_005A01","project":"K2","status_column":"其他进行中","stage":"创意审","version":"换皮：v06 全片已出（SF1 r5 / SF2_X r3 / SF3_end r2 风格冻；楼/机位冻）","owner":null,"next_step":"1. 创意策划：#23 连续播 v06 全片 0–27.17s（路径与 SHA 见「当前版本」；重点开局/攻击段/亮楼/片尾）；注明看过范围","updated_at":"2026-10-29T23:09:23+08:00","stale_days":5,"lock":null,"latest_status":null,"task_md_path":"/workspace/tasks/K2_005A01/TASK.md","needs_haoyang":true,"status_text":"v06 全片创意 #23 不过（2026-10-29 17:10，4 项渲染/资产问题）→ 素材修 v06.1，先交 4 帧给创意","pending_decisions":["（无阻塞项）SF1/SF2/SF3 风格已过；全片开后成片交创意→浩洋本机连看。DZQXD 动作骨骼另处理不挡本版。"],"exit_flags":[]},{"id":"K2_SCN01","project":"K2","status_column":"其他进行中","stage":"Codex制作","version":null,"owner":"素材制作（布局图、模块表）；建模交公司 PC Codex（astra ultra / 满载重试）","next_step":"1. ~~布局与街区灰模 r8~~：已定版冻结（2026-10-28 01:14）；保留只读。","updated_at":"2026-11-04T06:15:02+08:00","stale_days":0,"lock":null,"latest_status":null,"task_md_path":"/workspace/tasks/K2_SCN01/TASK.md","needs_haoyang":false,"status_text":"v2.3 房间定版；v3e 布局已批；街区灰模 r9 浩洋已过并冻结为母版（2026-10-30 00:32）","pending_decisions":[],"exit_flags":[]},{"id":"KOA_18149U01","project":null,"status_column":"其他进行中","stage":"门禁","version":null,"owner":null,"next_step":"派素材制作 Codex astra ultra（PC 空闲时）；Jarvis 核过后再考虑升母版卡给浩洋。","updated_at":"2026-11-01T18:53:05+08:00","stale_days":2,"lock":null,"latest_status":{"file":"STATUS.md","mtime":"2026-10-30T01:08:54+08:00","excerpt":"# KOA_18149U01 STATUS — 双轨灰模对照（G5 收口）\n\n更新：2026-10-30 01:08 Asia/Shanghai  \n**failures=0**\n\n## 对照口径（浩洋澄清 · 已执行）\n主对照 = **轨①直搭** vs **轨② r9 母版底座**，**不是**旧 r8 plate。\n\n| 轨 | 含义 | 判定依据 |\n|----|------|----------|\n| **① 直搭** | 按参考片拓扑 `factory-startup` 新建 soft-poly | `scene/build_greybox_AB.py` **无** open/link r8/r9 assembled |\n| **② r9 底座** | open 核过 SHA 的 r9 assembled，overlay 胶囊/事件 | `scene/build_track2_"},"task_md_path":"/workspace/tasks/KOA_18149U01/TASK.md","needs_haoyang":false,"status_text":"2026-10-30 11:06 浩洋否双轨灰模（角色动线不对、穿墙穿帮）→ 开 r2：按墙体重排动线 + 穿墙硬门；止于 G5。","pending_decisions":[],"exit_flags":[]},{"id":"SLG_INTEL","project":null,"status_column":"等浩洋","stage":"方案","version":"方案 v2（/workspace/tasks/AI_APP_LANDSCAPE/company_block_plan_v2.md），待浩洋拍板；未开例程","owner":"AI 应用专家（方案/skill）；UX（主跑采集与竞品清单）；Jarvis 落笔任务卡与例程","next_step":"UX：监测清单 ≤30 款 + 博主候选源（核真实存在）","updated_at":"2026-11-04T10:52:01+08:00","stale_days":0,"lock":null,"latest_status":null,"task_md_path":"/workspace/tasks/SLG_INTEL/TASK.md","needs_haoyang":true,"status_text":null,"pending_decisions":["1. 公司 PC 装/登 adclaw-cli？2. 日报 09:00 飞书私聊？3. 只建 slg-intel-daily + P0 手动 3 天？4. 监测清单 ≤30 款，Tiles Survive! 作对照组？"],"exit_flags":[]}],"alerts":[{"type":"lock_session_mismatch","task_id":"AI_APP_LANDSCAPE","text":"AI_APP_LANDSCAPE：锁会话 01a1a479-815d… 在 TASK.md 中未出现，锁与卡不符"},{"type":"card_stale","task_id":"K2_001A01","text":"K2_001A01：TASK.md 已 6 天未更新"},{"type":"lock_session_mismatch","task_id":"K2_003P01","text":"K2_003P01：锁会话 01a1a49d-2f9a… 在 TASK.md 中未出现，锁与卡不符"},{"type":"card_stale","task_id":"K2_004P01","text":"K2_004P01：TASK.md 已 6 天未更新"},{"type":"card_stale","task_id":"K2_005A01","text":"K2_005A01：TASK.md 已 5 天未更新"}]}</script>
+  <script>(function(){
+  const data = JSON.parse(document.getElementById('board-data').textContent);
+  const tasks = Array.isArray(data.tasks) ? data.tasks : [];
+  const esc = (value) => String(value).replace(/[&<>"']/g, (ch) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const display = (value) => value === null || value === undefined || value === '' ? '<span class="null-state">未写</span>' : esc(value);
+  const displayArray = (value) => Array.isArray(value) ? (value.length ? value.map(esc).join('、') : '<span class="null-state">无</span>') : display(value);
+  const statusClass = (status) => {
+    if (status === 'Codex 运行中') return 'status-running';
+    if (status === '等浩洋') return 'status-wait';
+    if (status === '已交付') return 'status-done';
+    if (status === '暂停') return 'status-paused';
+    return 'status-other';
+  };
+  const shortId = (id) => String(id || '').replace(/_/g,'·').slice(0, 13);
+  const lockMarkup = (task) => {
+    const lock = task.lock;
+    if (!lock) return '<div class="lock-empty">无锁</div>';
+    const age = lock.heartbeat_age_min;
+    const ratio = age === null || age === undefined ? 0 : Math.max(0, Math.min(1, Number(age) / 90));
+    const deg = Math.round(ratio * 360);
+    const state = lock.residual ? 'residual' : '';
+    return '<div class="heartbeat '+state+'" style="--ring:'+deg+'deg" title="心跳龄 '+display(age)+' 分钟"><span>'+((age === null || age === undefined) ? '未写' : esc(age+'m'))+'</span></div>';
+  };
+  const kpiDefs = [
+    {label:'运行中', key:'Codex 运行中', cls:'run', hint:'Codex 运行队列'},
+    {label:'等浩洋', key:'等浩洋', cls:'wait', hint:'待实拖 / 拍板'},
+    {label:'异常', key:'__alerts', cls:'alert', hint:'需要先看告警'},
+    {label:'已交付', key:'已交付', cls:'done', hint:'已完成交付'}
+  ];
+  document.getElementById('kpis').innerHTML = kpiDefs.map((k) => {
+    const value = k.key === '__alerts' ? (data.alerts || []).length : Number((data.counts || {})[k.key] ?? tasks.filter(t=>t.status_column===k.key).length);
+    const dot = k.cls === 'wait' || k.cls === 'alert' ? '<span class="red-dot"></span>' : '';
+    return '<article class="kpi '+k.cls+'"><div class="kpi-label">'+k.label+dot+'</div><div class="kpi-value">'+value+'</div><div class="kpi-hint">'+k.hint+'</div></article>';
+  }).join('');
+  document.getElementById('generated-stamp').textContent = '数据快照 · '+(data.generated_at || '未写');
+  const groups = {};
+  (data.stage_order || []).forEach(s => groups[s] = []);
+  groups['未归类'] = [];
+  tasks.forEach(t => (groups[t.stage || '未归类'] = groups[t.stage || '未归类'] || []).push(t));
+  const stages = (data.stage_order || []).concat(['未归类']);
+  document.getElementById('pipeline').innerHTML = stages.map((stage, i) => {
+    const items = groups[stage] || [];
+    const dots = items.map(t => {
+      const s = statusClass(t.status_column);
+      const need = t.needs_haoyang ? ' needs-haoyang' : '';
+      return '<button class="dot-button '+s+need+'" data-id="'+esc(t.id)+'" aria-label="打开 '+esc(t.id)+'"><span class="dot-core"></span>'+(t.needs_haoyang ? '<span class="dot-mark"></span>' : '')+'</button>';
+    }).join('');
+    const labels = items.slice(0,4).map(t => '<span>'+esc(shortId(t.id))+'</span>').join('<br>');
+    return '<div class="stage"><div class="stage-top"><span class="stage-index">'+String(i+1).padStart(2,'0')+'</span><span class="stage-name" title="'+esc(stage)+'">'+esc(stage)+'</span><span class="stage-count">'+items.length+'</span></div><div class="node-zone"><div class="node-halo"><div class="dot-stack">'+(dots || '<span class="empty-stage">暂无任务</span>')+'</div></div><div class="dot-labels">'+(labels || '<span>空段</span>')+'</div></div></div>';
+  }).join('');
+  const projectSet = Array.from(new Set(tasks.map(t => t.project).filter(Boolean))).sort();
+  const projectFilter = document.getElementById('project-filter');
+  projectFilter.innerHTML = '<option value="">全部项目</option>'+projectSet.map(p => '<option>'+esc(p)+'</option>').join('');
+  const statusFilter = document.getElementById('status-filter');
+  statusFilter.innerHTML = '<option value="">全部状态</option>'+(data.status_columns || []).map(s => '<option>'+esc(s)+'</option>').join('');
+  const taskGrid = document.getElementById('task-grid');
+  const renderTasks = () => {
+    const project = projectFilter.value;
+    const status = statusFilter.value;
+    const query = document.getElementById('task-search').value.trim().toLowerCase();
+    const need = document.getElementById('needs-filter').checked;
+    const filtered = tasks.filter(t => (!project || t.project === project) && (!status || t.status_column === status) && (!need || t.needs_haoyang) && (!query || JSON.stringify(t).toLowerCase().includes(query)));
+    document.getElementById('result-count').textContent = filtered.length+' / '+tasks.length+' 项';
+    taskGrid.innerHTML = filtered.length ? filtered.map(t => {
+      const s = statusClass(t.status_column);
+      return '<article class="task-card '+s+'" data-id="'+esc(t.id)+'"><div class="task-card-head"><div class="task-id" title="'+esc(t.id)+'">'+esc(t.id)+'</div><div class="task-meta">'+display(t.project)+' · '+display(t.stage || '未归类')+'</div><span class="status-badge">'+esc(t.status_column)+'</span></div><div class="task-fields"><div class="field"><div class="field-label">版本</div><div class="field-value clamp">'+display(t.version)+'</div></div><div class="field"><div class="field-label">下一步</div><div class="field-value clamp">'+display(t.next_step)+'</div></div><div class="field"><div class="field-label">状态摘要</div><div class="field-value clamp">'+display(t.status_text)+'</div></div><div class="field"><div class="field-label">负责人</div><div class="field-value clamp">'+display(t.owner)+'</div></div></div><div class="task-bottom">'+(t.needs_haoyang ? '<div class="needs-badge">待浩洋</div>' : '<div class="needs-badge" style="color:var(--dim)">常规流</div>')+lockMarkup(t)+'</div></article>';
+    }).join('') : '<div class="no-results">当前筛选没有匹配任务</div>';
+    taskGrid.querySelectorAll('[data-id]').forEach(el => el.addEventListener('click', () => openDrawer(el.dataset.id)));
+  };
+  const detail = (label, value, wide, extra) => '<div class="detail-block '+(wide ? 'wide' : '')+'"><div class="detail-label">'+label+'</div><div class="detail-value '+(extra || '')+'">'+value+'</div></div>';
+  const drawer = document.getElementById('drawer');
+  const openDrawer = (id) => {
+    const t = tasks.find(item => item.id === id) || tasks[0];
+    if (!t) return;
+    drawer.classList.remove('hidden');
+    drawer.querySelector('.drawer-title').textContent = t.id;
+    drawer.querySelector('.drawer-sub').innerHTML = display(t.project)+' · '+display(t.stage || '未归类')+' · '+esc(t.status_column);
+    drawer.querySelector('.drawer-grid').innerHTML =
+      detail('版本', display(t.version))+
+      detail('负责人', display(t.owner))+
+      detail('下一步', display(t.next_step), true)+
+      detail('状态摘要', display(t.status_text), true)+
+      detail('待决策', displayArray(t.pending_decisions), true)+
+      detail('退出标记', displayArray(t.exit_flags), true)+
+      detail('任务卡路径', display(t.task_md_path), true)+
+      detail('最新状态文件', t.latest_status ? display(t.latest_status.file)+'<br><span class="null-state">'+display(t.latest_status.mtime)+'</span>' : '<span class="null-state">未写</span>');
+    const statusBox = drawer.querySelector('.drawer-status');
+    statusBox.innerHTML = t.latest_status && t.latest_status.excerpt ? '<pre>'+esc(t.latest_status.excerpt)+'</pre>' : '<span class="null-state">未写</span>';
+    const lockCopy = drawer.querySelector('.drawer-lock-copy');
+    lockCopy.innerHTML = '<strong>'+((t.lock && t.lock.state) ? esc(t.lock.state) : '无锁')+'</strong><br>session：'+(t.lock ? display(t.lock.session) : '<span class="null-state">未写</span>')+'<br>heartbeat：'+(t.lock ? display(t.lock.heartbeat_at) : '<span class="null-state">未写</span>')+'<br>residual：'+(t.lock ? (t.lock.residual ? '<span style="color:var(--red)">true</span>' : 'false') : '<span class="null-state">未写</span>');
+    drawer.querySelector('.drawer-heartbeat').innerHTML = lockMarkup(t);
+  };
+  document.getElementById('close-drawer').addEventListener('click', () => drawer.classList.add('hidden'));
+  [projectFilter, statusFilter, document.getElementById('needs-filter'), document.getElementById('task-search')].forEach(el => el.addEventListener('input', renderTasks));
+  document.querySelectorAll('#pipeline [data-id]').forEach(el => el.addEventListener('click', () => openDrawer(el.dataset.id)));
+  document.getElementById('alerts').innerHTML = (data.alerts || []).length ? data.alerts.map(a => '<div class="alert-item"><div class="alert-type">'+esc(a.type)+'</div><div class="alert-text">'+esc(a.text)+'</div></div>').join('') : '<div class="alert-empty">当前没有告警</div>';
+  document.getElementById('rail-total').textContent = tasks.length;
+  document.getElementById('rail-stages').textContent = (data.stage_order || []).length + 1;
+  renderTasks();
+  openDrawer('AI_BOARD');
+})();</script>
+</body>
+</html>

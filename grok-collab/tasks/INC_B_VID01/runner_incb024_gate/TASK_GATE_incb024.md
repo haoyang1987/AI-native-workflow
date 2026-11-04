@@ -47,7 +47,7 @@
 **禁止**再采 `truckIntercepted+0/140/360ms` 的 ✕/飞字衰减三连作为 V2a/b/c。V2a/b/c SHA 必须互异。
 
 ### 2.4 STATUS
-更新 `STATUS_INC_B_P01_v0.2.4.md`（简体中文 UTF-8）：包/CONFIG SHA（dist 以 `3DB69019…` 为准）、acc、bot、外链0、≤2MB、E0–E2+V1–V4 清单与事件名、实测。**不宣称可交创意、不发卡**。
+更新 `STATUS_INC_B_P01_v0.2.4.md`（简体中文 UTF-8）：包/CONFIG SHA（dist 以 `3DB69019…` 为准）、acc、bot、外链0、≤2MB、E0–E2+V1–V4 清单与事件名、实测。时长按「相对开局」「相对出单」两列报（首出单/首截/到 CTA）。**不宣称可交创意、不发卡**。
 
 ### 2.5 manifest
 `box_sync_manifest.json`：`{"files":[{"src":"...","box":"...","sha256":"...","bytes":N},...]}`  

@@ -49,6 +49,8 @@ knockback: {
 - 当前（2026-11-02 08:24:09 Asia/Shanghai）：**改包已重启**。上轮 PC EXIT **FAIL** `BLOCKED all capacity 36 rounds` @ 2026-11-02 03:49:30+08；wrapper/cmd 已死。Web 清残留锁后以 gpt-6.1-sol/max/default 重启：wrapper **180480** cmd **139992**；HEADER PASS @ 08:23:47。工程续做（已有 knockback CONFIG `60AD5D62…` + dist 未过 GATE；缺 STATUS_v3_7/deliverables）。Inc-B 仍排队。
 - 下一步：等本轮 EXIT → PASS 则回拉 dist/STATUS/shots → **另开**硬门（acc+bot）；FAIL 再按项修。不交创意、不发卡。
 
+- 2026-11-03 15:44:36 Asia/Shanghai｜Web｜**v3.7 硬门开跑**（session `k2002_v37_gate`，gpt-6.1-sol/max/default，priority 关，新会话不 resume）。PC 15:31:10 释机（r1b CHAIN_FAIL）后确认无 blender/runner/codex exec。runner `C:\Users\Administrator\k2_002_v3_7_gate\`（仿 inc_b_v0_2_4_gate：WAIT600 同档 ≤36、写 EXIT flag、打 box_sync zip）；wrapper 125212，r1 cmd 174520；HEADER `HEADER r1 model=gpt-6.1-sol reasoning_effort=max 2026-11-03T15:44:52+08:00`；r1 46s 撞满载 → WAIT600 #1/36。锁包 690CDDE9… / CONFIG 60AD5D62…；旧 EXIT 归档 `EXIT_k2002_v37_build_prev.flag`。锁：PC `k2_002_v3_7_gate\RUNNING.lock`、box `/workspace/tasks/K2_002P01/RUNNING.lock`。等 `EXIT_k2002_v37_gate.flag`；未交创意、未发卡。
+
 ## 8. 已知软注
 - 底座 selftest 软项 pathLengthened/edgeHintLive 历史 false 不挡本版（击退无关）
 - 英雄是否直伤：以代码为准，有则 sources 加 hero

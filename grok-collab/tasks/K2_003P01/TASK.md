@@ -371,3 +371,43 @@
 ## 2026-10-30 15:09–15:10 浩洋实拖 v0.2.3 反馈
 - 原话：「这个狼出现之后主角好像也没法战斗啊，不是这么设计的吧？」→ 选：「保留靠近吓跑，但把驱赶反馈做明显（挥手/吼叫动作+狼受惊跳开）」
 - v0.2.4（显示层，CONFIG 1C83BC65… 不动）：进 4 格即英雄挥手/吼叫+波纹；狼「!」+后跳+夹尾逃，肉跳回桌；交驱赶三连拍；Codex astra ultra → acc/bot → 创意静音 → 浩洋实拖。
+
+## 2026-11-03 19:06 Web｜K2B v0.2.6 开跑（05c 取帧返修，Jarvis 19:00 拍板）
+- 起因：v0.2.5 EXIT FAIL hard_gate acc_new（10-30 21:48），33 项过 32，唯一 FAIL 05c（visibleWolfCount=2、dropBackFlyMid=false、delta=0.0276）。
+- 口径：只改 shots 脚本 05c 取帧时机（dropBackFly 中段或场上只剩一只狼）；自然运行取帧，禁止事件驱动摆拍；不改显示（src 全锁）、不动 CONFIG 1C83BC65…、断言不放宽（acc_v026/acc_v026_base 锁定）。
+- BRIEF `C:\Users\Administrator\k2b_v0_2_6\BRIEF_v026.md` SHA 51c0971c…7ada；任务书 TASK_CODEX_v0_2_6.md SHA 2283a7c9…4818；box 副本 `/workspace/_k2b_v026/runner/`。
+- 工程 `playable_k2\k2b_v0_2_6`（复制自 v0.2.5，仅 tools build/test 版本串→v0.2.6）；预构建 v0.2.6 dist C9BFAD57…6F10 922501B，npm test PASS，已挪走。
+- runner wrapper 143372，session 01a1a116-e1f7-7150-a349-01fd1df255da，astra/max/default；锁 PC 两份 + box。
+- 事故记录：19:04 首次启动脚本路径漏替换，误起 v0.2.5 runner（wrapper 183392）约 70 秒后已杀；v0.2.5 工程文件未改，EXIT/runner log 已复原，误启残留归档 `k2b_v0_2_5\_mislaunch_20261103_1904\`。
+
+## 2026-11-04 Web｜K2B v0.2.7 开跑
+- Jarvis 2026-11-04 00:19：同档修 05c 再开硬门；CONFIG 仍冻 `1C83BC65…`；不降级、不开 priority。
+- 上一版 v0.2.6 EXIT FAIL（00:08:57）硬门 acc_new 32/33，唯一 FAIL 05c；dist_sha=`C9BFAD57…`。
+- 本版：新工程 `playable_k2\k2b_v0_2_7` + runner `k2b_v0_2_7`；只改 `shots_v027.mjs` 05c 取帧；断言不放宽。
+- 档位：gpt-6-astra / max / default；满载同档 600s 重试 ≤36。
+- 机器：公司 PC BJQJPC-0853；与 SCN01 mcp_pilot_r1 并行（不同任务）。
+- 阶段锁：box `/workspace/tasks/K2_003P01/RUNNING.lock` phase=k2b027_05c；无 EXIT PASS 不交创意。
+
+## 2026-11-04 06:11 Asia/Shanghai · K2B v0.2.7 DONE+gap（Jarvis 接受）
+- 包：`K2_003P01_K2B_v0.2.7.html` SHA256 `562CB19E…`（922,501 B）；CONFIG 冻 `1C83BC65…`
+- zip：`/workspace/tasks/K2_003P01/out_v027/xfer_k2b027.zip`（3D2C5E0A…）
+- 硬门：shots / acc_base 41/41 / acc_new 33/33 / bot 过；EXIT DONE gaps=`cta_slow_gt180s`（不 FAIL）
+- Jarvis：接受 DONE+gap，静音交创意；不解冻调 CTA（相对 v0.2.4 +0.1/+1.7s）
+- 状态：待创意静音审
+
+## 进度补记（Web 2026-11-04 06:12）
+- K2B **v0.2.7** EXIT DONE+gap=cta_slow_gt180s；Jarvis 接受、不解冻 CONFIG；包 `/workspace/playable/k2b_v0_2_7/K2_003P01_K2B_v0.2.7.html` SHA `562CB19E…`；CONFIG `1C83BC65…`；归因 `shots_K2B_v0.2.7/cta_attrib_k2b027.md`；交创意静音中。
+
+## 2026-11-04 06:15 Web｜K2B v0.2.8 开跑
+- 创意静音不过 v0.2.7：05c 飞肉叠狼/逃开弱；05a/05b 过。
+- 口径：只重采 05c（飞肉离嘴、狼↔桌或刚落桌、狼明显背离桌边）；CONFIG 冻 1C83BC65…；CTA gap 不挡；档 gpt-6.1-sol/max/default。
+- BRIEF：`BRIEF_K2B_v0.2.8.md`
+
+## 2026-11-04 08:56 Asia/Shanghai · K2B v0.2.8 FAIL → 开 v0.2.9
+- EXIT FAIL：缺 `K2B028_05c_wolf_flee.png`；acc_new 26/33（7 条绑 05c）；shots1/2 均 8 游戏分钟未等到叼肉狼。acc_base/bot PASS；CTA gap 只记。
+- dist `ACBB843D…` / CONFIG 冻 `1C83BC65…` / session `01a1a37e…` / zip out_v028。
+- **Jarvis 拍**：不重撞 v0.2.8；开 v0.2.9 只改 shots——去掉 justLanded≤0.08s 与离桌≥0.55 同时硬交；改为肉在狼↔桌或已落桌可读 + 狼明显背离；等待 12–15 游戏分；禁动 src/CONFIG/断言；sol/max；FAIL 再停。
+
+## 2026-11-04 09:02 Asia/Shanghai · K2B v0.2.9 HEADER
+- HEADER PASS：session `01a1a412-a4a9-71b3-9b4c-88aabdf2d2d2`｜gpt-6.1-sol/max/default｜公司 PC｜wrapper 186136｜底座 v0.2.7→`k2b_v0_2_9`｜CONFIG 冻 `1C83BC65…`｜BRIEF sha `972976ab…`
+- 等 EXIT；未交创意。

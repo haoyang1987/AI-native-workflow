@@ -17,7 +17,7 @@ Must:
    - V4_cta.png : CTA
    - shots_log.json + bot_runs.json
    FORBIDDEN: truckIntercepted+0/140/360ms red-X/flytext decay as the V2 triple. V2a/b/c SHA must differ.
-4) Update STATUS_INC_B_P01_v0.2.4.md (Chinese UTF-8): package/CONFIG SHA (use 3DB69019... exact), acc, bot, external links 0, <=2MB, E0–E2+V1–V4 screenshot list with event names, measured times. Do NOT claim creative handoff / 不宣称可交创意.
+4) Update STATUS_INC_B_P01_v0.2.4.md (Chinese UTF-8): package/CONFIG SHA (use 3DB69019... exact), acc, bot, external links 0, <=2MB, E0–E2+V1–V4 screenshot list with event names, measured times. STATUS 时长必须按「相对开局」「相对出单」两列报（首出单/首截/到 CTA）。Do NOT claim creative handoff / 不宣称可交创意.
 5) Rewrite box_sync_manifest.json as object {"files":[{"src":"...","box":"...","sha256":"...","bytes":N},...]} covering dist, STATUS, shots, shots_log, bot_runs. Box: package -> /workspace/playable/wos1/INC_B_P01_v0.2.4.html ; STATUS -> /workspace/tasks/INC_B_VID01/STATUS_INC_B_P01_v0.2.4.md (and/or playable side) ; shots/json -> /workspace/playable/wos1/shots_INC_B_v0.2.4/<name>.
 
 Forbidden: renaming old shots; identical V2 frames; leaving debug overlay; touching config.ts/src/tools; npm run build that changes SHA; creating zip/copying to box; writing EXIT yourself; claiming creative-ready; starting K2.

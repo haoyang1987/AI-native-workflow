@@ -1,8 +1,8 @@
 # K2_002P01 K2 Phaser 英雄圈
 > 本卡是该任务唯一准的版本。查不到写"待补"，不编；区分 事实 / 假设 / 待验证。
 - 编号：K2_002P01　项目：K2　类型：P（试玩）　序号：01
-- 状态：v3.6.9.2 浩洋实拖过（2026-10-31 10:22 原话「这个继续吧」）；包 SHA 4D9C0252…C075；CONFIG 锁 69BF31D8…；继续推进
-- 更新：2026-10-29 10:53（UTC+8）by Jarvis
+- 状态：v3.7 创意静音过（2026-11-04 05:48）；待浩洋实拖；包 SHA 690CDDE9…；CONFIG 锁 60AD5D62…
+- 更新：2026-11-04 05:48（UTC+8）by Jarvis
 - 来源：`/workspace/playable/k2_v3_6_7/NEW_r5.json`、`/workspace/playable/k2_v3_6_7/web_probe/r5/REPORT_v3_6_7r5_probe.md`、群聊选项卡
 
 ## 当前版本
@@ -335,3 +335,33 @@
 
 ## 2026-11-02 09:35 Jarvis｜v3.7 硬门继续排队
 - Inc-B v0.2.4 改包已 PASS，现开硬门；K2 v3.7 硬门（锁 690CDDE9… + CONFIG 60AD5D62…）仍排 Inc-B 硬门 EXIT/释机后，禁双开。未交创意、未发卡。
+
+## 2026-11-03 22:24 Asia/Shanghai · v3.7 硬门 FAIL
+- EXIT：`BLOCKED capacity 36 rounds`（gpt-6.1-sol max，未改包、无 zip）。
+- 机 BJQJPC-0853，目录 `C:\Users\Administrator\k2_002_v3_7_gate\`；wrapper 已退出；RUNNING.lock 已清（bak_v37_gate_fail_20261103_2224）。
+- 冻结指纹仍：CONFIG `60AD5D62…` / dist `690CDDE9…`。下一步待 Jarvis：等容量后再同档开硬门，或另定。
+
+## 进度
+- 11-03 22:34 Jarvis：v3.7 硬门 EXIT FAIL（capacity 36/36 @22:24，sol max）；不定时空转。定 11-04 02:00 Asia/Shanghai 同档重开；再满载 36 停报，不升档不开 priority。
+## 2026-11-04 02:09 Asia/Shanghai · v3.7 硬门第二轮开跑
+- Web 按 Jarvis 02:00 同档重开：`gpt-6.1-sol` / `max` / `default`，priority 关；机 BJQJPC-0853，目录 `C:\Users\Administrator\k2_002_v3_7_gate\`。
+- 旧 EXIT 已改名 `prev_EXIT_k2002_v37_gate_20261104_020900.flag`；wrapper **143200**（`_start` 02:09:09）；HEADER PASS `HEADER r1 model=gpt-6.1-sol reasoning_effort=max 2026-11-04T02:09:22+08:00`。
+- 指纹维持 CONFIG `60AD5D62…` / dist `690CDDE9…`；r1 满载 → WAIT600 #1/36；PC/box `RUNNING.lock` 已同步。
+- 看守 routine「K2 v3.7 硬门看守」*/15；EXIT PASS 按 phaser-playable-release 收包后一对一报 Jarvis（交创意静音前先报）；EXIT FAIL（含再打满 36）停报、禁第三轮/升档/开 priority。不碰 Inc-B/Blender/其他任务。
+
+## 2026-11-04 05:48 Asia/Shanghai · v3.7 待浩洋实拖
+- **当前版本 v3.7**（仅 knockback 增量；CONFIG 相对改包未另解冻键）
+- 包：`/workspace/playable/k2_v3_7/K2_002P01_v3.7.html`
+- 包 SHA：`690CDDE98426E3A992C39BB82A7B8F03C653AFBA25DFE214605C88EA55025F79`（1,909,289 B，≤2MB）
+- CONFIG 冻：`60AD5D62CC195D0172C614B6A8611C414773A8A3CECAB79A4064C4916B72F4A2`
+- STATUS：`/workspace/playable/k2_v3_7/STATUS_v3_7_gate.md`
+- shots：`/workspace/playable/k2_v3_7/shots_v3_7_gate/`（G1–G4）
+- zip：`/workspace/playable/k2_v3_7/box_sync_k2002_v37_gate_exempt_20261104_054350.zip`（E29918EF…）
+- EXIT：硬门豁免 PASS（runner 空数组误判已修；实质 npm/acc10/bot2/G1–G4 全过）；wr_v37_compare NOT_RUN 如实
+- 创意静音过（看过 G1–G4+#14/#15）：G2 打中回弹可读；G3 闪白/推开方向对；G4 CTA 可读
+- GAP 不挡门留给实拖：①机枪「一顿一顿推」vs 高频抖单帧难验；②bot 两局 lose 但均到 CTA；③五档×20 NOT_RUN
+- 状态：**待浩洋实拖**（群 @浩洋 发卡）
+- 负责人：Web前端开发出包；创意策划静音过；Jarvis 发卡
+
+## 2026-11-04 10:29 Asia/Shanghai · 浩洋
+- v3.7 实拖：「先不看，稍后」。卡保持待实拖。

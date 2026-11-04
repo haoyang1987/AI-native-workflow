@@ -1,0 +1,16 @@
+K2_SCN01 mcp_pilot_r1 phase C (self-check only, no new MCP work). Tier: gpt-6-astra max.
+Roots: R=C:\Users\Administrator\k2_scn01 ; W=R\mcp_pilot_r1 ; M=R\v3e_r9_build (READ-ONLY) ; W0=R\v3e_r9_corridor_r1 (READ-ONLY).
+Authority: W\BRIEF.md. Same hard rules as BRIEF section 3. No Blender GUI; Blender only --background --factory-startup if needed; no killing; no sleep/poll.
+Checks (write W\SELFCHECK_MCP.json and W\SELFCHECK_MCP.txt, one line per check "name=PASS|FAIL detail", last line OVERALL=PASS|FAIL):
+1. mother_unchanged: M assembled sha256 == 9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297 and modules == 17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399.
+2. readonly_dirs_untouched: re-list M and W0 (exclude walk_frames) and compare with W\qa\readonly_snapshot_before.json (bytes+mtime); any change = FAIL.
+3. copy_not_saved: W\work\K2_SCN01_assembled_v3e_r9_mcp_copy.blend sha256 equals copy_assembled_sha_at_start in W\qa\pilot_input_sha.json (and equals mother).
+4. phase_m_flag: W\logs\PHASE_M_DONE.flag content.
+5. outputs_exist: every file listed in BRIEF section 5 that phase M should produce exists and is non-empty (list missing).
+6. collision_recompute: recompute hits/tight/min_clearance from W\qa\mcp_collision_frame_report.csv and W\qa\ref_collision_frame_report.csv (300 rows each) and confirm they equal the summaries; report max per-frame delta MCP vs ref and vs W0\qa\collision_frame_report_promote.csv.
+7. images: confirm the PNGs are 1280x720 and the diff numbers in W\qa\compare_mcp_vs_script.json can be reproduced (use W\_mcp\venv python only).
+8. loopback_only: W\qa\mcp_listen_check.json and W\qa\mcp_stability.json show only 127.0.0.1:9876; current netstat shows no listener on 9876 (host stopped) or only loopback.
+9. host_exit: W\_mcp\state\host_exit.json exists (reason stop_file) - if host still running, report, do not kill.
+10. no_priority / tier: W\logs\codex_M_exec.log RUNNER line model=gpt-6-astra effort=max speed=default.
+Then write W\SHA256SUMS_MCP.txt (sha256 of all files in W\qa, W\scripts, W\_mcp\*.py|*.ps1|*.cmd, W\SELFCHECK_MCP.*). Write W\logs\PHASE_C_DONE.flag. Do not write Chinese STATUS.
+Final message: ASCII English summary with each check result and OVERALL.

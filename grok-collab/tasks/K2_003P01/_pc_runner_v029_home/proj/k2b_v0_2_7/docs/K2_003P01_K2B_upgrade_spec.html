@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>K2_003P01 K2-B 投币升建筑细则（产品，待浩洋批）</title>
+<style>
+body{font:14px/1.55 -apple-system,"PingFang SC","Noto Sans CJK SC",sans-serif;max-width:880px;margin:20px auto;padding:0 14px;color:#1d2330}
+h1{font-size:20px;margin:0 0 8px}h2{font-size:16px;margin-top:22px;border-left:4px solid #2a8;padding-left:8px}
+h3{font-size:14px;margin-top:16px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0}
+td,th{border:1px solid #ccd;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#eef3f6}
+code{background:#f2f2f5;padding:0 3px;font-size:12px}
+.concl{background:#fff8d6;border-left:4px solid #e0a800;padding:12px 14px;margin:12px 0}
+.tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:3px;margin-right:4px;font-weight:600}
+.f{background:#e6f6ed;color:#166534}.h{background:#fff4e5;color:#9a3412}.t{background:#e8f0fe;color:#1a56db}
+.muted{color:#667;font-size:12px}
+svg.layout{width:100%;max-width:420px;height:auto;border:1px solid #ccd;background:#e8f0f4;display:block;margin:8px 0}
+ul.tight li{margin:3px 0}
+</style>
+
+<h1>K2_003P01｜K2-B 投币升建筑细则</h1>
+<p class="muted">产品策划 · 2026-10-28（Asia/Shanghai）· 用途：挂 K2 探索原型（放置经营入口 + 概念展示/试玩）· 底座 v1.2.10 / CONFIG 冻 v1.2.7 · <b>不做</b> K2-A/C · 与 Inc-B 错开（不做商路劫掠）</p>
+
+<div class="concl">
+<p><b>文首结论（主推）</b></p>
+<p>① 首收后同帧亮 <b>3 块升级地贴</b>（切肉台 / 烤炉 / 售卖桌各一），持续投币升到 Lv3；原 200 / 300 / 600 <b>保留数字语义作里程碑自动奖励</b>，不再作为可踩买断贴的主路径。</p>
+<p>② 本版一类变量 = <b>升级经济 + 升级贴站位</b>；<span class="tag f">事实</span>设施坐标不动；数值与布局坐标均标 <span class="tag h">假设</span>，须浩洋批后解冻 CONFIG 再改包。</p>
+</div>
+
+<h2>0. 标签约定</h2>
+<ul class="tight">
+<li><span class="tag f">事实</span>：读自底座包 / 冻 CONFIG / 任务卡，不编。</li>
+<li><span class="tag h">假设</span>：产品已定方案，数值待浩洋批。</li>
+<li><span class="tag t">待验证</span>：改包后静音/实拖再验；不编 bot 胜率/时长。</li>
+</ul>
+
+<h2>1. 底座事实</h2>
+<ul class="tight">
+<li>包：<code>/workspace/playable/wos1/K2_003P01_v1.2.10.html</code>；CONFIG 冻 v1.2.7 SHA <code>4f8969caa1fc34acae5d4e33d2a24de3bc5eafbb23829519e93bf97707738db3</code></li>
+<li>地贴：d1 pos[8.0,1.8] cost200 effect heroToYouJin d2Delay4；d5 pos[20.1,0.8] cost300 effect bothBelts；d2 pos[8.0,1.8] cost600 effect settle；d3/d4 displayOnly 500；firstCashReveal [d1,d5]；payStep=5</li>
+<li>工位（v1.2.7）：cutter[16.8,4.5]；rawBoard[19.6,7.3]；grill[27.5,11.2]；roastBoard[26.5,7.2]；counter[26.5,0.7]；cashZone[26.5,-4.6]；legTable[15.7,-0.4]</li>
+<li>proc：legsPerRaw=3；time_tuirou_to_shengrou=0.1；roastTotalPerPiece=0.8333；grillSlots=14；queue buyPerCustomer=4 billsPerCustomer=4</li>
+<li>规则文：<code>WOS1_v1.2_rules_config.html</code>；任务卡：<code>/workspace/tasks/K2_003P01/TASK.md</code></li>
+</ul>
+
+<h2>2. 升哪些栋</h2>
+<p><span class="tag h">假设</span> 只升三栋：<code>cutter_qierouji</code>、<code>grill_kaorouji</code>、<code>counter_shoumaizhuo</code>。不升 legTable / rawBoard / roastBoard。</p>
+
+<h2>3. 档位与价 <span class="tag h">假设</span></h2>
+<table>
+<tr><th>栋</th><th>Lv0→1</th><th>Lv1→2</th><th>Lv2→3</th><th>Lv1 / Lv2 / Lv3 效果（相对基线）</th></tr>
+<tr>
+<td>切肉台<br><code>cutter</code></td>
+<td><b>200</b></td><td>350</td><td>550</td>
+<td>legsPerRaw：3→<b>2</b>→2→<b>1</b><br>time_tuirou_to_shengrou 倍率：1→0.70→0.50→0.35</td>
+</tr>
+<tr>
+<td>烤炉<br><code>grill</code></td>
+<td><b>300</b></td><td>450</td><td>650</td>
+<td>roastTotalPerPiece 倍率：1→0.75→0.55→0.40<br>grillSlots 仍 14</td>
+</tr>
+<tr>
+<td>售卖桌<br><code>counter</code></td>
+<td><b>200</b></td><td>400</td><td><b>600</b></td>
+<td>单客实收倍率（bills×face 或等价）：1→1.25→1.50→2.00<br>buyPerCustomer 仍 4</td>
+</tr>
+</table>
+<p class="muted">说明：原 200/300/600 保留为各栋 Lv1 价（及售卖桌 Lv3=600），方便对照原经济体感。倍率作用于运行时，不直接改死 proc 基线（见 §6 推荐）。</p>
+
+<h2>4. 里程碑 <span class="tag h">假设</span></h2>
+<p>保留原 d1/d5/d2 效果语义，改为 <b>累计向升级贴投币</b> 自动触发；不需再踩原 d1/d5 买断。</p>
+<table>
+<tr><th>条件</th><th>效果（原语义）</th><th>出现方式</th></tr>
+<tr><td>累计投币 ≥200</td><td>原 d1：英雄→油金</td><td>自动触发</td></tr>
+<tr><td>累计投币 ≥300</td><td>原 d5：两段传送带</td><td>自动触发</td></tr>
+<tr><td>累计 ≥600 <b>或</b> 任意两栋 ≥Lv2</td><td>亮结算贴 d2</td><td>见下「主推」</td></tr>
+<tr><td>结算镜头</td><td>d3/d4 仍仅展示</td><td>不变</td></tr>
+</table>
+<p><b>主推（结算入口）</b>：累计 ≥600 时出 d2（600 已付清外观，或 cost 降为 0 的结算贴，位 (8.0,1.8)），玩家再踩一下进结算→CTA。<br>
+备选（不主推）：踩满剩余 / 已满则直接可点结算——本版不采用，以免与「站贴投币」手感分叉。</p>
+<p><span class="tag t">待验证</span> 「任意两栋 ≥Lv2」与「累计≥600」何者先到，改包后静音一眼可辨即可；不编时长数据。</p>
+
+<h2>5. 地贴站位 <span class="tag h">假设</span>（设施不动，只改/加升级贴）</h2>
+<table>
+<tr><th>节点</th><th>建议 pos (x,z)</th><th>相对设施</th></tr>
+<tr><td><code>u_cutter</code></td><td>(16.8, 2.8)</td><td>切肉台南侧，避开 shortBelt</td></tr>
+<tr><td><code>u_grill</code></td><td>(24.5, 11.2)</td><td>烤炉西侧，靠近原加工区</td></tr>
+<tr><td><code>u_counter</code></td><td>(24.0, 0.7)</td><td>售卖桌西侧，靠近 g2</td></tr>
+<tr><td>原 d1/d5</td><td>—</td><td>首收后 <b>不再</b> 作为买断贴亮出</td></tr>
+<tr><td>d2</td><td>(8.0, 1.8)</td><td>仅里程碑后出现</td></tr>
+</table>
+<p><code>firstCashReveal</code> → <code>['u_cutter','u_grill','u_counter']</code></p>
+
+<h2>6. 相对 v1.2.7 CONFIG 解冻键（旧→新）</h2>
+<p>一版只动下列键类；<b>不改</b> <code>stations.*</code> 设施坐标；<b>不改</b> camera/hero/bear；<b>不改</b> payStep=5。</p>
+<table>
+<tr><th>#</th><th>键</th><th>旧（事实）</th><th>新（假设）</th></tr>
+<tr><td>1</td><td><code>stickers.firstCashReveal</code></td><td><code>['d1','d5']</code></td><td><code>['u_cutter','u_grill','u_counter']</code></td></tr>
+<tr><td>2</td><td><code>stickers.u_cutter / u_grill / u_counter</code></td><td>无</td><td><code>{pos, levels:[{cost,…}], building}</code></td></tr>
+<tr><td>3</td><td><code>upgrades.cutter/grill/counter.levelEffects</code><br>（或写进 levels）</td><td>无</td><td>倍率与 legsPerRaw 等（见 §3）</td></tr>
+<tr><td>4</td><td><code>milestones.cumSpend</code></td><td>无</td><td><code>[200,300,600]</code> → effects <code>[heroToYouJin, bothBelts, revealSettle]</code></td></tr>
+<tr><td>5</td><td><code>stickers.d1 / d5</code></td><td>首收亮买断</td><td><code>shownAtStartOfS2=false</code>（或移出 firstCashReveal）；效果改由里程碑触发</td></tr>
+<tr><td>6</td><td><code>stickers.d2</code></td><td>d1 买下 4s 后</td><td>仍 settle；出现条件改 milestone（累计≥600）</td></tr>
+<tr><td>7</td><td><code>stations.*</code> / camera / hero / bear / payStep</td><td>v1.2.7</td><td><b>不改</b></td></tr>
+<tr><td>8</td><td><code>process</code> 基线<br>（legsPerRaw 等）</td><td>见 §1</td><td><b>推荐</b>：基线保留 + 运行时 × level 倍率；除非 Web 实现更简单再直接改死基线（须在改包说明里写清）</td></tr>
+</table>
+
+<h3>levels 示意（供 Web 合 CONFIG，数值同 §3）</h3>
+<pre style="background:#f6f7f9;padding:10px;overflow:auto;font-size:12px">stickers.u_cutter = {
+  pos: [16.8, 2.8], building: 'cutter_qierouji',
+  levels: [
+    { cost: 200, legsPerRaw: 2, timeMul: 0.70 },
+    { cost: 350, legsPerRaw: 2, timeMul: 0.50 },
+    { cost: 550, legsPerRaw: 1, timeMul: 0.35 }
+  ]
+}
+stickers.u_grill = {
+  pos: [24.5, 11.2], building: 'grill_kaorouji',
+  levels: [
+    { cost: 300, roastMul: 0.75 },
+    { cost: 450, roastMul: 0.55 },
+    { cost: 650, roastMul: 0.40 }
+  ]
+}
+stickers.u_counter = {
+  pos: [24.0, 0.7], building: 'counter_shoumaizhuo',
+  levels: [
+    { cost: 200, revenueMul: 1.25 },
+    { cost: 400, revenueMul: 1.50 },
+    { cost: 600, revenueMul: 2.00 }
+  ]
+}
+</pre>
+
+<h2>7. 布局示意</h2>
+<p>外链图：<a href="./K2_003P01_K2B_upgrade_layout.png"><code>K2_003P01_K2B_upgrade_layout.png</code></a>（俯视竖屏感，世界 xz）</p>
+<svg class="layout" viewBox="0 0 420 640" xmlns="http://www.w3.org/2000/svg" aria-label="K2-B layout">
+  <rect width="420" height="640" fill="#e8f0f4"/>
+  <text x="12" y="22" font-size="13" fill="#1a3a4a" font-weight="700">俯视示意（内嵌）· 设施【事实】· 升级贴【假设】</text>
+  <text x="12" y="40" font-size="11" fill="#667">+z↑北 · +x→东 · 熊区←西</text>
+  <!-- fence -->
+  <rect x="70" y="80" width="300" height="420" fill="none" stroke="#7a8a94" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <!-- bear -->
+  <ellipse cx="55" cy="300" rx="28" ry="48" fill="#d4b896" stroke="#5a4030"/>
+  <text x="40" y="304" font-size="11" fill="#3a2818">熊区</text>
+  <!-- map helpers: x:4..32 -> 40..380; z:-8..14 -> 520..70 -->
+  <!-- stations -->
+  <g font-size="10" fill="#fff" text-anchor="middle">
+    <rect x="168" y="318" width="56" height="36" rx="4" fill="#c4a882" stroke="#123"/><text x="196" y="340">legTable</text>
+    <rect x="180" y="248" width="56" height="36" rx="4" fill="#6b9bd1" stroke="#123"/><text x="208" y="270">cutter</text>
+    <rect x="214" y="198" width="56" height="36" rx="4" fill="#8a9a6a" stroke="#123"/><text x="242" y="220">rawBoard</text>
+    <rect x="308" y="128" width="56" height="36" rx="4" fill="#d17a5a" stroke="#123"/><text x="336" y="150">grill</text>
+    <rect x="296" y="198" width="56" height="36" rx="4" fill="#9a7a5a" stroke="#123"/><text x="324" y="220">roast</text>
+    <rect x="296" y="308" width="56" height="36" rx="4" fill="#5a9a7a" stroke="#123"/><text x="324" y="330">counter</text>
+    <rect x="296" y="400" width="56" height="36" rx="4" fill="#3cb371" stroke="#123"/><text x="324" y="422">cash</text>
+  </g>
+  <!-- upgrade diamonds -->
+  <g stroke="#222" stroke-width="1.5">
+    <polygon points="208,292 228,312 208,332 188,312" fill="#ffcc33"/><text x="168" y="350" font-size="10" fill="#222">u_cutter</text>
+    <polygon points="290,140 310,160 290,180 270,160" fill="#ff9933"/><text x="232" y="128" font-size="10" fill="#222">u_grill</text>
+    <polygon points="278,318 298,338 278,358 258,338" fill="#66ccff"/><text x="218" y="380" font-size="10" fill="#222">u_counter</text>
+  </g>
+  <!-- d2 -->
+  <rect x="95" y="288" width="44" height="28" fill="#ffdddd" stroke="#aa2244"/><text x="102" y="306" font-size="10" fill="#881122">d2≥600</text>
+  <text x="12" y="540" font-size="11" fill="#445">firstCashReveal → u_cutter / u_grill / u_counter</text>
+  <text x="12" y="558" font-size="11" fill="#445">原 d1/d5 首收后不再作买断贴 · 设施坐标不动</text>
+  <text x="12" y="580" font-size="10" fill="#888">完整标注见 PNG · 坐标见 §5</text>
+</svg>
+
+<h2>8. 验收口径（静音）</h2>
+<ol>
+<li>首收后 <b>同一帧</b> 可见三块升级贴（切肉/烤/售），价格可读。</li>
+<li>站上任一升级贴：价格数字随 payStep=5 递减；离开不回退。</li>
+<li>升到该栋 Lv1 时：切肉 / 烤 / 售反馈可读（腿数变化或加工变快或单客实收变高，至少一项同帧可辨）。</li>
+<li>累计投币 ≥200 / ≥300：分别触发油金、两段传送带（无需踩原 d1/d5）。</li>
+<li>累计 ≥600：出 d2（付清外观或 cost=0），踩一下进结算；d3/d4 仍仅展示。</li>
+<li>设施坐标与镜头相对 v1.2.7 不变；CONFIG 新 SHA 写回任务卡。</li>
+</ol>
+<p class="muted"><span class="tag t">待验证</span> 不编 bot 胜率/通关时长；创意静音过后再交浩洋实拖。</p>
+
+<h2>9. 理论清单自查（<code>/workspace/theory/产品策划_theory_checklist.md</code>）</h2>
+<table>
+<tr><th>#</th><th>条目</th><th>本版自查</th></tr>
+<tr><td>2</td><td>核心/外围循环</td><td>30s 仍是投料—烤—卖—收钱；外围改为「持续投币升三栋」驱动吞吐/单价，形成短局成长感。</td></tr>
+<tr><td>3</td><td>有意义决策</td><td>三栋并行升级，钱有限时先升谁有取舍（吞吐 vs 烤速 vs 单客实收）；选错可见代价（卡脖子环节）。</td></tr>
+<tr><td>8</td><td>规则先玩后讲</td><td>首收同帧亮三贴+图标/价格，用站贴投币代替文字教学；里程碑自动触发不另弹窗。</td></tr>
+<tr><td>11</td><td>放置/增量</td><td>挂放置经营入口：建筑等级=可见进展；原 200/300/600 作里程碑，回来/继续投都有反馈。</td></tr>
+<tr><td>12</td><td>SLG meta 适配</td><td>城建升级语言可接大地图城建；本原型不接联盟/争夺，作入口展示。</td></tr>
+<tr><td>13</td><td>核心与 meta 一致</td><td>单局「升楼变强」与中后期城建主题同构，避免换游戏感；不做出征线（K2-C 搁置）。</td></tr>
+<tr><td>14</td><td>买量友好</td><td>3s 可读：三工位旁三块升级贴 + 投币数字跳；可做概念素材/试玩。</td></tr>
+<tr><td>15</td><td>原型目标单一</td><td>本版只验「升级经济+升级贴站位」一类；不做 K2-A/C、不做 Inc-B。</td></tr>
+</table>
+<p><b>未用条目简述</b>：#1 目标美学已由浩洋选 K2-B 覆盖，本细则不重开；#4 心流曲线待改包后实拖，不编数据；#5 技能原子沿用站贴投币（已知）；#6 动机分层非本版；#7 FTUE 长线非单局试玩范围；#9/#10 Hook/留存分层非本交付；#16 成本复用=基于 v1.2.10 改 CONFIG；#17 淘汰线待浩洋批数值后另写；#18 无 bot/投放证据，结论标假设；#19 竞品参照沿用冻熊底座，本版差异=持续升建筑非买断扩建。</p>
+
+<h2>10. 【需浩洋批】与下一步</h2>
+<ul class="tight">
+<li>解冻 CONFIG：§6 全表（含 firstCashReveal、三升级贴、milestones、d1/d5/d2 出现条件）。</li>
+<li>批数值：§3 档位价与倍率；§4 里程碑阈值；§5 三升级贴坐标。</li>
+<li>批后：Jarvis 合卡 → Web 改包（先试玩）→ 创意静音 → 浩洋实拖。</li>
+</ul>
+<p class="muted">规格：本文件　布局：<code>K2_003P01_K2B_upgrade_layout.png</code>　卡：<code>/workspace/tasks/K2_003P01/TASK.md</code></p>
+</html>

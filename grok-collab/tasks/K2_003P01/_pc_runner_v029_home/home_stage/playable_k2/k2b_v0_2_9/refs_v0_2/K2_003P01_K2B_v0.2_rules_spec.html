@@ -1,0 +1,178 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>K2_003P01 K2B v0.2 护店细则（产品，待浩洋看布局/批数值）</title>
+<style>
+body{font:14px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:1020px;margin:20px auto;padding:0 16px;color:#1d2733}
+h1{font-size:21px;margin:0 0 4px}h2{font-size:17px;border-left:4px solid #d0542b;padding-left:8px;margin-top:26px}h3{font-size:15px;margin:16px 0 6px}
+table{border-collapse:collapse;width:100%;margin:6px 0 10px;font-size:13px}th,td{border:1px solid #cfd6de;padding:4px 6px;vertical-align:top}th{background:#eef2f6;text-align:left}
+.t{display:inline-block;font-size:11px;padding:0 5px;border-radius:3px;margin-right:3px;color:#fff}.f{background:#5b6b7b}.a{background:#d0842b}.v{background:#7a5bb0}.p{background:#c0392b}
+.box{background:#fff8f2;border:1px solid #f0c9a8;padding:10px 14px;border-radius:6px}.sub{color:#5b6b7b;font-size:12px}code{background:#f2f4f7;padding:0 3px;border-radius:3px;font-size:12px}
+img{max-width:32%;border:1px solid #ccd;margin:4px 4px 0 0;vertical-align:top}
+</style></head><body>
+<h1>K2_003P01 K2B v0.2 ｜ 护店：雪狼偷肉 + 钱在「篝火犬岗 / 后厨提速」间二选一</h1>
+<div class="sub">产品策划 · 2026-10-29（Asia/Shanghai）· 浩洋 16:17 选方向 1 并批解冻 CONFIG · 底座 K2B v0.1.4 <code>4cd85f56…88e7</code> / CONFIG <code>3a94b0be…7622</code>（再往下是 v1.2.10 <code>da239bed…</code> / CONFIG 冻 v1.2.7 <code>4f8969ca…</code>）· 本交付只有规则、数值和布局图，<b>不改包</b>。<br>
+标签：<span class="t f">事实</span>读自包、CONFIG、日志 <span class="t a">假设</span>产品方案，待批 <span class="t v">待验证</span>改包后实拖或探针再看 <span class="t p">需浩洋批</span></div>
+
+<h2>0. 结论（先看这里）</h2>
+<div class="box">
+<p><b>一句话体验差</b> <span class="t a">假设</span>：原版是「安心搬运流水线」；v0.2 是<b>边做饭边护店，一分心狼就叼走桌上的肉</b>。玩家每 10 秒想的从「先走哪条路」变成「现在回去守，还是再打一轮熊」。</p>
+<p><b>① 偷肉一眼看懂</b>：雪狼从<b>左下雪地</b>的狼窝 W0 (34.5,11.5) 出来，从左侧栅栏端口 W1 (29.6,5.4) 钻进店，站在<b>售卖桌左前角</b> S (28.2,2.8)，每 0.5 秒叼一块熟肉，最多 3 块，叼在嘴上看得见。桌上那摞肉同帧少一层，空出来的位置留一个灰色空盘。狼原路跑回 W0、出了画面，这块肉才算真丢。英雄走进狼周围 4 格，狼就松口，肉一块块跳回桌上。狼不会被打死，也没有血条。售卖桌不在画面里时，屏幕<b>下边缘</b>亮「狼头 + !」气泡，按通用规范 §3 做异侧提示。</p>
+<p><b>② 守还是做饭</b>：首次偷窃安排在<b>第一次卖出、而且英雄已经离开前店之后</b>，推算约 34–37 秒。之后每波结束隔 12 秒再来一波；桌上不到 12 份来 1 只，12 份及以上来 2 只（肉多引狼），同屏最多 2 只。英雄在后厨，1 秒左右就能赶回；在熊区深处大约要 2.8 秒，基本救不回来。所以「打熊打多深」本身就是取舍。不管它的话，推算每分钟最多丢 12–18 份（$60–90）。这个量够疼，但不会让玩家只能守着，见 §3。</p>
+<p><b>③ 钱怎么分</b>：首收门槛从 48 张降到 <b>30 张（$150）</b>，钱正好只够买一个。<b>篝火犬岗 $150</b>（前店 (21.0,−3.2)）：买后售卖桌旁点起篝火，雪橇犬守着，每只狼最多叼走 1 块，英雄可以放心去打熊。<b>后厨提速 $150 → Lv2 $200</b>（后厨 (16.8,2.8)，沿用 K2B 的 u_cutter）：切肉台 3 腿出 1 块改成 2 腿出 1 块，Lv2 再改成 1 腿出 1 块。肉多了钱就多，但桌上肉多会引来 2 只狼，英雄得常回来赶。累计投币满 <b>$300</b>（任买两张）就变油金形态，4 秒后亮结算贴 d2，推算 CTA 在 105–120 秒左右。</p>
+<p><b>本版只验一个变量</b>：偷肉压力 + 分钱取舍（含为偷肉服务的「首卖后传送带自动开」）。镜头、英雄、熊、工位坐标和 payStep 不动。<b>淘汰线</b>：浩洋实拖后能不能一句话说出和原版哪里不同，说不出就停掉方向 1，不事后改标准。</p>
+<p><b>与 Inc-B v0.2 的分叉</b>：Inc-B 是商路上截车、搬货箱、一单一结、红字扣钱，打倒劫匪抢回；K2B 是店里常驻、持续的小偷小摸，没有车、订单和商路，损失只靠「肉堆变矮 + 空盘 + 狼嘴上的肉」表达，<b>不出现任何金额飘字</b>，狼只会被吓跑、不被打死。</p>
+<p><b class="t p">需浩洋批</b> §5 表中的 9 组键，核心数值是：首收 30 张、篝火 $150、提速 $150/$200、结算累计 $300、狼每口 0.5s、每只最多叼 3 块、波间隔 12s、肉多 ≥12 份来 2 只、驱赶半径 4.0、首卖后 3s 自动开传送带。另有坐标 W0/W1/S/F/u_guard。</p>
+</div>
+
+<h2>1. 读包与日志得到的事实（决定了怎么设计）</h2>
+<table><tr><th>#</th><th>事实</th><th>出处</th><th>对设计的影响</th></tr>
+<tr><td>F1</td><td>顾客只在英雄站 g2 (23.5,0.6) 时拿肉（<code>queue.sellNeedsHeroInZone</code>）</td><td>CONFIG</td><td>英雄不在时，肉留在桌上 → 天然的「被偷目标」。回去赶狼和回去卖肉是同一趟，不额外加动作。</td></tr>
+<tr><td>F2</td><td>v1.2.5 bot 整局：英雄离开前店时，<b>首收前售卖桌是 0 份</b>（肉是英雄带去、站着卖光的）；传送带开了以后（约 120s 起），英雄在熊区时桌上常有 14–33 份</td><td><code>shots_K2_003P01_v1.2.5/real_play/play.json</code> 每 5s 采样</td><td><b>不开传送带就没东西可偷</b> → v0.2 把双传送带从「累计投币 300」提前到「首卖后 3s 自动开」<span class="t a">假设</span></td></tr>
+<tr><td>F3</td><td>bot 时间点：首块腿肉上台 12.96s，熟肉板 19.1s，售卖桌首批 20.0s，首张钞票 20.81s，首收 79.69s（48 张 $240），之后约每 25–38s 收一次 $120–140</td><td>同上 <code>R.json</code> / <code>cashAttempts</code></td><td>做饭链在约 21s 时已经完整走过一遍，首次偷窃放在这之后。首收 48 张要到约 80s，太晚 → 降到 30 张。</td></tr>
+<tr><td>F4</td><td>bot 节奏：约 30s 一轮，打熊约 12s → 后厨约 5s → 站 g2 卖 10–15s；站着时约 10s 卖完 18 份（桌上存货不是瓶颈，产量才是）</td><td>同上</td><td>每 10 秒正好有一次「去哪」的决定。后厨提速（增产）有实际收益，不是空加速。</td></tr>
+<tr><td>F5</td><td>英雄速度：bot 移动 p90 为 12 格/s，油金 14 格/s</td><td>play.json 相邻采样；CONFIG <code>hero.speedWorld 12</code></td><td>后厨 → 偷肉点约 12 格，约 1.0s；熊区 (−5,0) → 偷肉点约 33 格，约 2.8s</td></tr>
+<tr><td>F6</td><td>竖屏可见地面：x 方向约 50.9 格（英雄上方约 27、下方约 23.8），z 方向约 ±10.1 格；英雄居中跟随</td><td>CONFIG <code>camera.t0GroundVisible / orthoHeight 18</code> 推算</td><td>英雄在后厨，售卖桌在画内；英雄 x≤约 2.7（熊区）时售卖桌出画 → 这时用下边缘提示</td></tr>
+<tr><td>F7</td><td>投币 <code>payStep 5</code>，每 0.05s 扣 $5（$100 约 1.0s 投满）；走过地贴也会扣钱</td><td>CONFIG；Inc-B 规格 F7</td><td>$150 约 1.5s 投满。投币贴不能放在主动线上（不然会误买，二选一就失效）。</td></tr>
+<tr><td>F8</td><td>K2B v0.1.4：首收同时亮 u_cutter (16.8,2.8)、u_grill (24.5,11.2)、u_counter (24.0,0.7)；累计里程碑 200/300/600 → 油金/双带/结算；d1/d5 不出现</td><td>CONFIG 3a94b0be；acc_v014 K1/K7</td><td>v0.2 在这份 CONFIG 上改，复用 u_cutter 和里程碑机制</td></tr>
+<tr><td>F9</td><td>浩洋 15:41 原话「这个版本还是没有抢劫相关的内容啊？」「和原版在体验上没什么区别」</td><td>TASK.md</td><td>判据只看玩家「每 10 秒做的事」有没有变</td></tr>
+</table>
+
+<h2>2. 偷肉：谁、从哪、怎么偷、怎么赶 <span class="t a">假设</span></h2>
+<table><tr><th>项</th><th>规则</th><th>表达（静音可读）</th></tr>
+<tr><td>谁</td><td>雪狼（冻土掠食者），灰白低模、尾巴压低、贴地小跑；狐狸备选（体型太小，默认镜头下可能不到关键物 48px，不选）</td><td>狼身长约熊的 0.6 倍，比顾客矮，一眼就能和顾客、熊分开</td></tr>
+<tr><td>从哪</td><td>狼窝 W0 (34.5,11.5) 在店外左下雪地，英雄站 g2 时在画面左缘外 → 栅栏端口 W1 (29.6,5.4) → 偷肉点 S (28.2,2.8)，在售卖桌左前角</td><td>雪地上留爪印（3s 淡出），画出来就是进场路线</td></tr>
+<tr><td>偷哪堆</td><td>售卖桌叠肉（每摞 4 层、12 个摞位，事实），从离 S 最近那摞的顶层开始叼</td><td>同帧少一层；整摞叼空就留一个灰色空盘圈，直到再上肉</td></tr>
+<tr><td>怎么偷</td><td>到 S 后每 <b>0.5s</b> 叼 1 块，最多叼 <b>3 块</b>；第一波先「嗅」1.0s 再下口（教学缓冲）</td><td>肉块叠在狼嘴上，按 1.3 倍显示（沿用 v1.2.8 肉 ×1.3 的可读口径）；3 块就是嘴上一小摞</td></tr>
+<tr><td>逃跑</td><td>叼满或桌上没肉就沿 S→W1→W0 原路跑，叼着肉 5.0 格/s；回到 W0（出画）才算真丢</td><td>狼嘴上的肉跟着出画，这个画面就是「丢了」，<b>不写金额</b></td></tr>
+<tr><td>驱赶</td><td>英雄进入狼 <b>4.0 格</b>内（不用按键、不用打）：狼跳起松口 → 嘴上的肉逐块弧线跳回售卖桌（0.35s/块，每块 +1 层）→ 狼空嘴 9.0 格/s 逃走</td><td>狼头上冒一下「!」，肉跳回桌上（沿用 v1.2.7 投料飞入弧线的语言）</td></tr>
+<tr><td>提示</td><td>售卖桌或狼不在画面里时，屏幕<b>下边缘</b>按英雄→S 的方向、距边 48px 显示「狼头剪影 + !」橙红气泡，脉动；狼出生前 <b>1.5s</b> 先亮，整波结束后消失。在画面里时只在狼头上冒「!」</td><td>通用规范 v1/v1.1 §3「异侧刷怪：画面边缘提示（箭/气泡）」；图标自绘，不用 emoji</td></tr>
+<tr><td>首次偷窃</td><td>条件：第一次卖出之后至少 6s，<b>而且</b>英雄离 g2 ≥8 格（已经离开前店），<b>而且</b>桌上 ≥4 份。都满足就先亮预警，1.5s 后狼出生。兜底：首卖后 20s 一定出一次，英雄就在旁边的话正好教一次「靠近就掉回」</td><td>推算：bot 在约 33s 离开前店 → 约 34s 预警、35.5s 狼出现、37.0s 第一口</td></tr>
+<tr><td>波次</td><td>上一波结束（狼全出画）后隔 <b>12s</b> 再来；每波开始时桌上 &lt;12 份来 1 只，≥12 份来 2 只（隔 0.8s）；同屏最多 2 只；桌上 &lt;2 份这波跳过，3s 后再判；进入结算后停</td><td>首波固定 1 只</td></tr>
+</table>
+
+<h2>3. 守还是做饭：压力够不够、会不会变塔防 <span class="t a">假设</span> <span class="t v">待验证</span></h2>
+<p><b>一只狼的时间窗</b>（推算）：进场 10.8 格 ÷ 7.0 ≈ 1.5s → 3 口 1.0–1.5s（首波另加嗅 1.0s）→ 逃 10.8 格 ÷ 5.0 ≈ 2.2s。<b>从出生到真丢约 4.7–6.2s，再加 1.5s 预警</b>。英雄在后厨，约 1s 就能赶到，救得回来；在熊区深处约 2.8s 加反应时间，基本救不回来。所以要不要回，取决于「我现在在哪、手上有多少腿肉」。</p>
+<p><b>放着不管的代价</b>（推算）：大约 16s 一个周期（≈4.5s 一波 + 12s 间隔）→ 每分钟约 3.75 波。桌上少时 1 只 ×3 块，约 11 份/分（$56）；肉多时 2 只 ×3 块，约 22 份/分（$112，不过同屏 2 只、桌上要够才成立，实际取 12–18 份/分 ≈ $60–90）。bot 收入约 $240–260/分（F3/F4），完全不管大约亏 25–35%。完全不管不会卡死；如果在熊区连续不回，肉堆会肉眼可见地矮下去。</p>
+<p><b>防塔防化</b>：同屏最多 2 只，波与波之间有 12s 空档；狼没有血量，英雄不用打，靠近就赶走；赶完马上可以回后厨，一次赶狼的成本约 2–3s 绕路。目标是每 30s 里有 1–2 次「回不回」的决定，不是守在桌边。<span class="t v">待验证</span>：浩洋实拖时，如果英雄 &gt;50% 时间站在 g2 附近，就是太密了，下一版把间隔拉到 16s。</p>
+<h3>每 10 秒的决定（推算时序示例，人手节奏按 bot 估）</h3>
+<table><tr><th>时段</th><th>玩家在干什么</th><th>要做的决定</th><th>相对原版</th></tr>
+<tr><td>0–10s</td><td>滑去熊区砍熊、捡腿肉</td><td>砍几只就回</td><td>同原版</td></tr>
+<tr><td>10–20s</td><td>腿肉上台 → 切 → 烤 → 首批上桌（约 20s）</td><td>（学做饭链）</td><td>同原版</td></tr>
+<tr><td>20–30s</td><td>站 g2 首卖（20.8s）；约 24s 双传送带落地（0.5s 落下动画）</td><td>卖完再走，还是留点肉在桌上就走</td><td><b>新</b>：传送带提前，桌上开始自己堆肉</td></tr>
+<tr><td>30–40s</td><td>回熊区 → 下边缘狼头亮（约 34s）→ 狼叼肉（约 37s）</td><td><b>D0 首个护店决定</b>：扔下熊回去赶，还是再砍两只</td><td><b>新</b></td></tr>
+<tr><td>40–50s</td><td>回后厨放腿肉，顺路看一眼桌子</td><td>直接回熊区，还是先去 g2 卖一会</td><td>新（原版这里只有搬运）</td></tr>
+<tr><td>50–60s</td><td>第 2 波（约 52s 出现）；钞票满 30 张（约 55–62s）</td><td>赶狼和收钱谁先</td><td>新</td></tr>
+<tr><td>58–65s</td><td>首收 $150，两贴同时亮 + 手指</td><td><b>D1 首次分钱</b>：篝火犬岗（前店）还是后厨提速（后厨），只够一个</td><td><b>新</b>（原版是两贴都要买，只有先后）</td></tr>
+<tr><td>65–80s</td><td>第 3 波：篝火线只丢 1 块，可以不回；提速线桌上肉多来 2 只，得回</td><td>验证自己选得对不对</td><td>新</td></tr>
+<tr><td>80–95s</td><td>第二次收钱（约 $100–140）</td><td><b>D2</b>：篝火线补买提速 Lv1；提速线在 Lv2 $200 和篝火 $150 里选</td><td>新</td></tr>
+<tr><td>95–120s</td><td>累计 $300 → 油金 → 4s 后 d2 亮 → 踩上结算（约 4s）→ CTA</td><td>—</td><td>结算沿用 K2B</td></tr>
+</table>
+
+<h2>4. 钱怎么分 <span class="t a">假设</span> <span class="t p">需浩洋批</span></h2>
+<table><tr><th>地贴</th><th>位置</th><th>价格</th><th>效果</th><th>出现</th><th>适合谁</th></tr>
+<tr><td>u_guard 篝火犬岗</td><td>(21.0,−3.2) 前店，钱堆 g1 左上，离 g1 约 5.6、离 g2 约 4.6、离腿肉区 g3 约 5.2</td><td>$150（单档）</td><td>在 F (28.4,4.6) 点起篝火、卧一只雪橇犬，地面暖橙守护圈半径 3.0（盖住 S 和 W1）。狼进圈只能叼 1 块，就被犬吠退（这 1 块仍要英雄去追才能拿回）</td><td>首收同帧</td><td>想多打熊、少回头的玩家（稳）</td></tr>
+<tr><td>u_cutter 后厨提速</td><td>(16.8,2.8) 后厨，沿用 K2B 现位（事实：首收时在画内）</td><td>Lv1 $150 → Lv2 $200</td><td>Lv1：切肉台 3 腿出 1 块改 2 腿出 1 块，切时 ×0.70（同一只熊多出 50% 肉）；Lv2：1 腿出 1 块，切时 ×0.50</td><td>首收同帧；Lv2 买完 Lv1 才亮</td><td>愿意常回前店的玩家（贪：肉多钱多，但 ≥12 份引来 2 只狼）</td></tr>
+</table>
+<ul>
+<li><b>为什么一定要选</b>：首收正好 $150（30 张 × $5），只够一张。第二次收钱约 $100–140，要再攒一点才能买第二张。两条线在第 3 波（约 66s）给出明显不同的「下一轮」，见布局图③ (2)(3)。</li>
+<li><b>取舍不是唯一解</b>：篝火每分钟大约少丢 $40–60（每只狼的损失从 3 块降到 1 块），提速每分钟多产约 50% 的肉。但提速线桌上肉更多，引来 2 只狼，丢得也更多，还要英雄回来才卖得掉。两条线 30s 内净收入的目标差距在 ±20% 以内，具体由 Web 改包后用 bot 各跑 5 局量 <span class="t v">待验证</span>。</li>
+<li><b>累计里程碑 / 结算</b>：累计投币 ≥$300（任买两张：篝火+提速 Lv1 = $300，或提速 Lv1+Lv2 = $350）→ 英雄变油金（旋风，沿用）→ 4s 后结算贴 d2 (8.0,1.8) 出现，沿用 K2B 的「付清外观、踩上即结算」→ 结算镜头约 4s → CTA。双传送带不再挂在里程碑上，改成首卖后自动开。</li>
+<li><b>兜底</b>：两贴亮起 10s 内一张都没买，手指在两贴之间来回闪，<b>不替玩家选</b>，因为本版要验的就是「选」。整局没进结算的话，按 K2B 现有 CTA 兜底，不新增。</li>
+</ul>
+
+<h2>5. CONFIG 解冻键与数值 <span class="t p">需浩洋批</span></h2>
+<p class="sub">基线 K2B v0.1.4 CONFIG <code>3a94b0be…7622</code>。Web 改完后重新冻结，在卡上记新 SHA（AGENTS §2/§3）。新包建议 <code>K2_003P01_K2B_v0.2.html</code>，不覆盖 v0.1.x 和 v1.2.10。</p>
+<table><tr><th>#</th><th>键</th><th>旧（事实）</th><th>新（假设）</th><th>理由</th></tr>
+<tr><td>1</td><td><code>v12.cash.firstPickupPromptBills</code></td><td>48（$240）</td><td><b>30</b>（$150）</td><td>首收从约 80s 提前到约 58s；钱正好只够买一张</td></tr>
+<tr><td>2</td><td><code>v12.stickers.firstCashReveal</code></td><td>['u_cutter','u_grill','u_counter']</td><td><b>['u_guard','u_cutter']</b></td><td>二选一。u_grill/u_counter 的键保留、值不动，只是不再出现</td></tr>
+<tr><td>3</td><td><code>v12.stickers.u_cutter.levels</code></td><td>3 档：200/legs2/×0.70；350/legs2/×0.50；550/legs1/×0.35</td><td><b>2 档：150/legs2/×0.70；200/legs1/×0.50</b></td><td>精简到 2 档，每档都看得出变化（出肉数变了）；坐标 (16.8,2.8) 不动</td></tr>
+<tr><td>4</td><td><code>v12.stickers.u_guard</code>（新）</td><td>无</td><td>pos [21.0,−3.2]，cost 150，effect 'campfireDog'，firePos [28.4,4.6]，guardRadius 3.0，maxBitesInGuard 1</td><td>防守型选项</td></tr>
+<tr><td>5</td><td><code>v12.milestones</code></td><td>cumSpend [200,300,600] → ['heroToYouJin','bothBelts','revealSettle']</td><td><b>cumSpend [300,300] → ['heroToYouJin','revealSettle']</b></td><td>任买两张就进结算，整局缩短到约 2 分钟</td></tr>
+<tr><td>6</td><td><code>v12.belts.autoOn</code>（新）</td><td>无（双带挂累计 300）</td><td>{ trigger:'firstSale', delay:3 }</td><td>F2：不开传送带，英雄不在时桌上没肉可偷</td></tr>
+<tr><td>7</td><td><code>v12.thief.route</code>（新）</td><td>无</td><td>den W0 [34.5,11.5]；gate W1 [29.6,5.4]；steal S [28.2,2.8]；target 'counter_shoumaizhuo'；lostAt 'den'</td><td>左下来、原路回，不压顾客路线（S 到顾客停点 (30.4,0.6) 约 3.0 格）</td></tr>
+<tr><td>8</td><td><code>v12.thief.pace</code>（新）</td><td>无</td><td>biteInterval 0.5；maxCarry 3；firstSniff 1.0；speedIn 7.0；speedCarry 5.0；speedFlee 9.0；shooRadius 4.0；dropBackFly 0.35</td><td>§3 的时间窗</td></tr>
+<tr><td>9</td><td><code>v12.thief.waves</code>（新）</td><td>无</td><td>first { afterSaleSec 6, heroAwayFromG2 8, minCounter 4, fallbackSec 20 }；gap 12；sizeByCounter { lt12:1, ge12:2 }；stagger 0.8；maxConcurrent 2；skipIfCounterLt 2；warnLead 1.5；stopOnSettle true；edgeHint { side:'auto', inset:48, icon:'wolfHead' }</td><td>节奏与提示</td></tr>
+</table>
+<h3>不动项（原则上不动，确有必要另写理由）</h3>
+<p><code>v12.stations.*</code>（全部设施坐标、grillSlots、zones）、<code>v12.camera.*</code>、<code>v12.hero.*</code>、<code>v12.bear.*</code>、<code>combat.*</code>、<code>v12.stickers.payStep</code>（5）、<code>speed_fly_coin</code>/<code>max_num</code>、<code>v12.proc.*</code> 基线（提速仍按 K2B 的 runtime 倍率实现）、<code>v12.queue.*</code>（含 sellNeedsHeroInZone）、<code>v12.belts</code> 的几何与路径、<code>v12.youjin.*</code>、<code>v12.settle.*</code>、<code>v12.carry.*</code>（叠肉 4 层 ×12 摞）、d1/d5 继续不出现、d2/d3/d4 坐标与表现、<code>cash.max_coin</code>、<code>customer.*</code>、<code>currency.*</code>。<br>
+<b>唯一沾到流程的改动</b>是 #6 传送带提前，理由见 F2。它属于「偷肉压力」这个变量的前提，不单独算一个变量；如果浩洋不批 #6，那就只剩英雄手上带着的肉可偷，几乎看不到偷肉，方向 1 也就不成立。</p>
+
+<h2>6. 一版一变量与淘汰线（清单 15/17）</h2>
+<ul><li><b>唯一变量</b>：偷肉压力 + 分钱取舍。镜头、美术、英雄、熊、工位坐标都不动；狼和篝火按低模新增，不做美术精修（AGENTS §2：微调放最后一环）。</li>
+<li><b>验证假设</b>：玩家每 10 秒的决定从「先走哪条路」变成「守还是做」，而且看得出来。</li>
+<li><b>淘汰线（开测前定死）</b>：浩洋实拖 ≥1 整局后，能不能一句话说出和原版的不同（例如「狼会来偷桌上的肉，得回去赶」）。<b>说不出就停掉方向 1</b>，不改标准再测。</li>
+<li>辅助观察（不作为淘汰依据，<span class="t v">待验证</span>）：整局至少主动回去赶过 1 次狼；首收时停下来想过买哪个；英雄站 g2 附近的时间 ≤50%（超过就是太密）。</li></ul>
+
+<h2>7. 一局时序（按秒） <span class="t a">假设</span> / <span class="t v">待验证</span></h2>
+<table><tr><th>时刻</th><th>事件</th><th>依据</th></tr>
+<tr><td>0–3s</td><td>开场「Swipe to move」，同 K2B</td><td><span class="t f">事实</span> acc_v014 O1</td></tr>
+<tr><td>≈13s / 19s / 20s / 20.8s</td><td>腿肉上台 / 熟肉板 / 售卖桌首批 / 首张钞票</td><td><span class="t f">事实</span> v1.2.5 bot（v0.2 前段规则不变）</td></tr>
+<tr><td>≈23.8s</td><td>首卖后 3s，双传送带落下（0.5s）</td><td>#6</td></tr>
+<tr><td>≈33–34s</td><td>英雄离开前店 ≥8 格 → 下边缘「狼头 + !」预警</td><td>bot 约 33s 离开 g2</td></tr>
+<tr><td>≈35.5s</td><td>第 1 只狼从 W0 出现</td><td>预警 1.5s</td></tr>
+<tr><td>≈37.0–38.0s</td><td>嗅 1.0s 后叼 3 块，桌上那摞 −3 层</td><td>0.5s/口</td></tr>
+<tr><td>≈38–40.2s</td><td>叼着肉逃回 W0：英雄没赶回就丢 3 块；赶回了肉跳回桌上 —— <b>D0 首个护店决定</b></td><td>10.8 格 ÷ 5.0</td></tr>
+<tr><td>≈52s</td><td>第 2 波（多半 1 只）</td><td>gap 12</td></tr>
+<tr><td>≈55–62s</td><td>钞票满 30 张 → 首收 $150 → 两贴同帧亮 + 手指 —— <b>D1 首次分钱决定</b></td><td>30 ÷ 约 0.8 张/s（F3）再扣偷窃损失</td></tr>
+<tr><td>+1.5s</td><td>投满 $150；篝火点起，或切肉台升 Lv1（弹出刀，沿用 K2B）</td><td>F7</td></tr>
+<tr><td>≈66–70s</td><td>第 3 波：篝火线 1 只、最多丢 1 块；提速线桌上 ≥12 份，2 只、最多丢 6 块</td><td>布局图③ (2)(3)</td></tr>
+<tr><td>≈85–100s</td><td>第二次收钱 → <b>D2</b>（补第二张）→ 累计 ≥$300</td><td>约 30s 一收（F3）</td></tr>
+<tr><td>+0 / +4s</td><td>油金形态 / d2 结算贴出现</td><td>K2B 现行 d2Delay 4</td></tr>
+<tr><td>≈105–120s</td><td>踩 d2 → 结算镜头约 4s → CTA（一次）</td><td>K2B K9</td></tr></table>
+<p class="sub">从首次偷窃（约 35s）到首次分钱（约 58s）约 23s；首次分钱到第二次约 30–40s。从首次偷窃起，任意 60s 窗口里都至少有 1 次分钱决定，外加若干次「回不回」。现在 bot 整局约 295s（v1.2.5），v0.2 推算约 2 分钟，压短本身也属于分钱取舍的一部分。</p>
+
+<h2>8. 布局示意图（公司 PC Codex 出图，astra ultra）</h2>
+<p>竖屏 720×1280，叠在 K2B v0.1.4 真实画面上标注。三张图：①全局布局（肉堆、狼来向与逃跑线、英雄动线、两张投币贴、篝火位、钱落点、下边缘提示位）；②偷肉节拍 4 格（出现 → 叼肉 → 肉堆变矮 → 驱赶掉回）；③分钱取舍 4 格（首收两贴 → 买篝火后下一波 vs 买提速后下一波 → 第二次选择与结算）。</p>
+<p id="imgs"><b>出图状态</b>：公司 PC Codex（gpt-6-astra ultra）r10 于 2026-10-29 18:23 跑完，结果 <b>EXIT PASS</b>（r1–r9 满载，每 600s 重试一次）。三张图都是 720×1280，已拉回本目录，SHA 与 PC GATE 一致：<br>
+① <code>K2_003P01_K2B_v0.2_layout_global.png</code> <code>aaff4bc8…e250</code> · ② <code>K2_003P01_K2B_v0.2_beat_steal.png</code> <code>a7641ad9…6be2</code> · ③ <code>K2_003P01_K2B_v0.2_beat_choice.png</code> <code>22cd6ba4…f13c</code><br>
+投影方式：①和②的主坐标是在真实包副本里用 THREE 相机 project 得到的（A 镜头英雄站 g2，B 镜头英雄在熊区）；③的底图是 K2B 首收截图，但标注沿用了 A 镜头的投影，<b>两张贴和篝火圈的画面位置只是示意，不准</b>（见下方产品复核）。附件：<code>REPORT_k2b_v0_2_layout.md</code>、<code>layout_manifest.json</code>。<br>
+<img src="K2_003P01_K2B_v0.2_layout_global.png" alt="①全局布局"><img src="K2_003P01_K2B_v0.2_beat_steal.png" alt="②偷肉节拍"><img src="K2_003P01_K2B_v0.2_beat_choice.png" alt="③分钱取舍"></p>
+<p><b>产品复核</b>（2026-10-29 18:3x，逐张看过图）：<br>
+✓ 偷肉一眼可读：狼窝在画面左缘外 → 栅栏端口 → 售卖桌左前角；嘴上叠肉、肉堆变矮、驱赶后肉跳回，四格都有编号和时间角标。<br>
+✓ 守/做取舍：② (1) 英雄在熊区时下边缘亮狼头气泡；③ (2)(3) 用同一底图对比篝火线（每只狼最多丢 1 块）和提速线（≥12 份来 2 只）。<br>
+✓ 与 Inc-B 不同：图里没有车、货箱、订单和金额飘字，狼没有血条，也不会被打死。<br>
+✗ 分钱点位：③ (1) 把「后厨提速」画在「篝火犬岗」正下方（前店），没有画在后厨的 (16.8,2.8)，「一前一后」的空间取舍没表达出来；③ 底图还留着 v0.1.4 的三张升级贴，没压暗。<br>
+✗ 其他：② (3) 标签压住了狼和英雄，编号「(3)」被红线挡住一部分；全局图里篝火 F 和 belt2 近端只隔约 51px（REPORT 也提示了）。<br>
+处理建议：按 AGENTS §2，布局阶段只要一眼可读、方向对就行。所以以①全局图的点位为准（u_cutter 在后厨、u_guard 在前店，坐标都是 project 得到的），③只用来看节拍。如果浩洋要求③也必须点位准确，再开一轮小修（已写清纠偏清单，可走低端档）。</p>
+<p class="sub">PC 目录 <code>C:\Users\Administrator\playable_k2\k2b_v0_2_layout\out\</code>；runner 日志 <code>codex_k2b_v0_2_layout.runner.log</code>；prompt 存档 <code>/workspace/playable/wos1/k2b_v0_2/pc/prompt_k2b_v0_2_layout.txt</code>。</p>
+
+<h2>9. 与 Inc-B v0.2 的分叉（必须错开）</h2>
+<table><tr><th>维度</th><th>Inc-B v0.2（商路截车）</th><th>K2B v0.2（护店）</th></tr>
+<tr><td>场所</td><td>店外商路中段截车点 (40.0,0.7)</td><td>店内售卖桌左前角 (28.2,2.8)</td></tr>
+<tr><td>节奏</td><td>一单一次，发车触发，短防</td><td>常驻、持续，每 12s 一波小偷</td></tr>
+<tr><td>来向</td><td>商路右侧路边 z=−9.6</td><td>左下雪地狼窝 → 左侧栅栏端口</td></tr>
+<tr><td>被拿走的</td><td>车上货箱（2×2）</td><td>桌上熟肉层（一层一份），叼在狼嘴上</td></tr>
+<tr><td>损失表达</td><td>红字「−$30」、车头「收入 $X」变红</td><td>肉堆变矮 + 灰色空盘 + 狼嘴上的肉，<b>没有金额字</b></td></tr>
+<tr><td>反制</td><td>打倒劫匪，箱子飞回「+$30」</td><td>靠近就吓跑，肉跳回桌上，<b>不战斗、无血条</b></td></tr>
+<tr><td>花钱</td><td>雇护卫 / 升车队，各 $100，钱堆旁并排</td><td>篝火犬岗（前店）/ 后厨提速（后厨），各 $150，一前一后</td></tr>
+<tr><td>结算</td><td>第二单 → 新商路 + 范围环</td><td>累计 $300 → 油金 → d2 结算</td></tr></table>
+<p class="sub">两条线的「被抢」母题同时存在，浩洋 16:17 已经知情并选了方向 1；表达上没有共用元素。</p>
+
+<h2>10. 理论清单逐条自查（<code>/workspace/theory/产品策划_theory_checklist.md</code>）</h2>
+<table><tr><th>#</th><th>用到了吗</th><th>怎么用 / 没用的原因</th></tr>
+<tr><td>1 MDA</td><td>用</td><td>目标美学：紧张（护住自己的东西）+ 经营掌控感 → 动态：守/做来回拉扯 → 机制：偷肉波次 + 二选一投币</td></tr>
+<tr><td>2 核心/外围循环</td><td>用</td><td>30s 核心循环：打熊→做饭→卖肉，同时护店；外围：投币强化（篝火/提速）→ 累计 $300 结算。外围选的是什么，直接改变核心循环的压力</td></tr>
+<tr><td>3 有意义的决策</td><td>用（核心）</td><td>D0 回不回（代价可见：肉堆变矮）；D1/D2 篝火还是提速（钱只够一张、两条线下一轮不同、不是唯一解，见 §4）</td></tr>
+<tr><td>4 心流</td><td>用</td><td>首波 1 只 + 嗅 1.0s 教学；肉多才来 2 只（难度跟着玩家的产量走）；波间 12s 是放松段</td></tr>
+<tr><td>5 技能原子</td><td>用</td><td>新原子只有一个：「看见狼/提示 → 靠近 → 肉跳回」，在首波学会（兜底 20s 必出一次）</td></tr>
+<tr><td>6 玩家动机</td><td>部分用</td><td>主动机按 K2 SLG 用户的「守护/掌控」设计；具体人群画像要 UA/数据给，这里不编</td></tr>
+<tr><td>7 FTUE（必过）</td><td>过</td><td>前 1 分钟进核心玩法（3s 内能动，约 21s 走完做饭链，约 35s 第一次护店）；约 58s 首个爽点「钱够买一张」；30 分钟级的 meta 不适用于约 2 分钟的试玩，用「结算贴 + CTA」代替长线目标展示</td></tr>
+<tr><td>8 先玩后讲</td><td>用</td><td>不加文字教学：下边缘狼头气泡 + 狼嘴上的肉 + 肉跳回，一次只教这一个新概念；两贴只用图标和价格</td></tr>
+<tr><td>9 Hook</td><td>部分用</td><td>触发（狼来）→ 行动（回去赶）→ 可变奖励（救回几块不确定）→ 投入（投币强化店）；试玩没有「下次回来」，第 4 步用 CTA 承接</td></tr>
+<tr><td>10 留存分层</td><td>不适用</td><td>单局试玩不测 D1/D7/D30；只确认护店母题能接 SLG 的防守留存（见 12）</td></tr>
+<tr><td>11 放置/增量</td><td>不适用</td><td>本版不做离线收益或 prestige（那是 Inc-A 的方向，刻意错开）</td></tr>
+<tr><td>12 SLG meta 适配</td><td>用</td><td>护店 → K2 城防、英雄驻守、被掠夺（大地图 PvP 的轻量预演）；篝火犬岗对应城防建筑，提速对应资源建筑升级</td></tr>
+<tr><td>13 核心与 meta 一致</td><td>用</td><td>冻土题材（雪狼、篝火、雪橇犬）和 Whiteout/K2 冰原一致，「守资源」和 SLG 中后期体验连得上</td></tr>
+<tr><td>14 买量友好</td><td>用</td><td>3 秒素材点：「狼叼着一摞肉跑」+「肉堆变矮」，静音可读；与 Inc-B 截车素材在画面上分得开</td></tr>
+<tr><td>15 原型目标单一（必过）</td><td>过</td><td>只验「守/做取舍能不能让体验和原版拉开」，指标就是淘汰线那一句话，见 §6</td></tr>
+<tr><td>16 成本与复用</td><td>用</td><td>复用 K2B v0.1.4 全部底座（投币贴、里程碑、d2 结算、传送带、叠肉）；新增只有狼（低模 + 3 个状态）、篝火犬、边缘提示，人天待 Web 估；狼的 AI 和波次表可复用到 K2 城防原型</td></tr>
+<tr><td>17 淘汰标准（必过）</td><td>过</td><td>开测前写死：浩洋实拖说不出不同 → 停，见 §6</td></tr>
+<tr><td>18 证据分级</td><td>用</td><td>全文标了事实/假设/待验证；bot 数据是单局「观察到」，人手节奏「尚不能判断」；浩洋一局实拖只当方向判断，不当数值定论</td></tr>
+<tr><td>19 竞品参照</td><td>用</td><td>参照 Pizza Ready / My Perfect Hotel 的「经营 + 偶发干扰」（干扰多是顾客类，不是掠夺）；差异：干扰会持续拿走看得见的库存，玩家用「回不回」和「买守卫还是增产」回应。竞品画面证据待 UX 补，不编</td></tr></table>
+
+<h2>11. 待验证清单</h2>
+<ul><li>人手节奏下首次偷窃、首收、CTA 的实际秒数（现在都是 bot 推算）。</li>
+<li>篝火线和提速线 30s 净收入差距是否在 ±20% 内（Web 改包后 bot 各跑 5 局）。</li>
+<li>W0 是否确实在 g2 画面左缘外，S 与顾客进店停点、篝火 F 与 belt2/熟肉板在屏幕上会不会挤在一起（等 Codex 图的 REPORT）。</li>
+<li>u_guard (21.0,−3.2) 会不会被「后厨 → g2 → g1」的路过误踩付款（地贴触发半径以包内实测为准）。</li>
+<li>K2B v0.1.4 的 d2 是否真为「付清外观、踩上即结算」（10-28 规格主推口径；acc K9 记 d2 paid 600），若需再付 $600 则须另批 <code>stickers.d2.cost</code>。</li>
+<li>雪狼低模在默认镜头下的短边是否 ≥48px（Three 在途包不套 §6，但作为可读性参考）。</li></ul>
+</body></html>

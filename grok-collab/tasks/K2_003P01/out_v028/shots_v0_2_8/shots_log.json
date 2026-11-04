@@ -1,0 +1,879 @@
+{
+  "viewport": {
+    "width": 540,
+    "height": 960
+  },
+  "requestedTimeScale": {
+    "approach": 0.08,
+    "roar": 0.08,
+    "flee": 0.05
+  },
+  "displayRingMax": 6.4,
+  "shots": [
+    {
+      "name": "K2B028_05a_approach.png",
+      "label": "05a 驱赶前：英雄在 4 格外，目标狼仍叼肉。",
+      "gameSec": 300.5764000000002,
+      "timeScale": 0.08,
+      "state": {
+        "stage": "S2",
+        "hero": {
+          "x": 25.809007392715284,
+          "z": -1.07113088798478
+        },
+        "carry": {
+          "leg": 5,
+          "raw": 0,
+          "roast": 0,
+          "cash": 300
+        },
+        "table": {
+          "leg": 0,
+          "raw": 0,
+          "roastBoard": 0,
+          "counter": 22,
+          "bills": 0
+        },
+        "cash": 300,
+        "spent": 0,
+        "thieves": {
+          "wolves": [
+            {
+              "x": 28.2,
+              "z": 2.8,
+              "state": "steal",
+              "phase": "steal",
+              "carry": 1,
+              "bites": 1,
+              "bitesInGuard": 0,
+              "mouthMeatVisible": true,
+              "mouthMeatClearedAt": null,
+              "display": {
+                "exclaim": false,
+                "jump": false,
+                "tailTucked": false,
+                "fleeAway": false,
+                "meatReturning": false
+              }
+            },
+            {
+              "x": 28.2,
+              "z": 2.8,
+              "state": "steal",
+              "phase": "steal",
+              "carry": 0,
+              "bites": 0,
+              "bitesInGuard": 0,
+              "mouthMeatVisible": false,
+              "mouthMeatClearedAt": null,
+              "display": {
+                "exclaim": false,
+                "jump": false,
+                "tailTucked": false,
+                "fleeAway": false,
+                "meatReturning": false
+              }
+            }
+          ],
+          "lostMeat": 69,
+          "recoveredMeat": 0,
+          "waves": 13,
+          "spawned": 25,
+          "warning": false,
+          "firstSaleAt": 30.97319999999998,
+          "lastWaveEnd": 284.144400000001,
+          "nextWaveAt": null
+        },
+        "events": [
+          {
+            "t": 279.744,
+            "name": "legPickup"
+          },
+          {
+            "t": 279.744,
+            "name": "wolfBite"
+          },
+          {
+            "t": 280.144,
+            "name": "legPickup"
+          },
+          {
+            "t": 280.144,
+            "name": "legPickup"
+          },
+          {
+            "t": 280.144,
+            "name": "legPickup"
+          },
+          {
+            "t": 280.144,
+            "name": "wolfBite"
+          },
+          {
+            "t": 280.544,
+            "name": "wolfBite"
+          },
+          {
+            "t": 281.344,
+            "name": "wolfBite"
+          },
+          {
+            "t": 282.544,
+            "name": "legToTable"
+          },
+          {
+            "t": 282.944,
+            "name": "legToTable"
+          },
+          {
+            "t": 282.944,
+            "name": "meatLost"
+          },
+          {
+            "t": 283.344,
+            "name": "rawOut"
+          },
+          {
+            "t": 283.344,
+            "name": "legToTable"
+          },
+          {
+            "t": 283.744,
+            "name": "legToTable"
+          },
+          {
+            "t": 284.144,
+            "name": "legToTable"
+          },
+          {
+            "t": 284.144,
+            "name": "meatLost"
+          },
+          {
+            "t": 284.144,
+            "name": "waveEnd"
+          },
+          {
+            "t": 284.544,
+            "name": "rawOut"
+          },
+          {
+            "t": 284.544,
+            "name": "grillIn"
+          },
+          {
+            "t": 284.544,
+            "name": "legToTable"
+          },
+          {
+            "t": 285.744,
+            "name": "roastOut"
+          },
+          {
+            "t": 285.744,
+            "name": "grillIn"
+          },
+          {
+            "t": 286.144,
+            "name": "counterPut"
+          },
+          {
+            "t": 286.144,
+            "name": "sale"
+          },
+          {
+            "t": 286.944,
+            "name": "roastOut"
+          },
+          {
+            "t": 287.344,
+            "name": "counterPut"
+          },
+          {
+            "t": 288.544,
+            "name": "cashPick"
+          },
+          {
+            "t": 293.744,
+            "name": "legToTable"
+          },
+          {
+            "t": 294.144,
+            "name": "legToTable"
+          },
+          {
+            "t": 294.544,
+            "name": "rawOut"
+          },
+          {
+            "t": 295.744,
+            "name": "grillIn"
+          },
+          {
+            "t": 296.544,
+            "name": "waveStart"
+          },
+          {
+            "t": 296.944,
+            "name": "roastOut"
+          },
+          {
+            "t": 296.944,
+            "name": "legToTable"
+          },
+          {
+            "t": 297.344,
+            "name": "counterPut"
+          },
+          {
+            "t": 297.344,
+            "name": "legToTable"
+          },
+          {
+            "t": 298.144,
+            "name": "rawOut"
+          },
+          {
+            "t": 299.344,
+            "name": "grillIn"
+          },
+          {
+            "t": 300.144,
+            "name": "wolfBite"
+          },
+          {
+            "t": 300.544,
+            "name": "roastOut"
+          }
+        ]
+      },
+      "eventTimes": {
+        "heroRoar": null,
+        "wolfShooed": null,
+        "meatRecovered": null
+      },
+      "eventDiffs": {
+        "wolfShooedMinusHeroRoar": null,
+        "meatRecoveredMinusWolfShooed": null
+      },
+      "visual": {
+        "heroShoo": {
+          "feedback": false,
+          "bubble": false,
+          "ripple": false
+        },
+        "bubble": {
+          "visible": false,
+          "world": {
+            "x": 25.809007392715284,
+            "y": 0,
+            "z": -1.07113088798478
+          },
+          "bbox": {
+            "x": 246.44502511268342,
+            "y": 496.1159264460912,
+            "left": 246.44502511268342,
+            "right": 310.68586571445434,
+            "top": 496.1159264460912,
+            "bottom": 528.2363467469767,
+            "width": 64.24084060177091,
+            "height": 32.120420300885485
+          },
+          "stackHeight": 13.500000000000012,
+          "stackTopScreenY": 219.0880419319955,
+          "anchorScreenY": 512.176136596534,
+          "aboveStack": false,
+          "depthTest": false,
+          "depthWrite": false,
+          "texture": {
+            "fillSample": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "outlineSample": [
+              18,
+              24,
+              32,
+              255
+            ],
+            "textSample": [
+              147,
+              153,
+              160,
+              255
+            ]
+          }
+        },
+        "ripple": {
+          "visible": false,
+          "currentRadius": 0.9,
+          "innerRadius": 0.62,
+          "outerRadius": 0.9,
+          "scale": 1,
+          "lightCircleRadius": 3,
+          "depthTest": false,
+          "opacity": 1
+        },
+        "wolves": [
+          {
+            "state": "steal",
+            "phase": "steal",
+            "visible": true,
+            "position": {
+              "x": 28.2,
+              "y": 0,
+              "z": 2.8
+            },
+            "rotationY": 2.0647376957144785,
+            "carry": 1,
+            "forward": {
+              "x": -0.474099823035018,
+              "z": -0.880471099922175
+            },
+            "heroToWolf": {
+              "x": 0.5254928807219157,
+              "z": 0.8507979973592925
+            },
+            "heroToWolfDot": -0.9982391303029421,
+            "mouthMeatVisible": true,
+            "mouthMeatCount": 1,
+            "exclaimVisible": false,
+            "tailTucked": false,
+            "jump": false,
+            "shooFeedbackAt": -1,
+            "dropPending": 0,
+            "display": {
+              "exclaim": false,
+              "jump": false,
+              "tailTucked": false,
+              "fleeAway": false,
+              "meatReturning": false
+            }
+          },
+          {
+            "state": "steal",
+            "phase": "steal",
+            "visible": true,
+            "position": {
+              "x": 28.2,
+              "y": 0,
+              "z": 2.8
+            },
+            "rotationY": 2.0647376957144785,
+            "carry": 0,
+            "forward": {
+              "x": -0.474099823035018,
+              "z": -0.880471099922175
+            },
+            "heroToWolf": {
+              "x": 0.5254928807219157,
+              "z": 0.8507979973592925
+            },
+            "heroToWolfDot": -0.9982391303029421,
+            "mouthMeatVisible": false,
+            "mouthMeatCount": 0,
+            "exclaimVisible": false,
+            "tailTucked": false,
+            "jump": false,
+            "shooFeedbackAt": -1,
+            "dropPending": 0,
+            "display": {
+              "exclaim": false,
+              "jump": false,
+              "tailTucked": false,
+              "fleeAway": false,
+              "meatReturning": false
+            }
+          }
+        ],
+        "targetWolf": {
+          "state": "steal",
+          "phase": "steal",
+          "visible": true,
+          "position": {
+            "x": 28.2,
+            "y": 0,
+            "z": 2.8
+          },
+          "rotationY": 2.0647376957144785,
+          "carry": 1,
+          "forward": {
+            "x": -0.474099823035018,
+            "z": -0.880471099922175
+          },
+          "heroToWolf": {
+            "x": 0.5254928807219157,
+            "z": 0.8507979973592925
+          },
+          "heroToWolfDot": -0.9982391303029421,
+          "mouthMeatVisible": true,
+          "mouthMeatCount": 1,
+          "exclaimVisible": false,
+          "tailTucked": false,
+          "jump": false,
+          "shooFeedbackAt": -1,
+          "dropPending": 0,
+          "display": {
+            "exclaim": false,
+            "jump": false,
+            "tailTucked": false,
+            "fleeAway": false,
+            "meatReturning": false
+          }
+        },
+        "visibleWolfCount": 2,
+        "targetDistance": 4.549999999999999,
+        "flyingMeat": {
+          "visible": false,
+          "items": []
+        }
+      },
+      "sourceDisplay": {
+        "ringMax": 6.4,
+        "bubbleWhiteFill": true,
+        "bubbleBlackOutline": true
+      }
+    },
+    {
+      "name": "K2B028_05b_roar.png",
+      "label": "05b 同帧反馈：吼!、波纹、红 ! 同时可见。",
+      "gameSec": 300.6862000000007,
+      "timeScale": 0.08,
+      "state": {
+        "stage": "S2",
+        "hero": {
+          "x": 26.25567634132891,
+          "z": -0.3479525902293825
+        },
+        "carry": {
+          "leg": 5,
+          "raw": 0,
+          "roast": 0,
+          "cash": 300
+        },
+        "table": {
+          "leg": 0,
+          "raw": 0,
+          "roastBoard": 0,
+          "counter": 22,
+          "bills": 0
+        },
+        "cash": 300,
+        "spent": 0,
+        "thieves": {
+          "wolves": [
+            {
+              "x": 28.2,
+              "z": 2.8,
+              "state": "shoo",
+              "phase": "shoo",
+              "carry": 0,
+              "bites": 1,
+              "bitesInGuard": 0,
+              "mouthMeatVisible": false,
+              "mouthMeatClearedAt": 300.6332960000005,
+              "display": {
+                "exclaim": true,
+                "jump": true,
+                "tailTucked": true,
+                "fleeAway": false,
+                "meatReturning": true
+              }
+            },
+            {
+              "x": 28.2,
+              "z": 2.8,
+              "state": "shoo",
+              "phase": "shoo",
+              "carry": 0,
+              "bites": 0,
+              "bitesInGuard": 0,
+              "mouthMeatVisible": false,
+              "mouthMeatClearedAt": null,
+              "display": {
+                "exclaim": true,
+                "jump": true,
+                "tailTucked": true,
+                "fleeAway": false,
+                "meatReturning": false
+              }
+            }
+          ],
+          "lostMeat": 69,
+          "recoveredMeat": 0,
+          "waves": 13,
+          "spawned": 25,
+          "warning": false,
+          "firstSaleAt": 30.97319999999998,
+          "lastWaveEnd": 284.144400000001,
+          "nextWaveAt": null
+        },
+        "events": [
+          {
+            "t": 280.144,
+            "name": "legPickup"
+          },
+          {
+            "t": 280.144,
+            "name": "wolfBite"
+          },
+          {
+            "t": 280.544,
+            "name": "wolfBite"
+          },
+          {
+            "t": 281.344,
+            "name": "wolfBite"
+          },
+          {
+            "t": 282.544,
+            "name": "legToTable"
+          },
+          {
+            "t": 282.944,
+            "name": "legToTable"
+          },
+          {
+            "t": 282.944,
+            "name": "meatLost"
+          },
+          {
+            "t": 283.344,
+            "name": "rawOut"
+          },
+          {
+            "t": 283.344,
+            "name": "legToTable"
+          },
+          {
+            "t": 283.744,
+            "name": "legToTable"
+          },
+          {
+            "t": 284.144,
+            "name": "legToTable"
+          },
+          {
+            "t": 284.144,
+            "name": "meatLost"
+          },
+          {
+            "t": 284.144,
+            "name": "waveEnd"
+          },
+          {
+            "t": 284.544,
+            "name": "rawOut"
+          },
+          {
+            "t": 284.544,
+            "name": "grillIn"
+          },
+          {
+            "t": 284.544,
+            "name": "legToTable"
+          },
+          {
+            "t": 285.744,
+            "name": "roastOut"
+          },
+          {
+            "t": 285.744,
+            "name": "grillIn"
+          },
+          {
+            "t": 286.144,
+            "name": "counterPut"
+          },
+          {
+            "t": 286.144,
+            "name": "sale"
+          },
+          {
+            "t": 286.944,
+            "name": "roastOut"
+          },
+          {
+            "t": 287.344,
+            "name": "counterPut"
+          },
+          {
+            "t": 288.544,
+            "name": "cashPick"
+          },
+          {
+            "t": 293.744,
+            "name": "legToTable"
+          },
+          {
+            "t": 294.144,
+            "name": "legToTable"
+          },
+          {
+            "t": 294.544,
+            "name": "rawOut"
+          },
+          {
+            "t": 295.744,
+            "name": "grillIn"
+          },
+          {
+            "t": 296.544,
+            "name": "waveStart"
+          },
+          {
+            "t": 296.944,
+            "name": "roastOut"
+          },
+          {
+            "t": 296.944,
+            "name": "legToTable"
+          },
+          {
+            "t": 297.344,
+            "name": "counterPut"
+          },
+          {
+            "t": 297.344,
+            "name": "legToTable"
+          },
+          {
+            "t": 298.144,
+            "name": "rawOut"
+          },
+          {
+            "t": 299.344,
+            "name": "grillIn"
+          },
+          {
+            "t": 300.144,
+            "name": "wolfBite"
+          },
+          {
+            "t": 300.544,
+            "name": "roastOut"
+          },
+          {
+            "t": 300.633,
+            "name": "heroRoar"
+          },
+          {
+            "t": 300.633,
+            "name": "wolfShooed"
+          },
+          {
+            "t": 300.633,
+            "name": "heroRoar"
+          },
+          {
+            "t": 300.633,
+            "name": "wolfShooed"
+          }
+        ]
+      },
+      "eventTimes": {
+        "heroRoar": 300.633,
+        "wolfShooed": 300.633,
+        "meatRecovered": null
+      },
+      "eventDiffs": {
+        "wolfShooedMinusHeroRoar": 0,
+        "meatRecoveredMinusWolfShooed": null
+      },
+      "visual": {
+        "heroShoo": {
+          "feedback": true,
+          "bubble": true,
+          "ripple": true
+        },
+        "bubble": {
+          "visible": true,
+          "world": {
+            "x": 24.484603921345478,
+            "y": 15.078988847525698,
+            "z": -3.2154031749639755
+          },
+          "bbox": {
+            "x": 311.86313065766103,
+            "y": 180.13294884134092,
+            "left": 311.86313065766103,
+            "right": 379.2234327637885,
+            "top": 180.13294884134092,
+            "bottom": 213.81309989440456,
+            "width": 67.36030210612745,
+            "height": 33.68015105306364
+          },
+          "stackHeight": 13.500000000000012,
+          "stackTopScreenY": 214.31237139423962,
+          "anchorScreenY": 196.97302436787274,
+          "aboveStack": true,
+          "depthTest": false,
+          "depthWrite": false,
+          "texture": {
+            "fillSample": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "outlineSample": [
+              18,
+              24,
+              32,
+              255
+            ],
+            "textSample": [
+              147,
+              153,
+              160,
+              255
+            ]
+          }
+        },
+        "ripple": {
+          "visible": true,
+          "currentRadius": 1.4354636190506445,
+          "innerRadius": 0.62,
+          "outerRadius": 0.9,
+          "scale": 1.5949595767229383,
+          "lightCircleRadius": 3,
+          "depthTest": false,
+          "opacity": 0.9433171428569032
+        },
+        "wolves": [
+          {
+            "state": "shoo",
+            "phase": "shoo",
+            "visible": true,
+            "position": {
+              "x": 28.2,
+              "y": 0.14357268697424821,
+              "z": 2.8
+            },
+            "rotationY": -1.0175020014726026,
+            "carry": 0,
+            "forward": {
+              "x": 0.525492880721917,
+              "z": 0.8507979973592916
+            },
+            "heroToWolf": {
+              "x": 0.5254928807219157,
+              "z": 0.8507979973592925
+            },
+            "heroToWolfDot": 1.0000000000000002,
+            "mouthMeatVisible": false,
+            "mouthMeatCount": 0,
+            "exclaimVisible": true,
+            "tailTucked": true,
+            "jump": true,
+            "shooFeedbackAt": 300.6332960000005,
+            "dropPending": 1,
+            "display": {
+              "exclaim": true,
+              "jump": true,
+              "tailTucked": true,
+              "fleeAway": false,
+              "meatReturning": true
+            }
+          },
+          {
+            "state": "shoo",
+            "phase": "shoo",
+            "visible": true,
+            "position": {
+              "x": 28.2,
+              "y": 0.14357268697424821,
+              "z": 2.8
+            },
+            "rotationY": -1.0175020014726026,
+            "carry": 0,
+            "forward": {
+              "x": 0.525492880721917,
+              "z": 0.8507979973592916
+            },
+            "heroToWolf": {
+              "x": 0.5254928807219157,
+              "z": 0.8507979973592925
+            },
+            "heroToWolfDot": 1.0000000000000002,
+            "mouthMeatVisible": false,
+            "mouthMeatCount": 0,
+            "exclaimVisible": true,
+            "tailTucked": true,
+            "jump": true,
+            "shooFeedbackAt": 300.6332960000005,
+            "dropPending": 0,
+            "display": {
+              "exclaim": true,
+              "jump": true,
+              "tailTucked": true,
+              "fleeAway": false,
+              "meatReturning": false
+            }
+          }
+        ],
+        "targetWolf": {
+          "state": "shoo",
+          "phase": "shoo",
+          "visible": true,
+          "position": {
+            "x": 28.2,
+            "y": 0.14357268697424821,
+            "z": 2.8
+          },
+          "rotationY": -1.0175020014726026,
+          "carry": 0,
+          "forward": {
+            "x": 0.525492880721917,
+            "z": 0.8507979973592916
+          },
+          "heroToWolf": {
+            "x": 0.5254928807219157,
+            "z": 0.8507979973592925
+          },
+          "heroToWolfDot": 1.0000000000000002,
+          "mouthMeatVisible": false,
+          "mouthMeatCount": 0,
+          "exclaimVisible": true,
+          "tailTucked": true,
+          "jump": true,
+          "shooFeedbackAt": 300.6332960000005,
+          "dropPending": 1,
+          "display": {
+            "exclaim": true,
+            "jump": true,
+            "tailTucked": true,
+            "fleeAway": false,
+            "meatReturning": true
+          }
+        },
+        "visibleWolfCount": 2,
+        "targetDistance": 3.7,
+        "flyingMeat": {
+          "visible": true,
+          "items": [
+            {
+              "visible": true,
+              "position": {
+                "x": 28.2,
+                "y": 1.7458543371777155,
+                "z": 2.8
+              },
+              "materialColor": "0x8d3f2d"
+            }
+          ]
+        }
+      },
+      "sourceDisplay": {
+        "ringMax": 6.4,
+        "bubbleWhiteFill": true,
+        "bubbleBlackOutline": true
+      }
+    }
+  ],
+  "errors": [
+    "Error: 05c 未在 8 游戏分钟内等到下一只叼肉狼: {\"stage\":\"S2\",\"heroForm\":\"bst\",\"hero\":{\"x\":26.25567634132891,\"z\":-0.3479525902293825},\"hp\":60,\"cash\":300,\"grossIncome\":300,\"spent\":0,\"netIncome\":300,\"choiceT\":null,\"income30sAfterChoice\":0,\"income30Detail\":[],\"ctaSec\":null,\"firstPickupBills\":8,\"firstPickupCash\":40,\"carry\":{\"leg\":5,\"raw\":0,\"roast\":0,\"cash\":300},\"table\":{\"leg\":0,\"raw\":0,\"roastBoard\":0,\"counter\":27,\"bills\":0},\"stickers\":{\"d2\":{\"shown\":false,\"paid\":0,\"cost\":600,\"done\":false,\"dwell\":0},\"d3\":{\"shown\":false,\"paid\":0,\"cost\":500,\"done\":false,\"dwell\":0},\"d4\":{\"shown\":false,\"paid\":0,\"cost\":500,\"done\":false,\"dwell\":0},\"u_guard\":{\"shown\":true,\"paid\":0,\"cost\":150,\"done\":false,\"dwell\":0,\"_moveSuppressUntil\":300.9352960000003},\"u_cutter\":{\"shown\":true,\"paid\":0,\"cost\":150,\"done\":false,\"dwell\":0,\"_moveSuppressUntil\":300.9352960000003}},\"upgrades\":{\"cumSpend\":0,\"levels\":{\"guard\":0,\"cutter\":0,\"grill\":0,\"counter\":0},\"milestones\":[],\"stickers\":{\"u_guard\":{\"shown\":true,\"paid\":0,\"cost\":150,\"level\":0},\"u_cutter\":{\"shown\":true,\"paid\":0,\"cost\":1\n    at waitForCarrier (file:///C:/Users/Administrator/playable_k2/k2b_v0_2_8/tools_k2b_v028/shots_v028.mjs:405:11)\n    at async main (file:///C:/Users/Administrator/playable_k2/k2b_v0_2_8/tools_k2b_v028/shots_v028.mjs:467:5)\n    at async file:///C:/Users/Administrator/playable_k2/k2b_v0_2_8/tools_k2b_v028/shots_v028.mjs:483:3"
+  ]
+}

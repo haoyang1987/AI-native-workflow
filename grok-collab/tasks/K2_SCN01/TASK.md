@@ -187,3 +187,8 @@
 - modules 仍 `17e24117…d399`（刻意不回灌）；备份 `dd325ecd…d13b` 在 `_backup_pre_corridor`
 - 穿插 hits=0 tight=0；终点净距 0.260m（≥0.15）；走通终点缩短 0.20m；本轮未重渲 walkthrough
 - 已私聊转告浩洋；未发群；未开 Seedance
+
+## 2026-11-04 06:14 Asia/Shanghai · Blender MCP 试点 r1c PASS（Jarvis 收口）
+- SELFCHECK_MCP=PASS 10/10；PHASE_M/C rc=0；动线 CONSISTENT；母版 assembled SHA 未变 9d32328b…
+- STATUS：`/workspace/tasks/K2_SCN01/mcp_pilot_r1_STATUS_r1c.md`
+- 暂不扩面；等浩洋早上看

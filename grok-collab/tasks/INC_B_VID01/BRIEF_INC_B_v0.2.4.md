@@ -56,7 +56,13 @@
   - 本岗不轮询、不交创意、不发卡、不发群
 - **下一步（硬门 EXIT PASS 后）**：父端交创意静音（E0–E2 + V1–V4）；本看守不交创意/不发卡
 - 软注：禁双开/K2 硬门排队；不得 npm run build 改 SHA；旧排队/改包 routine 应删或停
+- 2026-11-03 硬门 03:46 EXIT PASS；残留 RUNNING.lock（hb 23:31）已清
 ## 9. 需要时查 TASK.md
 - 「2026-11-01 18:01 创意改法｜开局见货车」
 - 「2026-11-01 17:58 浩洋实拖｜INC_B_P01 v0.2.3 不过」
 - 「2026-10-31 创意静音｜INC_B_P01 v0.2.3 过」
+
+- 2026-11-02 17:43 r1–r36 满载 EXIT FAIL BLOCKED；Jarvis 定接管残留锁同档重启。17:49:42 新 wrapper 159304 / cmd 168212，HEADER 17:49:50；旧 EXIT/日志 _r1 归档。STATUS 时长按「相对开局」「相对出单」两列报（首出单/首截/到 CTA）。
+- 2026-11-02 ~23:15 Clash 代理已开（日本-PRO-JP2）；Jarvis 定接管锁同档再启硬门，观察是否少撞满载。r2 中途停 wrapper 159304/cmd 175900（满载 cycle r29）归档 *_r2.*；同档 gpt-6.1-sol/max/default 再启（proxy-retry）。
+- 2026-11-02 ~23:27 节点改日本-PRO-JP1 + Codex 桌面重启；清锁新会话同档再启，观察是否秒撞 capacity。
+- 观察：r4 HEADER @23:30:14 Asia/Shanghai model=gpt-6.1-sol effort=max；新 session=`01a19ce1-b553-7413-99ee-5ce2c1c69c2f`（非 resume）；**非秒撞** capacity——HEADER 后约 68s、耗约 33933 tokens 后才报 at capacity；wrapper=180756 进入 WAIT600 同档。

@@ -1,0 +1,762 @@
+{
+  "version": "INC_B_P01_v0.2_layout",
+  "canvas": [
+    720,
+    1280
+  ],
+  "font": "C:\\Windows\\Fonts\\msyh.ttc",
+  "projection_notes": "原包只读目录不存在，无法取得 THREE project；按任务规定使用 540x960 截图放大和给定 near/far 线性映射，位置为线性推算，误差约 ±60px。",
+  "project_attempt": {
+    "attempted": true,
+    "result": "C:\\Users\\Administrator\\incb_p01_v0_1_3 不存在，未启动浏览器/Node"
+  },
+  "images": {
+    "INC_B_P01_v0.2_layout_global.png": {
+      "base_source": "ref_shots/R1_ring_1.35.png",
+      "base_method": "540x960 真实截图放大至 720x1280",
+      "projection": "far: sx=325-(z-0.7)*20.0; sy=825+(x-32.0)*14.14",
+      "points": {
+        "shop_center": {
+          "world": {
+            "x": 20.4,
+            "z": -1.35
+          },
+          "screen": {
+            "x": 366.0,
+            "y": 660.98
+          },
+          "method": "linear",
+          "source": "far"
+        },
+        "hero_spawn": {
+          "world": {
+            "x": 12,
+            "z": -0.4
+          },
+          "screen": {
+            "x": 347.0,
+            "y": 542.2
+          },
+          "method": "linear",
+          "source": "far"
+        },
+        "legTable": {
+          "world": {
+            "x": 15.7,
+            "z": -0.4
+          },
+          "screen": {
+            "x": 347.0,
+            "y": 594.52
+          },
+          "method": "linear",
+          "source": "far"
+        },
+        "cutter": {
+          "world": {
+            "x": 16.8,
+            "z": 4.5
+          },
+          "screen": {
+            "x": 249.0,
+            "y": 610.07
+          },
+          "method": "linear",
+          "source": "far"
+        },
+        "rawBoard": {
+          "world": {
+            "x": 19.6,
+            "z": 7.3
+          },
+          "screen": {
+            "x": 193.0,
+            "y": 649.66
+          },
+          "method": "linear",
+          "source": "far"
+        },
+        "grill": {
+          "world": {
+            "x": 27.5,
+            "z": 11.2
+          },
+          "screen": {
+            "x": 115.0,
+            "y": 761.37
+          },
+          "method": "linear",
+          "source": "far"
+        },
+        "roastBoard": {
+          "world": {
+            "x": 26.5,
+            "z": 7.2
+          },
+          "screen": {
+            "x": 195.0,
+            "y": 747.23
+          },
+          "method": "linear",
+          "source": "far"
+        },
+        "counter": {
+          "world": {
+            "x": 26.5,
+            "z": 0.7
+          },
+          "screen": {
+            "x": 325.0,
+            "y": 747.23
+          },
+          "method": "linear",
+          "source": "far"
+        },
+        "g2_sell": {
+          "world": {
+            "x": 23.5,
+            "z": 0.6
+          },
+          "screen": {
+            "x": 327.0,
+            "y": 704.81
+          },
+          "method": "linear",
+          "source": "far"
+        },
+        "g1_cash": {
+          "world": {
+            "x": 26.5,
+            "z": -4.6
+          },
+          "screen": {
+            "x": 431.0,
+            "y": 747.23
+          },
+          "method": "linear",
+          "source": "far"
+        },
+        "u_guard": {
+          "world": {
+            "x": 21.5,
+            "z": -4.2
+          },
+          "screen": {
+            "x": 423.0,
+            "y": 676.53
+          },
+          "method": "linear",
+          "source": "far"
+        },
+        "u_fleet": {
+          "world": {
+            "x": 21.5,
+            "z": -8.2
+          },
+          "screen": {
+            "x": 503.0,
+            "y": 676.53
+          },
+          "method": "linear",
+          "source": "far"
+        },
+        "delivery": {
+          "world": {
+            "x": 32,
+            "z": 0.7
+          },
+          "screen": {
+            "x": 325.0,
+            "y": 825.0
+          },
+          "method": "linear",
+          "source": "far"
+        },
+        "AMB": {
+          "world": {
+            "x": 40,
+            "z": 0.7
+          },
+          "screen": {
+            "x": 325.0,
+            "y": 938.12
+          },
+          "method": "linear",
+          "source": "far"
+        },
+        "guard_follow": {
+          "world": {
+            "x": 40,
+            "z": -1.8
+          },
+          "screen": {
+            "x": 375.0,
+            "y": 938.12
+          },
+          "method": "linear",
+          "source": "far"
+        },
+        "bandit_spawn_1": {
+          "world": {
+            "x": 39,
+            "z": -9.6
+          },
+          "screen": {
+            "x": 531.0,
+            "y": 923.98
+          },
+          "method": "linear",
+          "source": "far"
+        },
+        "bandit_spawn_2": {
+          "world": {
+            "x": 39.8,
+            "z": -9.6
+          },
+          "screen": {
+            "x": 531.0,
+            "y": 935.29
+          },
+          "method": "linear",
+          "source": "far"
+        },
+        "bandit_spawn_3": {
+          "world": {
+            "x": 40.6,
+            "z": -9.6
+          },
+          "screen": {
+            "x": 531.0,
+            "y": 946.6
+          },
+          "method": "linear",
+          "source": "far"
+        },
+        "bandit_spawn_4": {
+          "world": {
+            "x": 41.4,
+            "z": -9.6
+          },
+          "screen": {
+            "x": 531.0,
+            "y": 957.92
+          },
+          "method": "linear",
+          "source": "far"
+        },
+        "escape_line_start": {
+          "world": {
+            "x": 35,
+            "z": -9.6
+          },
+          "screen": {
+            "x": 531.0,
+            "y": 867.42
+          },
+          "method": "linear",
+          "source": "far"
+        },
+        "escape_line_end": {
+          "world": {
+            "x": 56,
+            "z": -9.6
+          },
+          "screen": {
+            "x": 531.0,
+            "y": 1164.36
+          },
+          "method": "linear",
+          "source": "far"
+        },
+        "cash_fly_origin": {
+          "world": {
+            "x": 58,
+            "z": 0.7
+          },
+          "screen": {
+            "x": 325.0,
+            "y": 1192.64
+          },
+          "method": "linear",
+          "source": "far"
+        },
+        "cash_fly_target": {
+          "world": {
+            "x": 26.5,
+            "z": -4.6
+          },
+          "screen": {
+            "x": 431.0,
+            "y": 747.23
+          },
+          "method": "linear",
+          "source": "far"
+        },
+        "milestone_start": {
+          "world": {
+            "x": 50,
+            "z": -6.3
+          },
+          "screen": {
+            "x": 465.0,
+            "y": 1079.52
+          },
+          "method": "linear",
+          "source": "far"
+        },
+        "milestone_end": {
+          "world": {
+            "x": 50,
+            "z": -16
+          },
+          "screen": {
+            "x": 659.0,
+            "y": 1079.52
+          },
+          "method": "linear",
+          "source": "far"
+        }
+      },
+      "notes": [
+        "未取得 THREE project 证据，采用任务指定 far 线性映射。",
+        "R1 实际范围环中心与线性中心约有 62px 视觉偏差。"
+      ],
+      "hud": {
+        "order_rect": [
+          536,
+          92,
+          704,
+          156
+        ],
+        "income_label_anchor": [
+          225,
+          835
+        ]
+      },
+      "sha256": "f9044a46c0ae9cf8196245dcb8fa8f2898c4662a4afe76e2a086c0373a6bd09d"
+    },
+    "INC_B_P01_v0.2_beat_raid.png": {
+      "base_source_files": [
+        "ref_shots/T3_brake_stop.png",
+        "ref_shots/T2_caught.png",
+        "ref_shots/X1_truck_red_x_hud_red.png",
+        "ref_shots/D1_defense_mid.png"
+      ],
+      "base_method": "540x960 截图缩放到 360x640 四格",
+      "projection": "near: sx=372-(z-0.7)*35.6; sy=685+(x-33.9)*25.2；四格 screen=(sx/2+offset_x, sy/2+offset_y)",
+      "points": {
+        "p1_truck_AMB": {
+          "world": {
+            "x": 40,
+            "z": 0.7
+          },
+          "screen": {
+            "x": 186.0,
+            "y": 419.36
+          },
+          "method": "linear",
+          "source": "near"
+        },
+        "p1_bandit_spawn": {
+          "world": {
+            "x": 40,
+            "z": -9.6
+          },
+          "screen": {
+            "x": 369.34,
+            "y": 419.36
+          },
+          "method": "linear",
+          "source": "near"
+        },
+        "p1_escape_line": {
+          "world": {
+            "x": 40,
+            "z": -9.6
+          },
+          "screen": {
+            "x": 369.34,
+            "y": 419.36
+          },
+          "method": "linear",
+          "source": "near"
+        },
+        "p1_guard_follow": {
+          "world": {
+            "x": 40,
+            "z": -1.8
+          },
+          "screen": {
+            "x": 230.5,
+            "y": 419.36
+          },
+          "method": "linear",
+          "source": "near"
+        },
+        "p2_truck_AMB": {
+          "world": {
+            "x": 40,
+            "z": 0.7
+          },
+          "screen": {
+            "x": 546.0,
+            "y": 419.36
+          },
+          "method": "linear",
+          "source": "near"
+        },
+        "p2_bandit_spawn": {
+          "world": {
+            "x": 40,
+            "z": -9.6
+          },
+          "screen": {
+            "x": 729.34,
+            "y": 419.36
+          },
+          "method": "linear",
+          "source": "near"
+        },
+        "p2_escape_line": {
+          "world": {
+            "x": 40,
+            "z": -9.6
+          },
+          "screen": {
+            "x": 729.34,
+            "y": 419.36
+          },
+          "method": "linear",
+          "source": "near"
+        },
+        "p2_guard_follow": {
+          "world": {
+            "x": 40,
+            "z": -1.8
+          },
+          "screen": {
+            "x": 590.5,
+            "y": 419.36
+          },
+          "method": "linear",
+          "source": "near"
+        },
+        "p3_truck_AMB": {
+          "world": {
+            "x": 40,
+            "z": 0.7
+          },
+          "screen": {
+            "x": 186.0,
+            "y": 1059.36
+          },
+          "method": "linear",
+          "source": "near"
+        },
+        "p3_bandit_spawn": {
+          "world": {
+            "x": 40,
+            "z": -9.6
+          },
+          "screen": {
+            "x": 369.34,
+            "y": 1059.36
+          },
+          "method": "linear",
+          "source": "near"
+        },
+        "p3_escape_line": {
+          "world": {
+            "x": 40,
+            "z": -9.6
+          },
+          "screen": {
+            "x": 369.34,
+            "y": 1059.36
+          },
+          "method": "linear",
+          "source": "near"
+        },
+        "p3_guard_follow": {
+          "world": {
+            "x": 40,
+            "z": -1.8
+          },
+          "screen": {
+            "x": 230.5,
+            "y": 1059.36
+          },
+          "method": "linear",
+          "source": "near"
+        },
+        "p4_truck_AMB": {
+          "world": {
+            "x": 40,
+            "z": 0.7
+          },
+          "screen": {
+            "x": 546.0,
+            "y": 1059.36
+          },
+          "method": "linear",
+          "source": "near"
+        },
+        "p4_bandit_spawn": {
+          "world": {
+            "x": 40,
+            "z": -9.6
+          },
+          "screen": {
+            "x": 729.34,
+            "y": 1059.36
+          },
+          "method": "linear",
+          "source": "near"
+        },
+        "p4_escape_line": {
+          "world": {
+            "x": 40,
+            "z": -9.6
+          },
+          "screen": {
+            "x": 729.34,
+            "y": 1059.36
+          },
+          "method": "linear",
+          "source": "near"
+        },
+        "p4_guard_follow": {
+          "world": {
+            "x": 40,
+            "z": -1.8
+          },
+          "screen": {
+            "x": 590.5,
+            "y": 1059.36
+          },
+          "method": "linear",
+          "source": "near"
+        }
+      },
+      "notes": [
+        "(a) 箭头从右侧屏边水平指向车。",
+        "(c)(d) 逃跑线文字完整显示。"
+      ],
+      "sha256": "711389535647617591edefc7068d21ee0c166ae30937c78b1dbae9ed5bb0ca5c"
+    },
+    "INC_B_P01_v0.2_beat_loop.png": {
+      "base_source_files": [
+        "ref_shots/H1_depart_hud_normal.png",
+        "ref_shots/T1_truck_running.png",
+        "ref_shots/D1_defense_mid.png",
+        "ref_shots/R1_ring_1.35.png"
+      ],
+      "base_method": "540x960 截图缩放到 360x640 四格",
+      "projection": "near/far 使用任务给定线性映射；四格 screen=(sx/2+offset_x, sy/2+offset_y)",
+      "points": {
+        "p1_u_guard": {
+          "world": {
+            "x": 21.5,
+            "z": -4.2
+          },
+          "screen": {
+            "x": 273.22,
+            "y": 186.26
+          },
+          "method": "linear",
+          "source": "near"
+        },
+        "p1_u_fleet": {
+          "world": {
+            "x": 21.5,
+            "z": -8.2
+          },
+          "screen": {
+            "x": 344.42,
+            "y": 186.26
+          },
+          "method": "linear",
+          "source": "near"
+        },
+        "p1_g1_cash": {
+          "world": {
+            "x": 26.5,
+            "z": -4.6
+          },
+          "screen": {
+            "x": 280.34,
+            "y": 249.26
+          },
+          "method": "linear",
+          "source": "near"
+        },
+        "p1_AMB": {
+          "world": {
+            "x": 40,
+            "z": 0.7
+          },
+          "screen": {
+            "x": 186.0,
+            "y": 419.36
+          },
+          "method": "linear",
+          "source": "near"
+        },
+        "p2_u_guard": {
+          "world": {
+            "x": 21.5,
+            "z": -4.2
+          },
+          "screen": {
+            "x": 633.22,
+            "y": 186.26
+          },
+          "method": "linear",
+          "source": "near"
+        },
+        "p2_u_fleet": {
+          "world": {
+            "x": 21.5,
+            "z": -8.2
+          },
+          "screen": {
+            "x": 704.42,
+            "y": 186.26
+          },
+          "method": "linear",
+          "source": "near"
+        },
+        "p2_g1_cash": {
+          "world": {
+            "x": 26.5,
+            "z": -4.6
+          },
+          "screen": {
+            "x": 640.34,
+            "y": 249.26
+          },
+          "method": "linear",
+          "source": "near"
+        },
+        "p2_AMB": {
+          "world": {
+            "x": 40,
+            "z": 0.7
+          },
+          "screen": {
+            "x": 546.0,
+            "y": 419.36
+          },
+          "method": "linear",
+          "source": "near"
+        },
+        "p3_u_guard": {
+          "world": {
+            "x": 21.5,
+            "z": -4.2
+          },
+          "screen": {
+            "x": 273.22,
+            "y": 826.26
+          },
+          "method": "linear",
+          "source": "near"
+        },
+        "p3_u_fleet": {
+          "world": {
+            "x": 21.5,
+            "z": -8.2
+          },
+          "screen": {
+            "x": 344.42,
+            "y": 826.26
+          },
+          "method": "linear",
+          "source": "near"
+        },
+        "p3_g1_cash": {
+          "world": {
+            "x": 26.5,
+            "z": -4.6
+          },
+          "screen": {
+            "x": 280.34,
+            "y": 889.26
+          },
+          "method": "linear",
+          "source": "near"
+        },
+        "p3_AMB": {
+          "world": {
+            "x": 40,
+            "z": 0.7
+          },
+          "screen": {
+            "x": 186.0,
+            "y": 1059.36
+          },
+          "method": "linear",
+          "source": "near"
+        },
+        "p4_u_guard": {
+          "world": {
+            "x": 21.5,
+            "z": -4.2
+          },
+          "screen": {
+            "x": 633.22,
+            "y": 826.26
+          },
+          "method": "linear",
+          "source": "near"
+        },
+        "p4_u_fleet": {
+          "world": {
+            "x": 21.5,
+            "z": -8.2
+          },
+          "screen": {
+            "x": 704.42,
+            "y": 826.26
+          },
+          "method": "linear",
+          "source": "near"
+        },
+        "p4_g1_cash": {
+          "world": {
+            "x": 26.5,
+            "z": -4.6
+          },
+          "screen": {
+            "x": 640.34,
+            "y": 889.26
+          },
+          "method": "linear",
+          "source": "near"
+        },
+        "p4_AMB": {
+          "world": {
+            "x": 40,
+            "z": 0.7
+          },
+          "screen": {
+            "x": 522.5,
+            "y": 1109.06
+          },
+          "method": "linear",
+          "source": "far"
+        }
+      },
+      "notes": [
+        "(c) 左右两半分别表达雇护卫和升车队，护卫为黄色小人。",
+        "(d) 明确标出新商路分叉线和范围环 1.0→1.35。"
+      ],
+      "sha256": "c8da5435f5d3ffc455b0d51bf094cbc51c3c3b3a1cd88db382221f0af1dea982"
+    }
+  },
+  "sha256": {
+    "INC_B_P01_v0.2_layout_global.png": "f9044a46c0ae9cf8196245dcb8fa8f2898c4662a4afe76e2a086c0373a6bd09d",
+    "INC_B_P01_v0.2_beat_raid.png": "711389535647617591edefc7068d21ee0c166ae30937c78b1dbae9ed5bb0ca5c",
+    "INC_B_P01_v0.2_beat_loop.png": "c8da5435f5d3ffc455b0d51bf094cbc51c3c3b3a1cd88db382221f0af1dea982"
+  }
+}

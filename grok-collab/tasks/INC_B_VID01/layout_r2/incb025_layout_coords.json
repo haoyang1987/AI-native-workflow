@@ -1,0 +1,313 @@
+﻿{
+    "version":  "INC_B_P01_v0.2.5_layout",
+    "canvas":  [
+                   720,
+                   1280
+               ],
+    "status":  "建议值，待浩洋看",
+    "inputs":  {
+                   "CODEX_TASK_INC_B_v0.2.5_layout.md":  "a06eb617bf3bc790f1f16f9804d5097a2f4ffdd7a73382c21afa79f881ade56b",
+                   "in/BRIEF_INC_B_v0.2.5.md":  "1cf61d6c2e6e83f72ff35ed24f9ac02fce3c5d5832bb31ff6291c0d314cfd4e9",
+                   "in/CREATIVE_r2_20261103.md":  "13e75e41677b57e0aa1ec6f65471ff738c835bfc88de31088697b3da98bcdae2",
+                   "in/layout-first_SKILL.md":  "2adaf927066d008bad347692ae51c4a7e97032feccbc90a48408e732d1773d11",
+                   "in/SHA256SUMS":  "abe4b860bcee5c607d672965fb1504450da052dd2da5dcd5896c99db2d9038bd",
+                   "in/INC_B_P01_v0.2_layout_global.png":  "f9044a46c0ae9cf8196245dcb8fa8f2898c4662a4afe76e2a086c0373a6bd09d",
+                   "in/shots_v0.2.4/E1_kitchen_truck.png":  "73e8236052dc1924b74de801794aec760d502510455c74e8bf629920cb0906ce",
+                   "in/shots_v0.2.4/V1_cam_follow_ambush.png":  "9a1071e2c0778a8ec5de3b9b155528c5df58eadee4ad0bb26e3229b92912b83f"
+               },
+    "existing":  {
+                     "deliveryZone":  {
+                                          "world":  [
+                                                        32,
+                                                        0.7
+                                                    ],
+                                          "source":  "v0.2.4 CONFIG"
+                                      },
+                     "ambushPoint":  {
+                                         "world":  [
+                                                       40,
+                                                       0.7
+                                                   ],
+                                         "source":  "v0.2.4 CONFIG"
+                                     },
+                     "g1_cash":  {
+                                     "world":  [
+                                                   26.5,
+                                                   -4.6
+                                               ],
+                                     "source":  "v0.2.4 CONFIG"
+                                 },
+                     "grill_kaorouji":  {
+                                            "world":  [
+                                                          27.5,
+                                                          11.2
+                                                      ],
+                                            "source":  "v0.2.4 CONFIG"
+                                        },
+                     "counter":  {
+                                     "world":  [
+                                                   26.5,
+                                                   0.7
+                                               ],
+                                     "source":  "v0.2.4 CONFIG"
+                                 },
+                     "hero_spawn":  {
+                                        "world":  [
+                                                      12,
+                                                      -0.4
+                                                  ],
+                                        "source":  "v0.2.4 CONFIG"
+                                    },
+                     "roadCenterZ":  {
+                                         "value":  0,
+                                         "source":  "v0.2.4 CONFIG"
+                                     },
+                     "roadEastX":  {
+                                       "value":  64,
+                                       "source":  "v0.2.4 CONFIG"
+                                   },
+                     "road_lu1":  {
+                                      "value":  "x=29.2→58.2, z≈0",
+                                      "source":  "v0.2 layout"
+                                  },
+                     "banditEscapeLine":  {
+                                              "from":  [
+                                                           50,
+                                                           -6.3
+                                                       ],
+                                              "to":  [
+                                                         50,
+                                                         -16
+                                                     ],
+                                              "source":  "v0.2.4 CONFIG"
+                                          },
+                     "guardPad":  {
+                                      "world":  [
+                                                    21.5,
+                                                    -4.2
+                                                ],
+                                      "source":  "v0.2.4 CONFIG"
+                                  },
+                     "fleetPad":  {
+                                      "world":  [
+                                                    21.5,
+                                                    -8.2
+                                                ],
+                                      "source":  "v0.2.4 CONFIG"
+                                  }
+                 },
+    "proposed":  {
+                     "departPad":  {
+                                       "pos":  [
+                                                   24.5,
+                                                   -0.8
+                                               ],
+                                       "radius":  1,
+                                       "note":  "建议值，待浩洋看；英雄到贴距离约12.5u，假设走速4.5u/s≈2.8s"
+                                   },
+                     "destination":  {
+                                         "pos":  [
+                                                     58,
+                                                     0.7
+                                                 ],
+                                         "note":  "建议值，待浩洋看；沿road_lu1末端，开局可见方案"
+                                     },
+                     "raidPreviewIcon":  {
+                                             "pos":  [
+                                                         36,
+                                                         0.7
+                                                     ],
+                                             "note":  "建议值，待浩洋看；公路中段并与现值截车点分离"
+                                         },
+                     "fingerPath":  {
+                                        "A":  [
+                                                  [
+                                                      12,
+                                                      -0.4
+                                                  ],
+                                                  [
+                                                      18,
+                                                      -0.6
+                                                  ],
+                                                  [
+                                                      24.5,
+                                                      -0.8
+                                                  ]
+                                              ],
+                                        "C":  [
+                                                  [
+                                                      27.5,
+                                                      11.2
+                                                  ],
+                                                  [
+                                                      26.5,
+                                                      5
+                                                  ],
+                                                  [
+                                                      25,
+                                                      1.5
+                                                  ],
+                                                  [
+                                                      24.5,
+                                                      -0.8
+                                                  ]
+                                              ],
+                                        "note":  "路径点为显示层建议值，待浩洋看"
+                                    },
+                     "coinFlyPath":  [
+                                         [
+                                             58,
+                                             0.7
+                                         ],
+                                         [
+                                             50,
+                                             0.7
+                                         ],
+                                         [
+                                             42,
+                                             0.1
+                                         ],
+                                         [
+                                             34,
+                                             -1.5
+                                         ],
+                                         [
+                                             26.5,
+                                             -4.6
+                                         ]
+                                     ],
+                     "cashJump":  {
+                                      "screen":  [
+                                                     628,
+                                                     110
+                                                 ],
+                                      "note":  "右上钱HUD（Jarvis 11-03 17:09定）"
+                                  }
+                 },
+    "images":  {
+                   "INC_B_P01_v0.2.5_layout_A_0-3s.png":  {
+                                                              "base":  "in/shots_v0.2.4/E1_kitchen_truck.png",
+                                                              "projection":  "A局部线性拟合：sx=-110.5+19.18x-25.73z；sy=1477.95-31.50x+7.874z；视觉锚点拟合；raid提示为显示层inset",
+                                                              "residual_px":  32,
+                                                              "points":  {
+                                                                             "hero_spawn":  {
+                                                                                                "x":  129.95,
+                                                                                                "y":  1096.8
+                                                                                            },
+                                                                             "departPad":  {
+                                                                                               "x":  379.99,
+                                                                                               "y":  699.9
+                                                                                           },
+                                                                             "grill_kaorouji":  {
+                                                                                                    "x":  128.77,
+                                                                                                    "y":  699.89
+                                                                                                },
+                                                                             "raidPreviewIcon":  {
+                                                                                                     "x":  565,
+                                                                                                     "y":  330
+                                                                                                 },
+                                                                             "ambushPoint":  {
+                                                                                                 "x":  655,
+                                                                                                 "y":  330
+                                                                                             },
+                                                                             "destination":  "inset（近景不可直接投影，开局可见示意）"
+                                                                         },
+                                                              "sha256":  "e5f78ac4bb4fc9e1b7914ef81c5cb3b4399bbce3fa72afd4dcbfdd07cd82a195"
+                                                          },
+                   "INC_B_P01_v0.2.5_layout_B_3-10s.png":  {
+                                                               "base":  "in/INC_B_P01_v0.2_layout_global.png",
+                                                               "projection":  "far：sx=325-(z-0.7)*20.0；sy=825+(x-32.0)*14.14；线性推算",
+                                                               "residual_px":  60,
+                                                               "points":  {
+                                                                              "departPad":  {
+                                                                                                "x":  355,
+                                                                                                "y":  718.95
+                                                                                            },
+                                                                              "destination":  {
+                                                                                                  "x":  325,
+                                                                                                  "y":  1192.64
+                                                                                              },
+                                                                              "raidPreviewIcon":  {
+                                                                                                      "x":  325,
+                                                                                                      "y":  881.56
+                                                                                                  },
+                                                                              "ambushPoint":  {
+                                                                                                  "x":  325,
+                                                                                                  "y":  938.12
+                                                                                              },
+                                                                              "g1_cash":  {
+                                                                                              "x":  431,
+                                                                                              "y":  747.23
+                                                                                          },
+                                                                              "cashJump":  {
+                                                                                               "x":  628,
+                                                                                               "y":  110
+                                                                                           }
+                                                                          },
+                                                               "sha256":  "3a6c1a67c950dc6b9dbc407460176b1cfa934056a3e650c348eb8c31a65564d9"
+                                                           },
+                   "INC_B_P01_v0.2.5_layout_C_10s.png":  {
+                                                             "base":  "in/shots_v0.2.4/V1_cam_follow_ambush.png",
+                                                             "projection":  "C局部线性拟合：sx=479.31-2.644x-19.339z；sy=-606.3+36.61x-11.653z；视觉锚点拟合",
+                                                             "residual_px":  38,
+                                                             "points":  {
+                                                                            "departPad":  {
+                                                                                              "x":  430,
+                                                                                              "y":  299.97
+                                                                                          },
+                                                                            "grill_kaorouji":  {
+                                                                                                   "x":  190,
+                                                                                                   "y":  269.96
+                                                                                               },
+                                                                            "raidPreviewIcon":  {
+                                                                                                    "x":  370.59,
+                                                                                                    "y":  703.5
+                                                                                                },
+                                                                            "ambushPoint":  {
+                                                                                                "x":  360.01,
+                                                                                                "y":  849.94
+                                                                                            },
+                                                                            "destination":  "inset（近景不可直接投影，开局可见示意）"
+                                                                        },
+                                                             "sha256":  "08871c6eceeba907136ebdd632fc060e37e6abba2b0187431354de1935daab3b"
+                                                         }
+               },
+    "conflicts":  [
+                      "roadEastX=64.0 的严格路尽头在现远景线性投影接近画布底边，可能与“开局即可见”冲突。",
+                      "目的地方案A [58.0,0.7] 沿现road_lu1末端且可见；方案B [64.0,0.7] 严格东端但需浩洋批表外相机/标记调整。",
+                      "公路中段预告 [36.0,0.7] 与现截车点 [40.0,0.7] 分离4.0u，代价是预告点为新增坐标。"
+                  ],
+    "options":  [
+                    {
+                        "id":  "A",
+                        "destination":  [
+                                            58,
+                                            0.7
+                                        ],
+                        "tradeoff":  "沿road_lu1末端，远景可见；建议值，待浩洋看"
+                    },
+                    {
+                        "id":  "B",
+                        "destination":  [
+                                            64,
+                                            0.7
+                                        ],
+                        "tradeoff":  "严格roadEastX，开局可能不可见；需浩洋批（表外相机/标记）"
+                    },
+                    {
+                        "id":  "preview-separated",
+                        "raidPreview":  [
+                                            36,
+                                            0.7
+                                        ],
+                        "ambush":  [
+                                       40,
+                                       0.7
+                                   ],
+                        "tradeoff":  "预告与现截车点分离，增加一个显示层建议点"
+                    }
+                ],
+    "notes":  [
+                  "真实THREE project未做；三图均为底图压暗约30%后叠加标注的线性/局部拟合示意。"
+              ]
+}

@@ -1,0 +1,17 @@
+You are Codex on company PC BJQJPC-0853. Task: K2_003P01_K2B v0.2.8 (based on v0.2.7), ONE phase only: change ONLY the 05c frame-capture timing in tools_k2b_v028\shots_v028.mjs. Reply and write all docs in Simplified Chinese.
+
+Read ONLY these three files first (UTF-8), nothing else for rules/history (do NOT read TASK.md or older TASK_CODEX_*.md / BRIEF_v027):
+1. C:\Users\Administrator\k2b_v0_2_8\RULES_AGENTS_s6.md
+2. C:\Users\Administrator\k2b_v0_2_8\RULES_K2.md
+3. C:\Users\Administrator\k2b_v0_2_8\BRIEF_v028.md   <- the full task spec; follow it exactly.
+
+Hard rules (violation = runner FAIL):
+- Do NOT edit anything under src\ (display + CONFIG locked; config.ts SHA 1C83BC65C1CFF0C0F12242ED44A93BD0848D9C499A4B04C449B50DF524D582AA).
+- Do NOT edit tools\*, tools_k2b_v028\acc_v028.mjs, tools_k2b_v028\acc_v028_base.mjs, tools_k2b_v028\cfg_*.ts, refs_*\*, anything in C:\Users\Administrator\k2b_v0_2_8\ (runner dir, read-only), or any old project/package. Assertions must not be loosened. A watchdog checks SHAs every 15s and kills the session on change.
+- Creative silent-review failed on 05c: flying meat overlapped wolf (same point, only higher y); wolf still hugged table edge. Retarget 05c so meat is clearly off-mouth and between wolf↔table or just landed, and wolf is visibly leaving the table edge — still natural gameplay frames that also pass locked acc_v028 05c checks.
+- Frames must come from natural gameplay: poll state and capture when the condition holds. No staging: no state writes, no spawning/removing/hiding wolves or meat, no manual event triggering, no grantCash, no pausing-and-posing.
+- Never wait/sleep/poll for long processes inside this session. Do NOT run the bot. One smoke run <=3 min is allowed.
+- Do not read runner logs (codex_k2b028.log*, *.runner.log) or any file >1MB in full. No installs, no uploads/publishing, no messages, do not kill processes you did not start.
+- Session budget: about 90 minutes or 150 tool calls, then finish.
+- Resume: if PROGRESS_v028.md (project root) exists, continue from it; append one line per finished step; when done append `ALL_DONE <time Asia/Shanghai>`.
+- Deliverables: tools_k2b_v028\shots_v028.mjs updated per BRIEF; STATUS_K2_003P01_K2B_v0.2.8.md (Chinese, contains full CONFIG SHA). No box_sync, no zip. Never write a fake PASS.

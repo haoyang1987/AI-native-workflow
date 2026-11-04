@@ -1,0 +1,139 @@
+﻿
+> wos1-three-v1@1.2.0 test
+> node tools/build_v12.mjs && node tools/test_v12.mjs
+
+{
+  "bytes": 893749,
+  "distSha": "4cd85f56154dd2998513fb7bb49ba57e89cf309e19171c36cdece02f6cff88e7",
+  "configSha": "3a94b0bec06d0b551c89f5084b370a28717b05f7b0b72ed7482ee453b73d7622",
+  "output": "C:\\Users\\Administrator\\playable_k2\\k2b_v0_1_4\\dist\\K2_003P01_K2B_v0.1.4.html",
+  "box": "(not copied)"
+}
+{
+  "status": "PASS",
+  "failures": 0,
+  "fails": [],
+  "configSha": "3a94b0bec06d0b551c89f5084b370a28717b05f7b0b72ed7482ee453b73d7622",
+  "checks": [
+    {
+      "name": "config.ts SHA changed from v1.2.10 base",
+      "ok": true,
+      "detail": "3a94b0bec06d0b551c89f5084b370a28717b05f7b0b72ed7482ee453b73d7622"
+    },
+    {
+      "name": "dist exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "size <= 2 MiB",
+      "ok": true,
+      "detail": "857825"
+    },
+    {
+      "name": "config sha embedded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "package tag K2_003P01_K2B v0.1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no external tags",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no css url(http)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "app code has no http(s) literal",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "app code no fetch/XHR/import()",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no U+FFFD / GBK mojibake",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "OrthographicCamera used",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no PerspectiveCamera in app",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reads camera values from CONFIG.v12.camera",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "debug hook __WOS1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CTA via smoud shell",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no hard-coded bear list (must use CONFIG.v12.bear.positions)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no old patch chain",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "state S0 present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "state S1 present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "state S2 present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "state S3a present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "state S3b present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "state S4 present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "state S5 present",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

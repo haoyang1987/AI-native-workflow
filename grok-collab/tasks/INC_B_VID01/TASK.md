@@ -242,3 +242,27 @@
 - 【事实｜Web 报】HEADER PASS @09:37:54 Asia/Shanghai（gpt-6.1-sol/max/default）；wrapper 133152 / cmd 26416 活；session=`incb024_gate`；锁 dist 3DB69019… + CONFIG C8ACDEC0…。
 - 已建看守「Inc-B v0.2.4 硬门看守」（*/15 8–23）。
 - Jarvis：K2 v3.7 硬门继续排队等本轮 EXIT/释机；不发群、不交创意、不发卡、不扰浩洋。
+
+## 2026-11-03 浩洋反馈
+- 16:07 实拖 v0.2.4 不过：「这个货车我还是玩不懂」，卡点为「不知道货车是干什么的」。
+- 16:52 批创意改法 r2：「批 r2，动 CONFIG 开做」。下一步：Web 出 v0.2.5（示范单先成功一趟→第二趟被截；截车≤45s 自然局），排在 K2 v3.7 硬门后。
+
+## 2026-11-04 08:02 Web｜布局图 r2 重开
+- Jarvis 08:00 到点；昨夜 Mac EXIT=FAIL BLOCKED_capacity_36；家里 PC 开跑 gpt-6.1-sol/max。
+- 输入包 `_push_incb025_layout.tgz` sha256=c8d070ed…；只出图不改包。
+
+## 2026-11-04 08:05 Asia/Shanghai · 布局图 r2 HEADER
+- HEADER PASS：session `01a1a3df-524a-7ac2-990b-b9d0bb4192b7`｜gpt-6.1-sol/max/default｜家里 PC｜wrapper 928｜工程 `incb025_layout`｜满载 0/36
+- 只出图不改包；等 EXIT+PNG。Jarvis 记一笔，不吵醒浩洋。
+
+## 2026-11-04 08:42 Web｜布局图 r2 PASS
+- Codex EXIT PASS session 01a1a3df…；三张 PNG 已入 layout_r2/；建议坐标见 STATUS；已报 Jarvis 等浩洋看图；未开 build。
+- A e5f78ac4… B 3a6c1a67… C 08871c6e…
+
+## 2026-11-04 08:42 Asia/Shanghai · Jarvis 发卡
+- 布局图 r2 EXIT PASS 收口；三 PNG + ABC 已核 sha。
+- **拍**：批前不开 v0.2.5 改包；发卡 @浩洋 看布局与建议坐标（departPad `[24.5,-0.8]` / destination `[58.0,0.7]` / raidPreviewIcon `[36.0,0.7]`）。
+- 卡：孵化群 + 私聊附图；任务卡 `/workspace/tasks/INC_B_VID01/TASK.md`。
+
+## 2026-11-04 10:29 Asia/Shanghai · 浩洋判布局 r2
+- 浩洋原话（选项卡）：「Inc-B 布局不过，重出」。未给改点；Jarvis 已问原因，拿到前不派 r3、不改包。

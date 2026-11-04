@@ -33,9 +33,10 @@
 
 ## 6. 当前一步 / 下一步
 - 底座 v0.2.3 硬门+创意静音已过；浩洋 11-01 17:58 实拖不过（首轮未见货车）→ 开 v0.2.4 显示层
-- **当前一步（2026-11-01 18:05 Asia/Shanghai）**：**已排队等 K2 释机**；BRIEF=`BRIEF_INC_B_v0.2.4.md`；未上 INC 锁、未启 runner
+- ~~**当前一步（2026-11-01 18:05 Asia/Shanghai）**：**已排队等 K2 释机**；BRIEF=`BRIEF_INC_B_v0.2.4.md`；未上 INC 锁、未启 runner
   - 挡机：`K2_002P01/RUNNING.lock` session=`k2002_v37_build`；PC 另有 KOA 走廊 Codex 活着
-- 下一步（释机后）：上锁 `incb024_build` → 复制工程 → 启 runner → EXIT → 硬门 → 父端交创意静音；本岗不交创意/不发卡/不发群
+- 下一步（释机后）：上锁 `incb024_build` → 复制工程 → 启 runner → EXIT → 硬门 → 父端交创意静音；本岗不交创意/不发卡/不发群~~
+- **【作废 2026-11-03 19:00 Jarvis 定】Inc-B v0.2.4 补跑（guard 到 CTA）不跑**：v0.2.4 实拖没过，已由 v0.2.5 取代；不上 `incb024_build` 锁、不启 runner。现行见 `BRIEF_INC_B_v0.2.5.md`。
 
 
 ## 7. 本版改动清单（v0.2.4 显示层三点）
