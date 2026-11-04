@@ -1,0 +1,11 @@
+# autoloop_install 状态
+- 执行机：BJQJPC-0853
+- runner 目录：C:\Users\Administrator\agent_autoloop_install
+- runner 脚本：run_autoloop_install.ps1（照 adclaw runner 改；满载同档每 600s 重试，最多 36 次；单次超时 60 分钟）
+- wrapper PID：187076（codex cmd 子进程 PID 175536）
+- 会话 id：01a1a5cc-5da4-74b3-8a35-61de43e11a34（HEADER：gpt-6.1-sol / max / default，与 BRIEF 一致）
+- lock：C:\Users\Administrator\agent_autoloop_install\RUNNING.lock（心跳每 10 分钟）
+- EXIT：C:\Users\Administrator\agent_autoloop_install\EXIT_autoloop_install.txt
+- 结果：RESULT_autoloop_install.md、CODEX_RESULT.txt、evidence\
+- 启动时间：2026-11-04 17:03:15（Asia/Shanghai）
+- 重启：powershell -File C:\Users\Administrator\agent_autoloop_install\_start_autoloop_install.ps1（PID 活着时会报 ALREADY_RUNNING）
