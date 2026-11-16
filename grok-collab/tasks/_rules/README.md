@@ -73,4 +73,4 @@
 7. RUNNING.lock 在但进程已死：锁 90 分钟无心跳（2026-10-30 18:01 浩洋定） → 记一行到 STATUS 后清锁重开，不必等 Jarvis。
 8. 无编号的旧线（NEO loopunload、火车单点、K2 灰盒 v7）已结束或并入后继任务，不补建卡；archive 按名称保留。
 
-8. 2026-10-30 22:33 浩洋定：不整仓接入 Superpowers/agentskills；只抽做法试点。两阶段审查仅高风险/多文件；新鲜证据 checklist 先留试点 skill；Grok skill 命名不动；不复制两仓原文；skills-ref 先不建。详见 /workspace/reports/github_skills_adoption_20261030.html。（2026-11-04 23:19 更新：两阶段审查与新鲜证据 checklist 已合并为 EXIT 机器门：证据路径+SHA、runner 校验、父端抽查；截图退出 acc 硬门）
+9. 2026-10-30 22:33 浩洋定：不整仓接入 Superpowers/agentskills；只抽做法试点。两阶段审查仅高风险/多文件；新鲜证据 checklist 先留试点 skill；Grok skill 命名不动；不复制两仓原文；skills-ref 先不建。详见 /workspace/reports/github_skills_adoption_20261030.html。（2026-11-04 23:19 更新：两阶段审查与新鲜证据 checklist 已合并为 EXIT 机器门：证据路径+SHA、runner 校验、父端抽查；截图退出 acc 硬门）

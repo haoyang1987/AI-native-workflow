@@ -81,3 +81,22 @@
 - AGENTS.md §6.1：新增一条——BRIEF 不再整份复制规则文件，只写主本路径＋SHA256；runner 确需快照须注明快照 SHA，任务结束删快照。
 - NEO.md「待 Jarvis 定」区：10-27 11:08 H.264 原句删除，换成「H.264 已升 AGENTS（10-30，见 C21）」；原句追加到 archive/NEO_task_specific.md。
 - 删除 K2_SCN01/v3e_r9_corridor_r1/_rules/ 副本（任务已完成），改记 _rules_snapshot.txt（副本 SHA＋主本路径与当前 SHA）。
+## 2026-11-11 23:11
+- §5.1 增补：浩洋群内发言不默认全员回复；Jarvis 点名、整合并落方案（省额度）。
+
+## 2026-11-11 23:28
+- §5.4 新增：浩洋定飞书推送用卡片组件做成美观卡片；不发 md；需他处理和判断的方案/计划用 PDF 或 HTML；卡片做不到完整版式时走 AdClaw HTML 报告再推卡片。
+
+## 2026-11-12 12:01
+- 浩洋定「先改2吧」（额度建议第 2 条：看守改成完成后通知）。Jarvis 落笔 AGENTS.md §6.1 第 5 条细则（条号不变）：禁止为查 EXIT/ASK/进度建周期性例程；runner 写完 EXIT/ASK 后通知派活岗位一次；派活时只建一个截止时刻的一次性例程作兜底；runner 退出前必须先写 EXIT。通知通道先走截止兜底（webhook 上次 401 未验通，不写成硬依赖；修通验收后再接主路径，不给各岗单独配 webhook）。BRIEF 固定栏目补「截止时间」。
+- 同步改 `skills/codex-dispatch` 步骤 3/5/7，及 Grok 侧 skill 副本 `/home/box/agent-data/workflows/codex-dispatch/SKILL.md`。
+- 改法来源：`/workspace/tasks/AI_APP_LANDSCAPE/PROPOSAL_EXIT_NOTIFY_20261112.md` sha256=a9501a2418646c52198d576dcdb7a8156f04322cbb6606beb58a0b0ef47c8f83。
+
+## 2026-11-15
+- §5.4 追加「每日课题汇总」条：飞书卡片（标题含日期、今日一眼看 3 条、需他处理的数量、打开完整文档），完整版用 HTML/PDF，不发 md；拍板只在 Grok 选择卡。版式见 `/workspace/digest/daily/FORMAT.md`。
+
+## 2026-11-16 去重（来源：AI 应用专家周一去重建议；Jarvis 落笔）
+- AGENTS.md §5.4：消除内部冲突，并与浩洋 2026-11-04 23:14 定论对齐。第 1 条去掉「需拍板时带按钮」，补上大方案推飞书私聊、飞书卡片不做选择按钮；第 4 条末句由「飞书按钮或 Grok 选择卡任一边点」改为「拍板选项只在 Grok 选择卡」；第 6 条改为「拍板口径同上，只在 Grok 选择卡」。
+- 同步 skill `haoyang-decision-card` 步骤 4：拍板选项只走 Grok 选择卡，飞书卡片不放选择按钮。
+- `_rules/README.md` §9：连续两条「8.」中后一条改为「9.」。
+- 补记 11-15 §5.4「每日课题汇总」条（此前未入 CHANGELOG）。
