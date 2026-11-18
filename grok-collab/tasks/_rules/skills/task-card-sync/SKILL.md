@@ -3,7 +3,7 @@ name: task-card-sync
 description: 浩洋给了新原话/拍板、或一轮交付有了结论，需要更新 TASK.md、BRIEF、规则层并同步到 GitHub 时用（Jarvis）。
 ---
 # 任务卡更新与同步（草稿 v0，2026-10-30）
-> 规则依据：AGENTS §0、§5.3、§6.1「分层规则文件」、§6.3 C8；`/workspace/tasks/README.md`「三层」；`_rules/README.md` 写权限表。
+> 规则依据：AGENTS §0、§5.3、§6.1「分层规则文件」、§6.3 C8；`_rules/README.md` 写权限表与三层说明；试用补充见 `../../TRIAL_20261118.md`。
 > 占位符：`<编号>` `<时间>`（YYYY-MM-DD HH:MM，Asia/Shanghai）`<谁>`。
 
 ## 谁做
@@ -33,9 +33,9 @@ description: 浩洋给了新原话/拍板、或一轮交付有了结论，需要
 - 通过：`git log -1` 可见。
 
 ### 5. 同步 GitHub
-- 动作：`bash /workspace/tasks/_sync_github.sh`（整个 `/workspace/tasks` 镜像到私有仓库 `grok/collab` 分支 `grok-collab/tasks/`；只收文本，>1MB 或二进制只登记在 `LARGE_FILES.md`；自动做密钥扫描）。脚本不认子目录参数，会把当时所有文件一起推。
-- 通过：输出「已推送到 origin/grok/collab：<commit>」；用 `git -C /workspace/gh/AI-native-workflow ls-tree -r --name-only origin/grok/collab grok-collab/tasks/<路径>` 核到文件。
-- 失败：「无法快进」→ 停，人工处理，**不要 force**；密钥扫描阻断 → 先清掉源文件里的密钥。
+- 动作：先看仓库 `grok-collab/SYNC_BOUNDARY.md`。box 上的 `_rules` 还旧于 GitHub 时不要同步。确认可以同步后，再 `bash /workspace/tasks/_sync_github.sh`（整个 `/workspace/tasks` 镜像到私有仓库 `grok/collab` 分支 `grok-collab/tasks/`；只收文本，>1MB 或二进制只登记在 `LARGE_FILES.md`；自动做密钥扫描）。脚本不认子目录参数，会先删掉仓库里的 `grok-collab/tasks/` 再整份复制。
+- 通过：输出「已推送到 origin/grok/collab：<commit>」；用 `git -C /workspace/gh/AI-native-workflow ls-tree -r --name-only origin/grok/collab grok-collab/tasks/<路径>` 核到文件。runner / `inputs/` 里的规则快照不要拷回 `_rules/`。
+- 失败：「无法快进」→ 停，人工处理，**不要 force**；密钥扫描阻断 → 先清掉源文件里的密钥。GitHub 上的规则比 box 新时同步会把新规则盖回旧文，也算失败，先停。
 
 ### 6. 看板
 - 飞书总看板只放卡链接 + 一句结论（§5.3）；派活一对一发卡链接 + 本次改动（§5.1）。
