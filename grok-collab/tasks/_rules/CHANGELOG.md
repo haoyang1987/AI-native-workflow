@@ -100,3 +100,17 @@
 - 同步 skill `haoyang-decision-card` 步骤 4：拍板选项只走 Grok 选择卡，飞书卡片不放选择按钮。
 - `_rules/README.md` §9：连续两条「8.」中后一条改为「9.」。
 - 补记 11-15 §5.4「每日课题汇总」条（此前未入 CHANGELOG）。
+
+## 2026-11-18 试用落笔与入口清理（本仓库整理；Jarvis 审规则内容）
+浩洋原话（北京时间，本轮授权写入 GitHub 并清理已被迭代的历史文件，不授权重写 Git 历史，也不授权改在做任务或外部动作）：「按照这个方式试用一段时间看看」。随后确认业务和项目背景分层写在 MD 里。模型一句的时间戳以本地现行 AGENTS 为准：2026-11-18 11:01。
+
+- AGENTS §6.1 第 3 条：Codex 改为 6.2 astra / 6.2 sol。10-30 旧句移入 `archive/SUPERSEDED.md` S3。ultra / max 的分法、priority 只用 default，不改。
+- 新增 `TRIAL_20261118.md`：试用范围、协作、三层资料、状态记录约定、审核边界、通知负担、消耗。不另写一套档位，不改 §6.1 / §6.2 已有数字。
+- §6.1 BRIEF 栏目补一句：下一项新任务的「硬门与验收」分列合格标准、必须检查、可选改进、谁能决定。不改已有 BRIEF。
+- §5.4：日报版式指向 box 路径，并记下本仓库副本 `grok-collab/digest/daily/FORMAT.md`。说法不在 AGENTS 再抄一遍。
+- README §9.3、§9.4 改为指向 §6.1 第 3 条和 §6.2，删掉并列的旧档位和另一套满载说法。§1 去掉不存在的 `refs/` 入口。§8 写明整目录覆盖。
+- `skills/codex-dispatch` 选档表与 §6.1 第 3 条对齐，并写明冲突时以 AGENTS 为准、脚本能做的不叫模型。
+- `skills/layout-first` 不再自列型号，改指向 §6.1 第 3 条。
+- `skills/task-card-sync` 步骤 5：box 旧于 GitHub 时不要同步。
+- `tasks/_handoff_chatgpt_20261023.md` 移到 `archive/handoff_chatgpt_20261023.md`，标明不执行。
+- 本轮没有改任务卡状态，没有新的业务批准记录，没有改例程、场景参数或冻结数值。

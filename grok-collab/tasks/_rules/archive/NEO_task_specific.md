@@ -4,7 +4,7 @@
 > 红框图引用路径不变：`/workspace/tasks/_rules/refs/NEO_v18l_station_redbox_20261021.png`。
 
 ## NEO loopunload（v18l → v19a，v07A r3 已定稿）
-> 任务编号：原文无（`_handoff_chatgpt_20261023.md` 记「无独立 TASK」）。产物目录 `/workspace/neo/next_loopunload/`、`/workspace/neo/b10/v19a/`。【待 Jarvis 补编号与任务卡】
+> 任务编号：原文无（`archive/handoff_chatgpt_20261023.md` 记「无独立 TASK」；该接手说明不执行）。产物目录 `/workspace/neo/next_loopunload/`、`/workspace/neo/b10/v19a/`。【待 Jarvis 补编号与任务卡】
 
 ### NEO loopunload（v18l 后）浩洋反馈
 - 2026-10-21 10:49｜浩洋原话（附红框图 `/workspace/tasks/_rules/refs/NEO_v18l_station_redbox_20261021.png`）：「首先候选站台应该是放在红框这个位置固定不变的，然后火车依次停靠到站台上，第二排队的车厢轨道应该在候选站台前有一个合并的节点，从5条道合并到1条道，然后接到已经激活的候选站台上，之后随着新的候选站台的激活，会把铁轨再接到新的候选站台上，另外，升级站台所需金币的气泡放在建筑上方，并且在建筑建造完成后，有一个金币跳出向右上飞的动效，之后在金币数量足够升级要求时，出现一个手指点击的动作点气泡，然后有金币从右上角飞到气泡上的动效，你们评估下这些美术效果是在blender灰模阶段就做进去还是等进sea dance的时候再加」
