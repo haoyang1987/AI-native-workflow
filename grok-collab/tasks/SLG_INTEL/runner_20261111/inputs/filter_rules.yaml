@@ -1,0 +1,21 @@
+version: 0.1            # 每次改动 +0.1，日报尾部写版本与 SHA
+anchor: "用 AI 赋能海外买量 SLG 发行与团队"
+topics:                 # 命中至少一个才进评分（硬筛）
+  - {key: creative, words: [素材, 钩子, creative, hook, end card]}
+  - {key: playable, words: [试玩, playable, interactive ad]}
+  - {key: ua, words: [买量, UA, CPI, ROAS, 投放, creative testing]}
+  - {key: competitor, words: [版本更新, 新赛季, 榜单, 新品测试]}
+  - {key: agent_ops, words: [agent, skill, workflow, 自动化]}
+score:                  # 每维 0-2，满分 10（沿用 digest 试点 §4.3 五维）
+  dims: [D1_素材试玩下一步, D2_新机制新形态, D3_竞品读数, D4_AI工作流可抄, D5_海外UA语境]
+actionable_gate: true   # 写不出一句具体「下一步」就直接降到 C
+heat: {min_for_A: null, never_alone_S: true}   # 热度门槛，只作参考
+grades: {S: ">=8 且 D1或D4=2", A: "6-7", B: "4-5", C: "<4 不进正文"}
+topn: {total: 12, competitor: 5, creator_play: 3, tools: 3}
+reject:                 # 拒收规则
+  - 大模型八卦/融资新闻
+  - 国内短视频带货
+  - 非 SLG 品类买量且无可迁移点
+  - AI 写作变现、情绪鸡汤
+  - 无链接且无法标注来源的转述
+cluster: {window_days: 7, same_object_merge: true}

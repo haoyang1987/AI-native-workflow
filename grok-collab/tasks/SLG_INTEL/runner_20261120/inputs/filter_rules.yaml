@@ -1,0 +1,31 @@
+version: 0.2            # 2026-11-13 浩洋：日报改收创意灵感，每天 6–8 条，可参考视频原型多找
+anchor: "每天收集可拿来用的创意灵感，优先带能点开看的视频或试玩原型"
+topics:                 # 命中至少一个才进评分（硬筛）。日报不再用「版本更新/榜单」作硬筛。
+  - {key: creative, words: [素材, 钩子, creative, hook, end card, 爆款, ad, 广告片, 剪辑]}
+  - {key: playable, words: [试玩, playable, interactive ad, 互动广告, playable ad]}
+  - {key: video_proto, words: [原型, prototype, trailer, gameplay, 实玩, 试玩视频, 预告, 玩法, mechanic, 视频原型]}
+  - {key: creator, words: [博主, 频道, YouTube, TikTok, Steam, 上手]}
+  - {key: tools, words: [AI, agent, skill, workflow, 工作流, 工具]}
+score:                  # 每维 0-2，满分 10。改看「有没有启发、能不能拿来做」，不再看「是不是竞品读数」。
+  dims: [D1_有启发, D2_能拿来做, D3_有可看视频或试玩, D4_贴近课题, D5_海外语境]
+  notes:
+    D1: "2=给出新钩子/新形态/新玩法；1=有点意思但常见；0=无新意"
+    D2: "2=能写出一句具体「我们能怎么用」；写不出则整条降 C"
+    D3: "2=有可点击且已核对能打开的视频或试玩链接；1=只有图或商店页；0=纯文字"
+    D4: "对准 K1 / K2 / NEO / 孵化 之一（可并列）"
+    D5: "海外 UA 或海外渠道语境"
+actionable_gate: true   # 写不出一句具体「我们能怎么用」就直接降到 C，不进正文
+heat: {min_for_A: null, never_alone_S: true}
+grades: {S: ">=8 且 D2=2 且 D3=2", A: "6-7", B: "4-5", C: "<4 不进正文"}
+topn: {total: 8, min: 6, video_proto: 3}
+# 正文目标 6–8 条；其中至少 3 条必须是「可参考视频原型」（有可看的视频或试玩链接，D3=2）。
+# 不够 6 条也照发已有的，并在开头写明缺口；禁止再写「今日无重点」。
+reject:
+  - 大模型八卦/融资新闻
+  - 国内短视频带货
+  - 非 SLG/休闲/放置/策略品类且无可迁移点
+  - AI 写作变现、情绪鸡汤
+  - 无链接且无法标注来源的转述
+  - 纯商店版本号或日期变更（改入周一周报）
+  - 没有可看媒介、也写不出「能怎么用」的行业通稿
+cluster: {window_days: 7, same_object_merge: true}

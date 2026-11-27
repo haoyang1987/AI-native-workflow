@@ -1,0 +1,56 @@
+# S4c 抽检 fixed 混淆统计（Fin，非挡门）
+- audit population=6983 sample_size=350 seed=20261105 accuracy=0.6514
+- fixed 条数=122（声明约 122 则以产物为准）
+- 首判一致率=0.6514 → 未抽检约 95% 中可能有约 34.9% 同类误差（粗估，非实测）
+## 改前类别（fixed 中出现次数）
+- natural_science: 26
+- society: 25
+- culture_arts: 22
+- environment: 17
+- business_management: 12
+- law_politics: 8
+- psychology: 8
+- media_communication: 8
+- economy: 6
+- history: 5
+- daily_life: 5
+- technology: 4
+- health_medical: 3
+- agriculture_food: 2
+- education: 2
+## 改后类别（fixed 中出现次数）
+- daily_life: 24
+- society: 21
+- business_management: 15
+- education: 15
+- technology: 13
+- psychology: 11
+- economy: 10
+- natural_science: 9
+- law_politics: 6
+- media_communication: 6
+- health_medical: 6
+- environment: 4
+- culture_arts: 4
+- agriculture_food: 1
+## 前若干对 改前→改后
+- `environment` → `natural_science`: 5
+- `natural_science` → `daily_life`: 4
+- `society` → `daily_life`: 4
+- `business_management` → `daily_life`: 4
+- `culture_arts` → `daily_life`: 3
+- `natural_science` → `technology`: 3
+- `psychology` → `business_management`: 3
+- `culture_arts` → `technology`: 3
+- `culture_arts` → `business_management`: 3
+- `daily_life` → `education`: 3
+- `natural_science` → `society`: 2
+- `law_politics` → `society`: 2
+- `environment` → `daily_life`: 2
+- `economy,natural_science` → `economy`: 2
+- `natural_science` → `psychology`: 2
+- `culture_arts` → `economy`: 2
+- `environment` → `health_medical`: 2
+- `society` → `education`: 2
+- `culture_arts` → `environment`: 2
+- `business_management` → `psychology`: 2

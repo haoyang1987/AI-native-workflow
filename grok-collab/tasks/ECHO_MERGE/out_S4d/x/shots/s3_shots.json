@@ -1,0 +1,102 @@
+{
+  "passed": true,
+  "browser": "Playwright Chromium API（本机 Chrome executable）",
+  "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "fileUrl": "file:///C:/Users/Admin/Documents/Codex/echo_merge/dist/ECHO_MERGE_S3_v0.1.html",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "deviceScaleFactor": 3,
+  "isMobile": true,
+  "screenshots": [
+    {
+      "file": "shots/s3_01_passage.png",
+      "target": ".reading-intro",
+      "checks": [
+        "A Small Habit, a Wider View",
+        "When Mina began",
+        "CC0-1.0"
+      ],
+      "missing": [],
+      "excerpt": "ECHO MERGE · S3 轻量复习工作台 ⚙ 独立入口 · 精读阅读 A Small Habit, a Wider View 3 段 来源 Echo Merge S3 原创英文短文改写 许可 CC0-1.0；个人非商用 When Mina began preparing for an important exam, she wanted a perfect study plan. She soon discovered that a plan was useful only when it left room for real life. Inst"
+    },
+    {
+      "file": "shots/s3_02_sidebar.png",
+      "target": ".reading-sidebar",
+      "checks": [
+        "重点词",
+        "Instead of + doing",
+        "leave room for real life"
+      ],
+      "missing": [],
+      "excerpt": "ECHO MERGE · S3 轻量复习工作台 ⚙ 独立入口 · 精读阅读 A Small Habit, a Wider View 3 段 来源 Echo Merge S3 原创英文短文改写 许可 CC0-1.0；个人非商用 When Mina began preparing for an important exam, she wanted a perfect study plan. She soon discovered that a plan was useful only when it left room for real life. Inst"
+    },
+    {
+      "file": "shots/s3_03_questions.png",
+      "target": "#reading-questions",
+      "checks": [
+        "文后理解",
+        "What change helped Mina",
+        "回答正确，已记录到精读复习"
+      ],
+      "missing": [],
+      "excerpt": "ECHO MERGE · S3 轻量复习工作台 ⚙ 独立入口 · 精读阅读 A Small Habit, a Wider View 3 段 来源 Echo Merge S3 原创英文短文改写 许可 CC0-1.0；个人非商用 When Mina began preparing for an important exam, she wanted a perfect study plan. She soon discovered that a plan was useful only when it left room for real life. Inst"
+    },
+    {
+      "file": "shots/s3_04_progress.png",
+      "target": ".reading-progress-card",
+      "checks": [
+        "精读进度",
+        "精读卡已建",
+        "打开复习队列"
+      ],
+      "missing": [],
+      "excerpt": "ECHO MERGE · S3 轻量复习工作台 ⚙ 进度 · S3 0 / 78 已学习内容，连续 1 天 1 今日已答 1 累计作答 100% 正确率 精读进度 打开精读 A Small Habit, a Wider View 9/9 张精读卡已建 1 次作答 100% 正确 继续精读 按科目 英语 0/38 38 到期 数学 0/20 20 到期 逻辑 0/20 20 到期 按册 考研册 0/11 MBA 册 0/6 复习入口 打开复习队列 当前到期 78 项，答过的句子、题卡和精读理解题会沿用 FSRS 间隔。 ⌂ 今天 ✓ 练习 文 词库 阅 精"
+    }
+  ],
+  "evidence": {
+    "passage": {
+      "title": "A Small Habit, a Wider View",
+      "paragraphs": 3,
+      "source": "来源Echo Merge S3 原创英文短文改写许可CC0-1.0；个人非商用",
+      "speakButtons": 12,
+      "speechSynthesis": true,
+      "speechCalls": 1
+    },
+    "sidebar": {
+      "panels": [
+        {
+          "title": "重点词 4",
+          "open": true
+        },
+        {
+          "title": "语法 2",
+          "open": true
+        },
+        {
+          "title": "可套用句式 3",
+          "open": true
+        }
+      ],
+      "words": 7,
+      "grammar": 2,
+      "phrases": 3
+    },
+    "questions": {
+      "questionCount": 2,
+      "optionCount": 8,
+      "feedback": true,
+      "fsrsQuestionKey": "reading:reading-small-habit-wider-view:question:q-main-change",
+      "logCount": 1
+    },
+    "progress": {
+      "hasReadingProgress": true,
+      "hasContinueLink": true,
+      "storedLabel": "9/9 张精读卡已建",
+      "hasReviewEntry": true
+    }
+  },
+  "delta": "shots/s3_delta.json",
+  "capturedAt": "2026-11-03T22:32:59.160Z"
+}

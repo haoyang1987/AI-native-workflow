@@ -1,0 +1,308 @@
+{
+  "stage": "S6a_r3b_fin",
+  "verdict": "FAIL",
+  "machine_time": "2026-11-11T20:34:00+08:00",
+  "checks": [
+    {
+      "name": "png_sizes",
+      "result": "PASS",
+      "evidence": "/workspace/tasks/ECHO_MERGE/out_S6a_r3b/fin_gate/evidence/png_sizes.json",
+      "values": {
+        "s6a_r3b_spell_portrait": {
+          "expected": [
+            820,
+            1180
+          ],
+          "actual": [
+            820,
+            1180
+          ]
+        },
+        "s6a_r3b_spell_landscape": {
+          "expected": [
+            1180,
+            820
+          ],
+          "actual": [
+            1180,
+            820
+          ]
+        },
+        "s6a_r3b_dictation_portrait": {
+          "expected": [
+            820,
+            1180
+          ],
+          "actual": [
+            820,
+            1180
+          ]
+        },
+        "s6a_r3b_dictation_landscape": {
+          "expected": [
+            1180,
+            820
+          ],
+          "actual": [
+            1180,
+            820
+          ]
+        }
+      },
+      "detail": "all 4 PNGs match viewport (portrait 820x1180, landscape 1180x820)"
+    },
+    {
+      "name": "png_rerender_diff",
+      "result": "FAIL",
+      "evidence": "/workspace/tasks/ECHO_MERGE/out_S6a_r3b/fin_gate/evidence/png_diffs.json",
+      "values": {
+        "s6a_r3b_spell_portrait": {
+          "diff_ratio": 0.006586399338569657,
+          "threshold": 0.003,
+          "rerender": "/workspace/tasks/ECHO_MERGE/out_S6a_r3b/fin_gate/evidence/rerender/s6a_r3b_spell_portrait.png",
+          "error": null
+        },
+        "s6a_r3b_spell_landscape": {
+          "diff_ratio": 0.006090326581231914,
+          "threshold": 0.003,
+          "rerender": "/workspace/tasks/ECHO_MERGE/out_S6a_r3b/fin_gate/evidence/rerender/s6a_r3b_spell_landscape.png",
+          "error": null
+        },
+        "s6a_r3b_dictation_portrait": {
+          "diff_ratio": 0.005272840016535759,
+          "threshold": 0.003,
+          "rerender": "/workspace/tasks/ECHO_MERGE/out_S6a_r3b/fin_gate/evidence/rerender/s6a_r3b_dictation_portrait.png",
+          "error": null
+        },
+        "s6a_r3b_dictation_landscape": {
+          "diff_ratio": 0.004822240595287309,
+          "threshold": 0.003,
+          "rerender": "/workspace/tasks/ECHO_MERGE/out_S6a_r3b/fin_gate/evidence/rerender/s6a_r3b_dictation_landscape.png",
+          "error": null
+        }
+      },
+      "detail": "png_diff_over_threshold:s6a_r3b_spell_portrait=0.00659,s6a_r3b_spell_landscape=0.00609,s6a_r3b_dictation_portrait=0.00527,s6a_r3b_dictation_landscape=0.00482",
+      "threshold": 0.003
+    },
+    {
+      "name": "visible_text_count",
+      "result": "PASS",
+      "evidence": "/workspace/tasks/ECHO_MERGE/out_S6a_r3b/fin_gate/evidence/text_counts.json",
+      "values": {
+        "s6a_r3b_spell_portrait": {
+          "visible_text_count": 15,
+          "above_keyboard_text_count": 13,
+          "cap_r2": 41,
+          "ok": true
+        },
+        "s6a_r3b_spell_landscape": {
+          "visible_text_count": 15,
+          "above_keyboard_text_count": 13,
+          "cap_r2": 41,
+          "ok": true
+        },
+        "s6a_r3b_dictation_portrait": {
+          "visible_text_count": 12,
+          "above_keyboard_text_count": 10,
+          "cap_r2": 36,
+          "ok": true
+        },
+        "s6a_r3b_dictation_landscape": {
+          "visible_text_count": 12,
+          "above_keyboard_text_count": 10,
+          "cap_r2": 36,
+          "ok": true
+        }
+      },
+      "detail": "spell=15,15 <=41; dictation=12,12 <=36",
+      "caps": {
+        "spell": 41,
+        "dictation": 36
+      }
+    },
+    {
+      "name": "layout_spec_consistency",
+      "result": "FAIL",
+      "evidence": "/workspace/tasks/ECHO_MERGE/out_S6a_r3b/fin_gate/evidence/layout_spec_consistency.json",
+      "values": {
+        "skip_gaps_px": {
+          "s6a_r3b_spell_portrait": 52,
+          "s6a_r3b_spell_landscape": 26,
+          "s6a_r3b_dictation_portrait": 52,
+          "s6a_r3b_dictation_landscape": 26
+        },
+        "skip_sizes_px": {
+          "s6a_r3b_spell_portrait": [
+            120,
+            48
+          ],
+          "s6a_r3b_spell_landscape": [
+            120,
+            44
+          ],
+          "s6a_r3b_dictation_portrait": [
+            120,
+            48
+          ],
+          "s6a_r3b_dictation_landscape": [
+            120,
+            44
+          ]
+        },
+        "return_key_text": {
+          "s6a_r3b_spell_portrait": "提交 ↵",
+          "s6a_r3b_spell_landscape": "提交 ↵",
+          "s6a_r3b_dictation_portrait": "提交 ↵",
+          "s6a_r3b_dictation_landscape": "提交 ↵"
+        },
+        "enterkeyhint": {
+          "s6a_r3b_spell_portrait": [
+            "done",
+            "done"
+          ],
+          "s6a_r3b_spell_landscape": [
+            "done",
+            "done"
+          ],
+          "s6a_r3b_dictation_portrait": [
+            "done",
+            "done"
+          ],
+          "s6a_r3b_dictation_landscape": [
+            "done",
+            "done"
+          ]
+        },
+        "answer_leaked": false,
+        "spec_cmp_why": {
+          "s6a_r3b_spell_portrait": [
+            "s6a_r3b_spell_portrait:spec_text_mismatch[← 上一词]"
+          ],
+          "s6a_r3b_spell_landscape": [
+            "s6a_r3b_spell_landscape:spec_text_mismatch[← 上一词]"
+          ],
+          "s6a_r3b_dictation_portrait": [
+            "s6a_r3b_dictation_portrait:spec_text_mismatch[← 上一词]"
+          ],
+          "s6a_r3b_dictation_landscape": [
+            "s6a_r3b_dictation_landscape:spec_text_mismatch[← 上一词]"
+          ]
+        },
+        "why": [
+          "s6a_r3b_spell_portrait:spec_text_mismatch[← 上一词]",
+          "s6a_r3b_spell_landscape:spec_text_mismatch[← 上一词]",
+          "s6a_r3b_dictation_portrait:spec_text_mismatch[← 上一词]",
+          "s6a_r3b_dictation_landscape:spec_text_mismatch[← 上一词]"
+        ]
+      },
+      "detail": "issues=s6a_r3b_spell_portrait:spec_text_mismatch[← 上一词] | s6a_r3b_spell_landscape:spec_text_mismatch[← 上一词] | s6a_r3b_dictation_portrait:spec_text_mismatch[← 上一词] | s6a_r3b_dictation_landscape:spec_text_mismatch[← 上一词]"
+    },
+    {
+      "name": "external_links",
+      "result": "PASS",
+      "evidence": "/workspace/tasks/ECHO_MERGE/out_S6a_r3b/fin_gate/evidence/external_links.json",
+      "values": {
+        "total_pattern_hits": 0,
+        "total_http_urls": 0,
+        "files": {
+          "src/s6a_r3b_spell_portrait.html": {
+            "pattern_hits": [],
+            "http_urls": [],
+            "pattern_hit_count": 0,
+            "url_count": 0
+          },
+          "src/s6a_r3b_spell_landscape.html": {
+            "pattern_hits": [],
+            "http_urls": [],
+            "pattern_hit_count": 0,
+            "url_count": 0
+          },
+          "src/s6a_r3b_dictation_portrait.html": {
+            "pattern_hits": [],
+            "http_urls": [],
+            "pattern_hit_count": 0,
+            "url_count": 0
+          },
+          "src/s6a_r3b_dictation_landscape.html": {
+            "pattern_hits": [],
+            "http_urls": [],
+            "pattern_hit_count": 0,
+            "url_count": 0
+          },
+          "LAYOUT_S6a_r3b.html": {
+            "pattern_hits": [],
+            "http_urls": [],
+            "pattern_hit_count": 0,
+            "url_count": 0
+          }
+        }
+      },
+      "detail": "5 HTML files, pattern_hits=0, http(s) urls=0"
+    }
+  ],
+  "artifacts_sha256": {
+    "shots/s6a_r3b_spell_portrait.png": "6b58c8882755a2801db5844f46355f3851131c57ae5de790fe1b0a3d6eaaea93",
+    "shots/s6a_r3b_spell_landscape.png": "dbea5adf1e2f5f2fead3542028a19c122b0f64e1b26a4b0d38f5199bc414dc4b",
+    "shots/s6a_r3b_dictation_portrait.png": "1e9c19c699a33e4969b75e6340217c7c120dc44aa6f45374944c906e8b421028",
+    "shots/s6a_r3b_dictation_landscape.png": "3657ae3e0878b4539ce5a5d3a9fff0ea407558a6d3604d0154a77c8ea9d15735",
+    "src/s6a_r3b_spell_portrait.html": "76bb78571e8deb2ef577031627d0ace3ef20e983ac0ce386a25af18c8db40dc7",
+    "src/s6a_r3b_spell_landscape.html": "479811867c309f8e13a146d9ce81994e5e9ec66d345128687d5a32295b325797",
+    "src/s6a_r3b_dictation_portrait.html": "c5cb8ba570b0604ec8eec2c7aea42dce574e10d6f85a83d7232b9ef3af6db21a",
+    "src/s6a_r3b_dictation_landscape.html": "306879d5fd797bb91f5358bf659e79a52cd711a843903a17cad00780e15c9e73",
+    "LAYOUT_S6a_r3b.html": "191288ae687864551e42e2f314f4edae2b6128a3d85b9b57fdbb5cc6d9756ee3",
+    "layout_spec_S6a_r3b.json": "984b5511bf96eae47b123d070d9cb222164f4281b8c4033912814d092b518b22",
+    "STATUS_ECHO_MERGE_S6a_r3b.md": "e5ab00e24180f37d811aa92e0b5da9cd83825005b4c7c05b1519b6530085d653"
+  },
+  "source_zip_sha256": "21b93b5b7b4e6cc6d88507326b8789a0817291a06e01ce7128b23c4a81a20945",
+  "source_zip_path": "/workspace/tasks/ECHO_MERGE/out_S6a_r3b/box_sync_echo_S6a_r3b.zip",
+  "zip_member_mismatch_vs_extracted": [],
+  "check_script": {
+    "path": "/workspace/tasks/ECHO_MERGE/out_S6a_r3b/fin_gate/fin_gate_s6a_r3b.py",
+    "sha256": "86b8b5010c462191333274038b1b877fbc36920fd7300e3b1db9f85be99d7f21"
+  },
+  "imported_gate": {
+    "path": "/workspace/tasks/ECHO_MERGE/out_S6a_r3b/runner/gate_s6a_r3b.py",
+    "sha256": "3a43a65305f79100ab48856d06ff3fcc30bd11906ecb18e3233e15dc635a90fd"
+  },
+  "environment": {
+    "chrome_path": "/home/box/.cache/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux64/chrome-headless-shell",
+    "chrome_version": "Google Chrome for Testing 156.0.8078.4",
+    "chrome_stock_path": "/usr/bin/google-chrome",
+    "chrome_stock_note": "google-chrome 156 hung on --dump-dom (zygote); used playwright chromium_headless_shell-1248 instead",
+    "renderer_flags": [
+      "--no-sandbox",
+      "--disable-gpu",
+      "--disable-dev-shm-usage",
+      "--hide-scrollbars",
+      "--force-device-scale-factor=1",
+      "--disable-extensions",
+      "--no-first-run",
+      "--mute-audio"
+    ],
+    "python": "3.13.5",
+    "font_Georgia": false,
+    "font_Microsoft_YaHei": false,
+    "font_Arial": false,
+    "locale": "C.UTF-8",
+    "gate_src": "/workspace/tasks/ECHO_MERGE/out_S6a_r3b/runner/gate_s6a_r3b.py",
+    "gate_src_sha256": "3a43a65305f79100ab48856d06ff3fcc30bd11906ecb18e3233e15dc635a90fd",
+    "png_diff_threshold": 0.003,
+    "text_count_caps": {
+      "s6a_r3b_spell_portrait": 41,
+      "s6a_r3b_spell_landscape": 41,
+      "s6a_r3b_dictation_portrait": 36,
+      "s6a_r3b_dictation_landscape": 36
+    },
+    "spec_coord_tol_px": 1.01
+  },
+  "product_dir": "/workspace/tasks/ECHO_MERGE/out_S6a_r3b/out_S6a_r3b",
+  "notes": [
+    "STATUS 自写「结论：PASS」不计入本 Fin verdict。",
+    "像素差阈值 0.003 沿用 gate_s6a_r3b.py full()（d>0.003 为失败）；未放宽。",
+    "可见文字上限沿用 gate R2：拼写 41 / 默写 36（STATUS 所记 15/12 为当时实测条数，不是上限）。",
+    "未改动任何原产物；重渲 PNG / 实测 JSON 仅写在 fin_gate/evidence/。",
+    "公司 PC 原 runner EXIT 为 FAIL（缺 Codex flag）；本 Fin 不把该 flag 列入 5 项门。",
+    "渲染器：Playwright chromium_headless_shell-1248。box 自带 Google Chrome 156 对 --dump-dom/--screenshot 会在 zygote 挂起，无法取证。",
+    "box 未安装 Georgia / Microsoft YaHei（源页指定字体）。官方阈值未放宽：像素差仍按 0.003，spec 文字盒仍按 ±1.01px。"
+  ]
+}

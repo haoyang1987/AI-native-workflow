@@ -1,0 +1,37 @@
+{
+  "session": "01a1e336-31dd-75d0-8d4d-93a63d65a9ee",
+  "stage": "G1_FLAIL_r6",
+  "result": "FAIL",
+  "reviewed_at": "2026-11-16T15:56:38.222539+08:00",
+  "diagnostic_stills_rendered": [
+    "qa/review_F001.png",
+    "qa/review_F031.png",
+    "qa/review_F049.png",
+    "qa/review_F106.png",
+    "qa/review_F151.png",
+    "qa/review_F270.png"
+  ],
+  "diagnostic_stills_visually_inspected": [
+    "qa/review_F031.png",
+    "qa/review_F106.png",
+    "qa/review_F270.png"
+  ],
+  "full_film_review_completed": false,
+  "wall_impact_gate": false,
+  "collision_hits": 23,
+  "collision_gate": false,
+  "hand_bone_attachment_readback_completed": true,
+  "continuous_chain_and_recognizable_ball_observed_in_diagnostic_stills": true,
+  "ball_trajectory_and_full_chain_visual_acceptance_completed": false,
+  "furniture_landing_acceptance_completed": false,
+  "camera_evidence": "qa/camera_vs_ref.json",
+  "texture_node_count": 0,
+  "persistent_disk_cache_verification_completed": true,
+  "saved_work_reopen_verified": true,
+  "failure_reasons": [
+    "F106 / 3.5 s actual authorized-wall surface gap is 0.252732675 m; the inherited wall breaks before ball contact.",
+    "Character/static-solid audit has hits=23; zero-intersection gate failed.",
+    "Furniture shard landing and full visual acceptance are incomplete.",
+    "No final film, top acceptance set, side-by-side set or G5 live playback was produced after the hard-gate stop."
+  ]
+}

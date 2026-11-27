@@ -1,0 +1,148 @@
+{
+  "stage": "MODIFY_V04",
+  "status": "HEADER_OK_ENQUEUED",
+  "note": "本阶段只入队并实核HEADER后交回；未等完整改动或对照图，未出包，未录屏，未启T-2，未自建例程，未改已批数值，未写入Mac核验包，未复用或改写VERIFY_MAC的RUNNING.lock。这是入队收据，不是改动完成，核验通过也不等于可交实拖。父端须按HEADER_OK建立唯一90分钟截止。",
+  "machine": "BJQJPC-0853",
+  "machineId": "d812de87-cbd5-4df2-999c-d02ba6616ca1",
+  "workdir": "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v04_scale",
+  "did_not_overwrite": [
+    "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v03_T3_r2",
+    "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v03_T3",
+    "/Users/zhaohaoyang/Documents/Codex/2026-11-26/web_game_ai_reskin_006_demo_v03/app/",
+    "/workspace/tasks/WEB_GAME_AI_RESKIN/RUNNING.lock"
+  ],
+  "session_id": "01a21738-2150-7820-a0f6-b8f0ae06db6e",
+  "new_session_not_resume": true,
+  "not_resume_of": [
+    "01a21712",
+    "01a2132e",
+    "01a21690",
+    "01a21183"
+  ],
+  "official_exe": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1120.6357.0_x64__2p2nqsd0c76g0\\app\\resources\\codex.exe",
+  "official_exe_note": "参考路径仍存在且可执行，含 sandbox-service。Appx：26.1120.6357.0 为 Servicing；另已安装 26.1117.4957.0（codex-cli 0.171.0-alpha.13，亦含 sandbox-service）。本阶段采用与上次成功HEADER相同的 26.1120.6357.0。未使用缺 sandbox-service 的便携/App exe，未用 AppData Local bin。",
+  "official_version": "codex-cli 0.171.0-alpha.13.2",
+  "cli_version_header": "0.171.0-alpha.13.2",
+  "launch_flags": {
+    "ignore_user_config": true,
+    "skip_git_repo_check": true,
+    "sandbox_cli": "workspace-write",
+    "windows_sandbox": "elevated",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra",
+    "service_tier": "default",
+    "priority_forbidden": true,
+    "priority_flag_present": false,
+    "network_access_override": false,
+    "danger_full_access": false,
+    "bypass_approvals": false,
+    "project_doc_max_bytes": 0
+  },
+  "launch_command": [
+    "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1120.6357.0_x64__2p2nqsd0c76g0\\app\\resources\\codex.exe",
+    "exec",
+    "--ignore-user-config",
+    "--skip-git-repo-check",
+    "-s",
+    "workspace-write",
+    "-m",
+    "gpt-6.2-astra",
+    "-c",
+    "model_reasoning_effort=\"ultra\"",
+    "-c",
+    "service_tier=\"default\"",
+    "-c",
+    "windows.sandbox=\"elevated\"",
+    "-c",
+    "project_doc_max_bytes=0",
+    "-C",
+    "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v04_scale",
+    "--json",
+    "--color",
+    "never",
+    "-o",
+    "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v04_scale\\runner\\last_message_modify_v04.md",
+    "-"
+  ],
+  "runner_pid": 51804,
+  "codex_pid": 19832,
+  "runner_alive_at_receipt": true,
+  "codex_alive_at_receipt": true,
+  "header_ok_time": "2026-11-26T17:38:07+08:00",
+  "deadline_time": "2026-11-26T19:08:07+08:00",
+  "timezone": "Asia/Shanghai",
+  "deadline_rule": "unique 90 minutes from HEADER_OK; do not invent; parent creates the only fallback routine; this agent did not create a routine",
+  "verified": {
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra",
+    "service_tier": "default",
+    "service_tier_rollout": "default",
+    "sandbox_type": "workspace-write",
+    "network_access": false,
+    "permission_profile_type": "managed",
+    "workdir_write": true,
+    "approval_policy": "never",
+    "header_sha256": "cba06d2604941e122aa80feeaa8008a95f1047dca10af1a6b480937321446d11",
+    "err_log_bytes_at_short_check": 0,
+    "header_block_file_present": false,
+    "real_policy_rejection_at_short_check": false
+  },
+  "shas_before_modify": {
+    "BRIEF_pre_deadline": "b0df5b30e3776ecf2f580dff503bccf0a0fd61350afeba9ca60f4fff406cdb24",
+    "BRIEF_after_deadline_append": "7d8f43f55832a53a0881d9c2c852b0d07c3524844dc264f053aace2c1df11c2c",
+    "APPROVAL.json": "c02eaa5e30f12f7e01aafccda3fa068e0e7a0320831e17441bbbdf273045c191",
+    "PROMPT.md": "4b1d7a7b65a85a203b5b102314027ac105c5871145504a5d8c4fc3a808527089",
+    "inputs/CONFIG_APPROVED_SNAPSHOT.json": "90f61c67fe504c87a9a97a12175599a48a90c1f75df4ec43c38de57ec270862e",
+    "inputs/PROPORTION_REPORT.md": "8e1661b7934c1ee307b9502d5071e4a371c1c43b2f7ba920450faa24e6b82877",
+    "inputs/MEASUREMENTS.json": "28dcc98fb125f1b4fab8737e58dfeaa5beeeffb3010162f1a9537e5a6587048d",
+    "WEB_GAME_AI_RESKIN_006_v0.3_app.zip": "d848109d5b2b28067ea2520df80f72c63ac13071991c24f7e93381405f38b899",
+    "app/config.json_before_modify": "82b5c6442a70a293a0fcddb06b057b99671802dfb9bf43f2ea4fd404e9c5d4ed"
+  },
+  "brief_append_only": {
+    "pre_sha256": "b0df5b30e3776ecf2f580dff503bccf0a0fd61350afeba9ca60f4fff406cdb24",
+    "post_sha256": "7d8f43f55832a53a0881d9c2c852b0d07c3524844dc264f053aace2c1df11c2c",
+    "appended_line": "运行截止：2026-11-26T19:08:07+08:00（北京时间，HEADER_OK+90分钟）。",
+    "other_body_unchanged": true,
+    "newline_note": "公司PC runner 在 Windows 文本模式下把追加行写成 CRLF，故 post SHA 与纯 LF 追加不同；正文未改。"
+  },
+  "new_runner": {
+    "run_modify_v04_py": "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v04_scale\\runner\\run_modify_v04.py",
+    "run_modify_v04_sha256": "35991968411670922473447ecb6fdfc54a4201b2966ba229cc54aefd0f839674",
+    "start_modify_v04_ps1": "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v04_scale\\runner\\start_modify_v04.ps1",
+    "start_modify_v04_sha256": "33ab0037a1d612ba91dda1445afd1124e3c92275043cb67a11bcf75fb5a22e12",
+    "old_runners_not_modified": true
+  },
+  "lock": {
+    "box_RUNNING_V04.lock": "/workspace/tasks/WEB_GAME_AI_RESKIN/RUNNING_V04.lock",
+    "pc_RUNNING.lock": "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v04_scale\\RUNNING.lock",
+    "pc_RUNNING_V04.lock": "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v04_scale\\RUNNING_V04.lock",
+    "present": true,
+    "stage": "MODIFY_V04",
+    "hop": 1,
+    "pid": 51804,
+    "codex_pid": 19832,
+    "session": "01a21738-2150-7820-a0f6-b8f0ae06db6e",
+    "box_WEB_GAME_AI_RESKIN_RUNNING_lock_untouched": true,
+    "box_RUNNING_lock_sha256": "0684645828122821bb268000a0b1a8d33d7c2d23a33fe6217dcebfd8101505a6",
+    "mac_verify_session_not_interrupted": "01a21712-3dba-7711-8144-63918b931be0"
+  },
+  "rollout_path": "C:\\Users\\Administrator\\.codex\\sessions\\2026\\11\\26\\rollout-2026-11-26T17-38-05-01a21738-2150-7820-a0f6-b8f0ae06db6e.jsonl",
+  "session_started_at_shanghai": "2026-11-26T17:38:05.551000+08:00",
+  "authorization": {
+    "jarvis_session": "5e70bd5f-a81f-454e-ae5d-468c4aafcecc",
+    "question_card_position": 6965,
+    "user_answer": "加回高参照，墙和仓棚也加高",
+    "prior_feedback_position": 6934,
+    "parent_readtranscript_verified": true
+  },
+  "box_receipts": {
+    "HEADER_MODIFY_V04.json": {
+      "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v04/execution_modify/HEADER_MODIFY_V04.json",
+      "sha256": "cba06d2604941e122aa80feeaa8008a95f1047dca10af1a6b480937321446d11"
+    },
+    "STATUS_MODIFY_V04_START.md": {
+      "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v04/execution_modify/STATUS_MODIFY_V04_START.md",
+      "sha256": "0477ec859225db680f3b426cd8be11e87665c3c968ed67b01ff54ca30ed53c05"
+    }
+  }
+}

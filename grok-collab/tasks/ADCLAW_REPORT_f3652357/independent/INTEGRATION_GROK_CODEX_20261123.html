@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>补研对照整合｜Codex V4 与 Grok 独立稿｜2026-11-23</title>
+<style>
+/* Local-only editorial reports. Subset of the V4 stylesheet for comparison pages. */
+:root {
+  --ink: #172d32; --muted: #4d6269; --line: #d5dfe2; --sheet: #fff;
+  --soft: #f0f5f5; --accent: #006f70; --accent-soft: #e2f1ec;
+  --cover: #17373c; --cover-ink: #f8fbf5; --cover-muted: #d5e5e0;
+  --data-accent: #8ed2b7; --story-accent: #f1b58a; --unknown: #b4c2cb;
+  --inset: clamp(1.12rem, 5vw, 4.4rem);
+  font-family: "Instrument Sans", "PingFang SC", -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+  font-size: 100%; color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 4.2rem; }
+body { margin: 0; background: #edf1f1; color: var(--ink); font-size: 1.02rem; line-height: 1.74; }
+main { max-width: 1240px; margin-inline: auto; background: var(--sheet); }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .19em; overflow-wrap: anywhere; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid #b97726; outline-offset: 3px; }
+header { background: var(--cover); color: var(--cover-ink); padding: 1.25rem var(--inset) 2.2rem; }
+.mast { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-bottom: .8rem; border-bottom: 1px solid #ffffff42; }
+.mast .k { font-size: .92rem; font-weight: 650; letter-spacing: .06em; }
+.mast time { font-size: .87rem; color: var(--cover-muted); font-variant-numeric: tabular-nums; }
+.cover { display: grid; grid-template-columns: minmax(0,1.55fr) minmax(260px,0.9fr); align-items: start; gap: clamp(1.5rem,4vw,3.2rem); padding-top: 1.7rem; }
+h1,h2,h3,h4,p,figure,ul,ol { margin: 0; }
+h1 { max-width: 18em; font: 710 clamp(2.05rem,3.8vw,3.35rem)/1.22 "Songti SC","STSong","Noto Serif CJK SC",serif; letter-spacing: -.026em; text-wrap: balance; }
+.cover > div > p { margin-top: .8rem; color: var(--cover-muted); line-height: 1.68; font-size: 1.04rem; }
+.cover-aside { padding-left: 1.25rem; border-left: 1px solid #ffffff38; color: var(--cover-ink); }
+.cover-aside h2 { font-size: .97rem; font-weight: 650; margin-bottom: .65rem; }
+.cover-aside dl { display: grid; grid-template-columns: auto 1fr; gap: .2rem .75rem; margin: 0; font-size: .92rem; }
+.cover-aside dt { color: var(--cover-muted); }
+.cover-aside dd { margin: 0; font-variant-numeric: tabular-nums; }
+section { padding: 2.15rem var(--inset) 0; }
+section:last-of-type { padding-bottom: 3rem; }
+h2 { font: 700 1.45rem/1.3 "Songti SC","STSong","Noto Serif CJK SC",serif; letter-spacing: -.02em; margin-bottom: .85rem; }
+h3 { font-size: 1.05rem; font-weight: 680; margin: 1.25rem 0 .45rem; }
+.lede, section p { max-width: 46rem; }
+section p + p, section .lede + p { margin-top: .7rem; }
+.kind { display: inline-block; font-size: .78rem; font-weight: 680; letter-spacing: .04em; padding: .08rem .45rem; border-radius: 999px; background: var(--soft); color: var(--muted); margin-right: .35rem; }
+.kind.fact { background: var(--accent-soft); color: #145a55; }
+.kind.infer { background: #f8ece3; color: #7a4a2a; }
+.kind.gap { background: #eee7ea; color: #5c3d4d; }
+.kind.choice { background: #e8eef8; color: #2c4a7a; }
+.snap { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .85rem; margin: 1.1rem 0 1.4rem; }
+.snap article { background: var(--soft); border: 1px solid var(--line); padding: 1rem 1.05rem 1.1rem; }
+.snap h3 { margin: 0 0 .4rem; font-size: .95rem; }
+.snap p { font-size: .92rem; color: var(--muted); }
+.tablebox { overflow-x: auto; margin: 1rem 0 1.4rem; border: 1px solid var(--line); }
+table { width: 100%; border-collapse: collapse; font-size: .93rem; }
+th, td { padding: .65rem .75rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+th { background: var(--soft); font-weight: 650; }
+tr:last-child th, tr:last-child td { border-bottom: 0; }
+.sha, code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .84em; overflow-wrap: anywhere; }
+footer { margin-top: 2rem; padding: 1.2rem var(--inset) 2.2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+.note { max-width: 46rem; color: var(--muted); font-size: .95rem; }
+ul.plain { max-width: 48rem; padding-left: 1.15rem; }
+ul.plain li + li { margin-top: .35rem; }
+@media (max-width: 860px) {
+  .cover, .snap { grid-template-columns: 1fr; }
+  .cover-aside { padding-left: 0; border-left: 0; padding-top: 1rem; border-top: 1px solid #ffffff38; }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="mast">
+    <div class="k">SLG 市场课题 · 本地对照整合</div>
+    <time datetime="2026-11-23">2026-11-23 核收</time>
+  </div>
+  <div class="cover">
+    <div>
+      <h1>两稿对过之后，先补主表和原片对账，不要开制作</h1>
+      <p>Codex 已在截止前交回 V4 本地草案，结论为 PARTIAL。Jarvis 只读核收：线程已结束，EXIT 中 72 项证据路径与 SHA 全部一致，基线 v3 与封存的 Grok 独立稿未被改写。本页区分共识、并非同一分母的对照、仍缺的证据，以及本轮实际选择。未上传、未外发、未启动制作，也不把「未独立 runner 验证」升为正式 PASS。</p>
+    </div>
+    <aside class="cover-aside">
+      <h2>核收摘要</h2>
+      <dl>
+        <dt>交付</dt><dd>PARTIAL · 待独立验收</dd>
+        <dt>交回</dt><dd>2026-11-23 20:20:34</dd>
+        <dt>线程结束</dt><dd>20:21:44 Asia/Shanghai</dd>
+        <dt>截止</dt><dd>HEADER 20:42:01；早于截止</dd>
+        <dt>实际档位</dt><dd>gpt-6.2-astra / max · 速度未披露</dd>
+        <dt>Runner</dt><dd>未独立 runner 验证</dd>
+        <dt>SHA 抽查</dt><dd>72 / 72 一致，0 缺失</dd>
+      </dl>
+    </aside>
+  </div>
+</header>
+
+<section>
+  <h2>先看这三项判断</h2>
+  <div class="snap">
+    <article>
+      <h3>共识</h3>
+      <p>成熟活跃产品仍大量使用直接玩法；人物开头在增加，但把同一困境讲到后半段的仍少。不能把「AI 短剧接管买量」写成已证实判断。完整公司主表覆盖率算不出来；K2 还不能把结构标签对上用户质量。</p>
+    </article>
+    <article>
+      <h3>不是硬分歧</h3>
+      <p>Grok 的「11/30 对上旧监测清单」和 Codex 的「6/30 对上已见 13 个 UX 节点」用的不是同一套对照池。两边都明确：这不等于主表覆盖率，也不能把未匹配产品算成新品。</p>
+    </article>
+    <article>
+      <h3>实际选择</h3>
+      <p>结构标签以 Codex 全长回看为准（Grok 封存时确定标签为 0，这是方法边界，不是被推翻的事实）。先核的两条采用 Codex 已能对上原片的组合；制作、发布、投放都不启动。</p>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>核收记录</h2>
+  <p class="lede"><span class="kind fact">事实</span>原会话 <code>01a07190-b4f6-77d1-8dae-fec4f1f4e7c0</code>，本轮 <code>turn_id=01a20819-1440-7ca1-8b80-a63ef2af7f73</code>。真实 <code>task_started</code> 为 19:09:51.049，HEADER 写开始 19:12:01，EXIT 交回 20:20:34，线程 <code>task_complete</code> 为 20:21:44.150，均为 2026-11-23 Asia/Shanghai。HEADER 截止 20:42:01，本地交回早于截止。HEADER 启动时 <code>state=running</code> 未改写，终态以 STATUS 与 EXIT 为准。输出目录无 <code>RUNNING.lock</code>；HEADER 所记 PID 69637 已不在。线程锁文件仍在且为空（mtime 19:09:50），本轮只读核收，未清理、未 resume、未再投递。</p>
+  <p>请求档为 gpt-6.2-astra / ultra / default，线程元数据实录为 <strong>gpt-6.2-astra / max</strong>，<code>service_tier</code> 与速度字段均缺失。BRIEF SHA256=<code>51cc0c4030c8f51ae2a4a2ab09c6a0f41585194307e072b2707a3b9df3c63915</code> 与封存时一致。基线源稿 SHA256=<code>d4f8091c9de3752c918ff1179fb0bb657bdd20e9decd3e23ba000b6d6a0664aa</code>，内网发布版 v3 SHA256=<code>5f7c6edbc310b9c5a9bfe91695b752f0084dc3260ec47200aa14b6f84f42c2c1</code>，均未改。Codex 本轮 scope 记录：未读 Grok 独立稿，未发布或上传，未外发，未改权限，增量费用 0。本轮自定义工具调用 147 次，接近约 150 次的收束参考；本轮累计 token：输入 22,390,514（其中缓存 21,604,224），输出 138,641（含推理 26,953）。</p>
+  <div class="tablebox">
+    <table>
+      <thead><tr><th>文件</th><th>SHA256（独立重算，与 EXIT 一致）</th></tr></thead>
+      <tbody>
+        <tr><td>HEADER.json</td><td class="sha">0da4f64423dd5436871ce3ce3dabfe4a4756c04658de72844b3cf4381dffb617</td></tr>
+        <tr><td>STATUS.md</td><td class="sha">ff78ff6282c80d2f43820d2841af4e7085b4aec49d099b814536a1a2ba604a25</td></tr>
+        <tr><td>V4_DRAFT.html</td><td class="sha">2cacf09f5216a3f829b52ce848c87c79c5c9ab5f08f322482d2823a2f10d7bf3</td></tr>
+        <tr><td>EXIT_FOLLOWUP.json</td><td class="sha">7560a13aa4b517326601fa27e11671453346dc05694544d00512d62f732274da</td></tr>
+        <tr><td>LOCAL_CHECK.json</td><td class="sha">fe5d8e1ec29d3989a63bc525087b516ccd3ab095be81f10e02d9a2233574d313</td></tr>
+        <tr><td>证据与缺口.csv</td><td class="sha">ddae021e5798e5fb816b42d613fdbfb7be8c89b31aaf04b72a0f171bf2fcc848</td></tr>
+        <tr><td>封存独立稿 HTML</td><td class="sha">2d7873886a47c2308ad2ec6d736b5407721310196f25db32bf753f7833909ed8</td></tr>
+        <tr><td>INDEPENDENT_SEAL.json</td><td class="sha">33d050b43e59cf9e8838aa7f1760b94689d2f0759e2ac5a536de224618326df7</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">EXIT 声明「未独立runner验证」：本课题目录与工作区没有适配本阶段的现成验收器。Jarvis 做了父端 SHA 与线程事件抽查，不把本次核收写成 runner PASS。Grok 独立稿封存于 18:56:32 Asia/Shanghai，SHA 与封印清单一致，封存后未被改写。</p>
+</section>
+
+<section>
+  <h2>共识</h2>
+  <ul class="plain">
+    <li><span class="kind fact">事实</span>年度样本仍是 18 款 × 12 月 = 216 个产品月、214 个不同视频键；人物情境 8→12→13→15，直接玩法 28→29→21→22，与 v3 及 Grok 复算一致。仅 10/216 行披露正曝光份额。直接玩法全年 100/216，人物情境 48/216。</li>
+    <li><span class="kind fact">事实</span>48 条人物开头中，28 条在原场景回应困境，其中 26 条仅限前段，2 条延续至后半。AI 工艺来源仍无稳定证据，不能下「AI 短剧接管买量」的结论。</li>
+    <li><span class="kind fact">事实</span>权威公司池仍是指定飞书主表。本轮未取得完整公司—产品—账号分母，故不能计算主表覆盖率。测试与广告账号待认领，不凭画风或单条广告认领马甲。</li>
+    <li><span class="kind fact">事实</span>K2 的 143 仍是特定切片：包 <code>lob.test_01.prod</code>，Android、CreativeTest FB / Test SourceGroup / FB-AEO，六国，正花费日最晚 2026-09-12。不得与另一套 MAIA 108 口径相加，也不能把 143 条直接拿来比较「当前创意方向谁更好」。</li>
+    <li><span class="kind infer">推断</span>成熟买量轨与新品探索轨应分开分母；v3 的 30 款按量筛选，回答不了「尚未跑大的新品或马甲在试什么」。同场兑现的价值是减少钩子与结果断裂，不必先承诺整片持续剧情、可交互实机或 AI 制作身份。</li>
+    <li><span class="kind choice">选择</span>不上传、不发布、不开制作或投放。若后续谈 ROI，同队列成熟倍率先加总再相除，付费桶排除自然零成本，项目总 ROI 另算；财务回本月数只用财务/赵金栋口径。</li>
+  </ul>
+</section>
+
+<section>
+  <h2>对照：看似分歧、实为不同分母或补完关系</h2>
+  <div class="tablebox">
+    <table>
+      <thead>
+        <tr><th>议题</th><th>Grok 独立稿（18:56 封存）</th><th>Codex V4（20:20 交回）</th><th>本轮如何处理</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>30 款和哪一份清单相交</td>
+          <td>按非空 iOS ID 或 GP 包精确连接，11 款对上旧 v1.1 监测清单 30 款，另 Tiles Survive! 对上旧自家对照；其余 18 款在旧 41 行档案中未精确匹配。</td>
+          <td>与此前可核的 13 个 UX 发行节点相交 6 款（Whiteout Survival、Kingshot、Lordrush、Last Asylum: Plague、Z Route: Redemption、Age of Empires Mobile）；24 款未匹配这 13 项，13 项中 7 项不在 30 款里。13 条历史测试或软启线索另列。</td>
+          <td><span class="kind fact">事实</span>两套对照都成立，但分母不同，不能互相取代，更不能合成一个覆盖率。Codex 的 01 表同时保留了「旧清单仅作交叉」列，与 Grok 的 11+1 相符。</td>
+        </tr>
+        <tr>
+          <td>结构四标签</td>
+          <td>本轮未独立完整观看原片，新增结构确定标签为 0；只复算既有台账。</td>
+          <td>216/216 取得并核过全长画面。确定命中：预测 7、同局重置 11、结果复盘 5、瓶颈解除 4；待判 30、8、25、51；未核原片 0。同局重置 10/11 来自 X-Clash，去掉后仅余 1/204 确证。</td>
+          <td><span class="kind choice">选择</span>采用 Codex 的全长回看计数作为本轮结构证据。这是 Grok 预先写下的补研项 B 被做完，不是对「标签为 0」的推翻。待判保持待判，不当零。标签稀少且重置高度集中，故不把四种结构写成市场普遍红利。</td>
+        </tr>
+        <tr>
+          <td>K2 关联键</td>
+          <td>旧资料显示编号、概念片与正式素材未连通；不能断言当时库里仍无字段，要求本轮实核。</td>
+          <td>后链路字段可读：143 有正曝光，134 正点击，127 正安装，71 有正 D7 留存人数，82 有正 D30 收入（均为至少一桶正值，不是留存率或回收率）。正式素材号认回本地文件版本为 <strong>0/143</strong>。平台创意 ID、投放时产品版本与关键事件定义未取得。</td>
+          <td><span class="kind fact">事实</span>Codex 实核补完了 Grok 的停点：字段不是全空，但原片或文件版本仍接不上，结构与用户质量仍然不可估。保留这一缺口，不编效果对比。</td>
+        </tr>
+        <tr>
+          <td>值得先核的表达</td>
+          <td>K2 保留两条抽象候选：同一救援关卡改变先后并回看后果；同一现场的人物困境得到可见回应。孵化先明确首日核心循环，再比较直演与人物钩子。</td>
+          <td>三条更具体的可核对组合：① K1 讲解者先猜「这道短墙能否挡住下一波」，参考 Kingshot #164；② K2 最后一箱零件让停工钻机重启，参考 Viking Rise #210；③ 人物进场后亲手解决一个问题。均标出已有镜头、需补画面、需产品支持及下调条件。</td>
+          <td><span class="kind choice">选择</span>先核采用 Codex ①②，因为已能指到原片与现有镜头。③ 与 Grok「同场人物困境得到可见回应」同方向，作次级候补，不升格为已验证趋势。这些是可理解性假设，不是回收排序，也不是开拍批准。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">有依据的分歧予以保留，不取平均。两边都反对把未匹配产品直接写成「18 款新产品」或「24 款新产品」。点点旗下 Whiteout、Kingshot、Lordrush 在同一十月样本中开头形式不同，只说明同公司也可以按产品看，三条素材不足以认定公司策略。</p>
+</section>
+
+<section>
+  <h2>仍开放的证据缺口</h2>
+  <ul class="plain">
+    <li><span class="kind gap">缺口</span>权威主表的公司、产品、商店 ID、已登记账号及日期尚未获准完整共享。没有全量分母，就不能报覆盖率。13 条历史测试或软启线索只证明旧档当时记录过，不证明当前仍在测、由谁投放。</li>
+    <li><span class="kind gap">缺口</span>K2 最小补证仍是：3–5 个已知正花费编号的实际投放文件或文件哈希、素材版本、平台创意 ID、产品版本，以及 D1 关键事件定义。然后用精确键回查同国家、同平台、同优化事件、同归因窗。</li>
+    <li><span class="kind gap">缺口</span>预测待判 30、复盘待判 25、瓶颈解除待判 51。非英语、秒间短镜头、字幕与动作先后不清时保持待判。有限秒采样可能漏掉秒间极短动作。</li>
+    <li><span class="kind gap">缺口</span>曝光、消耗、回收与 AI 工艺没有足以支撑全市场因果判断的证据。270 个社媒格仅 2 个取得足量 Top100。TikTok 缺稳定全年分母。</li>
+  </ul>
+</section>
+
+<section>
+  <h2>本轮实际选择与停止点</h2>
+  <p><span class="kind choice">选择</span>沿用 11 月 20 日 v3 与独立剧情分支，不重做全量研究，不把剧情分支并进主课题结论。结构标签与严格同场概念并列。样本外不外推市场。</p>
+  <p>后续若继续，只做已授权范围内的两件最小补证：主表必要列的合法共享快照；K2 少量正消耗编号的实际文件版本与关键事件。完成前，不启动测试、制作或投放，不上传 AdClaw，不发群或飞书。宽口径吸量改善而同队列关键行为或留存恶化，或无法在产品中重现镜头承诺的结果，应下调对应方向。</p>
+  <p class="note">反证条件沿用两边已写明的条款：若随后取得完整主表映射，再重算覆盖率；若四种结构在更多独立产品、创意族和季度中上升，再提升「市场采用」判断；若 K2 版本级联结补齐，再做小样本结构与用户质量对照，而不是沿用 0/143 的缺口表述。</p>
+</section>
+
+<section>
+  <h2>本地入口</h2>
+  <p>Codex V4 草案（只在 Mac 本地，未发布）：<br><code>/Users/zhaohaoyang/Documents/Codex/2026-11-19/slg-ai-slg/FOLLOWUP_20261123/V4_DRAFT.html</code></p>
+  <p>封存的 Grok 独立稿：<br><code>/workspace/tasks/ADCLAW_REPORT_f3652357/independent/GROK_INDEPENDENT_DRAFT_20261123.html</code></p>
+  <p>证据与缺口、原问题对照也在同一 Mac 目录。本对照整合只保存在工作区任务卡目录，不覆盖 Codex 交回文件，也不写入发布位置。</p>
+</section>
+
+<footer>
+  <p>整合人：Jarvis。输入封印未改；本页是对照整合，不是 v3 的替代发布稿，也不是 runner 验收 PASS。</p>
+</footer>
+</main>
+</body>
+</html>

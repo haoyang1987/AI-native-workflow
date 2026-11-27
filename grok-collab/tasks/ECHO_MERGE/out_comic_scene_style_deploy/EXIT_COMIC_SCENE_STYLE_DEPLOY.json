@@ -1,0 +1,148 @@
+{
+  "status": "PASS",
+  "result": "PASS",
+  "stage": "COMIC_SCENE_STYLE_DEPLOY",
+  "session": null,
+  "model": "gpt-6.1-sol",
+  "effort": "max",
+  "tier": "default",
+  "priority": false,
+  "machine_time": "2026-11-15T12:52:27+08:00",
+  "machines": {
+    "deploy": "box",
+    "wrangler": "4.156.0",
+    "note": "按 BRIEF 在 box 用已核干净包 wrangler 部署；无 Codex 会话；未用公司 PC"
+  },
+  "package": {
+    "path": "/workspace/tasks/ECHO_MERGE/out_comic_scene_style/box_sync_comic_scene_style_clean.zip",
+    "sha256": "e2d37d20f8ecc749a0d8d7ad98321ab241ca9ba27d7786bb0ddf7f8329cc6852",
+    "bytes": 55049536,
+    "site_files": 416,
+    "webp_count": 390,
+    "frontend": {
+      "app.mjs": "865feb27aaea868daa9527363f6b10a3c1b226855dd6f892bd568054bb21e9b8",
+      "views/render.mjs": "89e673ad045667f45cb7706417d4882c996083720a733f4c5fc121ce05c0c81d",
+      "styles.css": "1fee7545c13d75cea733363d3d3fb787a93db33fb89ab703f9d47599abe01500",
+      "views/comic-scene.mjs": "ff3f40a2a76f4106785026b18de6617bef4f67ebba341e14437556db13e8a0e2"
+    }
+  },
+  "deploy": {
+    "worker": "echo-learn",
+    "custom_domain": "learn.haoyang-lab.org",
+    "account_id": "338929e0ba2670d38e2584731e156a63",
+    "project": "/workspace/side-tools/eng-echo/echo-comic-scene-deploy",
+    "order": [
+      "confirm_workers_dev_already_404",
+      "deploy_comic_scene_style_clean_package_workers_dev_false"
+    ],
+    "old_version": "b099b58f-29e2-4fa1-b780-01f8ab6a059c",
+    "new_version": "1d328ef1-7cf5-48b0-b7ca-3c8ecb9e0479",
+    "rollback_target": "b099b58f-29e2-4fa1-b780-01f8ab6a059c",
+    "rollback_command": "cd /workspace/side-tools/eng-echo/echo-comic-scene-deploy && /workspace/side-tools/eng-echo/echo-type-cf/node_modules/.bin/wrangler rollback --name echo-learn b099b58f-29e2-4fa1-b780-01f8ab6a059c",
+    "workers_dev_closed": true,
+    "workers_dev_http": 404,
+    "workers_dev_body": "error code: 1042",
+    "learn_anonymous_http": 302,
+    "learn_webp_anonymous_http": 302,
+    "access_changed": false,
+    "git_push": false,
+    "live_webp_count": 390,
+    "live_webp_by_book": {
+      "bikao": 111,
+      "buchong": 18,
+      "chaogang": 60,
+      "jianji": 65,
+      "jichu": 136
+    },
+    "live_webp_count_method": "deploy_dir_and_wrangler_upload; anonymous GET blocked by Access 302",
+    "wrangler_read_files": 427,
+    "public_file_count": 416,
+    "wrangler_uploaded_new": 4,
+    "wrangler_already_uploaded": 412,
+    "topic_jump_in_render": true,
+    "topic_param_passed_to_renderComics": true
+  },
+  "checks": {
+    "workers_dev_unreachable": true,
+    "learn_access_redirect": true,
+    "access_unchanged": true,
+    "webp_390": true,
+    "s5d_and_s5b3_public_untouched": true,
+    "r1_fail_flag_preserved": true,
+    "clean_zip_untouched": true,
+    "no_git_push": true,
+    "no_company_pc": true
+  },
+  "soft_notes": [
+    "wrangler 日志 Read 427 files，部署目录计数 416 个文件（含 390 张 webp）。差 11 记软注，不挡 390 张计数。",
+    "本阶段无 Codex session（部署在 box wrangler）。未建截止例程，因为本回合已写出 EXIT。",
+    "回滚目标必须是 b099b58f-29e2-4fa1-b780-01f8ab6a059c（S5d），不要回到 S3 或 dc0a4573 当本轮回滚目标。"
+  ],
+  "evidence": [
+    {
+      "check": "干净包 zip",
+      "path": "/workspace/tasks/ECHO_MERGE/out_comic_scene_style/box_sync_comic_scene_style_clean.zip",
+      "sha256": "e2d37d20f8ecc749a0d8d7ad98321ab241ca9ba27d7786bb0ddf7f8329cc6852"
+    },
+    {
+      "check": "STATUS",
+      "path": "/workspace/tasks/ECHO_MERGE/out_comic_scene_style_deploy/STATUS_COMIC_SCENE_STYLE_DEPLOY.md",
+      "sha256": "2cd286dfd07e05601764ccbb1cde00ecba245d7abf789ea8f66ccb6ede1801fe"
+    },
+    {
+      "check": "webp 清单",
+      "path": "/workspace/tasks/ECHO_MERGE/out_comic_scene_style_deploy/deploy_evidence/webp_inventory.json",
+      "sha256": "9cfe84d1124c24f0ec7533975ce4a7713cfd3b40779fe83277615515c9952c90"
+    },
+    {
+      "check": "部署目录文件计数",
+      "path": "/workspace/tasks/ECHO_MERGE/out_comic_scene_style_deploy/deploy_evidence/public_file_count.txt",
+      "sha256": "ce91869534b333271522892a6855ef316a7332b4f230724f0b0f90b540b2bd70"
+    },
+    {
+      "check": "准备核验",
+      "path": "/workspace/tasks/ECHO_MERGE/out_comic_scene_style_deploy/deploy_evidence/public_prepare.json",
+      "sha256": "fcae98fccfedf1ec0dcf7c612d685dec895b9f88d429c176e278476bd9a552e2"
+    },
+    {
+      "check": "wrangler 部署日志（已消毒）",
+      "path": "/workspace/tasks/ECHO_MERGE/out_comic_scene_style_deploy/deploy_evidence/wrangler_deploy.sanitized.log",
+      "sha256": "4832d44a00ecdf9411f73ffc103a42b1929258bdc5b4baedc917b4ef36ec036f"
+    },
+    {
+      "check": "部署前 workers.dev",
+      "path": "/workspace/tasks/ECHO_MERGE/out_comic_scene_style_deploy/deploy_evidence/pre_workers_dev.sanitized.headers",
+      "sha256": "76b4d896fba91fba2e7229a0b3421f42983536f1c9f95a1d3ef6cc26d4d182e8"
+    },
+    {
+      "check": "部署后 workers.dev",
+      "path": "/workspace/tasks/ECHO_MERGE/out_comic_scene_style_deploy/deploy_evidence/post_workers_dev.sanitized.headers",
+      "sha256": "bf91b24bf6e186ea1e3cdbec621e7fa43004c9b896b49b1dd44b0f5bffb3f62f"
+    },
+    {
+      "check": "部署后 learn Access",
+      "path": "/workspace/tasks/ECHO_MERGE/out_comic_scene_style_deploy/deploy_evidence/post_learn.sanitized.headers",
+      "sha256": "e5efa15266aec058bdbbf561444f0540a39bea5acd84876d7cb3a044617e98f9"
+    },
+    {
+      "check": "部署后 version",
+      "path": "/workspace/tasks/ECHO_MERGE/out_comic_scene_style_deploy/deploy_evidence/post_deployments_status.sanitized.txt",
+      "sha256": "fab6436d51d16aa51d27ed34189048817eee3885195e491ecb203ad78e8e0f9f"
+    },
+    {
+      "check": "修订 gate PASS 旗（未改）",
+      "path": "/workspace/tasks/ECHO_MERGE/out_comic_scene_style_gate_fix/EXIT_runner_comic_scene_style_gate_fix.flag",
+      "sha256": "d5304f768444506cd281fdcfd0172c887a84cb6cb448fb77f13258c00b30c9f8"
+    },
+    {
+      "check": "r1 FAIL 旗（未改、未改口）",
+      "path": "/workspace/tasks/ECHO_MERGE/out_comic_scene_style/runner/EXIT_runner_comic_scene_style.flag",
+      "sha256": "c3972f2defbfaecc391b8941786dc13d45b3f3c79c7d8074acd1f25a4a7fa09c"
+    },
+    {
+      "check": "其他工程未覆盖快照",
+      "path": "/workspace/tasks/ECHO_MERGE/out_comic_scene_style_deploy/deploy_evidence/post_other_projects_snapshot.json",
+      "sha256": "68b183e6970b2df33eebb6da4c9c980cf2b65a8ebea9c7d4c9b5c59e5e9847bc"
+    }
+  ]
+}

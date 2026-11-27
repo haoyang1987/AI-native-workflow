@@ -1,0 +1,47 @@
+  91|Copy-Item "$Stage\launch.ps1" "$W\_runner\launch.ps1" -Force
+  92|Copy-Item "$Stage\launch_if_free.ps1" "$W\_runner\launch_if_free.ps1" -Force
+  93|Copy-Item "$Stage\pre.ps1" "$W\_runner\pre.ps1" -Force
+  94|Copy-Item "$Stage\post.ps1" "$W\_runner\post.ps1" -Force
+  95|Copy-Item "$Stage\prompt_G3_PHYS_G5.txt" "$W\logs\prompt_G3_PHYS_G5.txt" -Force
+  96|Copy-Item "$Stage\check_header.ps1" "$W\_runner\check_header.ps1" -Force
+  97|Copy-Item "$Stage\wait_header.ps1" "$W\_runner\wait_header.ps1" -Force
+  98|Copy-Item "$Stage\run_live_playback.py" "$W\ref\run_live_playback.py" -Force
+  99|
+ 100|$b=Get-Sha256 "$W\BRIEF.md"; if ($b -ne $expBrief) { Write-Output "BRIEF_SHA_MISMATCH $b"; exit 2 }
+ 101|$a=Get-Sha256 "$W\_rules\AGENTS.md"; if ($a -ne $expAgents) { Write-Output "AGENTS_SHA_MISMATCH $a"; exit 2 }
+ 102|$k=Get-Sha256 "$W\_rules\K2.md"; if ($k -ne $expK2) { Write-Output "K2_SHA_MISMATCH $k"; exit 2 }
+ 103|$t=Get-Sha256 "$W\TASK.md"; if ($t -ne $expTask) { Write-Output "TASK_SHA_MISMATCH $t"; exit 2 }
+ 104|$sa=Get-Sha256 "$W\ref\run_live_playback.py"; if ($sa -ne $expScriptAfter) { Write-Output "SCRIPT_AFTER_SHA_MISMATCH $sa"; exit 2 }
+ 105|$sb2=Get-Sha256 $scriptBak; if ($sb2 -ne $expScriptBefore) { Write-Output "SCRIPT_BAK_MUTATED $sb2"; exit 2 }
+ 106|Write-Output ("BRIEF_OK $b")
+ 107|Write-Output ("AGENTS_OK $a")
+ 108|Write-Output ("K2_OK $k")
+ 109|Write-Output ("TASK_OK $t")
+ 110|Write-Output ("SCRIPT_AFTER_OK $sa")
+ 111|
+ 112|# BRIEF must be newer than TASK; touch mtime only, do not change bytes
+ 113|$ti=(Get-Item "$W\TASK.md").LastWriteTime
+ 114|(Get-Item "$W\BRIEF.md").LastWriteTime = $ti.AddMinutes(1)
+ 115|$b2=Get-Sha256 "$W\BRIEF.md"
+ 116|if ($b2 -ne $expBrief) { Write-Output "BRIEF_SHA_CHANGED_AFTER_TOUCH $b2"; exit 2 }
+ 117|
+ 118|# Frozen files must still match after all copies
+ 119|foreach ($pair in @(
+ 120|  @("$W\EXIT_G3_PHYS.json", $expOrig, 'orig_exit'),
+ 121|  @("$W\EXIT_G3_PHYS.validation.json", $expVal, 'orig_validation'),
+ 122|  @("$W\out\K2_006A01_g3_phys_L11.mp4", $expFilm, 'film'),
+ 123|  @("$W\work\K2_006A01_greybox_g3_phys.blend", $expBlend, 'blend'),
+ 124|  @("$M\K2_SCN01_assembled_v3e_r9.blend", $expA, 'assembled'),
+ 125|  @("$M\K2_SCN01_modules_v3e_r9.blend", $expMod, 'modules')
+ 126|)) {
+ 127|  $s=Get-Sha256 $pair[0]
+ 128|  if ($s -ne $pair[1]) { Write-Output ("POSTCOPY_SHA_MISMATCH {0} {1}" -f $pair[2], $s); exit 2 }
+ 129|}
+ 130|
+ 131|Write-Output ("BRIEF_MTIME=" + (Get-Item "$W\BRIEF.md").LastWriteTime.ToString('s') + " TASK_MTIME=" + (Get-Item "$W\TASK.md").LastWriteTime.ToString('s'))
+ 132|Write-Output ("VALIDATE_SHA=" + (Get-Sha256 "$W\_runner\validate_exit.ps1"))
+ 133|Write-Output ("PROMPT_SHA=" + (Get-Sha256 "$W\logs\prompt_G3_PHYS_G5.txt"))
+ 134|Write-Output ("PLAYBACK_SHA_AFTER=" + (Get-Sha256 "$W\ref\run_live_playback.py"))
+ 135|Write-Output ("PLAYBACK_SHA_BEFORE_BAK=" + (Get-Sha256 $scriptBak))
+ 136|Write-Output ("RUNNER_SHA=" + (Get-Sha256 "$W\_runner\run_codex_g3_phys_g5.ps1"))
+ 137|Write-Output 'SETUP_OK'

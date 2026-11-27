@@ -1,0 +1,47 @@
+{
+  "session": "01a1e8e5-aa44-7650-b61f-6355d81e7619",
+  "model": "gpt-6-astra",
+  "effort": "ultra",
+  "speed": "default",
+  "speed_basis": "Runner command line -Speed default. HEADER speed=not_in_header.",
+  "header_ok_at": "2026-11-17T17:46:27+08:00",
+  "deadline": "2026-11-17T19:16:27+08:00",
+  "runner_started_at": "2026-11-17T17:45:26.2977994+08:00",
+  "hop": 1,
+  "try": 1,
+  "header_file": "logs/HEADER_CACHE_DYNAMIC_r1.txt",
+  "header_sha256_at_review": "e060032610d0d76269fb99145789f5615181dcf05c00e18be1f59def11a12c90",
+  "runner_pid": 48844,
+  "codex_wrapper_pid": 51128,
+  "blender_pid": null,
+  "lock_ownership": "Current runner 48844, explicitly recognized by user",
+  "agent_lock_edits": 0,
+  "pid_snapshot_source": "One Win32_Process snapshot, tool output ending 2026-11-17T17:46:15.5385499+08:00",
+  "pid_snapshot": [
+    {
+      "pid": 48844,
+      "name": "powershell.exe",
+      "parent_pid": 51552,
+      "role": "current_runner"
+    },
+    {
+      "pid": 51128,
+      "name": "cmd.exe",
+      "parent_pid": 48844,
+      "role": "current_codex_wrapper"
+    },
+    {
+      "pid": 51668,
+      "name": "ChatGPT.exe",
+      "parent_pid": 44424,
+      "role": "reused_pid_of_unrelated_app"
+    }
+  ],
+  "snapshot_absent_requested_pids": [
+    49804,
+    48168
+  ],
+  "snapshot_blender_count": 0,
+  "process_polling_calls": 0,
+  "verdict": "HEADER_OK"
+}

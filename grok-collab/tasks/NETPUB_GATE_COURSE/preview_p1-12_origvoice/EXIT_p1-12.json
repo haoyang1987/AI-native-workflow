@@ -1,0 +1,195 @@
+{
+  "task": "NETPUB_GATE_COURSE_p1-12_origvoice_candidate",
+  "status": "CANDIDATE_READY_FOR_REVIEW",
+  "listening_review_done": false,
+  "gemini_called": false,
+  "deliverables": {
+    "mp4": "/workspace/tasks/NETPUB_GATE_COURSE/preview_p1-12_origvoice/output/网络出版物内容把关要点_前12页原声示例_字幕校时版.mp4",
+    "mp4_bytes": 47604385,
+    "mp4_sha256": "3d09d34d11e6775cee36911da7e98d1b3e751dafca054272649f9dd01841fda7",
+    "srt": "/workspace/tasks/NETPUB_GATE_COURSE/preview_p1-12_origvoice/output/网络出版物内容把关要点_前12页原声示例_字幕校时版.srt",
+    "srt_bytes": 19598,
+    "srt_sha256": "0d2547d37f2976c21171cfe1701cb3089db7524824025e94ea4ca907f12fbaff",
+    "ass": "/workspace/tasks/NETPUB_GATE_COURSE/preview_p1-12_origvoice/output/网络出版物内容把关要点_前12页原声示例_字幕校时版.ass",
+    "ass_bytes": 26881,
+    "ass_sha256": "05cecf1e33699ada5394566989d2178a093e89e1c3d0735502cc411df1e6f179",
+    "status_md": "/workspace/tasks/NETPUB_GATE_COURSE/preview_p1-12_origvoice/STATUS.md",
+    "mapping_md": "/workspace/tasks/NETPUB_GATE_COURSE/preview_p1-12_origvoice/页-音频对应.md",
+    "contact_sheet_jpg": "/workspace/tasks/NETPUB_GATE_COURSE/preview_p1-12_origvoice/alignment/qa/timing_contact_sheet.jpg",
+    "corrected_cues_json": "/workspace/tasks/NETPUB_GATE_COURSE/preview_p1-12_origvoice/alignment/corrected_cues.json",
+    "page_timing_json": "/workspace/tasks/NETPUB_GATE_COURSE/preview_p1-12_origvoice/alignment/page_timing.json",
+    "independent_asr_checks_json": "/workspace/tasks/NETPUB_GATE_COURSE/preview_p1-12_origvoice/alignment/independent_asr_checks.json",
+    "cues_input_json": "/workspace/tasks/NETPUB_GATE_COURSE/preview_p1-12_origvoice/cues_p5_p12.json"
+  },
+  "media": {
+    "duration_sec": 919.866667,
+    "video": {
+      "w": 1920,
+      "h": 1080,
+      "codec": "h264",
+      "profile": "High",
+      "fps": "30/1",
+      "nb_frames": 27596,
+      "pix_fmt": "yuv420p"
+    },
+    "audio": {
+      "codec": "aac",
+      "sr": "48000",
+      "channels": 2,
+      "bit_rate": "164806",
+      "duration": 919.829
+    }
+  },
+  "subtitles": {
+    "total_cues": 215,
+    "p1_4_cues": 88,
+    "p5_12_cues": 127,
+    "p1_4_cues_reused_exactly": true
+  },
+  "consistency": {
+    "p1_4_canvas_max_pixel_diff": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0
+    },
+    "old_p1_9_mp4_untouched": true,
+    "old_p1_9_mp4_sha256": "4b0da535b6ffa949a1e7b3d5f29e1d530987db5ba52a6e326cccbbd80db67d25",
+    "during_frames_with_bar_ink": 19,
+    "during_frames_total": 19
+  },
+  "pages": [
+    {
+      "page": 1,
+      "stem": "p1-4_from_jiaoshi",
+      "audio_page_pts": 0.0,
+      "audio_decoded_dur": 92.73333333333333,
+      "video_duration": 92.73333333333333,
+      "video_frames": 2782,
+      "cues": 19,
+      "first_cue_global": 0.86,
+      "last_cue_global": 92.25
+    },
+    {
+      "page": 2,
+      "stem": "p1-4_from_jiaoshi",
+      "audio_page_pts": 92.73333333333333,
+      "audio_decoded_dur": 128.66666666666666,
+      "video_duration": 128.66666666666666,
+      "video_frames": 3860,
+      "cues": 29,
+      "first_cue_global": 94.303,
+      "last_cue_global": 215.213
+    },
+    {
+      "page": 3,
+      "stem": "p1-4_from_jiaoshi",
+      "audio_page_pts": 221.39999999999998,
+      "audio_decoded_dur": 98.1,
+      "video_duration": 98.1,
+      "video_frames": 2943,
+      "cues": 24,
+      "first_cue_global": 221.84,
+      "last_cue_global": 318.75
+    },
+    {
+      "page": 4,
+      "stem": "p1-4_from_jiaoshi",
+      "audio_page_pts": 319.5,
+      "audio_decoded_dur": 71.4,
+      "video_duration": 71.4,
+      "video_frames": 2142,
+      "cues": 16,
+      "first_cue_global": 320.22,
+      "last_cue_global": 390.04
+    },
+    {
+      "page": 5,
+      "stem": "0fbb603a32db24c39a7699dd999112fa15c3f44b7917393819cdb3cb39d56b6f",
+      "audio_page_pts": 390.9,
+      "audio_decoded_dur": 102.932,
+      "video_duration": 102.93333333333334,
+      "video_frames": 3088,
+      "cues": 26,
+      "first_cue_global": 391.75,
+      "last_cue_global": 491.01
+    },
+    {
+      "page": 6,
+      "stem": "7163c2e5f44789ef6e82fec6555ec5cd5e962a71ef7c236392acd404c5c42eb3",
+      "audio_page_pts": 493.8333333333333,
+      "audio_decoded_dur": 41.0653125,
+      "video_duration": 41.06666666666667,
+      "video_frames": 1232,
+      "cues": 10,
+      "first_cue_global": 494.693,
+      "last_cue_global": 533.663
+    },
+    {
+      "page": 7,
+      "stem": "141147d821adc3b83b9fec8710a26bdafb07a98ee56b04cecde73aeeb80e2716",
+      "audio_page_pts": 534.9,
+      "audio_decoded_dur": 50.452,
+      "video_duration": 50.46666666666667,
+      "video_frames": 1514,
+      "cues": 13,
+      "first_cue_global": 536.0,
+      "last_cue_global": 584.33
+    },
+    {
+      "page": 8,
+      "stem": "e62bd6efcb07a4fbaaf21fa3009c7c32d2ec46ffd151c5702c8e7f4f2abdc8c3",
+      "audio_page_pts": 585.3666666666667,
+      "audio_decoded_dur": 104.8093125,
+      "video_duration": 104.83333333333333,
+      "video_frames": 3145,
+      "cues": 22,
+      "first_cue_global": 586.107,
+      "last_cue_global": 688.137
+    },
+    {
+      "page": 9,
+      "stem": "2191cc1c427773959bfbbc2c916fc36102a83474de0d2b6b62dfa561586e014c",
+      "audio_page_pts": 690.2,
+      "audio_decoded_dur": 41.4066875,
+      "video_duration": 41.43333333333333,
+      "video_frames": 1243,
+      "cues": 9,
+      "first_cue_global": 691.09,
+      "last_cue_global": 730.72
+    },
+    {
+      "page": 10,
+      "stem": "ee1fc76b65260064c31190d43f1443fb35869836011dc3a84f261b00360d6c54",
+      "audio_page_pts": 731.6333333333333,
+      "audio_decoded_dur": 80.8306875,
+      "video_duration": 80.83333333333333,
+      "video_frames": 2425,
+      "cues": 20,
+      "first_cue_global": 732.653,
+      "last_cue_global": 811.743
+    },
+    {
+      "page": 11,
+      "stem": "2d041ed2ef7e8534d929e79fdbe5fbcc5223d043efda72d238ccb0d700083296",
+      "audio_page_pts": 812.4666666666667,
+      "audio_decoded_dur": 44.9906875,
+      "video_duration": 45.0,
+      "video_frames": 1350,
+      "cues": 11,
+      "first_cue_global": 813.237,
+      "last_cue_global": 856.277
+    },
+    {
+      "page": 12,
+      "stem": "b28958cbc5d4312ced3e16ee98f0cbdd3464b15f7b51930fb51078ba32345944",
+      "audio_page_pts": 857.4666666666667,
+      "audio_decoded_dur": 62.3986875,
+      "video_duration": 62.4,
+      "video_frames": 1872,
+      "cues": 16,
+      "first_cue_global": 858.207,
+      "last_cue_global": 919.197
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+/* v8.2 readability + daily tab, additive only */
+.how{border-left:3px solid #5b50e6;background:#f4f2ff;padding:9px 10px;border-radius:7px;font-size:14px}
+.open-links{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+a.open-link{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;font-weight:750;font-size:13px;padding:7px 11px;border-radius:999px}
+a.open-link.secondary{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+.date-nav,.topic-nav,.jumpnav{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.date-nav a,.topic-nav button,.jumpnav a{font:inherit;font-size:13px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;cursor:pointer}
+.topic-nav button.active{color:#fff;background:var(--brand);border-color:var(--brand)}
+.daily-day{margin-top:22px}
+.daily-day h3{margin-bottom:8px}
+.card-conclusion{background:#f7f6ff;border:1px solid #e4e0fb;border-radius:10px;padding:10px 12px;margin:8px 0 10px}
+.card-conclusion .k-label{font-size:11px;letter-spacing:.06em;color:#5b50e6;font-weight:800;margin:0 0 4px}
+details.more-detail{border-top:1px solid var(--line);margin-top:10px;padding-top:8px}
+details.more-detail summary{cursor:pointer;font-weight:700;color:#4339a3}
+#subnav{position:sticky;top:32px;z-index:45;background:#f5f7fb;padding:8px 0 6px;margin:0 -4px;border-bottom:1px solid var(--line)}
+.daily-card .kicker{font-weight:700}

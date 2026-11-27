@@ -1,7 +1,9 @@
 # K2_001A01 K2 复刻视频（银行劫匪救人质，28s）
 > 本卡是该任务唯一准的版本。查不到写"待补"，不编；区分 事实 / 假设 / 待验证。
 - 编号：K2_001A01　项目：K2　类型：A（视频）　序号：01
-- 状态：进行中——**S2 暂停**。2026-10-20 19:03（UTC+8）AI 应用专家复核发现节拍表校验脚本漏检，**v01 冻结作废**；等素材制作补 C9–C15 检查、创意清掉两处待确认字样并补 overlay_fx 事件，重新冻结为 v02 后复核。
+- 当前版本：v01 节拍表（冻结已作废；v02 待做）
+- 负责人：素材制作（下一步第 1 项）；后续创意策划 / AI 应用专家，见「下一步」
+- 状态：进行中——**S2 暂停**。2026-10-20 19:03（UTC+8）AI 应用专家复核发现节拍表校验脚本漏检，**v01 冻结作废**；等素材制作补 C9–C15 检查、创意清掉两处待确认字样并补 overlay_fx 事件，重新冻结为 v02 后复核。卡自 2026-10-20 后无新进展段，之后实际进度未知。
 - 更新：2026-10-20 19:30（UTC+8）by Jarvis（首次建卡，按 AI 应用专家评审 §1.2 汇总三处文件）
 - 来源：`/workspace/k2/replicate/stage1/K2_001A01_v01_STATUS.md`、`/workspace/k2/replicate/stage1/K2_001A01_v01_kickoff_lock.json`、`/workspace/k2/replicate/stage1/K2_001A01_v01_beatsheet.json` / `.md`、`/workspace/k2/replicate/proposals/beatsheet_must_fail_cases.md`、`/workspace/k2/replicate/PLAN_v0.md`、`/workspace/reports/k2_replicate_review.html`
 
@@ -108,3 +110,5 @@
 | S5 全片灰模 | 未开始 | — | 0 / 2 |
 | S6 变体 | 未开始 | — | 0 / 2 |
 | S7 换皮定稿 | 未开始 | — | 0 / 2 |
+
+## 2026-11-05 12:16 Asia/Shanghai · Jarvis 刷新卡头（按末段归并，历史不动）

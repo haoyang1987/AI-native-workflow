@@ -1,0 +1,181 @@
+{
+  "checked": "2026-11-12T15:05:41.916033+08:00",
+  "stage": "L3",
+  "hop": 2,
+  "session": "01a1ce77-2661-7480-9d75-71c1dcf90092",
+  "session_start": "2026-11-12T14:34:27.8290881+08:00",
+  "result": "PASS",
+  "mother_assembled": "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297",
+  "mother_modules": "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399",
+  "g2_work": "51c235352017ca3fba1b5a20accc2367dcbfe223273cc3498e1dbef723a27a6d",
+  "g2_film": "e5e4faeeab6788c8c8f955f401ca1744fc16908da9b5db922e08058ef2473d15",
+  "g1_film": "182246d2c166a437b4adb8778a13d127475814cf6309ad90fcb2c65fce36168b",
+  "g1_work": "9d1bff579aa08d5e84d758da98bf09eb6115703e78819cd66603e406f7c44c92",
+  "work_copy_after": "b1df2dc80afbc9f258bcf1e9b67711e6a72a4760cef4e8167e55a48ecc2a8fa5",
+  "work_copy_start_sha": "51c235352017ca3fba1b5a20accc2367dcbfe223273cc3498e1dbef723a27a6d",
+  "all_frozen_locks_match": true,
+  "all_frozen_trees_unchanged": true,
+  "source_record": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_layout_l3\\qa\\src_copy_sha_before.json",
+  "inputs": [
+    {
+      "check": "mother_assembled",
+      "path": "C:\\Users\\Administrator\\k2_scn01\\v3e_r9_build\\K2_SCN01_assembled_v3e_r9.blend",
+      "expected_sha256": "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297",
+      "lock_source": "BRIEF",
+      "editable_target": false,
+      "sha256": "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297",
+      "size": 706428,
+      "mtime_ns": 1793527935203716900,
+      "matches_start_sha": true,
+      "lock_match": true
+    },
+    {
+      "check": "mother_modules",
+      "path": "C:\\Users\\Administrator\\k2_scn01\\v3e_r9_build\\K2_SCN01_modules_v3e_r9.blend",
+      "expected_sha256": "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399",
+      "lock_source": "BRIEF",
+      "editable_target": false,
+      "sha256": "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399",
+      "size": 545738,
+      "mtime_ns": 1793287458658205100,
+      "matches_start_sha": true,
+      "lock_match": true
+    },
+    {
+      "check": "g2_work",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_greybox_g2\\work\\K2_007A01_greybox_g2.blend",
+      "expected_sha256": "51c235352017ca3fba1b5a20accc2367dcbfe223273cc3498e1dbef723a27a6d",
+      "lock_source": "BRIEF",
+      "editable_target": false,
+      "sha256": "51c235352017ca3fba1b5a20accc2367dcbfe223273cc3498e1dbef723a27a6d",
+      "size": 2910688,
+      "mtime_ns": 1794457517841597600,
+      "matches_start_sha": true,
+      "lock_match": true
+    },
+    {
+      "check": "g2_film",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_greybox_g2\\out\\K2_007A01_g2_S05-S06.mp4",
+      "expected_sha256": "e5e4faeeab6788c8c8f955f401ca1744fc16908da9b5db922e08058ef2473d15",
+      "lock_source": "BRIEF",
+      "editable_target": false,
+      "sha256": "e5e4faeeab6788c8c8f955f401ca1744fc16908da9b5db922e08058ef2473d15",
+      "size": 1480074,
+      "mtime_ns": 1794457742365130400,
+      "matches_start_sha": true,
+      "lock_match": true
+    },
+    {
+      "check": "g1_film",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_greybox_g1\\out\\K2_007A01_g1_S01-S04.mp4",
+      "expected_sha256": "182246d2c166a437b4adb8778a13d127475814cf6309ad90fcb2c65fce36168b",
+      "lock_source": "BRIEF",
+      "editable_target": false,
+      "sha256": "182246d2c166a437b4adb8778a13d127475814cf6309ad90fcb2c65fce36168b",
+      "size": 2004423,
+      "mtime_ns": 1794448485339230600,
+      "matches_start_sha": true,
+      "lock_match": true
+    },
+    {
+      "check": "g1_work",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_greybox_g1\\work\\K2_007A01_greybox_g1.blend",
+      "expected_sha256": "9d1bff579aa08d5e84d758da98bf09eb6115703e78819cd66603e406f7c44c92",
+      "lock_source": "src_copy_sha_before.json + validate_exit.ps1",
+      "editable_target": false,
+      "sha256": "9d1bff579aa08d5e84d758da98bf09eb6115703e78819cd66603e406f7c44c92",
+      "size": 1181384,
+      "mtime_ns": 1794448292965380900,
+      "matches_start_sha": true,
+      "lock_match": true
+    },
+    {
+      "check": "work_copy_at_start",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_layout_l3\\work\\K2_007A01_layout_l3.blend",
+      "expected_sha256": "51c235352017ca3fba1b5a20accc2367dcbfe223273cc3498e1dbef723a27a6d",
+      "lock_source": "BRIEF",
+      "editable_target": true,
+      "sha256": "b1df2dc80afbc9f258bcf1e9b67711e6a72a4760cef4e8167e55a48ecc2a8fa5",
+      "size": 15668080,
+      "mtime_ns": 1794466943993203000,
+      "matches_start_sha": false,
+      "lock_match": null
+    },
+    {
+      "check": "reference_film",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_layout_l3\\ref\\1614_20260917-150825.mp4",
+      "expected_sha256": "2bcd92ac3923ec8585099c152d9ae6d2967934519b8fdefaa20bcc72b65fa79f",
+      "lock_source": "BRIEF",
+      "editable_target": false,
+      "sha256": "2bcd92ac3923ec8585099c152d9ae6d2967934519b8fdefaa20bcc72b65fa79f",
+      "size": 14079332,
+      "mtime_ns": 1794416792625463200,
+      "matches_start_sha": true,
+      "lock_match": true
+    },
+    {
+      "check": "l2_shotlist_snapshot",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_layout_l3\\ref\\l2\\K2_007A01_shotlist.json",
+      "expected_sha256": "8b98815278b989dc6160c0447bef08c35127e88c76d380cc42850f1335bde200",
+      "lock_source": "BRIEF",
+      "editable_target": false,
+      "sha256": "8b98815278b989dc6160c0447bef08c35127e88c76d380cc42850f1335bde200",
+      "size": 19379,
+      "mtime_ns": 1794417372367720800,
+      "matches_start_sha": true,
+      "lock_match": true
+    },
+    {
+      "check": "l2_tile_note_snapshot",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_layout_l3\\ref\\l2\\K2_007A01_tile_note.md",
+      "expected_sha256": "6693bdaae65dd225dbfc5c95c6cec4ef01923ab7e0fce44ca034a171b1202481",
+      "lock_source": "BRIEF",
+      "editable_target": false,
+      "sha256": "6693bdaae65dd225dbfc5c95c6cec4ef01923ab7e0fce44ca034a171b1202481",
+      "size": 1178,
+      "mtime_ns": 1794417437746263700,
+      "matches_start_sha": true,
+      "lock_match": true
+    },
+    {
+      "check": "rules_agents",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_layout_l3\\_rules\\AGENTS.md",
+      "expected_sha256": "0b557dc3de500a39318b863997141d89a509b2423734806f58363bfa5723acfc",
+      "lock_source": "BRIEF",
+      "editable_target": false,
+      "sha256": "0b557dc3de500a39318b863997141d89a509b2423734806f58363bfa5723acfc",
+      "size": 22562,
+      "mtime_ns": 1794465224220057300,
+      "matches_start_sha": true,
+      "lock_match": true
+    },
+    {
+      "check": "rules_k2",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_layout_l3\\_rules\\K2.md",
+      "expected_sha256": "6e0eb753a21f6647ee2fbc77847f207b21dfcc562028434f976cd2dfc40c6505",
+      "lock_source": "BRIEF",
+      "editable_target": false,
+      "sha256": "6e0eb753a21f6647ee2fbc77847f207b21dfcc562028434f976cd2dfc40c6505",
+      "size": 2884,
+      "mtime_ns": 1794465224750260400,
+      "matches_start_sha": true,
+      "lock_match": true
+    }
+  ],
+  "before_records": [
+    {
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_layout_l3\\qa\\base_sha_before.json",
+      "sha256": "1ca5b89dd153740e03568662a9c3bf139d89cb4c38fa8aa30f36c4d29aa3b462"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_layout_l3\\qa\\frozen_tree_before.json",
+      "sha256": "020a1914f9a62df70c9cbbb70005e8097b55579d48d322a423c56a45a50037b4"
+    }
+  ],
+  "failures": [],
+  "validator_contract": {
+    "validated": false,
+    "note": "这是本地收尾冻结核验，未执行官方 EXIT validator，也未声明最终交付通过。",
+    "editable_target_note": "W 工作副本允许布局修改；收尾记录实际 SHA，不要求等于起点 SHA。其它锁定输入仍必须匹配。"
+  }
+}

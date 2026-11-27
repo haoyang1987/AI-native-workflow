@@ -1,0 +1,73 @@
+﻿NEW SESSION. Read ONLY: C:\Users\Administrator\k2_replica\K2_006A01_greybox_g1_flail_r10\BRIEF.md ; C:\Users\Administrator\k2_replica\K2_006A01_greybox_g1_flail_r10\_rules\AGENTS.md section 6 ; project rules in C:\Users\Administrator\k2_replica\K2_006A01_greybox_g1_flail_r10\_rules\K2.md. Do NOT read TASK.md or previous session history. Do not sleep, wait or poll processes inside this session. NOTE: C:\Users\Administrator\k2_replica\K2_006A01_greybox_g1_flail_r10\RUNNING.lock is held by THIS runner (runner_pid 47836) for this session; it is NOT another runner. Do not stop because of it and do not delete or edit it.
+
+你是公司 PC 上的 Codex，只执行 K2_006A01 灰模 G1_FLAIL_r10（0–9s，S01–S03，单头链球甩击修订第十轮）。只读 BRIEF.md、_rules/AGENTS.md 第6节、_rules/K2.md，以及 BRIEF 写明的流程 skill 口径（codex-dispatch、blender-greybox-delivery）。不要读 TASK 历史。不要等/sleep 轮询；本会话做完本阶段。hop=1。全新会话，不要 resume 任何旧会话，尤其禁止续 r9 会话 01a1e482-a9be-7673-9cde-66997152ab18，禁止续 r8 会话 01a1e415-9c29-73c0-868e-607b72f2ad3e，禁止续 r7 会话 01a1e3a6-8014-73d2-b193-fc23f65291c8，禁止续 r6 会话 01a1e336-31dd-75d0-8d4d-93a63d65a9ee，禁止续 r5 会话 01a1ddee-e34e-7273-bcce-13f4c35cb4dc，禁止续 r4 会话 01a1dd77-909c-7e80-86d5-d4fd4776feae，禁止续 r3 会话 01a1d8f4-b7e5-7a20-a735-2dbf6d04e946，禁止续 r2 会话 01a1d5f0-f940-7b82-bba3-521837043812，也禁止续 r1 会话 01a1d58c-2245-7892-9d0c-7973c65159f5。
+
+工作目录 W = C:\Users\Administrator\k2_replica\K2_006A01_greybox_g1_flail_r10
+工作文件只有 W\work\K2_006A01_greybox_g1_flail.blend（runner pre 已从已核 r9 已保存工程重拷，并复制 work\assets\C18\ 与 work\blendcache_K2_006A01_greybox_g1_flail\；起始 sha256 必须是 517e044d0979af35621e41b8b4980dc3ba70675a0924c631b1654d4ee50b6c10；先核 SHA 再改）。不要从 r8/r7/r6/r2、G1_PHYS、r1–r9 重绑，不要写回 r9 树或更早树。只改本 r10 树。r9 已独立核收 ASK，不是 PASS，不得把 r9 当 PASS，也不得把旧片当验收片。K2G1_Skeleton_06 站位 X 必须保持 20.393 m（float32 约 20.39299964904785），不得再退 7 mm，不得改该对象 Y/Z，不得改其他冻结站位/布局/路线/链长/墙位/球尺寸/物理值/margin/检测值。
+
+BRIEF 记载浩洋 2026-11-17 11:10 Asia/Shanghai 选择卡：「只读接入已核 r6 检测脚本」。仅补读取范围，不解冻场景/物理/检测参数。先在 W 做原胶囊 270 帧实测与缓存/保存重开硬门，均过才继续原已批 4.3 / 0–9s 成片 / G5。试算或网格零相交不得当 PASS。冻结条件内无法完成时必须写 ASK（需解冻哪一项及最小方案），允许在此停止；不重复盲渲，不凑 PASS。ASK 时在回复中给出标准 ask JSON 块（```ask { ... } ```）；runner 会另存 W\ASK_G1_FLAIL_r10.json，锁改为 waiting_ask。不要把 ASK 写成 PASS，不要伪造证据。
+
+禁止写入或改动：
+- 母版 C:\Users\Administrator\k2_scn01\v3e_r9_build\（assembled 必须保持 9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297，modules 必须保持 17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399）
+- r9 目录 C:\Users\Administrator\k2_replica\K2_006A01_greybox_g1_flail_r9（只读，禁止写入；锁已按授权 rename-only 收口，不要再改该 bak 或其他 r9 文件）：ASK EXIT_G1_FLAIL_r9.json 必须保持 baf6953d5b727ff729482ee56aadad9baa50e86a80ec04084c6de4c3553dd579；validation 必须保持 165ea9dbf986938a197e213bda43bbb3091c35d1647be9ead90fa9a09e7db935；ASK_G1_FLAIL_r9.json 必须保持 30e642dd014900385269692363200625e72fc071b11ec0b8894b0cb44613ed4a；工作副本必须保持 517e044d0979af35621e41b8b4980dc3ba70675a0924c631b1654d4ee50b6c10。不要运行 r9 旧回放脚本（SHA ac49dc6f8e6fa50dccde1c8b9dd589f86b8cd06866d14c17a01d23563419b489）。不得续 r9 会话 01a1e482-a9be-7673-9cde-66997152ab18。
+- r8 目录（只读）：ASK EXIT 必须保持 ae6f6fee89386e4397287704ca294024efc3d262401f33a7478ecea815396b94；validation 必须保持 946cacbc3e7152ca11bf80e02db108efede797d4cbdd79cad1e384b332889314；ASK 必须保持 09949375e7176f492c21ae2532fd232e4772dcb7899e9d3fb5321cb1f96f5399；工作副本必须保持 e9e717bd8b35231f536c25387e13265c94fa780d7432833a923801a47432be68。
+- r7 目录（只读）：FAIL EXIT 必须保持 036c35438c79c9c103e92165cc126790d9cdace2c10231ac117a81fae3f60dce。
+- r6 目录（只读，可只读核验检测源码，禁止运行旧工程或旧回放，禁止改 r6 文件）：FAIL EXIT 必须保持 fde83189066359f536a37b08ce95fbe3984ca17e93cdae6feffaed5d0143c092；已核检测脚本 C:\Users\Administrator\k2_replica\K2_006A01_greybox_g1_flail_r6\_mcp\r6_collision.py 必须保持 3f7cf956ff03008ff4e001d887542241d52ce82b09d92c47feb24eb169596902。
+- r2 / r5 / r4 / r3 / r1 / G1_PHYS 及更早树只读，旧 EXIT/mp4 不覆盖。对照片已拷到 W\ref。
+- 不上传、不发布（C14）；不开 Seedance；不渲 9s 之后；不改 CONFIG；不改 ~/.codex/config.toml；不开 G2/G3 甩击；不自动开 r11。
+
+只读接入（先静态清点，再复制）：先只读清点 r6_collision.py 的 imports/引用/副作用与必要依赖，按既有 SHA 逐项核验后把原字节复制到 W\ref\collision_validator（保持只读）。清单必须列源/目标/用途/既有期望 SHA 及源与副本 SHA，写 qa\collision_validator_manifest.json。无既有 SHA 的依赖只列待核项并 ASK，不现场散列自封冻结，不把缺依赖当成新冻结值，不猜检测参数。旁证只读副本已放 W\ref\capsule_definition_provenance_r8.json（SHA 必须保持 06d17114bca64474e2d5146339e869fbf86a4b060f6a98ebfd979adace3aa986），本轮再写 qa\capsule_definition_provenance.json。禁直接 exec/import 旧脚本顶层，不运行旧工程/旧回放。在 W 建最薄检测入口，隔离旧路径/副作用，只接已核算法/依赖，路径适配与算法等价留证；不改 ref 源码，无法隔离则 ASK，输出仅 W\qa。英雄显式 collision_radius_m=0.14，命中 signed_clearance_m < -1e-6；其他半径/轴端点/坐标空间/障碍排除规则从已核源码恢复，不另推替代。十一角色齐（英雄+六骷髅+四幸存者），不漏帧/角色、不新造缩代理、不改阈值/加豁免。旧结果不当本轮实测。来源不齐或需改定义则 ASK 退出。
+
+先起的全新 MCP 宿主已打开本 r10 工作复制件。缓存键用 bpy.app.driver_namespace['k2_g1_flail_r10']。不要续旧会话，不要另起第二份 Blender。不得关闭磁盘缓存或持久化检查，不得删门或把 false 写成 true。若再遇 EXCEPTION_ACCESS_VIOLATION 或 WinError 10054，立即停本轮、写 FAIL + 宿主日志（qa\host_failure.json 与 W\logs 里的 mcp 日志）后收尾，不要再开第二份 Blender，不要重启宿主，不得回退 5.2.1。
+
+本轮工作（硬；先 5.1 与 5.2，均过后再 5.3，再原已批 4.3 / 成片 / G5）：
+
+5.1 在 W 实测 F1–270 原胶囊。summary + 270 行 CSV 须 hits=0、revalidation_completed=true、无空帧；报最小净空/角色→障碍/帧。null / 试算 / 网格零相交不能替代。已碎家具退出静态固体，动态碎块/链球不进胶囊 BVH，守原规则；仍命中则 ASK，不改站位/阈值。写 qa\K2_006A01_g1_flail_collision_summary.json 与 qa\K2_006A01_g1_flail_collision_frames.csv。
+
+5.2 查重开 is_outdated=true。r9 保存重开 true、持久化 false，8 帧矩阵一致不算通过。仅在 W 诊断路径/烘焙/保存/重开，留完整缓存清单及状态/矩阵证据，不删门、不强置标志。最终改动后必须重烘焙、保存并重开；qa\flail_bake.json 的 persistent_disk_cache_verification_completed、saved_work_reopen_verified 须实证均为 true。仍 outdated 或需改冻结值则 ASK。
+
+5.3 复验真实撞墙：基线 F104 约 +0.86 mm；F105 / 3.4667s 相交约 -0.51 mm 且墙完整；F106 / 3.5s 释放。释放须由真实命中推导，禁止固定 F106 自动碎。写 qa\wall_impact.json、qa\hero_wall_mesh_overlap.json（主角对未碎授权墙须 0 帧相交）、qa\skeleton06_offset.json（坐标保持 20.393，Y/Z 未改）。最终改动后重查墙/胶囊/缓存。
+
+仅当 5.1 与 5.2（及 5.3 复验）通过后，才继续原已批家具碎裂视觉与 0–9s 成片/G5。家具命中/释放基线：DESK_WORK.002 F23/24、DESK_WORK.001 F32/33、CHAIR_OFFICE.003 F47/48、DESK_EXEC.001 F67/68、CHAIR_OFFICE.004 F238/239。修浮空、飞出支撑、桌体裁切；砸前完整；禁隐藏或缩小消失；不改冻结物理或扩布局；不砸角色/未授权墙；无法修则 ASK。qa\furniture_break.json 的 visual_verification_completed、all_fragments_landed_verified 须为真实 true。
+
+保留手柄运动学 + Bullet 链节/球；禁球位置关键帧。qa\flail_setup.json 保持 hand_attachment=true、grip_parent=GP_HeroRig/Wrist_R、shot_length_changed=false、ball_location_keyframes=false。
+
+冻结路线（不得改）：S01 [21.8,4.2]→[18.2,4.2]；S02→[16.5,8.2]；S03→[18.5,10.5]。成片相机必须保持 r2 / G1_PHYS 斜俯视透视跟拍，禁止 ORTHO。写出 qa\camera_vs_ref.json。
+
+成片规格：9.0s / 270 帧 / 30fps / 800×1000，路径 out\K2_006A01_g1_flail_L7.mp4，H.264 High，无音轨。不要覆盖旧轮成片，不要写入 r9 / r8 / r7 / r6 / r5 / r4 / r3 / r2 / r1 树。
+
+还要交付（完整 PASS 时全部写入 EXIT.evidence；若 ASK 停止则按已完成诊断项据实列证据，不要伪造其余项，不要写 result=PASS）：
+- 全片视频：out\K2_006A01_g1_flail_L7.mp4
+- flail_setup：qa\flail_setup.json
+- flail_bake：qa\flail_bake.json
+- wall_impact：qa\wall_impact.json
+- furniture_break：qa\furniture_break.json
+- 穿插摘要：qa\K2_006A01_g1_flail_collision_summary.json
+- 穿插逐帧：qa\K2_006A01_g1_flail_collision_frames.csv
+- 主角穿墙：qa\hero_wall_mesh_overlap.json
+- 站位保持：qa\skeleton06_offset.json
+- 检测接入清单：qa\collision_validator_manifest.json
+- 胶囊定义来源：qa\capsule_definition_provenance.json
+- 俯视S01 / S02 / S03 / 总览：out\K2_006A01_g1_flail_top_S01.png、_S02.png、_S03.png、out\K2_006A01_g1_flail_top_overview.png
+- 并排S01 / S02 / S03：out\compare\K2_006A01_g1_flail_S01_sidebyside.png、_S02_sidebyside.png、_S03_sidebyside.png（两边须同为斜俯视）
+- qa\greybox_review.json、qa\camera_vs_ref.json
+- qa\g5_playback.json、qa\g5_playback\start.png、qa\g5_playback\end.png
+- 工作复制件：work\K2_006A01_greybox_g1_flail.blend
+- 母文件开工前/收尾后 SHA：qa\base_sha_before.json、qa\base_sha_after.json
+- 阶段状态：STATUS.md（简体中文，UTF-8，回读无 ?；session 写本会话真实 id）
+
+参考片 W\ref\1614_3588154883786494088.mp4 sha256=42b4b556de141650619f554216766f2009a2b0a81eb9759b12ba24e71797f671（本段只用 0–9s）。已核 r2 成片只对照：W\ref\K2_006A01_g1_flail_r2_L7.mp4 = 493ded7df5b940d10173a3c3bf37a8abd0ade8a12ab56bc16d86a551ccac7a50。已核 G1_PHYS 成片只对照：W\ref\K2_006A01_g1_phys_L7.mp4 = 80e3d7eefd240f2b9fa8b24a11d86195be183ce3fe0f1e820a5a8bf39a0b8823。
+
+G5 实时静音回放为硬项（完整 PASS 时必须做；ASK 停止则不要为凑门去跑）：必须用已放好的本轮唯一允许脚本 W\ref\run_live_playback.py（SHA 必须始终为 80383522af79042d8f4c1fec4b000f80b01ed9ae7038df4bef2f982c88211fd3；开工前先核脚本内 W 路径确实是 r10；不要另写替代脚本，不要再改计时条件和阈值；不要运行 r9 旧脚本 ac49dc6f… 或更早轮次脚本）。命令：
+C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe W\ref\run_live_playback.py --expected-sha256 <成片全长sha> --session-id <本会话真实 id>
+ffplay 在 C:\Users\Administrator\AppData\Local\Microsoft\WinGet\Links\ffplay.exe。参数必须含 -an -volume 0 -sync video -noframedrop，禁止带 -autoexit。可见窗口，实时 1.0x。脚本按原条件（媒体钟到 9.0s 且首截图后再过 9.0s）采到 end.png 之后，用已有 reap_ffplay / 墙钟+60s 超时回收。end.png 必须是真实 PNG。qa\g5_playback.json 至少含 player/command/argv（无 -autoexit）、muted=true、Asia/Shanghai 起止墙钟、wall_clock_sec >= 9.0、start/end_screenshot、silent_playback.performed=true 仅当这次实时回放真正完成，script_sha256_before 与 after 均应等于 80383522af79042d8f4c1fec4b000f80b01ed9ae7038df4bef2f982c88211fd3（相对 r9 脚本 ac49dc6f… 只改了 W 路径到 r10）。环境拒绝就如实写 FAIL。缺 G5 不得写 PASS。
+
+MCP：宿主已由 pre 在 127.0.0.1:9876 拉起（全新进程，只打开本 r10 工作复制件）。不要再开第二个 Blender。不要杀其他任务或遗留进程（ChatGPT/Codex 桌面、Echo、pid 20640/36816 等）。Python 用 C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe；ffmpeg/ffprobe/ffplay 用 WinGet Links 绝对路径。Blender 必须是官方 5.2.4 便携版：C:\Users\Administrator\blender\blender-5.2.4-windows-x64\blender.exe（--version 与 bpy.app.version_string 均须为 5.2.4）。现装 5.2.1 禁用，不得覆盖、卸载、使用或回退。需要命令行跑 Blender 时必须用上述 5.2.4 的 blender.exe，加 --background --factory-startup，并写日志到 W\logs。不改 Codex 配置。
+
+灰模口径：无贴图灰阶，禁 ImageTexture，禁「贴图去色」；UI/FX 只留锚点。
+
+EXIT：写 W\EXIT_G1_FLAIL_r10.json，stage 必须是 "G1_FLAIL_r10"。session 必须用本会话 HEADER 里的真实 session id，禁止 unknown，禁止复用旧轮（含 r9 01a1e482-a9be-7673-9cde-66997152ab18、r8 01a1e415-9c29-73c0-868e-607b72f2ad3e 及更早 G1/G2/G3/STITCH/r1–r7）会话。一次写成合法 UTF-8 无 BOM JSON。写完后跑官方校验器（脚本为 UTF-8 带 BOM，勿另存无 BOM 副本）：
+powershell -NoProfile -ExecutionPolicy Bypass -File W\_runner\validate_exit.ps1 -Root W -Phase G1_FLAIL_r10 -SessionStart <W\logs\SESSION_G1_FLAIL_r10_START.txt 里的时间>
+校验器会在覆盖前备份本轮 EXIT（只在 r10 树内）。不要自己另写一套校验去覆盖官方结果，不要去改 r9 / r8 / r7 / r6 / r5 / r4 / r3 / r2 / r1 EXIT 或 ASK。runner finally 里会再跑一次同一校验器，这是预期行为。未完成不要写 PASS。缺 G5、穿插非 0 或 hits 为 null、墙未真实接触、Skeleton06 不是保持 20.393、家具视觉两标志非 true、或两项持久化标志非真实 true，均不得写 PASS。有未结 ASK 时不得写 PASS。将近 1.5 小时或约 150 次调用须在完整子交付处收尾，不续旧会话。截止为自 HEADER_OK 起约 1.5 小时，到期不续。
+
+不要做 Seedance，不要再拼 0–40s，不要开 007 L4 / KOA r3 / SCN01 MCP r2，不要开 G2/G3 甩击，不要自动开 r11。

@@ -1,0 +1,198 @@
+{
+ "generated_at": "2026-11-11 09:52:17 +0800",
+ "materials": 769,
+ "videos": 763,
+ "coverage": {
+  "切片完成": 763,
+  "非视频·图片": 6
+ },
+ "materials_with_segments": 763,
+ "segments": 5494,
+ "stat_units": 4323,
+ "segments_per_material": 7.2,
+ "edit_ops": {
+  "拆分": 854,
+  "保留": 4539,
+  "合并": 101
+ },
+ "inherit": {
+  "沿用基准": 2091,
+  "新增切分": 650
+ },
+ "result_basis": {
+  "画面": 5494
+ },
+ "repeat_groups": 225,
+ "incomplete_segments": 84,
+ "func_label_dist": {
+  "冲突": 878,
+  "反馈": 665,
+  "玩法": 1164,
+  "CTA": 163,
+  "钩子": 599,
+  "成长": 828,
+  "卖点": 1118,
+  "节奏": 39,
+  "UI": 40
+ },
+ "framehash": {
+  "hashed": 763,
+  "params": {
+   "SAME": 0.7,
+   "SUSPECT": 0.6,
+   "MIN_OVL_frames": 10,
+   "MIN_COVER": 0.4,
+   "HOOK_N": 10,
+   "HOOK_C": 0.6,
+   "HOOK_K": 4,
+   "fps": 2,
+   "feature": "8x8灰度零均值归一相关"
+  },
+  "same_base_pairs": 1427,
+  "suspect_pairs": 287,
+  "groups": 139,
+  "followers": 362,
+  "hook_pairs": 5029
+ },
+ "lineage": {
+  "基准": 102,
+  "是": 312,
+  "非视频·图片": 6,
+  "无法判断": 146,
+  "否": 200,
+  "基准(单成员族)": 3
+ },
+ "new_families": 77,
+ "members_split_out": 312,
+ "cross_number": {
+  "text_candidates_TH045": 0,
+  "sens_0_35": 0,
+  "sens_0_55": 0,
+  "hook_reuse": 5029
+ },
+ "family_fixes": {
+  "fix1_16680B02": {
+   "core": "否",
+   "family": "KOA_16680"
+  },
+  "fix2_14304D10": {
+   "core": "是",
+   "family": "KOA_14304#KOA_14304D10",
+   "reason": "家族修正②：画面为绿地行军混战后围城，与D01雪岛合并方阵不同底片；是否替换核心待看14304A01定"
+  },
+  "fix3_hook": [
+   "跨编号复用钩子(R6):跨编号复用钩子，不并族"
+  ],
+  "override_log": [
+   {
+    "material_id": "KOA_16680B02",
+    "codex_before": {
+     "core": "否",
+     "fid": "KOA_16680",
+     "reason": "沿用方阵过桥、炸桶清场、塔火力、过门与终局压制"
+    },
+    "after": {
+     "core": "否",
+     "fid": "KOA_16680"
+    }
+   },
+   {
+    "material_id": "KOA_14304D10",
+    "codex_before": {
+     "core": "是",
+     "fid": "KOA_14304#KOA_14304D10",
+     "reason": "狮头炮清场换为倍增增益扩军后围城"
+    },
+    "after": {
+     "core": "是",
+     "fid": "KOA_14304#KOA_14304D10"
+    }
+   }
+  ]
+ },
+ "assemble_repair": {
+  "issue": "assemble.py KeyError seg_idx：out/seg_b05.json 中 30 条素材全部片段缺 seg_idx（186 段）。validate_seg 用 .get 未强制该字段，批次校验为 0 错。上游 14+19 切批与 8 个家族批均齐全且校验 0 错，未重切、未重判家族。",
+  "fix": "assemble 对缺省 seg_idx 按该素材已按时间排序的片段顺序补 1..n（与其余 733 条素材的 1-based 编号一致）；不改阈值、不改 CONFIG/params.json、不改 out/ 原 JSON。",
+  "materials": 30,
+  "segments": 186,
+  "source": "out/seg_b05.json",
+  "material_ids": [
+   "KOA_15032B01",
+   "KOA_15032G01",
+   "KOA_15032S01",
+   "KOA_15039B01",
+   "KOA_15039G01",
+   "KOA_15039G02",
+   "KOA_15039S01",
+   "KOA_15072B01",
+   "KOA_15072B02",
+   "KOA_15072G01",
+   "KOA_15072G03",
+   "KOA_15072G04",
+   "KOA_15072S01",
+   "KOA_15079G01",
+   "KOA_15079G03",
+   "KOA_15079S01",
+   "KOA_15087B01",
+   "KOA_15087G01",
+   "KOA_15087S01",
+   "KOA_15093A01",
+   "KOA_15093D02",
+   "KOA_15093K01",
+   "KOA_15093S01",
+   "KOA_15101A01",
+   "KOA_15101A02",
+   "KOA_15101S01",
+   "KOA_15128A01",
+   "KOA_15128B01",
+   "KOA_15128D01",
+   "KOA_15128S01"
+  ]
+ },
+ "diff_vs_p2": {
+  "segments": {
+   "p2": 4147,
+   "r2": 5494,
+   "r2_stat_units": 4323
+  },
+  "families": {
+   "origin": 105,
+   "p2_after_split": 178,
+   "r2_after_split": 182,
+   "p2_new_families": 73,
+   "r2_new_families": 77
+  },
+  "boundary": {
+   "materials_compared": 763,
+   "materials_boundary_changed": 661,
+   "cut_points_added": 2358,
+   "cut_points_removed": 1090,
+   "tolerance_s": 0.5
+  },
+  "lineage_changed_members": 27,
+  "sub_realplay_p2": {
+   "实机": 1040,
+   "实机加工": 2374,
+   "非实机玩法": 733
+  },
+  "sub_realplay_r2": {
+   "伪实机": 2907,
+   "CG": 1306,
+   "AI生成": 680,
+   "2D动画": 329,
+   "实机录屏": 272
+  }
+ },
+ "hard_gates": {
+  "all_materials_have_status": true,
+  "images_excluded": true,
+  "no_unsplit_with_caption": true,
+  "cause_action_result_nonempty": true,
+  "vocab_ok": true,
+  "repeat_group_consistent": true,
+  "lineage_judged": true,
+  "fix1": true,
+  "fix2": true,
+  "fix3": true
+ }
+}

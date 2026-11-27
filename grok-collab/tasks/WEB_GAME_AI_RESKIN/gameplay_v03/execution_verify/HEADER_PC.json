@@ -1,0 +1,107 @@
+{
+  "source": "HEADER_VERIFY.json",
+  "sha256": "e57b23dc2c721ffcdde16edd9abb10c59ba575e836cc93f0f11adc45de42c99d",
+  "header": {
+    "stage": "VERIFY",
+    "header_ok_time": "2026-11-25T22:49:06+08:00",
+    "deadline_time": "2026-11-26T00:19:06+08:00",
+    "timezone": "Asia/Shanghai",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra",
+    "service_tier": "default",
+    "service_tier_rollout": "default",
+    "service_tier_evidence": "explicit CLI override service_tier=default; --ignore-user-config plus windows.sandbox=elevated; thread_settings_applied.service_tier verified",
+    "session_id": "01a2132e-7901-7de0-81b1-5f3796ac5fef",
+    "runner_pid": 31844,
+    "codex_pid": 24824,
+    "workdir": "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v03_T3_r2",
+    "machineId": "d812de87-cbd5-4df2-999c-d02ba6616ca1",
+    "sandbox": {
+      "type": "workspace-write",
+      "network_access": false,
+      "exclude_tmpdir_env_var": false,
+      "exclude_slash_tmp": false
+    },
+    "permission_profile": {
+      "type": "managed",
+      "file_system": {
+        "type": "restricted",
+        "entries": [
+          {
+            "path": {
+              "type": "special",
+              "value": {
+                "kind": "root"
+              }
+            },
+            "access": "read"
+          },
+          {
+            "path": {
+              "type": "path",
+              "path": "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v03_T3_r2"
+            },
+            "access": "write"
+          },
+          {
+            "path": {
+              "type": "special",
+              "value": {
+                "kind": "slash_tmp"
+              }
+            },
+            "access": "write"
+          },
+          {
+            "path": {
+              "type": "special",
+              "value": {
+                "kind": "tmpdir"
+              }
+            },
+            "access": "write"
+          },
+          {
+            "path": {
+              "type": "path",
+              "path": "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v03_T3_r2\\.git"
+            },
+            "access": "read",
+            "missing_path_behavior": "skip"
+          },
+          {
+            "path": {
+              "type": "path",
+              "path": "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v03_T3_r2\\.agents"
+            },
+            "access": "read",
+            "missing_path_behavior": "skip"
+          },
+          {
+            "path": {
+              "type": "path",
+              "path": "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v03_T3_r2\\.codex"
+            },
+            "access": "read",
+            "missing_path_behavior": "skip"
+          },
+          {
+            "path": {
+              "type": "path",
+              "path": "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v03_T3_r2\\.aws"
+            },
+            "access": "read",
+            "missing_path_behavior": "skip"
+          }
+        ]
+      },
+      "network": "restricted"
+    },
+    "approval_policy": "never",
+    "cli_version": "0.171.0-alpha.13.2",
+    "codex_exe": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1120.5083.0_x64__2p2nqsd0c76g0\\app\\resources\\codex.exe",
+    "rollout_path": "C:\\Users\\Administrator\\.codex\\sessions\\2026\\11\\25\\rollout-2026-11-25T22-49-03-01a2132e-7901-7de0-81b1-5f3796ac5fef.jsonl",
+    "session_started_at_shanghai": "2026-11-25T22:49:04.351000+08:00",
+    "new_session_not_resume": true
+  }
+}

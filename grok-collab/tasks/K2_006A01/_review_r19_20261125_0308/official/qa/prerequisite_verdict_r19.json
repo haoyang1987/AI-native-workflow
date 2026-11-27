@@ -1,0 +1,40 @@
+{
+  "stage": "G1_FLAIL_r19",
+  "session": "01a20e9e-e25e-71f1-bc61-202d5774e3b1",
+  "result": "ASK",
+  "failure_count": 1,
+  "working_blend_sha256": "b832776b44a5c6ca31f9335a2b2e6afffac448ce3eeee0a9ae75a08ed7c55a27",
+  "failed_prerequisite": "§4.7 全部可见家具碎块实际落地。冻结桌片停在完整墙顶，F24–270 各帧底面均高于全部地板顶面。",
+  "wall_top_shard": {
+    "object": "R6_Shard_DESK_WORK.002_010",
+    "index": 125,
+    "authorized": false,
+    "frame": 270,
+    "center_m": [
+      22.22291374206543,
+      5.998226165771484,
+      1.2842539548873901
+    ],
+    "floor_range_pass": true,
+    "end_speed_m_s": 0.00011444091796875,
+    "bottom_z_m": 1.1805152893066406,
+    "highest_overlapping_floor_top_m": 0.10100000351667404,
+    "clearance_above_floor_m": 1.0795152857899666,
+    "underlying_structures": [
+      "WALL_STR_2M_INST_015",
+      "WALL_STR_2M_INST_016"
+    ],
+    "lowest_visible_bottom_z_m": 0.21355967223644257,
+    "minimum_bottom_frame": 24,
+    "max_abs_matrix_delta_vs_r18": 0.0,
+    "max_abs_matrix_delta_vs_original_pre": 2.980232238769531e-07,
+    "in_final_camera_frame": false,
+    "still_render_enabled": true
+  },
+  "all_54_floor_range_pass": true,
+  "approved_five_grounded_and_stationary": true,
+  "visual_contact_sheet": "prerequisite_contact_sheet_r19.jpg",
+  "section": "elevated_support_section_r19.png",
+  "full_film_rendered": false,
+  "g5_performed": false
+}

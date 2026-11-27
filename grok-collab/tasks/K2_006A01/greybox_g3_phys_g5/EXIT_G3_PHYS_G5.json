@@ -1,0 +1,164 @@
+{
+  "result": "PASS",
+  "session": "01a1d4f8-7005-7180-9965-20a2f116f3bb",
+  "stage": "G3_PHYS_G5",
+  "orig_session": "01a1d495-2825-7cf1-bef7-dd49dc2db98a",
+  "orig_exit_sha256": "b7ccb1af4b3d85d4ac97cb283abf301263a342ec4ec00f05fe0c989a876e0fe4",
+  "orig_validation_sha256": "f33f7085a07f308dc1bfac4222ea69c995c2e7c8e3a609c7351f9cd12340370e",
+  "script_sha256_before": "16d52274fa11865673369bc8943995461edbdedec02f20f57476c390ffd052c3",
+  "script_sha256_after": "11a1773f7b05982c9b6d35b106a781914898ac984c7b312de32e37de6e9b92fb",
+  "reason": "本轮完整可见实时静音回放完成，首尾截图墙钟间隔 16.188793 秒，真实 end.png 已采得；28 项证据已通过官方校验，全部冻结 SHA 未变。",
+  "base_sha_before": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g3_phys\\qa\\base_sha_before.json",
+  "base_sha_after": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g3_phys\\qa\\base_sha_after.json",
+  "failures": 0,
+  "status_backup": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g3_phys\\STATUS.md.bak_G3_PHYS_G5_20261113_205813_395680",
+  "base_sha_after_backup": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g3_phys\\qa\\base_sha_after.json.bak_G3_PHYS_G5_20261113_205813_395680",
+  "evidence": [
+    {
+      "check": "mp4",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g3_phys\\out\\K2_006A01_g3_phys_L11.mp4",
+      "sha256": "043a94f720d0a47fc7e5aa2752b910b60495c38da5d1c213a18822aa4579b39a"
+    },
+    {
+      "check": "collision",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g3_phys\\qa\\K2_006A01_g3_phys_collision_summary.json",
+      "sha256": "9d78fef9b8109b78cbe4495317c6ee297c53b98d3490579ebcd11befa7940f8f"
+    },
+    {
+      "check": "collision_csv",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g3_phys\\qa\\K2_006A01_g3_phys_collision_frames.csv",
+      "sha256": "ebe3c3ede6644ef5c52427315095621cd59670e24718180e73593e2df77dd8b0"
+    },
+    {
+      "check": "top_S07",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g3_phys\\out\\K2_006A01_g3_phys_top_S07.png",
+      "sha256": "13bb1312707dc13d2ab50785a650c0a8b1bb1bee70af9083bc9f8fdaa88de4aa"
+    },
+    {
+      "check": "top_S08",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g3_phys\\out\\K2_006A01_g3_phys_top_S08.png",
+      "sha256": "7b4edd22f0e6160479088b10af05b5b4bf8edad931b0b0a9b31a13371e2e4b1d"
+    },
+    {
+      "check": "top_S09",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g3_phys\\out\\K2_006A01_g3_phys_top_S09.png",
+      "sha256": "3fa3a6d77dcb8e335170ff5be084997da96101805700f9f8375972dc2e82eda4"
+    },
+    {
+      "check": "top_overview",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g3_phys\\out\\K2_006A01_g3_phys_top_overview.png",
+      "sha256": "cc454f623847b1d2b2d0773d57a33348a24aca7b1171213500d5b5f68cb92a97"
+    },
+    {
+      "check": "compare_S07",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g3_phys\\out\\compare\\K2_006A01_g3_phys_S07_sidebyside.png",
+      "sha256": "e05111fb4a599833a045fcb4651554a734d5e487be13c0a6e9f1ba7f77ba39be"
+    },
+    {
+      "check": "compare_S08",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g3_phys\\out\\compare\\K2_006A01_g3_phys_S08_sidebyside.png",
+      "sha256": "e2500c1edd48aa77053939277b27e8d04ac401238b54dc15ab75fb4099cce4ca"
+    },
+    {
+      "check": "compare_S09",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g3_phys\\out\\compare\\K2_006A01_g3_phys_S09_sidebyside.png",
+      "sha256": "f1232e0fce4e29ae9e9c379f0d51bf26b7961b410e0350c3a29dc4c39b6e6ed8"
+    },
+    {
+      "check": "greybox_review",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g3_phys\\qa\\greybox_review.json",
+      "sha256": "a2a1f9d31cd026b3720d0eea852866bd37676ed26798bbe0b1ddfdfd4f966d54"
+    },
+    {
+      "check": "camera_vs_ref",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g3_phys\\qa\\camera_vs_ref.json",
+      "sha256": "ffbd7047ba6ad22ed9b452d5f5f3598dc40ba7726c5214d9ddcc75e26592e1b9"
+    },
+    {
+      "check": "g5_playback",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g3_phys\\qa\\g5_playback.json",
+      "sha256": "5dfc998e2560894150390fb487da9f6fe553e0275fcac4db1ec2720082fdc597"
+    },
+    {
+      "check": "base_sha_before",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g3_phys\\qa\\base_sha_before.json",
+      "sha256": "5ce216d7f02a7cf28b6c28f424de69437d6c54d798df23f66bc68795e72a5475"
+    },
+    {
+      "check": "base_sha_after",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g3_phys\\qa\\base_sha_after.json",
+      "sha256": "b85a13363c72a141dc2657556806bfc908a14a681fc5bc8e3149b8304543334c"
+    },
+    {
+      "check": "physics_events",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g3_phys\\qa\\physics_events.json",
+      "sha256": "74e9d7b7e5b23cfca49f5efd58380f82c9cac76646bb5707e092f533471411dc"
+    },
+    {
+      "check": "physics_bake_summary",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g3_phys\\qa\\physics_bake_summary.json",
+      "sha256": "c35e87cbed0a2edd814709a76557e549f0e478658c9dcd843b6ba05e5c8776e9"
+    },
+    {
+      "check": "physics_replay_check",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g3_phys\\qa\\physics_replay_check.json",
+      "sha256": "d52222419c5f4b7d476884845b38bc1073d43db203088689052c5daffed267ff"
+    },
+    {
+      "check": "frame_consistency",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g3_phys\\qa\\frame_consistency.json",
+      "sha256": "2113d53ebf6c1cd6902e7ae9ef4e4766eca1e88e4191b35315ff5cffdb2ee2f2"
+    },
+    {
+      "check": "camera_visual_review",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g3_phys\\qa\\camera_visual_review.json",
+      "sha256": "0280eea292391433909671964823db86252c5b2bc265eb462da631eef6145354"
+    },
+    {
+      "check": "input_locks",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g3_phys\\qa\\input_locks.json",
+      "sha256": "d04355e3b9533c7ee0a9dfc7f5c7dd5de77894dd1e213917f0903edf4311df81"
+    },
+    {
+      "check": "c18_asset_search",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g3_phys\\qa\\c18_asset_search.json",
+      "sha256": "dc7ad2ebea6b5caf3eec1cd99a978d7c9519ecead55a9f6cf6ef69675b8d6858"
+    },
+    {
+      "check": "work_blend",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g3_phys\\work\\K2_006A01_greybox_g3_phys.blend",
+      "sha256": "6287ef7918a1236900429972d95a8a5d3269974f8ee53ac253ad84512b92cb3c"
+    },
+    {
+      "check": "STATUS",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g3_phys\\STATUS.md",
+      "sha256": "fff5bdddf5162cff262df8f2a7c43cd2d06ae3c75b9dd2d264f916a58d142876"
+    },
+    {
+      "check": "keyframe_contact",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g3_phys\\qa\\keyframe_contact.png",
+      "sha256": "ac82ccd524570cc04ee709de9eee72008af453dd449dd3d5a894474faf8b7dff"
+    },
+    {
+      "check": "small_screen",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g3_phys\\qa\\small_screen_contact.png",
+      "sha256": "a422fcb63b5721db5c6f2e98003918eae8d1d5c18a70ed257ae5d87439632795"
+    },
+    {
+      "check": "g5_start",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g3_phys\\qa\\g5_playback\\start.png",
+      "sha256": "47bdbf4e8ab3bd1e458a52b8c80d3d75849feccd0aa30836a42dbeba96e3ef08"
+    },
+    {
+      "check": "g5_end",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g3_phys\\qa\\g5_playback\\end.png",
+      "sha256": "4fecdf0170e2363973a64ddc0c75bb2b26ab04acd6859aaf58c0c498aa9bc905"
+    }
+  ],
+  "official_validation": {
+    "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g3_phys\\EXIT_G3_PHYS_G5.validation.json",
+    "verdict": "PASS",
+    "failures": 0
+  },
+  "status_pre_final_backup": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g3_phys\\STATUS.md.bak_G3_PHYS_G5_pre_final_20261113_205859_767609"
+}

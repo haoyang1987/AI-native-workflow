@@ -1,0 +1,91 @@
+{
+  "stage": "G1_PHYS",
+  "session": "01a1cd90-ea40-7052-940b-faa91d4be9e1",
+  "hard_gates": "PASS",
+  "camera_visual_review": {
+    "status": "PASS",
+    "evidence": [
+      "out/compare/K2_006A01_g1_phys_S01_sidebyside.png",
+      "out/compare/K2_006A01_g1_phys_S02_sidebyside.png",
+      "out/compare/K2_006A01_g1_phys_S03_sidebyside.png"
+    ],
+    "observation": "参考与灰模均为斜俯视；墙正侧面可见，成片不是正下方ORTHO。"
+  },
+  "visible_break_review": {
+    "status": "PASS",
+    "impact_frame": 106,
+    "time_s": 3.5,
+    "piece_count": 50,
+    "evidence": "qa/impact_contact_sheet.png",
+    "observation": "F105完整墙，F106开始碎裂，F109/F121飞散，之后落地与堆叠。50个碎块来自真实Bullet解算，45块直接接触地面，5块堆叠或低速滚动。"
+  },
+  "collision": {
+    "hits": 0,
+    "frames": 270,
+    "character_frames": 2970,
+    "scope": "英雄半径0.14m，NPC默认0.18m的声明胶囊与静态实体；动态碎块另做刚体地面/墙面碰撞。不是角色所有四肢的逐顶点碰撞结论。"
+  },
+  "G5": {
+    "status": "PARTIAL_BEST_EFFORT",
+    "mute": {
+      "status": "CHECKED",
+      "audio_stream_count": 0,
+      "full_video_decode_exit_code": 0,
+      "evidence": "qa/video_probe.json"
+    },
+    "small_screen": {
+      "status": "VISUALLY_REVIEWED",
+      "cell_size": [
+        200,
+        250
+      ],
+      "frames": [
+        46,
+        105,
+        121,
+        140,
+        200,
+        226
+      ],
+      "evidence": "qa/small_screen_contact.png",
+      "observation": "小屏下完整墙与碎塌后的差异可辨认。"
+    },
+    "keyframes": {
+      "status": "VISUALLY_REVIEWED",
+      "frames": [
+        1,
+        46,
+        91,
+        105,
+        106,
+        109,
+        121,
+        140,
+        180,
+        226,
+        250,
+        270
+      ],
+      "evidence": "qa/final_contact_sheet.png"
+    },
+    "desktop_continuous_playback": {
+      "status": "NOT_PERFORMED",
+      "reason": "本阶段按尽力口径完成静音、解码、小屏和关键帧审阅；未抢占桌面，未在播放器按正常速度连续观看。"
+    }
+  },
+  "limitations": [
+    "C18本地副本无可破坏墙资产，碎块为灰模占位。",
+    "沿用C18主角与已批布局；角色较宽、姿态与参考直立主角不同，未做像素级反求。",
+    "胶囊静态穿插门不包括动态碎块与角色肢体的逐顶点检测。"
+  ],
+  "source_asset_inventory": [
+    "CHR-0001_zhujiao_Rig.blend",
+    "CHR-0001_zhujiao_Rig_skeleton.fbx",
+    "CHR-0004_kulou01.blend",
+    "CHR-0004_kulou01_skeleton.fbx",
+    "CHR-0005_kulou02.blend",
+    "CHR-0005_kulou02_skeleton.fbx",
+    "CHR-0010_Model_basketball_leader_monster.blend"
+  ],
+  "reviewed_at": "2026-11-12T10:46:36.110450+08:00"
+}

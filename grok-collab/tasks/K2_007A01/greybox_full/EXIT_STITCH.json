@@ -1,0 +1,116 @@
+{
+  "result": "PASS",
+  "session": "01a1d0ab-be05-71d3-bc79-b0525fc38f0d",
+  "stage": "STITCH",
+  "base_sha_before": {
+    "session": "01a1d0ab-be05-71d3-bc79-b0525fc38f0d",
+    "checked_at": "2026-11-13T00:52:42.883011+08:00",
+    "assembled": "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297",
+    "modules": "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399",
+    "matches_locks": true
+  },
+  "base_sha_after": {
+    "session": "01a1d0ab-be05-71d3-bc79-b0525fc38f0d",
+    "checked_at": "2026-11-13T00:57:06.046782+08:00",
+    "assembled": "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297",
+    "modules": "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399",
+    "matches_locks": true
+  },
+  "evidence": [
+    {
+      "check": "完整成片",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_stitch\\out\\K2_007A01_full_0-26.mp4",
+      "sha256": "2a1c82f0b319922c5ab62d8c0ac9abb04fae84901a1ab2cfb5561d486d05c169"
+    },
+    {
+      "check": "成片规格",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_stitch\\qa\\ffprobe_full.json",
+      "sha256": "a6144c4b9fcea737d09a5c9a1ff2b9c8dbde08a8bc1af624aa827dac8488df2e"
+    },
+    {
+      "check": "连续接缝与源片 SHA",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_stitch\\qa\\stitch_seams.json",
+      "sha256": "8ca127fb79172720aed7a5affe609e4d93f3d9338a5cb340ca5e2eb00b60d5e8"
+    },
+    {
+      "check": "接缝联系表",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_stitch\\qa\\seam_contact.png",
+      "sha256": "e197432115ceb0c91ce7e0c4ca64fe8bf973685baa7d82600c44f0c306239095"
+    },
+    {
+      "check": "官方实时静音回放",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_stitch\\qa\\g5_playback.json",
+      "sha256": "43b44e7325ddb693f1f54d302f7611c38a5c38bd5ad5cb7c6284b7647ff8d94c"
+    },
+    {
+      "check": "RG1 只读源片副本",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_stitch\\ref\\K2_007A01_rg1_S01-S04.mp4",
+      "sha256": "8f3a4aed5adb31d9c5972aa3cee10f5039addd772a9e9e6db58efc6904b333bf"
+    },
+    {
+      "check": "RG2 只读源片副本",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_stitch\\ref\\K2_007A01_rg2_S05-S06.mp4",
+      "sha256": "0ee243796a9e2d4dd8bfdec131b2e64534f02be861a643aa1718b44d3d852c61"
+    },
+    {
+      "check": "母版开工 SHA",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_stitch\\qa\\base_sha_before.json",
+      "sha256": "fcbbf26cd3149aa42986b511c26ed8bcc66e842f72b50028b8d5339865f4e81c"
+    },
+    {
+      "check": "母版收尾 SHA",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_stitch\\qa\\base_sha_after.json",
+      "sha256": "4227da86ae45e6ba8caf954c7f21d2ae003d2af6f197bf8d13e732ee016fbfab"
+    },
+    {
+      "check": "阶段状态",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_stitch\\STATUS.md",
+      "sha256": "3ca551e45f0f0a412850a006ed9bd2033bc4c63aa7d51d8bc33cdb101691fb95"
+    },
+    {
+      "check": "逐帧顺序比对",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_stitch\\qa\\frame_sequence_check.json",
+      "sha256": "4e599aa4b3fb8b9aa04f86e8b3b792189249bc1a3f03ed411d85bf06c1712a27"
+    },
+    {
+      "check": "RG1 逐帧 SHA256",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_stitch\\qa\\frames_rg1.sha256",
+      "sha256": "7eb3b417f1c89262383a763039e903fae713a8a4a73d363a617f9d48ebbc3bc5"
+    },
+    {
+      "check": "RG2 逐帧 SHA256",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_stitch\\qa\\frames_rg2.sha256",
+      "sha256": "d2fbc8a5bc4269d5a9aa10464b2ba436c73f64ad361e788b97ed477ad7995511"
+    },
+    {
+      "check": "成片逐帧 SHA256",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_stitch\\qa\\frames_full.sha256",
+      "sha256": "7e92dfba63ad95d1c4bc9a06a81893c3b1be13846ae09d0a6a53510aa6352d0f"
+    },
+    {
+      "check": "回放开始截图",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_stitch\\qa\\g5_playback\\start.png",
+      "sha256": "dead1d378a77b0cca269904d54a11b9c08bc9655e0164f2cd1f8516363810e57"
+    },
+    {
+      "check": "回放结束截图",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_stitch\\qa\\g5_playback\\end.png",
+      "sha256": "04f66c0f958b39f60015e6e964a923c806f8289d1abf8f59b4bdb17889e15f9a"
+    },
+    {
+      "check": "源片收尾 SHA",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_stitch\\qa\\source_sha_after.json",
+      "sha256": "5eb892ef92b5dd4d7a1c7c74468906551f71e593ca4f6a731e39cb76f1793f77"
+    },
+    {
+      "check": "拼接执行记录",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_stitch\\qa\\concat_execution.json",
+      "sha256": "3c9e1ec6720d1418c1e0378b068ba707f610936f91357ecc218d70a73ddaa293"
+    },
+    {
+      "check": "拼接日志",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_stitch\\qa\\ffmpeg_concat.log",
+      "sha256": "457f0a453c2da775662837489efe5c59ba1919a9a52f892b31c54178ffb06ea5"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "stage": "MODIFY_V05",
+  "hop": 1,
+  "started": "2026-11-27T11:18:24.790+08:00",
+  "ended": "2026-11-27T11:18:25.935+08:00",
+  "host": "BJQJPC-0853",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "product_version": "158.0.8127.37",
+  "browser_pid": 62072,
+  "browser_returncode_before_cleanup": 2147483651,
+  "isolated_profile": true,
+  "arguments": [
+    "--user-data-dir=<isolated-temp>/profile",
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--disable-background-networking",
+    "--disable-sync",
+    "--new-window"
+  ],
+  "acquisition": "One ordinary desktop Chrome process, default graphics settings. Game canvas from createArt + createSimulation, K2 selected. Same A-front wall, seed 606, input -Z for ticks 1..168 then Idle until tick 240. Default 540x960 camera.",
+  "outcome": "BROWSER_EXITED_BEFORE_COMPLETE_CAPTURE",
+  "requests": [
+    "/v04/wall"
+  ],
+  "browser_messages": [
+    "[62072:19424:1127/111825.370:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790",
+    "[62072:19424:1127/111825.402:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790",
+    "[62072:19424:1127/111825.448:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790",
+    "[62072:19424:1127/111825.480:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790"
+  ],
+  "errors": [],
+  "frames": {},
+  "captured_frames": 0,
+  "playability_verified": false,
+  "config_sha256": {
+    "v04": "9e049b67073ae10849943f6ebe5340948a79127bbb07cb03ff0e764844b524d3",
+    "v05": "3a63348f0f91f6711afbb84f6272ee466ba98b9d49af8d5d81b7cc7e43c72342"
+  }
+}

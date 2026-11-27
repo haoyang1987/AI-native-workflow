@@ -1,0 +1,681 @@
+{
+  "stats": {
+    "visible_text_count": 15,
+    "above_keyboard_text_count": 13,
+    "r2_total": 41
+  },
+  "fresh_entry": {
+    "w": 820,
+    "h": 1180,
+    "mode": "spell",
+    "orientation": "portrait",
+    "src": "src/s6a_r3b_spell_portrait.html",
+    "keyboard": [
+      0,
+      860,
+      820,
+      320
+    ],
+    "elements": {
+      "audio_btn": [
+        500,
+        86,
+        48,
+        48
+      ],
+      "letters": [
+        110,
+        220,
+        540,
+        90
+      ],
+      "meaning": [
+        190,
+        340,
+        440,
+        42
+      ],
+      "nav_next": [
+        656,
+        34,
+        120,
+        44
+      ],
+      "nav_prev": [
+        44,
+        34,
+        120,
+        44
+      ],
+      "phonetic": [
+        290,
+        94,
+        200,
+        32
+      ],
+      "progress": [
+        180,
+        760,
+        460,
+        50
+      ],
+      "retry_counter": [
+        190,
+        400,
+        200,
+        28
+      ],
+      "skip": [
+        650,
+        760,
+        120,
+        48
+      ],
+      "submit_text": [
+        670,
+        243,
+        100,
+        44
+      ]
+    },
+    "return_key": [
+      [
+        660,
+        1080,
+        120,
+        60
+      ]
+    ],
+    "slots": [
+      {
+        "state": "ok",
+        "box": [
+          140,
+          220,
+          40,
+          90
+        ]
+      },
+      {
+        "state": "ok",
+        "box": [
+          184,
+          220,
+          40,
+          90
+        ]
+      },
+      {
+        "state": "ok",
+        "box": [
+          228,
+          220,
+          40,
+          90
+        ]
+      },
+      {
+        "state": "ok",
+        "box": [
+          272,
+          220,
+          40,
+          90
+        ]
+      },
+      {
+        "state": "err",
+        "box": [
+          316,
+          220,
+          40,
+          90
+        ]
+      },
+      {
+        "state": "empty",
+        "box": [
+          360,
+          220,
+          40,
+          90
+        ]
+      },
+      {
+        "state": "empty",
+        "box": [
+          404,
+          220,
+          40,
+          90
+        ]
+      },
+      {
+        "state": "empty",
+        "box": [
+          448,
+          220,
+          40,
+          90
+        ]
+      },
+      {
+        "state": "empty",
+        "box": [
+          492,
+          220,
+          40,
+          90
+        ]
+      },
+      {
+        "state": "empty",
+        "box": [
+          536,
+          220,
+          40,
+          90
+        ]
+      },
+      {
+        "state": "empty",
+        "box": [
+          580,
+          220,
+          40,
+          90
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "name": "kbd",
+        "box": [
+          20,
+          870,
+          280,
+          20
+        ]
+      }
+    ],
+    "texts": [
+      {
+        "text": "← 上一词",
+        "el": "nav_prev",
+        "text_box": [
+          74.05,
+          48,
+          59.89,
+          16
+        ],
+        "container": [
+          44,
+          34,
+          120,
+          44
+        ],
+        "owner_box": [
+          44,
+          34,
+          120,
+          44
+        ],
+        "scrollWidth": 120,
+        "clientWidth": 120,
+        "scrollHeight": 44,
+        "clientHeight": 44,
+        "lines": 1,
+        "font_px": 14
+      },
+      {
+        "text": "下一词 →",
+        "el": "nav_next",
+        "text_box": [
+          686.05,
+          48,
+          59.89,
+          16
+        ],
+        "container": [
+          656,
+          34,
+          120,
+          44
+        ],
+        "owner_box": [
+          656,
+          34,
+          120,
+          44
+        ],
+        "scrollWidth": 120,
+        "clientWidth": 120,
+        "scrollHeight": 44,
+        "clientHeight": 44,
+        "lines": 1,
+        "font_px": 14
+      },
+      {
+        "text": "/ɪnˈvaɪrənmənt/",
+        "el": "phonetic",
+        "text_box": [
+          328.06,
+          97,
+          123.88,
+          20
+        ],
+        "container": [
+          290,
+          94,
+          200,
+          32
+        ],
+        "owner_box": [
+          290,
+          94,
+          200,
+          32
+        ],
+        "scrollWidth": 200,
+        "clientWidth": 200,
+        "scrollHeight": 32,
+        "clientHeight": 32,
+        "lines": 1,
+        "font_px": 18
+      },
+      {
+        "text": "e",
+        "el": "letters",
+        "text_box": [
+          147.56,
+          229,
+          24.86,
+          62
+        ],
+        "container": [
+          140,
+          220,
+          40,
+          90
+        ],
+        "owner_box": [
+          110,
+          220,
+          540,
+          90
+        ],
+        "scrollWidth": 40,
+        "clientWidth": 40,
+        "scrollHeight": 90,
+        "clientHeight": 90,
+        "lines": 1,
+        "font_px": 56
+      },
+      {
+        "text": "n",
+        "el": "letters",
+        "text_box": [
+          190,
+          229,
+          28,
+          62
+        ],
+        "container": [
+          184,
+          220,
+          40,
+          90
+        ],
+        "owner_box": [
+          110,
+          220,
+          540,
+          90
+        ],
+        "scrollWidth": 40,
+        "clientWidth": 40,
+        "scrollHeight": 90,
+        "clientHeight": 90,
+        "lines": 1,
+        "font_px": 56
+      },
+      {
+        "text": "v",
+        "el": "letters",
+        "text_box": [
+          234,
+          229,
+          28,
+          62
+        ],
+        "container": [
+          228,
+          220,
+          40,
+          90
+        ],
+        "owner_box": [
+          110,
+          220,
+          540,
+          90
+        ],
+        "scrollWidth": 40,
+        "clientWidth": 40,
+        "scrollHeight": 90,
+        "clientHeight": 90,
+        "lines": 1,
+        "font_px": 56
+      },
+      {
+        "text": "i",
+        "el": "letters",
+        "text_box": [
+          284.22,
+          229,
+          15.56,
+          62
+        ],
+        "container": [
+          272,
+          220,
+          40,
+          90
+        ],
+        "owner_box": [
+          110,
+          220,
+          540,
+          90
+        ],
+        "scrollWidth": 40,
+        "clientWidth": 40,
+        "scrollHeight": 90,
+        "clientHeight": 90,
+        "lines": 1,
+        "font_px": 56
+      },
+      {
+        "text": "a",
+        "el": "letters",
+        "text_box": [
+          323.56,
+          229,
+          24.86,
+          62
+        ],
+        "container": [
+          316,
+          220,
+          40,
+          90
+        ],
+        "owner_box": [
+          110,
+          220,
+          540,
+          90
+        ],
+        "scrollWidth": 40,
+        "clientWidth": 40,
+        "scrollHeight": 90,
+        "clientHeight": 90,
+        "lines": 1,
+        "font_px": 56
+      },
+      {
+        "text": "提交 ↵",
+        "el": "submit_text",
+        "text_box": [
+          698.05,
+          257,
+          43.89,
+          16
+        ],
+        "container": [
+          670,
+          243,
+          100,
+          44
+        ],
+        "owner_box": [
+          670,
+          243,
+          100,
+          44
+        ],
+        "scrollWidth": 100,
+        "clientWidth": 100,
+        "scrollHeight": 44,
+        "clientHeight": 44,
+        "lines": 1,
+        "font_px": 14
+      },
+      {
+        "text": "n. 环境；周围状况",
+        "el": "meaning",
+        "text_box": [
+          312.66,
+          343,
+          194.69,
+          27
+        ],
+        "container": [
+          190,
+          340,
+          440,
+          42
+        ],
+        "owner_box": [
+          190,
+          340,
+          440,
+          42
+        ],
+        "scrollWidth": 440,
+        "clientWidth": 440,
+        "scrollHeight": 42,
+        "clientHeight": 42,
+        "lines": 1,
+        "font_px": 24
+      },
+      {
+        "text": "回炉 2",
+        "el": "retry_counter",
+        "text_box": [
+          271.58,
+          401,
+          36.84,
+          15
+        ],
+        "container": [
+          190,
+          400,
+          200,
+          28
+        ],
+        "owner_box": [
+          190,
+          400,
+          200,
+          28
+        ],
+        "scrollWidth": 200,
+        "clientWidth": 200,
+        "scrollHeight": 28,
+        "clientHeight": 28,
+        "lines": 1,
+        "font_px": 13
+      },
+      {
+        "text": "跳过（Tab）",
+        "el": "skip",
+        "text_box": [
+          670.7,
+          774,
+          78.58,
+          16
+        ],
+        "container": [
+          650,
+          760,
+          120,
+          48
+        ],
+        "owner_box": [
+          650,
+          760,
+          120,
+          48
+        ],
+        "scrollWidth": 120,
+        "clientWidth": 120,
+        "scrollHeight": 48,
+        "clientHeight": 48,
+        "lines": 1,
+        "font_px": 14
+      },
+      {
+        "text": "16/20",
+        "el": "progress",
+        "text_box": [
+          607.45,
+          761,
+          32.55,
+          15
+        ],
+        "container": [
+          576,
+          760,
+          64,
+          28
+        ],
+        "owner_box": [
+          180,
+          760,
+          460,
+          50
+        ],
+        "scrollWidth": 64,
+        "clientWidth": 64,
+        "scrollHeight": 28,
+        "clientHeight": 28,
+        "lines": 1,
+        "font_px": 13
+      },
+      {
+        "text": "提交 ↵",
+        "el": "keyboard",
+        "text_box": [
+          698.05,
+          1100,
+          43.89,
+          16
+        ],
+        "container": [
+          660,
+          1080,
+          120,
+          59
+        ],
+        "owner_box": [
+          0,
+          860,
+          820,
+          320
+        ],
+        "scrollWidth": 120,
+        "clientWidth": 120,
+        "scrollHeight": 59,
+        "clientHeight": 59,
+        "lines": 1,
+        "font_px": 14
+      },
+      {
+        "text": "软键盘高度为假设值 320px",
+        "el": "annot:kbd",
+        "text_box": [
+          20,
+          871,
+          144.03,
+          14
+        ],
+        "container": [
+          20,
+          870,
+          280,
+          20
+        ],
+        "owner_box": [
+          20,
+          870,
+          280,
+          20
+        ],
+        "scrollWidth": 280,
+        "clientWidth": 280,
+        "scrollHeight": 20,
+        "clientHeight": 20,
+        "lines": 1,
+        "font_px": 12
+      }
+    ],
+    "visible_text_count": 15,
+    "above_keyboard_text_count": 13,
+    "r2_total": 41
+  },
+  "measure_meta": {
+    "stage": [
+      0,
+      0,
+      820,
+      1180
+    ],
+    "stage_bg": "rgb(244, 245, 247)",
+    "dup_els": [],
+    "nested_els": [],
+    "primaries": 0,
+    "untracked": []
+  },
+  "keys": [
+    {
+      "key": "return",
+      "text": "提交 ↵",
+      "box": [
+        660,
+        1080,
+        120,
+        60
+      ],
+      "in_keyboard": true
+    }
+  ],
+  "skip": [
+    650,
+    760,
+    120,
+    48
+  ],
+  "spec_cmp_why": [
+    "s6a_r3b_spell_portrait:spec_text_mismatch[← 上一词]"
+  ],
+  "spec_max_delta_px": {
+    "keyboard": 0.0,
+    "elements": {
+      "audio_btn": 0.0,
+      "letters": 0.0,
+      "meaning": 0.0,
+      "nav_next": 0.0,
+      "nav_prev": 0.0,
+      "phonetic": 0.0,
+      "progress": 0.0,
+      "retry_counter": 0.0,
+      "skip": 0.0,
+      "submit_text": 0.0
+    },
+    "return_key": 0.0,
+    "text_box_max": 13.099999999999994,
+    "container_max": 0.0,
+    "elements_max": 0.0
+  }
+}

@@ -1,0 +1,39 @@
+﻿你是公司 PC 上的 Codex，只执行 K2_006A01 灰模 G1_PHYS（0–9s，S01–S03）。读 BRIEF.md、_rules/AGENTS.md 第6节、_rules/K2.md。不要读 TASK 历史。不要等/sleep 轮询；本会话做完本阶段。
+
+工作目录 W = C:\Users\Administrator\k2_replica\K2_006A01_greybox_g1_phys
+工作文件只有 W\work\K2_006A01_greybox_g1_phys.blend（runner pre 已从已核收 G1 工作复制件拷入，起始 sha256 必须是 c3f165efa71221a7d5f5846c23b965216292531010b311a44a6003e344b6d2e3；先核 SHA 再改）。C18 已尽量展平到 W\work\assets\C18。只改本树。
+
+禁止写入或改动：
+- 母版 C:\Users\Administrator\k2_scn01\v3e_r9_build\（assembled 必须保持 9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297，modules 必须保持 17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399）
+- 旧目录 K2_006A01_greybox_g1、greybox_g2、greybox_g3（含已核收 blend/EXIT/成片）
+- K2_007A01 任何目录
+- 已作废的 STITCH 目录
+
+本阶段目标（浩洋 09:28 新口径）：成片必须看到物理碰撞，成片相机必须跟参考片同类。旧 G1–G3 只做了藏墙/切墙、没有可见碰撞；旧成片是正下方 ORTHO，参考片是斜俯视透视跟拍。不要再渲正下方 ORTHO 成片。布局 shotlist 的 ORTHO 只用于俯视验收图，禁止当成本阶段成片相机。
+
+冻结路线（不得改）：
+S01 英雄 [21.8,4.2]→[18.2,4.2]
+S02 [18.2,4.2]→[16.5,8.2]
+S03 [16.5,8.2]→[18.5,10.5]
+
+相机硬门：成片相机必须是斜俯视透视跟拍，气质对齐参考片 0–9s（W\ref\1614_3588154883786494088.mp4，sha256=42b4b556de141650619f554216766f2009a2b0a81eb9759b12ba24e71797f671）。并排图两侧都应是斜俯视，不要「参考斜俯 vs 灰模正下方」。写出 qa\camera_vs_ref.json，必须含字段：
+  film_camera_class（字符串，不得含 ortho；建议 oblique_perspective_follow）
+  is_straight_down_ortho（必须为 false）
+  可选 shots[]，每项同样两个字段。
+校验器会按这些字段机器拒绝正下方 ORTHO。
+
+物理硬门：S02 撞击物 WALL_BREACH_3M_INST_000、WALL_BREACH_DEBRIS_INST_000、BREACH_FRAME_INST_000 在撞击前必须是完整墙段，撞击后必须是刚体碎块并落地。禁止只隐藏墙或只切掉墙而不做可见碎塌。优先用 C18 可破坏件；没有可用件时用灰模占位并在 STATUS 写明。连枷命中要有可见反馈。本窗之外的物件不要砸。
+
+穿插：hits 必须为 0。被砸碎的墙段要从静态固体里退出。动态碎块不要放进胶囊体固体 BVH，但仍要与地面和未砸墙碰撞。写 qa\K2_006A01_g1_phys_collision_summary.json（含 hits）。
+
+成片规格：9.0s / 270 帧 / 30fps / 800×1000，路径 out\K2_006A01_g1_phys_L7.mp4，H.264，无音轨。
+
+还要交付：out\K2_006A01_g1_phys_top_S01.png、_S02、_S03、_overview（俯视验收可用 ORTHO）；out\compare\K2_006A01_g1_phys_S01_sidebyside.png、_S02、_S03；qa\greybox_review.json（含 G5 记录，本阶段尽力；不要为 G5 去抢桌面或杀其他进程）；qa\base_sha_before.json 与 qa\base_sha_after.json（必须含母版 assembled sha）；工作 blend；STATUS.md（简体中文，UTF-8）。
+
+MCP：宿主已由 pre 在 127.0.0.1:9876 拉起，只连本工作复制件。缓存键用 bpy.app.driver_namespace['k2_g1_phys']。不要再开第二个 Blender。不要杀 2026-11-09 遗留进程（至少包括 pid 30652、35456、15548、12056 这类 Codex/ChatGPT/sandbox 残留）。Python 用 C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe；ffmpeg/ffprobe 用 WinGet Links 绝对路径。Blender 是 5.2：C:\Program Files\Blender Foundation\Blender 5.2\blender.exe。需要命令行跑 Blender 时用 --background --factory-startup 并写日志。
+
+EXIT：写 W\EXIT_G1_PHYS.json，stage 必须是 "G1_PHYS"。session 必须用本会话 HEADER 里的真实 session id，禁止 unknown。一次写成合法 UTF-8 无 BOM JSON。写完后跑官方校验器：
+powershell -NoProfile -ExecutionPolicy Bypass -File W\_runner\validate_exit.ps1 -Root W -Phase G1_PHYS -SessionStart <本会话开始的 ISO 时间>
+校验器会在覆盖前备份 EXIT。不要自己另写一套校验去覆盖官方结果。
+
+不要做 Seedance，不要拼旧 G1–G3 成片，不要开 G2/G3 改口或 007 任何阶段。未完成不要写 PASS，不要 Fin-only 充数。

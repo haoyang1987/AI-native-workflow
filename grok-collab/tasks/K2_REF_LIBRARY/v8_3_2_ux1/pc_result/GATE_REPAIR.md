@@ -1,0 +1,1 @@
+首次 runner 门禁 FAIL：交付说明在 output/，而门禁要求根目录同名说明。仅补同内容根目录副本与证据行，不改 HTML/浏览器证据/门禁条件；旧 FAIL 两文件保留。重新执行相同门禁，结果以新 runner_validation 为准。runner 已结束且 RUNNING.lock 已解除。

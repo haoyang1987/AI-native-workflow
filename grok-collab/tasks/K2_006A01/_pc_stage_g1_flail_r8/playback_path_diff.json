@@ -1,0 +1,31 @@
+{
+  "source_path": "/workspace/tasks/K2_006A01/_pc_stage_g1_flail_r7/run_live_playback.py",
+  "source_sha256": "e044c58fab514d34fcbe4f6d020d93edfc758444dfe2533bb0b3909bc3b9221c",
+  "source_bytes": 15531,
+  "target_path": "/workspace/k2_r8_prep/run_live_playback.py",
+  "target_sha256": "bdd27e85c106d27ec3e324b6603f089cfd3cb3b43258f0e629c5e97f5c6281df",
+  "target_bytes": 15531,
+  "substitution": {
+    "from": "K2_006A01_greybox_g1_flail_r7",
+    "to": "K2_006A01_greybox_g1_flail_r8",
+    "occurrence_count_in_source": 1,
+    "occurrence_count_in_target": 1
+  },
+  "byte_diffs": [
+    {
+      "offset": 1408,
+      "source_byte": "0x37",
+      "target_byte": "0x38"
+    }
+  ],
+  "reverse_replace_matches_source": true,
+  "timing_and_thresholds_unchanged": {
+    "DURATION": 9.0,
+    "FRAME_COUNT": 270,
+    "TIMEOUT_AFTER_WALL": 60.0,
+    "autoexit_count_source": 6,
+    "autoexit_count_target": 6
+  },
+  "SOURCE_SCRIPT_SHA256_constant_unchanged": "11a1773f7b05982c9b6d35b106a781914898ac984c7b312de32e37de6e9b92fb",
+  "note": "仅预备于 /workspace/k2_r8_prep/，未写入 tasks。SOURCE_SCRIPT_SHA256 常量是 G3_PHYS_G5 祖先脚本 SHA，不是本文件自身 SHA；保持字节不动。r7 的 script_sha256_before/after 才是冻结文件 SHA e044c58f…。"
+}

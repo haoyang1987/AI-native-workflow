@@ -1,0 +1,162 @@
+{
+    "result":  "FAIL",
+    "session":  "01a1e3a6-8014-73d2-b193-fc23f65291c8",
+    "stage":  "G1_FLAIL_r7",
+    "hop":  1,
+    "base_sha_before":  {
+                            "assembled":  "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297",
+                            "modules":  "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399"
+                        },
+    "base_sha_after":  {
+                           "assembled":  "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297",
+                           "modules":  "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399"
+                       },
+    "failures":  [
+                     "墙未取得真实表面接触证据；保留完整",
+                     "原胶囊穿插口径未复验",
+                     "主角与未碎墙实际网格相交 F131-F153",
+                     "家具碎块未全部落地，视觉门未通过"
+                 ],
+    "evidence":  [
+                     {
+                         "check":  "全片视频",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r7\\out\\K2_006A01_g1_flail_L7.mp4",
+                         "sha256":  "03b2c9edc7b7e36ae43975f221abe16e1c07356ca52d13a7b370e4f965380931"
+                     },
+                     {
+                         "check":  "flail_setup",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r7\\qa\\flail_setup.json",
+                         "sha256":  "6865817bd6aca6ee015103d378b63e56564e7bf5d8e3ceef6d84db331920c81b"
+                     },
+                     {
+                         "check":  "flail_bake",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r7\\qa\\flail_bake.json",
+                         "sha256":  "3a5ef70c41a80125692a45b8654797f5ff14d6964ea413d645ee441aa7bc2093"
+                     },
+                     {
+                         "check":  "wall_impact",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r7\\qa\\wall_impact.json",
+                         "sha256":  "627c5995e117f0934a6b6026b5e9be6cfbacf0ea6e8c1bb439d1be5bb2cf7eb7"
+                     },
+                     {
+                         "check":  "furniture_break",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r7\\qa\\furniture_break.json",
+                         "sha256":  "76a094719ba1a7dcdd4ece05a8177bc9c23f176e5982a63ea933af767dd9ca97"
+                     },
+                     {
+                         "check":  "穿插摘要",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r7\\qa\\K2_006A01_g1_flail_collision_summary.json",
+                         "sha256":  "34f438147d0760a9deb25923e7f55e90bb8dabdcb6ee8a15bcd8459cd3c38328"
+                     },
+                     {
+                         "check":  "穿插逐帧",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r7\\qa\\K2_006A01_g1_flail_collision_frames.csv",
+                         "sha256":  "ba80e7df92d56b3b94329818f7ccc9a4c1fbc78cb155ffff5d5fbe79a5c9c8c9"
+                     },
+                     {
+                         "check":  "俯视S01",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r7\\out\\K2_006A01_g1_flail_top_S01.png",
+                         "sha256":  "6bbc1d377f02fadb80e89d546cdd9c8f0b39b2435af1ba4f092255121aae875c"
+                     },
+                     {
+                         "check":  "俯视S02",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r7\\out\\K2_006A01_g1_flail_top_S02.png",
+                         "sha256":  "deb9283b26cd27b878ece20ae137f1e5b8e3289a0352fffdcab1ec810f28b843"
+                     },
+                     {
+                         "check":  "俯视S03",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r7\\out\\K2_006A01_g1_flail_top_S03.png",
+                         "sha256":  "2ef7fabdfcda659c30ab344bb1448e79018253d0ad9c257c8578727b65a7e004"
+                     },
+                     {
+                         "check":  "俯视总览",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r7\\out\\K2_006A01_g1_flail_top_overview.png",
+                         "sha256":  "15870c89cef748c19700dd41c1a2ed1c2f89d0ea216625fcbc95b7d5711c8bb5"
+                     },
+                     {
+                         "check":  "并排S01",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r7\\out\\compare\\K2_006A01_g1_flail_S01_sidebyside.png",
+                         "sha256":  "0d4ac3dc0c2a9da83f4b1a5ced97ad9f69663cb24312b8118a5b4534226c0e9f"
+                     },
+                     {
+                         "check":  "并排S02",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r7\\out\\compare\\K2_006A01_g1_flail_S02_sidebyside.png",
+                         "sha256":  "86334667aeae035e43c6500811edd837b76b22cf7f98b4245196a75540bd8d0e"
+                     },
+                     {
+                         "check":  "并排S03",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r7\\out\\compare\\K2_006A01_g1_flail_S03_sidebyside.png",
+                         "sha256":  "9bbb55fda99b7de5d05a053febba60ba018fc72bcccb99b555ee6abb06f22caa"
+                     },
+                     {
+                         "check":  "greybox_review",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r7\\qa\\greybox_review.json",
+                         "sha256":  "1bdbd718b149f24b255a153abec45ba7675496703c69262c4497a0d81c6bc833"
+                     },
+                     {
+                         "check":  "camera_vs_ref",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r7\\qa\\camera_vs_ref.json",
+                         "sha256":  "c9e85d72e4254fb8dddb7d4e45079166c25be4e1d5bc3282e114b4091c08de45"
+                     },
+                     {
+                         "check":  "g5_playback",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r7\\qa\\g5_playback.json",
+                         "sha256":  "c6181feccb7cd3f591ce215f2c86bfc0779c3b02730fde40fcff21390b189b07"
+                     },
+                     {
+                         "check":  "g5_start",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r7\\qa\\g5_playback\\start.png",
+                         "sha256":  "bf9636bc00cd1c835a5d3579a36c0f867a27ebf427f818badba135e47c8e0295"
+                     },
+                     {
+                         "check":  "g5_end",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r7\\qa\\g5_playback\\end.png",
+                         "sha256":  "651a13f95737091e621ebae64a12d14eff98104f4260345670486baeaff214d2"
+                     },
+                     {
+                         "check":  "工作复制件",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r7\\work\\K2_006A01_greybox_g1_flail.blend",
+                         "sha256":  "78b11bea815866381f9209848211c01e75a4ff2ec270f745b5eef0581bd103ab"
+                     },
+                     {
+                         "check":  "母文件开工前 SHA",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r7\\qa\\base_sha_before.json",
+                         "sha256":  "78e48095e1144143ad2d11d5cfe4a3a6a5eb0dd18cb6ad03d8ea48c28d403237"
+                     },
+                     {
+                         "check":  "母文件收尾后 SHA",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r7\\qa\\base_sha_after.json",
+                         "sha256":  "69b336d00bd609c4b0970c147299b74b220074a2405986fd4d02b3468f7d00d2"
+                     },
+                     {
+                         "check":  "阶段状态",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r7\\STATUS.md",
+                         "sha256":  "e8b5289388a3d1810dff4c25b2472e7ae2e05018a36c8b55c268a7bf6b9824f8"
+                     }
+                 ],
+    "additional_evidence":  [
+                                {
+                                    "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r7\\qa\\hero_wall_mesh_overlap.json",
+                                    "sha256":  "ad10ca7635b5d053485f884b17264641e864b2c17778fdc970ed02e380544596"
+                                },
+                                {
+                                    "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r7\\qa\\frozen_invariants.json",
+                                    "sha256":  "49ebff14b1930dcd6907faecb6663c7fe7872cae721faf9f0bd948729a8bb3e1"
+                                },
+                                {
+                                    "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r7\\qa\\contact_iterations_final.json",
+                                    "sha256":  "e4095371a1787cc022802c6b54953d71c931e9fd9f0d49f8d76169830787c197"
+                                },
+                                {
+                                    "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r7\\qa\\g5_first_attempt_failure.json",
+                                    "sha256":  "592f8031a42c24f2ae99d3d7b044cc35ff057ee5073cbd74cfdabe6219d53d79"
+                                }
+                            ],
+    "created_at":  "2026-11-16T17:48:37.826740+08:00",
+    "runner_fail_reasons":  [
+                                "codex result=FAIL",
+                                "collision summary missing hits",
+                                "visual_verification_completed=False (must be true)",
+                                "all_fragments_landed_verified=False (must be true)"
+                            ]
+}

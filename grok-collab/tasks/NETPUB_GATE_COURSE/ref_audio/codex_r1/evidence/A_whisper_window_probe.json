@@ -1,0 +1,188 @@
+{
+  "source": "ref_audio/raw/ref_audio_A_17m10s_20250605_voicememo.m4a",
+  "source_sha256": "a3c66daa3a410cd19b2bfef7ae559467b4e24094bc8a176a003d536f2bbf53f5",
+  "start": "2026-11-20T02:25:29+08:00",
+  "finish": "2026-11-20T02:25:46+08:00",
+  "elapsed_s": 16.632,
+  "clip_start_s": 240,
+  "input_duration_s": 60.0,
+  "language": "zh",
+  "engine": "pywhispercpp 1.5.1 / whisper.cpp",
+  "model": "ggml-large-v3-q5_0.bin",
+  "decoder": {
+    "language": "zh",
+    "translate": false,
+    "n_threads": 4,
+    "no_context": true,
+    "no_timestamps": false,
+    "print_progress": false,
+    "print_realtime": false,
+    "temperature": 0.0,
+    "temperature_inc": 0.2,
+    "beam_search": {
+      "beam_size": 5,
+      "patience": -1.0
+    }
+  },
+  "context": {
+    "use_gpu": true,
+    "flash_attn": true
+  },
+  "sampling": "beam_search",
+  "prompt": null,
+  "windowing": "在 22–28 秒处选能量最低的 220 ms 区域中点；窗互不重叠。最后一窗可至 29 秒。每窗独立调用 transcribe。",
+  "windows": [
+    {
+      "id": 1,
+      "start": 240.0,
+      "end": 266.67,
+      "rms": 0.034257,
+      "model_rows": 4,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 2,
+      "start": 266.67,
+      "end": 291.31,
+      "rms": 0.038518,
+      "model_rows": 9,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 3,
+      "start": 291.31,
+      "end": 300.0,
+      "rms": 0.032971,
+      "model_rows": 1,
+      "max_identical_rows": 1
+    }
+  ],
+  "segments": [
+    {
+      "start": 240.0,
+      "end": 248.0,
+      "window": 1,
+      "raw_window_start": 0.0,
+      "raw_window_end": 8.0,
+      "text": "首先啊,棋牌游戏呢,可以收取补费。",
+      "model_score": 0.44679
+    },
+    {
+      "start": 248.0,
+      "end": 256.0,
+      "window": 1,
+      "raw_window_start": 8.0,
+      "raw_window_end": 16.0,
+      "text": "比如啊,咱们四个人组了一个同间打麻将,那怎么收补费呢?",
+      "model_score": 0.78512
+    },
+    {
+      "start": 256.0,
+      "end": 261.0,
+      "window": 1,
+      "raw_window_start": 16.0,
+      "raw_window_end": 21.0,
+      "text": "比如说,这个谁进房间都交一百金币,可以。",
+      "model_score": 0.78981
+    },
+    {
+      "start": 261.0,
+      "end": 266.67,
+      "window": 1,
+      "raw_window_start": 21.0,
+      "raw_window_end": 26.68,
+      "text": "开房间的人交四百金币,其他人工农交,那也可以。",
+      "model_score": 0.8141
+    },
+    {
+      "start": 266.67,
+      "end": 268.73,
+      "window": 2,
+      "raw_window_start": 0.0,
+      "raw_window_end": 2.06,
+      "text": "收一万金币也可以",
+      "model_score": 0.5271
+    },
+    {
+      "start": 268.73,
+      "end": 271.43,
+      "window": 2,
+      "raw_window_start": 2.06,
+      "raw_window_end": 4.76,
+      "text": "但是必须要是固定值",
+      "model_score": 0.71814
+    },
+    {
+      "start": 271.43,
+      "end": 274.55,
+      "window": 2,
+      "raw_window_start": 4.76,
+      "raw_window_end": 7.88,
+      "text": "不能说根据我们打麻将的输赢",
+      "model_score": 0.69289
+    },
+    {
+      "start": 274.55,
+      "end": 276.63,
+      "window": 2,
+      "raw_window_start": 7.88,
+      "raw_window_end": 9.96,
+      "text": "以及谁赢了输",
+      "model_score": 0.48225
+    },
+    {
+      "start": 276.63,
+      "end": 279.67,
+      "window": 2,
+      "raw_window_start": 9.96,
+      "raw_window_end": 13.0,
+      "text": "输这个赢钱的一定比例的赋费",
+      "model_score": 0.60093
+    },
+    {
+      "start": 279.67,
+      "end": 281.67,
+      "window": 2,
+      "raw_window_start": 13.0,
+      "raw_window_end": 15.0,
+      "text": "那不合理",
+      "model_score": 0.50345
+    },
+    {
+      "start": 281.67,
+      "end": 285.11,
+      "window": 2,
+      "raw_window_start": 15.0,
+      "raw_window_end": 18.44,
+      "text": "或者近房间的人交的赋费",
+      "model_score": 0.71593
+    },
+    {
+      "start": 285.11,
+      "end": 289.59,
+      "window": 2,
+      "raw_window_start": 18.44,
+      "raw_window_end": 22.92,
+      "text": "是根据每人持有资产数量的一定比例来收",
+      "model_score": 0.89815
+    },
+    {
+      "start": 289.59,
+      "end": 291.31,
+      "window": 2,
+      "raw_window_start": 22.92,
+      "raw_window_end": 24.64,
+      "text": "也不合理",
+      "model_score": 0.98434
+    },
+    {
+      "start": 291.31,
+      "end": 300.0,
+      "window": 3,
+      "raw_window_start": 0.0,
+      "raw_window_end": 8.7,
+      "text": "两种情况,一个叫抽水,一个叫抽头,都不得,只能收取固定的物费",
+      "model_score": 0.59843
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "result": "PASS",
+  "checkedAt": "2026-11-25T12:50:25+08:00",
+  "session": "01a210f7-a921-7253-ba6d-bf0ba56ae125",
+  "procedure": "从当前 runner/run_demo.sh 执行 EXIT 验证段，核路径、时间、SHA 及 STATUS UTF-8；另抽查 ZIP 与 EXIT 一致。",
+  "runnerSha256": "3ee14df4ab26ffab4f0ff2006a3d957eafce4f2e996c9924e782084da447745a",
+  "exitSha256": "9bf6aa949ed8fa0f3ce9d70073179159d0e7b5dcc6d4ad40788a2021fe3f2568",
+  "statusSha256": "b2039e35a7fce1592c43a9c4371ab88cce89f85baa66646ec0e0ec872d5392cf",
+  "evidenceCount": 34,
+  "runnerValidation": "OK result=PASS",
+  "sample": {
+    "path": "out/WEB_GAME_AI_RESKIN_006_v0.1.zip",
+    "sha256": "a8256d9375631f5afece98f46b7722a627b708c46bac1659884dee630a87bf5e"
+  },
+  "outerRunnerReceipt": "runner/logs/exit_validate.log（外层 runner 在会话退出后独立写入）"
+}

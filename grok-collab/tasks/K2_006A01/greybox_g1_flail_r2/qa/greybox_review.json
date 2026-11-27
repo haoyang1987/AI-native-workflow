@@ -1,0 +1,74 @@
+{
+  "session": "01a1d5f0-f940-7b82-bba3-521837043812",
+  "stage": "G1_FLAIL_r2",
+  "result": "PASS",
+  "checks": {
+    "mother_unchanged": true,
+    "film_spec": true,
+    "collision": true,
+    "bake": true,
+    "g5": true,
+    "script_frozen": true,
+    "route_camera_wall_unchanged": true,
+    "physics_no_ball_keyframes": true,
+    "grey_no_image_texture": true,
+    "film_camera_perspective": true
+  },
+  "silent_playback": {
+    "performed": true,
+    "result": "PASS",
+    "evidence": "qa/g5_playback.json",
+    "wall_clock_sec": 9.1746
+  },
+  "small_screen": {
+    "performed": true,
+    "result": "PASS",
+    "evidence": "qa/film_contact.jpg",
+    "panel_size": [
+      200,
+      250
+    ],
+    "observation": "缩小画面中仍可区分大铁球、连续链、人物和碎墙。"
+  },
+  "keyframe_contact_sheet": {
+    "performed": true,
+    "result": "PASS",
+    "evidence": "qa/film_contact.jpg",
+    "frames": [
+      1,
+      20,
+      45,
+      60,
+      75,
+      90,
+      100,
+      104,
+      105,
+      106,
+      112,
+      135,
+      180,
+      225,
+      270
+    ],
+    "observation": "前段绕身方位变化可见；F104–105触墙上沿，F106碎块释放，后段回弹和带随可见。"
+  },
+  "visual_hard_gates": {
+    "continuous_visible_chain": true,
+    "one_large_ball": true,
+    "opening_connected_to_body_grip": true,
+    "arc_instead_of_linear_thrust": true,
+    "fixed_geometric_link_length": true,
+    "bullet_driven_dynamic_links_and_ball": true,
+    "impact_near_3_5_sec": true,
+    "post_impact_followthrough": true
+  },
+  "observations": [
+    "约束为握持端 FIXED 与12个 HINGE，摆角限制 ±10度用于稳定链形；链节和球均为动态刚体，只有手柄运动学驱动。",
+    "接触形式为从右向左斜向下扫中授权墙段上沿；独立静帧审阅称其为擦压上沿，观感力度留待浩洋核收。",
+    "保留原 G1_PHYS 的 F106 可见碎裂与碎块动画/刚体释放时序；未新增自动断裂触发器。",
+    "成片相机/英雄动线/C18根动作与起始复制件逐曲线一致；参考真实焦段和精确内参待验证。"
+  ],
+  "human_qc": "待 Jarvis 抽查及浩洋审看，不代表最终美术定稿",
+  "uploads_or_publication_performed": false
+}

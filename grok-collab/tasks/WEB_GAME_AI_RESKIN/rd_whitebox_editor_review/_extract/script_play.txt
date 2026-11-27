@@ -1,0 +1,7 @@
+# '脚本实机' total=2
+
+----- L8967 -----
+ton id="mRetry" class="btn">重新试玩</button><button id="mBack" class="btn">返回编辑</button></footer></aside>',_t("playZone").after(e);let t=xD("录制演示",()=>{},"btn");t.id="mRecord",_t("mBack").before(t);let n=document.createElement("a");n.hidden=!0,n.id="mDownload",n.textContent="下载上次录屏",n.download="晨湾远征_完整脚本实机.webm",e.querySelector("footer").append(n);let r=_t("marchStage"),s=_t("mChoices"),a=_t("mShop"),l=_t("mResult"),o,c,h,f=0,u=0,d="",m=null,p=null,g=null;function D(){o.auto=!1}function R(Z){D(),Yo(o,Z,Z.id),J()}function J(){if(!o)return;let Z=o,S=Ut(Z),E=Z.hero,Q=su(Z),w=_n(Z),V=tu(Z),T=Z.status==="
+
+----- L8967 -----
+(.18,(Z-u)/1e3):0;u=Z,document.hidden||(A(S),J(),c.render(),p?.draw(Z)),f=requestAnimationFrame(j)}function M(){p?.stop(),p=null,cancelAnimationFrame(f),f=0,c?.dispose(),c=null,o=null,r.replaceChildren(),d="",u=0}function B(Z){M(),m=Z,o=eZ(Z),n.download=Z.marchRevision>=3?"晨湾远征_双桥河谷实机.webm":"晨湾远征_完整脚本实机.webm",h=document.createElement("canvas"),h.id="marchCanvas",h.tabIndex=0,h.setAttribute("aria-label","晨湾远征，点击地面或城堡行军"),r.append(h),c=_Z(h,o),h.onpointerup=S=>{if(S.button!==0)return;let E=c.pick(S.clientX,S.clientY);E&&(D(),Yo(o,E,E.id),J())},J(),c.render(),f=requestAnimationFrame(j)}return _t("mDe

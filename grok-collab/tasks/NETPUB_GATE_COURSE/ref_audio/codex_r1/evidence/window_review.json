@@ -1,0 +1,59 @@
+{
+  "assessed_at": "2026-11-20T02:38:54+08:00",
+  "method": "同一 Whisper large-v3 Q5_0，权重、beam=5、zh、无术语提示与本机 Metal 均保持一致。首次整段连续输入出现跨窗重复，正式版按音频能量低谷分窗，各窗独立解码。",
+  "test": "A 04:00–05:00 与 B 00:00–01:00 各复测 60 秒。A 新试样恢复“必须要是固定值”“一定比例”“抽水”“抽头”。B 的分类词仍有近音。",
+  "recordings": {
+    "A": {
+      "continuous_input_rows": 628,
+      "continuous_most_repeated": [
+        [
+          "但是这个游戏呢",
+          268
+        ],
+        [
+          "是一个很简单的游戏",
+          265
+        ],
+        [
+          "其实是一个很简单的游戏",
+          4
+        ]
+      ],
+      "probe_start_s": 240,
+      "probe_duration_s": 60.0,
+      "final_window_count": 42,
+      "final_model_rows": 262,
+      "max_identical_rows_in_one_final_window": 1,
+      "max_identical_rows_in_final_recording": 1,
+      "full_input_s": 1030.3346875,
+      "audio_samples_covered_without_gap": true,
+      "timing_note": "所有输入窗口无缝覆盖波形。语句之间仍可有时间间隔，详见 gap_check.json。"
+    },
+    "B": {
+      "continuous_input_rows": 1511,
+      "continuous_most_repeated": [
+        [
+          "是相同的",
+          488
+        ],
+        [
+          "就是说",
+          487
+        ],
+        [
+          "这两种学习和服务",
+          487
+        ]
+      ],
+      "probe_start_s": 0,
+      "probe_duration_s": 60.0,
+      "final_window_count": 63,
+      "final_model_rows": 361,
+      "max_identical_rows_in_one_final_window": 1,
+      "max_identical_rows_in_final_recording": 1,
+      "full_input_s": 1582.765,
+      "audio_samples_covered_without_gap": true,
+      "timing_note": "所有输入窗口无缝覆盖波形。语句之间仍可有时间间隔，详见 gap_check.json。"
+    }
+  }
+}

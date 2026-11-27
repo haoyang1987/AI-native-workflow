@@ -1,0 +1,43 @@
+{
+  "result": "HEADER_OK",
+  "checked_at": "2026-11-25T17:05:21+08:00",
+  "header_ok_at": "2026-11-25T17:04:52+08:00",
+  "deadline_90min": "2026-11-25T18:34:52+08:00",
+  "thread": "01a07190-b4f6-77d1-8dae-fec4f1f4e7c0",
+  "turn_id": "01a211f0-d738-7732-a8cd-b61d735dcd07",
+  "session": "01a07190-b4f6-77d1-8dae-fec4f1f4e7c0",
+  "queue_message_id": "01a211f0-d72b-70b3-9c90-410e76781447",
+  "pid": 99405,
+  "requested": {
+    "model": "gpt-6.2-astra",
+    "effort": "ultra",
+    "service_tier": "default"
+  },
+  "actual": {
+    "model": "gpt-6.2-astra",
+    "effort": "max",
+    "service_tier": null
+  },
+  "speed_evidence": "本次 turn_context 未披露速度档。",
+  "limits": {
+    "minutes": 90,
+    "queries": null,
+    "full_films": null,
+    "tool_call_cap": null
+  },
+  "brief_sha256": "ae1822270745d6d74c1d22a3ad3854e7018c312f0181e5c062085f72361d495a",
+  "b10_sha_verify_sha256": "8a9b09490b3df5f42b25dc6e6ea41fb2f4a762bb1783c3110241fa18b91c3ef0",
+  "header_sha256": "0e5ef0499a723a947aa17a767b2a73ccd3b563dba22575af736574e97d86ceab",
+  "status_sha256": "c3815b99db324f5d8e7036f8ba69bf29a70d9060edb39c36d6e920ce13242d49",
+  "lock_sha256": "727c16f773193dbaf46662eaa388af87705d6d2b02fde5a276ac0902d98b7688",
+  "lock_pid": 99405,
+  "frozen_inputs_verified": {
+    "all_match": true,
+    "mismatch": 0,
+    "frozen_unique_path_count": 796
+  },
+  "previous_results_all_partial": true,
+  "independent_runner": false,
+  "do_not_poll_exit": true,
+  "do_not_create_routine": true
+}

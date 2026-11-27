@@ -1,0 +1,17 @@
+你是公司 PC 上的 Codex，执行 SLG_INTEL 2026-11-19 的【阶段 B：筛选与成稿】。全部用简体中文。RD = 当前工作目录 C:\Users\Administrator\slg_intel\run_20261119。hop=1，不转派，不联网补抓（只用 RD\work\raw 已抓数据；为核对某条链接可做轻量访问，能打开才当视频原型）。今日非周一，只写日报，不要写周报。
+只读：RD\BRIEF.md、RD\inputs\FORMAT_v3.md（正文与附录版式，必须遵守）、RD\inputs\POSITIONING_v1.1.md、RD\inputs\filter_rules.yaml、RD\inputs\sources.yaml、RD\inputs\video_sources_scan_rules_v1.md、RD\inputs\UX_theory_checklist.md、RD\inputs\jarvis_fyi_20261116.md、RD\inputs\jarvis_fyi_20261113.md、RD\inputs\already_listed_prototypes.txt、RD\inputs\weekly_candidates_*.md、RD\inputs\prior_reports\、RD\inputs\competitor_watchlist_v1.csv、RD\work\fetch_summary.md、RD\work\raw\**。
+
+要做：
+1. 按 filter_rules.yaml v0.2 硬筛（topics）、五维打分（D1–D5 各 0–2）、分级 S/A/B/C、actionable_gate（写不出具体「我们能怎么用」就降 C）、reject 规则、同对象聚簇、topn（目标 6–8 条，至少 3 条可参考视频原型）。筛选看「有没有启发、能不能拿来做」，不再看「是不是竞品读数」。纯商店版本号或日期变更不进日报（攒到周一周报）。X/行业文字通稿、PocketGamerbiz 背景条、Deconstructor of Fun 一律不拿来凑视频原型条数。停用源不得出现在正文或附录条目里，只在「未采到的源」注明。必须与 prior_reports 中 11-16、11-17、11-18 日报及 already_listed_prototypes.txt 去重（相同链接或同一作品同一片源不进正文）。11-18 已推送，其中补入的 11-17 条目也已对浩洋展示过，今日不得再写入充数。只收 11-18T07:38+08:00 之后的新内容。inbox\\jarvis_fyi_20261116.md 可作补充，但其中录屏不计为已核验可播放的视频原型，且不改写飞书结论；转述内容须标明「Jarvis 飞书梳理转述，UX 未核实」。今日 inbox 无更新条目。
+
+2. 按 FORMAT_v3.md 写日报两份：
+   - RD\reports\slg_intel_20261119.md：开头 1～2 句今日结论（最值得看的放前面）。然后 6–8 条，每条 `## N · 短标题`，恰好 4 行：看到了什么（一句事实 + 可点击链接 [短标签](https://...)）／和我们有什么关系（标明 K1 / K2 / NEO / 孵化 之一或并列，再写一句为什么）／我们能怎么用（一句具体用法，写明交给谁）／要不要浩洋拍板（只填「做」或「不做」或「改」或「不需要」）。其中至少 3 条是「可参考视频原型」：能点开看的视频或试玩（YouTube 实玩/预告、Steam 预告、商店预告片、试玩广告等），链接必须已核验能打开。写不出「能怎么用」的不进正文。不够 6 条或视频原型不够 3 条也照发已有的，并在开头用一两句话写明缺口（缺在哪些源）；禁止写「今日无重点」。超过 8 条只留最能写出「能怎么用」的 8 条，其余进附录。链接一律 [短标签](https://...)，不要裸 URL。五维分数、统计、未采源、理论编号、原文摘录、配置 SHA 不要出现在正文。
+   - RD\reports\slg_intel_20261119_appendix.md：固定六节（五维分数与分级、抓取统计、未采到的源、用到的 UX 理论清单条目、原文摘录、配置版本）。配置版本须写实际版本并用 Python 对 inputs 实算全长小写 SHA：filter_rules.yaml v0.2、sources.yaml v0.4（不要写成 0.3）、video_sources_v1.md、video_sources_scan_rules_v1.md、FORMAT_v3.md。登录态源写「未采」；读不到的视频源标缺口。事实 / 假设 / 待验证 在附录分开。数字只抄来源原值并注来源。0 编造。用到的 UX 理论清单条目须列出实际用到的编号；未用条目写一句原因。
+
+3. 不要写 slg_weekly_*.md。商店变更、飞书转述里不能当作已核验视频原型的条目，可在日报附录注明留给周一周报。
+
+4. 自检并写 RD\reports\selfcheck_20261119.txt：日报条数、其中视频原型数、每条是否 4 行齐、链接是否可点击且视频原型已核能打开、有无「今日无重点」、不够时是否写了缺口、是否与 11-16/11-17/11-18 日报及 already_listed 去重、附录六节是否齐全、两 yaml 与 video 源 SHA 是否与 BRIEF 一致、UTF-8 无裸 URL、停用源未出现在条目、未误写周报。任一项不符则先修文件再写自检。
+
+5. 写 RD\EXIT_write.json（UTF-8 无 BOM）：result PASS/FAIL，session "slg20261119_write"，stage "write"，evidence 至少含日报正文、日报附录、selfcheck 三份文件，sha256 全长小写。notes 用执行时机器时间。PASS 条件：两份报告都已落盘且自检通过（允许因缺口不足 6 条或不足 3 条视频原型，但开头必须写明缺口）。
+
+禁止：登录、发消息、上传、改 inputs 与 raw、编造链接或数字、把未采/缺口源写成已抓、改写飞书结论。不要 sleep 等待。

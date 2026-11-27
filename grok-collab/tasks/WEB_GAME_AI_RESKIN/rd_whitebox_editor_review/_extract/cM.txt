@@ -1,0 +1,4 @@
+# 'function cM(' total=1
+
+----- L4576 -----
+old:12,wood:6,food:3},gun:{gold:18,wood:5,food:3},armor:{gold:12,wood:7,food:4}}});function lm(i,e,t){return e.moveSpeed==null?t:e.moveSpeed*(e===i.hero?i.upgrades.legs?1.2:i.upgrades.wheels?1.1:1:1)}function cM(i){if(i.scenario!=="march")return;let e=i.marchSettings,t=(n,r,s,a)=>{if(n[r]!==void 0&&(!Number.isFinite(n[r])||n[r]<s||n[r]>a))throw Error(`${n.name||"试玩参数"} · ${r} 需要在 ${s}–${a} 之间`)};if(e!==void 0

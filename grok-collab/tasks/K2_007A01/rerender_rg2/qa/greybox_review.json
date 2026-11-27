@@ -1,0 +1,52 @@
+{
+  "session": "01a1cf51-0841-7c50-abeb-b5a3fdee5c88",
+  "stage": "RG2",
+  "result": "PASS",
+  "performed": true,
+  "visual_review_performed": true,
+  "review_boundary": "本记录为本轮制作自检，官方验收结论以 EXIT_RG2.validation.json 为准。图像工具已查看关键帧、小屏联系表、两张同刻对照、俯视总览和真实播放器首尾截图；独立证据代理另检查两张分镜俯视图与联系表。实际实时回放由原样复制的 ffplay 脚本完成，不以静帧或解码代替。",
+  "small_screen_review": {
+    "performed": true,
+    "result": "PASS",
+    "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\qa\\small_screen_contact.png",
+    "displayed_frame_size": [240, 300],
+    "observations": ["小队、护栏、尸潮覆盖范围可辨。", "第650帧非实体门板遮住部分队员；场景仍为4人。", "第651帧门板消失并显示7人队形。", "门和武器占位文字偏淡，保留为软注。"]
+  },
+  "keyframe_review": {
+    "performed": true,
+    "result": "PASS",
+    "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\qa\\keyframe_contact.png",
+    "frames": [481, 541, 631, 650, 651, 691, 780],
+    "observations": ["连续沿路纵深构图；没有改成正交相机。", "尸潮从两侧护栏之间覆盖全路宽，前沿不齐、局部散兵领先，远处没有规则行列。", "护栏外灰色空地遮住遗留低矮路缘。", "第780帧为本段最终帧，没有包含第781帧。"]
+  },
+  "camera_comparison": {
+    "performed": true,
+    "samples": [{"shot": "S05", "time_s": 18.0, "frame": 541}, {"shot": "S06", "time_s": 23.0, "frame": 691}],
+    "observations": ["参考与灰模均采用完整画幅并排、同一时刻。", "31.8毫米、45度、路面上8.8米只是单目可行解。", "S06尸潮比参考略近，沿用既有软注；未据此改动锁定相机。"]
+  },
+  "top_down_review": {
+    "performed": true,
+    "result": "PASS",
+    "observations": ["小队和相机轨迹位于两侧护栏内。", "尸潮点云可见并标明朝小队方向。", "实体墙护栏、非实体门与武器锚点分别标注。", "锚点位置为第481帧起始示意，队员虚线为采样连线；逐帧穿插由完整CSV另证。"]
+  },
+  "silent_playback": {
+    "performed": true,
+    "muted": true,
+    "speed": 1.0,
+    "wall_clock_sec": 10.177723,
+    "frame_log_count": 300,
+    "dropped_frames_reported": 0,
+    "seeking_performed": false,
+    "evidence": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\qa\\g5_playback.json",
+    "start_screenshot_reviewed": true,
+    "end_screenshot_reviewed": true,
+    "observations": "可见窗口起止截图均为本轮成片，首尾墙钟跨度超过10秒；完整实时回放实际发生。"
+  },
+  "animation_evidence": {
+    "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\qa\\horde_motion.json",
+    "observations": "同名实例相邻帧实测有朝小队位移；循环边界沿用缩放淡入淡出；轻微起伏不是骨骼走路。C18复制资产动作名录为空。"
+  },
+  "facts": ["300帧碰撞 hits=0，horde_wall_hits=0。", "第481帧接续位置、旋转、焦距差均为0。", "4到7人的变化恰在第651帧。", "无贴图灰模，ImageTexture为0。"],
+  "assumptions": ["尸潮200–380是旧估计而非硬门；本轮场景实际4441实例。", "相机参数为非唯一单目反推解。"],
+  "unverified": ["没有验证原片真实摄影内参或真实怪物总量。", "正式资产、Seedance和后续包装没有在本阶段执行。"]
+}

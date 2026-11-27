@@ -1,0 +1,53 @@
+{
+  "cases": [
+    {
+      "id": 1,
+      "name": "心跳 91 分钟的运行锁",
+      "expect": "state4=异常，原因含 heartbeat_timeout",
+      "got": "执行错误：IndexError: list index out of range",
+      "pass": false
+    },
+    {
+      "id": 2,
+      "name": "EXIT PASS 但卡未关单",
+      "expect": "state4=等你拍板",
+      "got": "执行错误：IndexError: list index out of range",
+      "pass": false
+    },
+    {
+      "id": 3,
+      "name": "没有 taskboard 与状态字段的卡",
+      "expect": "任务仍保留，state4=其他进行中",
+      "got": "执行错误：IndexError: list index out of range",
+      "pass": false
+    },
+    {
+      "id": 4,
+      "name": "锁没有 heartbeat 字段",
+      "expect": "heartbeat_src=mtime 且不报解析错误",
+      "got": "执行错误：IndexError: list index out of range",
+      "pass": false
+    },
+    {
+      "id": 5,
+      "name": "只有 EXIT.flag.tmp",
+      "expect": "临时 EXIT 不算最新，exit_latest.verdict=null",
+      "got": "执行错误：IndexError: list index out of range",
+      "pass": false
+    },
+    {
+      "id": 6,
+      "name": "没有 taskboard feed",
+      "expect": "taskboard.status=未接入，A 路仍有 1 张卡",
+      "got": "taskboard={'status': '未接入'}；tasks=0",
+      "pass": false
+    },
+    {
+      "id": 7,
+      "name": "页面源码不得含令牌 URL、账号或个人绝对路径",
+      "expect": "index.html 通过源码禁用模式检查",
+      "got": "命中=无",
+      "pass": true
+    }
+  ]
+}

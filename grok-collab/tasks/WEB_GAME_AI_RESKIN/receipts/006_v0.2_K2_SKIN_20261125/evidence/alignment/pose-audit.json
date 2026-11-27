@@ -1,0 +1,390 @@
+{
+  "stage": "K2_SKIN",
+  "result": "PASS",
+  "utc": "2026-11-25T07:14:13.056Z",
+  "method": "同一运行时 Three.js GLTFLoader、AnimationMixer、肩肘 IK 及冻结物理。逐帧全量蒙皮顶点重算英雄/幸存者到可见地坪的最小间隙。右手表面距离直接由右腕、手指加权的三角面求最近点。表面带符号距离采用最近三角面的外法向，负值表示锚点在该面内侧。数值探针无 WebGL，实际像素与视频见 evidence/browser/。",
+  "units": "米",
+  "sourceHashes": {
+    "out/assets/k2/hero.glb": "3fc28f69a80a08b964f2bd13fa3e19b20d09c3de279bcf3330ef21429472ffea",
+    "out/assets/k2/survivor.glb": "9047bb1168057192db910a75af50ee9815e38d1102e607098a8ff559dddbbe85",
+    "out/src/k2-skin.js": "1150d912eb90aebf02f798081b4bfeeac220bee46b1e7bd693c2b1f69c125fce",
+    "out/src/art.js": "fa684e6de2dbb16271582c7753f6cb3c6e2ef8d20cd63feaa3e1e2e812679f70",
+    "out/src/sim.js": "757bd0d9ca5d7e1eccc44594929cab72fa88052ccf8ea10d1ff1910282f04a76",
+    "out/src/bot.js": "278ba97a5bf56e0170c5998aa81e77689d326c177d358b91e81a6b84ea60dd29",
+    "out/src/input.js": "87f6abd4a06793ad89f4434a8a59f6e37d7efc6b672cb523ebebc30c5c093369",
+    "out/index.html": "4da194518fca58a878e827fc610eef5913be6723da11938fe5d2bbd5b995c6b9",
+    "evidence/browser/k2-record-inputs.json": "c866b2c6a41dae660062a325d7f16b0fbbc6ba38e2fb3013749939840ef81438",
+    "evidence/browser/manual-inputs.json": "e9885c596aed27afc0d17bca5cb8e94043b0f8ee8630f720f5cda5533b4dcc18"
+  },
+  "handTriangleCount": 151,
+  "assets": {
+    "hero": {
+      "url": "assets/k2/hero.glb",
+      "meshes": 1,
+      "skinnedMeshes": 1,
+      "texturedMeshes": 1,
+      "textures": 1,
+      "clips": [
+        "Idle",
+        "Run"
+      ],
+      "heightMeters": 2.014715232951409,
+      "restSoleY": -5.940082127564583e-9,
+      "forward": [
+        0,
+        0,
+        1
+      ],
+      "metersPerUnit": 1
+    },
+    "survivor": {
+      "url": "assets/k2/survivor.glb",
+      "meshes": 1,
+      "skinnedMeshes": 0,
+      "texturedMeshes": 1,
+      "textures": 1,
+      "clips": [],
+      "heightMeters": 1.3600000755073998,
+      "restSoleY": -2.0906332225123503e-7,
+      "forward": [
+        0,
+        0,
+        1
+      ],
+      "metersPerUnit": 1
+    }
+  },
+  "cases": [
+    {
+      "source": "AutoBot 先跑 600 tick，随后持续原地甩链，总计 900 帧",
+      "seed": 606,
+      "firstEvents": {
+        "wall": 201,
+        "furniture": 338,
+        "rescue": 369
+      },
+      "all": {
+        "ticks": 900,
+        "palmAnchorMedianM": 3.355818807606594e-8,
+        "palmAnchorPeak": {
+          "meters": 1.4717730394548243e-7,
+          "tick": 608,
+          "motion": "Idle"
+        },
+        "rightHandSurfaceToAnchorPeak": {
+          "meters": 0.08087443636308549,
+          "tick": 226,
+          "motion": "Run"
+        },
+        "rightHandSurfaceSignedRange": [
+          -0.08087443636308549,
+          -0.08062019382438859
+        ],
+        "rightHandOutsideFacingFrames": 0,
+        "heroContactToFloorPeak": {
+          "meters": -3.1080240880942966e-9,
+          "tick": 271,
+          "motion": "Run"
+        },
+        "survivorContactToFloorPeak": {
+          "meters": 0,
+          "tick": 0,
+          "motion": "Idle"
+        },
+        "minHeroSoleY": 0.014981817843860143,
+        "maxHeroSoleY": 0.09950000083888634,
+        "minSurvivorSoleY": 0.0995,
+        "maxSurvivorSoleY": 0.0995
+      },
+      "byMotion": {
+        "Idle": {
+          "ticks": 679,
+          "palmAnchorMedianM": 2.8482748600874625e-8,
+          "palmAnchorPeak": {
+            "meters": 1.4717730394548243e-7,
+            "tick": 608,
+            "motion": "Idle"
+          },
+          "rightHandSurfaceToAnchorPeak": {
+            "meters": 0.08075632680273545,
+            "tick": 373,
+            "motion": "Idle"
+          },
+          "rightHandSurfaceSignedRange": [
+            -0.08075632680273545,
+            -0.08062019382438859
+          ],
+          "rightHandOutsideFacingFrames": 0,
+          "heroContactToFloorPeak": {
+            "meters": -2.888562902758629e-9,
+            "tick": 532,
+            "motion": "Idle"
+          },
+          "survivorContactToFloorPeak": {
+            "meters": 0,
+            "tick": 0,
+            "motion": "Idle"
+          },
+          "minHeroSoleY": 0.019596273290616785,
+          "maxHeroSoleY": 0.09950000000000007,
+          "minSurvivorSoleY": 0.0995,
+          "maxSurvivorSoleY": 0.0995
+        },
+        "Run": {
+          "ticks": 221,
+          "palmAnchorMedianM": 3.929176159371562e-8,
+          "palmAnchorPeak": {
+            "meters": 1.0530323993081959e-7,
+            "tick": 336,
+            "motion": "Run"
+          },
+          "rightHandSurfaceToAnchorPeak": {
+            "meters": 0.08087443636308549,
+            "tick": 226,
+            "motion": "Run"
+          },
+          "rightHandSurfaceSignedRange": [
+            -0.08087443636308549,
+            -0.08082380242246211
+          ],
+          "rightHandOutsideFacingFrames": 0,
+          "heroContactToFloorPeak": {
+            "meters": -3.1080240880942966e-9,
+            "tick": 271,
+            "motion": "Run"
+          },
+          "survivorContactToFloorPeak": {
+            "meters": 0,
+            "tick": 152,
+            "motion": "Run"
+          },
+          "minHeroSoleY": 0.014981817843860143,
+          "maxHeroSoleY": 0.09950000083888634,
+          "minSurvivorSoleY": 0.0995,
+          "maxSurvivorSoleY": 0.0995
+        }
+      }
+    },
+    {
+      "source": "浏览器清洁录制下载的逐键输入，从 tick 0 验到最后一帧",
+      "seed": 606,
+      "firstEvents": {
+        "wall": 214,
+        "furniture": 352,
+        "rescue": 383
+      },
+      "all": {
+        "ticks": 484,
+        "palmAnchorMedianM": 3.9638536976124063e-8,
+        "palmAnchorPeak": {
+          "meters": 1.4143625437099153e-7,
+          "tick": 444,
+          "motion": "Idle"
+        },
+        "rightHandSurfaceToAnchorPeak": {
+          "meters": 0.08087444054541017,
+          "tick": 188,
+          "motion": "Run"
+        },
+        "rightHandSurfaceSignedRange": [
+          -0.08087444054541017,
+          -0.08062019626985352
+        ],
+        "rightHandOutsideFacingFrames": 0,
+        "heroContactToFloorPeak": {
+          "meters": -3.1080285012308195e-9,
+          "tick": 385,
+          "motion": "Run"
+        },
+        "survivorContactToFloorPeak": {
+          "meters": 0,
+          "tick": 0,
+          "motion": "Idle"
+        },
+        "minHeroSoleY": 0.014981819071210252,
+        "maxHeroSoleY": 0.09950000083888685,
+        "minSurvivorSoleY": 0.0995,
+        "maxSurvivorSoleY": 0.0995
+      },
+      "byMotion": {
+        "Idle": {
+          "ticks": 262,
+          "palmAnchorMedianM": 4.3332164557440204e-8,
+          "palmAnchorPeak": {
+            "meters": 1.4143625437099153e-7,
+            "tick": 444,
+            "motion": "Idle"
+          },
+          "rightHandSurfaceToAnchorPeak": {
+            "meters": 0.08074827884850524,
+            "tick": 387,
+            "motion": "Idle"
+          },
+          "rightHandSurfaceSignedRange": [
+            -0.08074827884850524,
+            -0.08062019626985352
+          ],
+          "rightHandOutsideFacingFrames": 0,
+          "heroContactToFloorPeak": {
+            "meters": -2.8885628056141144e-9,
+            "tick": 450,
+            "motion": "Idle"
+          },
+          "survivorContactToFloorPeak": {
+            "meters": 0,
+            "tick": 0,
+            "motion": "Idle"
+          },
+          "minHeroSoleY": 0.017645598548791955,
+          "maxHeroSoleY": 0.0995000000000001,
+          "minSurvivorSoleY": 0.0995,
+          "maxSurvivorSoleY": 0.0995
+        },
+        "Run": {
+          "ticks": 222,
+          "palmAnchorMedianM": 3.81865207536483e-8,
+          "palmAnchorPeak": {
+            "meters": 9.798364420578602e-8,
+            "tick": 298,
+            "motion": "Run"
+          },
+          "rightHandSurfaceToAnchorPeak": {
+            "meters": 0.08087444054541017,
+            "tick": 188,
+            "motion": "Run"
+          },
+          "rightHandSurfaceSignedRange": [
+            -0.08087444054541017,
+            -0.08082119785791324
+          ],
+          "rightHandOutsideFacingFrames": 0,
+          "heroContactToFloorPeak": {
+            "meters": -3.1080285012308195e-9,
+            "tick": 385,
+            "motion": "Run"
+          },
+          "survivorContactToFloorPeak": {
+            "meters": 0,
+            "tick": 165,
+            "motion": "Run"
+          },
+          "minHeroSoleY": 0.014981819071210252,
+          "maxHeroSoleY": 0.09950000083888685,
+          "minSurvivorSoleY": 0.0995,
+          "maxSurvivorSoleY": 0.0995
+        }
+      }
+    },
+    {
+      "source": "浏览器手动键盘记录，从 tick 0 验到最后一帧",
+      "seed": 606,
+      "firstEvents": {
+        "wall": 134,
+        "furniture": 184,
+        "rescue": 238
+      },
+      "all": {
+        "ticks": 242,
+        "palmAnchorMedianM": 3.3468819056393626e-8,
+        "palmAnchorPeak": {
+          "meters": 9.645411956329867e-8,
+          "tick": 146,
+          "motion": "Run"
+        },
+        "rightHandSurfaceToAnchorPeak": {
+          "meters": 0.08087443838115167,
+          "tick": 113,
+          "motion": "Run"
+        },
+        "rightHandSurfaceSignedRange": [
+          -0.08087443838115167,
+          -0.08062020136286419
+        ],
+        "rightHandOutsideFacingFrames": 0,
+        "heroContactToFloorPeak": {
+          "meters": -3.1080241713610235e-9,
+          "tick": 195,
+          "motion": "Run"
+        },
+        "survivorContactToFloorPeak": {
+          "meters": 0,
+          "tick": 0,
+          "motion": "Idle"
+        },
+        "minHeroSoleY": 0.014981816942574777,
+        "maxHeroSoleY": 0.09950000083888481,
+        "minSurvivorSoleY": 0.0995,
+        "maxSurvivorSoleY": 0.0995
+      },
+      "byMotion": {
+        "Idle": {
+          "ticks": 72,
+          "palmAnchorMedianM": 1.6392510326037572e-8,
+          "palmAnchorPeak": {
+            "meters": 6.693494628823152e-8,
+            "tick": 2,
+            "motion": "Idle"
+          },
+          "rightHandSurfaceToAnchorPeak": {
+            "meters": 0.08074039875840418,
+            "tick": 71,
+            "motion": "Idle"
+          },
+          "rightHandSurfaceSignedRange": [
+            -0.08074039875840418,
+            -0.08062020136286419
+          ],
+          "rightHandOutsideFacingFrames": 0,
+          "heroContactToFloorPeak": {
+            "meters": -5.92949325056713e-10,
+            "tick": 40,
+            "motion": "Idle"
+          },
+          "survivorContactToFloorPeak": {
+            "meters": 0,
+            "tick": 0,
+            "motion": "Idle"
+          },
+          "minHeroSoleY": 0.017645598548791927,
+          "maxHeroSoleY": 0.01998721543070115,
+          "minSurvivorSoleY": 0.0995,
+          "maxSurvivorSoleY": 0.0995
+        },
+        "Run": {
+          "ticks": 170,
+          "palmAnchorMedianM": 4.267113576302793e-8,
+          "palmAnchorPeak": {
+            "meters": 9.645411956329867e-8,
+            "tick": 146,
+            "motion": "Run"
+          },
+          "rightHandSurfaceToAnchorPeak": {
+            "meters": 0.08087443838115167,
+            "tick": 113,
+            "motion": "Run"
+          },
+          "rightHandSurfaceSignedRange": [
+            -0.08087443838115167,
+            -0.08081154047826997
+          ],
+          "rightHandOutsideFacingFrames": 0,
+          "heroContactToFloorPeak": {
+            "meters": -3.1080241713610235e-9,
+            "tick": 195,
+            "motion": "Run"
+          },
+          "survivorContactToFloorPeak": {
+            "meters": 0,
+            "tick": 72,
+            "motion": "Run"
+          },
+          "minHeroSoleY": 0.014981816942574777,
+          "maxHeroSoleY": 0.09950000083888481,
+          "minSurvivorSoleY": 0.0995,
+          "maxSurvivorSoleY": 0.0995
+        }
+      }
+    }
+  ],
+  "limits": "掌锚误差测量腕褶至中指根之间的掌握点。表面最近点距离受手掌厚度和源文件的握持姿态影响，不能表明每根手指扣住链环。地坪按冻结场景铺面顶高并对边缘过渡；未模拟每道砖缝及倒角。静态幸存者保留原网格斜垂双臂，无走路骨骼。"
+}

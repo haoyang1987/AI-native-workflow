@@ -1,0 +1,114 @@
+{
+  "result": "PASS",
+  "stage": "MODIFY",
+  "task": "T-3",
+  "hop": 1,
+  "retry": "r2",
+  "session": "01a212b0-aafd-73e2-b69c-29b676b993f5",
+  "build": "006-v0.3-5e9a02611304cdf9",
+  "config_sha256": "82b5c6442a70a293a0fcddb06b057b99671802dfb9bf43f2ea4fd404e9c5d4ed",
+  "scope": "已批 v2 的逻辑与物理把关、app/ 实现和局部开发验证",
+  "pending": [
+    "runner 退出后校验",
+    "可用 WebGL2 环境的实画和连续手感",
+    "后续出包、独立整体自检、完整同局 WebM/H.264",
+    "移动真机性能"
+  ],
+  "evidence": [
+    {
+      "check": "执行会话、档位、hop=1 工作区沙箱（hop 见本阶段 EXIT）",
+      "path": "HEADER.json",
+      "sha256": "192f12c10bdd63e1d10d100e6ff142f1537aca12c083998845129a281b37a1e3"
+    },
+    {
+      "check": "本机生效 Skill 门禁、实际读取及原版八文件核对",
+      "path": "LOAD_EVIDENCE.json",
+      "sha256": "a1bd26e7f30a6cb45d9ec5cc546d3ec99e6145e8ff7b8353bb07ef69b04d760f"
+    },
+    {
+      "check": "Skill 使用范围与有效 CODEX_HOME 文件 SHA",
+      "path": "evidence/SKILL_LOAD.json",
+      "sha256": "4f82b6906871433747b5186ab91c281f1c6cc6b6a772e3c9d2bd71133a69e150"
+    },
+    {
+      "check": "本会话 Skill 与 SOP 的真实命令及输出",
+      "path": "evidence/SKILL_READ_TOOL_RECORDS.json",
+      "sha256": "71596b7cbbde05edc4903e446a3e48c9310d0604e94fbf48a5f19dba3b7ab096"
+    },
+    {
+      "check": "实现前经济与 Rapier 链节候选把关",
+      "path": "evidence/PREFLIGHT.json",
+      "sha256": "efe84cf1db8a86968ae931bedd122229865ec6a92049f10d5d49747ce6feb40e"
+    },
+    {
+      "check": "实现前把关的复算脚本",
+      "path": "evidence/preflight.py",
+      "sha256": "cb925b8e8766bb2aea163e826ed50f1b76e27efc7539efa5fd2acf1fa70e4fa8"
+    },
+    {
+      "check": "三房、双资源、全墙、三档球、初级球、净空、墙角、守恒、同源重播",
+      "path": "evidence/LOGIC_PHYSICS.json",
+      "sha256": "6bad9f56675418a6cd35607eb1a60fea3b426b69f114a287c02b43ab0a4c730d"
+    },
+    {
+      "check": "开发样例的完整同局输入与事件",
+      "path": "evidence/MODIFY_INPUT_EVENTS.json",
+      "sha256": "74b1ab21d08f15f3866d31387de1a3dcb8107256eaf9cc2f13543f38f3cbde90"
+    },
+    {
+      "check": "实际控件处理器接管、触控与回放分支",
+      "path": "evidence/INPUT_ENTRY.json",
+      "sha256": "362ba568c9567391bcc1388cd9fa9b014de05c4988dc9ed2eb0e42cbb4b96244"
+    },
+    {
+      "check": "球网格与碰撞尺寸、三房镜头及 K2 装配的场景抽样",
+      "path": "evidence/SCENE_GRAPH.json",
+      "sha256": "1f2d245776f43e900e2bcccdea1e16ad3aa72800560ed0bf1c4451102e0289f7"
+    },
+    {
+      "check": "甩动阻尼与几何嵌入对照",
+      "path": "evidence/CALIBRATION.json",
+      "sha256": "fb2c068a5b8dd950eb7ff05724523b6531e16a4182dd3581f130859fb22d3a2d"
+    },
+    {
+      "check": "浏览器实画抽查的环境限制与后续范围",
+      "path": "evidence/BROWSER_STATUS.json",
+      "sha256": "0e9d4d6089a91c5195eb34a65b53c41abaab6df8e288d1af37747ea96cc86f03"
+    },
+    {
+      "check": "工件清单、资源 SHA、运行时配置对照、HTTP 入口",
+      "path": "evidence/SOURCE_BINDING.json",
+      "sha256": "53e9386def8e14a5194c2384e84de250aaea314e55e3bfb834a2a44e846d78ed"
+    },
+    {
+      "check": "实装入口与操控台",
+      "path": "app/index.html",
+      "sha256": "ac9b76d8777e070c35148f54793094b41714cd35c1370b3f7dd70bbdeb083e8d"
+    },
+    {
+      "check": "实际固定步玩法实现",
+      "path": "app/src/sim.js",
+      "sha256": "45e0694dcce3e1fb0de093aa6fdd1994fa63ac3a3f383ad41cdf47943e314930"
+    },
+    {
+      "check": "实际冻结运行配置的逐字节副本",
+      "path": "CONFIG_FINAL.json",
+      "sha256": "82b5c6442a70a293a0fcddb06b057b99671802dfb9bf43f2ea4fd404e9c5d4ed"
+    },
+    {
+      "check": "批准基线、配置与实现旧新差异、参数取舍",
+      "path": "evidence/IMPLEMENTATION_DIFF.md",
+      "sha256": "1201818cbda97aee02ae84121427f995d5d691c59878c487bbedf41e22b76822"
+    },
+    {
+      "check": "本轮阶段收尾三栏",
+      "path": "STATUS.md",
+      "sha256": "79c01a0aaf6ca044eee489d026b2785718c75a690df8475101f5b1e9ed6f6239"
+    },
+    {
+      "check": "阶段与接续三栏",
+      "path": "BRIEF.md",
+      "sha256": "46c1a8fc263d88a513a6f51ec8a54f8a3b73a5cb288f8599eaefad8824850d37"
+    }
+  ]
+}

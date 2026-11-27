@@ -28,5 +28,5 @@
 | `EXIT_S1r3.flag` | 本岗补写的汇总 EXIT（PASS_RUNNER） |
 
 ## 对 S2 有用
-- `styleA.html` / `styleB.html`：S2 页面「中性骨架」参考，已作为 S2 输入放进 PC 段目录 `in/s1r3_ref/`（只读）。
-- S1r3 A/B 仍待浩洋选；S2 数据层不受影响。
+- 浩洋 23:21 判 S1r3 A/B 风格作废（「样式重新设计吧，按照需求和对应skill」）。`styleA.html` / `styleB.html` 及 PNG 仅作为 S2 的 `$redesign-existing-projects`「旧项目」审计输入，放在 PC 段目录 `C:\Users\Admin\Documents\Codex\ai_board_s2\in\s1r3_old_ref\`（只读，不得沿用后小改）。
+- S1r3 runner/gate 的 Skill jsonl 检查逻辑已复用进 S2 runner（早期门 + 收尾门）。

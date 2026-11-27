@@ -1,0 +1,262 @@
+{
+  "stage": "B11",
+  "previous_results": {
+    "B1": "PARTIAL",
+    "B2": "PARTIAL",
+    "B3": "PARTIAL",
+    "B4": "PARTIAL",
+    "B5": "PARTIAL",
+    "B6": "PARTIAL",
+    "B7": "PARTIAL",
+    "B8": "PARTIAL",
+    "B9": "PARTIAL",
+    "B10": "PARTIAL"
+  },
+  "hop": 1,
+  "session": "01a07190-b4f6-77d1-8dae-fec4f1f4e7c0",
+  "turn_id": "01a211f0-d738-7732-a8cd-b61d735dcd07",
+  "pid": 99405,
+  "requested": {
+    "model": "gpt-6.2-astra",
+    "effort": "ultra",
+    "service_tier": "default"
+  },
+  "actual": {
+    "model": "gpt-6.2-astra",
+    "effort": "max",
+    "service_tier": null
+  },
+  "speed_evidence": "本次 turn_context 未披露速度档。",
+  "started_at": "2026-11-25T17:04:52+08:00",
+  "deadline": "2026-11-25T18:34:52+08:00",
+  "queue_excluded": true,
+  "limits": {
+    "minutes": 90,
+    "queries": null,
+    "full_films": null,
+    "tool_call_cap": null
+  },
+  "brief_sha256": "ae1822270745d6d74c1d22a3ad3854e7018c312f0181e5c062085f72361d495a",
+  "B10_SHA_VERIFY_sha256": "8a9b09490b3df5f42b25dc6e6ea41fb2f4a762bb1783c3110241fa18b91c3ef0",
+  "B10_exit_sha256": "6b1aaff0891d6b425526bc3bb07f76aff8f1298e37d194d444f6f9a96c697066",
+  "B10_synthesis_sha256": "dc711db196800cadb124d1f721ed9ad6722cf5d6392fb30b57b5a91080cd9c3a",
+  "B10_pending_seats_sha256": "3ff96a3673e28b9963997abcae9c24b24957ebe7d9776c5b3b1243c0b5650cd2",
+  "root": "/Users/zhaohaoyang/Documents/Codex/2026-11-19/slg-ai-slg/RESUME_20261125_B11",
+  "result": "PARTIAL",
+  "prior_result": "PARTIAL",
+  "independent_runner": false,
+  "independent_runner_receipt": null,
+  "validation_mode": "作者在本线程运行只读复算和页面验证，未取得独立 runner 验收回执。",
+  "finished_at": "2026-11-25T17:37:07+08:00",
+  "elapsed_seconds": 1935,
+  "mismatch": 0,
+  "frozen_inputs_before_after_match": true,
+  "frozen_unique_paths": 796,
+  "historical_unique_paths": 794,
+  "previous_official_results_preserved": true,
+  "usage": {
+    "minutes_limit": 90,
+    "query_limit": null,
+    "original_film_limit": null,
+    "tool_call_cap": null,
+    "new_AGG_targeted_lookups": 6,
+    "AGG_material_catalog_reads": 6,
+    "source_video_files_for_comparison": 44,
+    "distinct_source_video_sha256": 44,
+    "new_to_inherited_frozen_sha": 42,
+    "byte_identical_to_frozen": 2,
+    "full_original_films_watched_1x": 0,
+    "previous_originals_reexamined": 3,
+    "new_monthly_rank_queries": 0,
+    "new_ranked_seats": 0,
+    "new_paid_operations": 0,
+    "incremental_fee": 0,
+    "fee_basis": "沿用现有授权标准查询和公开来源，未触发付费操作；服务方独立账单未调取。"
+  },
+  "required_review_goal": "DONE",
+  "synthesis_goal": "DONE",
+  "strict_determination_goal": "PARTIAL",
+  "completion_reason": "补证范围执行完结。异剪对位已经证实 Tiles 的片段复用；三份冻结原件仍缺能指认施动者、地点或动作后果的同源证据。",
+  "target": {
+    "files": 3,
+    "seats": 7
+  },
+  "completed": {
+    "files_evidence_reviewed": 3,
+    "seats_evidence_reviewed": 7,
+    "strict_positive_promotions": 0,
+    "strict_exclusions_added": 0,
+    "new_verifiable_recut_comparison": true
+  },
+  "coverage": {
+    "榜席": 927,
+    "视频席": 645,
+    "剧情席": 124,
+    "已证同场": 70,
+    "仍待判": 7,
+    "可见持续同场": 10
+  },
+  "remaining_slots": 7,
+  "remaining_file_keys": 3,
+  "remaining_ids": [
+    "cdcced3886e819362c98cbc105ba497f-202",
+    "3eb9faa1b50b26f2c53cdcd623e25959-202",
+    "59b8190e781b368c7526d83fcebd2ff6-202"
+  ],
+  "remaining": [
+    {
+      "asset": "D22",
+      "key": "cdcced3886e819362c98cbc105ba497f-202",
+      "product": "Foundation: Galactic Frontier",
+      "seats": [
+        "2026-09#7"
+      ],
+      "why": "未辨清她对门或地面的具体处置，以及门或液体因该动作发生的结果；发行方产品介绍未说明此广告。",
+      "would_resolve": "同一版本能辨清实际施动和门或液体随之改变的镜头，或制作方能按文件键、时码核对的说明。"
+    },
+    {
+      "asset": "D34",
+      "key": "3eb9faa1b50b26f2c53cdcd623e25959-202",
+      "product": "Tiles Survive!",
+      "seats": [
+        "2026-08#17",
+        "2026-09#14",
+        "2026-10#14"
+      ],
+      "why": "原件缺少可定位为同一洞口和人物的过渡，以及卧室因钻土而改变的状态；异剪的连接不能补进原件。",
+      "would_resolve": "与D34原件一致的连贯镜头或制作分镜，能将麦田洞口、人物和地下居所的初态、动作结果对应。"
+    },
+    {
+      "asset": "D35",
+      "key": "59b8190e781b368c7526d83fcebd2ff6-202",
+      "product": "Tiles Survive!",
+      "seats": [
+        "2026-08#18",
+        "2026-09#16",
+        "2026-10#16"
+      ],
+      "why": "原件未能独立指认地下休息者的身份、麦田所在位置或房间如何被这名男子改变。重绘版和本地化版各自只证明自己包含的镜头。",
+      "would_resolve": "对应D35原剪的连续人物和可识别地点，以及同一居所因其行动改变的结果，或可逐时码验证的制作说明。"
+    }
+  ],
+  "next_minimum_if_authorized": "仅当出现能补出缺失动作的原始制作分镜、连续异剪或可对时码的制作说明时，才有依据更新相应标签。当前阶段已收束。",
+  "validation": {
+    "path": "evidence/LOCAL_CHECK.json",
+    "sha256": "a3d39406c7dcf452202828223c921a0981cd823820073649f0f3964b22fa67bc",
+    "bytes": 1206
+  },
+  "evidence_manifest": {
+    "path": "evidence/产物SHA256.csv",
+    "sha256": "3bcb23eae64fe1b7e1d2145d16ba1d722d9e16fb59b747d869a8e99840ac5b04",
+    "bytes": 22742,
+    "listed_files": 188,
+    "scope": "含报告、输入、原片、比对图、工具与离线脚本。不自列本清单、EXIT、运行锁及临时会话缓存。"
+  },
+  "files": [
+    {
+      "path": "BRIEF_B11.md",
+      "sha256": "ae1822270745d6d74c1d22a3ad3854e7018c312f0181e5c062085f72361d495a",
+      "bytes": 2481
+    },
+    {
+      "path": "inputs/B10_SHA_VERIFY.json",
+      "sha256": "8a9b09490b3df5f42b25dc6e6ea41fb2f4a762bb1783c3110241fa18b91c3ef0",
+      "bytes": 11392
+    },
+    {
+      "path": "HEADER.json",
+      "sha256": "0e5ef0499a723a947aa17a767b2a73ccd3b563dba22575af736574e97d86ceab",
+      "bytes": 105311
+    },
+    {
+      "path": "SYNTHESIS.html",
+      "sha256": "84a3922e2014d002863c3db5fb32b9966ccca9235b56b656c0cc5a6791428c5a",
+      "bytes": 39580
+    },
+    {
+      "path": "STATUS.md",
+      "sha256": "2b5590bcf8362be7a5ff55b9e0c9d3faff47e9102fb3d8299743445e8aa55bb6",
+      "bytes": 2118
+    },
+    {
+      "path": "evidence/七席补证.csv",
+      "sha256": "1390eaa0f48bce6f6cafadf3b94bd51b48189e85030e870ed2b172dc87c11dc3",
+      "bytes": 14456
+    },
+    {
+      "path": "evidence/逐文件补证.csv",
+      "sha256": "6d1d1a35f45455ef35d50dbd05bf393d25739f3d4a1b1627f8881877d73e4531",
+      "bytes": 6143
+    },
+    {
+      "path": "evidence/三文件判读.json",
+      "sha256": "b7cf28095fb36f75f49c90a715d756c88d00dc553b6030f09c076aeeaad01ed8",
+      "bytes": 7953
+    },
+    {
+      "path": "evidence/候选比对台账.csv",
+      "sha256": "efbe0c86f5028695b8b87aeb622c8eff46c1e85ea2de00f2b27944f7e4ba6f4e",
+      "bytes": 35644
+    },
+    {
+      "path": "evidence/分母与榜位前后核对.csv",
+      "sha256": "f778a3df233c29d0ea9d75c34c8585b1ef0cb3fe93761fe997237930cf0899a4",
+      "bytes": 22068
+    },
+    {
+      "path": "evidence/汇总数据.json",
+      "sha256": "a45b4a6dba847aacbab7ae8ac127621c03a589718536921110e01c732ef4274f",
+      "bytes": 111317
+    },
+    {
+      "path": "evidence/D22_时间对齐.csv",
+      "sha256": "3364dec01400e2eca8bb1a04f9454902add1de8e02c01ee18161f551ac2c01f9",
+      "bytes": 3363
+    },
+    {
+      "path": "evidence/D34_时间对齐.csv",
+      "sha256": "cf3ee83164ec5423dffa5eb0fa5936abb8b5a78e4925852dd9ab188d7071d06d",
+      "bytes": 4483
+    },
+    {
+      "path": "evidence/D35_时间对齐.csv",
+      "sha256": "a98976e66dc07343577643336e32901c0e8bf04efdc74e081938710d149e3c6b",
+      "bytes": 4494
+    },
+    {
+      "path": "evidence/版式核对.json",
+      "sha256": "04ba5dd454b42f9a3329e81a245134fd889a552a74909c31488a30714764a838",
+      "bytes": 1628
+    },
+    {
+      "path": "evidence/冻结文件收尾复核.json",
+      "sha256": "87d369c23b35e96a5e1b51554dca26b1e47b17f16c514fb768cce68f99bf4165",
+      "bytes": 581
+    },
+    {
+      "path": "evidence/LOCAL_CHECK.json",
+      "sha256": "a3d39406c7dcf452202828223c921a0981cd823820073649f0f3964b22fa67bc",
+      "bytes": 1206
+    },
+    {
+      "path": "查询台账.jsonl",
+      "sha256": "9e6ff1f6187ee83e5e9995aafb84209a5f07ebf184aec66179c33589c567f374",
+      "bytes": 1936
+    },
+    {
+      "path": "raw/公开来源入口.json",
+      "sha256": "96cb809cb279e47e2d79f268ff3d2ec950a6d6d78e4e336d4c73a7b9d7747ca6",
+      "bytes": 9397
+    },
+    {
+      "path": "raw/公开来源_原文案追溯.json",
+      "sha256": "8c85f2c5238730efc8a4e68f25b6688ec40332a8fd2a3221ba9fcbf7cb228045",
+      "bytes": 2418
+    },
+    {
+      "path": "evidence/产物SHA256.csv",
+      "sha256": "3bcb23eae64fe1b7e1d2145d16ba1d722d9e16fb59b747d869a8e99840ac5b04",
+      "bytes": 22742
+    }
+  ]
+}

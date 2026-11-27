@@ -1,0 +1,22 @@
+session URL: none created (fresh /app opened, but no prompt was submitted)
+submit time (Asia/Shanghai): not submitted
+finish time (Asia/Shanghai): not submitted
+on-page model label (before upload/reload): 更深入的分析 / 4 Neon
+on-page thinking label (before upload/reload): 高 / 超级详尽
+input bar / selector at send: not sent; composer showed Neon 高 while still on /app
+downgrade occurred: no (nothing was sent; Carbon was left locked, no unlock/pay/upgrade click)
+A/B panel appeared: no
+character count of copied reply: 0 (no reply; no submission)
+upload warnings: first toast 「文件上传错误, 无法处理文件」; later/also 「无法处理文件」. Failed for ref_audio_B.m4a, TRANSCRIPT_B.md, and an identical-bytes TRANSCRIPT_B.txt retry. Audio was not converted, trimmed, or compressed.
+submission note: No submission was made. Carbon was left locked. Only one intended new chat at https://gemini.google.com/app was used; earlier chats were not reused for a review.
+
+blocker timeline (Asia/Shanghai, 2026-11-26):
+- Opened https://gemini.google.com/app while already signed in to the user's Gemini account. The site first redirected into an old chat; a new conversation was started via 「发起新对话」, leaving the URL at https://gemini.google.com/app.
+- Mode selector confirmed: 已选中「更深入的分析 / 4 Neon」, 思考等级 已选中「高 / 超级详尽」. 「代码和复杂工作 / 4 Carbon」 was locked and was not clicked.
+- Uploads then failed with the on-screen error above, including a small .txt, so this was not treated as an audio-format-only rejection. Console also showed net::ERR_CONNECTION_CLOSED on BardChatUi batchexecute.
+- After closing leftover Gemini tabs and reloading /app (and later retrying /app and a previous chat URL), the app redirected to https://gemini.google.com/ with on-screen text: 「Gemini 目前不支持你所在的地区。敬请期待！」 The Google account itself remained signed in (My Account loaded). No credentials were typed.
+- Current URL at stop: https://gemini.google.com/
+
+evidence files (not the success-criteria submit screenshots, because there was no send):
+- GEMINI_UPLOAD_ERROR.png
+- GEMINI_REGION_BLOCK.png

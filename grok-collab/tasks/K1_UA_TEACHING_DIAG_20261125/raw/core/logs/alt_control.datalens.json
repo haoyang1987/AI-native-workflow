@@ -1,0 +1,16 @@
+{
+  "start": "2026-11-26T00:08:25+08:00",
+  "end": "2026-11-26T00:08:29+08:00",
+  "code": 0,
+  "source": "datalens",
+  "sql": "raw/core/sql/alt_control.sql",
+  "sql_sha256": "24ed2c1dda1e6c9c1337e9c7e8a49bf621a9e4090b60825d23d86b233b4aa9cd",
+  "argv": [
+    "/Users/zhaohaoyang/.local/bin/datalens",
+    "sql",
+    "SELECT APP_ID, CAST(INSTALL_DATE AS STRING) AS day, SUM(COST) AS cost, SUM(NEW_INSTALLS_C) AS installs,\n SUM(D3_REVENUE_C) AS r3, SUM(D7_REVENUE_C) AS r7, SUM(D30_REVENUE_C) AS r30\nFROM fpdw.koa_share.agg_marketing_roi_test_geo\nWHERE GAMECODE='koa' AND APP_ID IN ('koa.global.prod','koa.legion_lof02.prod') AND COALESCE(CAST(IS_PC AS INT),0)=0\n AND INSTALL_DATE BETWEEN DATE '2026-09-26' AND DATE '2026-11-24'\nGROUP BY APP_ID, INSTALL_DATE ORDER BY APP_ID,day\n",
+    "--max-rows",
+    "10000",
+    "--json"
+  ]
+}

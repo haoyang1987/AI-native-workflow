@@ -1,0 +1,70 @@
+# 'dt=' total=23 showing=23
+
+----- L172 off=66652 -----
+2300,Ha=2301,hf=2302,IR=2303,CR=2400,LR=2401,PR=2402,kB=2500,hg=0,Eh=1,Ao=2,SB=3200,Sd=0,QB=1,vs="",dt="srgb",mn="srgb-linear",Fc="linear",Ft="srgb",uf=7680,vB=519,IB=512,CB=513,LB=514,ug=515,PB=516,TB=5
+
+----- L8954 off=3394576 -----
+t G=!1;if(nt!==null){let pt=nt.texture.format;G=m.has(pt)}if(G){let pt=nt.texture.type,bt=p.has(pt),dt=I.getClearColor(),Mt=I.getClearAlpha(),Et=dt.r,Ot=dt.g,Wt=dt.b;bt?(v[0]=Et,v[1]=Ot,v[2]=Wt,v[3]=Mt,F
+
+----- L8954 off=3396337 -----
+Direct=function(y,L,V,z,G,pt){L===null&&(L=en);let bt=G.isMesh&&G.matrixWorld.determinantAffine()<0,dt=ud(y,L,V,z,G);gt.setMaterial(z,bt);let Mt=V.index,Et=1;if(z.wireframe===!0){if(Mt=k.getWireframeAttr
+
+----- L8954 off=3398835 -----
+G.isSprite))return;let pt=G.material;if(pt)if(Array.isArray(pt))for(let bt=0;bt<pt.length;bt++){let dt=pt[bt];Ec(dt,V,L,G),z.add(dt)}else Ec(pt,V,L,G),z.add(pt)}),A=b.pop(),O!==null&&O.renderEnd(),z},thi
+
+----- L8954 off=3401027 -----
+adowsArray;if(ht.render(G,y,L),ge===!0&&K.endShadows(),(z&&N.hasRenderPass())===!1){let bt=C.opaque,dt=C.transmissive;if(A.setupLights(),L.isArrayCamera){let Mt=L.cameras;if(dt.length>0)for(let Et=0,Ot=M
+
+----- L8954 off=3402088 -----
+tumCulled||y.intersectsFrustum(bt)){z&&Me.setFromMatrixPosition(y.matrixWorld).applyMatrix4(le);let dt=rt.update(y),Mt=y.material;Mt.visible&&C.push(y,dt,Mt,V,Me.z,null,L)}}else if(y.isMesh||y.isLine||y.
+
+----- L8954 off=3402280 -----
+.isLine||y.isPoints){let bt=L.isArrayCamera?Ce:Ht;if(!y.frustumCulled||y.intersectsFrustum(bt)){let dt=rt.update(y),Mt=y.material;if(z&&(y.boundingSphere!==void 0?(y.boundingSphere===null&&y.computeBound
+
+----- L8954 off=3402804 -----
+dt,Xt,V,Me.z,Tt,L)}}else Mt.visible&&C.push(y,dt,Mt,V,Me.z,null,L)}}}let pt=y.children;for(let bt=0,dt=pt.length;bt<dt;bt++)jo(pt[bt],L,V,z)}function Ic(y,L,V,z){let{opaque:G,transmissive:pt,transparent:
+
+----- L8954 off=3403836 -----
+z.viewport||Y;pt.setSize(bt.z*R.transmissionResolutionScale,bt.w*R.transmissionResolutionScale);let dt=R.getRenderTarget(),Mt=R.getActiveCubeFace(),Et=R.getActiveMipmapLevel();R.setRenderTarget(pt),R.get
+
+----- L8954 off=3405707 -----
+{L.isScene!==!0&&(L=en);let z=Pt.get(y),G=A.state.lights,pt=A.state.shadowsArray,bt=G.state.version,dt=j.getParameters(y,G.state,pt,L,V,A.state.lightProbeGridArray),Mt=j.getProgramCacheKey(dt),Et=z.progr
+
+----- L8954 off=3407780 -----
+,z.uniformsList=null,Wt}function hd(y,L,V,z,G){let pt=Pt.get(y),bt=pt.currentProgram.id+","+z+","+G,dt=pt.programVariants.get(bt);return dt===void 0?(dt=xs(y,L,V),pt.programVariants.set(bt,dt)):(pt.curre
+
+----- L8954 off=3407817 -----
+,L,V,z,G){let pt=Pt.get(y),bt=pt.currentProgram.id+","+z+","+G,dt=pt.programVariants.get(bt);return dt===void 0?(dt=xs(y,L,V),pt.programVariants.set(bt,dt)):(pt.currentProgram=dt,pt.uniformsList=null,pt.
+
+----- L8954 off=3407830 -----
+ pt=Pt.get(y),bt=pt.currentProgram.id+","+z+","+G,dt=pt.programVariants.get(bt);return dt===void 0?(dt=xs(y,L,V),pt.programVariants.set(bt,dt)):(pt.currentProgram=dt,pt.uniformsList=null,pt.outputColorSp
+
+----- L8954 off=3408831 -----
+.fog,bt=z.isMeshStandardMaterial||z.isMeshLambertMaterial||z.isMeshPhongMaterial?L.environment:null,dt=nt===null?R.outputColorSpace:nt.isXRRenderTarget===!0?nt.texture.colorSpace:qt.workingColorSpace,Mt=
+
+----- L8954 off=3415316 -----
+r=L===void 0},this.setRenderTarget=function(y,L=0,V=0){nt=y,J=L,W=V;let z=null,G=!1,pt=!1;if(y){let dt=Pt.get(y);if(dt.__useDefaultFramebuffer!==void 0){gt.bindFramebuffer(F.FRAMEBUFFER,dt.__webglFramebu
+
+----- L8954 off=3416620 -----
+er(F.FRAMEBUFFER,z)&&gt.drawBuffers(y,z),gt.viewport(Y),gt.scissor(it),gt.setScissorTest(xt),G){let dt=Pt.get(y.texture);F.framebufferTexture2D(F.FRAMEBUFFER,F.COLOR_ATTACHMENT0,F.TEXTURE_CUBE_MAP_POSITI
+
+----- L8954 off=3416767 -----
+RAMEBUFFER,F.COLOR_ATTACHMENT0,F.TEXTURE_CUBE_MAP_POSITIVE_X+L,dt.__webglTexture,V)}else if(pt){let dt=L;for(let Mt=0;Mt<y.textures.length;Mt++){let Et=Pt.get(y.textures[Mt]);F.framebufferTextureLayer(F.
+
+----- L8954 off=3416959 -----
+ureLayer(F.FRAMEBUFFER,F.COLOR_ATTACHMENT0+Mt,Et.__webglTexture,V,dt)}}else if(y!==null&&V!==0){let dt=Pt.get(y.texture);F.framebufferTexture2D(F.FRAMEBUFFER,F.COLOR_ATTACHMENT0,F.TEXTURE_2D,dt.__webglTe
+
+----- L8954 off=3417369 -----
+typeReadable=ae.textureTypeReadable(y.type)),L}this.readRenderTargetPixels=function(y,L,V,z,G,pt,bt,dt=0){if(!(y&&y.isWebGLRenderTarget)){Dt("WebGLRenderer.readRenderTargetPixels: renderTarget is not THR
+
+----- L8954 off=3418339 -----
+indFramebuffer(F.FRAMEBUFFER,Et)}}},this.readRenderTargetPixelsAsync=async function(y,L,V,z,G,pt,bt,dt=0){if(!(y&&y.isWebGLRenderTarget))throw new Error("THREE.WebGLRenderer.readRenderTargetPixels: rende
+
+----- L8954 off=3419949 -----
+et z=Math.pow(2,-V),G=Math.floor(y.image.width*z),pt=Math.floor(y.image.height*z),bt=L!==null?L.x:0,dt=L!==null?L.y:0;Ft.setTexture2D(y,0),F.copyTexSubImage2D(F.TEXTURE_2D,V,0,0,bt,dt,G,pt),gt.unbindText
+
+----- L8954 off=3420231 -----
+,Mt,Et,Ot,Wt,Tt,Xt,ue,ie=y.isCompressedTexture?y.mipmaps[pt]:y.image;if(V!==null)bt=V.max.x-V.min.x,dt=V.max.y-V.min.y,Mt=V.isBox3?V.max.z-V.min.z:1,Et=V.min.x,Ot=V.min.y,Wt=V.isBox3?V.min.z:0;else{let Y
+
+----- L8954 off=3420378 -----
+1,Et=V.min.x,Ot=V.min.y,Wt=V.isBox3?V.min.z:0;else{let Yt=Math.pow(2,-G);bt=Math.floor(ie.width*Yt),dt=Math.floor(ie.height*Yt),y.isDataArrayTexture?Mt=ie.depth:y.isData3DTexture?Mt=Math.floor(ie.depth*Y

@@ -1,0 +1,197 @@
+{
+  "source": "ref_audio/raw/ref_audio_B_26m22s_20261119.m4a",
+  "source_sha256": "dc24f6a1fddf26bc3dbfa201f8c6916adea5a17c8cc21036f643fd407c7de2d1",
+  "start": "2026-11-20T02:25:47+08:00",
+  "finish": "2026-11-20T02:26:03+08:00",
+  "elapsed_s": 15.983,
+  "clip_start_s": 0,
+  "input_duration_s": 60.0,
+  "language": "zh",
+  "engine": "pywhispercpp 1.5.1 / whisper.cpp",
+  "model": "ggml-large-v3-q5_0.bin",
+  "decoder": {
+    "language": "zh",
+    "translate": false,
+    "n_threads": 4,
+    "no_context": true,
+    "no_timestamps": false,
+    "print_progress": false,
+    "print_realtime": false,
+    "temperature": 0.0,
+    "temperature_inc": 0.2,
+    "beam_search": {
+      "beam_size": 5,
+      "patience": -1.0
+    }
+  },
+  "context": {
+    "use_gpu": true,
+    "flash_attn": true
+  },
+  "sampling": "beam_search",
+  "prompt": null,
+  "windowing": "在 22–28 秒处选能量最低的 220 ms 区域中点；窗互不重叠。最后一窗可至 29 秒。每窗独立调用 transcribe。",
+  "windows": [
+    {
+      "id": 1,
+      "start": 0.0,
+      "end": 22.61,
+      "rms": 0.019843,
+      "model_rows": 2,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 2,
+      "start": 22.61,
+      "end": 45.89,
+      "rms": 0.019195,
+      "model_rows": 7,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 3,
+      "start": 45.89,
+      "end": 60.0,
+      "rms": 0.016989,
+      "model_rows": 6,
+      "max_identical_rows": 1
+    }
+  ],
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 8.24,
+      "window": 1,
+      "raw_window_start": 0.0,
+      "raw_window_end": 8.24,
+      "text": "就比如说某种气体,不是有一个锻造效果,这个就清晰改变了。",
+      "model_score": 0.45219
+    },
+    {
+      "start": 8.24,
+      "end": 22.6,
+      "window": 1,
+      "raw_window_start": 8.24,
+      "raw_window_end": 22.6,
+      "text": "我们这个锻造三一功能的时候会失败,失败了以后,不增加或者降低的时候,这种情况就构成了国际日期。",
+      "model_score": 0.73228
+    },
+    {
+      "start": 22.61,
+      "end": 27.29,
+      "window": 2,
+      "raw_window_start": 0.0,
+      "raw_window_end": 4.68,
+      "text": "这种国际税我们托出了我们托让的两个条件",
+      "model_score": 0.57659
+    },
+    {
+      "start": 27.53,
+      "end": 29.89,
+      "window": 2,
+      "raw_window_start": 4.92,
+      "raw_window_end": 7.28,
+      "text": "一个就是跟人民币挖勾",
+      "model_score": 0.47553
+    },
+    {
+      "start": 29.89,
+      "end": 33.17,
+      "window": 2,
+      "raw_window_start": 7.28,
+      "raw_window_end": 10.56,
+      "text": "我们在说它是我们的寄到班",
+      "model_score": 0.44914
+    },
+    {
+      "start": 33.17,
+      "end": 35.73,
+      "window": 2,
+      "raw_window_start": 10.56,
+      "raw_window_end": 13.12,
+      "text": "肯定是跟人民币挖勾",
+      "model_score": 0.64319
+    },
+    {
+      "start": 36.29,
+      "end": 38.45,
+      "window": 2,
+      "raw_window_start": 13.68,
+      "raw_window_end": 15.84,
+      "text": "这个情况才判断",
+      "model_score": 0.60781
+    },
+    {
+      "start": 39.21,
+      "end": 42.25,
+      "window": 2,
+      "raw_window_start": 16.6,
+      "raw_window_end": 19.64,
+      "text": "另一个就是单一性的促使",
+      "model_score": 0.71904
+    },
+    {
+      "start": 42.25,
+      "end": 45.89,
+      "window": 2,
+      "raw_window_start": 19.64,
+      "raw_window_end": 23.28,
+      "text": "负增加或者不负增加投资国际税",
+      "model_score": 0.82373
+    },
+    {
+      "start": 45.89,
+      "end": 48.55,
+      "window": 3,
+      "raw_window_start": 0.0,
+      "raw_window_end": 2.66,
+      "text": "那么唯一正向更佳的",
+      "model_score": 0.49559
+    },
+    {
+      "start": 48.55,
+      "end": 51.29,
+      "window": 3,
+      "raw_window_start": 2.66,
+      "raw_window_end": 5.4,
+      "text": "我们现在放分到不够的环境",
+      "model_score": 0.4699
+    },
+    {
+      "start": 51.29,
+      "end": 53.83,
+      "window": 3,
+      "raw_window_start": 5.4,
+      "raw_window_end": 7.94,
+      "text": "如果攻击力的属性了",
+      "model_score": 0.52173
+    },
+    {
+      "start": 53.83,
+      "end": 55.35,
+      "window": 3,
+      "raw_window_start": 7.94,
+      "raw_window_end": 9.46,
+      "text": "它+1可以",
+      "model_score": 0.33594
+    },
+    {
+      "start": 55.35,
+      "end": 57.99,
+      "window": 3,
+      "raw_window_start": 9.46,
+      "raw_window_end": 12.1,
+      "text": "有时候+50也可以",
+      "model_score": 0.43976
+    },
+    {
+      "start": 57.99,
+      "end": 60.0,
+      "window": 3,
+      "raw_window_start": 12.1,
+      "raw_window_end": 14.12,
+      "text": "这个我们现在算算",
+      "model_score": 0.52756
+    }
+  ]
+}

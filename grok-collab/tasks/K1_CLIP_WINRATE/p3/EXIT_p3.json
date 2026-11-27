@@ -1,0 +1,301 @@
+{
+ "task": "K1_CLIP_WINRATE P3 素材级单变量对照",
+ "status": "PASS",
+ "generated_at": "2026-11-11 Asia/Shanghai",
+ "authority": "浩洋 2026-11-11 17:51 拍板（TASK.md 末尾）；Jarvis 17:58 口径 a–f",
+ "pairs_file": {
+  "path": "p3/P3_pairs_v1.csv",
+  "sha256": "26e25848546f8a7e30c11e32903c563f3c7496806a7cf20026d5e67a3ce07188",
+  "expected_prefix": "26e25848",
+  "match": true
+ },
+ "config": {
+  "params": "p1/params.json 未改",
+  "as_of": "2026-11-03",
+  "gate_cost": 3000,
+  "gate_days": 30,
+  "align_window_days": 30,
+  "multipliers": "p1/multipliers.csv（params 现值，军团链式）",
+  "payback_line": "1.0 占位·不判胜负",
+  "support_tier": "不设"
+ },
+ "scope": {
+  "main": [
+   "P3V1-001",
+   "P3V1-002",
+   "P3V1-003",
+   "P3V1-004"
+  ],
+  "reference": [
+   "P3V1-005",
+   "P3V1-006",
+   "P3V1-007",
+   "P3V1-008",
+   "P3V1-009",
+   "P3V1-010",
+   "P3V1-011",
+   "P3V1-012",
+   "P3V1-013",
+   "P3V1-014"
+  ],
+  "not_run": "P3V1-015～035（帧核 only 21 对）；D39/D40/D42、H3、H4 已排除"
+ },
+ "dual_source": {
+  "result": "一致：4 组查询 8,549 格 AdClaw=DataLens 差异 0，行键差异 0",
+  "queries": [
+   {
+    "query": "q1",
+    "rows_adclaw": "17",
+    "rows_datalens": "17",
+    "adclaw_truncated": "False",
+    "datalens_rowCount": "17",
+    "key_mismatch": "0",
+    "cells_compared": "85",
+    "cells_diff": "0",
+    "max_abs_diff": "0",
+    "status": "一致（差异=0）"
+   },
+   {
+    "query": "q2",
+    "rows_adclaw": "525",
+    "rows_datalens": "525",
+    "adclaw_truncated": "False",
+    "datalens_rowCount": "525",
+    "key_mismatch": "0",
+    "cells_compared": "2625",
+    "cells_diff": "0",
+    "max_abs_diff": "0",
+    "status": "一致（差异=0）"
+   },
+   {
+    "query": "q3",
+    "rows_adclaw": "1942",
+    "rows_datalens": "1942",
+    "adclaw_truncated": "False",
+    "datalens_rowCount": "1942",
+    "key_mismatch": "0",
+    "cells_compared": "5826",
+    "cells_diff": "0",
+    "max_abs_diff": "0",
+    "status": "一致（差异=0）"
+   },
+   {
+    "query": "q4",
+    "rows_adclaw": "13",
+    "rows_datalens": "13",
+    "adclaw_truncated": "False",
+    "datalens_rowCount": "13",
+    "key_mismatch": "0",
+    "cells_compared": "13",
+    "cells_diff": "0",
+    "max_abs_diff": "0",
+    "status": "一致（差异=0）"
+   }
+  ],
+  "conflicts": 0,
+  "notes": [
+   "DataLens q3 首次默认截断 1000 行，已 --max-rows 10000 重跑 1942 行；截断版 raw/q3_dl_trunc1000.raw 未参与计算",
+   "跨时点差（非双源冲突）：16680A01 累计付费 P1 37221.25 → 本轮 37217.62，全部来自 legion×Google Install Source（368.91→365.28），判为渠道花费回溯修正，单源诊断；两源当前一致"
+  ]
+ },
+ "main_results": [
+  {
+   "pair_id": "P3V1-001",
+   "evidence": "观察到",
+   "gate": "是/是",
+   "spend_30d": "29920.79/2203.24",
+   "delta_roi_d7": "0.049",
+   "ratio_roi_d7": "1.452",
+   "delta_roi_d30": "0.159",
+   "ratio_roi_d30": "2.374",
+   "delta_d360_est": "0.4845",
+   "ratio_d360_est": "2.349",
+   "d30_maturity": "成熟",
+   "reason": "提示：30 天对齐窗内花费 A 29921/B 2203，有一边<3000（门槛按 P1 累计口径判，窗内量级仅作提示，不另设阈值）"
+  },
+  {
+   "pair_id": "P3V1-002",
+   "evidence": "尚不能判断",
+   "gate": "是/否",
+   "spend_30d": "5020.91/1770.66",
+   "delta_roi_d7": "-0.0222",
+   "ratio_roi_d7": "0.665",
+   "delta_roi_d30": "-0.0295",
+   "ratio_roi_d30": "0.599",
+   "delta_d360_est": "-0.0916",
+   "ratio_d360_est": "0.599",
+   "d30_maturity": "成熟",
+   "reason": "素材门槛未双过：B（付费≥3000 且上线≥30 天）；提示：30 天对齐窗内花费 A 5021/B 1771，有一边<3000（门槛按 P1 累计口径判，窗内量级仅作提示，不另设阈值）"
+  },
+  {
+   "pair_id": "P3V1-003",
+   "evidence": "尚不能判断",
+   "gate": "否/否",
+   "spend_30d": "/",
+   "delta_roi_d7": "",
+   "ratio_roi_d7": "",
+   "delta_roi_d30": "",
+   "ratio_roi_d30": "",
+   "delta_d360_est": "",
+   "ratio_d360_est": "",
+   "d30_maturity": "",
+   "reason": "A、B 在付费桶均无花费（as_of 内）"
+  },
+  {
+   "pair_id": "P3V1-004",
+   "evidence": "尚不能判断",
+   "gate": "是/否",
+   "spend_30d": "3452.56/536.9",
+   "delta_roi_d7": "-0.1405",
+   "ratio_roi_d7": "0.04",
+   "delta_roi_d30": "-0.2513",
+   "ratio_roi_d30": "0.023",
+   "delta_d360_est": "-0.7844",
+   "ratio_d360_est": "0.016",
+   "d30_maturity": "成熟",
+   "reason": "素材门槛未双过：B（付费≥3000 且上线≥30 天）；提示：30 天对齐窗内花费 A 3453/B 537，有一边<3000（门槛按 P1 累计口径判，窗内量级仅作提示，不另设阈值）"
+  }
+ ],
+ "hard_gates": {
+  "pairs_sha_ok": true,
+  "config_unchanged": true,
+  "dual_source_zero_diff": true,
+  "no_truncation_in_used_data": true,
+  "evidence_sha_mac_box_match": true,
+  "no_ignis_no_upload_no_message": true,
+  "lock_removed": true
+ },
+ "evidence": [
+  {
+   "path": "p3/P3_main_pairs.csv",
+   "sha256_box": "3c041d9d41921c5824a6cfcc99bc15db924c8e5818940ea957310c5c55ec9892",
+   "sha256_mac": "3c041d9d41921c5824a6cfcc99bc15db924c8e5818940ea957310c5c55ec9892",
+   "match": true
+  },
+  {
+   "path": "p3/P3_pairs_v1.csv",
+   "sha256_box": "26e25848546f8a7e30c11e32903c563f3c7496806a7cf20026d5e67a3ce07188",
+   "sha256_mac": "26e25848546f8a7e30c11e32903c563f3c7496806a7cf20026d5e67a3ce07188",
+   "match": true
+  },
+  {
+   "path": "p3/P3_reference_pairs.csv",
+   "sha256_box": "7b784111a463511802afc421bef91db69c4ada70971382e23fdfec29a4593eae",
+   "sha256_mac": "7b784111a463511802afc421bef91db69c4ada70971382e23fdfec29a4593eae",
+   "match": true
+  },
+  {
+   "path": "p3/STATUS.md",
+   "sha256_box": "26c1d6f814c4901273437d0e1fec5e673527169b8c50177190e3d1edb4e707b6",
+   "sha256_mac": "26c1d6f814c4901273437d0e1fec5e673527169b8c50177190e3d1edb4e707b6",
+   "match": true
+  },
+  {
+   "path": "p3/dual_source_check.csv",
+   "sha256_box": "bf12dc56d85dced7acf2fe8ecfefdeaf75a541780e26ff0d2b5e5c069eecb559",
+   "sha256_mac": "bf12dc56d85dced7acf2fe8ecfefdeaf75a541780e26ff0d2b5e5c069eecb559",
+   "match": true
+  },
+  {
+   "path": "p3/dual_source_diffs.csv",
+   "sha256_box": "0cd63a97b42d487ce87726757113d2a89d893dbfc3abd71d970034a71740df26",
+   "sha256_mac": "0cd63a97b42d487ce87726757113d2a89d893dbfc3abd71d970034a71740df26",
+   "match": true
+  },
+  {
+   "path": "p3/raw/pulled_at.txt",
+   "sha256_box": "24f25f9b7600195291bff7d4a23c8238f22e25eaea27e88df575f4cd8e243311",
+   "sha256_mac": "24f25f9b7600195291bff7d4a23c8238f22e25eaea27e88df575f4cd8e243311",
+   "match": true
+  },
+  {
+   "path": "p3/raw/q1_ac.json",
+   "sha256_box": "a9d40bdce6ee48576a3719f03e680c3215bd5f2be87bb63199fbf7ea9066e822",
+   "sha256_mac": "a9d40bdce6ee48576a3719f03e680c3215bd5f2be87bb63199fbf7ea9066e822",
+   "match": true
+  },
+  {
+   "path": "p3/raw/q1_dl.json",
+   "sha256_box": "88a85686ae7562d67f79b10446f0a3472b5d0e188012336f34e55686a0191fe1",
+   "sha256_mac": "88a85686ae7562d67f79b10446f0a3472b5d0e188012336f34e55686a0191fe1",
+   "match": true
+  },
+  {
+   "path": "p3/raw/q2_ac.json",
+   "sha256_box": "7c525f5603091341fb87fc4300e2b2d9d37006046a15838d96e82910155d263f",
+   "sha256_mac": "7c525f5603091341fb87fc4300e2b2d9d37006046a15838d96e82910155d263f",
+   "match": true
+  },
+  {
+   "path": "p3/raw/q2_dl.json",
+   "sha256_box": "49f96a2ec7c58cd8c2646bf05f78b1e097b71d78856e056bcf6fd7bf07e58040",
+   "sha256_mac": "49f96a2ec7c58cd8c2646bf05f78b1e097b71d78856e056bcf6fd7bf07e58040",
+   "match": true
+  },
+  {
+   "path": "p3/raw/q3_ac.json",
+   "sha256_box": "32dda346ac5f485ad7da5de4f132dee6b1d0a4fe6888911e1070e20d5fd610ab",
+   "sha256_mac": "32dda346ac5f485ad7da5de4f132dee6b1d0a4fe6888911e1070e20d5fd610ab",
+   "match": true
+  },
+  {
+   "path": "p3/raw/q3_dl.json",
+   "sha256_box": "3797ccd38b91978f395168dfcaab3cf7acb20bb5b37e5adcf19b12cccc12a315",
+   "sha256_mac": "3797ccd38b91978f395168dfcaab3cf7acb20bb5b37e5adcf19b12cccc12a315",
+   "match": true
+  },
+  {
+   "path": "p3/raw/q4_ac.json",
+   "sha256_box": "98ed30930853f9125efd0369bb3225ff4b68b530b674729a1a2bdba64dffdaa1",
+   "sha256_mac": "98ed30930853f9125efd0369bb3225ff4b68b530b674729a1a2bdba64dffdaa1",
+   "match": true
+  },
+  {
+   "path": "p3/raw/q4_dl.json",
+   "sha256_box": "803b243c8b363e0acb275090332e64909d5e13da29dc5626b8789960bbb46d46",
+   "sha256_mac": "803b243c8b363e0acb275090332e64909d5e13da29dc5626b8789960bbb46d46",
+   "match": true
+  },
+  {
+   "path": "p3/registry_fix/material_registry_override.csv",
+   "sha256_box": "2a6f6e2a2913b25d671d021a51543bb19704cf2cac285292bc6ea25cb3ae165f",
+   "sha256_mac": "2a6f6e2a2913b25d671d021a51543bb19704cf2cac285292bc6ea25cb3ae165f",
+   "match": true
+  },
+  {
+   "path": "p3/sql/q1.sql",
+   "sha256_box": "f499848b16361ac73416a186249edc64071e870be148befb66dfa67bfbb38a61",
+   "sha256_mac": "f499848b16361ac73416a186249edc64071e870be148befb66dfa67bfbb38a61",
+   "match": true
+  },
+  {
+   "path": "p3/sql/q2.sql",
+   "sha256_box": "09e007c0e756f576fb86f29fc16a0c50adfb288059957ea7a7e9f9c22fe59a8e",
+   "sha256_mac": "09e007c0e756f576fb86f29fc16a0c50adfb288059957ea7a7e9f9c22fe59a8e",
+   "match": true
+  },
+  {
+   "path": "p3/sql/q3.sql",
+   "sha256_box": "47efe98c96eccab14be46291c44402396f4d51d8a576fb1b1195fc8a8b729984",
+   "sha256_mac": "47efe98c96eccab14be46291c44402396f4d51d8a576fb1b1195fc8a8b729984",
+   "match": true
+  },
+  {
+   "path": "p3/sql/q4.sql",
+   "sha256_box": "f665b3cb5022fdfc2c094541f1c0c4bc10a0f3236e439044c2a821289119ac89",
+   "sha256_mac": "f665b3cb5022fdfc2c094541f1c0c4bc10a0f3236e439044c2a821289119ac89",
+   "match": true
+  },
+  {
+   "path": "p3/work/compute.py",
+   "sha256_box": "4f9072c7e23b0ab6f5985a815d685481175d484c1edc5379cf4701daafb2bea5",
+   "sha256_mac": "4f9072c7e23b0ab6f5985a815d685481175d484c1edc5379cf4701daafb2bea5",
+   "match": true
+  }
+ ],
+ "mac_dir": "~/k1_cw/p3run（原始返回与 SQL）；~/k1_cw/p3run/out（box 产物镜像）",
+ "bundle": {
+  "path": "/tmp/p3_evidence.tgz → Mac ~/k1_cw/p3run/out/p3_evidence.tgz",
+  "sha256": "87d2a1fcb9f030235f346cce8660d2da3c96811f2439ec85f561117c3f0aee2a"
+ }
+}

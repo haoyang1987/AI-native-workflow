@@ -1,0 +1,311 @@
+{
+    "validated_at":  "2026-11-23T10:18:17+08:00",
+    "session_start":  "2026-11-23T10:06:58.1300355+08:00",
+    "mother_assembled":  "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297",
+    "mother_modules":  "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399",
+    "g1_phys_blend":  "3ad2ac9b571f0cf181189b59293a002b5a73c6cf2080002a43cc7e7582387c23",
+    "g1_phys_film":  "80e3d7eefd240f2b9fa8b24a11d86195be183ce3fe0f1e820a5a8bf39a0b8823",
+    "script_before":  "4a00b39a20b24d3d8ebd08fb6e7263c36b899cd2b20aa464be9a92098c50357e",
+    "script_after":  "4a00b39a20b24d3d8ebd08fb6e7263c36b899cd2b20aa464be9a92098c50357e",
+    "checked":  [
+                    "W AGENTS 9b2e4b358d05dcc5c557595fc87ab5e7f5a840a25aba8cef3320b2b79e764db6",
+                    "W K2 6e0eb753a21f6647ee2fbc77847f207b21dfcc562028434f976cd2dfc40c6505",
+                    "blender --version 5.2.4 path=C:\\Users\\Administrator\\blender\\blender-5.2.4-windows-x64\\blender.exe",
+                    "host_ready bpy=5.2.4 LTS",
+                    "HAS_ASK present; will not promote to PASS",
+                    {
+                        "check":  "冻结源、脚本与派活输入",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\qa\\input_verification.json",
+                        "claimed":  "07e5c9b2dbb41a6502e5c322d5086802674f53511f87ea7e84563ff90149c091",
+                        "actual":  "07e5c9b2dbb41a6502e5c322d5086802674f53511f87ea7e84563ff90149c091",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "源与副本逐文件校验",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\qa\\work_copy_verification.json",
+                        "claimed":  "ffffe7713b0dd328856a1eebf91e35bca043464efb04868ffd1c5ba24068f7ef",
+                        "actual":  "ffffe7713b0dd328856a1eebf91e35bca043464efb04868ffd1c5ba24068f7ef",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "母版与参考片开工前",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\qa\\base_sha_before.json",
+                        "claimed":  "1fe93370ecbe45660809e3585a49b35de8c489f2f30cfabe6b3c0eabed75c71f",
+                        "actual":  "1fe93370ecbe45660809e3585a49b35de8c489f2f30cfabe6b3c0eabed75c71f",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "母版与参考片收口后",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\qa\\base_sha_after.json",
+                        "claimed":  "1fe93370ecbe45660809e3585a49b35de8c489f2f30cfabe6b3c0eabed75c71f",
+                        "actual":  "1fe93370ecbe45660809e3585a49b35de8c489f2f30cfabe6b3c0eabed75c71f",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "冻结输入与缓存收口",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\qa\\frozen_inputs_after.json",
+                        "claimed":  "6873ffe8908ae7d5e3ff5a5dc4fc5892fb3f72e6058f390e97abecc31548e10c",
+                        "actual":  "6873ffe8908ae7d5e3ff5a5dc4fc5892fb3f72e6058f390e97abecc31548e10c",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "Blender CLI 与 bpy",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\qa\\blender_version.json",
+                        "claimed":  "5f301aadf8f5538298dd500ff2e946aef5526e2cdfde508f4d59a9bbdf51bf4b",
+                        "actual":  "5f301aadf8f5538298dd500ff2e946aef5526e2cdfde508f4d59a9bbdf51bf4b",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "回环监听归属",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\qa\\mcp_listen_check.json",
+                        "claimed":  "7cd3ac1b03f22b84470758b3398e7e01cde1d56bde0085732b303876e3b8316c",
+                        "actual":  "7cd3ac1b03f22b84470758b3398e7e01cde1d56bde0085732b303876e3b8316c",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "转换前原字节来源",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\qa\\pre_input_reuse.json",
+                        "claimed":  "0e9c0adb7bdaf45b1d73e1ccbcb02630247b7445a9cf80aaff68594db5d33a19",
+                        "actual":  "0e9c0adb7bdaf45b1d73e1ccbcb02630247b7445a9cf80aaff68594db5d33a19",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "pre 原始矩阵",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\qa\\pre_keyframe_matrices\\world_matrices.npy",
+                        "claimed":  "9e157bfa02d7c6dca4af9aebebffabd415d46ffcaedb97c2ee22ef8bc75b7ea0",
+                        "actual":  "9e157bfa02d7c6dca4af9aebebffabd415d46ffcaedb97c2ee22ef8bc75b7ea0",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "本轮 post 实采",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\qa\\post_keyframe_matrices.npy",
+                        "claimed":  "fe42b2245eafb1b54e5fd447cb9579e9d2e956e0f4427c33553c939ff7bc02c3",
+                        "actual":  "fe42b2245eafb1b54e5fd447cb9579e9d2e956e0f4427c33553c939ff7bc02c3",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "逐元素原门",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\qa\\runner_matrix_validation.json",
+                        "claimed":  "b5a6911fbbbecef77e8423b3a0a11d33e29a17bbc0421c60fdc5b3257d2a5036",
+                        "actual":  "b5a6911fbbbecef77e8423b3a0a11d33e29a17bbc0421c60fdc5b3257d2a5036",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "轨迹及覆盖",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\qa\\keyframe_bake.json",
+                        "claimed":  "2b69f2bf168dce84f52207416eab0035e0f9589bf90592a5843141e7d283601f",
+                        "actual":  "2b69f2bf168dce84f52207416eab0035e0f9589bf90592a5843141e7d283601f",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "胶囊原算法等价性",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\qa\\collision_algorithm_equivalence.json",
+                        "claimed":  "ce4c2463819882ce7353229e74b75e597fed13bdce7046ccd7696af975a11f69",
+                        "actual":  "ce4c2463819882ce7353229e74b75e597fed13bdce7046ccd7696af975a11f69",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "胶囊定义",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\qa\\capsule_definition_provenance.json",
+                        "claimed":  "f1044479cc87cb49de4fb2bcd181ba0606f7fec83f8ad196edbb69cd3203489e",
+                        "actual":  "f1044479cc87cb49de4fb2bcd181ba0606f7fec83f8ad196edbb69cd3203489e",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "原胶囊摘要",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\qa\\K2_006A01_g1_flail_collision_summary.json",
+                        "claimed":  "bc28eda6463ddd4446e21b9ea37f6a8fb97152109026c3f440446fa1e7388684",
+                        "actual":  "bc28eda6463ddd4446e21b9ea37f6a8fb97152109026c3f440446fa1e7388684",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "原胶囊逐帧",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\qa\\K2_006A01_g1_flail_collision_frames.csv",
+                        "claimed":  "e7b8d386dd0b3511a37d5528a6580925e3a1305d702c02030256e43eb7d2a8bf",
+                        "actual":  "e7b8d386dd0b3511a37d5528a6580925e3a1305d702c02030256e43eb7d2a8bf",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "英雄与完整墙网格",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\qa\\hero_wall_mesh_overlap.json",
+                        "claimed":  "dc3227a26bd9badf117bb770f0de44212424d097e418106fe63a4f2fe929e8a8",
+                        "actual":  "dc3227a26bd9badf117bb770f0de44212424d097e418106fe63a4f2fe929e8a8",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "骷髅06坐标",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\qa\\skeleton06_offset.json",
+                        "claimed":  "a09e3633e9f0fb72ae24ada335f9e07de7e8038fcd6da4da764224317d603577",
+                        "actual":  "a09e3633e9f0fb72ae24ada335f9e07de7e8038fcd6da4da764224317d603577",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "墙击门",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\qa\\wall_impact.json",
+                        "claimed":  "fcdfa48627b7e92aa593a100deedf403336d6ac2d1db9bd4228b2285c4442016",
+                        "actual":  "fcdfa48627b7e92aa593a100deedf403336d6ac2d1db9bd4228b2285c4442016",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "球墙逐帧检测",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\qa\\wall_contact_frames.json",
+                        "claimed":  "a29e78636c9f7655390d28eb43ce781e865fa845fd4d68e5a6f7fa32042e45e5",
+                        "actual":  "a29e78636c9f7655390d28eb43ce781e865fa845fd4d68e5a6f7fa32042e45e5",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "固定释放与离线单面测算",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\qa\\wall_cause.json",
+                        "claimed":  "efec1ffc701f8ea5ac0bfd95e1b99bc38ad08d0e5cfc8ea18bb2867f3c681eb0",
+                        "actual":  "efec1ffc701f8ea5ac0bfd95e1b99bc38ad08d0e5cfc8ea18bb2867f3c681eb0",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "家具相邻帧采样",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\qa\\furniture_contact_samples.json",
+                        "claimed":  "328cb58a4f8c18521d8613f3091225b5e467cad4f1eb7c4b1573cbd19b8f755b",
+                        "actual":  "328cb58a4f8c18521d8613f3091225b5e467cad4f1eb7c4b1573cbd19b8f755b",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "隔离工程",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\work\\K2_006A01_greybox_g1_flail.blend",
+                        "claimed":  "86ac8612dd276e859da6eca91cb12b2e29bdb5de4408bec1645515c72a03b3cb",
+                        "actual":  "86ac8612dd276e859da6eca91cb12b2e29bdb5de4408bec1645515c72a03b3cb",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "单次测量批次",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\logs\\measurement_r13.json",
+                        "claimed":  "1f574a3a82fe8bc4c98b4b7a8ac6db6307c7d81036f2333b5589eaa8b720d352",
+                        "actual":  "1f574a3a82fe8bc4c98b4b7a8ac6db6307c7d81036f2333b5589eaa8b720d352",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "待批改动",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\ASK_G1_FLAIL_r13.json",
+                        "claimed":  "f904af5a050977c5dc9c17e3c92f0424806b6e44e37f112f51886547ab3f8664",
+                        "actual":  "f904af5a050977c5dc9c17e3c92f0424806b6e44e37f112f51886547ab3f8664",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "宿主身份与客户端归属",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\qa\\host_stop_request_r13.json",
+                        "claimed":  "b62e91603627c69bc7741e250772ace7fe124fc50c3d06f1a48eb4b29f29b17d",
+                        "actual":  "b62e91603627c69bc7741e250772ace7fe124fc50c3d06f1a48eb4b29f29b17d",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "宿主正常退出与端口核对",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\qa\\host_cleanup_r13.json",
+                        "claimed":  "a0a18833f9bbb0205e464ae779be6a7f8dbbf2ddc03522a6c45156a05b917375",
+                        "actual":  "a0a18833f9bbb0205e464ae779be6a7f8dbbf2ddc03522a6c45156a05b917375",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "本轮交接三栏",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\BRIEF.md",
+                        "claimed":  "d6ce7c9151b29e7491b5a2847ee9cb0608a9d17806e07ca65148188a4f40b992",
+                        "actual":  "d6ce7c9151b29e7491b5a2847ee9cb0608a9d17806e07ca65148188a4f40b992",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "本轮中文状态",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\STATUS.md",
+                        "claimed":  "c2ec3cb42db3606221ec83ae5447ef78310f9b03bb5bc21d18b7b1ee8ee47e11",
+                        "actual":  "c2ec3cb42db3606221ec83ae5447ef78310f9b03bb5bc21d18b7b1ee8ee47e11",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    "G1_PHYS blend frozen ok",
+                    "G1_PHYS film frozen ok",
+                    "G1_PHYS EXIT frozen ok",
+                    "G1_PHYS EXIT_G5 frozen ok",
+                    "G1_PHYS camera_vs_ref frozen ok",
+                    "r1 FAIL EXIT frozen ok",
+                    "r1 validation frozen ok",
+                    "r1 STATUS frozen ok",
+                    "r1 EXIT bak frozen ok",
+                    "r2 work blend frozen ok",
+                    "r2 film frozen ok",
+                    "r2 EXIT frozen ok",
+                    "r2 validation frozen ok",
+                    "r2 STATUS frozen ok",
+                    "r3 FAIL EXIT frozen ok",
+                    "r3 film frozen ok",
+                    "r3 work blend frozen ok",
+                    "r3 validation frozen ok",
+                    "r4 FAIL EXIT frozen ok",
+                    "r4 validation frozen ok",
+                    "r4 work blend frozen ok",
+                    "r5 FAIL EXIT frozen ok",
+                    "r5 validation frozen ok",
+                    "r5 crash log frozen ok",
+                    "r5 work blend frozen ok",
+                    "r6 FAIL EXIT frozen ok",
+                    "r6 validation frozen ok",
+                    "r6 work blend frozen ok",
+                    "r7 FAIL EXIT frozen ok",
+                    "r7 validation frozen ok",
+                    "r7 work blend frozen ok",
+                    "r8 ASK EXIT frozen ok",
+                    "r8 validation frozen ok",
+                    "r8 ASK frozen ok",
+                    "r8 work blend frozen ok",
+                    "r9 ASK EXIT frozen ok",
+                    "r9 validation frozen ok",
+                    "r9 ASK frozen ok",
+                    "r9 work blend frozen ok",
+                    "r10 ASK EXIT frozen ok",
+                    "r10 validation frozen ok",
+                    "r10 ASK frozen ok",
+                    "r10 work blend frozen ok",
+                    "r11 ASK EXIT frozen ok",
+                    "r11 validation frozen ok",
+                    "r11 ASK frozen ok",
+                    "r11 preconversion backup frozen ok",
+                    "r12 work blend frozen ok",
+                    "r12 ASK EXIT frozen ok",
+                    "r12 validation frozen ok",
+                    "r12 ASK frozen ok",
+                    "r12 STATUS frozen ok",
+                    "r12 frozen lock archive frozen ok",
+                    "collision hits=0",
+                    "collision revalidation_completed=true",
+                    "r6_collision.py copy SHA matches frozen source",
+                    "skeleton06 X remains 20.393",
+                    "keyframe_bake matrices consistent"
+                ],
+    "fails":  [
+
+              ],
+    "verdict":  "ASK"
+}

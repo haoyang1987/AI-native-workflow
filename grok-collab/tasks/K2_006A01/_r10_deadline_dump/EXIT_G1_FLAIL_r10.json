@@ -1,0 +1,268 @@
+{
+  "result": "ASK",
+  "stage": "G1_FLAIL_r10",
+  "session": "01a1e788-b72c-7c91-8e29-47e7a2971d48",
+  "hop": 1,
+  "completed_at": "2026-11-17T11:36:20.514383+08:00",
+  "base_sha_before": {
+    "assembled": "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297",
+    "modules": "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399"
+  },
+  "base_sha_after": {
+    "assembled": "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297",
+    "modules": "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399"
+  },
+  "blocking_reason": "Immediate reopen is_outdated=true after fresh disk bake/save/reopen; persistent_disk_cache_verification_completed=false. No gate waiver.",
+  "completed_diagnostics": [
+    "5.1 final 270-frame 11-actor capsule audit, zero hits",
+    "5.2 cache path/inventory/fresh bake/save/reopen and 270-frame 171-body matrices; gate remains unmet"
+  ],
+  "not_performed": [
+    "5.3",
+    "4.3 furniture visual",
+    "film",
+    "G5"
+  ],
+  "evidence": [
+    {
+      "check": "母文件收尾后 SHA",
+      "path": "qa\\base_sha_after.json",
+      "sha256": "e6eeda4814faed797a47052b785530b9663e95e9bb8d3e93fabdd1fddc22e880"
+    },
+    {
+      "check": "母文件开工前 SHA",
+      "path": "qa\\base_sha_before.json",
+      "sha256": "37f8c6e19db44e6de0c8dda8bcda6d3ccde73ef24197728b3bccc3c0081e2f39"
+    },
+    {
+      "check": "blender_version",
+      "path": "qa\\blender_version.json",
+      "sha256": "008eb91f33a8900a74eac760f1adca378b02c5f889e1d4b7e7232ce350a921f2"
+    },
+    {
+      "check": "cache_after_rebake",
+      "path": "qa\\cache_after_rebake.json",
+      "sha256": "4b533b0dcd8aeb4a55a4af3f509a88696e2221ec1598a9d95e7a2e9a70036e6d"
+    },
+    {
+      "check": "cache_before_rebake",
+      "path": "qa\\cache_before_rebake.json",
+      "sha256": "f099e76b4ee32e465cd9943da97cafbccf677e91000850d1a3acf6f928f11b99"
+    },
+    {
+      "check": "cache_empty_directory_rebake",
+      "path": "qa\\cache_empty_directory_rebake.json",
+      "sha256": "b6ba747e4213140b4b5245b56220c1f9fa285c24569bb6aa5c0797873dd952cd"
+    },
+    {
+      "check": "cache_fresh_bake",
+      "path": "qa\\cache_fresh_bake.json",
+      "sha256": "9e10ea8a196ec74c218b6aa5a7972a5f778f2db7869b920fd917d149d7f801f7"
+    },
+    {
+      "check": "cache_fresh_rebake_operation",
+      "path": "qa\\cache_fresh_rebake_operation.json",
+      "sha256": "473faf6642ec6ee997bd8f331748cde8d62b6139f1e46d3168e85f0dbb343146"
+    },
+    {
+      "check": "cache_initial_observation",
+      "path": "qa\\cache_initial_observation.json",
+      "sha256": "12c0fb88f6228fc9db1951aa67893428110a0cb1dfacedd56b52b63c5d4581b7"
+    },
+    {
+      "check": "cache_matrices_after_rebake",
+      "path": "qa\\cache_matrices_after_rebake.json",
+      "sha256": "7090a787615ac132a2ce44deecb1d2d446f8b3a93685dcc5ef9d323df6f9497e"
+    },
+    {
+      "check": "cache_matrices_before_rebake",
+      "path": "qa\\cache_matrices_before_rebake.json",
+      "sha256": "7090a787615ac132a2ce44deecb1d2d446f8b3a93685dcc5ef9d323df6f9497e"
+    },
+    {
+      "check": "cache_matrices_fresh_bake",
+      "path": "qa\\cache_matrices_fresh_bake.json",
+      "sha256": "7090a787615ac132a2ce44deecb1d2d446f8b3a93685dcc5ef9d323df6f9497e"
+    },
+    {
+      "check": "cache_matrices_rebuilt",
+      "path": "qa\\cache_matrices_rebuilt.json",
+      "sha256": "558d3897f7f951431b6e79352193672f4afc02a2d7fa409d93fa9ab5ad75d804"
+    },
+    {
+      "check": "cache_matrices_reopened",
+      "path": "qa\\cache_matrices_reopened.json",
+      "sha256": "558d3897f7f951431b6e79352193672f4afc02a2d7fa409d93fa9ab5ad75d804"
+    },
+    {
+      "check": "cache_matrix_comparison",
+      "path": "qa\\cache_matrix_comparison.json",
+      "sha256": "efff1d6ef2fa2a113a63cece3a06179aeca68d1535ce628b700ecea1f7849b09"
+    },
+    {
+      "check": "cache_rebake_operation",
+      "path": "qa\\cache_rebake_operation.json",
+      "sha256": "52c2b1953450569d621907431ed817c0de53559fe83ccbb9801d376b2c611c7e"
+    },
+    {
+      "check": "cache_rebuilt",
+      "path": "qa\\cache_rebuilt.json",
+      "sha256": "1915e0dbb870cc8d4a4a586ebb2b6c07abf4e61a8056ed0c7b0501f834135f6f"
+    },
+    {
+      "check": "cache_reopen_immediate",
+      "path": "qa\\cache_reopen_immediate.json",
+      "sha256": "40d039a5f8fe406707df44fb554559fc348f223ef8283e33df8c842dbfeca38a"
+    },
+    {
+      "check": "cache_reopened",
+      "path": "qa\\cache_reopened.json",
+      "sha256": "6dcf2f7c5e7e64e8a710f89f53225b36175a8404904c5f07b2b38a0df1f467ab"
+    },
+    {
+      "check": "cache_save",
+      "path": "qa\\cache_save.json",
+      "sha256": "3c14c06699d3793bbd318380b3481c64afb06c75377bd60eddb871fd5c69baf5"
+    },
+    {
+      "check": "capsule_definition_provenance",
+      "path": "qa\\capsule_definition_provenance.json",
+      "sha256": "6faf4f7d5a34f4341553e9622aa1e9b22e94667ec715a9c8c33f44d804608368"
+    },
+    {
+      "check": "collision_algorithm_equivalence",
+      "path": "qa\\collision_algorithm_equivalence.json",
+      "sha256": "d6fd961281589d33ec38bda8ecbde29e90efe96e158c736b7ae223ffd81c5eec"
+    },
+    {
+      "check": "collision_validator_manifest",
+      "path": "qa\\collision_validator_manifest.json",
+      "sha256": "4837a157c8058b90fd3ab2816a7d4812c4995ed8fdc57215a5cf21e354004508"
+    },
+    {
+      "check": "diagnostic_stage_gate",
+      "path": "qa\\diagnostic_stage_gate.json",
+      "sha256": "fe2808ccbd0a7e483e9971ccf3c66aa3661ead0a15d1b1fe44c1007a04879b7c"
+    },
+    {
+      "check": "finalize_r10",
+      "path": "qa\\finalize_r10.py",
+      "sha256": "b2d2938fe1f46816247dc7c95fd4d4fbad1998b6a521e6c974ed9427963722c4"
+    },
+    {
+      "check": "flail_bake",
+      "path": "qa\\flail_bake.json",
+      "sha256": "38e9acb82a57776e75aea614c14859a5dd9cd25ea4c63c5c23ed00231a60424d"
+    },
+    {
+      "check": "frozen_inputs_after",
+      "path": "qa\\frozen_inputs_after.json",
+      "sha256": "4f1e50e57172bd83591362d10ea03afd8241942e416e6807a9521ae80881bbce"
+    },
+    {
+      "check": "frozen_scene_after_rebake",
+      "path": "qa\\frozen_scene_after_rebake.json",
+      "sha256": "9c2d468b1e535a9ec3de9976847a65dc4d07569e4a789f3ed05d7c6ecfb47262"
+    },
+    {
+      "check": "frozen_scene_before_rebake",
+      "path": "qa\\frozen_scene_before_rebake.json",
+      "sha256": "9c2d468b1e535a9ec3de9976847a65dc4d07569e4a789f3ed05d7c6ecfb47262"
+    },
+    {
+      "check": "frozen_scene_comparison",
+      "path": "qa\\frozen_scene_comparison.json",
+      "sha256": "5f9a7017be1ea42ae1e015cda701bf1fb75ca6821412377d4e1ea5c9cf143149"
+    },
+    {
+      "check": "frozen_scene_fresh_bake",
+      "path": "qa\\frozen_scene_fresh_bake.json",
+      "sha256": "8cf82b42e40ac11d06e9aa291ed57e0fe562d367c796b4f1de35dfd09daf68c8"
+    },
+    {
+      "check": "frozen_scene_rebuilt",
+      "path": "qa\\frozen_scene_rebuilt.json",
+      "sha256": "8cf82b42e40ac11d06e9aa291ed57e0fe562d367c796b4f1de35dfd09daf68c8"
+    },
+    {
+      "check": "frozen_scene_reopened",
+      "path": "qa\\frozen_scene_reopened.json",
+      "sha256": "8cf82b42e40ac11d06e9aa291ed57e0fe562d367c796b4f1de35dfd09daf68c8"
+    },
+    {
+      "check": "穿插逐帧",
+      "path": "qa\\K2_006A01_g1_flail_collision_frames.csv",
+      "sha256": "5d596bf99f1516bcf0e57b2524fb7d15228a504833664b07b9d57d99607b651f"
+    },
+    {
+      "check": "穿插摘要",
+      "path": "qa\\K2_006A01_g1_flail_collision_summary.json",
+      "sha256": "3943e0b7e2ab7ac3d51bcd25427078a5a5cd0c24e4db3c182022bd514c9c09f7"
+    },
+    {
+      "check": "mcp_listen_check",
+      "path": "qa\\mcp_listen_check.json",
+      "sha256": "023ce6904806f2f8c6edd921ced99e10c18ec2c73059960d87c8166c5e9630cd"
+    },
+    {
+      "check": "prepare_validator",
+      "path": "qa\\prepare_validator.py",
+      "sha256": "045eaea9897862e639ea5acc7a3fdcdf7c18b83229d2635d248bfb1ef15f1352"
+    },
+    {
+      "check": "r10_cache_diagnostic",
+      "path": "qa\\r10_cache_diagnostic.py",
+      "sha256": "de321fc5f2e686d92206619e4ec35227d5c950689ba608bb35ac065a6300e7f5"
+    },
+    {
+      "check": "r10_collision_entry",
+      "path": "qa\\r10_collision_entry.py",
+      "sha256": "6322c8da6ceaf66b118a9cb9bb3d36a5e3245fc78cfa2d45111e022211d4d10c"
+    },
+    {
+      "check": "runner_input_sha",
+      "path": "qa\\runner_input_sha.json",
+      "sha256": "0cb231a2c5552068fb9a1d44106ceefb07391f56efa77ecbc18cbafb1341e6af"
+    },
+    {
+      "check": "skeleton06_offset",
+      "path": "qa\\skeleton06_offset.json",
+      "sha256": "e06749216a2a892bc06de3188a44cae3f0d4f9c0307feea2b75a3032f4f8686d"
+    },
+    {
+      "check": "summarize_diagnostics",
+      "path": "qa\\summarize_diagnostics.py",
+      "sha256": "9fbd728cac835d1df2a9129312bb8c2887f7fa7e2c55833e45585dba81d0c791"
+    },
+    {
+      "check": "work_before_cache_diagnosis",
+      "path": "qa\\work_before_cache_diagnosis.blend",
+      "sha256": "517e044d0979af35621e41b8b4980dc3ba70675a0924c631b1654d4ee50b6c10"
+    },
+    {
+      "check": "阶段状态",
+      "path": "STATUS.md",
+      "sha256": "ee634bd326ded9af0925b5902d6934d77ff603dae6d954c129300e65843c4bb0"
+    },
+    {
+      "check": "BRIEF",
+      "path": "BRIEF.md",
+      "sha256": "cd7e340d59d9539484a5ca637096f38036eb859e09ccf6bb984640b8253346fb"
+    },
+    {
+      "check": "工作复制件",
+      "path": "work\\K2_006A01_greybox_g1_flail.blend",
+      "sha256": "16f6627be1a01c2941d1824fd63d0773867688a6db290d3351fa7f402900d6a8"
+    },
+    {
+      "check": "r6_collision",
+      "path": "ref\\collision_validator\\r6_collision.py",
+      "sha256": "3f7cf956ff03008ff4e001d887542241d52ce82b09d92c47feb24eb169596902"
+    },
+    {
+      "check": "blender_cli_version",
+      "path": "logs\\blender_cli_version.log",
+      "sha256": "fe6ab1d30b3848d6b386a867519720c40f107221a147d1ebce53a82555db136d"
+    }
+  ]
+}

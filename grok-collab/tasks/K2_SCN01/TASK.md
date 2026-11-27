@@ -1,13 +1,16 @@
 # K2_SCN01 Blender 场景模块库试点（ASH Studio 两间房）
-状态：v2.3 房间定版；v3e 布局已批；**街区灰模 r9 浩洋已过并冻结为母版**（2026-10-30 00:32）
+状态：母版=v3e r9 + 走廊 r1（assembled 9d32328b…）；Blender MCP 试点 r1c PASS（11-04 06:14）；浩洋 11-13 16:41「Blender MCP 扩面」；BRIEF_MCP_r2.md 已落未派，排在 006 G2_PHYS / 007 下一步 / 18149 r3 布局之后
+- 当前版本：母版 assembled 9d32328b…（v3e r9 + 走廊 r1），modules 17e24117…；MCP 试点 r1c PASS；扩面 r2 BRIEF 已备、未派
 - 负责人：素材制作（布局图、模块表）；建模交公司 PC Codex（astra ultra / 满载重试）
 - 浩洋原话：11:58「看看用这样的场景先做一个blender场景模型怎么样」；11:59 选「先拿 ASH Studio 两间房试点，出布局示意图」
+- 浩洋原话 2026-11-13 16:41（Grok 选择卡）：「Blender MCP 扩面」
 - 参考图：`ref/ref1_ASH_Studio.jpg`（试点对象）；ref2 日式街资产拆分图作模块清单参考；ref3 警察局、ref4 超市暂不做；ref5 郊区街道灰模（2026-10-29 浩洋补，后续参考，不返工 r8）
 ## 口径
 - Blender 只出无贴图灰阶模块（墙段、地板、门和破墙口、家具道具、街道、树）；配色、光照、材质留 Seedance 换皮。
 - 固定斜 45° 俯视，屋顶切掉，矮墙。模块化，不焊死成一整座城。
 - 开工前先出布局示意图（AGENTS.md §2），由浩洋过目：房间划分、入口、小队推进路线、来怪方向（按本素材玩法定，非默认单向）、镜头位置/动线；附模块拆分表。
 ## 下一步
+- 当前（11-13 刷新）：浩洋已定「Blender MCP 扩面」；BRIEF_MCP_r2.md 已落、未派，排在 006 G2_PHYS / 007 下一步 / 18149 r3 布局之后；母版不动、不开 Seedance
 1. ~~布局与街区灰模 r8~~：已定版冻结（2026-10-28 01:14）；保留只读。
 2. **r9 母版已冻**（2026-10-30 00:32）：`v3e_r9_build/`（全景 2e9d2024…、CMP d5676671…、assembled dd325ecd…、modules 17e24117…；failures=0）。后续搜打撤视频从本库取模块。
 3. 停手：先不开 Seedance；分镜等出视频时再出。等浩洋或创意定下一条搜打撤素材用法后再从本库取模块。
@@ -192,3 +195,10 @@
 - SELFCHECK_MCP=PASS 10/10；PHASE_M/C rc=0；动线 CONSISTENT；母版 assembled SHA 未变 9d32328b…
 - STATUS：`/workspace/tasks/K2_SCN01/mcp_pilot_r1_STATUS_r1c.md`
 - 暂不扩面；等浩洋早上看
+
+## 2026-11-05 12:16 Asia/Shanghai · Jarvis 刷新卡头（按末段归并，历史不动）
+
+## 2026-11-13 16:41 Asia/Shanghai · 浩洋定 MCP 扩面
+- 原话（Grok 选择卡）：「Blender MCP 扩面」
+- Jarvis 落笔 `BRIEF_MCP_r2.md`（草稿）：在 r1c 已 PASS 的穿插+俯视对比基础上，建议先把检查收成可复用脚本并回归 r1c 同一段，再选一段已过门的生产切片（优先 006 G1_PHYS，含刚体碎块）做交叉验证。006/007 生产已在用同一 MCP 宿主，扩面不是「开始让它们用 MCP」。浩洋未指定模块名单的部分写「待补」。
+- 本轮只落文件，未派、未启 Blender。执行顺序排在 006 G2_PHYS、007 下一步、KOA_18149U01 r3 布局之后（同时只开一个 Blender）。母版不动、不开 Seedance。

@@ -1,0 +1,218 @@
+{
+  "stage": "MODIFY_V05",
+  "status": "HEADER_OK_ENQUEUED",
+  "note": "本阶段只入队并实核HEADER后交回；未等完整改动或对照图，未出包，未录屏，未启T-2，未自建例程，未改已批数值，未写入Mac核验包，未改写或删除指挥台 RUNNING_BOARD_NEXT.lock，未覆盖 v0.4 工作区。这是入队收据，不是改动完成。父端须按HEADER_OK建立唯一90分钟截止。",
+  "board_next_check": {
+    "lock_path": "/workspace/tasks/WORKBENCH_VIZ/RUNNING_BOARD_NEXT.lock",
+    "lock_sha256": "48cd3e0488a0eba5370f55e8347ab22c801aef3ab6e113c0f23d86460cc56b50",
+    "lock_unchanged": true,
+    "session": "01a21797-0ec4-73a0-86a4-cde27355f0a7",
+    "wrapper_winpid_18840": "DEAD",
+    "codex_winpid_24808": "DEAD",
+    "lock_pid_61332": "DEAD",
+    "live_same_session_codex": false,
+    "decision": "BOARD_NEXT processes are dead; used company PC; did not rewrite or delete the expired lock; did not touch C:\\Users\\Administrator\\codex-runs\\board_next"
+  },
+  "machine": "BJQJPC-0853",
+  "machineId": "d812de87-cbd5-4df2-999c-d02ba6616ca1",
+  "workdir": "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v05_wall",
+  "did_not_overwrite": [
+    "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v04_scale",
+    "C:\\Users\\Administrator\\codex-runs\\board_next",
+    "/Users/zhaohaoyang/Documents/Codex/2026-11-26/web_game_ai_reskin_006_demo_v03/app/",
+    "/workspace/tasks/WORKBENCH_VIZ/RUNNING_BOARD_NEXT.lock"
+  ],
+  "copy_from_v04": {
+    "src": "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v04_scale",
+    "dst": "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v05_wall",
+    "src_unmodified": true,
+    "baseline_shas_ok": true,
+    "app/config.json": "9e049b67073ae10849943f6ebe5340948a79127bbb07cb03ff0e764844b524d3",
+    "app/src/layout.js": "7cda0b2651f8b06755e19b5095d1a79156cd5abb75d6110b3ac5f819a83d802d",
+    "app/src/art.js": "2a8eb85c3e5cd4f083a261c83f7b8a2536e85e275f4de651aea0d410314a92d4",
+    "app/src/sim.js": "68ba969e08278bde2120b40ee4a0c7f4a2015015be541a5f26373d0f2b8400e4",
+    "setup_report": "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v05_wall\\SETUP_WORKDIR_V05.json"
+  },
+  "session_id": "01a21aff-7087-7380-9fbf-4281504ab329",
+  "new_session_not_resume": true,
+  "not_resume_of": [
+    "01a21738",
+    "01a21712",
+    "01a21735",
+    "01a21746",
+    "01a21797",
+    "01a2132e",
+    "01a21690",
+    "01a21183"
+  ],
+  "official_exe": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1120.6357.0_x64__2p2nqsd0c76g0\\app\\resources\\codex.exe",
+  "official_exe_note": "参考路径仍存在且可执行，含 sandbox-service。采用与 v0.4 成功 HEADER 相同的 26.1120.6357.0 / codex-cli 0.171.0-alpha.13.2。未使用缺 sandbox-service 的便携/App exe，未用 AppData Local bin，未改全局 config.toml。",
+  "official_version": "codex-cli 0.171.0-alpha.13.2",
+  "cli_version_header": "0.171.0-alpha.13.2",
+  "launch_flags": {
+    "ignore_user_config": true,
+    "skip_git_repo_check": true,
+    "sandbox_cli": "workspace-write",
+    "windows_sandbox": "elevated",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra",
+    "service_tier": "default",
+    "priority_forbidden": true,
+    "priority_flag_present": false,
+    "network_access_override": false,
+    "danger_full_access": false,
+    "bypass_approvals": false,
+    "project_doc_max_bytes": 0
+  },
+  "launch_command": [
+    "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1120.6357.0_x64__2p2nqsd0c76g0\\app\\resources\\codex.exe",
+    "exec",
+    "--ignore-user-config",
+    "--skip-git-repo-check",
+    "-s",
+    "workspace-write",
+    "-m",
+    "gpt-6.2-astra",
+    "-c",
+    "model_reasoning_effort=\"ultra\"",
+    "-c",
+    "service_tier=\"default\"",
+    "-c",
+    "windows.sandbox=\"elevated\"",
+    "-c",
+    "project_doc_max_bytes=0",
+    "-C",
+    "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v05_wall",
+    "--json",
+    "--color",
+    "never",
+    "-o",
+    "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v05_wall\\runner\\last_message_modify_v05.md",
+    "-"
+  ],
+  "runner_pid": 55112,
+  "codex_pid": 44036,
+  "runner_alive_at_receipt": true,
+  "codex_alive_at_receipt": true,
+  "header_ok_time": "2026-11-27T11:14:41+08:00",
+  "deadline_time": "2026-11-27T12:44:41+08:00",
+  "timezone": "Asia/Shanghai",
+  "deadline_rule": "unique 90 minutes from HEADER_OK; do not invent; parent creates the only fallback routine; this agent did not create a routine",
+  "verified": {
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra",
+    "service_tier": "default",
+    "service_tier_rollout": "default",
+    "sandbox_type": "workspace-write",
+    "network_access": false,
+    "permission_profile_type": "managed",
+    "workdir_write": true,
+    "approval_policy": "never",
+    "header_sha256": "3eaac28793d9c8f0db392a03fa8745f7e03631228790d213d92339b106f94a63",
+    "err_log_bytes_at_short_check": 0,
+    "header_block_file_present": false,
+    "real_policy_rejection_at_short_check": false
+  },
+  "shas_before_modify": {
+    "BRIEF_pre_deadline": "62039eb95117461b2fbbf5cc3b075b7b1f7241013cc0ec5dcc242fd3547cc110",
+    "BRIEF_after_deadline_append": "a933c5c4ef49eaf0c8913597a343ba05b3e88ef948d18a79f988434a34580c9a",
+    "APPROVAL.json": "39484f6f6808ebece59b71294427aad84e60114da4ed47f91dac78bd161e137c",
+    "PROMPT.md": "0d4a18cda391bcb6de09bc36db246b67038776747c917a6f378abc4f4b3b53de",
+    "inputs/CONFIG_V04.json": "9e049b67073ae10849943f6ebe5340948a79127bbb07cb03ff0e764844b524d3",
+    "inputs/EXIT_MODIFY_V04.json": "4d948e8140e43af989c744a0c23d402bece7b47b00173be218d145dd376b40f0",
+    "inputs/CONFIG_APPROVED_SNAPSHOT.json": "90f61c67fe504c87a9a97a12175599a48a90c1f75df4ec43c38de57ec270862e",
+    "inputs/MEASUREMENTS_V04.json": "c4aa27206a008918811bf04836f88461c3a3a8f5b47a1748f90b85a5cf69141a",
+    "inputs/room_wall_comparison.png": "efd29d17353dde2c7178d1d7147d9d08ab04ee3eac485c5bda7c9d23e66a9f5e",
+    "app/config.json_before_modify": "9e049b67073ae10849943f6ebe5340948a79127bbb07cb03ff0e764844b524d3",
+    "app/src/layout.js_before_modify": "7cda0b2651f8b06755e19b5095d1a79156cd5abb75d6110b3ac5f819a83d802d",
+    "app/src/art.js_before_modify": "2a8eb85c3e5cd4f083a261c83f7b8a2536e85e275f4de651aea0d410314a92d4",
+    "app/src/sim.js_before_modify": "68ba969e08278bde2120b40ee4a0c7f4a2015015be541a5f26373d0f2b8400e4"
+  },
+  "brief_append_only": {
+    "pre_sha256": "62039eb95117461b2fbbf5cc3b075b7b1f7241013cc0ec5dcc242fd3547cc110",
+    "backup_sha256": "62039eb95117461b2fbbf5cc3b075b7b1f7241013cc0ec5dcc242fd3547cc110",
+    "post_sha256": "a933c5c4ef49eaf0c8913597a343ba05b3e88ef948d18a79f988434a34580c9a",
+    "appended_line": "运行截止：2026-11-27T12:44:41+08:00（北京时间，HEADER_OK+90分钟）。",
+    "other_body_unchanged": true,
+    "newline_note": "runner 以二进制追加纯 LF 行，未走 Windows 文本模式，故盒上 LF 正文与追加后 SHA 干净可复算。"
+  },
+  "new_runner": {
+    "run_modify_v05_py": "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v05_wall\\runner\\run_modify_v05.py",
+    "run_modify_v05_sha256": "ae8a79d9bcbb169c01f4cba94d0e2674bce4e4d4280742fb3d97d9c6f935e5b3",
+    "start_modify_v05_ps1": "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v05_wall\\runner\\start_modify_v05.ps1",
+    "start_modify_v05_sha256": "4d91e77cb76649dbc6ab01f05b2569bbcbdc7fc93b6b0d586536389f05ff85be",
+    "old_runners_not_modified": true
+  },
+  "lock": {
+    "box_RUNNING_V05.lock": "/workspace/tasks/WEB_GAME_AI_RESKIN/RUNNING_V05.lock",
+    "pc_RUNNING.lock": "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v05_wall\\RUNNING.lock",
+    "pc_RUNNING_V05.lock": "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v05_wall\\RUNNING_V05.lock",
+    "present": true,
+    "stage": "MODIFY_V05",
+    "hop": 1,
+    "pid": 55112,
+    "codex_pid": 44036,
+    "session": "01a21aff-7087-7380-9fbf-4281504ab329",
+    "box_RUNNING_BOARD_NEXT_lock_untouched": true,
+    "box_RUNNING_BOARD_NEXT_lock_sha256": "48cd3e0488a0eba5370f55e8347ab22c801aef3ab6e113c0f23d86460cc56b50"
+  },
+  "rollout_path": "C:\\Users\\Administrator\\.codex\\sessions\\2026\\11\\27\\rollout-2026-11-27T11-14-38-01a21aff-7087-7380-9fbf-4281504ab329.jsonl",
+  "session_started_at_shanghai": "2026-11-27T11:14:39.044000+08:00",
+  "authorization": {
+    "jarvis_session": "5e70bd5f-a81f-454e-ae5d-468c4aafcecc",
+    "question_card_position": 6997,
+    "user_answer": "可以，按 2.40 米改，仓棚和牌楼不动",
+    "prior_feedback_position": 6993,
+    "prior_feedback": "墙有点太矮了"
+  },
+  "box_receipts": {
+    "HEADER_MODIFY_V05.json": {
+      "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v05/execution_modify/HEADER_MODIFY_V05.json",
+      "sha256": "3eaac28793d9c8f0db392a03fa8745f7e03631228790d213d92339b106f94a63"
+    },
+    "BRIEF.md": {
+      "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v05/execution_modify/BRIEF.md",
+      "sha256": "a933c5c4ef49eaf0c8913597a343ba05b3e88ef948d18a79f988434a34580c9a"
+    },
+    "BRIEF.md.pre_deadline_backup": {
+      "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v05/execution_modify/BRIEF.md.pre_deadline_backup",
+      "sha256": "62039eb95117461b2fbbf5cc3b075b7b1f7241013cc0ec5dcc242fd3547cc110"
+    },
+    "BRIEF_DEADLINE_APPEND.json": {
+      "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v05/execution_modify/BRIEF_DEADLINE_APPEND.json",
+      "sha256": "6a894301b4c09140bd8813397180a560285d330c77d3604d789b9bfc1b4a2984"
+    },
+    "LAUNCH_MODIFY_V05.json": {
+      "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v05/execution_modify/LAUNCH_MODIFY_V05.json",
+      "sha256": "12a6f94941a752cbd5584615d7e5765a49bc76c63221d83160662519a4956584"
+    },
+    "RUNNING_V05.lock": {
+      "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v05/execution_modify/RUNNING_V05.lock",
+      "sha256": "ea7d56f7f4f9154684cbeaa0fdcf175fd5009e024f15a51116c035ccfabf55ae"
+    },
+    "RUNNING.lock.pc.json": {
+      "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v05/execution_modify/RUNNING.lock.pc.json",
+      "sha256": "f4fc769e04e82e23639dfc15fc821effb14f38796e59b2d95d3ca6a23ebea0c3"
+    },
+    "SETUP_WORKDIR_V05.json": {
+      "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v05/execution_modify/SETUP_WORKDIR_V05.json",
+      "sha256": "bed6682db44cc70f2ececb54ce09b75c00fc2a61c52596387bf184afa1faf6b8"
+    },
+    "START_MODIFY_V05_PROCESS.json": {
+      "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v05/execution_modify/START_MODIFY_V05_PROCESS.json",
+      "sha256": "2de2d67dc4c7e42a99a15c0f6b5ba6a4cf5c32345d421ef73d7cc5c1d143b8c4"
+    },
+    "runner_modify_v05.log": {
+      "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v05/execution_modify/runner_modify_v05.log",
+      "sha256": "053eccfca4fad71add7f4bdc131ecf8bbb3ecb11b69d85ef58df2a6c2495d1c5"
+    },
+    "HEADER_ROLLOUT_SOURCE.json": {
+      "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v05/execution_modify/HEADER_ROLLOUT_SOURCE.json",
+      "sha256": "d49289a5689226604885d6c22341c48bd57cecbe241f380c38f9ca3efdaa9ea4"
+    },
+    "box_RUNNING_V05.lock": {
+      "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/RUNNING_V05.lock",
+      "sha256": "ea7d56f7f4f9154684cbeaa0fdcf175fd5009e024f15a51116c035ccfabf55ae"
+    }
+  }
+}

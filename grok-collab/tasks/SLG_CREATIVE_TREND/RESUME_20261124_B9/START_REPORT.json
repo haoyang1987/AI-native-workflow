@@ -1,0 +1,51 @@
+{
+  "result": "HEADER_OK",
+  "checked_at": "2026-11-25T10:40:21+08:00",
+  "header_ok_at": "2026-11-25T10:39:26+08:00",
+  "deadline_90min": "2026-11-25T12:09:26+08:00",
+  "thread": "01a07190-b4f6-77d1-8dae-fec4f1f4e7c0",
+  "turn_id": "01a21090-793d-7772-9f42-df46ce3d7eba",
+  "session": "01a07190-b4f6-77d1-8dae-fec4f1f4e7c0",
+  "queue_message_id": "01a21090-7935-7863-b818-15e325eb3991",
+  "pid": 56398,
+  "requested": {
+    "model": "gpt-6.2-astra",
+    "effort": "ultra",
+    "service_tier": "default"
+  },
+  "actual": {
+    "model": "gpt-6.2-astra",
+    "effort": "max",
+    "service_tier": null
+  },
+  "speed_evidence": "当次 turn_context 未披露速度",
+  "limits": {
+    "minutes": 90,
+    "queries": null,
+    "full_films": null
+  },
+  "brief_sha256": "80392b671e6217208f2710887050d01e4b026578d8e6247ff794b7c8789505af",
+  "header_sha256": "ae5c344e4a596c37d36a058097db1fcd86be28fdcdb314bcbe435032c900a9e8",
+  "status_sha256": "94da07f27ee6317b73ad150ec649f030ef4a18abce39361b441407ec46bdb0dc",
+  "lock_sha256": "86d5d5896633021c340085bfd88104b74c2b2b0c3e4c3180f4314e916b30298f",
+  "lock_pid": 56398,
+  "frozen_inputs_verified": {
+    "all_match": true,
+    "B8_prior_chain_verified": true,
+    "count": 69,
+    "mismatch": 0,
+    "by_stage": {
+      "B1": 3,
+      "B2": 7,
+      "B3": 7,
+      "B4": 8,
+      "B5": 10,
+      "B6": 10,
+      "B7": 12,
+      "B8": 12
+    }
+  },
+  "do_not_poll_exit": true,
+  "do_not_create_routine": true,
+  "note": "10:37:13 以 codex queue（无 --resume、无 --model）排入同一可见会话；入队后立刻被已有可见 resume（PID 83240；其 Python pty keeper 83239 仍为上轮 SIGSTOP）消费，task_started 同秒（context_at 2026-11-25T02:37:13.738Z）。未另开 resume，未对新进程 SIGSTOP。队列库仍为 /Users/zhaohaoyang/.codex/queue_1.sqlite。HEADER 锁进程 PID 56398（父进程 56654 为 app-server-daemon 0.172.0）。10:39:26 HEADER_OK。未另开线程改档，本轮实际继承 astra/max。本轮取消查询与原片数量上限，只保留 90 分钟时限。请父端建唯一一次性截止例程，到点只核一次。"
+}

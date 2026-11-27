@@ -1,0 +1,8 @@
+[
+  ["https://download.blender.org/release/Blender5.2/blender-5.2.4.sha256", "blender-5.2.4.sha256", "发行目录明确列出的校验清单；核对已有安装包记录的 SHA，不下载包", "bytes"],
+  ["https://projects.blender.org/api/v1/repos/blender/blender/contents/source/blender/makesrna/intern/CMakeLists.txt?ref=cd5dc428cce1993a4b35986f227c6a24e42a365c", "source/blender/makesrna/intern/CMakeLists.txt", "rna_pointcache.cc 返回404后，仅用此编译输入目录索引定位 PointCache RNA 所在文件，不构建", "contents_api"],
+  ["https://projects.blender.org/api/v1/repos/blender/blender/contents/source/blender/makesrna/intern/rna_scene_api.cc?ref=cd5dc428cce1993a4b35986f227c6a24e42a365c", "source/blender/makesrna/intern/rna_scene_api.cc", "r10 capture 的 scene.frame_set 调用引入：核对到 BKE_scene_graph_update_for_newframe 的桥接", "contents_api"],
+  ["https://projects.blender.org/api/v1/repos/blender/blender/contents/source/blender/makesdna/DNA_object_force_types.h?ref=cd5dc428cce1993a4b35986f227c6a24e42a365c", "source/blender/makesdna/DNA_object_force_types.h", "pointcache.cc 使用的 PointCache 结构和 PTCACHE_OUTDATED/SIMULATION_VALID/BAKED/DISK_CACHE 位定义", "contents_api"],
+  ["https://projects.blender.org/api/v1/repos/blender/blender/contents/source/blender/depsgraph/intern/builder/deg_builder_nodes.cc?ref=cd5dc428cce1993a4b35986f227c6a24e42a365c", "source/blender/depsgraph/intern/builder/deg_builder_nodes.cc", "rigidbody.cc 的 BKE_rigidbody_rebuild_sim/eval_simulation 回调如何登记到 depsgraph 节点", "contents_api"],
+  ["https://projects.blender.org/api/v1/repos/blender/blender/contents/source/blender/depsgraph/intern/builder/deg_builder_relations.cc?ref=cd5dc428cce1993a4b35986f227c6a24e42a365c", "source/blender/depsgraph/intern/builder/deg_builder_relations.cc", "核对 RIGIDBODY_REBUILD、RIGIDBODY_SIM 和对象同步的先后依赖", "contents_api"]
+]

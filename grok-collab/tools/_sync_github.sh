@@ -52,8 +52,8 @@ import os, sys, re, hashlib, shutil
 src, out, large_md, report, maxb = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4], int(sys.argv[5])
 TEXT_EXT = {'.md','.markdown','.json','.txt','.html','.htm','.py','.js','.mjs','.cjs','.ts','.csv','.tsv',
             '.yaml','.yml','.toml','.sh','.ps1','.css','.xml','.ini','.cfg'}
-SKIP_DIRS = {'.git','__pycache__','node_modules'}
-large, hits = [], []
+SKIP_DIRS = {'.git','__pycache__','node_modules','tasks_snapshot'}  # runner 任务快照会自我嵌套，路径过长，不进仓库
+large, hits, skipped_snapshots = [], [], []
 # 高置信密钥形态 -> 直接替换为 <REDACTED>
 STRONG = [
   (re.compile(r'ghp_[A-Za-z0-9]{20,}'), 'ghp_'),
@@ -69,6 +69,11 @@ STRONG = [
 WEAK = re.compile(r'(?i)ghp_|github_pat_|(?<![A-Za-z0-9])sk-|xox[abprs]-|AKIA|token=|secret|password|app_secret|Bearer')
 
 for root, dirs, files in os.walk(src):
+    rel_dir = os.path.relpath(root, src)
+    for d in list(dirs):
+        if d == 'tasks_snapshot':
+            rel_s = d if rel_dir == '.' else os.path.join(rel_dir, d)
+            skipped_snapshots.append(rel_s)
     dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS)
     for fn in sorted(files):
         p = os.path.join(root, fn)
@@ -113,6 +118,13 @@ with open(large_md, 'w', encoding='utf-8') as f:
     f.write('| box 路径 | 大小（字节） | sha256 前 12 位 | 原因 |\n|---|---|---|---|\n')
     for rel, size, h, reason in large:
         f.write(f'| `/workspace/tasks/{rel}` | {size:,} | `{h}` | {reason} |\n')
+    f.write('\n## 跳过的 runner 任务快照\n\n')
+    f.write('以下 `tasks_snapshot` 目录未复制：它们是派活时对 `/workspace/tasks` 的快照，且部分发生自我嵌套，路径会超过系统限制。原目录留在 box 上。\n\n')
+    if skipped_snapshots:
+        for rel in skipped_snapshots:
+            f.write(f'- `/workspace/tasks/{rel}`\n')
+    else:
+        f.write('（本轮没有发现）\n')
 with open(report, 'w', encoding='utf-8') as f:
     for h in hits:
         f.write('\t'.join(h) + '\n')

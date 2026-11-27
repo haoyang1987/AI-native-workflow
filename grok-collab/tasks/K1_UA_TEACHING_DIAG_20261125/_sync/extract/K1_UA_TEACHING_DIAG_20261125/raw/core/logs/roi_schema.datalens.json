@@ -1,0 +1,16 @@
+{
+  "start": "2026-11-26T00:06:37+08:00",
+  "end": "2026-11-26T00:06:41+08:00",
+  "code": 0,
+  "source": "datalens",
+  "sql": "raw/core/sql/roi_schema.sql",
+  "sql_sha256": "e4e93187e6860ff0950b49fcd55dbfe213d22b5b5bc8f3bd22d5580ccb76e50d",
+  "argv": [
+    "/Users/zhaohaoyang/.local/bin/datalens",
+    "sql",
+    "SELECT * FROM rs_dw.ad_tech.v_koa_agg_marketing_roi_test_geo WHERE GAMECODE='koa' AND APP_ID IN ('koa.global.prod','koa.legion_lof02.prod') LIMIT 0\n",
+    "--max-rows",
+    "10000",
+    "--json"
+  ]
+}

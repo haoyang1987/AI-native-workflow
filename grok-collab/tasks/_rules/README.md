@@ -10,7 +10,7 @@
 | ③ 任务 | `<编号>/TASK.md` | 唯一准的版本与完整历史：原话、决策、版本、SHA、验收记录 | — | 不限 |
 | ③ 任务 | `<编号>/BRIEF.md` | 从 TASK 提炼的开工上下文，固定栏目见 AGENTS §6.1「分层规则文件」；≤150 行 | 流水账、已失效原话 | ≤8KB |
 | ④ 流程 | `_rules/skills/<slug>/SKILL.md` | 反复执行的多步流程（步骤：输入/动作/通过/失败），引用规则条号 | 新规则、写死的版本号或 SHA | ≤120 行 |
-- 附：`_rules/PLAYABLE_COMMON_RULES_v1.1.html`（网页试玩通用规范，AGENTS §6.3 C5 引用）；`_rules/archive/`（被取代条与任务专属条，只追溯不执行）；`_rules/CHANGELOG.md`（规则层改动记录）。`_rules/refs/` 没有作为文本目录进本仓库：里面的图片按同步规则只登记在 `grok-collab/LARGE_FILES.md`（例如 NEO 红框图）。不要把它当成规则入口。
+- 附：`_rules/PLAYABLE_COMMON_RULES_v1.1.html`（网页试玩通用规范，AGENTS §6.3 C5 引用）；`_rules/PLAYABLE_DEMO_WORKFLOW.md`（试玩 demo 制作分工，AGENTS §2.3 / C22 引用）；`_rules/archive/`（被取代条与任务专属条，只追溯不执行）；`_rules/CHANGELOG.md`（规则层改动记录）。`_rules/refs/` 没有作为文本目录进本仓库：里面的图片按同步规则只登记在 `grok-collab/LARGE_FILES.md`（例如 NEO 红框图）。不要把它当成规则入口。
 - 2026-11-18 试用补充 `TRIAL_20261118.md` 仍属通用层，不是第五层。推广前不要把其中条文再抄进项目文件或技能。内容按通用 / 项目 / 任务三层放；技能只写可复用方法。任务层仍分 TASK（历史与批准）和 BRIEF（本轮说明）。
 - 规则从哪层进哪层：新决定先进 TASK → 浩洋说「以后都这样」或两个任务用到才升层；规则层出现具体编号则降回（AGENTS §0）。
 

@@ -1,0 +1,17 @@
+你是公司 PC 上的 Codex，执行 SLG_INTEL P0 日报 2026-11-11 的【阶段 A：抓取】。全部说明文字用简体中文。
+只读：RD\BRIEF.md、RD\inputs\RULES_AGENTS_S6.md、RD\inputs\plan_v2_s2_s4.md（§2 统一条目格式、源表）、RD\inputs\sources.yaml、两份 csv。RD = C:\Users\Administrator\slg_intel\run_20261111（即当前工作目录）。不读其他任务历史。hop=1，不再转派。
+
+要做：
+1. 在 RD\work\sources\<源名>\ 写 fetch.py（Python 3.12 已装；只用标准库或已装库，必要时 pip install --user requests 等常见库），每源输出 RD\work\raw\<源名>\20261111.jsonl，一行一条，字段严格按 plan §2 统一条目格式（id/source/type/object/title/summary/url/fetched_at(+08:00)/published_at/login_required/login_used/metrics/raw_ref/lang/region）。失败写 RD\work\raw\<源名>\20261111.error（写原因）并跳过，不拖垮其他源。每源 README.md ≤30 行。
+2. 源与范围（总时长控制在 35 分钟内，单请求超时 20s，礼貌限频）：
+   - store_public：watchlist 分区=监测清单 的 30 款 + 自家对照组，GP 公开页（hl=en&gl=US）：抓 版本号（若页面给）、最近更新日期、What's new 文本、评分、评分数、安装量档；快照 HTML 存 RD\work\snap\store\。今天是首日无前日快照：在 metrics 里标 baseline=true，并标出 最近更新日期在 2026-11-04 及之后 的为「近 7 天有更新」。有 iOS 链接的可顺带抓 App Store 公开页版本/更新说明，失败不影响。
+   - creator_play：creator_sources_v1.csv 中 优先级=P0 的 YouTube 频道走其 RSS（feeds/videos.xml），取 2026-11-04 之后发布的视频 标题/简介前 200 字/发布时间/链接；X、TapTap 公开页能免登录抓就抓，不能就写 .error。
+   - x_public：没有账号清单，写 .error「账号清单待补」即可（不编账号）。
+   - industry_news：sources.yaml 写明「RSS 列表待补，不编」——不要自建清单，写 .error「RSS 列表待补」。
+   - github：GitHub 公开 search API（无 token）查近 7 天更新且 stars 靠前的仓库，关键词：playable ads、ad creative generation、game marketing agent、mcp game ads；每词 ≤5 条。
+   - sensortower_public：每周一才跑，今天周三，写 .error「非周一不跑」。
+   - ad_library_public：试一次免登录访问 TikTok Creative Center 公开 top ads 页或 Meta Ad Library 对 Whiteout Survival 的查询；拿不到结构化数据就写 .error 原因（如需登录/JS 渲染）。
+   - feishu_internal、datalens_creative 及所有 P1 登录源：不接，写 .error「P0 不接登录态源」。
+3. 写 RD\work\fetch_summary.md（中文 UTF-8）：每源 条数/状态/失败原因、总条数。
+4. 最后写 RD\EXIT_fetch.json（UTF-8 无 BOM），result PASS 条件：store_public 有 ≥20 款成功；evidence 至少列 store_public 与 creator_play 的 jsonl、fetch_summary.md，每项 sha256 全长小写（自己用 Python hashlib 算）。session 填 "slg20261111_fetch"，stage 填 "fetch"。
+禁止：登录任何账号、下载视频、发帖/上传/发消息、改 inputs、编造任何数据或链接。不要 sleep 等待。

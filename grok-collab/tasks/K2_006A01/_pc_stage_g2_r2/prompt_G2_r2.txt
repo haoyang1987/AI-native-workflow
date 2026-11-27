@@ -1,0 +1,41 @@
+你只做 K2_006A01 灰模 G2 r2：按磁盘实况重写合法 EXIT_G2.json、修正 STATUS 里 mcp_calls.jsonl 的哈希、确认 validate_exit.ps1 在覆写 EXIT 前会备份，然后用官方脚本重跑校验。
+
+只读：本目录 BRIEF.md（即 BRIEF_G2_r2.md）、_rules\AGENTS.md §6、_rules\K2.md、本流程 skill 口径（codex-dispatch / blender-greybox-delivery 的 EXIT 机器门）。不要读 TASK 历史，不要读上一轮会话记录。硬门阈值仍以原 BRIEF_G2.md 为准，本轮只收口 EXIT。
+
+工程 W=C:\Users\Administrator\k2_replica\K2_006A01_greybox_g2
+Python=C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe
+ffprobe=C:\Users\Administrator\AppData\Local\Microsoft\WinGet\Links\ffprobe.exe
+官方校验脚本=W\_runner\validate_exit.ps1（派活岗已加上覆写前备份；你只需确认有 Copy-Item 到 EXIT_G2.json.bak_<时间戳>，禁止改阈值或证据清单）
+
+## 禁项（违反即失败）
+- 不重渲、不改任何 .blend / mp4 / png / collision 等已有产物，不启 Blender，不占用 127.0.0.1:9876，不调用 Seedance。
+- 不改母版，不改 G1 目录，不覆盖 G1 的 EXIT/STATUS/成片。
+- 不杀任何进程（包括 Echo S5d A2 r3，以及 pid 18628 / 12056 / 35456 等非本任务进程）。
+- 不改 RUNNING.lock，不改 ~/.codex/config.toml，priority 不开。
+- 不开 G3，不渲 L11，不拼 0–24s，不开 007 灰模。
+- 禁止靠改文件 mtime 作弊，不放宽 800×1000 / 450 帧 / 15.0s / 30fps / hits=0。
+- 写 JSON 必须一次写成。用 python json.dump 直接写入目标文件后关闭。禁止在合法 JSON 后再追加任何后缀，尤其禁止追加字面量 \n（两个字符反斜杠和 n）。不要用 json.dumps(...)+'\\n'。UTF-8 无 BOM。
+- 不要抄自称 sha 311183d0ffccbdf309548a0ba720358c6074f1a6676ade79ed90e9a564a027cb。Codex 自报 PASS 不作数。
+- 不要先把 STATUS 结论写成「已通过/PASS」再等校验。
+
+## 步骤
+1. 先确认派活岗已把 r1 的 EXIT_G2.json、EXIT_G2.validation.json、STATUS.md、validate_exit.ps1 备成 bak_g2_r1_fail_*。没有就先备份再改。不要覆盖这些备份。
+2. 按官方必列证据逐项核对存在并重算 sha256（EXIT 里写绝对路径）：
+   - out\K2_006A01_g2_L10.mp4
+   - qa\K2_006A01_g2_collision_summary.json
+   - out\K2_006A01_g2_top_S04.png / _S05.png / _S06.png / _overview.png
+   - out\compare\K2_006A01_g2_S04_sidebyside.png / _S05_ / _S06_
+   - qa\greybox_review.json
+   - work\K2_006A01_greybox_g2.blend
+   - qa\base_sha_before.json / qa\base_sha_after.json
+   - STATUS.md（改完后再算一次写入 EXIT）
+   同时核：母版 assembled=9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297、modules=17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399；G1 blend/EXIT/mp4 仍为 c3f165efa71221a7d5f5846c23b965216292531010b311a44a6003e344b6d2e3 / cc7ec20af0d001b8f249311b5587e25ec63b73624e51454174b8d5df5ba78399 / 045c162b59936ea0d7e3dc4c4cc1b2c68d22147675232b0bca62fd68ac0df7c7；ffprobe 成片规格；collision hits=0；STATUS 简体中文 UTF-8、无 ???。
+3. STATUS 只改两处：把 mcp_calls.jsonl 的旧哈希改成当前磁盘全长；补一句「r2 只重写 EXIT/校验备份，未重渲、未改 blend、未开 G3」。然后重算 STATUS sha。出现 ? 乱码须整段重写中文。此时不要写「结论：PASS」。
+4. 若第 2 步有缺件、规格不符、碰撞非 0、母版或 G1 被改：用合法 JSON 写诚实的 FAIL EXIT（含原因），然后停。不要重渲，不要放宽阈值，不要把自称当 PASS。
+5. 若第 2 步门都能过：写 W\EXIT_G2.json，字段包括 result=PASS、session=本轮真实会话 id（从本轮 HEADER / 会话头读取，禁止 unknown）、stage=G2、orig_session=01a1cbc3-a448-7071-89bc-248609622149、base_sha_before / base_sha_after、evidence 每项 check + 绝对路径 + 全长 sha256，必须覆盖上述 14 项。
+6. 用官方脚本重跑校验，-SessionStart 必须是 2026-11-12T01:59:15+08:00（原生产会话开始时间，不要传 r2 开始时间）：
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Users\Administrator\k2_replica\K2_006A01_greybox_g2\_runner\validate_exit.ps1" -Root "C:\Users\Administrator\k2_replica\K2_006A01_greybox_g2" -Phase G2 -SessionStart "2026-11-12T01:59:15+08:00"
+   只有该脚本 verdict=PASS 才算校验通过。若 PASS，再把 STATUS 结论与 runner 对齐，重算 STATUS sha 并再写一次合法 EXIT_G2.json，然后可以再跑一次同一命令确认仍是 PASS。若 FAIL，保持诚实 FAIL，把原因留在 EXIT / validation 里。
+7. 写完即停。回传由派活岗做。不要自己拷到 box，不要清别人的锁之外的东西；本任务 PC 锁由 runner 收尾处理。
+
+完成后不要继续开下一阶段。

@@ -1,0 +1,308 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='32' height='32' rx='8' fill='%2311181e'/%3E%3Cpath d='M8 21h16M8 16h11M8 11h7' stroke='%23d6a24a' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E"><title>K2_SCN01 · 任务卡</title><style>
+:root{color-scheme:dark;--bg:#0f151a;--bg-deep:#0b1014;--panel:#172127;--panel-raised:#1d2a30;--panel-soft:#141e23;--line:#34454b;--line-soft:rgba(132,157,160,.18);--text:#f0f4f1;--muted:#c0ccca;--dim:#94a6a6;--faint:#6c7d80;--signal:#56d3c1;--signal-soft:rgba(86,211,193,.14);--amber:#d6a24a;--amber-soft:rgba(214,162,74,.15);--alert:#ff7b72;--done:#8ed39e;--pause:#9aa6ad;--other:#8fb3e0;--bar:56px;font-family:"Microsoft YaHei","微软雅黑","PingFang SC",sans-serif}
+*{box-sizing:border-box}
+html{background:var(--bg-deep);scroll-padding-top:calc(var(--bar) + 16px)}
+body{margin:0;min-width:0;background:radial-gradient(circle at 14% -4%,rgba(86,211,193,.08),transparent 30rem),linear-gradient(180deg,#10171c 0%,#0e1519 60%,#0a1014 100%);color:var(--text);font-size:15px;line-height:1.75;-webkit-text-size-adjust:100%}
+a{color:var(--signal);text-decoration:none;border-bottom:1px solid rgba(86,211,193,.35)}
+a:hover{color:var(--text);border-color:var(--signal)}
+:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+.bar{position:sticky;top:0;z-index:20;background:rgba(11,16,20,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1240px;margin:0 auto;padding:9px 24px;display:flex;align-items:center;gap:10px 14px;min-height:var(--bar);flex-wrap:wrap}
+.back{flex:none;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border:1px solid var(--line);border-radius:8px;color:var(--muted);font-size:13px;background:rgba(23,33,39,.8)}
+.back:hover{border-color:var(--signal);color:var(--text)}
+.bar-id{font-weight:750;font-size:15px;letter-spacing:.01em;overflow-wrap:anywhere}
+.pill{flex:none;display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:650;border:1px solid currentColor;line-height:1.6}
+.pill:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.c-run{color:var(--signal)}.c-wait{color:var(--amber)}.c-alert{color:var(--alert)}.c-done{color:var(--done)}.c-pause{color:var(--pause)}.c-other{color:var(--other)}
+.bar-meta{flex:1 1 320px;min-width:0;display:flex;gap:4px 16px;flex-wrap:wrap;color:var(--dim);font-size:12.5px;line-height:1.5}
+.bar-meta span{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-meta b{color:var(--faint);font-weight:600;margin-right:5px}
+.bar-meta .nx{flex:1 1 280px;color:var(--muted)}
+.wrap{max-width:1240px;margin:0 auto;padding:24px 24px 64px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px;align-items:start}
+.toc{position:sticky;top:calc(var(--bar) + 16px);max-height:calc(100vh - var(--bar) - 32px);overflow:auto;padding:14px 10px 14px 12px;border:1px solid var(--line);border-radius:14px;background:rgba(20,30,35,.86);font-size:13px;line-height:1.45;scrollbar-width:thin}
+.toc summary{list-style:none;cursor:default;color:var(--signal);font-size:11px;font-weight:700;letter-spacing:.14em;margin-bottom:8px}
+.toc summary::-webkit-details-marker{display:none}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc li a{display:block;padding:5px 8px;border:0;border-left:2px solid transparent;border-radius:0 6px 6px 0;color:var(--muted);overflow-wrap:anywhere}
+.toc li a:hover{background:var(--signal-soft);color:var(--text)}
+.toc li a.on{border-left-color:var(--signal);background:var(--signal-soft);color:var(--text)}
+.toc .t{display:block;color:var(--faint);font-size:11px;font-variant-numeric:tabular-nums}
+.main{min-width:0}
+.head{padding:4px 0 18px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.kicker{color:var(--signal);font-size:11px;font-weight:700;letter-spacing:.15em}
+.head h1{margin:6px 0 6px;font-size:clamp(22px,3vw,32px);line-height:1.25;letter-spacing:-.02em;overflow-wrap:anywhere}
+.src{color:var(--faint);font-size:12px;overflow-wrap:anywhere}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 4px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button,.jump{font:inherit;font-size:13px;color:var(--muted);background:rgba(20,30,35,.8);border:0;padding:7px 13px;cursor:pointer;min-height:36px}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--signal-soft);color:var(--signal);font-weight:650}
+.jump{border:1px solid var(--line);border-radius:9px}
+.jump:hover,.seg button:hover{color:var(--text)}
+.count{color:var(--faint);font-size:12px}
+.pre{margin-top:14px;padding:4px 20px;border:1px solid var(--line);border-radius:14px;background:rgba(23,33,39,.72)}
+.sec{max-width:820px;padding:4px 0 10px;border-bottom:1px solid var(--line-soft)}
+.pre,.sec{max-width:820px}
+.sec h2{position:relative;margin:26px 0 10px;font-size:19px;line-height:1.4;letter-spacing:-.01em;color:var(--text);overflow-wrap:anywhere}
+.sec.dated h2{padding-left:14px}
+.sec.dated h2:before{content:"";position:absolute;left:0;top:.35em;bottom:.35em;width:3px;border-radius:2px;background:var(--signal)}
+.sec.latest h2:after{content:"最新";margin-left:10px;padding:1px 8px;border-radius:999px;background:var(--amber-soft);color:var(--amber);font-size:11px;font-weight:700;vertical-align:3px}
+.body h3{margin:20px 0 8px;font-size:16px;color:var(--text)}
+.body h4,.body h5,.body h6{margin:16px 0 6px;font-size:14.5px;color:var(--muted)}
+.body p{margin:8px 0}
+.body ul,.body ol{margin:6px 0 10px;padding-left:1.4em}
+.body li{margin:3px 0}
+.body li::marker{color:var(--faint)}
+.body li>ul,.body li>ol{margin:2px 0 4px}
+.body strong{color:var(--text)}
+.body del{color:var(--faint)}
+.body p,.body li,.body td{overflow-wrap:anywhere}
+.body code{font-family:ui-monospace,"Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;font-size:.86em;padding:1px 6px;border-radius:5px;background:rgba(86,211,193,.08);border:1px solid var(--line-soft);color:#cfe9e4;overflow-wrap:anywhere}
+.body pre{margin:10px 0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#0b1115;overflow:auto;line-height:1.55;font-size:13px}
+.body pre code{padding:0;border:0;background:none;font-size:inherit;white-space:pre;overflow-wrap:normal}
+.body blockquote{margin:10px 0;padding:6px 14px;border-left:3px solid var(--amber);background:var(--amber-soft);border-radius:0 8px 8px 0;color:var(--muted)}
+.body blockquote p{margin:4px 0}
+.body hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+.tbl{margin:10px 0;overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.body table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.55}
+.body th{background:var(--panel-raised);color:var(--text);text-align:left;font-weight:650;white-space:nowrap}
+.body th,.body td{padding:7px 10px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+.body tr:last-child td{border-bottom:0}
+.body tbody tr:nth-child(even){background:rgba(255,255,255,.02)}
+.body img{max-width:100%;height:auto;border-radius:8px}
+.foot{max-width:820px;margin-top:28px;color:var(--faint);font-size:12px}
+@media(max-width:900px){
+ .wrap{grid-template-columns:1fr;gap:12px;padding:14px 14px 48px}
+ .toc{position:static;max-height:none;padding:0;background:rgba(20,30,35,.86)}
+ .toc summary{cursor:pointer;margin:0;padding:12px 14px;display:flex;justify-content:space-between}
+ .toc summary:after{content:"展开 ▾";color:var(--dim);letter-spacing:0;font-weight:500}
+ .toc[open] summary:after{content:"收起 ▴"}
+ .toc ol{max-height:52vh;overflow:auto;padding:0 8px 10px}
+ .bar-in{padding:8px 14px;gap:6px 10px}
+ .bar-meta{flex-basis:100%;font-size:12px}
+ .bar-meta .own,.bar-meta .ver{display:none}
+ .pre{padding:2px 14px}
+}
+@media(max-width:560px){body{font-size:14.5px;line-height:1.7}.sec h2{font-size:17px;margin-top:22px}.head h1{font-size:21px}.back{padding:5px 9px}.bar-meta .nx{white-space:nowrap}}
+@media print{.bar,.toc,.tools{display:none}.wrap{display:block}}
+</style></head><body><header class="bar"><div class="bar-in"><a class="back" href="../../#progress">← 返回工作台</a><span class="bar-id">K2_SCN01</span><span class="pill c-wait">等你拍板</span><div class="bar-meta"><span class="ver" title="母版 assembled 9d32328b…（v3e r9 + 走廊 r1），modules 17e24117…；MCP 试点 r1c PASS"><b>版本</b>母版 assembled 9d32328b…（v3e r9 + 走廊 r1），modules 17e24117…；MCP 试点 r1c PASS</span><span class="own" title="素材制作（布局图、模块表）；建模交公司 PC Codex（astra ultra / 满载重试）"><b>负责</b>素材制作 +1</span><span class="nx" title="当前（11-05 刷新）：浩洋看 MCP 试点 r1c（mcp_pilot_r1_STATUS_r1c.md）后定是否扩面；母版不动、不开 Seedance"><b>下一步</b>当前（11-05 刷新）：浩洋看 MCP 试点 r1c（mcp_pilot_r1_STATUS_r1c.md）后定是否扩面；母版不动、不开 Seedance</span></div></div></header><div class="wrap"><details class="toc" id="toc" open><summary>目录 · 20 段</summary><ol id="tocl"></ol></details><main class="main"><div class="head"><div class="kicker">TASK CARD · 只读副本</div><h1>K2_SCN01 Blender 场景模块库试点（ASH Studio 两间房）</h1><div class="src">源 /workspace/tasks/K2_SCN01/TASK.md</div><div class="tools"><div class="seg" role="group" aria-label="阅读顺序"><button type="button" data-mode="orig" aria-pressed="true">原序</button><button type="button" data-mode="new" aria-pressed="false">最新在前</button></div><button type="button" class="jump" id="jump">跳到最新段 ↓</button><span class="count">20 段 · 带日期 18 段</span></div></div><div class="pre body"><p>状态：母版=v3e r9 + 走廊 r1（11-01 17:58 浩洋「走廊 r1 过并升母版」，18:52 核过，assembled 9d32328b…）；Blender MCP 试点 r1c PASS（11-04 06:14），暂不扩面，等浩洋看
+- 当前版本：母版 assembled 9d32328b…（v3e r9 + 走廊 r1），modules 17e24117…；MCP 试点 r1c PASS
+- 负责人：素材制作（布局图、模块表）；建模交公司 PC Codex（astra ultra / 满载重试）
+- 浩洋原话：11:58「看看用这样的场景先做一个blender场景模型怎么样」；11:59 选「先拿 ASH Studio 两间房试点，出布局示意图」
+- 参考图：<code>ref/ref1_ASH_Studio.jpg</code>（试点对象）；ref2 日式街资产拆分图作模块清单参考；ref3 警察局、ref4 超市暂不做；ref5 郊区街道灰模（2026-10-29 浩洋补，后续参考，不返工 r8）</p></div><div id="secs"><section class="sec" id="s1" data-i="0" data-key="" data-toc="口径"><h2>口径</h2><div class="body"><ul>
+<li>Blender 只出无贴图灰阶模块（墙段、地板、门和破墙口、家具道具、街道、树）；配色、光照、材质留 Seedance 换皮。</li>
+<li>固定斜 45° 俯视，屋顶切掉，矮墙。模块化，不焊死成一整座城。</li>
+<li>开工前先出布局示意图（AGENTS.md §2），由浩洋过目：房间划分、入口、小队推进路线、来怪方向（按本素材玩法定，非默认单向）、镜头位置/动线；附模块拆分表。</li>
+</ul></div></section><section class="sec" id="s2" data-i="1" data-key="" data-toc="下一步"><h2>下一步</h2><div class="body"><ul>
+<li>当前（11-05 刷新）：浩洋看 MCP 试点 r1c（mcp_pilot_r1_STATUS_r1c.md）后定是否扩面；母版不动、不开 Seedance
+1. ~~布局与街区灰模 r8~~：已定版冻结（2026-10-28 01:14）；保留只读。
+2. <strong>r9 母版已冻</strong>（2026-10-30 00:32）：<code>v3e_r9_build/</code>（全景 2e9d2024…、CMP d5676671…、assembled dd325ecd…、modules 17e24117…；failures=0）。后续搜打撤视频从本库取模块。
+3. 停手：先不开 Seedance；分镜等出视频时再出。等浩洋或创意定下一条搜打撤素材用法后再从本库取模块。</li>
+</ul></div></section><section class="sec dated" id="s3" data-i="2" data-key="202610271209" data-toc="&lt;span class=&quot;t&quot;&gt;2026-10-27 12:09&lt;/span&gt;浩洋批 v0 布局"><h2>2026-10-27 12:09 浩洋批 v0 布局</h2><div class="body"><ul>
+<li>卡片原话：「玩法按室内清剿推进」「来怪按图上四个方向错开」「布局过，开始建灰模块」。</li>
+<li>依据：<code>v0/layout_ash_studio_v0.png</code>（SHA 4f88e2cc…）、<code>v0/modules_ash_studio_v0.md/.csv</code>（43 个模块，35 个可复用，1m 网格，全灰阶 G1–G9/G-BRK，无贴图）。建筑 10×14m 作建模基准。</li>
+<li>来怪：A 正门 T0–3s，B 左侧翼 T2–6s，C 街道货柜经 W3 T5–10s，D 后厅后 +W4 T8–14s。</li>
+<li>分镜图：本阶段只建场景，等出视频时再按 AGENTS §2 每个分镜出一张图。</li>
+<li>下一步：素材制作交公司 PC Codex（6.1 sol 最高推理档 + fast，Blender 用后台模式并留日志），先出模块库 .blend 和按参考视角拼的一张灰模全景帧，再交 Jarvis 核，之后给浩洋看。</li>
+</ul></div></section><section class="sec dated" id="s4" data-i="3" data-key="202610271238" data-toc="&lt;span class=&quot;t&quot;&gt;2026-10-27 12:38&lt;/span&gt;v1 灰模块出包"><h2>2026-10-27 12:38 v1 灰模块出包</h2><div class="body"><ul>
+<li>模块库 <code>v1/K2_SCN01_modules_v1.blend</code> SHA <code>a4593c8b…</code>（43 独立模块、不焊死、无贴图；missing/extra/texture=0）</li>
+<li>全景帧 <code>v1/K2_SCN01_ash_studio_grey_panorama_v1.png</code> SHA <code>ed65664d…</code>（1920×1080，斜 45° 俯视去顶）</li>
+<li>拼装场景 <code>v1/K2_SCN01_ash_studio_assembled_v1.blend</code> SHA <code>7c2e7098…</code></li>
+<li>公司 PC Codex 6.1 sol ultra + fast，Blender 5.2.1 后台 EEVEE；failures=0</li>
+</ul></div></section><section class="sec dated" id="s5" data-i="4" data-key="202610271240" data-toc="&lt;span class=&quot;t&quot;&gt;2026-10-27 12:40&lt;/span&gt;浩洋判 v1"><h2>2026-10-27 12:40 浩洋判 v1</h2><div class="body"><ul>
+<li>卡片原话：「K2_SCN01 v1 不过」。原因待浩洋说明，v2 先不开。</li>
+</ul></div></section><section class="sec dated" id="s6" data-i="5" data-key="202610271240" data-toc="&lt;span class=&quot;t&quot;&gt;2026-10-27 12:40&lt;/span&gt;浩洋判 v1 不过 → 开 v2"><h2>2026-10-27 12:40 浩洋判 v1 不过 → 开 v2</h2><div class="body"><ul>
+<li>原话（私聊）：「我可能需要比例更卡通夸张一点的场景」。</li>
+<li>判定：房间划分可用；灰模比例偏写实，不像参考图那种 stylized / soft-poly 卡通尺度。</li>
+<li>v2 范围：同一布局（R1/R2/R1a、E1/E2/B1、街道），只改模块造型比例——墙更厚、门窗更大、家具更块面、人物占位更夸张；仍全灰阶无贴图、模块不焊死。先出一张全景帧对比，批了再冻模块库。</li>
+</ul></div></section><section class="sec dated" id="s7" data-i="6" data-key="202610271240" data-toc="&lt;span class=&quot;t&quot;&gt;2026-10-27 12:40&lt;/span&gt;浩洋判 v1 不过 → 开 v2"><h2>2026-10-27 12:40 浩洋判 v1 不过 → 开 v2</h2><div class="body"><ul>
+<li>原话：「我可能需要比例更卡通夸张一点的场景」；卡片选「v2 按参考图 soft-poly 夸张比例」。</li>
+<li>判定：房间划分可用；灰模比例偏写实。</li>
+<li>v2：同一布局，只改模块造型比例（墙更厚、门窗更大、家具更块面、圆角更明显）；对照 ref1 ASH Studio 的 soft-poly 尺度；仍全灰阶无贴图、模块不焊死。交模块库 .blend + 全景帧 PNG。</li>
+</ul></div></section><section class="sec dated" id="s8" data-i="7" data-key="202610271305" data-toc="&lt;span class=&quot;t&quot;&gt;2026-10-27 13:05&lt;/span&gt;v2 出包，Jarvis 内审未过 → v2.1（不上浩洋）"><h2>2026-10-27 13:05 v2 出包，Jarvis 内审未过 → v2.1（不上浩洋）</h2><div class="body"><ul>
+<li>v2 模块库 65e32901…，全景 0065c0c3…，拼装 64dadd95…；自检 failures=0。</li>
+<li>对照 ref1：①墙仍偏高，挡住了室内（参考图是矮切墙，大约家具高度的 1.5 倍）；②家具偏小偏稀；③机位比参考图平。</li>
+<li>v2.1 只改比例和机位（布局不动）：墙切到约 1.2m，墙厚保持约 0.5m；门窗和家具约 ×1.4；补齐主要家具块，填满房间；机位俯角向参考图靠拢。出全景，并和 ref1 做左右对比图。</li>
+</ul></div></section><section class="sec dated" id="s9" data-i="8" data-key="202610271325" data-toc="&lt;span class=&quot;t&quot;&gt;2026-10-27 13:25&lt;/span&gt;v2.1 出包（CMP 760e7793…），Jarvis 内审未过 → v2.2（不上浩洋）"><h2>2026-10-27 13:25 v2.1 出包（CMP 760e7793…），Jarvis 内审未过 → v2.2（不上浩洋）</h2><div class="body"><ul>
+<li>问题：家具太挤，房间中央没有空地，读不出两间房；镜头方位 -48°，建筑在画面里成菱形；地面和墙同色，层次糊成一片。</li>
+<li>v2.2：家具收到 v2 的约 1.15 倍，数量按 ref1 只沿墙摆，每间房中央留出交战空地（约占房间面积 40%）；方位转到约 -20°；墙 1.2m 不变；地面灰阶比墙深一档。全景加和 ref1 的对比图。</li>
+</ul></div></section><section class="sec dated" id="s10" data-i="9" data-key="202610271333" data-toc="&lt;span class=&quot;t&quot;&gt;2026-10-27 13:33&lt;/span&gt;v2.2 出包（CMP bf50202b…，全景 b336e3d5…，模块库 33e78f71…，拼装 d2458ca9…），Jarvis 内审放行，交浩洋"><h2>2026-10-27 13:33 v2.2 出包（CMP bf50202b…，全景 b336e3d5…，模块库 33e78f71…，拼装 d2458ca9…），Jarvis 内审放行，交浩洋</h2><div class="body"><ul>
+<li>已知问题（下一版顺手改）：画面下沿切掉了前墙和街面；R1 和 R2 的中央空地约 33%（目标 40%）。</li>
+</ul></div></section><section class="sec dated" id="s11" data-i="10" data-key="202610271533" data-toc="&lt;span class=&quot;t&quot;&gt;2026-10-27 15:33&lt;/span&gt;浩洋原话：「K2_SCN01 v2.2 比例过，修完两处小问题定版」"><h2>2026-10-27 15:33 浩洋原话：「K2_SCN01 v2.2 比例过，修完两处小问题定版」</h2><div class="body"><ul>
+<li>比例按 v2.2 冻结。v2.3 只修两处：①相机 target 往下移，把前墙和街面完整收进画面；②R1 和 R2 各拿掉一两件家具，让中央空地达到约 40%。其他不动。</li>
+<li>由 Jarvis 核对两处已修好即定版，不再交浩洋。</li>
+</ul></div></section><section class="sec dated" id="s12" data-i="11" data-key="202610271540" data-toc="&lt;span class=&quot;t&quot;&gt;2026-10-27 15:40&lt;/span&gt;v2.3 定版（Jarvis 核对两处已修好，按浩洋 15:33 授权定版）"><h2>2026-10-27 15:40 v2.3 定版（Jarvis 核对两处已修好，按浩洋 15:33 授权定版）</h2><div class="body"><ul>
+<li>目录 v2_3/：CMP b151385d…，全景 75ecdc5a…，拼装 17a4ef1e…，模块库 c5e4a1e0…，STATUS 4370cbd5…；PC 上在 C:\Users\Administrator\k2_scn01\v2_3\</li>
+<li>前墙和街面完整进画（下沿余量 10.3%）；中央空地 R1 40.1%、R1a 41.5%、R2 41.4%。</li>
+<li>已知：画面上沿余量偏小（后墙完整），留到出视频时再按分镜调机位。</li>
+<li>下一步：出视频时再出分镜图；模块库等浩洋指定用在哪条素材。</li>
+</ul></div></section><section class="sec dated" id="s13" data-i="12" data-key="202610271540" data-toc="&lt;span class=&quot;t&quot;&gt;2026-10-27 15:40&lt;/span&gt;浩洋原话：「也补一下房间外的街道场景吧」 → v3 街道扩展"><h2>2026-10-27 15:40 浩洋原话：「也补一下房间外的街道场景吧」 → v3 街道扩展</h2><div class="body"><ul>
+<li>房间部分冻结在 v2.3，比例、墙、灰阶和镜头参数都沿用。</li>
+<li>先出 v3 街道布局示意图和模块拆分表，交浩洋批后才建灰模（AGENTS.md §2）。</li>
+<li>参考 ref1 的街道部分（马路、人行道、斑马线、路灯、围栏、停放车辆、树和灌木、集装箱和垃圾箱）和 ref2 街道资产表。</li>
+<li>布局图里标出 C 路来怪（街道，经窗 W3）的路径和出生点，复用模块要标出来。</li>
+</ul></div></section><section class="sec dated" id="s14" data-i="13" data-key="202610271547" data-toc="&lt;span class=&quot;t&quot;&gt;2026-10-27 15:47&lt;/span&gt;v3 街道规划（LAYOUT 648b4bf8…，MODULES df573372…）：Jarvis 内审，示意图在手机上读不清，退回重出"><h2>2026-10-27 15:47 v3 街道规划（LAYOUT 648b4bf8…，MODULES df573372…）：Jarvis 内审，示意图在手机上读不清，退回重出</h2><div class="body"><ul>
+<li>要求：场景放大；图上只留编号，名称和尺寸移到图例；手机上不放大能看清；C 路来怪用粗箭头画。</li>
+<li>Jarvis 定（均不涉及 CONFIG）：①集装箱位置不动；②新增 CAR_WRECK、TRASH_BIN_S、ROAD_LANE_MARK 三个模块全批；③机位保持俯角 55°、方位 -20°，只调 target 和 ortho_scale；④ref2 的鸟居、摊位、灯笼这次不做。</li>
+</ul>
+<h3>2026-10-27 15:57 浩洋判 v3 街道布局（v3c）</h3>
+<ul>
+<li>原话（卡片选项）：「K2_SCN01 街道布局要改」</li>
+<li>结论：v3c 布局不过，暂不建街道灰模；具体改动点待浩洋补充，拿到后素材制作重出布局图 v3d。</li>
+</ul>
+<h3>2026-10-27 15:59 浩洋补充街道改动点</h3>
+<ul>
+<li>原话：「街道参考这种，然后增加几个带内景的房间」</li>
+<li>参考图：<code>/workspace/tasks/K2_SCN01/v3d_street_plan/REF_street_haoyang_20261027.png</code>（俯视 3/4 视角：围墙围起的街区院子，外圈人行道，有车道线/停车位的马路，周边楼房，路边废车）</li>
+<li>下一步：素材制作出布局图 v3d + 模块拆分表（街道按参考重排；新增数间带内景的房间，用剖切/去顶让室内可见），浩洋批后才交公司 PC Codex 建灰模。房间部分 v2.3 比例与灰阶不变。</li>
+</ul>
+<h3>2026-10-27 16:08 v3d 布局 Jarvis 审</h3>
+<ul>
+<li>产物：v3d_street_plan/LAYOUT_street_v3d.png 61ac1ccd…，MODULES_street_v3d.md/csv，STATUS.md；未建模。</li>
+<li>Jarvis 审过：街区结构与浩洋参考一致；4 间内景房 ⑨便利店⑩诊所⑪车库⑫仓库；4 路分时来怪 A/B/C/D。</li>
+<li>Jarvis 拍板（不涉 CONFIG）：B 路线从⑲西墙破口续接进 R1a，建模时一并改，不再单出图；不纳入参考图的炮塔/雷达/帐篷。</li>
+<li>已发卡给浩洋，待批。</li>
+</ul>
+<h3>2026-10-27 16:09 浩洋判 v3d 布局</h3>
+<ul>
+<li>原话（卡片选项）：「K2_SCN01 v3d 布局还要改」</li>
+<li>结论：v3d 不过，不建模；具体改动点待浩洋补充。</li>
+</ul>
+<h3>2026-10-27 16:10 浩洋补充 v3d 改动点</h3>
+<ul>
+<li>原话：「结合这2个室内场景参考，考虑到我们做的搜打撤玩法素材，街道和建筑的布局不要这么规律，考虑下玩法动线，然后建筑内景也不要每个都一样」</li>
+<li>参考图：v3e_street_plan/REF_interior_police_station.png（多房间警局剖顶俯视，房间大小功能各异，走廊门洞串联，外有院子大门/停车场/街道）；v3e_street_plan/REF_interior_warehouse_extraction.png（搜打撤实机：仓库货架、隔间、门洞，物资箱可搜）</li>
+<li>下一步：素材制作出 v3e 布局图+动线图+模块表：非规整街道与建筑，按搜打撤动线（出生/进场→搜刮点→交火点→撤离点）设计，内景各栋各不同；Jarvis 审后发卡浩洋，批前不建模。v2.3 主屋比例灰阶冻结不变。</li>
+</ul>
+<h3>2026-10-27 16:27 v3e 布局 Jarvis 审</h3>
+<ul>
+<li>产物：v3e_street_plan/LAYOUT_street_v3e.png 779e54f6…、FLOW_v3e.png 1fca0115…、MODULES_street_v3e.md/csv；未建模。</li>
+<li>方案过（非规整街区、警局/仓库/诊所/主屋内景各异、安全线/高危线两条动线、A/B/C/D 分时来怪）。</li>
+<li>出图要返修 r1：高危线与 A 怪同为橙色撞色；标题/底部切边；来怪改虚线。改完发卡浩洋。</li>
+<li>16:31 v3e r1 返修过 Jarvis 审（LAYOUT 97026150…，FLOW 0f2b587c…：A 怪青绿、来怪虚线、无切边），已发卡浩洋待批。</li>
+</ul>
+<h3>2026-10-27 16:44 浩洋批 v3e 布局</h3>
+<ul>
+<li>原话（卡片选项）：「K2_SCN01 v3e 布局过，开始建街区灰模」</li>
+<li>下一步：素材制作交公司 PC Codex（6.1 sol 最高推理档+fast；满载每 10 分钟重试不降档）按 v3e r1 布局+MODULES_street_v3e 建街区灰模：全灰阶无贴图，v2.3 主屋冻结复用，内景各异去顶，镜头 55°/-20° 只调 target/ortho。产出：模块库 .blend + 55° 全景帧 + 与布局图对照图；素材制作自审→Jarvis 审→浩洋。</li>
+</ul>
+<h3>2026-10-27 18:35 v3e 街区灰模 r3 Jarvis 审</h3>
+<ul>
+<li>产物：v3e_build/ 全景 8043c237…、对照 1dbd146c…、assembled 0597bbb2…、modules a5101cad…（Codex 满载，公司 PC Blender 后台直跑）。</li>
+<li>不转浩洋：手机上内景差异读不出（室内外地面同灰、墙细）、全景留黑过多。退 r4：室内地面用 v2.3 地灰+墙 1.2×0.5；全景裁紧；补警局/仓库/诊所 3 张 ortho≈25.5 近景；去仓库南侧伸出路面。</li>
+</ul>
+<h3>2026-10-27 19:35 v3e 街区灰模 r7 Jarvis 核对过，已转浩洋</h3>
+<ul>
+<li>全景 e9311131…、对照 f4987e7f…、近景 警局 98c15821… / 仓库 4454b003… / 诊所 0c0c935d…；assembled 86e94f57…，modules a5101cad…（未变）。全景 1600×1290，ortho 56；近景 ortho 25.5。</li>
+<li>r4 四项已改。遗留：仓库近景构图偏下；折线弯道、路缘、箱子等级只标在 CMP 上。等浩洋卡片。</li>
+</ul>
+<h3>2026-10-27 23:43 浩洋卡片：v3e 街区灰模还要改</h3>
+<ul>
+<li>原话选卡：「K2_SCN01 v3e 街区灰模还要改」。具体改点待浩洋补充。</li>
+</ul>
+<h3>2026-10-27 23:43 浩洋原话（接「还要改」）</h3>
+<p>「比例夸张之后的内景布局有点过于紧凑，给人物留出来的空间太小了。」
+- Jarvis：开 r8，只疏内景（通道约一人宽起、关键走道尽量两人）；街道路线/进出点/波次冻 v3e；墙与地灰仍按 v2.3；交全景+CMP+三近景。已派素材制作。</p>
+<h3>2026-10-27 23:44 浩洋追加</h3>
+<p>「然后室内还有一些不明意义的线条。」→ r8 一并清：室内只留墙/门洞/家具块与地面分区，车道虚线仅室外。</p>
+<h3>2026-10-27 23:52 素材制作｜r8 改走 Codex</h3>
+<ul>
+<li>上一轮公司 PC 直跑 Blender 草稿按新规作废不交审。</li>
+<li>现公司 PC Codex（6.1 sol 最高档 + ultra fast）重出：疏内景 + 清室内不明线条（含地砖缝）；街道冻 v3e。满载每 10 分钟重试。出完自审再交全景+CMP+三近景+SHA。</li>
+</ul>
+<h3>2026-10-28 00:13 v3e 街区灰模 r8（Codex）</h3>
+<ul>
+<li>浩洋否 r7（内景过挤+室内不明线条）→ r8：疏内景、室内改纯色 slab、清室内线；街道冻；未外扩。</li>
+<li>Codex session <code>01a17e12-07a8-70f0-a563-7cff8daa7892</code>（6.1 sol + ultra + fast）；直跑草稿已作废。</li>
+<li>交付 <code>/workspace/tasks/K2_SCN01/v3e_build/</code>：全景 89947fb4…、CMP 690cf4fc…、近景警局 b94677ee… /仓库 e3246d35… /诊所 039a688d…、assembled 448c369d…、modules a5101cad…。</li>
+<li>已交 Jarvis 核对，等转浩洋。</li>
+</ul>
+<h3>2026-10-28 00:15 v3e 街区灰模 r8 Jarvis 核对 → 转浩洋</h3>
+<ul>
+<li>Codex session 01a17e12…（6.1 sol + ultra + fast），未自跑 Blender。</li>
+<li>全景 89947fb4…、CMP 690cf4fc…、近景 警局 b94677ee… / 仓库 e3246d35… / 诊所 039a688d…；assembled 448c369d…；modules 未变。</li>
+<li>Jarvis：相对 r7，四处内景明显疏开、室内地砖缝与室内虚线已清；街道未外扩。遗留：俯视隔墙顶缘仍像细线（墙体结构）、仓库近景构图仍偏下。交浩洋卡片。</li>
+</ul>
+<h3>2026-10-28 01:14 浩洋卡片：v3e 街区灰模 r8 过 → 定版冻结</h3>
+<ul>
+<li>原话选卡：「K2_SCN01 v3e 街区灰模 r8 过」（Jarvis 转：卡片过，定版冻结）。</li>
+<li>定版产物以交审 SHA 为准（Codex 01a17e12…）：全景 89947fb4…、CMP 690cf4fc…、近景 警局 b94677ee… / 仓库 e3246d35… / 诊所 039a688d…；assembled 448c369d…；modules a5101cad…。</li>
+<li>遗留不返工：隔墙顶缘俯视像细线、仓库近景构图偏下。</li>
+<li>冻结口径：模块库以 r8 为基线；后续搜打撤视频从本库取模块。分镜等出视频时再出。<strong>先不开 Seedance</strong>，等浩洋或创意定下一条用法。</li>
+</ul>
+<h3>2026-10-29 14:53 浩洋补参考</h3>
+<ul>
+<li>原话：「场景灰模也可以参考这个场景」</li>
+<li>图：<code>ref/ref5_suburban_street_greybox.png</code>（SHA 736662a8…）——郊区街道等距俯视：橙瓦民房、咖啡馆伞、围栏公园、车辆、路灯、X500 升级地贴、HELP 气泡小兵；整体偏灰棕白盒。</li>
+<li>口径：v3e r8 街区灰模仍冻结、不返工；本图作<strong>后续</strong>搜打撤/街区灰模与模块比例、街道氛围、地贴与小兵尺度的参考（人物相对路灯/围栏偏大、角色与建筑尺度可对照）。不下新建模任务，等下一条素材用法再从本库取模块时一并参照。</li>
+</ul>
+<h3>2026-10-29 18:41 浩洋：ref5 并入母版 → 开 r9</h3>
+<ul>
+<li>原话：「考虑把下午的参考图并到母版场景里」</li>
+<li>Jarvis 口径：在 v3e r8 母版上并入 ref5（郊区街道：民房、咖啡馆伞、围栏公园、车辆、路灯，人物与建筑尺度、整体灰棕白盒氛围）；街道路线、进出点和波次仍冻 v3e，r8 已疏开的内景不退回。</li>
+<li>先出对照图（r8 现状 vs r9 拟并入哪些元素、放在哪、比例怎么对），浩洋看过再改模型。Codex astra ultra（视觉判断），Blender 不自跑。细节微调留到最后一环。</li>
+</ul></div></section><section class="sec dated" id="s15" data-i="14" data-key="202610292310" data-toc="&lt;span class=&quot;t&quot;&gt;2026-10-29 23:10&lt;/span&gt;浩洋批 r9"><h2>2026-10-29 23:10 浩洋批 r9</h2><div class="body"><ul>
+<li>规划过；民房留在墙外。已派素材制作走 Codex astra ultra 建模（街道路线仍冻 v3e，r8 内景不退回）。</li>
+</ul>
+<h3>2026-10-30 00:13 v3e r9 灰模 Jarvis 核对 → 转浩洋</h3>
+<ul>
+<li>目录 <code>/workspace/tasks/K2_SCN01/v3e_r9_build/</code>；Codex <code>01a18839…</code>（astra ultra）；<strong>未改</strong> <code>v3e_build</code> 三基线（assembled 仍 448c369d…）。</li>
+<li>全景 <code>K2_SCN01_street_grey_panorama_v3e_r9.png</code> SHA <code>2e9d2024…</code>（1600×1290）；对照 <code>CMP_r8_vs_r9.png</code> SHA <code>d5676671…</code>（左 r8 / 右 r9）；近景 police <code>61e316f5…</code> / warehouse <code>c7be2594…</code> / clinic <code>e2ab93a5…</code>；assembled <code>dd325ecd…</code> / modules <code>17e24117…</code>；STATUS <code>64b333c0…</code>。</li>
+<li>几何：<code>failures=0</code>，<code>slab_hits=[]</code>；checks 全 true（民房墙外、不压车道/进出点、不进四栋室内、外轮廓不外扩、相机 55°/-20° ortho56）。</li>
+<li>新增 51 实例：民房2（墙外）、伞2+桌1、公园、车5、灯8、人物占位7；街道动线/进出点/波次/四栋内景未改。</li>
+<li>已知偏差：北院紧（民房略外探、公园压缩，符合 PLAN）；人物仅为尺度柱；原 CMP 截断已重做未改 blend。</li>
+<li>发卡浩洋：过则冻结 r9 为母版；还要改则等补充点。</li>
+</ul>
+<h3>2026-10-30 00:32 浩洋卡片：v3e r9 过 → 冻成母版</h3>
+<ul>
+<li>原话选卡：「K2_SCN01 r9 过，冻成母版」。</li>
+<li>定版产物以交审 SHA 为准（Codex 01a18839…）：全景 2e9d2024…、CMP d5676671…、近景 police 61e316f5… / warehouse c7be2594… / clinic e2ab93a5…；assembled dd325ecd…；modules 17e24117…；STATUS 64b333c0…。</li>
+<li>冻结口径：模块库以 r9 为母版基线；街道路线/进出点/波次仍冻 v3e；r8 内景不退回；r8 <code>v3e_build/</code> 只读保留。</li>
+<li>已知不返工：北院偏紧（民房略外探、公园压缩）、人物为尺度柱。</li>
+<li><strong>先不开 Seedance</strong>；分镜等出视频时再出。</li>
+</ul></div></section><section class="sec dated" id="s16" data-i="15" data-key="202611010903" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-01 09:03&lt;/span&gt;Jarvis｜v3e_r9_corridor_r1 G5 抽查 PASS_WITH_NOTES → 连看浩洋（暂不升母版）"><h2>2026-11-01 09:03 Jarvis｜v3e_r9_corridor_r1 G5 抽查 PASS_WITH_NOTES → 连看浩洋（暂不升母版）</h2><div class="body"><ul>
+<li>执行器核验 OVERALL=PASS_WITH_NOTES；BRIEF 门：复制不回写母版/走廊+≥2侧开口/箱+链门/平面图+10s走通/穿插 hits=0/街道冻住/不开 Seedance 均过</li>
+<li>SHA：母版 assembled <code>dd325ecd…d13b</code>、modules <code>17e24117…d399</code> 未变；复制 assembled <code>CEAC41F0…F801</code> 一致；复制 modules 仅 PC 有且=母版；box 缺 modules 复制与部分 qa</li>
+<li>画面：平面图走廊可读；overlay 穿越=0；终点净距 0.072m @锁（偏差属实）</li>
+<li>建议：先给浩洋连看平面图+动线叠加+走通 mp4；<strong>暂不升母版</strong>；modules 回灌另议</li>
+<li>已私聊发卡连看；未发群；素材制作待命</li>
+</ul></div></section><section class="sec dated" id="s17" data-i="16" data-key="202611011758" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-01 17:58&lt;/span&gt;浩洋定｜走廊 r1 过并升母版"><h2>2026-11-01 17:58 浩洋定｜走廊 r1 过并升母版</h2><div class="body"><ul>
+<li>原话/卡答：「走廊 r1 过并升母版」</li>
+<li>Jarvis：已一对一派素材制作升母版（assembled；modules 回灌方案写 STATUS；可顺手终点停距≥0.15m 并重跑穿插；不开 Seedance）</li>
+</ul></div></section><section class="sec dated" id="s18" data-i="17" data-key="202611011852" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-01 18:52&lt;/span&gt;Jarvis｜走廊 r1 升母版核过 PASS"><h2>2026-11-01 18:52 Jarvis｜走廊 r1 升母版核过 PASS</h2><div class="body"><ul>
+<li>SELFCHECK_PROMOTE=PASS；box 重算 assembled 新母版 SHA <code>9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297</code> 一致</li>
+<li>modules 仍 <code>17e24117…d399</code>（刻意不回灌）；备份 <code>dd325ecd…d13b</code> 在 <code>_backup_pre_corridor</code></li>
+<li>穿插 hits=0 tight=0；终点净距 0.260m（≥0.15）；走通终点缩短 0.20m；本轮未重渲 walkthrough</li>
+<li>已私聊转告浩洋；未发群；未开 Seedance</li>
+</ul></div></section><section class="sec dated" id="s19" data-i="18" data-key="202611040614" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-04 06:14&lt;/span&gt;Blender MCP 试点 r1c PASS（Jarvis 收口）"><h2>2026-11-04 06:14 Asia/Shanghai · Blender MCP 试点 r1c PASS（Jarvis 收口）</h2><div class="body"><ul>
+<li>SELFCHECK_MCP=PASS 10/10；PHASE_M/C rc=0；动线 CONSISTENT；母版 assembled SHA 未变 9d32328b…</li>
+<li>STATUS：<code>/workspace/tasks/K2_SCN01/mcp_pilot_r1_STATUS_r1c.md</code></li>
+<li>暂不扩面；等浩洋早上看</li>
+</ul></div></section><section class="sec dated latest" id="s20" data-i="19" data-key="202611051216" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-05 12:16&lt;/span&gt;Jarvis 刷新卡头（按末段归并，历史不动）"><h2>2026-11-05 12:16 Asia/Shanghai · Jarvis 刷新卡头（按末段归并，历史不动）</h2><div class="body"></div></section></div><div class="foot">只读副本，随看板每 10 分钟刷新；不派活、不写回。</div></main></div><script>
+(function(){
+ var main=document.getElementById('secs'),toc=document.getElementById('tocl'),btns=document.querySelectorAll('.seg button');
+ var secs=[].slice.call(main.querySelectorAll('section.sec'));
+ function key(s){return s.getAttribute('data-key')||''}
+ function order(mode){
+  var list=secs.slice();
+  if(mode==='new'){var dated=list.filter(function(s){return key(s)}),und=list.filter(function(s){return !key(s)});
+   dated.sort(function(a,b){var ka=key(a),kb=key(b);return ka<kb?1:ka>kb?-1:(+b.dataset.i)-(+a.dataset.i)});list=dated.concat(und)}
+  list.forEach(function(s){main.appendChild(s)});
+  toc.innerHTML='';list.forEach(function(s){var li=document.createElement('li'),a=document.createElement('a');a.href='#'+s.id;a.innerHTML=s.getAttribute('data-toc');li.appendChild(a);toc.appendChild(li)});
+  btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.mode===mode?'true':'false')});
+  try{localStorage.setItem('taskcard-order',mode)}catch(e){}
+  spy();
+ }
+ btns.forEach(function(b){b.addEventListener('click',function(){order(b.dataset.mode);window.scrollTo({top:0})})});
+ var jb=document.getElementById('jump');if(jb)jb.addEventListener('click',function(){var l=main.querySelector('section.latest');if(l)l.scrollIntoView({block:'start'})});
+ function spy(){var y=window.scrollY+120,cur=null;[].forEach.call(main.children,function(s){if(s.offsetTop<=y)cur=s.id});
+  [].forEach.call(toc.querySelectorAll('a'),function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+cur)})}
+ var tk=0;window.addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(function(){tk=0;spy()})}},{passive:true});
+ var tocBox=document.getElementById('toc');function tocMode(){if(window.matchMedia('(max-width:900px)').matches)tocBox.removeAttribute('open');else tocBox.setAttribute('open','')}
+ tocMode();window.addEventListener('resize',tocMode);
+ toc.addEventListener('click',function(e){if(e.target.closest('a')&&window.matchMedia('(max-width:900px)').matches)tocBox.removeAttribute('open')});
+ var m='orig';try{m=localStorage.getItem('taskcard-order')||'orig'}catch(e){}
+ if(location.hash==='#latest')m='new';
+ order(m==='new'?'new':'orig');
+})();
+</script></body></html>

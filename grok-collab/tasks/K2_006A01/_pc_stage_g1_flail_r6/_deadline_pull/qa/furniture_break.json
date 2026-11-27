@@ -1,0 +1,454 @@
+{
+  "session": "01a1e336-31dd-75d0-8d4d-93a63d65a9ee",
+  "stage": "4.2",
+  "hits": 5,
+  "objects": [
+    {
+      "name": "DESK_WORK.002",
+      "first_contact_frame": 23,
+      "first_contact_sec": 0.7333333333333333,
+      "contact_evidence": {
+        "path": "qa/contact_hand_clean_runtime.json",
+        "surface_clearance_m": -1.4308751721703317e-05
+      },
+      "shards": [
+        "R6_Shard_DESK_WORK.002_000",
+        "R6_Shard_DESK_WORK.002_001",
+        "R6_Shard_DESK_WORK.002_010",
+        "R6_Shard_DESK_WORK.002_011",
+        "R6_Shard_DESK_WORK.002_101",
+        "R6_Shard_DESK_WORK.002_111",
+        "R6_Shard_DESK_WORK.002_200",
+        "R6_Shard_DESK_WORK.002_201",
+        "R6_Shard_DESK_WORK.002_210",
+        "R6_Shard_DESK_WORK.002_211"
+      ],
+      "original_intact_before_contact": true,
+      "bullet_release_frame": 24,
+      "original_collider_preserved_until_contact": true,
+      "original_collision_mask_after_contact": 0,
+      "shard_collision_mask_before_contact": 0,
+      "visible_fracture_verified": false,
+      "fragment_motion_verified": true,
+      "final_contact_reverification_completed": true,
+      "visible_break_frame": 24,
+      "collision_switch_frame": 24,
+      "latest_probe": "qa/contact_after_furniture5.json",
+      "scheduled_contact_frame": 23,
+      "final_contact_sample": {
+        "frame": 23,
+        "time_s": 0.7333333333333333,
+        "ball_center_world_m": [
+          20.069595336914062,
+          4.5002546310424805,
+          0.6209999918937683
+        ],
+        "ball_radius_m": 0.5200008190285161,
+        "nearest_mesh_point_world_m": [
+          20.520336151123047,
+          4.66317892074585,
+          0.8226789236068726
+        ],
+        "nearest_mesh_distance_m": 0.5199865102767944,
+        "surface_clearance_m": -1.4308751721703317e-05,
+        "signed_solid_clearance_m": -1.4308751721703317e-05,
+        "center_inside_classification": "outside",
+        "inside_ray_parities": [],
+        "target_closed_edge_manifold": true,
+        "hidden_render": false,
+        "geometric_intersection": true
+      },
+      "enabled_target_collision_margin_m": 0.003000000026077032,
+      "contact_method": "Evaluated mesh sphere distance within enabled Bullet target collision margin before fracture; no manifold callback claimed.",
+      "fragment_motion": {
+        "sample_start_frame": 24,
+        "sample_end_frame": 69,
+        "moved_more_than_5cm": 10,
+        "maximum_displacement_m": 8.657679658576992,
+        "maximum_drop_m": 0.6644846796989441
+      }
+    },
+    {
+      "name": "DESK_WORK.001",
+      "first_contact_frame": 27,
+      "first_contact_sec": 0.8666666666666667,
+      "contact_evidence": {
+        "path": "qa/contact_desk002_constant.json",
+        "contact": {
+          "frame": 27,
+          "time_s": 0.8666666666666667,
+          "ball_center_world_m": [
+            20.20980453491211,
+            4.104094982147217,
+            0.6210001111030579
+          ],
+          "ball_radius_m": 0.5200008156144184,
+          "nearest_mesh_point_world_m": [
+            20.546178817749023,
+            3.7626631259918213,
+            0.8226789236068726
+          ],
+          "nearest_mesh_distance_m": 0.5199978351593018,
+          "surface_clearance_m": -2.9804551165968363e-06,
+          "signed_solid_clearance_m": -2.9804551165968363e-06,
+          "center_inside_classification": "outside",
+          "inside_ray_parities": [],
+          "target_closed_edge_manifold": true,
+          "hidden_render": false,
+          "geometric_intersection": true
+        }
+      },
+      "shards": [
+        "R6_Shard_DESK_WORK.001_000",
+        "R6_Shard_DESK_WORK.001_001",
+        "R6_Shard_DESK_WORK.001_010",
+        "R6_Shard_DESK_WORK.001_011",
+        "R6_Shard_DESK_WORK.001_101",
+        "R6_Shard_DESK_WORK.001_111",
+        "R6_Shard_DESK_WORK.001_200",
+        "R6_Shard_DESK_WORK.001_201",
+        "R6_Shard_DESK_WORK.001_210",
+        "R6_Shard_DESK_WORK.001_211"
+      ],
+      "original_intact_before_contact": true,
+      "bullet_release_frame": 28,
+      "visible_break_frame": 28,
+      "original_collider_preserved_until_contact": true,
+      "original_collision_mask_after_contact": 0,
+      "shard_collision_mask_before_contact": 0,
+      "visible_fracture_verified": false,
+      "fragment_motion_verified": true,
+      "final_contact_reverification_completed": true,
+      "latest_probe": "qa/contact_after_furniture5.json",
+      "scheduled_contact_frame": 27,
+      "final_contact_sample": {
+        "frame": 27,
+        "time_s": 0.8666666666666667,
+        "ball_center_world_m": [
+          20.209579467773438,
+          4.103868007659912,
+          0.6209811568260193
+        ],
+        "ball_radius_m": 0.5200007618843513,
+        "nearest_mesh_point_world_m": [
+          20.546178817749023,
+          3.7626631259918213,
+          0.8226789236068726
+        ],
+        "nearest_mesh_distance_m": 0.5200018286705017,
+        "surface_clearance_m": 1.0667861504165543e-06,
+        "signed_solid_clearance_m": 1.0667861504165543e-06,
+        "center_inside_classification": "outside",
+        "inside_ray_parities": [],
+        "target_closed_edge_manifold": true,
+        "hidden_render": false,
+        "geometric_intersection": false
+      },
+      "enabled_target_collision_margin_m": 0.003000000026077032,
+      "contact_method": "Evaluated mesh sphere distance within enabled Bullet target collision margin before fracture; no manifold callback claimed.",
+      "fragment_motion": {
+        "sample_start_frame": 28,
+        "sample_end_frame": 73,
+        "moved_more_than_5cm": 10,
+        "maximum_displacement_m": 9.18867693388753,
+        "maximum_drop_m": 0.7256420254707336
+      }
+    },
+    {
+      "name": "CHAIR_OFFICE.003",
+      "first_contact_frame": 48,
+      "first_contact_sec": 1.5666666666666667,
+      "contact_evidence": {
+        "path": "qa/contact_after_desk001.json",
+        "contact": {
+          "frame": 48,
+          "time_s": 1.5666666666666667,
+          "ball_center_world_m": [
+            20.670072555541992,
+            4.698612213134766,
+            0.7880290746688843
+          ],
+          "ball_radius_m": 0.5200008048684054,
+          "nearest_mesh_point_world_m": [
+            20.547069549560547,
+            5.197499752044678,
+            0.7880290746688843
+          ],
+          "nearest_mesh_distance_m": 0.5138273239135742,
+          "surface_clearance_m": -0.0061734809548311675,
+          "signed_solid_clearance_m": -0.0061734809548311675,
+          "center_inside_classification": "outside",
+          "inside_ray_parities": [],
+          "target_closed_edge_manifold": true,
+          "hidden_render": false,
+          "geometric_intersection": true
+        }
+      },
+      "shards": [
+        "R6_Shard_CHAIR_OFFICE.003_000",
+        "R6_Shard_CHAIR_OFFICE.003_001",
+        "R6_Shard_CHAIR_OFFICE.003_010",
+        "R6_Shard_CHAIR_OFFICE.003_011",
+        "R6_Shard_CHAIR_OFFICE.003_100",
+        "R6_Shard_CHAIR_OFFICE.003_101",
+        "R6_Shard_CHAIR_OFFICE.003_110",
+        "R6_Shard_CHAIR_OFFICE.003_111",
+        "R6_Shard_CHAIR_OFFICE.003_200",
+        "R6_Shard_CHAIR_OFFICE.003_201",
+        "R6_Shard_CHAIR_OFFICE.003_210",
+        "R6_Shard_CHAIR_OFFICE.003_211"
+      ],
+      "original_intact_before_contact": true,
+      "bullet_release_frame": 49,
+      "visible_break_frame": 49,
+      "original_collider_preserved_until_contact": true,
+      "original_collision_mask_after_contact": 0,
+      "shard_collision_mask_before_contact": 0,
+      "visible_fracture_verified": false,
+      "fragment_motion_verified": true,
+      "final_contact_reverification_completed": true,
+      "latest_probe": "qa/contact_after_furniture5.json",
+      "scheduled_contact_frame": 48,
+      "final_contact_sample": {
+        "frame": 48,
+        "time_s": 1.5666666666666667,
+        "ball_center_world_m": [
+          20.707313537597656,
+          4.70243501663208,
+          0.8286499977111816
+        ],
+        "ball_radius_m": 0.5200007368103181,
+        "nearest_mesh_point_world_m": [
+          20.56126594543457,
+          5.201297760009766,
+          0.8286500573158264
+        ],
+        "nearest_mesh_distance_m": 0.5198017954826355,
+        "surface_clearance_m": -0.0001989413276826113,
+        "signed_solid_clearance_m": -0.0001989413276826113,
+        "center_inside_classification": "outside",
+        "inside_ray_parities": [],
+        "target_closed_edge_manifold": true,
+        "hidden_render": false,
+        "geometric_intersection": true
+      },
+      "enabled_target_collision_margin_m": 0.003000000026077032,
+      "contact_method": "Evaluated mesh sphere distance within enabled Bullet target collision margin before fracture; no manifold callback claimed.",
+      "fragment_motion": {
+        "sample_start_frame": 49,
+        "sample_end_frame": 94,
+        "moved_more_than_5cm": 12,
+        "maximum_displacement_m": 5.789599962870934,
+        "maximum_drop_m": 0.5648852288722992
+      }
+    },
+    {
+      "name": "DESK_EXEC.001",
+      "first_contact_frame": 66,
+      "first_contact_sec": 2.1666666666666665,
+      "contact_evidence": {
+        "path": "qa/contact_after_furniture3.json",
+        "contact": {
+          "frame": 68,
+          "time_s": 2.2333333333333334,
+          "ball_center_world_m": [
+            17.349328994750977,
+            2.47928524017334,
+            0.6209973692893982
+          ],
+          "ball_radius_m": 0.5200007705035499,
+          "nearest_mesh_point_world_m": [
+            17.349328994750977,
+            2.0063042640686035,
+            0.8370720744132996
+          ],
+          "nearest_mesh_distance_m": 0.5199993252754211,
+          "surface_clearance_m": -1.4452281287269386e-06,
+          "signed_solid_clearance_m": -1.4452281287269386e-06,
+          "center_inside_classification": "outside",
+          "inside_ray_parities": [],
+          "target_closed_edge_manifold": true,
+          "hidden_render": false,
+          "geometric_intersection": true
+        }
+      },
+      "shards": [
+        "R6_Shard_DESK_EXEC.001_000",
+        "R6_Shard_DESK_EXEC.001_001",
+        "R6_Shard_DESK_EXEC.001_010",
+        "R6_Shard_DESK_EXEC.001_011",
+        "R6_Shard_DESK_EXEC.001_101",
+        "R6_Shard_DESK_EXEC.001_111",
+        "R6_Shard_DESK_EXEC.001_200",
+        "R6_Shard_DESK_EXEC.001_201",
+        "R6_Shard_DESK_EXEC.001_210",
+        "R6_Shard_DESK_EXEC.001_211"
+      ],
+      "original_intact_before_contact": true,
+      "bullet_release_frame": 69,
+      "visible_break_frame": 69,
+      "original_collider_preserved_until_contact": true,
+      "original_collision_mask_after_contact": 0,
+      "shard_collision_mask_before_contact": 0,
+      "visible_fracture_verified": false,
+      "fragment_motion_verified": true,
+      "final_contact_reverification_completed": true,
+      "scheduled_contact_frame": 68,
+      "final_contact_sample": {
+        "frame": 66,
+        "time_s": 2.1666666666666665,
+        "ball_center_world_m": [
+          16.945884704589844,
+          2.4794557094573975,
+          0.6213617920875549
+        ],
+        "ball_radius_m": 0.5200007377058193,
+        "nearest_mesh_point_world_m": [
+          16.945884704589844,
+          2.0063042640686035,
+          0.8370720744132996
+        ],
+        "nearest_mesh_distance_m": 0.520003080368042,
+        "surface_clearance_m": 2.3426622226541127e-06,
+        "signed_solid_clearance_m": 2.3426622226541127e-06,
+        "center_inside_classification": "outside",
+        "inside_ray_parities": [],
+        "target_closed_edge_manifold": true,
+        "hidden_render": false,
+        "geometric_intersection": false
+      },
+      "contact_method": "Evaluated mesh sphere distance within enabled Bullet target collision margin before fracture; no manifold callback claimed.",
+      "enabled_target_collision_margin_m": 0.003000000026077032,
+      "latest_probe": "qa/contact_after_furniture5.json",
+      "fragment_motion": {
+        "sample_start_frame": 69,
+        "sample_end_frame": 114,
+        "moved_more_than_5cm": 10,
+        "maximum_displacement_m": 15.496393349407516,
+        "maximum_drop_m": 0.7144841849803925
+      }
+    },
+    {
+      "name": "CHAIR_OFFICE.004",
+      "first_contact_frame": 239,
+      "first_contact_sec": 7.933333333333334,
+      "contact_evidence": {
+        "path": "qa/contact_after_furniture4.json",
+        "contact": {
+          "frame": 241,
+          "time_s": 8.0,
+          "ball_center_world_m": [
+            19.37236785888672,
+            9.473313331604004,
+            0.6422206163406372
+          ],
+          "ball_radius_m": 0.5200007397276931,
+          "nearest_mesh_point_world_m": [
+            19.762798309326172,
+            9.81173324584961,
+            0.6422206163406372
+          ],
+          "nearest_mesh_distance_m": 0.5166856050491333,
+          "surface_clearance_m": -0.003315134678559817,
+          "signed_solid_clearance_m": -0.003315134678559817,
+          "center_inside_classification": "outside",
+          "inside_ray_parities": [],
+          "target_closed_edge_manifold": true,
+          "hidden_render": false,
+          "geometric_intersection": true
+        }
+      },
+      "shards": [
+        "R6_Shard_CHAIR_OFFICE.004_000",
+        "R6_Shard_CHAIR_OFFICE.004_001",
+        "R6_Shard_CHAIR_OFFICE.004_010",
+        "R6_Shard_CHAIR_OFFICE.004_011",
+        "R6_Shard_CHAIR_OFFICE.004_100",
+        "R6_Shard_CHAIR_OFFICE.004_101",
+        "R6_Shard_CHAIR_OFFICE.004_110",
+        "R6_Shard_CHAIR_OFFICE.004_111",
+        "R6_Shard_CHAIR_OFFICE.004_200",
+        "R6_Shard_CHAIR_OFFICE.004_201",
+        "R6_Shard_CHAIR_OFFICE.004_210",
+        "R6_Shard_CHAIR_OFFICE.004_211"
+      ],
+      "original_intact_before_contact": true,
+      "bullet_release_frame": 242,
+      "visible_break_frame": 242,
+      "original_collider_preserved_until_contact": true,
+      "original_collision_mask_after_contact": 0,
+      "shard_collision_mask_before_contact": 0,
+      "visible_fracture_verified": false,
+      "fragment_motion_verified": true,
+      "final_contact_reverification_completed": true,
+      "scheduled_contact_frame": 241,
+      "final_contact_sample": {
+        "frame": 239,
+        "time_s": 7.933333333333334,
+        "ball_center_world_m": [
+          19.49966049194336,
+          9.359816551208496,
+          0.6239109039306641
+        ],
+        "ball_radius_m": 0.5200007860628821,
+        "nearest_mesh_point_world_m": [
+          19.77323341369629,
+          9.801298141479492,
+          0.6239109039306641
+        ],
+        "nearest_mesh_distance_m": 0.519372820854187,
+        "surface_clearance_m": -0.0006279652086951248,
+        "signed_solid_clearance_m": -0.0006279652086951248,
+        "center_inside_classification": "outside",
+        "inside_ray_parities": [],
+        "target_closed_edge_manifold": true,
+        "hidden_render": false,
+        "geometric_intersection": true
+      },
+      "contact_method": "Evaluated mesh sphere distance within enabled Bullet target collision margin before fracture; no manifold callback claimed.",
+      "enabled_target_collision_margin_m": 0.003000000026077032,
+      "latest_probe": "qa/contact_after_furniture5.json",
+      "fragment_motion": {
+        "sample_start_frame": 242,
+        "sample_end_frame": 270,
+        "moved_more_than_5cm": 12,
+        "maximum_displacement_m": 31.792573275123573,
+        "maximum_drop_m": 0.17273716628551483
+      }
+    }
+  ],
+  "visual_verification_completed": false,
+  "retracted_candidates": [
+    {
+      "name": "DESK_WORK.002",
+      "first_contact_frame": 23,
+      "first_contact_sec": 0.7333333333333333,
+      "contact_evidence": {
+        "path": "qa/contact_before_first_fracture.json",
+        "surface_clearance_m": 1.522131281128658e-06,
+        "numeric_contact_tolerance_m": 1e-05
+      },
+      "shards": [
+        "R6_Shard_DESK_WORK.002_000",
+        "R6_Shard_DESK_WORK.002_001",
+        "R6_Shard_DESK_WORK.002_010",
+        "R6_Shard_DESK_WORK.002_011",
+        "R6_Shard_DESK_WORK.002_101",
+        "R6_Shard_DESK_WORK.002_111",
+        "R6_Shard_DESK_WORK.002_200",
+        "R6_Shard_DESK_WORK.002_201",
+        "R6_Shard_DESK_WORK.002_210",
+        "R6_Shard_DESK_WORK.002_211"
+      ],
+      "original_intact_before_contact": true,
+      "bullet_release_frame": 24,
+      "visible_fracture_verified": false,
+      "fragment_motion_verified": false,
+      "final_contact_reverification_completed": false,
+      "retraction_reason": "Recomputed pre-fracture trajectory did not contact this table before scheduled break; no final acceptance."
+    }
+  ],
+  "overall_stage_result": "FAIL",
+  "evidence_scope": "Five contact-triggered furniture candidates have measured pre-fracture contact and Bullet shard motion; full visual and landing acceptance is incomplete.",
+  "all_fragments_landed_verified": false
+}

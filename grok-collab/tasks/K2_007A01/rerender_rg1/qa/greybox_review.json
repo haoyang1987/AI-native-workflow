@@ -1,0 +1,228 @@
+{
+  "session": "01a1cee6-5aa6-7d22-9cfb-79363352b744",
+  "stage": "RG1",
+  "hard_checks_passed": true,
+  "visual_review_completed": true,
+  "review_scope": "主任务查看四个分镜预览、小屏图、同期并排抽样和G5首尾截图；协作审阅逐张检查四个最终并排图、五张俯视图和关键帧联系表。完整可见实时回放通过独立ffplay脚本真实执行，非把静帧或解码当成回放。",
+  "silent": {
+    "audio_streams": 0,
+    "live_playback": {
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg1\\qa\\g5_playback.json",
+      "sha256": "9442e3014b8008182a894160e861bd91bb899e2016a8b9e4c25bde2cb6b90a4c"
+    },
+    "performed": true,
+    "wall_clock_sec": 16.162808,
+    "muted": true,
+    "speed": 1.0,
+    "skipping": false,
+    "dropped_frames_reported": 0
+  },
+  "small_screen": {
+    "image": {
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg1\\qa\\small_screen.png",
+      "sha256": "8697b43e0c1823e997441395cec1ba2a31cbc8008892b9e8f367a76548af28d3"
+    },
+    "cell_resolution": [
+      360,
+      450
+    ],
+    "reviewed": true,
+    "findings": [
+      "道路方向、两侧护栏、小队人数和密集尸潮前沿可辨。",
+      "远处实例成为密集细点，不能据此逐个辨认或宣称屏内数量。",
+      "门、武器文字偏淡，只按L2占位锚点使用。"
+    ]
+  },
+  "keyframe_contact_sheet": {
+    "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg1\\qa\\contact_sheet.png",
+    "sha256": "508f80f0c2006967d4f0d3f0a802602e8db879e923cff5e408fd6123196c97d7"
+  },
+  "keyframe_contact_table": [
+    {
+      "frame": 1,
+      "time_s": 0.0,
+      "evaluated_squad_count": 1,
+      "image": {
+        "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg1\\out\\frames\\0001.png",
+        "sha256": "12c3b58216afe550125dfe13d833922d7cff3d1c50d7f0d40c36490ba0fe447c"
+      },
+      "visual_note": "小队和道路方向可辨；保持真实实渲画面。"
+    },
+    {
+      "frame": 20,
+      "time_s": 0.6333333333333333,
+      "evaluated_squad_count": 1,
+      "image": {
+        "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg1\\out\\frames\\0020.png",
+        "sha256": "1f50e31319e8c2c30e5a008e3b00e7b8b27d386caa3b51a0ea61d0ec5f13bfa5"
+      },
+      "visual_note": "门板占位锚点短暂遮住部分队员，人数以求值对象核验并结合相邻帧判断。"
+    },
+    {
+      "frame": 21,
+      "time_s": 0.6666666666666666,
+      "evaluated_squad_count": 2,
+      "image": {
+        "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg1\\out\\frames\\0021.png",
+        "sha256": "47b689e53f50778059b32079969bf3bbaf098787cc728a8515c4bb88017c1f10"
+      },
+      "visual_note": "小队和道路方向可辨；保持真实实渲画面。"
+    },
+    {
+      "frame": 61,
+      "time_s": 2.0,
+      "evaluated_squad_count": 2,
+      "image": {
+        "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg1\\out\\frames\\0061.png",
+        "sha256": "d160deae93ae43f14b3d7a2dfd05997b7697e28f311541cbbfe24736bd624368"
+      },
+      "visual_note": "小队和道路方向可辨；保持真实实渲画面。"
+    },
+    {
+      "frame": 121,
+      "time_s": 4.0,
+      "evaluated_squad_count": 2,
+      "image": {
+        "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg1\\out\\frames\\0121.png",
+        "sha256": "4148325727540484c252cbc8682fafe9d4c2b8e57afc6e3736d4478a5493d272"
+      },
+      "visual_note": "小队和道路方向可辨；保持真实实渲画面。"
+    },
+    {
+      "frame": 181,
+      "time_s": 6.0,
+      "evaluated_squad_count": 2,
+      "image": {
+        "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg1\\out\\frames\\0181.png",
+        "sha256": "41c769d84429bc712c94b3368223b0603682c59071fdee776827dcf223daa4aa"
+      },
+      "visual_note": "小队和道路方向可辨；保持真实实渲画面。"
+    },
+    {
+      "frame": 241,
+      "time_s": 8.0,
+      "evaluated_squad_count": 2,
+      "image": {
+        "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg1\\out\\frames\\0241.png",
+        "sha256": "ced3f360390ed6fd414502293fbbd698de27cf3811a6ffa359b0749ac91fc848"
+      },
+      "visual_note": "小队和道路方向可辨；保持真实实渲画面。"
+    },
+    {
+      "frame": 301,
+      "time_s": 10.0,
+      "evaluated_squad_count": 2,
+      "image": {
+        "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg1\\out\\frames\\0301.png",
+        "sha256": "0236a509ae0341d75abfaf9b936c4fee566276ad00729cbf2597905449ab8f1e"
+      },
+      "visual_note": "小队和道路方向可辨；保持真实实渲画面。"
+    },
+    {
+      "frame": 361,
+      "time_s": 12.0,
+      "evaluated_squad_count": 2,
+      "image": {
+        "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg1\\out\\frames\\0361.png",
+        "sha256": "ea633f38cb5f0019e254166b04f75e99244a909681b05c4989ecfc08a35e8e6c"
+      },
+      "visual_note": "小队和道路方向可辨；保持真实实渲画面。"
+    },
+    {
+      "frame": 410,
+      "time_s": 13.633333333333333,
+      "evaluated_squad_count": 2,
+      "image": {
+        "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg1\\out\\frames\\0410.png",
+        "sha256": "3a31fb5334d5ee740dccac0e8a5bc1907febf4ea20716cae2dd840889e2fb86b"
+      },
+      "visual_note": "门板占位锚点短暂遮住部分队员，人数以求值对象核验并结合相邻帧判断。"
+    },
+    {
+      "frame": 411,
+      "time_s": 13.666666666666666,
+      "evaluated_squad_count": 4,
+      "image": {
+        "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg1\\out\\frames\\0411.png",
+        "sha256": "19ba50bb29da2c5b10927a87ada8f79ec31eb8056d953fed3254daac6bc34a59"
+      },
+      "visual_note": "小队和道路方向可辨；保持真实实渲画面。"
+    },
+    {
+      "frame": 480,
+      "time_s": 15.966666666666667,
+      "evaluated_squad_count": 4,
+      "image": {
+        "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg1\\out\\frames\\0480.png",
+        "sha256": "fb3b1d6d189c6f6e02c73c9327c4da61653d7ff4654b5b660df0d0c5c09f4212"
+      },
+      "visual_note": "小队和道路方向可辨；保持真实实渲画面。"
+    }
+  ],
+  "camera_vs_l3": {
+    "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg1\\qa\\camera_vs_l3.json",
+    "sha256": "40add21a70ef97b5de78242c185acd5a72aba52ae8ef7d7824bc0ca1588f5981"
+  },
+  "squad_vs_l3": {
+    "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg1\\qa\\squad_vs_l3.json",
+    "sha256": "6c61fe38fd90ffedb559cb9a218dfcde477615822b958f0ed0f7c36596f2999f"
+  },
+  "material_checks": {
+    "image_texture_nodes": 0,
+    "image_texture_details": [],
+    "non_grayscale_materials": 0,
+    "non_grayscale_details": [],
+    "materials_inspected": 15,
+    "engine": "BLENDER_EEVEE"
+  },
+  "horde": {
+    "movement_evidence": {
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg1\\qa\\horde_motion_samples.json",
+      "sha256": "a340ab7391e9cfd4508d291e06039e2e428ec6960659064fc7247fd0f7d679b4"
+    },
+    "findings": [
+      "全宽尸潮持续抵近小队，前沿有凹凸和零散前出个体。",
+      "远处未再读出规则行列；独立位置、朝向及步幅相位使分布错开。",
+      "C18没有可复用走路动作；实际使用位移与轻微起伏，近端缩小回收并从远端重新进入。"
+    ],
+    "total_instances": 4441,
+    "minimum_horizontal_span_ratio": 0.9850013574172699,
+    "horizontal_span_definition": "实例最外侧横向跨度除以道路宽度，不等同于道路不透明像素占比。",
+    "closest_squad_capsule_gap_m_range": [
+      0.6444704750057645,
+      1.8184223080690087
+    ]
+  },
+  "facts": [
+    "最终影片是720×900、30fps、480帧、16.000秒的无音轨H.264。",
+    "逐帧碰撞命中和尸潮实体命中均为0；最低净空数是保守证明下界。",
+    "路外高块状街区轮廓已去除，左侧仍有少量低矮路缘线条。",
+    "第20和410帧的非实体门板锚点短暂遮挡部分队员。"
+  ],
+  "hypotheses": [
+    "尸潮200–380是参考数量假设，不代表本轮4,441个实例的屏内可见数。",
+    "31.8mm、45度、离道路8.8m是可行单目反推解，不宣称原片真实相机内参。"
+  ],
+  "unverified": [
+    "Jarvis及后续人工QC尚未进行。",
+    "S03略远、S06略近是L3留存软注；S06不在本轮，未重新验证。"
+  ],
+  "shot_comparisons": [
+    {
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg1\\out\\compare\\K2_007A01_rg1_S01_sidebyside.png",
+      "sha256": "4b02f17451ce3cd4eab3ad291b4704660452b23d59816228fd299e5071aca985"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg1\\out\\compare\\K2_007A01_rg1_S02_sidebyside.png",
+      "sha256": "335696e00ddef7b937b6330630f6793dd92db4c953f7633ac4f62477d13ebc5f"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg1\\out\\compare\\K2_007A01_rg1_S03_sidebyside.png",
+      "sha256": "c787dfc2cecbc8ed4751143d17b10bf0fdd7b020c1ea7612e789b96cc773020f"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg1\\out\\compare\\K2_007A01_rg1_S04_sidebyside.png",
+      "sha256": "b3eb80f6474b2706f323a9f0de109b6593419d095790c0b9cc1e967bb0cc02ce"
+    }
+  ]
+}

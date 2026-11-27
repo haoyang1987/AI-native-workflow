@@ -1,0 +1,160 @@
+{
+  "session": "01a1e415-9c29-73c0-868e-607b72f2ad3e",
+  "stage": "G1_FLAIL_r8",
+  "scope": "4.1",
+  "result": "CONTACT_THEN_RELEASE_VERIFIED",
+  "contact_frame": 105,
+  "contact_seconds": 3.466666666666667,
+  "surface_clearance_m": -0.00051116943359375,
+  "surface_clearance_definition": "signed distance of actual evaluated ball support vertex to the nearest visible wall face; projection lies on that face; negative is penetration",
+  "trigger_frame": 106,
+  "trigger_seconds": 3.5,
+  "contact_then_break_verified": true,
+  "wall_break_visual_verification_completed": false,
+  "verification_boundary": "Geometry intersection, visibility switch and Bullet kinematic release verified across 270 rebaked frames. Full-film visual quality is not certified.",
+  "contact_evidence": {
+    "frame": 105,
+    "seconds": 3.466666666666667,
+    "wall": "WALL_BREACH_3M_INST_000",
+    "wall_visible": true,
+    "ball_center": [
+      17.659595489501953,
+      6.482999801635742,
+      0.8560261130332947
+    ],
+    "sphere_radius_local": 0.5199999881707703,
+    "sphere_envelope_clearance_m": -0.0029997898065124984,
+    "nearest_wall_point": [
+      17.659595489501953,
+      7.0,
+      0.8560260534286499
+    ],
+    "wall_normal": [
+      -0.0,
+      -1.0,
+      -0.0
+    ],
+    "ball_triangle_wall_triangle_overlap_count": 4,
+    "overlap_face_pairs": [
+      [
+        228,
+        2
+      ],
+      [
+        231,
+        2
+      ],
+      [
+        220,
+        2
+      ],
+      [
+        223,
+        2
+      ]
+    ],
+    "ball_support_vertex_index": 211,
+    "ball_support_vertex": [
+      17.640853881835938,
+      7.000511169433594,
+      0.8087961077690125
+    ],
+    "signed_supporting_plane_clearance_m": -0.00051116943359375,
+    "support_projection_distance_to_wall_mesh_m": 5.960464477539063e-08,
+    "proxy_sphere_clearance_m": 0.0030002521551574235,
+    "proxy": "GP_Shard_WALL_BREACH_3M_INST_000_01_08",
+    "nearest_proxy_point": [
+      17.659595489501953,
+      7.00600004196167,
+      0.8560261130332947
+    ],
+    "shards_released": 0,
+    "shards_visible": 0
+  },
+  "previous_frame": {
+    "frame": 104,
+    "seconds": 3.433333333333333,
+    "wall": "WALL_BREACH_3M_INST_000",
+    "wall_visible": true,
+    "ball_center": [
+      17.797157287597656,
+      6.482999801635742,
+      0.8082117438316345
+    ],
+    "sphere_radius_local": 0.5199999881707703,
+    "sphere_envelope_clearance_m": -0.0029997898065124984,
+    "nearest_wall_point": [
+      17.797157287597656,
+      7.0,
+      0.8082118034362793
+    ],
+    "wall_normal": [
+      -0.0,
+      -1.0,
+      -0.0
+    ],
+    "ball_triangle_wall_triangle_overlap_count": 0,
+    "overlap_face_pairs": [],
+    "ball_support_vertex_index": 226,
+    "ball_support_vertex": [
+      17.85228157043457,
+      6.999137878417969,
+      0.7771846055984497
+    ],
+    "signed_supporting_plane_clearance_m": 0.00086212158203125,
+    "support_projection_distance_to_wall_mesh_m": 0.0,
+    "proxy_sphere_clearance_m": 0.0030002521551574235,
+    "proxy": "GP_Shard_WALL_BREACH_3M_INST_000_01_09",
+    "nearest_proxy_point": [
+      17.797157287597656,
+      7.00600004196167,
+      0.8082117438316345
+    ],
+    "shards_released": 0,
+    "shards_visible": 0
+  },
+  "clearance_source_conclusion": {
+    "confirmed": "BRIEF F115 3 mm value is reproduced against hidden inset shard geometry, not the visible intact wall. The visible wall front is Y=7.0; shard front is Y=7.00600004196167. The visible ball mesh intersects the wall while the sphere envelope remains about 3 mm from the hidden shard.",
+    "visible_surface_y_m": 7.0,
+    "proxy_surface_y_m": 7.00600004196167,
+    "proxy_inset_m": 0.006000041961669922,
+    "f115_proxy_sphere_gap_m": 0.0029997753179992204,
+    "f115_proxy_gap_using_legacy_nominal_radius_0_52_m": 0.0029997634887695135,
+    "f115_visible_mesh_signed_plane_clearance_m": -0.0022521018981933594,
+    "f115_actual_triangle_overlap_count": 4,
+    "measured_proxy": "GP_Shard_WALL_BREACH_3M_INST_000_02_04",
+    "margin_observation": {
+      "ball_use_margin": true,
+      "ball_margin_m": 0.003000000026077032,
+      "sampled_wall_shard_use_margin": true,
+      "sampled_wall_shard_margin_m": 0.003000000026077032
+    },
+    "not_proven": "Matching margin and proxy gap do not identify Bullet internal contact manifold causality. No margin intervention was performed. The prior session detector source was not read.",
+    "corrected_detection": "Use evaluated ball mesh against visible intact wall mesh at epsilon=0; do not accept positive proxy clearance as visual contact, and do not use sphere-envelope overlap alone (F104 is a counterexample)."
+  },
+  "trigger": {
+    "source": "evaluated_ball_mesh_against_visible_authorized_wall_mesh",
+    "rule": "first verified visible wall mesh intersection + 1 frame",
+    "fixed_time_fallback": false,
+    "old_unconditional_F106_restored": false,
+    "assembly": [
+      "WALL_BREACH_3M_INST_000",
+      "BREACH_FRAME_INST_000",
+      "WALL_BREACH_DEBRIS_INST_000"
+    ],
+    "note": "Derived release numerically equals F106 because actual mesh hit is F105. This equality is an observed outcome, not a scheduled contact assumption."
+  },
+  "frozen_physical_values_changed": false,
+  "sphere_size_changed": false,
+  "wall_position_changed": false,
+  "hero_route_changed": false,
+  "chain_length_changed": false,
+  "evidence": [
+    "qa/wall_geometry_before.json",
+    "qa/wall_geometry_before.csv",
+    "qa/wall_geometry_after_bake.json",
+    "qa/wall_contact_release_plan.json",
+    "qa/wall_change_scope.json",
+    "qa/wall_rebake_run.json"
+  ]
+}

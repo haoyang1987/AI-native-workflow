@@ -1,0 +1,18 @@
+{
+  "executable": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "flags": [
+    "--single-process",
+    "--no-zygote",
+    "--in-process-gpu",
+    "--enable-unsafe-swiftshader",
+    "--use-gl=angle",
+    "--use-angle=swiftshader",
+    "--disable-gpu",
+    "--disable-gpu-compositing",
+    "--disable-gpu-rasterization",
+    "--enable-webgl",
+    "--ignore-gpu-blocklist"
+  ],
+  "time": "2026-11-25T04:41:10.514Z",
+  "error": "ingle-process --no-zygote --in-process-gpu --enable-unsafe-swiftshader --use-gl=angle --use-angle=swiftshader --disable-gpu --disable-gpu-compositing --disable-gpu-rasterization --enable-webgl --ignore-gpu-blocklist --user-data-dir=/var/folders/54/00fvy4813qg8fkxxl9l5zfv40000gn/T/playwright_chromiumdev_profile-IGenHQ --remote-debugging-pipe --no-startup-window\n<launched> pid=69410\nCall log:\n  - <launching> /Applications/Google Chrome.app/Contents/MacOS/Google Chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-extensions --disable-features=AcceptCHFrame,AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,Translate,AutoDeElevate,RenderDocument --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --enable-automation --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --single-process --no-zygote --in-process-gpu --enable-unsafe-swiftshader --use-gl=angle --use-angle=swiftshader --disable-gpu --disable-gpu-compositing --disable-gpu-rasterization --enable-webgl --ignore-gpu-blocklist --user-data-dir=/var/folders/54/00fvy4813qg8fkxxl9l5zfv40000gn/T/playwright_chromiumdev_profile-IGenHQ --remote-debugging-pipe --no-startup-window\n  - <launched> pid=69410\n  - [pid=69410] <gracefully close start>\n  - [pid=69410] <kill>\n  - [pid=69410] <will force kill>\n  - [pid=69410] exception while trying to kill process: Error: kill EPERM\n  - [pid=69410] <process did exit: exitCode=null, signal=SIGABRT>\n  - [pid=69410] starting temporary directories cleanup\n  - [pid=69410] finished temporary directories cleanup\n  - [pid=69410] <gracefully close end>\n"
+}

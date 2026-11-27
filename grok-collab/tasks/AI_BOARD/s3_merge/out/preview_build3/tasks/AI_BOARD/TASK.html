@@ -1,0 +1,187 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='32' height='32' rx='8' fill='%2311181e'/%3E%3Cpath d='M8 21h16M8 16h11M8 11h7' stroke='%23d6a24a' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E"><title>AI_BOARD · 任务卡</title><style>
+:root{color-scheme:dark;--bg:#0f151a;--bg-deep:#0b1014;--panel:#172127;--panel-raised:#1d2a30;--panel-soft:#141e23;--line:#34454b;--line-soft:rgba(132,157,160,.18);--text:#f0f4f1;--muted:#c0ccca;--dim:#94a6a6;--faint:#6c7d80;--signal:#56d3c1;--signal-soft:rgba(86,211,193,.14);--amber:#d6a24a;--amber-soft:rgba(214,162,74,.15);--alert:#ff7b72;--done:#8ed39e;--pause:#9aa6ad;--other:#8fb3e0;--bar:56px;font-family:"Microsoft YaHei","微软雅黑","PingFang SC",sans-serif}
+*{box-sizing:border-box}
+html{background:var(--bg-deep);scroll-padding-top:calc(var(--bar) + 16px)}
+body{margin:0;min-width:0;background:radial-gradient(circle at 14% -4%,rgba(86,211,193,.08),transparent 30rem),linear-gradient(180deg,#10171c 0%,#0e1519 60%,#0a1014 100%);color:var(--text);font-size:15px;line-height:1.75;-webkit-text-size-adjust:100%}
+a{color:var(--signal);text-decoration:none;border-bottom:1px solid rgba(86,211,193,.35)}
+a:hover{color:var(--text);border-color:var(--signal)}
+:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+.bar{position:sticky;top:0;z-index:20;background:rgba(11,16,20,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1240px;margin:0 auto;padding:9px 24px;display:flex;align-items:center;gap:10px 14px;min-height:var(--bar);flex-wrap:wrap}
+.back{flex:none;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border:1px solid var(--line);border-radius:8px;color:var(--muted);font-size:13px;background:rgba(23,33,39,.8)}
+.back:hover{border-color:var(--signal);color:var(--text)}
+.bar-id{font-weight:750;font-size:15px;letter-spacing:.01em;overflow-wrap:anywhere}
+.pill{flex:none;display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:650;border:1px solid currentColor;line-height:1.6}
+.pill:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.c-run{color:var(--signal)}.c-wait{color:var(--amber)}.c-alert{color:var(--alert)}.c-done{color:var(--done)}.c-pause{color:var(--pause)}.c-other{color:var(--other)}
+.bar-meta{flex:1 1 320px;min-width:0;display:flex;gap:4px 16px;flex-wrap:wrap;color:var(--dim);font-size:12.5px;line-height:1.5}
+.bar-meta span{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-meta b{color:var(--faint);font-weight:600;margin-right:5px}
+.bar-meta .nx{flex:1 1 280px;color:var(--muted)}
+.wrap{max-width:1240px;margin:0 auto;padding:24px 24px 64px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px;align-items:start}
+.toc{position:sticky;top:calc(var(--bar) + 16px);max-height:calc(100vh - var(--bar) - 32px);overflow:auto;padding:14px 10px 14px 12px;border:1px solid var(--line);border-radius:14px;background:rgba(20,30,35,.86);font-size:13px;line-height:1.45;scrollbar-width:thin}
+.toc summary{list-style:none;cursor:default;color:var(--signal);font-size:11px;font-weight:700;letter-spacing:.14em;margin-bottom:8px}
+.toc summary::-webkit-details-marker{display:none}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc li a{display:block;padding:5px 8px;border:0;border-left:2px solid transparent;border-radius:0 6px 6px 0;color:var(--muted);overflow-wrap:anywhere}
+.toc li a:hover{background:var(--signal-soft);color:var(--text)}
+.toc li a.on{border-left-color:var(--signal);background:var(--signal-soft);color:var(--text)}
+.toc .t{display:block;color:var(--faint);font-size:11px;font-variant-numeric:tabular-nums}
+.main{min-width:0}
+.head{padding:4px 0 18px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.kicker{color:var(--signal);font-size:11px;font-weight:700;letter-spacing:.15em}
+.head h1{margin:6px 0 6px;font-size:clamp(22px,3vw,32px);line-height:1.25;letter-spacing:-.02em;overflow-wrap:anywhere}
+.src{color:var(--faint);font-size:12px;overflow-wrap:anywhere}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 4px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button,.jump{font:inherit;font-size:13px;color:var(--muted);background:rgba(20,30,35,.8);border:0;padding:7px 13px;cursor:pointer;min-height:36px}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--signal-soft);color:var(--signal);font-weight:650}
+.jump{border:1px solid var(--line);border-radius:9px}
+.jump:hover,.seg button:hover{color:var(--text)}
+.count{color:var(--faint);font-size:12px}
+.pre{margin-top:14px;padding:4px 20px;border:1px solid var(--line);border-radius:14px;background:rgba(23,33,39,.72)}
+.sec{max-width:820px;padding:4px 0 10px;border-bottom:1px solid var(--line-soft)}
+.pre,.sec{max-width:820px}
+.sec h2{position:relative;margin:26px 0 10px;font-size:19px;line-height:1.4;letter-spacing:-.01em;color:var(--text);overflow-wrap:anywhere}
+.sec.dated h2{padding-left:14px}
+.sec.dated h2:before{content:"";position:absolute;left:0;top:.35em;bottom:.35em;width:3px;border-radius:2px;background:var(--signal)}
+.sec.latest h2:after{content:"最新";margin-left:10px;padding:1px 8px;border-radius:999px;background:var(--amber-soft);color:var(--amber);font-size:11px;font-weight:700;vertical-align:3px}
+.body h3{margin:20px 0 8px;font-size:16px;color:var(--text)}
+.body h4,.body h5,.body h6{margin:16px 0 6px;font-size:14.5px;color:var(--muted)}
+.body p{margin:8px 0}
+.body ul,.body ol{margin:6px 0 10px;padding-left:1.4em}
+.body li{margin:3px 0}
+.body li::marker{color:var(--faint)}
+.body li>ul,.body li>ol{margin:2px 0 4px}
+.body strong{color:var(--text)}
+.body del{color:var(--faint)}
+.body p,.body li,.body td{overflow-wrap:anywhere}
+.body code{font-family:ui-monospace,"Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;font-size:.86em;padding:1px 6px;border-radius:5px;background:rgba(86,211,193,.08);border:1px solid var(--line-soft);color:#cfe9e4;overflow-wrap:anywhere}
+.body pre{margin:10px 0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#0b1115;overflow:auto;line-height:1.55;font-size:13px}
+.body pre code{padding:0;border:0;background:none;font-size:inherit;white-space:pre;overflow-wrap:normal}
+.body blockquote{margin:10px 0;padding:6px 14px;border-left:3px solid var(--amber);background:var(--amber-soft);border-radius:0 8px 8px 0;color:var(--muted)}
+.body blockquote p{margin:4px 0}
+.body hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+.tbl{margin:10px 0;overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.body table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.55}
+.body th{background:var(--panel-raised);color:var(--text);text-align:left;font-weight:650;white-space:nowrap}
+.body th,.body td{padding:7px 10px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+.body tr:last-child td{border-bottom:0}
+.body tbody tr:nth-child(even){background:rgba(255,255,255,.02)}
+.body img{max-width:100%;height:auto;border-radius:8px}
+.foot{max-width:820px;margin-top:28px;color:var(--faint);font-size:12px}
+@media(max-width:900px){
+ .wrap{grid-template-columns:1fr;gap:12px;padding:14px 14px 48px}
+ .toc{position:static;max-height:none;padding:0;background:rgba(20,30,35,.86)}
+ .toc summary{cursor:pointer;margin:0;padding:12px 14px;display:flex;justify-content:space-between}
+ .toc summary:after{content:"展开 ▾";color:var(--dim);letter-spacing:0;font-weight:500}
+ .toc[open] summary:after{content:"收起 ▴"}
+ .toc ol{max-height:52vh;overflow:auto;padding:0 8px 10px}
+ .bar-in{padding:8px 14px;gap:6px 10px}
+ .bar-meta{flex-basis:100%;font-size:12px}
+ .bar-meta .own,.bar-meta .ver{display:none}
+ .pre{padding:2px 14px}
+}
+@media(max-width:560px){body{font-size:14.5px;line-height:1.7}.sec h2{font-size:17px;margin-top:22px}.head h1{font-size:21px}.back{padding:5px 9px}.bar-meta .nx{white-space:nowrap}}
+@media print{.bar,.toc,.tools{display:none}.wrap{display:block}}
+</style></head><body><header class="bar"><div class="bar-in"><a class="back" href="../../#progress">← 返回工作台</a><span class="bar-id">AI_BOARD</span><span class="pill c-wait">等你拍板</span><div class="bar-meta"><span class="ver" title="S2 已上线 board.haoyang-lab.org（11-05 10:18 部署；refresh.sh 每 10 分钟有变才部署）；S3 Codex 在跑（家里 PC ai_board_s3，session 01a1a9d7…，11:54 起）"><b>版本</b>S2 已上线 board.haoyang-lab.org（11-05 10:18 部署；refresh.sh 每 10 分钟有变才部署）；S3 Codex 在跑（家里 PC ai_board_s3，session 01a1a9d7…，11:54 起）</span><span class="own" title="Web前端开发（派活/验收）；执行：家里 PC Codex（S2/S3 均 gpt-6-astra max / default）；数据层与部署：Jarvis（box）"><b>负责</b>Web前端开发 +2</span><span class="nx" title="当前（11-05 刷新）：等 S3 Codex 交 EXIT → Jarvis 核 → 浩洋看过后走 refresh.sh 上线（以下 1–3 为旧下一步，S1r2/S2 已过）"><b>下一步</b>当前（11-05 刷新）：等 S3 Codex 交 EXIT → Jarvis 核 → 浩洋看过后走 refresh.sh 上线（以下 1–3 为旧下一步，S1r2/S2 已过）</span></div></div></header><div class="wrap"><details class="toc" id="toc" open><summary>目录 · 22 段</summary><ol id="tocl"></ol></details><main class="main"><div class="head"><div class="kicker">TASK CARD · 只读副本</div><h1>AI_BOARD · AI 工作流任务看板（可交互可视化版）</h1><div class="src">源 /workspace/tasks/AI_BOARD/TASK.md</div><div class="tools"><div class="seg" role="group" aria-label="阅读顺序"><button type="button" data-mode="orig" aria-pressed="true">原序</button><button type="button" data-mode="new" aria-pressed="false">最新在前</button></div><button type="button" class="jump" id="jump">跳到最新段 ↓</button><span class="count">22 段 · 带日期 17 段</span></div></div><div class="pre body"><blockquote>
+<p>本卡是该任务唯一准的版本。查不到写"待补"，不编；区分 事实 / 假设 / 待验证。
+- 编号：AI_BOARD　项目：AI应用　类型：工具（看板前端）
+- 创建：2026-11-04 11:43 Asia/Shanghai by Jarvis
+- 当前版本：S2 已上线 board.haoyang-lab.org（11-05 10:18 部署；refresh.sh 每 10 分钟有变才部署）；S3 Codex 在跑（家里 PC ai_board_s3，session 01a1a9d7…，11:54 起）
+- 状态：进行中——S3（分段显示当前步+停留时长+读 RUNNING*.lock）Codex 在跑，心跳 12:03（RUNNING_AI_BOARD_S3.lock）；S2 线上照用；S3 交 EXIT 后 Jarvis 核、浩洋看过再上线
+- 状态行（2026-11-04 23:30 Web前端开发；旧，已被 S2 PASS/上线取代）：<strong>S2 HEADER 已出，等 EXIT</strong>｜家里 PC，会话 01a1a72b-d5a8-7a72-b49e-0600b46611f5，gpt-6-astra/max/default，BRIEF sha256 bbf6318a…（新口径：样式按三问重设计 + 三个设计 Skill 硬门）；看守见 out_S2/WATCH_HINTS_S2.md；S1r3 实为 PASS（23:02），见 out_S1r3/STATUS_S1r3.md
+- 负责人：Web前端开发（派活/验收）；执行：家里 PC Codex（S2/S3 均 gpt-6-astra max / default）；数据层与部署：Jarvis（box）</p>
+</blockquote></div><div id="secs"><section class="sec dated" id="s1" data-i="0" data-key="202611041445" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-04 14:45&lt;/span&gt;工作台定位（2026-11-04 14:45 Jarvis 落笔，浩洋要求「说清楚」）"><h2>工作台定位（2026-11-04 14:45 Jarvis 落笔，浩洋要求「说清楚」）</h2><div class="body"><ul>
+<li>浩洋一个人的「多 Agent + Codex 协作指挥台」：把群聊/任务卡/锁里的状态收成一张图。</li>
+<li>三问优先：①现在谁在跑 ②等我拍板什么 ③哪里异常。不是 Jira 换皮，不是全员填报台。</li>
+<li>流水线：信息→选题→方案→布局图→Codex制作→门禁→创意审→浩洋实拖→已交付。</li>
+</ul></div></section><section class="sec" id="s2" data-i="1" data-key="" data-toc="浩洋原话"><h2>浩洋原话</h2><div class="body"><ul>
+<li>2026-11-04 11:41「看版我看到了，全是字啊。。。给我做一个可交互的可视化看版吧，用codex来做」</li>
+<li>2026-11-04 11:42「炫酷直观一点的，设计一下UIUE」</li>
+<li>2026-11-04 14:44「利用这些skill让codex重新设计一下，说清楚我们这个工作台的定位」（附图：Codex Skills 常用清单，含 ui-ux-pro-max / redesign-existing-projects / canvas-design 等）</li>
+</ul></div></section><section class="sec" id="s3" data-i="2" data-key="" data-toc="定案（Jarvis）"><h2>定案（Jarvis）</h2><div class="body"><ul>
+<li>S1（旧）：两版 PNG 已出（A 青蓝圆环卡片 / B 暗金六边形列表），流断缺 STATUS→EXIT FAIL 留档；PNG 作 redesign 输入。</li>
+<li>S1r2：必用 <code>$ui-ux-pro-max</code> + <code>$redesign-existing-projects</code> + <code>$canvas-design</code>；画面上要体现定位三问；档位 astra ultra；禁 priority。</li>
+<li>数据只读 <code>data.json</code>；前端不解析 TASK.md。box <code>gen_board.py</code> + refresh.sh 每 10 分钟有变才部署。</li>
+<li>文字版 index.html 保留到可视化版交付为止。</li>
+</ul></div></section><section class="sec" id="s4" data-i="3" data-key="" data-toc="阶段"><h2>阶段</h2><div class="body"><ul>
+<li>S1：已跑完留档 FAIL（产物可用）。</li>
+<li><strong>S1r2（当前）</strong>：按定位 + Skills 重出 2 版风格 PNG → 浩洋选 → 停。</li>
+<li>S2：选定后做可交互成品，Jarvis 部署。</li>
+</ul></div></section><section class="sec" id="s5" data-i="4" data-key="" data-toc="文件"><h2>文件</h2><div class="body"><ul>
+<li>BRIEF：<code>BRIEF_AI_BOARD_S1r2.md</code>（当前）｜旧 <code>BRIEF_AI_BOARD_v1.md</code> 仅作 S2 参考</li>
+<li>schema：<code>DATA_SCHEMA.md</code>；样例：<code>sample_data.json</code></li>
+<li>Skill 参考图：<code>ref_codex_skills_guide.jpg</code></li>
+<li>上轮图：<code>out_S1/AI_BOARD_S1_styleA.png</code> / <code>styleB.png</code></li>
+</ul></div></section><section class="sec" id="s6" data-i="5" data-key="" data-toc="下一步"><h2>下一步</h2><div class="body"><ul>
+<li>当前（11-05 刷新）：等 S3 Codex 交 EXIT → Jarvis 核 → 浩洋看过后走 refresh.sh 上线（以下 1–3 为旧下一步，S1r2/S2 已过）
+1. Web 派 Codex 跑 S1r2（astra ultra），交 <code>out_S1r2/</code> 两张 PNG + STATUS + EXIT → Jarvis 发卡浩洋选。
+2. 浩洋选定 → 派 S2。
+3. S2 PASS → Jarvis 部署替换文字版。</li>
+</ul></div></section><section class="sec dated" id="s7" data-i="6" data-key="202611042311" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-04 23:11&lt;/span&gt;浩洋反馈原话"><h2>2026-11-04 23:11 浩洋反馈原话</h2><div class="body"><p>「可以考虑基于这个逻辑和我们过往做的所有任务的完整过程以及我的工作任务属性和情况来设计这个工作台，不过因为我派发任务主要还是通过各个回话，所以新的工作台应该不需要承载太多任务派发之类的内容」
+Jarvis 定 S2 口径：只读看板，不做派活入口；借 taskboard 的议题记忆/回执/状态机逻辑；用 /workspace/tasks 全部历史卡（版本链、FAIL 原因、等拍板时长）校准分类；回答三问（谁在跑/等拍板/哪里异常）。
+S2 页面结构（专家建议，Jarvis 采纳）：①等拍板置顶，一句结论+卡链接+会话链接；②卡住区：心跳超时/满载重试/EXIT FAIL，标卡多久、卡哪岗；③按 K1/K2/NEO/孵化/发行提效/AI 应用分组，每任务只显当前版本、下一步、负责人，不铺历史。数据全自动读卡/锁/EXIT/taskboard。</p></div></section><section class="sec dated" id="s8" data-i="7" data-key="202611042315" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-04 23:15&lt;/span&gt;浩洋拍板"><h2>2026-11-04 23:15 浩洋拍板</h2><div class="body"><p>Mac 导出定时任务：先不建；taskboard cloudflared 入口：先不动。S2 taskboard 路显示「未接入」，只读 /workspace/tasks 卡/锁/EXIT。</p></div></section><section class="sec dated" id="s9" data-i="8" data-key="202611042324" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-04 23:24&lt;/span&gt;S1r3 收口"><h2>2026-11-04 23:24 S1r3 收口</h2><div class="body"><p>EXIT PASS（Codex 23:00 / runner 23:02，会话 01a1a645…，三 Skill 已读）；A/B 已被浩洋 23:21 作废，S2 按需求+skill 重设计样式。</p></div></section><section class="sec dated" id="s10" data-i="9" data-key="202611050120" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-05 01:20&lt;/span&gt;Jarvis 定 AI_BOARD S2 PASS（验收 r1，不重开）"><h2>2026-11-05 01:20 Asia/Shanghai · Jarvis 定 AI_BOARD S2 PASS（验收 r1，不重开）</h2><div class="body"><p>同 S5a：r1 已过三 skill 并写出产物；满载后 r2 被早门误杀。核：data.json schema v2（13 卡）、index 只读（「不派活、不写回」文案）、反例自测 7/7 PASS、Skill 表齐、taskboard=未接入。EXIT 由 Jarvis 补写。gap：gen_board.py 实测 SHA 与 STATUS 自报不一致。不部署。早门修落到本段 runner（与 echo S5a 同口径）。</p></div></section><section class="sec dated" id="s11" data-i="10" data-key="202611051008" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-05 10:08&lt;/span&gt;浩洋口径（AI 应用群）"><h2>2026-11-05 10:08 Asia/Shanghai · 浩洋口径（AI 应用群）</h2><div class="body"><ul>
+<li>浩洋原话：「taskboard不一定非要接入，主要还是依据我们当前的工作流和任务模式来设计」。</li>
+<li>Jarvis 落：taskboard 从「待接入」降为可选，不再作为 S3 前置；工作台数据源以现有工作流为准——任务卡 TASK.md、RUNNING*.lock（谁在跑）、EXIT/STATUS（结果+异常）、【需浩洋决定】/待拍板项。S2 的「taskboard 未接入」提示行去掉或改为不显示。</li>
+<li>10:08 Jarvis 拍（AI 专家建议）：S3 按实际流程分段显示每张卡当前步——布局图待审 → Codex 制作 → EXIT 自测 → 创意审 → 等浩洋实拖/拍板；每张卡显示停留时长和下一步该谁动。数据从 TASK/lock/EXIT/STATUS 推断，推不出的标「未知」不猜。taskboard 不再作为目标。S2 部署仍等浩洋。</li>
+</ul></div></section><section class="sec dated" id="s12" data-i="11" data-key="202611051009" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-05 10:09&lt;/span&gt;浩洋批 S2 部署（AI 应用群）"><h2>2026-11-05 10:09 Asia/Shanghai · 浩洋批 S2 部署（AI 应用群）</h2><div class="body"><ul>
+<li>浩洋原话：「可以部署到域名下，这和内容的开发不冲突」。</li>
+<li>Jarvis 落：S2 部署到 board.haoyang-lab.org（Cloudflare Access 只放浩洋邮箱，保持锁）；部署前去掉「taskboard 未接入」提示行；S3 内容开发并行不受影响。</li>
+</ul></div></section><section class="sec dated" id="s13" data-i="12" data-key="202611051018" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-05 10:18&lt;/span&gt;S2 已部署上线"><h2>2026-11-05 10:18 Asia/Shanghai · S2 已部署上线</h2><div class="body"><ul>
+<li>https://board.haoyang-lab.org （Worker ai-board 新版 b93c1b61-64a9-41ef-8026-5ff57240f837，100%；回滚 bf6cafca-e9f9-449f-9b7c-324ba4f6f31a + 拷回 /workspace/side-tools/ai-board/backup_v0_20261105/refresh.sh，见 ROLLBACK.txt）。</li>
+<li>Access 7f186d4d… 已覆盖，720h，只放 zhaohaoyang1987@gmail.com；未登录 / 与 /data.json 均 302 到 Access；workers.dev 关闭。</li>
+<li>去掉 taskboard 提示：s2/index.html 71344f31…→884d1036…；gen_board.py 未改（data.json 仍留 taskboard 字段供自测第6条）。data.json 1d41deaf…（13 卡）。</li>
+<li>refresh.sh 切 S2（cb95c7df…），每 10 分钟刷，有变化才部署，满 60 分钟强制部署一次。</li>
+<li>S3 待办：生成器只读 RUNNING.lock，需扩到 RUNNING*.lock（如 ECHO_MERGE 的 RUNNING_S4c/S5a_r2.lock）。</li>
+</ul></div></section><section class="sec dated" id="s14" data-i="13" data-key="202611051121" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-05 11:21&lt;/span&gt;浩洋：S3 开"><h2>2026-11-05 11:21 Asia/Shanghai · 浩洋：S3 开</h2><div class="body"><ul>
+<li>浩洋原话（回复 S2 上线消息）：「先按照当前方式继续做吧」。</li>
+<li>Jarvis 落：S2 线上照用；开 S3，按 10:08 口径（分段显示每卡当前步+停留时长+下一步谁动，推不出标「未知」）+ 生成器读 RUNNING*.lock。派 Web前端开发，astra max，不部署（S3 交 EXIT 后 Jarvis 核，再走 refresh.sh 上线，需浩洋看过）。</li>
+</ul></div></section><section class="sec dated" id="s15" data-i="14" data-key="202611051124" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-05 11:24&lt;/span&gt;修「任务卡」打不开"><h2>2026-11-05 11:24 Asia/Shanghai · 修「任务卡」打不开</h2><div class="body"><ul>
+<li>浩洋报：任务卡点进去打不开（链接指向 tasks/X/TASK.md，public 里没有）。</li>
+<li>Jarvis 修：新增 s2/render_cards.py，把每卡 TASK.md 渲染成 public/tasks/X/TASK.html（只读副本，带返回），data.json 链接改 .html；refresh.sh 接入（旧版备份 backup_v0_20261105/refresh.s2_pre_cards.sh），卡内容变化也触发部署。已上线 b1515cbc-634a-46eb-8c57-595621fb53dc；子页未登录同样 302 到 Access。</li>
+</ul></div></section><section class="sec dated" id="s16" data-i="15" data-key="202611051130" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-05 11:30&lt;/span&gt;BRIEF 已写，待 Jarvis 审 sha，未起"><h2>2026-11-05 11:30 Asia/Shanghai · BRIEF 已写，待 Jarvis 审 sha，未起</h2><div class="body"><ul>
+<li>Web前端开发岗执行助手：只写 <code>BRIEF_AI_BOARD_S3.md</code> + <code>_pc_runner_S3/</code>，box 自测 gate PASS；<strong>未在 PC 启 Codex、未上锁 running、未部署、未 push、未改线上</strong>。</li>
+<li>BRIEF sha256 与字节数见卡末 Web 回报；产物目录计划 <code>out_S3/</code>；执行机家里 PC <code>ai_board_s3</code> + 锁 <code>RUNNING_AI_BOARD_S3.lock</code>（不碰 ECHO 两锁）。</li>
+<li>等 Jarvis 审 sha 后再起。</li>
+</ul></div></section><section class="sec dated" id="s17" data-i="16" data-key="202611051140" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-05 11:40&lt;/span&gt;BRIEF/runner 按 Jarvis 审改修订（仍未起）"><h2>2026-11-05 11:40 Asia/Shanghai · BRIEF/runner 按 Jarvis 审改修订（仍未起）</h2><div class="body"><ul>
+<li>纳入 11:24 render_cards.py + 现版 refresh.sh（只读拷入 <code>_pc_runner_S3/seg/in/</code>）；gate 实跑 render_cards 核 TASK.html；反例补 card_link 格式/缺 html。设计 Skill 仍不强制。未启 Codex。</li>
+</ul></div></section><section class="sec dated" id="s18" data-i="17" data-key="202611051154" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-05 11:54&lt;/span&gt;S3 已起"><h2>2026-11-05 11:54 Asia/Shanghai · S3 已起</h2><div class="body"><ul>
+<li>家里 PC <code>ai_board_s3</code>；session <code>01a1a9d7-71ad-7e30-a636-540871738730</code>；gpt-6-astra/max/default；锁 RUNNING_AI_BOARD_S3.lock（box+PC）；未碰 ECHO 锁；未部署。WATCH：<code>WATCH_HINTS_S3.md</code>。</li>
+</ul></div></section><section class="sec dated" id="s19" data-i="18" data-key="202611051216" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-05 12:16&lt;/span&gt;Jarvis 刷新卡头（按末段归并，历史不动）"><h2>2026-11-05 12:16 Asia/Shanghai · Jarvis 刷新卡头（按末段归并，历史不动）</h2><div class="body"></div></section><section class="sec dated" id="s20" data-i="19" data-key="202611051353" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-05 13:53&lt;/span&gt;S3 runner FAIL（gate 格式）→ Jarvis 拍修 gate + Fin-only"><h2>2026-11-05 13:53 Asia/Shanghai · S3 runner FAIL（gate 格式）→ Jarvis 拍修 gate + Fin-only</h2><div class="body"><ul>
+<li>runner FAIL 13:39:57，Codex flag 写 PASS，zip ebbce0f4…。原因有两条：cases 的 id/pass 字段 schema 对不上；card_link 写在嵌套的 decision 里，gate 只读顶层。BRIEF 没规定这两处格式，所以算 gate 的问题。</li>
+<li>拍：cases 必须 10 条、id 唯一、pass 或 passed 为 true，并核对每类反例都在；card_link 改成递归找；render 检查对 13 张卡全跑；其余门不放宽；STATUS 补「未知」项数。三者对齐才 PASS。PASS 后出本地截图，不部署，等浩洋看。</li>
+</ul></div></section><section class="sec dated" id="s21" data-i="20" data-key="202611051400" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-05 14:00&lt;/span&gt;S3 Fin PASS"><h2>2026-11-05 14:00 Asia/Shanghai · S3 Fin PASS</h2><div class="body"><ul>
+<li>EXIT PASS 13:56:46，zip 12897789…，gate f6c22c83…，13 卡中未知 2 张（K2_004P01、K2_005A01）。</li>
+<li>Jarvis 批：在本地合进 12:10 版 s2，补 sha 行解析和缺 html 反例，查新鲜度；不部署，等浩洋看。</li>
+</ul></div></section><section class="sec dated latest" id="s22" data-i="21" data-key="202611051412" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-05 14:12&lt;/span&gt;S3 合并细则（Jarvis 定）"><h2>2026-11-05 14:12 Asia/Shanghai · S3 合并细则（Jarvis 定）</h2><div class="body"><ul>
+<li>满载重试没到换机门槛（6 轮或 1 小时）只标黄色，不算异常；没改动的文件按 SHA 豁免新鲜度检查，不准用重新拷贝绕过；STATUS 扫描排除解压副本；status_verdict 剔掉「0 fail」；合并用的证据挪出 tasks 目录。</li>
+</ul></div></section></div><div class="foot">只读副本，随看板每 10 分钟刷新；不派活、不写回。</div></main></div><script>
+(function(){
+ var main=document.getElementById('secs'),toc=document.getElementById('tocl'),btns=document.querySelectorAll('.seg button');
+ var secs=[].slice.call(main.querySelectorAll('section.sec'));
+ function key(s){return s.getAttribute('data-key')||''}
+ function order(mode){
+  var list=secs.slice();
+  if(mode==='new'){var dated=list.filter(function(s){return key(s)}),und=list.filter(function(s){return !key(s)});
+   dated.sort(function(a,b){var ka=key(a),kb=key(b);return ka<kb?1:ka>kb?-1:(+b.dataset.i)-(+a.dataset.i)});list=dated.concat(und)}
+  list.forEach(function(s){main.appendChild(s)});
+  toc.innerHTML='';list.forEach(function(s){var li=document.createElement('li'),a=document.createElement('a');a.href='#'+s.id;a.innerHTML=s.getAttribute('data-toc');li.appendChild(a);toc.appendChild(li)});
+  btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.mode===mode?'true':'false')});
+  try{localStorage.setItem('taskcard-order',mode)}catch(e){}
+  spy();
+ }
+ btns.forEach(function(b){b.addEventListener('click',function(){order(b.dataset.mode);window.scrollTo({top:0})})});
+ var jb=document.getElementById('jump');if(jb)jb.addEventListener('click',function(){var l=main.querySelector('section.latest');if(l)l.scrollIntoView({block:'start'})});
+ function spy(){var y=window.scrollY+120,cur=null;[].forEach.call(main.children,function(s){if(s.offsetTop<=y)cur=s.id});
+  [].forEach.call(toc.querySelectorAll('a'),function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+cur)})}
+ var tk=0;window.addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(function(){tk=0;spy()})}},{passive:true});
+ var tocBox=document.getElementById('toc');function tocMode(){if(window.matchMedia('(max-width:900px)').matches)tocBox.removeAttribute('open');else tocBox.setAttribute('open','')}
+ tocMode();window.addEventListener('resize',tocMode);
+ toc.addEventListener('click',function(e){if(e.target.closest('a')&&window.matchMedia('(max-width:900px)').matches)tocBox.removeAttribute('open')});
+ var m='orig';try{m=localStorage.getItem('taskcard-order')||'orig'}catch(e){}
+ if(location.hash==='#latest')m='new';
+ order(m==='new'?'new':'orig');
+})();
+</script></body></html>

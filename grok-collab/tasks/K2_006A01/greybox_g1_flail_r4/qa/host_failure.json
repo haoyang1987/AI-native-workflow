@@ -1,0 +1,45 @@
+{
+  "result": "FAIL",
+  "stage": "G1_FLAIL_r4",
+  "session": "01a1dd77-909c-7e80-86d5-d4fd4776feae",
+  "recorded_at": "2026-11-15T12:46:22+08:00",
+  "host_pid": 33848,
+  "host_started_at": "2026-11-15T12:29:15+08:00",
+  "crash_at": "2026-11-15T12:43:40.426739+08:00",
+  "client_error": "WinError 10054: remote host forcibly closed the connection",
+  "host_exception": "EXCEPTION_ACCESS_VIOLATION (0xc0000005)",
+  "failing_operation": "scene.rigidbody_world.point_cache.use_disk_cache = True",
+  "phase": "enable persistent disk cache before first r4 save",
+  "native_stack": [
+    "blender::ptcache_filepath",
+    "blender::BKE_ptcache_id_clear",
+    "blender::BKE_ptcache_toggle_disk_cache",
+    "blender::rna_Cache_toggle_disk_cache"
+  ],
+  "save_call_reached": false,
+  "work_file_changed": false,
+  "work_sha256": "d0c042943e6b75f41995e60ef2d16b1a6f2e351f26605e30d1b60bd03e7c1ab2",
+  "in_memory_edits_lost": true,
+  "saved_work_reopen_verified": false,
+  "persistent_disk_cache_verification_completed": false,
+  "process_absent_on_single_post_failure_snapshot": true,
+  "blender_restarted_after_failure": false,
+  "additional_blender_started": false,
+  "no_wait_sleep_or_process_polling": true,
+  "running_lock_untouched": true,
+  "host_logs": [
+    {
+      "path": "logs\\mcp_host_20261115_122912.log",
+      "sha256": "cfcd7678e3c85afd6c19193ef3621396b64a3c02bba7ee20588d350a0935e6f0"
+    },
+    {
+      "path": "logs\\mcp_host_20261115_122912.log.err",
+      "sha256": "d61e2adb032e2053d1a73f2f76071da03e25c5b5494324ae2aa932718421c503"
+    },
+    {
+      "path": "logs\\host_crash_r4.txt",
+      "sha256": "0a2a3ca746e696215e344e8d1e6f76a2c2c40702f3a00f5f56f55f068d152205"
+    }
+  ],
+  "evidence_boundary": "Host stack identifies disk-cache toggle as crash site; deeper root cause has not been investigated. No save, bake, reopen, final film or G5 pass is claimed."
+}

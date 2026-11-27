@@ -1,0 +1,134 @@
+{
+  "checkedAt": "2026-11-23T07:12:01.932Z",
+  "browser": "151.0.7922.47",
+  "method": "Chromium 路由拦截全部 HTTP(S) 请求，在内存返回本地页面。没有向合成主机及官方平台发送请求。",
+  "playerSHA256": "37b948f4f9838ed24ace8e17d0755e7522477d3451a2f75ebc30977eb865a90f",
+  "isolation": [
+    {
+      "mode": "standard",
+      "seenFromChild": {
+        "referrer": "",
+        "ancestorOrigins": [
+          "https://studio.invalid"
+        ]
+      },
+      "request": [
+        {
+          "url": "https://player.invalid/clip",
+          "referrer": null
+        }
+      ]
+    },
+    {
+      "mode": "credentialless",
+      "seenFromChild": {
+        "referrer": "",
+        "ancestorOrigins": [
+          "https://studio.invalid"
+        ]
+      },
+      "request": [
+        {
+          "url": "https://player.invalid/clip",
+          "referrer": null
+        }
+      ]
+    },
+    {
+      "mode": "opaque sandbox",
+      "seenFromChild": {
+        "referrer": "",
+        "ancestorOrigins": [
+          "https://studio.invalid"
+        ]
+      },
+      "request": [
+        {
+          "url": "https://player.invalid/clip",
+          "referrer": null
+        }
+      ]
+    },
+    {
+      "mode": "opaque wrapper and inner sandbox",
+      "seenFromChild": {
+        "referrer": "",
+        "ancestorOrigins": [
+          "null",
+          "https://studio.invalid"
+        ]
+      },
+      "request": [
+        {
+          "url": "https://player.invalid/clip",
+          "referrer": null
+        }
+      ]
+    }
+  ],
+  "finalPolicy": [
+    {
+      "originType": "private HTTP",
+      "canPreview": false,
+      "state": "protected-origin",
+      "original": "https://www.youtube.com/watch?v=tjnyIiCkp9Q",
+      "status": "第三方播放器可读取当前入口的主机名。在本机文件或回环地址打开本库可页内预览，也可直接打开原链接。",
+      "frames": 0,
+      "src": null,
+      "policy": null,
+      "nativeSameOriginClassificationOnly": true,
+      "interceptedExternalRequests": []
+    },
+    {
+      "originType": "private HTTPS",
+      "canPreview": false,
+      "state": "protected-origin",
+      "original": "https://www.youtube.com/watch?v=tjnyIiCkp9Q",
+      "status": "第三方播放器可读取当前入口的主机名。在本机文件或回环地址打开本库可页内预览，也可直接打开原链接。",
+      "frames": 0,
+      "src": null,
+      "policy": null,
+      "nativeSameOriginClassificationOnly": true,
+      "interceptedExternalRequests": []
+    },
+    {
+      "originType": "loopback HTTP",
+      "canPreview": true,
+      "state": "loading",
+      "original": "https://www.youtube.com/watch?v=tjnyIiCkp9Q",
+      "status": "正在请求 YouTube，可在画面内播放或暂停。",
+      "frames": 1,
+      "src": "https://www.youtube-nocookie.com/embed/tjnyIiCkp9Q?autoplay=1&controls=1&playsinline=1&enablejsapi=1&origin=http%3A%2F%2F127.0.0.1%3A18788",
+      "policy": "origin",
+      "nativeSameOriginClassificationOnly": true,
+      "interceptedExternalRequests": [
+        {
+          "url": "https://www.youtube-nocookie.com/embed/tjnyIiCkp9Q?autoplay=1&controls=1&playsinline=1&enablejsapi=1&origin=http%3A%2F%2F127.0.0.1%3A18788",
+          "referrer": "http://127.0.0.1:18788/"
+        }
+      ]
+    },
+    {
+      "originType": "local file",
+      "canPreview": true,
+      "state": "loading",
+      "original": "https://www.youtube.com/watch?v=tjnyIiCkp9Q",
+      "status": "正在请求 YouTube，可在画面内播放或暂停。",
+      "frames": 1,
+      "src": "https://www.youtube-nocookie.com/embed/tjnyIiCkp9Q?autoplay=1&controls=1&playsinline=1",
+      "policy": "no-referrer",
+      "nativeSameOriginClassificationOnly": false,
+      "interceptedExternalRequests": [
+        {
+          "url": "https://www.youtube-nocookie.com/embed/tjnyIiCkp9Q?autoplay=1&controls=1&playsinline=1",
+          "referrer": null
+        }
+      ]
+    }
+  ],
+  "nestedCheck": {
+    "privateParent": "https://studio.invalid",
+    "canPreview": false
+  },
+  "result": "PASS"
+}

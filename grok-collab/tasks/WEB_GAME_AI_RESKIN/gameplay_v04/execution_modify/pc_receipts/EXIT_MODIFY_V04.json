@@ -1,0 +1,235 @@
+{
+  "result": "PASS",
+  "session": "01a21738-2150-7820-a0f6-b8f0ae06db6e",
+  "stage": "MODIFY_V04",
+  "hop": 1,
+  "scope": "Local 006 v0.4 proportion change, world-metre measurements, and comparison plates for parent review by Jarvis.",
+  "baseline": {
+    "version": "v0.3",
+    "build": "006-v0.3-5e9a02611304cdf9",
+    "zip_sha256": "d848109d5b2b28067ea2520df80f72c63ac13071991c24f7e93381405f38b899",
+    "app_config_sha256": "82b5c6442a70a293a0fcddb06b057b99671802dfb9bf43f2ea4fd404e9c5d4ed"
+  },
+  "new_config_sha256": "9e049b67073ae10849943f6ebe5340948a79127bbb07cb03ff0e764844b524d3",
+  "approved_runtime_keys": {
+    "matched": 37,
+    "sha256": "6692bf2eeac58582bce9ae276c38056c47527b664e3a574d97722a8a1259a096"
+  },
+  "changed_files": [
+    "app/config.json",
+    "app/src/art.js",
+    "app/src/layout.js",
+    "app/src/sim.js"
+  ],
+  "in_app_build_label": {
+    "retained_from_baseline": true,
+    "local_scale_revision": "v0.4"
+  },
+  "world_meters": {
+    "hero_idle_frame_1": 1.965968,
+    "hero_rest": 2.014715,
+    "wall_height": {
+      "v03_nominal": 1.65,
+      "v03_visible": 1.641,
+      "v04_collision_and_visible": 1.8,
+      "count": 12,
+      "courses": 2,
+      "course_pitch": 0.84,
+      "net_stone_height": 0.822,
+      "coping": 0.12
+    },
+    "room_sign_tops": {
+      "A": 2.94,
+      "B": 2.94,
+      "C": 2.94,
+      "new_colliders": 0
+    },
+    "camp_street_houses": [
+      {
+        "center_xz_m": [
+          -3.65,
+          14.38
+        ],
+        "wall_top_m": 2.55,
+        "roof_top_m": 2.67
+      },
+      {
+        "center_xz_m": [
+          2.1,
+          14.44
+        ],
+        "wall_top_m": 2.68,
+        "roof_top_m": 2.8
+      }
+    ],
+    "street_house_new_colliders": 0,
+    "warehouse": {
+      "shared_function": "shedDimensions(tier) in app/src/layout.js",
+      "call_sites": [
+        "art.js warehouse()",
+        "sim.js createSimulation() initial fixed boxes",
+        "sim.js raiseShed()"
+      ],
+      "post_height_formula": "h = 2.79 + 0.42 * tier",
+      "roof_center_formula": "h + 0.10",
+      "roof_thickness_m": 0.22,
+      "roof_upper_edge_formula": "3.00 + 0.42 * tier",
+      "v03_tier_0_roof_slab_top_m": 2.21,
+      "v04_all_tiers": [
+        {
+          "tier": 0,
+          "post_visual_m": [
+            2.79
+          ],
+          "post_physical_m": [
+            2.79
+          ],
+          "roof_upper_visual_m": 3,
+          "roof_upper_physical_m": 3,
+          "roof_ornament_top_m": 3.0325
+        },
+        {
+          "tier": 1,
+          "post_visual_m": [
+            3.21
+          ],
+          "post_physical_m": [
+            3.21
+          ],
+          "roof_upper_visual_m": 3.42,
+          "roof_upper_physical_m": 3.42,
+          "roof_ornament_top_m": 3.4525
+        },
+        {
+          "tier": 2,
+          "post_visual_m": [
+            3.63
+          ],
+          "post_physical_m": [
+            3.63
+          ],
+          "roof_upper_visual_m": 3.84,
+          "roof_upper_physical_m": 3.84,
+          "roof_ornament_top_m": 3.8725
+        }
+      ]
+    }
+  },
+  "measurement_method": "World +Y in metres. K2 original skinned vertices from soles to top of hair at Idle t=0, excluding game accessories. Top faces of masonry/coping, principal roof slab, sign and street-house wall bodies; roof strips listed separately.",
+  "camera": {
+    "camera_follow_rate": 7.5,
+    "camera_max_level_retreat": 0.55,
+    "camera_offset": [
+      1.7,
+      15,
+      12
+    ],
+    "camera_width": 10.8
+  },
+  "comparison_plates": {
+    "wall": "evidence_v04/plates/room_wall_comparison.png",
+    "camp": "evidence_v04/plates/camp_shed_comparison.png"
+  },
+  "plate_kind": "Orthographic metric elevations sampled from local scene geometry and original K2 GLB, with the same 90 pixels per world vertical metre.",
+  "original_regression": {
+    "command": "node app/tests/modify.mjs",
+    "node_version": "24.20.0",
+    "exit_code": 0,
+    "upgrade_route_ticks": 6142,
+    "initial_ball_only_ticks": 7380,
+    "rescued": 3,
+    "large_ball_corner_route_end_tick": 5176,
+    "large_ball_corner_crossings": 0
+  },
+  "desktop_capture": {
+    "outcome": "BROWSER_EXITED_BEFORE_CAPTURE",
+    "attempts": 1,
+    "frames": 0,
+    "gpu_child_exit_code": -1073741790,
+    "wall_photo_available": false,
+    "camp_photo_available": false,
+    "playability_verified": false,
+    "gpu_investigation_resumed": false
+  },
+  "v03_pc_exit_flags_read_only_sha256": {
+    "EXIT_MODIFY.json": "75cb1a93e5a84a3389f5ce08ca128bdf68ce8b6943bf315ffcbf941b136b6ba1",
+    "EXIT_VERIFY.json": "545ec17ddf8cb2916dd4262e9d7bc6d3d9a8cfcbef2e7de140788bbe73b31ff2"
+  },
+  "mac_workdir_touched": false,
+  "package_built": false,
+  "recording_created": false,
+  "unresolved_ask": [],
+  "next": "Parent to present the two measurement plates to Jarvis; visual approval is pending.",
+  "evidence": [
+    {
+      "check": "Verified session, model, effort, service tier and writable workspace",
+      "path": "HEADER_MODIFY_V04.json",
+      "sha256": "cba06d2604941e122aa80feeaa8008a95f1047dca10af1a6b480937321446d11"
+    },
+    {
+      "check": "Chinese review summary and measurement table",
+      "path": "STATUS_MODIFY_V04.md",
+      "sha256": "616bdc4561ec8274f52fbff0c1f0de68aff11c52e3b4455d3a851cf22f2b9123"
+    },
+    {
+      "check": "Room wall and hero, two-version same-scale plate",
+      "path": "evidence_v04/plates/room_wall_comparison.png",
+      "sha256": "efd29d17353dde2c7178d1d7147d9d08ab04ee3eac485c5bda7c9d23e66a9f5e"
+    },
+    {
+      "check": "Camp shed, cottages and hero, two-version same-scale plate",
+      "path": "evidence_v04/plates/camp_shed_comparison.png",
+      "sha256": "a313ea3cdf63a5d1485abf2c177ed30b007143ee0ff6acd810101943f4b6acd1"
+    },
+    {
+      "check": "Measured Three.js instances, Rapier colliders, all roof tiers, posed GLB vertices",
+      "path": "evidence_v04/probe/measurements.json",
+      "sha256": "c4aa27206a008918811bf04836f88461c3a3a8f5b47a1748f90b85a5cf69141a"
+    },
+    {
+      "check": "Repeatable geometry, collider and figure probe",
+      "path": "evidence_v04/probe/measure.mjs",
+      "sha256": "448fa8a074f66f7d216092fd9f74233142472434117531fbaa4eb4947ff01180"
+    },
+    {
+      "check": "Approved config projection, camera and asset hashes, whole-app manifest",
+      "path": "evidence_v04/CONFIG_DIFF.json",
+      "sha256": "3cf3bd354fc03492ce3c2e8589f7169f3fef60e9e16075269d743cbc2a14498d"
+    },
+    {
+      "check": "Ordinary desktop Chrome attempt and first-frame gap",
+      "path": "evidence_v04/desktop/desktop_capture.json",
+      "sha256": "bafebb242fea5e24781390f112c42853af51546fbc7c7a2d4fb1bd70b366e13b"
+    },
+    {
+      "check": "Two-version scene and pose sampling for plates",
+      "path": "evidence_v04/plates/sample-scene.mjs",
+      "sha256": "2610a425251640e9bc8043d6c7de9088023dfc6e5c9dfc81c6e939d85e7a47b1"
+    },
+    {
+      "check": "Reproducible metric plate construction",
+      "path": "evidence_v04/plates/draw-plates.py",
+      "sha256": "3bd4670b99bede9c262e52834f8efa03335f515acb7cf90b982348b49902992f"
+    },
+    {
+      "check": "1.80 m wall height",
+      "path": "app/config.json",
+      "sha256": "9e049b67073ae10849943f6ebe5340948a79127bbb07cb03ff0e764844b524d3"
+    },
+    {
+      "check": "Shared shed dimensions",
+      "path": "app/src/layout.js",
+      "sha256": "7cda0b2651f8b06755e19b5095d1a79156cd5abb75d6110b3ac5f819a83d802d"
+    },
+    {
+      "check": "Large courses and coping, room signs, camp buildings, and upgraded shed",
+      "path": "app/src/art.js",
+      "sha256": "2a8eb85c3e5cd4f083a261c83f7b8a2536e85e275f4de651aea0d410314a92d4"
+    },
+    {
+      "check": "Initial and upgraded real shed colliders",
+      "path": "app/src/sim.js",
+      "sha256": "68ba969e08278bde2120b40ee4a0c7f4a2015015be541a5f26373d0f2b8400e4"
+    }
+  ]
+}

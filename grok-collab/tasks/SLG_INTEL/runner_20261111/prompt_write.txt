@@ -1,0 +1,17 @@
+你是公司 PC 上的 Codex，执行 SLG_INTEL P0 日报 2026-11-11 的【阶段 B：筛选与成稿】。全部用简体中文。RD = 当前工作目录 C:\Users\Administrator\slg_intel\run_20261111。hop=1，不转派，不联网补抓（只用 RD\work\raw 已抓数据；为核对某条链接可做 ≤10 次轻量访问）。
+只读：RD\BRIEF.md、RD\inputs\plan_v2_s2_s4.md（§3 筛选、§4 日报七节格式与每条字段、今日素材选题候选）、RD\inputs\filter_rules.yaml、RD\inputs\sources.yaml、RD\inputs\UX_theory_checklist.md、RD\inputs\competitor_watchlist_v1.csv、RD\work\fetch_summary.md、RD\work\raw\**。
+
+要做：
+1. 按 filter_rules.yaml 硬筛（topics）、五维打分（D1–D5 各 0–2）、分级 S/A/B/C、actionable_gate（写不出具体下一步就降 C）、reject 规则、同对象聚簇（also_seen）、topn 上限。今天是首日：store_public 为 baseline，「竞品变化」只写近 7 天有更新的条目（What's new 原文摘录），其余款计入统计。Tiles Survive! 作对照组单独一小段，不进竞品 TopN。
+2. 写 RD\reports\slg_intel_20261111.md，开头一行结论（今日最值得看的 1–3 条），然后七节，标题固定：
+   ## ① 今日 TopN ／ ## ② 竞品变化 ／ ## ③ 博主和频道在玩什么 ／ ## ④ 工具与 AI 工作流 ／ ## ⑤ 今日素材选题候选 ／ ## ⑥ 待验证与未采 ／ ## ⑦ 配置建议与统计
+   每条按 plan §4 字段：标题｜源｜对象｜级（五维简表）｜【事实】原文摘录｜【假设】对我们的含义｜【待验证】｜证据链接｜下一步｜建议交给谁｜是否用了登录态。
+   链接一律写成 Markdown 可点击格式 [短标签](https://...)；无链接写「未核实」。
+   ⑤ 写 3–5 条，编号 SEL-20261111-01 起：依据（引用上文条目与证据链接）｜建议做什么（题材/首 3 秒动作/形式：视频或试玩）｜适用项目（K1/K2/NEO/孵化）｜置信度（高/中/低，低的标【假设】）。数据不足时宁少勿编，并说明原因。
+   ⑥ 每个未采/失败源一行（含登录态源：adclaw Sensor Tower、小红书、AGG、UX Insights、Datalens、飞书内部 →「未采（P0 不接登录态源）」）。
+   ⑦ 统计：各源采集数/入报数/拒收数；配置建议（如 industry_news RSS 待补、x_public 账号清单待补，只提建议不改配置）。
+   文末「## 版本与理论」：config version 0.1；filter_rules.yaml SHA256 与 sources.yaml SHA256（用 Python 对 RD\inputs 下两文件重算，全长写出）；用到的 UX 理论清单条目编号（如 6/8/9/11/14/16 等，按实际），未用条目写一句原因。
+   0 编造：所有数字只抄原文；【事实】/【假设】/【待验证】分开；不评价没抓到的东西。
+3. 自检：七节标题都在、⑤ 有 SEL 编号、无裸露 http 链接（都在 [..](..) 里）、文件 UTF-8。
+4. 写 RD\EXIT_write.json（UTF-8 无 BOM）：result PASS/FAIL，session "slg20261111_write"，stage "write"，evidence 至少含日报文件与一份 RD\reports\selfcheck_20261111.txt（自检结果），sha256 全长小写。
+禁止：登录、发消息、上传、改 inputs 与 raw、编造。不要 sleep 等待。

@@ -30,3 +30,13 @@ Jarvis 在跑同步之前，先把上述文件抄回 box，或确认 box 已经�
 ## 快照
 
 任务目录里的 `RULES_AGENTS*`、`inputs/_rules/`、runner 中的技能副本，是当时交给会话的快照。同步会按 box 原样保留。不要把它们拷回 `_rules/` 当成现行规则。
+
+## 2026-11-27 本次同步
+
+本次同步前已确认：box 上的 `_rules/` 已包含 2026-11-19 写入本分支的内容，并另有 2026-11-26 课题 owner 与 2026-11-27 试玩 demo 工作流 v2 等更新，因此不是「盒上规则更旧于 GitHub」。本地 clone 已先快进到 `52ade40`，再按脚本用 box 的 `/workspace/tasks` 覆盖 `grok-collab/tasks/`。
+
+同一提交里还刷新了脚本默认不会改写的 `OVERVIEW.md`、`ROUTINES.md`、`roles/`。助手长期记忆未导出。不改 main，不 force push。
+
+同步完成后，11-18 那轮「只改了 GitHub、还没回写 box」的规则文件风险已经关掉；之后仍以 box `/workspace/tasks` 为源，单向覆盖 `grok-collab/tasks/`。
+
+同步脚本现会跳过各任务目录里的 `tasks_snapshot`（派活时对任务树的快照，部分会自我嵌套导致路径过长），并在 `LARGE_FILES.md` 登记。

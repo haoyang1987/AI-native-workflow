@@ -1,0 +1,90 @@
+ 181|        $dur = [double]$pj.format.duration
+ 182|        $w = [int]$st.width; $h = [int]$st.height
+ 183|        $nf = 0; if ($st.nb_frames) { $nf = [int]$st.nb_frames }
+ 184|        if ($w -ne 800 -or $h -ne 1000) { [void]$fails.Add("mp4 size ${w}x${h} != 800x1000") }
+ 185|        if ($nf -ne 480) { [void]$fails.Add("mp4 frames=$nf != 480") }
+ 186|        if ([math]::Abs($dur - 16.0) -gt 0.08) { [void]$fails.Add("mp4 duration=$dur != 16.0s") }
+ 187|        $rate = [string]$st.r_frame_rate
+ 188|        if ($rate -ne '30/1' -and $rate -ne '30') {
+ 189|          $avg = [string]$st.avg_frame_rate
+ 190|          if ($avg -ne '30/1' -and $avg -ne '30') { [void]$fails.Add("mp4 fps=$rate avg=$avg != 30") }
+ 191|        }
+ 192|        $codec = [string]$st.codec_name
+ 193|        if ($codec -and ($codec -ne 'h264')) { [void]$fails.Add("mp4 codec=$codec != h264") }
+ 194|      } catch { [void]$fails.Add('ffprobe parse failed') }
+ 195|      try {
+ 196|        $aj = $araw | ConvertFrom-Json
+ 197|        if ($aj.streams -and @($aj.streams).Count -gt 0) { [void]$fails.Add('mp4 has an audio track (must be none)') }
+ 198|      } catch { }
+ 199|    }
+ 200|  }
+ 201|
+ 202|  $pb = Join-Path $Root 'qa\g5_playback.json'
+ 203|  $performed = $false
+ 204|  $wall = 0.0
+ 205|  if (Test-Path $pb) {
+ 206|    try {
+ 207|      $pj2 = Get-Content $pb -Raw -Encoding UTF8 | ConvertFrom-Json
+ 208|      $sp = $pj2.silent_playback
+ 209|      if (-not $sp) { $sp = $pj2 }
+ 210|      if ($sp.performed -eq $true -or [string]$sp.performed -eq 'true') { $performed = $true }
+ 211|      $wallField = $null
+ 212|      foreach ($n in @('wall_clock_sec','wall_clock_seconds','duration_sec','elapsed_sec','wallclock_sec')) {
+ 213|        if ($sp.PSObject.Properties.Name -contains $n) { $wallField = $sp.$n; break }
+ 214|        if ($pj2.PSObject.Properties.Name -contains $n) { $wallField = $pj2.$n; break }
+ 215|      }
+ 216|      if ($null -eq $wallField) { [void]$fails.Add('g5_playback missing wall_clock_sec') }
+ 217|      else { $wall = [double]$wallField }
+ 218|      $player = $null
+ 219|      foreach ($n in @('player','player_name','app')) {
+ 220|        if ($sp.PSObject.Properties.Name -contains $n -and $sp.$n) { $player = [string]$sp.$n; break }
+ 221|        if ($pj2.PSObject.Properties.Name -contains $n -and $pj2.$n) { $player = [string]$pj2.$n; break }
+ 222|      }
+ 223|      $cmd = $null
+ 224|      foreach ($n in @('command','player_command','cmdline')) {
+ 225|        if ($sp.PSObject.Properties.Name -contains $n -and $sp.$n) { $cmd = [string]$sp.$n; break }
+ 226|        if ($pj2.PSObject.Properties.Name -contains $n -and $pj2.$n) { $cmd = [string]$pj2.$n; break }
+ 227|      }
+ 228|      $argvBlob = ''
+ 229|      if ($pj2.argv) { $argvBlob = (@($pj2.argv) -join ' ') }
+ 230|      $blob = ((([string]$player) + ' ' + ([string]$cmd) + ' ' + $argvBlob).ToLower())
+ 231|      if (-not $player -and -not $cmd) { [void]$fails.Add('g5_playback missing player name/command') }
+ 232|      elseif ($blob -notmatch 'ffplay') { [void]$fails.Add('g5_playback player is not ffplay') }
+ 233|      if ($blob -match '-autoexit') { [void]$fails.Add('g5 command still contains -autoexit') }
+ 234|      if ($blob -notmatch '-an' -or $blob -notmatch '-volume\s+0' -or $blob -notmatch '-sync\s+video' -or $blob -notmatch '-noframedrop') {
+ 235|        [void]$fails.Add('g5 command missing required mute/sync flags')
+ 236|      }
+ 237|      $muted = $false
+ 238|      foreach ($n in @('muted','silent','mute')) {
+ 239|        if ($sp.PSObject.Properties.Name -contains $n -and ($sp.$n -eq $true -or [string]$sp.$n -eq 'true')) { $muted = $true }
+ 240|        if ($pj2.PSObject.Properties.Name -contains $n -and ($pj2.$n -eq $true -or [string]$pj2.$n -eq 'true')) { $muted = $true }
+ 241|      }
+ 242|      if (-not $muted) { [void]$fails.Add('g5_playback muted/silent not true') }
+ 243|      $sb = $null; $sa = $null
+ 244|      if ($pj2.PSObject.Properties.Name -contains 'script_sha256_before') { $sb = ([string]$pj2.script_sha256_before).ToLower() }
+ 245|      if ($pj2.PSObject.Properties.Name -contains 'script_sha256_after') { $sa = ([string]$pj2.script_sha256_after).ToLower() }
+ 246|      if ($sb -ne $expScriptBefore) { [void]$fails.Add("g5_playback script_sha256_before=$sb != $expScriptBefore") }
+ 247|      if ($sa -ne $expScriptAfter) { [void]$fails.Add("g5_playback script_sha256_after=$sa != $expScriptAfter") }
+ 248|      $scriptNow = Get-Sha256 (Join-Path $Root 'ref\run_live_playback.py')
+ 249|      if ($scriptNow -ne $expScriptAfter) { [void]$fails.Add("live script sha=$scriptNow != after lock $expScriptAfter") }
+ 250|      $ss = $null; $es = $null
+ 251|      foreach ($n in @('start_screenshot','screenshot_start','start_image')) {
+ 252|        $v = $null
+ 253|        if ($sp.PSObject.Properties.Name -contains $n) { $v = $sp.$n }
+ 254|        elseif ($pj2.PSObject.Properties.Name -contains $n) { $v = $pj2.$n }
+ 255|        if ($v -is [string] -and $v) { $ss = [string]$v; break }
+ 256|        elseif ($v -and $v.path) { $ss = [string]$v.path; break }
+ 257|      }
+ 258|      foreach ($n in @('end_screenshot','screenshot_end','end_image')) {
+ 259|        $v = $null
+ 260|        if ($sp.PSObject.Properties.Name -contains $n) { $v = $sp.$n }
+ 261|        elseif ($pj2.PSObject.Properties.Name -contains $n) { $v = $pj2.$n }
+ 262|        if ($v -is [string] -and $v) { $es = [string]$v; break }
+ 263|        elseif ($v -and $v.path) { $es = [string]$v.path; break }
+ 264|      }
+ 265|      if ($pj2.start_capture -and $pj2.start_capture.path -and -not $ss) { $ss = [string]$pj2.start_capture.path }
+ 266|      if ($pj2.end_capture -and $pj2.end_capture.path -and -not $es) { $es = [string]$pj2.end_capture.path }
+ 267|      if (-not $ss -or -not $es) { [void]$fails.Add('g5_playback needs start and end screenshots') }
+ 268|      else {
+ 269|        if (-not [IO.Path]::IsPathRooted($ss)) { $ss = Join-Path $Root $ss }
+ 270|        if (-not [IO.Path]::IsPathRooted($es)) { $es = Join-Path $Root $es }

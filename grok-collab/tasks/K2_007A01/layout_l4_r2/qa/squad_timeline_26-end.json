@@ -1,0 +1,390 @@
+{
+  "start_s": 26,
+  "fps": 30,
+  "count_definition": "战斗画面按仍站立、带有队员脚圈或仍在射击的角色计数。每个整秒的数值仅代表该时刻；摩托镜头没有战斗队伍，记为空。",
+  "initial_count": 7,
+  "slot_order": "沿相机画面从左至右编号1至7。模型身份沿用RG2，横排站位为本轮布局。",
+  "initial_members": [
+    {
+      "source": "K2_L3_队员_01",
+      "object": "K2_L4_队员_01_横排4",
+      "slot": 4,
+      "initial_world_xyz": [
+        7.457142353057861,
+        29.399999618530273,
+        0.1809999942779541
+      ]
+    },
+    {
+      "source": "K2_L3_队员_02",
+      "object": "K2_L4_队员_02_横排2",
+      "slot": 2,
+      "initial_world_xyz": [
+        7.877142429351807,
+        29.079999923706055,
+        0.1809999942779541
+      ]
+    },
+    {
+      "source": "K2_L3_队员_03",
+      "object": "K2_L4_队员_03_横排5",
+      "slot": 5,
+      "initial_world_xyz": [
+        7.877142429351807,
+        29.719999313354492,
+        0.1809999942779541
+      ]
+    },
+    {
+      "source": "K2_L3_队员_04",
+      "object": "K2_L4_队员_04_横排3",
+      "slot": 3,
+      "initial_world_xyz": [
+        8.317142486572266,
+        29.399999618530273,
+        0.1809999942779541
+      ]
+    },
+    {
+      "source": "K2_L3_队员_05",
+      "object": "K2_L4_队员_05_横排1",
+      "slot": 1,
+      "initial_world_xyz": [
+        8.357142448425293,
+        28.770000457763672,
+        0.1809999942779541
+      ]
+    },
+    {
+      "source": "K2_L3_队员_06",
+      "object": "K2_L4_队员_06_横排6",
+      "slot": 6,
+      "initial_world_xyz": [
+        8.357142448425293,
+        30.029998779296875,
+        0.1809999942779541
+      ]
+    },
+    {
+      "source": "K2_L3_队员_07",
+      "object": "K2_L4_队员_07_横排7",
+      "slot": 7,
+      "initial_world_xyz": [
+        8.787142753601074,
+        29.399999618530273,
+        0.1809999942779541
+      ]
+    }
+  ],
+  "events": [
+    {
+      "stand_before": 7,
+      "stand_after": 5,
+      "lost_count": 2,
+      "ring_loss_s": 36.066667,
+      "down_visible_s": 36.266667,
+      "members": "队长右侧相邻的两名队员（横排自画面左数第5、6人）。",
+      "time_order_inside_group": "不确定。同一帧两枚脚圈消失。",
+      "layout_members": [
+        "K2_L4_队员_03_横排5",
+        "K2_L4_队员_06_横排6"
+      ],
+      "ring_frame": 1083,
+      "down_frame": 1089,
+      "standing_count_after": 5,
+      "down_pose_verified": true
+    },
+    {
+      "stand_before": 5,
+      "stand_after": 2,
+      "lost_count": 3,
+      "ring_loss_s": 39.133333,
+      "down_visible_s": 39.333333,
+      "members": "画面左侧三名队员（原横排左数第1、2、3人）。",
+      "time_order_inside_group": "不确定。同一冲击期间三枚脚圈消失，巨怪长肢短时遮挡。",
+      "layout_members": [
+        "K2_L4_队员_02_横排2",
+        "K2_L4_队员_04_横排3",
+        "K2_L4_队员_05_横排1"
+      ],
+      "ring_frame": 1175,
+      "down_frame": 1181,
+      "standing_count_after": 2,
+      "down_pose_verified": true
+    },
+    {
+      "stand_before": 2,
+      "stand_after": 0,
+      "lost_count": 2,
+      "ring_loss_s": 46.4,
+      "down_visible_s": 46.666667,
+      "members": "剩余中央队员与原横排最右队员（原横排左数第4、7人）。",
+      "time_order_inside_group": "不确定。同次落地冲击，末段都呈倒地姿态。",
+      "layout_members": [
+        "K2_L4_队员_01_横排4",
+        "K2_L4_队员_07_横排7"
+      ],
+      "ring_frame": 1393,
+      "down_frame": 1401,
+      "standing_count_after": 0,
+      "down_pose_verified": true
+    }
+  ],
+  "still_counts": {
+    "S07": 7,
+    "S08": 7,
+    "S09": 2,
+    "S10": 0
+  },
+  "note": "计数在脚圈消失时扣减，倒地姿态在其后的可见帧落定。前两组倒地后约1.05秒隐藏灰模，俯视图保留倒地点。",
+  "still_positions": [
+    {
+      "shot": "S07",
+      "time_s": 31,
+      "squad": [
+        {
+          "xy": [
+            -3.39091,
+            29.4
+          ],
+          "alive": true,
+          "object": "K2_L4_队员_01_横排4"
+        },
+        {
+          "xy": [
+            -3.61352,
+            27.54
+          ],
+          "alive": true,
+          "object": "K2_L4_队员_02_横排2"
+        },
+        {
+          "xy": [
+            -3.56959,
+            30.33
+          ],
+          "alive": true,
+          "object": "K2_L4_队员_03_横排5"
+        },
+        {
+          "xy": [
+            -3.45312,
+            28.47
+          ],
+          "alive": true,
+          "object": "K2_L4_队员_04_横排3"
+        },
+        {
+          "xy": [
+            -3.5143,
+            26.61
+          ],
+          "alive": true,
+          "object": "K2_L4_队员_05_横排1"
+        },
+        {
+          "xy": [
+            -3.5848,
+            31.26
+          ],
+          "alive": true,
+          "object": "K2_L4_队员_06_横排6"
+        },
+        {
+          "xy": [
+            -3.40564,
+            32.19
+          ],
+          "alive": true,
+          "object": "K2_L4_队员_07_横排7"
+        }
+      ]
+    },
+    {
+      "shot": "S08",
+      "time_s": 35,
+      "squad": [
+        {
+          "xy": [
+            -4.02518,
+            29.4
+          ],
+          "alive": true,
+          "object": "K2_L4_队员_01_横排4"
+        },
+        {
+          "xy": [
+            -4.15005,
+            27.54
+          ],
+          "alive": true,
+          "object": "K2_L4_队员_02_横排2"
+        },
+        {
+          "xy": [
+            -4.13074,
+            30.33
+          ],
+          "alive": true,
+          "object": "K2_L4_队员_03_横排5"
+        },
+        {
+          "xy": [
+            -3.98868,
+            28.47
+          ],
+          "alive": true,
+          "object": "K2_L4_队员_04_横排3"
+        },
+        {
+          "xy": [
+            -4.04949,
+            26.61
+          ],
+          "alive": true,
+          "object": "K2_L4_队员_05_横排1"
+        },
+        {
+          "xy": [
+            -4.14421,
+            31.26
+          ],
+          "alive": true,
+          "object": "K2_L4_队员_06_横排6"
+        },
+        {
+          "xy": [
+            -4.03647,
+            32.19
+          ],
+          "alive": true,
+          "object": "K2_L4_队员_07_横排7"
+        }
+      ]
+    },
+    {
+      "shot": "S09",
+      "time_s": 43,
+      "squad": [
+        {
+          "xy": [
+            -0.32923,
+            29.4
+          ],
+          "alive": true,
+          "object": "K2_L4_队员_01_横排4"
+        },
+        {
+          "xy": [
+            -1.80232,
+            27.54
+          ],
+          "alive": false,
+          "object": "K2_L4_队员_02_横排2"
+        },
+        {
+          "xy": [
+            -4.13074,
+            30.33
+          ],
+          "alive": false,
+          "object": "K2_L4_队员_03_横排5"
+        },
+        {
+          "xy": [
+            -1.64095,
+            28.47
+          ],
+          "alive": false,
+          "object": "K2_L4_队员_04_横排3"
+        },
+        {
+          "xy": [
+            -1.70177,
+            26.61
+          ],
+          "alive": false,
+          "object": "K2_L4_队员_05_横排1"
+        },
+        {
+          "xy": [
+            -4.14421,
+            31.26
+          ],
+          "alive": false,
+          "object": "K2_L4_队员_06_横排6"
+        },
+        {
+          "xy": [
+            -0.33923,
+            32.19
+          ],
+          "alive": true,
+          "object": "K2_L4_队员_07_横排7"
+        }
+      ]
+    },
+    {
+      "shot": "S10",
+      "time_s": 46.666667,
+      "squad": [
+        {
+          "xy": [
+            -0.14567,
+            29.4
+          ],
+          "alive": false,
+          "object": "K2_L4_队员_01_横排4"
+        },
+        {
+          "xy": [
+            -1.80232,
+            27.54
+          ],
+          "alive": false,
+          "object": "K2_L4_队员_02_横排2"
+        },
+        {
+          "xy": [
+            -4.13074,
+            30.33
+          ],
+          "alive": false,
+          "object": "K2_L4_队员_03_横排5"
+        },
+        {
+          "xy": [
+            -1.64095,
+            28.47
+          ],
+          "alive": false,
+          "object": "K2_L4_队员_04_横排3"
+        },
+        {
+          "xy": [
+            -1.70177,
+            26.61
+          ],
+          "alive": false,
+          "object": "K2_L4_队员_05_横排1"
+        },
+        {
+          "xy": [
+            -4.14421,
+            31.26
+          ],
+          "alive": false,
+          "object": "K2_L4_队员_06_横排6"
+        },
+        {
+          "xy": [
+            -0.15567,
+            30.27
+          ],
+          "alive": false,
+          "object": "K2_L4_队员_07_横排7"
+        }
+      ]
+    }
+  ]
+}

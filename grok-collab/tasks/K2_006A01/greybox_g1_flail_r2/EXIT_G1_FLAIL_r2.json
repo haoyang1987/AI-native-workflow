@@ -1,0 +1,176 @@
+{
+  "result": "PASS",
+  "session": "01a1d5f0-f940-7b82-bba3-521837043812",
+  "stage": "G1_FLAIL_r2",
+  "hop": 2,
+  "base_sha_before": {
+    "assembled": "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297",
+    "modules": "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399"
+  },
+  "base_sha_after": {
+    "assembled": "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297",
+    "modules": "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399"
+  },
+  "evidence": [
+    {
+      "check": "全片视频",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r2\\out\\K2_006A01_g1_flail_L7.mp4",
+      "sha256": "493ded7df5b940d10173a3c3bf37a8abd0ade8a12ab56bc16d86a551ccac7a50"
+    },
+    {
+      "check": "flail_setup",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r2\\qa\\flail_setup.json",
+      "sha256": "aeacb0281936e87ccf9621fe8164642bbe2557a315f515935aba814607416e2d"
+    },
+    {
+      "check": "flail_bake",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r2\\qa\\flail_bake.json",
+      "sha256": "a37543d6cb2638b333e3c9e058823ed9c2549c5dea7a57d0aae208082f8f25ad"
+    },
+    {
+      "check": "穿插摘要",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r2\\qa\\K2_006A01_g1_flail_collision_summary.json",
+      "sha256": "bd7af0ea7f3cdcab887cfbbd65d2f944e35ed1c217478f516fd281749c0cda41"
+    },
+    {
+      "check": "穿插逐帧",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r2\\qa\\K2_006A01_g1_flail_collision_frames.csv",
+      "sha256": "aa61dddb6077d611f4c704c2d266bdbf631b2acf3c02650a5368b4f936cb2b48"
+    },
+    {
+      "check": "俯视S01",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r2\\out\\K2_006A01_g1_flail_top_S01.png",
+      "sha256": "cb63d147ded7de2f4c6ce595d29a6936ebe58dcbc8d902c566c37582510c22f5"
+    },
+    {
+      "check": "俯视S02",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r2\\out\\K2_006A01_g1_flail_top_S02.png",
+      "sha256": "e63877ba06a8f8acea3d09bbc02fe603338862ae1fec0e2bde0370fe7fa6c48f"
+    },
+    {
+      "check": "俯视S03",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r2\\out\\K2_006A01_g1_flail_top_S03.png",
+      "sha256": "f5975127d937dd7fc11c888ef7b7a18e125bc2f0a52ec59253d0e8ee829cf9c9"
+    },
+    {
+      "check": "俯视总览",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r2\\out\\K2_006A01_g1_flail_top_overview.png",
+      "sha256": "349f34882c2e82474109e42850e873a43663d55cb635592ba9c56f15f4ab7fb5"
+    },
+    {
+      "check": "并排S01",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r2\\out\\compare\\K2_006A01_g1_flail_S01_sidebyside.png",
+      "sha256": "bf71f7159639784fb72eb9d59d6990106d2914d26966f12344b4d3c14d8fbd87"
+    },
+    {
+      "check": "并排S02",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r2\\out\\compare\\K2_006A01_g1_flail_S02_sidebyside.png",
+      "sha256": "901efba65c3a591733c6d97a6bb40e95b7cc60c23c308576c65297142182c59c"
+    },
+    {
+      "check": "并排S03",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r2\\out\\compare\\K2_006A01_g1_flail_S03_sidebyside.png",
+      "sha256": "bcf9309dba17c1eb01fbd1bd62cfa92f02807e3672a35b332edfa984c9dc0e21"
+    },
+    {
+      "check": "greybox_review",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r2\\qa\\greybox_review.json",
+      "sha256": "3727218601dd57eadf87357f85cc83141e4a490f090611389d9c001cefc7736c"
+    },
+    {
+      "check": "camera_vs_ref",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r2\\qa\\camera_vs_ref.json",
+      "sha256": "10047a9211c820bd9e22562248d81eda07cf5f9d2572eef4f1464e314413e910"
+    },
+    {
+      "check": "g5_playback",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r2\\qa\\g5_playback.json",
+      "sha256": "ad62592efe2e3c6687239d6a29de6aa44403cddb34d47bde9229327ff69b75f8"
+    },
+    {
+      "check": "g5_start",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r2\\qa\\g5_playback\\start.png",
+      "sha256": "211e93f17ab185e1fbef7a00c99723c7b153f72af47f8c412e703101fcd06d1b"
+    },
+    {
+      "check": "g5_end",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r2\\qa\\g5_playback\\end.png",
+      "sha256": "23200b427f065e242666a1af4991e0088b8c4b16f4a4f32e5e73b1481cb9dabc"
+    },
+    {
+      "check": "工作复制件",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r2\\work\\K2_006A01_greybox_g1_flail.blend",
+      "sha256": "d0c042943e6b75f41995e60ef2d16b1a6f2e351f26605e30d1b60bd03e7c1ab2"
+    },
+    {
+      "check": "母文件开工前 SHA",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r2\\qa\\base_sha_before.json",
+      "sha256": "b4d2d7d41198588c4357d5a6c29b6909452bdcf73e62d6534744ce7f27fcbf32"
+    },
+    {
+      "check": "母文件收尾后 SHA",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r2\\qa\\base_sha_after.json",
+      "sha256": "1159246b408f8b8071a2c8e88316ac2fa85e84f5d79ce98cc40caca908ffcca9"
+    },
+    {
+      "check": "阶段状态",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r2\\STATUS.md",
+      "sha256": "9b7d86be9f6fd3c80826f5cd3cb1a42b0488f08c7db06673dfa19ebe9bd1b47c"
+    },
+    {
+      "check": "最终场景审计",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r2\\qa\\final_scene_audit.json",
+      "sha256": "42fe3a7fcceedaec4129b6f2a97d93d925aaa46a87e162be319a0e38f992ac8f"
+    },
+    {
+      "check": "成片规格",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r2\\qa\\video_probe.json",
+      "sha256": "a951cd72a13e8ee9ad8564a09a1e4916e97b5eab57bcb1d064b6814abc0e231c"
+    },
+    {
+      "check": "最终物理轨迹",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r2\\qa\\flail_trajectory_final.json",
+      "sha256": "521bb7351ace918635d73dd6d5242713cb74f8eee360f4264d2811971c5d733b"
+    },
+    {
+      "check": "成片小屏联系表",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r2\\qa\\film_contact.jpg",
+      "sha256": "b45da52bb7cc1cc4eddb64d4a3073c005bcecaf150d744cfb60b297cfcd9cc0c"
+    },
+    {
+      "check": "独立图像审阅",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r2\\qa\\independent_visual_review.json",
+      "sha256": "7fe75474e71424e1ec259110a8856809968ba685adc3fa38482f9f9480b0a8d1"
+    },
+    {
+      "check": "缓存清理步骤",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r2\\qa\\cache_cleanup_step.json",
+      "sha256": "b0d2753c407a12d391e318cb8f844c417a33b60c6ed38719f0aaf3e70a8b8df9"
+    },
+    {
+      "check": "父级清理步骤",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r2\\qa\\parent_chain_cleanup_step.json",
+      "sha256": "8d63956ffb8cb9423ed598a07fcf97e3b8b562ce99d8a007ca05e11ce0f646ff"
+    }
+  ],
+  "checks": {
+    "mother_unchanged": true,
+    "film_spec": true,
+    "collision": true,
+    "bake": true,
+    "g5": true,
+    "script_frozen": true,
+    "route_camera_wall_unchanged": true,
+    "physics_no_ball_keyframes": true,
+    "grey_no_image_texture": true,
+    "film_camera_perspective": true
+  },
+  "human_qc": "待Jarvis抽查和浩洋审看",
+  "observations": [
+    "约束为握持端 FIXED 与12个 HINGE，摆角限制 ±10度用于稳定链形；链节和球均为动态刚体，只有手柄运动学驱动。",
+    "接触形式为从右向左斜向下扫中授权墙段上沿；独立静帧审阅称其为擦压上沿，观感力度留待浩洋核收。",
+    "保留原 G1_PHYS 的 F106 可见碎裂与碎块动画/刚体释放时序；未新增自动断裂触发器。",
+    "成片相机/英雄动线/C18根动作与起始复制件逐曲线一致；参考真实焦段和精确内参待验证。"
+  ],
+  "failures": []
+}

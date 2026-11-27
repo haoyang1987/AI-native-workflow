@@ -1,0 +1,64 @@
+{
+  "session": "01a1d5f0-f940-7b82-bba3-521837043812",
+  "reviewer": "independent_visual_review_hop3",
+  "scope": "本会话新产生的关键帧联系表、S01/S02/S03并排图、俯视路线图，以及setup/bake/camera证据文件。",
+  "result": "REVIEW_ONLY_NOT_STAGE_GATE",
+  "observations": [
+    {
+      "item": "continuous_chain",
+      "observation": "关键帧与三张并排图中可识别连续椭圆链节，从手柄延伸至单头铁球；不再表现为孤立点。",
+      "boundary": "静帧未覆盖每帧的遮挡和连接读感。"
+    },
+    {
+      "item": "ball_scale",
+      "observation": "铁球在800×1000画幅中明显可辨，S01与S02并排中体量接近参考的球/人物比例。setup报告直径1.04m、人物可见高度1.30956m，比值约0.794。",
+      "boundary": "世界尺寸比来自setup元数据；透视投影比例随球与人物深度变化。"
+    },
+    {
+      "item": "opening_connection",
+      "observation": "F1联系表可见球、链和角色手柄相连；球没有作为孤立摆件搁在家具上。",
+      "boundary": "未在独立审阅中重新运行物理求解。"
+    },
+    {
+      "item": "arc_readability",
+      "observation": "F1/F45/F60/F75/F90/F100的球相对角色方位明显改变，能读出绕身弧线；链形从弯曲到伸展，F104–106趋向墙上沿。",
+      "boundary": "静帧能证明方位变化，不能单独证明整段速度、惯性滞后、无瞬移或实时播放观感。"
+    },
+    {
+      "item": "impact_readability",
+      "observation": "F104–105球贴近授权墙上沿，F106墙段已分成可辨碎块，F112及以后碎块明显崩开。接触表现更像压/擦墙上沿；碎墙前后关系可读。setup报告首次表面接触F104、3.4333秒，F106释放碎块，接触时reach约2.162m。",
+      "boundary": "静帧不能证明碎墙释放由碰撞事件自动触发，也不能独立确认每个碎块最终落地。"
+    },
+    {
+      "item": "camera",
+      "observation": "三张并排的左右两侧均有明显墙面厚度和斜俯视关系，灰模侧不是正下方视图。camera证据报告PERSP、50/46mm，且原相机动画保留。",
+      "boundary": "参考精确焦距、相机高度与镜头内参仍未验证。"
+    },
+    {
+      "item": "fixed_length_and_bake",
+      "observation": "setup记录固定链长1.92m、无球位置关键帧；bake记录270帧13对象已烘焙，位置/转角重放误差均为0。",
+      "boundary": "以上属于读取主流程证据结果，未独立重新烘焙或审查全部约束。"
+    },
+    {
+      "item": "top_route",
+      "observation": "四张俯视图按layout_geometry.json的逐帧hero轨迹及给定相机映射叠加，标出各镜头起止帧、方向和F106墙段退出。",
+      "boundary": "路线图仅表示角色中心线，不能替代胶囊体逐帧碰撞检查。"
+    }
+  ],
+  "unverified_hard_gates": [
+    "实时G5静音回放未由此子任务执行或核验",
+    "全270帧角色穿插hits与余量未由此子任务复算",
+    "固定链长、无球位置关键帧和解算因果仅依据主流程JSON，未独立检查blend",
+    "静帧不足以确认全片惯性节奏和命中后回弹/带随的持续可读性"
+  ],
+  "outputs": [
+    "out\\K2_006A01_g1_flail_top_S01.png",
+    "out\\K2_006A01_g1_flail_top_S02.png",
+    "out\\K2_006A01_g1_flail_top_S03.png",
+    "out\\K2_006A01_g1_flail_top_overview.png",
+    "out\\compare\\K2_006A01_g1_flail_S01_sidebyside.png",
+    "out\\compare\\K2_006A01_g1_flail_S02_sidebyside.png",
+    "out\\compare\\K2_006A01_g1_flail_S03_sidebyside.png"
+  ],
+  "generated_at": "2026-11-14T01:50:52.942141+08:00"
+}

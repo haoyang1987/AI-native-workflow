@@ -1,0 +1,29 @@
+SLG_INTEL P0 阶段 B 自检 · 2026-11-13
+session: slg20261113_write
+stage: write
+result: PASS
+
+PASS | 正文版式 | 正文仅一句「今日无重点」；2 个 B 级候选不足最低 3 卡，未硬凑或拆卡
+PASS | 无裸 URL | 报告网页地址均为 Markdown 可点击链接
+PASS | 链接来源 | 所有报告网页链接逐一匹配原始 JSONL url；未构造新链接
+PASS | 附录六节 | 六个二级标题齐全、顺序与 FORMAT_v2.md 一致
+PASS | 停用源仅列未采 | 停用名称仅在「未采到的源」出现；不在评分、摘录或正文条目出现
+PASS | YAML SHA 与 BRIEF | Python 对 inputs 两 YAML 按原始字节重算 SHA256，全长小写且与 BRIEF 一致
+PASS | 候选评分与行动门槛 | 逐对象五维 0–2、合计、B/C 分级与行动门槛已核对
+PASS | TopN 与对照组 | 合格总计 2／12，竞品 2／5，创作者 0／3，工具 0／3；Tiles Survive! 单列
+PASS | 昨日变化与聚簇 | 17 条 changed=true 按对象合为 14 条评分对象；29 条未变化记录不评分、不复述旧机制
+PASS | 统计一致 | 54 = 51 拒收 + 3 合格但仅留附录；合格记录聚簇后为 2 个对象；正文入报 0
+PASS | 事实假设待验证 | 附录原文摘录分区；新增设计建议、未实机、7 天去重缺口均明确标注
+PASS | 原文与数值溯源 | 关键更新原文直接从 raw 写入；版本和日期直接使用 baseline_values 与本轮 metrics；未引用收入、榜单、在投素材数字
+PASS | 只读输入未改动 | 指定控制文件与 raw 全部文件写入前后 SHA256 一致
+PASS | 执行范围 | 仅本地成稿；未转派、未联网、未登录、未发消息、未上传、未 sleep
+PASS | UTF-8 无 BOM | 正文、附录与筛选台账可严格按 UTF-8 解码且无 BOM；自检与 EXIT 使用同一写入函数
+
+证据边界：PASS 表示本轮成稿与文件契约通过，不表示实机、独立三角验证、完整 7 天 seen 检查或效果实验已完成。
+配置 SHA256：
+filter_rules.yaml: 687c8b0c480663e50427304bfc3f8321ec8da3d5ee8f323f7886effdfdc29fb2
+sources.yaml: c52d2ffc2950767d6e57b045c407062f0332c3fe9c9ba2df36c7a905cd45e41e
+
+正文 SHA256: 7fc54a615cfadc0e54847e301752293b0c1ab8835ac62888713fecc31bfb925e
+附录 SHA256: f2514f1999d163dd50d0cd43655f10dabd33b4248bae4e38b2c092ff8fdf8892
+筛选台账 SHA256: 575c8782c0931cb4e0a1f9828fc0d5c85046dbd143e81dccbd729fd216d0a2b0

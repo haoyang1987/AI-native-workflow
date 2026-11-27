@@ -1,0 +1,491 @@
+{
+ "method": "按当帧站立队员的横向范围划分正面、左翼及右翼，计算渲染实例到最近站立队员的平面距离。图中统计全尺寸或半尺寸以上的可见轮廓；仅用于密度比较的距离取自交接帧三侧各自第3近个体的最大值。",
+ "handoff_sample_distance_m": 2.2081329269387626,
+ "combat_frames": 674,
+ "frames_without_nearby_by_sector": {
+  "front": [],
+  "left": [
+   901,
+   1165,
+   1166,
+   1167,
+   1168,
+   1169,
+   1170,
+   1171,
+   1172,
+   1173,
+   1174
+  ],
+  "right": [
+   908,
+   909,
+   922
+  ]
+ },
+ "samples": [
+  {
+   "frame": 781,
+   "shot": "S07",
+   "front": 5,
+   "front_nearest_m": 1.6396031021510578,
+   "left": 3,
+   "left_nearest_m": 1.8042291461825248,
+   "right": 3,
+   "right_nearest_m": 2.1273243029534212,
+   "ids": {
+    "front": 3794,
+    "left": 2223,
+    "right": 2953
+   },
+   "rg4": {
+    "front": 5,
+    "front_nearest_m": 1.6396031021510578,
+    "left": 3,
+    "left_nearest_m": 1.8042291461825248,
+    "right": 3,
+    "right_nearest_m": 2.1273243029534212
+   }
+  },
+  {
+   "frame": 800,
+   "shot": "S07",
+   "front": 13,
+   "front_nearest_m": 1.1582215217465435,
+   "left": 7,
+   "left_nearest_m": 1.469392947746769,
+   "right": 5,
+   "right_nearest_m": 1.469378513334188,
+   "ids": {
+    "front": 1141,
+    "left": 2665,
+    "right": 4275
+   },
+   "rg4": {
+    "front": 13,
+    "front_nearest_m": 1.0947479751745839,
+    "left": 7,
+    "left_nearest_m": 1.4285950839761759,
+    "right": 5,
+    "right_nearest_m": 1.4562207385939654
+   }
+  },
+  {
+   "frame": 813,
+   "shot": "S07",
+   "front": 14,
+   "front_nearest_m": 1.0223008800965787,
+   "left": 3,
+   "left_nearest_m": 2.017846020836339,
+   "right": 3,
+   "right_nearest_m": 1.5596853097773318,
+   "ids": {
+    "front": 586,
+    "left": 2106,
+    "right": 3354
+   },
+   "rg4": {
+    "front": 14,
+    "front_nearest_m": 0.6603426455252798,
+    "left": 2,
+    "left_nearest_m": 1.9799167106507713,
+    "right": 13,
+    "right_nearest_m": 1.2319607993421937
+   }
+  },
+  {
+   "frame": 834,
+   "shot": "S07",
+   "front": 28,
+   "front_nearest_m": 0.3574787645431278,
+   "left": 10,
+   "left_nearest_m": 1.258151013435601,
+   "right": 22,
+   "right_nearest_m": 0.678899060385564,
+   "ids": {
+    "front": 195,
+    "left": 1341,
+    "right": 1322
+   },
+   "rg4": {
+    "front": 30,
+    "front_nearest_m": 0.17796489496787182,
+    "left": 16,
+    "left_nearest_m": 0.8496454677066478,
+    "right": 31,
+    "right_nearest_m": 0.3702151932272677
+   }
+  },
+  {
+   "frame": 850,
+   "shot": "S07",
+   "front": 33,
+   "front_nearest_m": 0.4455796315603333,
+   "left": 21,
+   "left_nearest_m": 0.7319578605702899,
+   "right": 9,
+   "right_nearest_m": 1.560363862011415,
+   "ids": {
+    "front": 3335,
+    "left": 3204,
+    "right": 696
+   },
+   "rg4": {
+    "front": 33,
+    "front_nearest_m": 0.10830509404843851,
+    "left": 22,
+    "left_nearest_m": 0.14865901811870175,
+    "right": 9,
+    "right_nearest_m": 1.2851927964318304
+   }
+  },
+  {
+   "frame": 878,
+   "shot": "S07",
+   "front": 27,
+   "front_nearest_m": 0.6833658204882178,
+   "left": 5,
+   "left_nearest_m": 1.4083598709079412,
+   "right": 4,
+   "right_nearest_m": 1.8687055672260113,
+   "ids": {
+    "front": 1319,
+    "left": 3638,
+    "right": 767
+   },
+   "rg4": {
+    "front": 23,
+    "front_nearest_m": 0.598396100444478,
+    "left": 5,
+    "left_nearest_m": 1.652664782784381,
+    "right": 0,
+    "right_nearest_m": 2.2407589348039334
+   }
+  },
+  {
+   "frame": 931,
+   "shot": "S07",
+   "front": 8,
+   "front_nearest_m": 0.8008836852156127,
+   "left": 8,
+   "left_nearest_m": 1.4104530566055449,
+   "right": 11,
+   "right_nearest_m": 0.905005967638264,
+   "ids": {
+    "front": 691,
+    "left": 3997,
+    "right": 3990
+   },
+   "rg4": {
+    "front": 2,
+    "front_nearest_m": 1.4991795623270026,
+    "left": 0,
+    "left_nearest_m": 2.3788686648968214,
+    "right": 1,
+    "right_nearest_m": 1.9260368965257337
+   }
+  },
+  {
+   "frame": 960,
+   "shot": "S07",
+   "front": 42,
+   "front_nearest_m": 0.9454689276170121,
+   "left": 8,
+   "left_nearest_m": 1.0732939498334149,
+   "right": 12,
+   "right_nearest_m": 0.705040123745273,
+   "ids": {
+    "front": 1328,
+    "left": 1614,
+    "right": 3864
+   },
+   "rg4": {
+    "front": 0,
+    "front_nearest_m": 2.6251435463914388,
+    "left": 0,
+    "left_nearest_m": 3.2036635908272397,
+    "right": 0,
+    "right_nearest_m": 2.6948583149497165
+   }
+  },
+  {
+   "frame": 961,
+   "shot": "S08",
+   "front": 43,
+   "front_nearest_m": 0.9716059065043232,
+   "left": 9,
+   "left_nearest_m": 1.0249485744721727,
+   "right": 10,
+   "right_nearest_m": 0.9647454190739356,
+   "ids": {
+    "front": 1295,
+    "left": 1614,
+    "right": 1007
+   },
+   "rg4": {
+    "front": 0,
+    "front_nearest_m": 2.7990913341091486,
+    "left": 0,
+    "left_nearest_m": 3.159822886244753,
+    "right": 0,
+    "right_nearest_m": 3.1265058932546226
+   }
+  },
+  {
+   "frame": 1051,
+   "shot": "S08",
+   "front": 31,
+   "front_nearest_m": 0.9023115766059899,
+   "left": 10,
+   "left_nearest_m": 0.9374343393243901,
+   "right": 13,
+   "right_nearest_m": 1.0836452141241875,
+   "ids": {
+    "front": 2761,
+    "left": 1124,
+    "right": 4379
+   },
+   "rg4": {
+    "front": 0,
+    "front_nearest_m": 5.364839880762807,
+    "left": 0,
+    "left_nearest_m": 5.801812380423044,
+    "right": 0,
+    "right_nearest_m": 6.074907727622707
+   }
+  },
+  {
+   "frame": 1089,
+   "shot": "S08",
+   "front": 24,
+   "front_nearest_m": 0.89176538011825,
+   "left": 13,
+   "left_nearest_m": 1.1417382140813834,
+   "right": 8,
+   "right_nearest_m": 1.3426515871344773,
+   "ids": {
+    "front": 1295,
+    "left": 3396,
+    "right": 1234
+   },
+   "rg4": {
+    "front": 0,
+    "front_nearest_m": 6.224781379249659,
+    "left": 0,
+    "left_nearest_m": 6.082523456528167,
+    "right": 0,
+    "right_nearest_m": 6.43022288545987
+   }
+  },
+  {
+   "frame": 1141,
+   "shot": "S09",
+   "front": 20,
+   "front_nearest_m": 0.8561118553349341,
+   "left": 5,
+   "left_nearest_m": 1.0547783745295805,
+   "right": 5,
+   "right_nearest_m": 1.4144138698523026,
+   "ids": {
+    "front": 1295,
+    "left": 1439,
+    "right": 3887
+   },
+   "rg4": {
+    "front": 0,
+    "front_nearest_m": 6.1677512189678865,
+    "left": 0,
+    "left_nearest_m": 6.748816344563311,
+    "right": 0,
+    "right_nearest_m": 6.9713332367636145
+   }
+  },
+  {
+   "frame": 1181,
+   "shot": "S09",
+   "front": 9,
+   "front_nearest_m": 1.265398990709897,
+   "left": 13,
+   "left_nearest_m": 0.7694759501235351,
+   "right": 5,
+   "right_nearest_m": 1.0265399111725273,
+   "ids": {
+    "front": 3418,
+    "left": 544,
+    "right": 1234
+   },
+   "rg4": {
+    "front": 0,
+    "front_nearest_m": 7.3286176447896585,
+    "left": 0,
+    "left_nearest_m": 6.994744570955259,
+    "right": 0,
+    "right_nearest_m": 7.927195230604218
+   }
+  },
+  {
+   "frame": 1261,
+   "shot": "S09",
+   "front": 9,
+   "front_nearest_m": 1.215092024199398,
+   "left": 13,
+   "left_nearest_m": 0.9191568798704646,
+   "right": 4,
+   "right_nearest_m": 1.0945910054524053,
+   "ids": {
+    "front": 3418,
+    "left": 1453,
+    "right": 1801
+   },
+   "rg4": {
+    "front": 0,
+    "front_nearest_m": 7.130295001301926,
+    "left": 0,
+    "left_nearest_m": 7.473391882172164,
+    "right": 0,
+    "right_nearest_m": 7.580500530575037
+   }
+  },
+  {
+   "frame": 1317,
+   "shot": "S09",
+   "front": 10,
+   "front_nearest_m": 0.8998876847751136,
+   "left": 10,
+   "left_nearest_m": 0.9255226637524787,
+   "right": 2,
+   "right_nearest_m": 2.162661513237193,
+   "ids": {
+    "front": 1550,
+    "left": 3920,
+    "right": 4205
+   },
+   "rg4": {
+    "front": 0,
+    "front_nearest_m": 6.803748822583345,
+    "left": 0,
+    "left_nearest_m": 7.133332668084827,
+    "right": 0,
+    "right_nearest_m": 7.402263079313235
+   }
+  },
+  {
+   "frame": 1392,
+   "shot": "S09",
+   "front": 8,
+   "front_nearest_m": 0.6968094442581065,
+   "left": 12,
+   "left_nearest_m": 0.8856670191193838,
+   "right": 4,
+   "right_nearest_m": 0.704127768498821,
+   "ids": {
+    "front": 2761,
+    "left": 3920,
+    "right": 1550
+   },
+   "rg4": {
+    "front": 0,
+    "front_nearest_m": 6.807347324219878,
+    "left": 0,
+    "left_nearest_m": 6.892236751683262,
+    "right": 0,
+    "right_nearest_m": 6.8607628696888145
+   }
+  },
+  {
+   "frame": 1401,
+   "shot": "S10",
+   "front": 9,
+   "front_nearest_m": 0.6913976220200224,
+   "left": 11,
+   "left_nearest_m": 0.8815830354550253,
+   "right": 4,
+   "right_nearest_m": 0.6985978237795404,
+   "ids": {
+    "front": 2761,
+    "left": 3920,
+    "right": 1550
+   },
+   "rg4": {
+    "front": 0,
+    "front_nearest_m": 6.423111946843866,
+    "left": 0,
+    "left_nearest_m": 7.011531806049054,
+    "right": 0,
+    "right_nearest_m": 6.438180325237607
+   }
+  },
+  {
+   "frame": 1427,
+   "shot": "S10",
+   "front": 9,
+   "front_nearest_m": 0.6758048487509418,
+   "left": 11,
+   "left_nearest_m": 0.8698982671135129,
+   "right": 4,
+   "right_nearest_m": 0.6826525371071184,
+   "ids": {
+    "front": 2761,
+    "left": 3920,
+    "right": 1550
+   },
+   "rg4": {
+    "front": 0,
+    "front_nearest_m": 5.216978809786917,
+    "left": 0,
+    "left_nearest_m": 5.7600747459185495,
+    "right": 0,
+    "right_nearest_m": 5.219350749681299
+   }
+  },
+  {
+   "frame": 1454,
+   "shot": "S10",
+   "front": 9,
+   "front_nearest_m": 0.6596807435229558,
+   "left": 12,
+   "left_nearest_m": 0.8579482869244909,
+   "right": 4,
+   "right_nearest_m": 0.6661441431505591,
+   "ids": {
+    "front": 2761,
+    "left": 3920,
+    "right": 1550
+   },
+   "rg4": {
+    "front": 0,
+    "front_nearest_m": 3.885086825964463,
+    "left": 0,
+    "left_nearest_m": 4.466789846263579,
+    "right": 0,
+    "right_nearest_m": 3.9590034678703208
+   }
+  }
+ ],
+ "result": "PASS",
+ "shots": [
+  "S07",
+  "S08",
+  "S09",
+  "S10"
+ ],
+ "reviewed_blend_sha256": "a608ae64e2d1911f31e26c4a669ea439a16cc44a73ec3740a071033fe38073da",
+ "visual_observations": {
+  "S07": "F834 同刻对照中，RG4 画面右下伸到队员身后的怪群已收回。RG5 最前一排在小队前侧，左右肩仍有来怪。",
+  "S08": "F1051 七枚脚圈仍能辨认。怪群从巨怪两侧向斑马线和队伍两端接近，RG4 的大片空路已被补位个体占据。",
+  "S09": "F1261 两名队员的浅色轮廓仍可辨认，补位者从巨怪左右向两人接近。螺带遮挡正面的一部分，俯视可见中间仍有活体。",
+  "S10": "F1454 失败面板挡住中部。面板下缘和局部俯视显示尸潮停留在最后两人的前侧，两边仍有补位；F1455 转入宣传棚。",
+  "front_elimination": "实例 3379 在 F878 受击、F883 离场，后继个体接到较远的前沿。实例 603 的命中与离场在 F1253、F1258。",
+  "rear_advance": "F1261 至 F1317 可用左右两处同 ID 的头部投影辨认后排前移，画面两边均有持续补位。"
+ },
+ "evidence": [
+  "out/compare/RG4_RG5_S07_encircle_F834.png",
+  "out/compare/RG4_RG5_S08_encircle_F1051.png",
+  "out/compare/RG4_RG5_S09_encircle_F1261.png",
+  "out/compare/RG4_RG5_S10_encircle_F1454.png",
+  "qa/encircle_contact.png",
+  "qa/encircle_per_frame.csv",
+  "qa/preview_front.png",
+  "qa/preview_rear.png"
+ ]
+}

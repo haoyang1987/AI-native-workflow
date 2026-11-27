@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>Echo</title><style>*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#f4f5f7}
+body{font-family:"Microsoft YaHei",Arial,sans-serif;color:#182238}
+#stage{position:relative;overflow:hidden;background:#f4f5f7}
+.txt{display:block;white-space:nowrap;overflow:hidden;line-height:1.45;font-weight:400}
+.nav{position:absolute;color:#8c94a0;font-size:14px;text-align:center}
+.nav .txt{width:100%;height:100%;line-height:1.45;padding-top:12px}
+.phonetic{position:absolute;color:#182238;font-size:18px;text-align:center}
+.phonetic .txt{width:100%;height:100%;line-height:1.45}
+.audio{position:absolute;display:flex;align-items:center;justify-content:center}
+.audio svg{width:25px;height:25px;display:block}
+.letters{position:absolute;display:flex;align-items:center;justify-content:center;gap:4px}
+.slot{display:flex;align-items:center;justify-content:center;flex:0 0 auto;border-bottom:0 solid transparent}
+.slot.empty,.slot.open{border-bottom:2px solid #8c94a0}
+.letter .txt{width:100%;height:100%;font-family:Georgia,serif;text-align:center}
+.ok .txt{color:#0e9f6e}.err .txt{color:#c44f5f}.typed .txt{color:#182238}
+.submit{position:absolute;color:#8c94a0;font-size:14px;text-align:center}
+.submit .txt{width:100%;height:100%;line-height:1.45;padding-top:12px}
+.meaning{position:absolute;color:#182238;text-align:center}
+.meaning .txt{width:100%;height:100%;line-height:1.45}
+.retry{position:absolute;color:#8c94a0;font-size:13px;text-align:center}
+.retry .txt{width:100%;height:100%;line-height:1.45}
+.skip{position:absolute;color:#8c94a0;font-size:14px;text-align:center}
+.skip .txt{width:100%;height:100%;line-height:1.45;padding-top:12px}
+.progress{position:absolute}
+.progress .count{position:absolute;right:0;top:0;width:64px;height:28px;color:#8c94a0;font-size:13px;text-align:right}
+.progress .count .txt{width:100%;height:100%;line-height:1.45}
+.progress .bar{position:absolute;left:0;bottom:3px;width:100%;height:4px;background:#0e9f6e}
+#keyboard{position:absolute;left:0;background:#eef0f2}
+.key{position:absolute;background:#f5f6f8;border-bottom:1px solid #d9dde5;border-radius:7px}
+.ret{display:flex;align-items:center;justify-content:center;color:#182238;font-size:14px}
+.ret .txt{width:100%;height:100%;line-height:1.45;padding-top:18px;text-align:center}
+.annot{position:absolute;color:#8c94a0;font-size:12px;text-align:left}
+.annot .txt{width:100%;height:100%;line-height:1.45}
+.entry{position:absolute;left:-10px;top:-10px;width:1px;height:1px;opacity:0}
+#stage{width:820px;height:1180px}.letters .slot{height:90px}#keyboard{top:860px;height:320px}</style></head><body><div id="stage"><div class="nav" data-el="nav_prev" style="left:44px;top:34px;width:120px;height:44px"><span class="txt" data-text>← 上一词</span></div><div class="nav" data-el="nav_next" style="left:656px;top:34px;width:120px;height:44px"><span class="txt" data-text>下一词 →</span></div><div class="audio" data-el="audio_btn" style="left:500px;top:86px;width:48px;height:48px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#8c94a0"/><path d="M16 9.2a4 4 0 0 1 0 5.6M18.4 6.8a7.5 7.5 0 0 1 0 10.4" fill="none" stroke="#8c94a0" stroke-width="1.6" stroke-linecap="round"/></svg></div><div class="letters" data-el="letters" data-enterkeyhint="done" style="left:110px;top:220px;width:540px;height:90px"><span class="slot typed letter" data-slot="typed" style="width:52px;height:90px"><span class="txt" data-text style="font-size:56px">e</span></span><span class="slot typed letter" data-slot="typed" style="width:52px;height:90px"><span class="txt" data-text style="font-size:56px">n</span></span><span class="slot typed letter" data-slot="typed" style="width:52px;height:90px"><span class="txt" data-text style="font-size:56px">v</span></span><span class="slot open" data-slot="open" style="width:52px;height:90px"></span></div><div class="submit" data-el="submit_text" style="left:670px;top:243px;width:100px;height:44px"><span class="txt" data-text>提交 ↵</span></div><input class="entry" aria-label="作答框" enterkeyhint="done" tabindex="-1"><div class="meaning" data-el="meaning" style="left:190px;top:340px;width:440px;height:42px"><span class="txt" data-text style="font-size:24px">n. 环境；周围状况</span></div><div class="retry" data-el="retry_counter" style="left:190px;top:400px;width:200px;height:28px"><span class="txt" data-text>回炉 2</span></div><div class="skip" data-el="skip" style="left:650px;top:760px;width:120px;height:48px"><span class="txt" data-text>跳过（Tab）</span></div><div class="progress" data-el="progress" style="left:180px;top:760px;width:460px;height:50px"><div class="count"><span class="txt" data-text>16/20</span></div><div class="bar"></div></div><div id="keyboard" data-el="keyboard" style="top:860px;width:820px;height:320px"><div class="key" style="left:44px;top:40px;width:66px;height:44px"></div><div class="key" style="left:118px;top:40px;width:66px;height:44px"></div><div class="key" style="left:192px;top:40px;width:66px;height:44px"></div><div class="key" style="left:266px;top:40px;width:66px;height:44px"></div><div class="key" style="left:340px;top:40px;width:66px;height:44px"></div><div class="key" style="left:414px;top:40px;width:66px;height:44px"></div><div class="key" style="left:488px;top:40px;width:66px;height:44px"></div><div class="key" style="left:562px;top:40px;width:66px;height:44px"></div><div class="key" style="left:636px;top:40px;width:66px;height:44px"></div><div class="key" style="left:710px;top:40px;width:66px;height:44px"></div><div class="key" style="left:80px;top:92px;width:66px;height:44px"></div><div class="key" style="left:154px;top:92px;width:66px;height:44px"></div><div class="key" style="left:228px;top:92px;width:66px;height:44px"></div><div class="key" style="left:302px;top:92px;width:66px;height:44px"></div><div class="key" style="left:376px;top:92px;width:66px;height:44px"></div><div class="key" style="left:450px;top:92px;width:66px;height:44px"></div><div class="key" style="left:524px;top:92px;width:66px;height:44px"></div><div class="key" style="left:598px;top:92px;width:66px;height:44px"></div><div class="key" style="left:672px;top:92px;width:66px;height:44px"></div><div class="key" style="left:155px;top:144px;width:66px;height:44px"></div><div class="key" style="left:229px;top:144px;width:66px;height:44px"></div><div class="key" style="left:303px;top:144px;width:66px;height:44px"></div><div class="key" style="left:377px;top:144px;width:66px;height:44px"></div><div class="key" style="left:451px;top:144px;width:66px;height:44px"></div><div class="key" style="left:525px;top:144px;width:66px;height:44px"></div><div class="key" style="left:599px;top:144px;width:66px;height:44px"></div><div class="key" style="left:60px;top:200px;width:100px;height:60px"></div><div class="key" style="left:174px;top:200px;width:420px;height:60px"></div><div class="key" style="left:604px;top:200px;width:42px;height:60px"></div><div class="key ret" data-key="return" style="left:660px;top:220px;width:120px;height:60px"><span class="txt" data-text>提交 ↵</span></div><div class="annot" data-annot="kbd" style="left:20px;top:10px;width:280px;height:20px"><span class="txt" data-text>软键盘高度为假设值 320px</span></div></div></div></body></html>

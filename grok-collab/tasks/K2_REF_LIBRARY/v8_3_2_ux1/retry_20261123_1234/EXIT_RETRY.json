@@ -1,0 +1,99 @@
+{
+  "result": "FAIL",
+  "session": "UX1-RETRY-20261123",
+  "stage": "RETRY",
+  "attempts_this_stage": 1,
+  "total_update_attempts": 2,
+  "cli_error": "REPORT_API_409",
+  "expected_version": 3,
+  "observed_final_version": 3,
+  "reason": "正式CLI报告版本冲突，list及回读仍v3，未发布；授权受控重试次数已用尽",
+  "evidence": [
+    {
+      "check": "local_candidate_v8_3_2.html",
+      "path": "/workspace/tasks/K2_REF_LIBRARY/v8_3_2_ux1/retry_20261123_1234/local_candidate_v8_3_2.html",
+      "sha256": "bc8db484cd9b79c08cfc4263a3864aa28600052ed5fb47e457ff81b8912113d7"
+    },
+    {
+      "check": "before.html",
+      "path": "/workspace/tasks/K2_REF_LIBRARY/v8_3_2_ux1/retry_20261123_1234/before.html",
+      "sha256": "c354d939ffaf414343bea8b05683c886a1e83491a8b37b9860a8ac502fa57971"
+    },
+    {
+      "check": "before.headers.txt",
+      "path": "/workspace/tasks/K2_REF_LIBRARY/v8_3_2_ux1/retry_20261123_1234/before.headers.txt",
+      "sha256": "30e4ed19fbe385cd8937cb135617d8d4d0e50db0efae2a2c26b300064cf765eb"
+    },
+    {
+      "check": "final_deployed.html",
+      "path": "/workspace/tasks/K2_REF_LIBRARY/v8_3_2_ux1/retry_20261123_1234/final_deployed.html",
+      "sha256": "c354d939ffaf414343bea8b05683c886a1e83491a8b37b9860a8ac502fa57971"
+    },
+    {
+      "check": "final_deployed.headers.txt",
+      "path": "/workspace/tasks/K2_REF_LIBRARY/v8_3_2_ux1/retry_20261123_1234/final_deployed.headers.txt",
+      "sha256": "37198ff73cd25bebcffc576163954ae81b55cdb4116137eab3791d9cc015a902"
+    },
+    {
+      "check": "report_list_before.json",
+      "path": "/workspace/tasks/K2_REF_LIBRARY/v8_3_2_ux1/retry_20261123_1234/report_list_before.json",
+      "sha256": "a087aa8a1b78985dd01fb5cf1450a88aaad6e89dd6813c25cd96026041e887e8"
+    },
+    {
+      "check": "report_list_final.json",
+      "path": "/workspace/tasks/K2_REF_LIBRARY/v8_3_2_ux1/retry_20261123_1234/report_list_final.json",
+      "sha256": "a087aa8a1b78985dd01fb5cf1450a88aaad6e89dd6813c25cd96026041e887e8"
+    },
+    {
+      "check": "update_receipt.txt",
+      "path": "/workspace/tasks/K2_REF_LIBRARY/v8_3_2_ux1/retry_20261123_1234/update_receipt.txt",
+      "sha256": "381cf0777004836e3597e22a1548118b86e3334da854027ad1aaaa158f3ce555"
+    },
+    {
+      "check": "attempt_result.json",
+      "path": "/workspace/tasks/K2_REF_LIBRARY/v8_3_2_ux1/retry_20261123_1234/attempt_result.json",
+      "sha256": "5f7894b1bdcf774269e8b298df535b02416354fe4d70c5576a511cd5e01c4c3a"
+    },
+    {
+      "check": "RETRY_SCOPE.md",
+      "path": "/workspace/tasks/K2_REF_LIBRARY/v8_3_2_ux1/retry_20261123_1234/RETRY_SCOPE.md",
+      "sha256": "2f108d1f3a6023c929f8b26ede8739b9c841eb195a0a61a4ba7754d631e445dd"
+    },
+    {
+      "check": "RETRY_VALIDATION.json",
+      "path": "/workspace/tasks/K2_REF_LIBRARY/v8_3_2_ux1/retry_20261123_1234/RETRY_VALIDATION.json",
+      "sha256": "2b18eb0a44faa4188fee58d8e821b29d66f038db797ca246a34ee3cfc35c47a8"
+    },
+    {
+      "check": "deployed_filter_interactions.json",
+      "path": "/workspace/tasks/K2_REF_LIBRARY/v8_3_2_ux1/retry_20261123_1234/deployed_filter_interactions.json",
+      "sha256": "2805a6bea5454baca02c001ddfb81a000347cb017e34ecec7e80c6598cf82d9b"
+    },
+    {
+      "check": "deployed_mark_filter_interactions.json",
+      "path": "/workspace/tasks/K2_REF_LIBRARY/v8_3_2_ux1/retry_20261123_1234/deployed_mark_filter_interactions.json",
+      "sha256": "2760e28ccdf73af3fc624a28264816cb1336da7d52939942031edece3e8348dc"
+    },
+    {
+      "check": "STATUS_RETRY.md",
+      "path": "/workspace/tasks/K2_REF_LIBRARY/v8_3_2_ux1/retry_20261123_1234/STATUS_RETRY.md",
+      "sha256": "923bb176dafe4b14f777c7b45775dc03cc60f8c674d93597c8aaabe6712878ca"
+    },
+    {
+      "check": "help_help.txt",
+      "path": "/workspace/tasks/K2_REF_LIBRARY/v8_3_2_ux1/retry_20261123_1234/help_help.txt",
+      "sha256": "0b254544b36094dd8a384153ababe0425808fb0e63371c12ef3b114f37473881"
+    },
+    {
+      "check": "help_report_help.txt",
+      "path": "/workspace/tasks/K2_REF_LIBRARY/v8_3_2_ux1/retry_20261123_1234/help_report_help.txt",
+      "sha256": "4574ef8cb51c37f18fe326c9ecd628963d71b5310d5097bf1793a7860471743a"
+    },
+    {
+      "check": "help_report_update_help.txt",
+      "path": "/workspace/tasks/K2_REF_LIBRARY/v8_3_2_ux1/retry_20261123_1234/help_report_update_help.txt",
+      "sha256": "9081fc34c77e0660ebd3bf9e68477405b3f2c773863bf718d3a90586f20ae63d"
+    }
+  ],
+  "next": "停止重试，保留本地v8.3.2；由父端统一向Jarvis交付具体服务端限制"
+}

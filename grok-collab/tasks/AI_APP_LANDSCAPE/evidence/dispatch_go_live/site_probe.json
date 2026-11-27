@@ -1,0 +1,62 @@
+{
+  "app_probes": [
+    {
+      "error": null,
+      "feishu_code": 0,
+      "feishu_msg": "ok",
+      "hints": {},
+      "http_code": 200,
+      "url_tail": "/bot/v3/info"
+    },
+    {
+      "error": null,
+      "feishu_code": 0,
+      "feishu_msg": "success",
+      "hints": {
+        "app.app_name": "浩洋的贾维斯",
+        "app.description": "",
+        "app.scene_type": 0,
+        "app.status": 1
+      },
+      "http_code": 200,
+      "url_tail": "/application/v6/applications/cli_a9317cce2df8dbc0?lang=zh_cn"
+    }
+  ],
+  "checks": {
+    "enterprise_self_built_app": {
+      "status": "验",
+      "verified": true,
+      "detail": {
+        "app_name_hint": "浩洋的贾维斯",
+        "ws_connected": true,
+        "note": "long-connection mode only supports enterprise self-built apps; WS connect succeeded"
+      }
+    },
+    "send_scopes": {
+      "status": "验",
+      "verified": true,
+      "detail": {
+        "inferred_from_live_send": true,
+        "feishu_code": 0,
+        "message_id": "om_x100b61e27dc3a0a0ce73a3327cee308",
+        "note": "live im/v1/messages success implies send-as-bot (or equivalent) granted"
+      }
+    },
+    "tenant_token": {
+      "error": null,
+      "feishu_code": 0,
+      "feishu_msg": "ok",
+      "http_code": 200,
+      "ok": true
+    },
+    "wsl_feishu_ws_egress": {
+      "status": "验",
+      "verified": true,
+      "detail": {
+        "ws_connected": true,
+        "host": "msg-frontier.feishu.cn"
+      }
+    }
+  },
+  "ts": "2026-11-06T13:18:38+0800"
+}

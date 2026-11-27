@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "/Users/zhaohaoyang/.local/bin/datalens",
+    "sql",
+    "SELECT table_catalog, table_schema, table_name\nFROM rs_dw.information_schema.tables\nWHERE lower(table_schema) = 'ad_tech' AND lower(table_name) LIKE '%koa%'\nAND lower(table_name) RLIKE '(chang|history|audit|activity|operat|budget|bid|campaign|creative|material)'\nUNION ALL\nSELECT table_catalog, table_schema, table_name\nFROM fpdw.information_schema.tables\nWHERE lower(table_schema) = 'koa_share' AND lower(table_name) RLIKE '(chang|history|audit|activity|operat|budget|bid|campaign|creative|material)'\nORDER BY 1,2,3\n",
+    "--max-rows",
+    "10000",
+    "--json"
+  ],
+  "start": "2026-11-26T00:06:37+08:00",
+  "end": "2026-11-26T00:06:41+08:00",
+  "returncode": 1
+}

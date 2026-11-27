@@ -1,0 +1,775 @@
+{
+  "stage": "MODIFY_V04",
+  "hop": 1,
+  "baseline_zip_sha256": "d848109d5b2b28067ea2520df80f72c63ac13071991c24f7e93381405f38b899",
+  "units": "world metres, +Y up",
+  "method": {
+    "hero": "GLTFLoader: original hero mesh with every skinned vertex via precise Box3; geometry-only import skips image decoding. Idle t=0. Foot sole to hair top, excludes independent game objects.",
+    "walls": "Rapier collider center + half-extent, and transformed vertices of stone/coping Three.js instances. Report nominal v0.3 1.65 separately from the 0.009 m mortar inset on its top course.",
+    "shed": "Actual roof slab upper edge used in report section 2; decorative strips recorded separately. Real economy drop/pickup/deposit fixture exercises paid tier changes and normal raiseShed on sim.step().",
+    "signage": "Uppermost vertex of the sign assembly above each back wall; comparison draw removes back wall target records. House wall body and roof upper edge measured separately.",
+    "collision": "Inventory covers all Rapier collider classes plus the x/z center and footprint of every fixed collider. Counts, classes and every fixed footprint match baseline; wall/shed heights are recorded separately.",
+    "scope": "Geometry and collider inspection in Node, without a browser or gameplay verdict."
+  },
+  "v03": {
+    "assets_sha256": {
+      "config.json": "82b5c6442a70a293a0fcddb06b057b99671802dfb9bf43f2ea4fd404e9c5d4ed",
+      "assets/k2/hero.glb": "3fc28f69a80a08b964f2bd13fa3e19b20d09c3de279bcf3330ef21429472ffea",
+      "assets/k2/survivor.glb": "9047bb1168057192db910a75af50ee9815e38d1102e607098a8ff559dddbbe85",
+      "src/characters.js": "f3a5ff67533d18e0ea15f467f9fd224594e4611ba17ce3cac718fe6e11e7e7cd",
+      "vendor/k2-rig.mjs": "5d04a9caee44b71d719423d756d6c36dfa27872b893d1eeadf293ddad2caf049"
+    },
+    "hero": {
+      "rest": {
+        "sole_y_m": -5.940082127564583e-9,
+        "hair_top_y_m": 2.014715227011327,
+        "height_m": 2.014715232951409
+      },
+      "idle_first": {
+        "sole_y_m": -0.00037393449490915644,
+        "hair_top_y_m": 1.9655944760433628,
+        "height_m": 1.965968410538272
+      }
+    },
+    "walls": [
+      {
+        "id": "A-front",
+        "physical_top_m": 1.65,
+        "visual_top_m": 1.641,
+        "courses": 3,
+        "stone_height_m": [
+          0.532
+        ],
+        "coping_count": 0,
+        "coping_thickness_m": [],
+        "sign_top_m": null
+      },
+      {
+        "id": "A-back",
+        "physical_top_m": 1.65,
+        "visual_top_m": 1.641,
+        "courses": 3,
+        "stone_height_m": [
+          0.532
+        ],
+        "coping_count": 0,
+        "coping_thickness_m": [],
+        "sign_top_m": null
+      },
+      {
+        "id": "A-left",
+        "physical_top_m": 1.65,
+        "visual_top_m": 1.641,
+        "courses": 3,
+        "stone_height_m": [
+          0.532
+        ],
+        "coping_count": 0,
+        "coping_thickness_m": [],
+        "sign_top_m": null
+      },
+      {
+        "id": "A-right",
+        "physical_top_m": 1.65,
+        "visual_top_m": 1.641,
+        "courses": 3,
+        "stone_height_m": [
+          0.532
+        ],
+        "coping_count": 0,
+        "coping_thickness_m": [],
+        "sign_top_m": null
+      },
+      {
+        "id": "B-front",
+        "physical_top_m": 1.65,
+        "visual_top_m": 1.641,
+        "courses": 3,
+        "stone_height_m": [
+          0.532
+        ],
+        "coping_count": 0,
+        "coping_thickness_m": [],
+        "sign_top_m": null
+      },
+      {
+        "id": "B-back",
+        "physical_top_m": 1.65,
+        "visual_top_m": 1.641,
+        "courses": 3,
+        "stone_height_m": [
+          0.532
+        ],
+        "coping_count": 0,
+        "coping_thickness_m": [],
+        "sign_top_m": null
+      },
+      {
+        "id": "B-left",
+        "physical_top_m": 1.65,
+        "visual_top_m": 1.641,
+        "courses": 3,
+        "stone_height_m": [
+          0.532
+        ],
+        "coping_count": 0,
+        "coping_thickness_m": [],
+        "sign_top_m": null
+      },
+      {
+        "id": "B-right",
+        "physical_top_m": 1.65,
+        "visual_top_m": 1.641,
+        "courses": 3,
+        "stone_height_m": [
+          0.532
+        ],
+        "coping_count": 0,
+        "coping_thickness_m": [],
+        "sign_top_m": null
+      },
+      {
+        "id": "C-front",
+        "physical_top_m": 1.65,
+        "visual_top_m": 1.641,
+        "courses": 3,
+        "stone_height_m": [
+          0.532
+        ],
+        "coping_count": 0,
+        "coping_thickness_m": [],
+        "sign_top_m": null
+      },
+      {
+        "id": "C-back",
+        "physical_top_m": 1.65,
+        "visual_top_m": 1.641,
+        "courses": 3,
+        "stone_height_m": [
+          0.532
+        ],
+        "coping_count": 0,
+        "coping_thickness_m": [],
+        "sign_top_m": null
+      },
+      {
+        "id": "C-left",
+        "physical_top_m": 1.65,
+        "visual_top_m": 1.641,
+        "courses": 3,
+        "stone_height_m": [
+          0.532
+        ],
+        "coping_count": 0,
+        "coping_thickness_m": [],
+        "sign_top_m": null
+      },
+      {
+        "id": "C-right",
+        "physical_top_m": 1.65,
+        "visual_top_m": 1.641,
+        "courses": 3,
+        "stone_height_m": [
+          0.532
+        ],
+        "coping_count": 0,
+        "coping_thickness_m": [],
+        "sign_top_m": null
+      }
+    ],
+    "street_houses": [],
+    "shed": [
+      {
+        "tier": 0,
+        "post_visual_m": [
+          2
+        ],
+        "post_physical_m": [
+          2
+        ],
+        "roof_upper_visual_m": 2.21,
+        "roof_upper_physical_m": 2.21,
+        "roof_ornament_top_m": 2.2425
+      },
+      {
+        "tier": 1,
+        "post_visual_m": [
+          2.42
+        ],
+        "post_physical_m": [
+          2.42
+        ],
+        "roof_upper_visual_m": 2.63,
+        "roof_upper_physical_m": 2.63,
+        "roof_ornament_top_m": 2.6625
+      },
+      {
+        "tier": 2,
+        "post_visual_m": [
+          2.84
+        ],
+        "post_physical_m": [
+          2.84
+        ],
+        "roof_upper_visual_m": 3.05,
+        "roof_upper_physical_m": 3.05,
+        "roof_ornament_top_m": 3.0825
+      }
+    ],
+    "signs_remaining_with_back_targets_removed": 0,
+    "collider_classes": {
+      "no-body/1": 1,
+      "1/1": 17,
+      "2/2": 7,
+      "0/2": 6,
+      "0/0": 1
+    },
+    "fixed_colliders": [
+      {
+        "x": 0,
+        "z": -4.5,
+        "bottom": -0.6,
+        "top": 0,
+        "width": 21,
+        "depth": 37
+      },
+      {
+        "x": 0,
+        "z": 2.65,
+        "bottom": 0,
+        "top": 1.65,
+        "width": 6.62,
+        "depth": 0.42
+      },
+      {
+        "x": 0,
+        "z": -2.65,
+        "bottom": 0,
+        "top": 1.65,
+        "width": 6.62,
+        "depth": 0.42
+      },
+      {
+        "x": -3.1,
+        "z": 0,
+        "bottom": 0,
+        "top": 1.65,
+        "width": 0.42,
+        "depth": 4.88
+      },
+      {
+        "x": 3.1,
+        "z": 0,
+        "bottom": 0,
+        "top": 1.65,
+        "width": 0.42,
+        "depth": 4.88
+      },
+      {
+        "x": 0,
+        "z": -5.25,
+        "bottom": 0,
+        "top": 1.65,
+        "width": 6.62,
+        "depth": 0.42
+      },
+      {
+        "x": 0,
+        "z": -10.55,
+        "bottom": 0,
+        "top": 1.65,
+        "width": 6.62,
+        "depth": 0.42
+      },
+      {
+        "x": -3.1,
+        "z": -7.9,
+        "bottom": 0,
+        "top": 1.65,
+        "width": 0.42,
+        "depth": 4.88
+      },
+      {
+        "x": 3.1,
+        "z": -7.9,
+        "bottom": 0,
+        "top": 1.65,
+        "width": 0.42,
+        "depth": 4.88
+      },
+      {
+        "x": 0,
+        "z": -13.15,
+        "bottom": 0,
+        "top": 1.65,
+        "width": 6.62,
+        "depth": 0.42
+      },
+      {
+        "x": 0,
+        "z": -18.450001,
+        "bottom": 0,
+        "top": 1.65,
+        "width": 6.62,
+        "depth": 0.42
+      },
+      {
+        "x": -3.1,
+        "z": -15.8,
+        "bottom": 0,
+        "top": 1.65,
+        "width": 0.42,
+        "depth": 4.88
+      },
+      {
+        "x": 3.1,
+        "z": -15.8,
+        "bottom": 0,
+        "top": 1.65,
+        "width": 0.42,
+        "depth": 4.88
+      },
+      {
+        "x": 3.61,
+        "z": 9.89,
+        "bottom": 0,
+        "top": 2,
+        "width": 0.18,
+        "depth": 0.18
+      },
+      {
+        "x": 3.61,
+        "z": 11.41,
+        "bottom": 0,
+        "top": 2,
+        "width": 0.18,
+        "depth": 0.18
+      },
+      {
+        "x": 5.69,
+        "z": 9.89,
+        "bottom": 0,
+        "top": 2,
+        "width": 0.18,
+        "depth": 0.18
+      },
+      {
+        "x": 5.69,
+        "z": 11.41,
+        "bottom": 0,
+        "top": 2,
+        "width": 0.18,
+        "depth": 0.18
+      },
+      {
+        "x": 4.65,
+        "z": 10.65,
+        "bottom": 1.99,
+        "top": 2.21,
+        "width": 2.6,
+        "depth": 2.05
+      }
+    ]
+  },
+  "v04": {
+    "assets_sha256": {
+      "config.json": "9e049b67073ae10849943f6ebe5340948a79127bbb07cb03ff0e764844b524d3",
+      "assets/k2/hero.glb": "3fc28f69a80a08b964f2bd13fa3e19b20d09c3de279bcf3330ef21429472ffea",
+      "assets/k2/survivor.glb": "9047bb1168057192db910a75af50ee9815e38d1102e607098a8ff559dddbbe85",
+      "src/characters.js": "f3a5ff67533d18e0ea15f467f9fd224594e4611ba17ce3cac718fe6e11e7e7cd",
+      "vendor/k2-rig.mjs": "5d04a9caee44b71d719423d756d6c36dfa27872b893d1eeadf293ddad2caf049"
+    },
+    "hero": {
+      "rest": {
+        "sole_y_m": -5.940082127564583e-9,
+        "hair_top_y_m": 2.014715227011327,
+        "height_m": 2.014715232951409
+      },
+      "idle_first": {
+        "sole_y_m": -0.00037393449490915644,
+        "hair_top_y_m": 1.9655944760433628,
+        "height_m": 1.965968410538272
+      }
+    },
+    "walls": [
+      {
+        "id": "A-front",
+        "physical_top_m": 1.8,
+        "visual_top_m": 1.8,
+        "courses": 2,
+        "stone_height_m": [
+          0.822
+        ],
+        "coping_count": 4,
+        "coping_thickness_m": [
+          0.12
+        ],
+        "sign_top_m": null
+      },
+      {
+        "id": "A-back",
+        "physical_top_m": 1.8,
+        "visual_top_m": 1.8,
+        "courses": 2,
+        "stone_height_m": [
+          0.822
+        ],
+        "coping_count": 4,
+        "coping_thickness_m": [
+          0.12
+        ],
+        "sign_top_m": 2.94
+      },
+      {
+        "id": "A-left",
+        "physical_top_m": 1.8,
+        "visual_top_m": 1.8,
+        "courses": 2,
+        "stone_height_m": [
+          0.822
+        ],
+        "coping_count": 4,
+        "coping_thickness_m": [
+          0.12
+        ],
+        "sign_top_m": null
+      },
+      {
+        "id": "A-right",
+        "physical_top_m": 1.8,
+        "visual_top_m": 1.8,
+        "courses": 2,
+        "stone_height_m": [
+          0.822
+        ],
+        "coping_count": 4,
+        "coping_thickness_m": [
+          0.12
+        ],
+        "sign_top_m": null
+      },
+      {
+        "id": "B-front",
+        "physical_top_m": 1.8,
+        "visual_top_m": 1.8,
+        "courses": 2,
+        "stone_height_m": [
+          0.822
+        ],
+        "coping_count": 4,
+        "coping_thickness_m": [
+          0.12
+        ],
+        "sign_top_m": null
+      },
+      {
+        "id": "B-back",
+        "physical_top_m": 1.8,
+        "visual_top_m": 1.8,
+        "courses": 2,
+        "stone_height_m": [
+          0.822
+        ],
+        "coping_count": 4,
+        "coping_thickness_m": [
+          0.12
+        ],
+        "sign_top_m": 2.94
+      },
+      {
+        "id": "B-left",
+        "physical_top_m": 1.8,
+        "visual_top_m": 1.8,
+        "courses": 2,
+        "stone_height_m": [
+          0.822
+        ],
+        "coping_count": 4,
+        "coping_thickness_m": [
+          0.12
+        ],
+        "sign_top_m": null
+      },
+      {
+        "id": "B-right",
+        "physical_top_m": 1.8,
+        "visual_top_m": 1.8,
+        "courses": 2,
+        "stone_height_m": [
+          0.822
+        ],
+        "coping_count": 4,
+        "coping_thickness_m": [
+          0.12
+        ],
+        "sign_top_m": null
+      },
+      {
+        "id": "C-front",
+        "physical_top_m": 1.8,
+        "visual_top_m": 1.8,
+        "courses": 2,
+        "stone_height_m": [
+          0.822
+        ],
+        "coping_count": 4,
+        "coping_thickness_m": [
+          0.12
+        ],
+        "sign_top_m": null
+      },
+      {
+        "id": "C-back",
+        "physical_top_m": 1.8,
+        "visual_top_m": 1.8,
+        "courses": 2,
+        "stone_height_m": [
+          0.822
+        ],
+        "coping_count": 4,
+        "coping_thickness_m": [
+          0.12
+        ],
+        "sign_top_m": 2.94
+      },
+      {
+        "id": "C-left",
+        "physical_top_m": 1.8,
+        "visual_top_m": 1.8,
+        "courses": 2,
+        "stone_height_m": [
+          0.822
+        ],
+        "coping_count": 4,
+        "coping_thickness_m": [
+          0.12
+        ],
+        "sign_top_m": null
+      },
+      {
+        "id": "C-right",
+        "physical_top_m": 1.8,
+        "visual_top_m": 1.8,
+        "courses": 2,
+        "stone_height_m": [
+          0.822
+        ],
+        "coping_count": 4,
+        "coping_thickness_m": [
+          0.12
+        ],
+        "sign_top_m": null
+      }
+    ],
+    "street_houses": [
+      {
+        "center_xz_m": [
+          -3.65,
+          14.38
+        ],
+        "wall_top_m": 2.55,
+        "roof_top_m": 2.67
+      },
+      {
+        "center_xz_m": [
+          2.1,
+          14.44
+        ],
+        "wall_top_m": 2.68,
+        "roof_top_m": 2.8
+      }
+    ],
+    "shed": [
+      {
+        "tier": 0,
+        "post_visual_m": [
+          2.79
+        ],
+        "post_physical_m": [
+          2.79
+        ],
+        "roof_upper_visual_m": 3,
+        "roof_upper_physical_m": 3,
+        "roof_ornament_top_m": 3.0325
+      },
+      {
+        "tier": 1,
+        "post_visual_m": [
+          3.21
+        ],
+        "post_physical_m": [
+          3.21
+        ],
+        "roof_upper_visual_m": 3.42,
+        "roof_upper_physical_m": 3.42,
+        "roof_ornament_top_m": 3.4525
+      },
+      {
+        "tier": 2,
+        "post_visual_m": [
+          3.63
+        ],
+        "post_physical_m": [
+          3.63
+        ],
+        "roof_upper_visual_m": 3.84,
+        "roof_upper_physical_m": 3.84,
+        "roof_ornament_top_m": 3.8725
+      }
+    ],
+    "signs_remaining_with_back_targets_removed": 0,
+    "collider_classes": {
+      "no-body/1": 1,
+      "1/1": 17,
+      "2/2": 7,
+      "0/2": 6,
+      "0/0": 1
+    },
+    "fixed_colliders": [
+      {
+        "x": 0,
+        "z": -4.5,
+        "bottom": -0.6,
+        "top": 0,
+        "width": 21,
+        "depth": 37
+      },
+      {
+        "x": 0,
+        "z": 2.65,
+        "bottom": 0,
+        "top": 1.8,
+        "width": 6.62,
+        "depth": 0.42
+      },
+      {
+        "x": 0,
+        "z": -2.65,
+        "bottom": 0,
+        "top": 1.8,
+        "width": 6.62,
+        "depth": 0.42
+      },
+      {
+        "x": -3.1,
+        "z": 0,
+        "bottom": 0,
+        "top": 1.8,
+        "width": 0.42,
+        "depth": 4.88
+      },
+      {
+        "x": 3.1,
+        "z": 0,
+        "bottom": 0,
+        "top": 1.8,
+        "width": 0.42,
+        "depth": 4.88
+      },
+      {
+        "x": 0,
+        "z": -5.25,
+        "bottom": 0,
+        "top": 1.8,
+        "width": 6.62,
+        "depth": 0.42
+      },
+      {
+        "x": 0,
+        "z": -10.55,
+        "bottom": 0,
+        "top": 1.8,
+        "width": 6.62,
+        "depth": 0.42
+      },
+      {
+        "x": -3.1,
+        "z": -7.9,
+        "bottom": 0,
+        "top": 1.8,
+        "width": 0.42,
+        "depth": 4.88
+      },
+      {
+        "x": 3.1,
+        "z": -7.9,
+        "bottom": 0,
+        "top": 1.8,
+        "width": 0.42,
+        "depth": 4.88
+      },
+      {
+        "x": 0,
+        "z": -13.15,
+        "bottom": 0,
+        "top": 1.8,
+        "width": 6.62,
+        "depth": 0.42
+      },
+      {
+        "x": 0,
+        "z": -18.450001,
+        "bottom": 0,
+        "top": 1.8,
+        "width": 6.62,
+        "depth": 0.42
+      },
+      {
+        "x": -3.1,
+        "z": -15.8,
+        "bottom": 0,
+        "top": 1.8,
+        "width": 0.42,
+        "depth": 4.88
+      },
+      {
+        "x": 3.1,
+        "z": -15.8,
+        "bottom": 0,
+        "top": 1.8,
+        "width": 0.42,
+        "depth": 4.88
+      },
+      {
+        "x": 3.61,
+        "z": 9.89,
+        "bottom": 0,
+        "top": 2.79,
+        "width": 0.18,
+        "depth": 0.18
+      },
+      {
+        "x": 3.61,
+        "z": 11.41,
+        "bottom": 0,
+        "top": 2.79,
+        "width": 0.18,
+        "depth": 0.18
+      },
+      {
+        "x": 5.69,
+        "z": 9.89,
+        "bottom": 0,
+        "top": 2.79,
+        "width": 0.18,
+        "depth": 0.18
+      },
+      {
+        "x": 5.69,
+        "z": 11.41,
+        "bottom": 0,
+        "top": 2.79,
+        "width": 0.18,
+        "depth": 0.18
+      },
+      {
+        "x": 4.65,
+        "z": 10.65,
+        "bottom": 2.78,
+        "top": 3,
+        "width": 2.6,
+        "depth": 2.05
+      }
+    ]
+  }
+}

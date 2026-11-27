@@ -1,0 +1,188 @@
+{
+  "task": "T-3",
+  "version": "006-v0.3",
+  "approval_attachment_sha256": "6c33a3b99d4f387011d025bbbd3a904d1a8c329371c838ea624b4173564c9ee7",
+  "effective_chain_length_m": 2.16,
+  "effective_chain_measure": "handBody握把锚点→ballBody球心的串联总有效约束长，不含手臂reach/球半径；节数待技术验证",
+  "engine": "Three.js + Rapier 0.19.3",
+  "fixed_dt_seconds": 0.016666666666666666,
+  "input_fields": [
+    "x",
+    "z",
+    "swing"
+  ],
+  "rooms": 3,
+  "skeletons_per_room": 2,
+  "refugees_per_room": 1,
+  "unique_wall_units": 12,
+  "coin_per_skeleton": 6,
+  "ball_upgrade_coin_costs": [
+    10,
+    12
+  ],
+  "ball_radii_m": [
+    0.34,
+    0.425,
+    0.51
+  ],
+  "ball_mass_kg_per_level": [
+    2.8,
+    2.8,
+    2.8
+  ],
+  "brick_per_wall_unit": 3,
+  "warehouse_count": 1,
+  "warehouse_upgrade_brick_costs": [
+    8,
+    12
+  ],
+  "brick_capacities": [
+    8,
+    12,
+    16
+  ],
+  "visible_brick_layers_max": 6,
+  "encumbrance_speed_penalty": false,
+  "pickup_radius_m": 0.65,
+  "rescue_trigger_radius_m": 1.1,
+  "follower_distance_m": 0.83,
+  "rescue_count_requires_base_arrival": true,
+  "pad_confirmation_seconds": 0.7,
+  "coin_purchase": "足额原子购买一次入圈一级；不足/空间不够/满级不扣",
+  "brick_deposit": "可部分交付至本级所缺；不一次跨级；满级拒收",
+  "debris_lateral_displacement_target_m": [
+    0.15,
+    0.45
+  ],
+  "debris_pickable_after_seconds": 0.4,
+  "debris_settle_target_seconds": 0.6,
+  "player_hp_system": false,
+  "death_drop_system": false,
+  "base_player_damage_prohibition": false,
+  "freeze_existing_baselines": true,
+  "base_old_values": {
+    "hero_speed_mps": 2.25,
+    "ball_speed_gate_mps": 4,
+    "old_wall_impulse_gate_Ns": 1.15,
+    "gravity_y": -12,
+    "solver_iterations": 8,
+    "max_ccd_substeps": 2,
+    "ball_ccd": true
+  },
+  "chain_links": 6,
+  "link_total_mass_kg": 2.48,
+  "internal_pgs_iterations": 4,
+  "chain_additional_solver_iterations": 4,
+  "wall_height": 1.80,
+  "wall_thickness": 0.42,
+  "room_half_width": 3.1,
+  "room_half_depth": 2.65,
+  "room_centres_z": [
+    0,
+    -7.9,
+    -15.8
+  ],
+  "street_half_width": 10.5,
+  "street_z": [
+    -23,
+    14
+  ],
+  "hero_spawn": [
+    0,
+    7.75
+  ],
+  "safe_point": [
+    0,
+    8.45
+  ],
+  "safe_radius": 1.65,
+  "coin_pad": [
+    -2.65,
+    8.35
+  ],
+  "brick_pad": [
+    2.65,
+    8.35
+  ],
+  "pad_radius": 0.86,
+  "shed_center": [
+    4.65,
+    10.65
+  ],
+  "enemy_hp": 2,
+  "wall_hp": 2,
+  "hit_impulse_floor": 1.15,
+  "double_damage_impulse_by_level": [
+    null,
+    22,
+    6
+  ],
+  "release_gap_ticks": 3,
+  "hit_rearm_ticks": 10,
+  "hero_body_radius": 0.3,
+  "camera_width": 10.8,
+  "camera_max_level_retreat": 0.55,
+  "camera_offset": [
+    1.7,
+    15,
+    12
+  ],
+  "camera_follow_rate": 7.5,
+  "ball_contact_prediction_m": 0.8,
+  "link_swing_damping": 0.65,
+  "ball_swing_damping": 1.25,
+  "follower_speed_mps": 1.9,
+  "guard_patrol": {
+    "spawn_offsets": [
+      [
+        -1.33,
+        0.52
+      ],
+      [
+        1.22,
+        -0.55
+      ]
+    ],
+    "half_height": 0.46,
+    "radius": 0.31,
+    "center_y": 0.77,
+    "x_span": 0.32,
+    "z_span": 0.21,
+    "x_frequency": 0.95,
+    "z_frequency": 0.73
+  },
+  "hero_motion": {
+    "velocity_blend": 0.27,
+    "controller_skin": 0.012,
+    "body_half_height": 0.49,
+    "body_center_y": 0.8,
+    "curb_inset": 1.05
+  },
+  "rig": {
+    "link_radius": 0.046,
+    "link_friction": 0.25,
+    "link_angular_damping": 0.16,
+    "release_damping": 1.5,
+    "ball_restitution": 0.17,
+    "ball_friction": 0.43,
+    "ball_angular_damping": 0.14,
+    "grip_reach_rest": 0.46,
+    "grip_reach_active": 0.72,
+    "grip_tangent_offset": 0.12,
+    "grip_height_rest": 1.5,
+    "grip_height_active": 1.36,
+    "grip_lift": 0.46,
+    "swing_omega": 7.6,
+    "swing_accel": 12,
+    "swing_brake": 16,
+    "face_return": 4.2,
+    "grip_clearance": 0.075,
+    "spawn_floor_gap": 0.03
+  },
+  "contact_distance_tolerance": 0.014,
+  "growth": {
+    "floor_skin": 0.002,
+    "max_floor_slop": 0.035,
+    "max_link_slop": 0.015
+  }
+}

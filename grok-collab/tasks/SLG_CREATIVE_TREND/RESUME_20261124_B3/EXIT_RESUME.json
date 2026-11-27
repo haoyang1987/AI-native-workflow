@@ -1,0 +1,546 @@
+{
+  "stage": "B3",
+  "result": "PARTIAL",
+  "required_rank_goal": "COMPLETE",
+  "mandatory_completed": 1,
+  "mandatory_requested": 1,
+  "optional_requested": 6,
+  "optional_completed": 6,
+  "completion_reason": "指定月榜均已取足前20。新原片深看达到20份上限，仍有内容待判，且缺独立 runner 验证。",
+  "session": "01a07190-b4f6-77d1-8dae-fec4f1f4e7c0",
+  "turn_id": "01a20e3b-16ba-79d3-a095-fca28ff053fd",
+  "pid": 93986,
+  "requested": {
+    "model": "gpt-6.2-astra",
+    "effort": "ultra",
+    "service_tier": "default"
+  },
+  "actual": {
+    "model": "gpt-6.2-astra",
+    "effort": "max",
+    "service_tier": null
+  },
+  "speed_evidence": "本轮 turn_context 未披露速度",
+  "started_at": "2026-11-24T23:47:45+08:00",
+  "deadline": "2026-11-25T01:17:45+08:00",
+  "finished_at": "2026-11-25T00:08:54+08:00",
+  "elapsed_seconds": 1269,
+  "queue_excluded": true,
+  "root": "/Users/zhaohaoyang/Documents/Codex/2026-11-19/slg-ai-slg/RESUME_20261124_B3",
+  "hop": 1,
+  "usage": {
+    "rank_lookups": 7,
+    "media_catalog_queries": 1,
+    "research_queries": 8,
+    "max_queries": 12,
+    "new_full_files": 20,
+    "max_new_full_files": 20,
+    "new_media_seconds": 1194.86,
+    "one_second_frames": 1195,
+    "cross_library_existing_file_sha_only": 1,
+    "new_paid_orders": 0
+  },
+  "coverage": {
+    "mandatory": 1,
+    "mandatory_top20": 1,
+    "optional": 6,
+    "optional_top20": 6,
+    "all_receipts": 48,
+    "all_full20": 45,
+    "exhausted_smaller_pools": 3,
+    "total_ranked": 927,
+    "delta_ranked": 109,
+    "facebook": 480,
+    "applovin": 447,
+    "remaining_unfinished_rank_prefixes": 0
+  },
+  "new_boards": {
+    "rows": 140,
+    "unique_ids": 109,
+    "known_form_rows": 117,
+    "unknown_form_rows": 23,
+    "unknown_distinct_ids": 20,
+    "unseen_rows": 15,
+    "seen_uncertain_rows": 8,
+    "fresh_reviews_applied_to_rows": 21,
+    "boards": [
+      {
+        "product": "Total Battle: War Strategy",
+        "ios_id": "1274132545",
+        "month": "2026-10",
+        "platform": "美国 iOS Facebook",
+        "old_depth": 3,
+        "new_depth": 20,
+        "old_pool": 358,
+        "new_pool": 358,
+        "prefix_check": "相同ID及顺序",
+        "receipt": {
+          "path": "raw/AGG/01_Total十月_原始返回.md",
+          "sha256": "717221b9663817c5b40be83b8fdeca77e0a72a4ee9de1501359a1684c3161458",
+          "bytes": 5066
+        }
+      },
+      {
+        "product": "Lords Mobile: Kingdom Wars",
+        "ios_id": "1071976327",
+        "month": "2026-10",
+        "platform": "美国 iOS Facebook",
+        "old_depth": 3,
+        "new_depth": 20,
+        "old_pool": 91,
+        "new_pool": 91,
+        "prefix_check": "前缀内换位",
+        "receipt": {
+          "path": "raw/AGG/02_Lords十月_原始返回.md",
+          "sha256": "8e23feb95c3fb5cbfc9feffdfdd7ea092e125d854bb3b55fe4d96bec83a0c667",
+          "bytes": 5061
+        }
+      },
+      {
+        "product": "Foundation: Galactic Frontier",
+        "ios_id": "6737595599",
+        "month": "2026-08",
+        "platform": "美国 iOS Facebook",
+        "old_depth": 5,
+        "new_depth": 20,
+        "old_pool": 1386,
+        "new_pool": 1386,
+        "prefix_check": "相同ID及顺序",
+        "receipt": {
+          "path": "raw/AGG/03_Foundation三月_原始返回.md",
+          "sha256": "a0e21fc8471c9c5cacf7d6fe576ef981b82bd465e2967913fbdc387b36a3dcc9",
+          "bytes": 15184
+        }
+      },
+      {
+        "product": "Foundation: Galactic Frontier",
+        "ios_id": "6737595599",
+        "month": "2026-09",
+        "platform": "美国 iOS Facebook",
+        "old_depth": 5,
+        "new_depth": 20,
+        "old_pool": 1242,
+        "new_pool": 1242,
+        "prefix_check": "相同ID及顺序",
+        "receipt": {
+          "path": "raw/AGG/03_Foundation三月_原始返回.md",
+          "sha256": "a0e21fc8471c9c5cacf7d6fe576ef981b82bd465e2967913fbdc387b36a3dcc9",
+          "bytes": 15184
+        }
+      },
+      {
+        "product": "Foundation: Galactic Frontier",
+        "ios_id": "6737595599",
+        "month": "2026-10",
+        "platform": "美国 iOS Facebook",
+        "old_depth": 5,
+        "new_depth": 20,
+        "old_pool": 979,
+        "new_pool": 980,
+        "prefix_check": "前缀内换位",
+        "receipt": {
+          "path": "raw/AGG/03_Foundation三月_原始返回.md",
+          "sha256": "a0e21fc8471c9c5cacf7d6fe576ef981b82bd465e2967913fbdc387b36a3dcc9",
+          "bytes": 15184
+        }
+      },
+      {
+        "product": "Tiles Survive!",
+        "ios_id": "6738109752",
+        "month": "2026-09",
+        "platform": "美国 iOS Facebook",
+        "old_depth": 5,
+        "new_depth": 20,
+        "old_pool": 1133,
+        "new_pool": 1133,
+        "prefix_check": "相同ID及顺序",
+        "receipt": {
+          "path": "raw/AGG/04_Tiles九十月_原始返回.md",
+          "sha256": "074b3bb44ca6b9cbdc3da16911c158c379a023210840f3479c1377503c837947",
+          "bytes": 10125
+        }
+      },
+      {
+        "product": "Tiles Survive!",
+        "ios_id": "6738109752",
+        "month": "2026-10",
+        "platform": "美国 iOS Facebook",
+        "old_depth": 5,
+        "new_depth": 20,
+        "old_pool": 1228,
+        "new_pool": 1229,
+        "prefix_check": "相同ID及顺序",
+        "receipt": {
+          "path": "raw/AGG/04_Tiles九十月_原始返回.md",
+          "sha256": "074b3bb44ca6b9cbdc3da16911c158c379a023210840f3479c1377503c837947",
+          "bytes": 10125
+        }
+      }
+    ]
+  },
+  "prior_unknown_11_boards": {
+    "before_rows": 129,
+    "before_ids": 64,
+    "resolved_rows": 38,
+    "resolved_ids": 20,
+    "remaining_rows": 91,
+    "remaining_ids": 44,
+    "remaining_rows_by_product": {
+      "Lords Mobile: Kingdom Wars": 12,
+      "Viking Rise": 39,
+      "Total Battle: War Strategy": 2,
+      "X-Clash: Survival Challenge": 38
+    }
+  },
+  "prior_result": {
+    "B1": "PARTIAL",
+    "B2": "PARTIAL"
+  },
+  "frozen_inputs_before_after_match": true,
+  "validation": {
+    "independent_runner": false,
+    "status": "作者本地自检已完成，缺独立 runner 验收",
+    "author_check": {
+      "path": "evidence/LOCAL_CHECK.json",
+      "sha256": "e5d3e15563f4bcc879bca96f406481e8ab0ace2250b08f501a80d35475ea100b",
+      "bytes": 1701
+    },
+    "indexed_evidence_paths": 508
+  },
+  "remaining": [
+    "本轮7张Facebook榜仍有23席主表现待判，对应20个不同素材ID。",
+    "B2原11张榜的固定待判集合还有91席、44个不同ID。两个缺口分母部分重合。",
+    "Viking Rise 的三张AppLovin榜分别只有15、6、6个单元，实际母池已取全。",
+    "广告级消耗、转化、回本、真实交互和AI来源仍缺可核证据。"
+  ],
+  "next_minimum_if_authorized": "Total Battle 2026-08 美国iOS Facebook：核第14、20位的两个未判文件，可补齐三个月的内容判断，无需重查月榜。",
+  "next_minimum_assets": [
+    {
+      "rank": 14,
+      "id": "d13989ba06d951330aee56257014d140-202"
+    },
+    {
+      "rank": 20,
+      "id": "75894342113ce68686863382380d9842-202"
+    }
+  ],
+  "files": [
+    {
+      "path": "BRIEF_RESUME_B3_20261124.md",
+      "sha256": "298828f8dd69c55e84ca3ad8e277397ab2d99ac50ccecd385f64359597d5329f",
+      "bytes": 9721
+    },
+    {
+      "path": "HEADER.json",
+      "sha256": "29ab0a7ee01018b70b11ff65bd9ed6a3f1750788db13d10558ad0efe4556239f",
+      "bytes": 2057
+    },
+    {
+      "path": "STATUS.md",
+      "sha256": "4aeac8dab8b13839ee6fe46fdfc382d5102dcc799c80d83ab699d4571478d51e",
+      "bytes": 2470
+    },
+    {
+      "path": "RESUME_FINDINGS.html",
+      "sha256": "9330ccdb907ce9ab02f1eab685bc57afc9ce518319646911968e6cdb9553cfcd",
+      "bytes": 73678
+    },
+    {
+      "path": "REUSE_GAPS.csv",
+      "sha256": "20621504c4b33fe28604f3ac14a901f9022fccea13185fe2c790aa277447506c",
+      "bytes": 17370
+    },
+    {
+      "path": "REUSE_GAPS.json",
+      "sha256": "39d94bcc6abcc6f8f787b51a86588ba1eba1ebd57006e83dd49268dd5fef5cf9",
+      "bytes": 81019
+    },
+    {
+      "path": "查询台账.jsonl",
+      "sha256": "ff21570cbe6c6ffd4174cfc8ef9a36d92b80a7cf54f9fd6460eb9486c09a60b8",
+      "bytes": 880
+    },
+    {
+      "path": "原片台账.jsonl",
+      "sha256": "fa4acae9eddbf108ac97ed59594a3506d8ae9f368b68d8572b9c646467400b1c",
+      "bytes": 2631
+    },
+    {
+      "path": "evidence/查询逐项回执.csv",
+      "sha256": "0adfb885e2e6a06d815afb1dc084ae5ea7137590e056c488a3b9b281c7c9da75",
+      "bytes": 3079
+    },
+    {
+      "path": "evidence/原片复核台账.csv",
+      "sha256": "dba609fcfbc4bba8514caed5bb6ee2118084a28a80333907e1ef1ce696968676",
+      "bytes": 12926
+    },
+    {
+      "path": "evidence/本轮七榜逐席依据.csv",
+      "sha256": "9855828379641be24246b460fb57d30f31c176710b5f333bf6fd68a17819015a",
+      "bytes": 119647
+    },
+    {
+      "path": "evidence/全部可复核榜位.csv",
+      "sha256": "f0522c2a19f704a0f1a85758ef94190e6b774c50d1cb8d2d14292049b940f4c4",
+      "bytes": 602638
+    },
+    {
+      "path": "evidence/新旧榜前缀对照.csv",
+      "sha256": "03410e35f8205bccc0b68696163cc840806bd72186f0de4bf6cff31e8e799c72",
+      "bytes": 2086
+    },
+    {
+      "path": "evidence/B2原待判129席追踪.csv",
+      "sha256": "9c525c12d63b6a75bd36b1277c37322b05c8385c29259c88ca3dcf330bed7279",
+      "bytes": 21582
+    },
+    {
+      "path": "evidence/跨月同ID.csv",
+      "sha256": "564c3faaf86a834fb5dbba54246c4e4db7d55aa46b0b49b30d94f157f8a1e1b1",
+      "bytes": 3526
+    },
+    {
+      "path": "evidence/各格七类直接玩法.csv",
+      "sha256": "1ae4a8da5e9a99de6e84642e12578a84cbe502281698825117f834d4b04d0555",
+      "bytes": 4048
+    },
+    {
+      "path": "evidence/各格严格同场.csv",
+      "sha256": "fe6d50683d8f8e4fa22055adf9ed2c615e5d467d6251691b586bfefe85f8e78b",
+      "bytes": 3390
+    },
+    {
+      "path": "evidence/各格四种结构.csv",
+      "sha256": "3cef76106ef848d05fa20ef726d8405701578cbe593f08421b6872889d08a9ac",
+      "bytes": 14198
+    },
+    {
+      "path": "evidence/各格视频时长.csv",
+      "sha256": "e363bbc191b57dea98b8760a29df4f32d0cb3afafa3f0d15f313fa583d2aa7a9",
+      "bytes": 3704
+    },
+    {
+      "path": "evidence/各格前三与深位.csv",
+      "sha256": "dfd4c664c5ca75ed1788d7e5620b1d4baf1b5f10d85077fba128e6f2fdfca316",
+      "bytes": 7991
+    },
+    {
+      "path": "evidence/跨库文件核对.csv",
+      "sha256": "e35aaf2bb9420678ff4fc7b7b45ee4ff14ad6471f0943b11cd2aacab66bba8ed",
+      "bytes": 858
+    },
+    {
+      "path": "evidence/新片人工判读.tsv",
+      "sha256": "214ba767263d8c2fbaf89b38895bd87152c8ad92f6422892cd0c323a6027b56b",
+      "bytes": 4910
+    },
+    {
+      "path": "evidence/原片解码回执.csv",
+      "sha256": "8d1ad423e4abae79312444e6ed2b26adb29d2bb7a904f14b4ff6e6469aa26b80",
+      "bytes": 5791
+    },
+    {
+      "path": "evidence/证据文件SHA256.csv",
+      "sha256": "7c1908804d19464370e98eae72543191c67d5ea812297642fd7ea985c60063e7",
+      "bytes": 59244
+    },
+    {
+      "path": "evidence/版式自检.json",
+      "sha256": "8ceef951b3a4612f571d50f6f0137e24789bd3dfc5d9e5ab98edf2b976622685",
+      "bytes": 2289
+    },
+    {
+      "path": "evidence/LOCAL_CHECK.json",
+      "sha256": "e5d3e15563f4bcc879bca96f406481e8ab0ace2250b08f501a80d35475ea100b",
+      "bytes": 1701
+    },
+    {
+      "path": "raw/AGG/01_Total十月_原始返回.md",
+      "sha256": "717221b9663817c5b40be83b8fdeca77e0a72a4ee9de1501359a1684c3161458",
+      "bytes": 5066
+    },
+    {
+      "path": "raw/AGG/01_Total十月_回执.json",
+      "sha256": "4c124b10d923875402da30b61df90eff5e2f0536d459bfd6059e31f1558520d7",
+      "bytes": 420
+    },
+    {
+      "path": "raw/AGG/01_Total十月_条件.txt",
+      "sha256": "72168812f73bf8f15e4e059786645043b271a74fab301ea9bb949b864c6509d7",
+      "bytes": 1088
+    },
+    {
+      "path": "raw/AGG/02_Lords十月_原始返回.md",
+      "sha256": "8e23feb95c3fb5cbfc9feffdfdd7ea092e125d854bb3b55fe4d96bec83a0c667",
+      "bytes": 5061
+    },
+    {
+      "path": "raw/AGG/02_Lords十月_回执.json",
+      "sha256": "2c40df18996740d3f94be798eb10bb0953269859b075e6215c61a796c1997c69",
+      "bytes": 420
+    },
+    {
+      "path": "raw/AGG/02_Lords十月_条件.txt",
+      "sha256": "a3cfeaa4ec3111b408774682d1d4ab6f9a38126bd23e461946d3a5a9fe4d3828",
+      "bytes": 1088
+    },
+    {
+      "path": "raw/AGG/03_Foundation三月_原始返回.md",
+      "sha256": "a0e21fc8471c9c5cacf7d6fe576ef981b82bd465e2967913fbdc387b36a3dcc9",
+      "bytes": 15184
+    },
+    {
+      "path": "raw/AGG/03_Foundation三月_回执.json",
+      "sha256": "31525f943466f6c174d534cff00216c08e9090870ef372f8e3991218f20dd695",
+      "bytes": 509
+    },
+    {
+      "path": "raw/AGG/03_Foundation三月_条件.txt",
+      "sha256": "a3d7b715be899fd450d702f3a5b4a1d7fc656621f0c37f2c53a8b1edc3490a0f",
+      "bytes": 1291
+    },
+    {
+      "path": "raw/AGG/04_Tiles九十月_原始返回.md",
+      "sha256": "074b3bb44ca6b9cbdc3da16911c158c379a023210840f3479c1377503c837947",
+      "bytes": 10125
+    },
+    {
+      "path": "raw/AGG/04_Tiles九十月_回执.json",
+      "sha256": "13c99c0303a0924534f7efd2131ad17a1418792d973abc7a29bb303525dd7335",
+      "bytes": 465
+    },
+    {
+      "path": "raw/AGG/04_Tiles九十月_条件.txt",
+      "sha256": "4a73fd086b079eb3fdf60ec7ee304cb7a082164301f7574da06b90173e3dc94c",
+      "bytes": 1161
+    },
+    {
+      "path": "raw/AGG/05_会话媒体_回执.json",
+      "sha256": "59601aeda8bd4f1f2a50bf52974d3638418038602513d5e68d2d5870b5dc3470",
+      "bytes": 179
+    },
+    {
+      "path": "raw/AGG/05_会话媒体_素材清单.json",
+      "sha256": "4b733a3583649ef7b7932abee78dce1906d0358d5e69ae595ed446aee8cd3974",
+      "bytes": 23111
+    },
+    {
+      "path": "raw/AGG/授权状态.json",
+      "sha256": "71ffacea4ff4b6da6095dfece4157b8e7f744bba1b1631d6fd6239975a1fe301",
+      "bytes": 44
+    }
+  ],
+  "findings": [
+    {
+      "observation": "Total Battle 十月 Facebook 第4–20位的17条均为数值赛道／兵力门。九、十月前20的ID与顺序相同。",
+      "evidence": [
+        {
+          "path": "raw/AGG/01_Total十月_原始返回.md",
+          "sha256": "717221b9663817c5b40be83b8fdeca77e0a72a4ee9de1501359a1684c3161458",
+          "bytes": 5066
+        },
+        {
+          "path": "evidence/各格七类直接玩法.csv",
+          "sha256": "1ae4a8da5e9a99de6e84642e12578a84cbe502281698825117f834d4b04d0555",
+          "bytes": 4048
+        },
+        {
+          "path": "evidence/跨月同ID.csv",
+          "sha256": "564c3faaf86a834fb5dbba54246c4e4db7d55aa46b0b49b30d94f157f8a1e1b1",
+          "bytes": 3526
+        },
+        {
+          "path": "evidence/原片复核台账.csv",
+          "sha256": "dba609fcfbc4bba8514caed5bb6ee2118084a28a80333907e1ef1ce696968676",
+          "bytes": 12926
+        }
+      ]
+    },
+    {
+      "observation": "Lords Mobile 十月确认11席直接玩法、3席人物剧情。四席可见同局重试。",
+      "evidence": [
+        {
+          "path": "raw/AGG/02_Lords十月_原始返回.md",
+          "sha256": "8e23feb95c3fb5cbfc9feffdfdd7ea092e125d854bb3b55fe4d96bec83a0c667",
+          "bytes": 5061
+        },
+        {
+          "path": "evidence/各格四种结构.csv",
+          "sha256": "3cef76106ef848d05fa20ef726d8405701578cbe593f08421b6872889d08a9ac",
+          "bytes": 14198
+        },
+        {
+          "path": "evidence/镜头放大/C14.jpg",
+          "sha256": "b145a18251dad8d80a100cbfd500a3a83cfc76d938c91c14f1ccd92e2f6dbe6e",
+          "bytes": 160332
+        },
+        {
+          "path": "evidence/镜头放大/C15.jpg",
+          "sha256": "93758e5f991ff027b0e0937cd0bc94131d663ef3cee68bb5747452c4d7a150a9",
+          "bytes": 196405
+        },
+        {
+          "path": "evidence/镜头放大/C18.jpg",
+          "sha256": "c37bb6735a1b03f9f377f4cd3c302d69557ba9847e3c6eebc5a1736be168f6ad",
+          "bytes": 214562
+        }
+      ]
+    },
+    {
+      "observation": "Foundation 八、九、十月确认12、13、9席人物剧情。自家 Tiles 九、十月各确认10席人物剧情，严格同场各1席、7席待判。",
+      "evidence": [
+        {
+          "path": "raw/AGG/03_Foundation三月_原始返回.md",
+          "sha256": "a0e21fc8471c9c5cacf7d6fe576ef981b82bd465e2967913fbdc387b36a3dcc9",
+          "bytes": 15184
+        },
+        {
+          "path": "raw/AGG/04_Tiles九十月_原始返回.md",
+          "sha256": "074b3bb44ca6b9cbdc3da16911c158c379a023210840f3479c1377503c837947",
+          "bytes": 10125
+        },
+        {
+          "path": "evidence/各格严格同场.csv",
+          "sha256": "fe6d50683d8f8e4fa22055adf9ed2c615e5d467d6251691b586bfefe85f8e78b",
+          "bytes": 3390
+        },
+        {
+          "path": "evidence/本轮七榜逐席依据.csv",
+          "sha256": "9855828379641be24246b460fb57d30f31c176710b5f333bf6fd68a17819015a",
+          "bytes": 119647
+        }
+      ]
+    },
+    {
+      "observation": "同榜深六款外部产品的 AppLovin 独立试玩占位为23、38、52席，各月120席。正期内SOV的试玩占23、38、49席。",
+      "evidence": [
+        {
+          "path": "evidence/全部可复核榜位.csv",
+          "sha256": "f0522c2a19f704a0f1a85758ef94190e6b774c50d1cb8d2d14292049b940f4c4",
+          "bytes": 602638
+        },
+        {
+          "path": "REUSE_GAPS.csv",
+          "sha256": "20621504c4b33fe28604f3ac14a901f9022fccea13185fe2c790aa277447506c",
+          "bytes": 17370
+        }
+      ]
+    },
+    {
+      "observation": "B2原缺口补明38席，剩余91席／44个ID。",
+      "evidence": [
+        {
+          "path": "evidence/B2原待判129席追踪.csv",
+          "sha256": "9c525c12d63b6a75bd36b1277c37322b05c8385c29259c88ca3dcf330bed7279",
+          "bytes": 21582
+        },
+        {
+          "path": "evidence/跨库文件核对.csv",
+          "sha256": "e35aaf2bb9420678ff4fc7b7b45ee4ff14ad6471f0943b11cd2aacab66bba8ed",
+          "bytes": 858
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+query,status,ad_rows,dl_rows,columns,ad_more,ad_truncated,dl_limit,diagnosis,sql,ad_raw,dl_raw
+alt_control,双源一致,120,120,7,False,False,10000,列、行重数及逐字段相等,raw/core/sql/alt_control.sql,raw/core/results/alt_control.adclaw.raw,raw/core/results/alt_control.datalens.raw
+attribute_window,双源一致,13,13,4,False,False,10000,列、行重数及逐字段相等,raw/core/sql/attribute_window.sql,raw/core/results/attribute_window.adclaw.raw,raw/core/results/attribute_window.datalens.raw
+campaign_global_p1,双源一致,975,975,13,False,False,10000,列、行重数及逐字段相等,raw/core/sql/campaign_global_p1.sql,raw/core/results/campaign_global_p1.adclaw.raw,raw/core/results/campaign_global_p1.datalens.raw
+campaign_global_p2,双源一致,994,994,13,False,False,10000,列、行重数及逐字段相等,raw/core/sql/campaign_global_p2.sql,raw/core/results/campaign_global_p2.adclaw.raw,raw/core/results/campaign_global_p2.datalens.raw
+campaign_legion_p1,双源一致,978,978,13,False,False,10000,列、行重数及逐字段相等,raw/core/sql/campaign_legion_p1.sql,raw/core/results/campaign_legion_p1.adclaw.raw,raw/core/results/campaign_legion_p1.datalens.raw
+campaign_legion_p2,双源一致,835,835,13,False,False,10000,列、行重数及逐字段相等,raw/core/sql/campaign_legion_p2.sql,raw/core/results/campaign_legion_p2.adclaw.raw,raw/core/results/campaign_legion_p2.datalens.raw
+channels,双源一致,828,828,12,False,False,10000,列、行重数及逐字段相等,raw/core/sql/channels.sql,raw/core/results/channels.adclaw.raw,raw/core/results/channels.datalens.raw
+freshness,双源一致,20,20,8,False,False,10000,列、行重数及逐字段相等,raw/core/sql/freshness.sql,raw/core/results/freshness.adclaw.raw,raw/core/results/freshness.datalens.raw
+inventory,双源一致,120,120,3,False,False,10000,列、行重数及逐字段相等,raw/core/sql/inventory.sql,raw/core/results/inventory.adclaw.raw,raw/core/results/inventory.datalens.raw
+roi_schema,双源一致,0,0,760,False,False,10000,列、行重数及逐字段相等,raw/core/sql/roi_schema.sql,raw/core/results/roi_schema.adclaw.raw,raw/core/results/roi_schema.datalens.raw
+source_clock,双源一致,1,1,3,False,False,10000,分别执行，比较会话时区及日期；瞬时时间保留各自原值,raw/core/sql/source_clock.sql,raw/core/results/source_clock.adclaw.raw,raw/core/results/source_clock.datalens.raw
+source_context,双源均无返回,,,,,,10000,adclaw 授权校验失败: PermissionError: SQL 包含未授权表: {'rs_dw.information_schema.columns'}；datalens ✘ 无权限执行此操作,raw/core/sql/source_context.sql,raw/core/results/source_context.adclaw.raw,raw/core/results/source_context.datalens.raw

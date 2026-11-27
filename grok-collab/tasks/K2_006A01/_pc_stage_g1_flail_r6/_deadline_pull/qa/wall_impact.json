@@ -1,0 +1,87 @@
+{
+  "source": "evaluated ball against actual authorized rigid-body shard meshes",
+  "samples": [
+    {
+      "frame": 100,
+      "time_s": 3.3,
+      "nearest_authorized_shard": "GP_Shard_WALL_BREACH_3M_INST_000_01_09",
+      "surface_clearance_m": 0.4409982967376709
+    },
+    {
+      "frame": 101,
+      "time_s": 3.3333333333333335,
+      "nearest_authorized_shard": "GP_Shard_WALL_BREACH_3M_INST_000_01_09",
+      "surface_clearance_m": 0.2257965016365051
+    },
+    {
+      "frame": 102,
+      "time_s": 3.3666666666666667,
+      "nearest_authorized_shard": "GP_Shard_WALL_BREACH_3M_INST_000_01_09",
+      "surface_clearance_m": 0.2034649062156677
+    },
+    {
+      "frame": 103,
+      "time_s": 3.4,
+      "nearest_authorized_shard": "GP_Shard_WALL_BREACH_3M_INST_000_02_09",
+      "surface_clearance_m": 0.23773572921752928
+    },
+    {
+      "frame": 104,
+      "time_s": 3.433333333333333,
+      "nearest_authorized_shard": "GP_Shard_WALL_BREACH_3M_INST_000_02_09",
+      "surface_clearance_m": 0.25016544342041014
+    },
+    {
+      "frame": 105,
+      "time_s": 3.466666666666667,
+      "nearest_authorized_shard": "GP_Shard_WALL_BREACH_3M_INST_000_02_08",
+      "surface_clearance_m": 0.20675704956054686
+    },
+    {
+      "frame": 106,
+      "time_s": 3.5,
+      "nearest_authorized_shard": "GP_Shard_WALL_BREACH_3M_INST_000_01_08",
+      "surface_clearance_m": 0.252732675075531
+    },
+    {
+      "frame": 107,
+      "time_s": 3.533333333333333,
+      "nearest_authorized_shard": "GP_Shard_WALL_BREACH_3M_INST_000_01_08",
+      "surface_clearance_m": 0.2441342282295227
+    },
+    {
+      "frame": 108,
+      "time_s": 3.566666666666667,
+      "nearest_authorized_shard": "GP_Shard_WALL_BREACH_3M_INST_000_02_06",
+      "surface_clearance_m": 0.18390284061431883
+    },
+    {
+      "frame": 109,
+      "time_s": 3.6,
+      "nearest_authorized_shard": "GP_Shard_WALL_BREACH_3M_INST_000_02_06",
+      "surface_clearance_m": 0.12774179458618162
+    },
+    {
+      "frame": 110,
+      "time_s": 3.6333333333333333,
+      "nearest_authorized_shard": "GP_Shard_WALL_BREACH_DEBRIS_INST_000_00_04",
+      "surface_clearance_m": 0.08446619987487791
+    },
+    {
+      "frame": 111,
+      "time_s": 3.6666666666666665,
+      "nearest_authorized_shard": "GP_Shard_WALL_BREACH_DEBRIS_INST_000_00_04",
+      "surface_clearance_m": 0.02745471477508543
+    }
+  ],
+  "original_wall_hide_frame": 106,
+  "first_within_3mm": null,
+  "session": "01a1e336-31dd-75d0-8d4d-93a63d65a9ee",
+  "stage": "G1_FLAIL_r6",
+  "result": "FAIL",
+  "reason": "At F106 / 3.5 s the ball has not contacted the actual authorized wall shards; the inherited wall has already begun breaking.",
+  "target_margin_m": 0.003,
+  "required_impact_frame": 106,
+  "required_frame_gap_m": 0.252732675075531,
+  "chain_length_or_route_changed_to_force_contact": false
+}

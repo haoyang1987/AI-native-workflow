@@ -1,0 +1,103 @@
+
+$ErrorActionPreference='Continue'
+function Get-Sha256($f){ if (Test-Path -LiteralPath $f) { (Get-FileHash -LiteralPath $f -Algorithm SHA256).Hash.ToLower() } else { 'MISSING' } }
+$W='C:\Users\Administrator\k2_replica\K2_006A01_greybox_g1_flail_r4'
+Write-Output ('NOW=' + (Get-Date -Format 'yyyy-MM-dd HH:mm:ss zzz'))
+Write-Output ('HOST=' + $env:COMPUTERNAME)
+Write-Output ('W_EXISTS=' + (Test-Path -LiteralPath $W))
+
+Write-Output '=== PC LOCK ==='
+$lockPath = Join-Path $W 'RUNNING.lock'
+if (Test-Path -LiteralPath $lockPath) {
+  $li = Get-Item -LiteralPath $lockPath
+  Write-Output ('LOCK_PRESENT bytes=' + $li.Length + ' mtime=' + $li.LastWriteTime.ToString('yyyy-MM-dd HH:mm:ss'))
+  Get-Content $lockPath -Raw
+} else { Write-Output 'NO_PC_LOCK' }
+
+Write-Output '=== FLAGS / EXIT / ASK / FILM ==='
+foreach ($f in @(
+  'EXIT_G1_FLAIL_r4.json',
+  'EXIT_G1_FLAIL_r4.validation.json',
+  'STATUS.md',
+  'ASK_G1_FLAIL_r4.json',
+  'logs\RUNNER_G1_FLAIL_r4_DONE.flag',
+  'logs\CAPACITY_EXHAUSTED.flag',
+  'logs\HEADER_G1_FLAIL_r4.txt',
+  'logs\SESSION_G1_FLAIL_r4_START.txt',
+  'logs\VALIDATE.err.log',
+  'logs\RUNNER_G1_FLAIL_r4.log',
+  'out\K2_006A01_g1_flail_L7.mp4',
+  'work\K2_006A01_greybox_g1_flail.blend'
+)) {
+  $p = Join-Path $W $f
+  if (Test-Path -LiteralPath $p) {
+    $i = Get-Item -LiteralPath $p
+    Write-Output ("PRESENT {0} bytes={1} mtime={2} sha={3}" -f $f, $i.Length, $i.LastWriteTime.ToString('yyyy-MM-dd HH:mm:ss'), (Get-Sha256 $p))
+  } else {
+    Write-Output ("MISSING {0}" -f $f)
+  }
+}
+
+Write-Output '=== EXIT bak / validation variants ==='
+if (Test-Path -LiteralPath $W) {
+  Get-ChildItem -LiteralPath $W -File -ErrorAction SilentlyContinue |
+    Where-Object { $_.Name -match 'EXIT|ASK|STATUS|DONE|FAIL' } |
+    ForEach-Object { Write-Output ("ROOT {0} bytes={1} mtime={2} sha={3}" -f $_.Name, $_.Length, $_.LastWriteTime.ToString('yyyy-MM-dd HH:mm:ss'), (Get-Sha256 $_.FullName)) }
+}
+
+Write-Output '=== recent files under W (mtime desc, top 50) ==='
+if (Test-Path -LiteralPath $W) {
+  Get-ChildItem -LiteralPath $W -Recurse -File -ErrorAction SilentlyContinue |
+    Sort-Object LastWriteTime -Descending |
+    Select-Object -First 50 |
+    ForEach-Object { Write-Output ("{0} {1} {2}" -f $_.LastWriteTime.ToString('yyyy-MM-dd HH:mm:ss'), $_.Length, $_.FullName.Substring($W.Length+1)) }
+}
+
+Write-Output '=== lock pids ==='
+$pids = @(45320, 41232, 27032, 33848, 36980)
+foreach ($procId in $pids) {
+  $p = Get-Process -Id $procId -ErrorAction SilentlyContinue
+  if ($p) { Write-Output ("ALIVE name={0} id={1} start={2} cpu={3}s ws={4}MB path={5}" -f $p.Name,$p.Id,$p.StartTime.ToString('yyyy-MM-dd HH:mm:ss'),[math]::Round($p.CPU,1),[math]::Round($p.WorkingSet64/1MB,1),$p.Path) } else { Write-Output ("DEAD id={0}" -f $procId) }
+}
+
+Write-Output '=== related processes ==='
+try {
+  Get-CimInstance Win32_Process | Where-Object {
+    $_.Name -match 'codex|mcp-for-blender|blender|ffplay|node|ChatGPT' -or $_.ProcessId -in $pids -or $_.ParentProcessId -in $pids -or ($_.CommandLine -and $_.CommandLine -match 'g1_flail_r4|EXIT_G1_FLAIL_r4|K2_006A01_greybox_g1_flail_r4')
+  } | ForEach-Object {
+    $cl = if ($_.CommandLine) { $_.CommandLine } else { '' }
+    if ($cl.Length -gt 400) { $cl = $cl.Substring(0,400) + '...' }
+    Write-Output ("CIM name={0} pid={1} parent={2} start={3} exe={4} cmd={5}" -f $_.Name,$_.ProcessId,$_.ParentProcessId,$_.CreationDate,$_.ExecutablePath,$cl)
+  }
+} catch { Write-Output ("CIM_FAIL " + $_) }
+
+Write-Output '=== port 9876 ==='
+$busy = Get-NetTCPConnection -LocalPort 9876 -ErrorAction SilentlyContinue
+if ($busy) { $busy | ForEach-Object { Write-Output ('PORT9876 state={0} addr={1} pid={2}' -f $_.State,$_.LocalAddress,$_.OwningProcess) } } else { Write-Output 'PORT9876_FREE' }
+
+Write-Output '=== FROZEN SHA ==='
+$rows = @(
+  @('R2_BLEND','C:\Users\Administrator\k2_replica\K2_006A01_greybox_g1_flail_r2\work\K2_006A01_greybox_g1_flail.blend','d0c042943e6b75f41995e60ef2d16b1a6f2e351f26605e30d1b60bd03e7c1ab2'),
+  @('R2_FILM','C:\Users\Administrator\k2_replica\K2_006A01_greybox_g1_flail_r2\out\K2_006A01_g1_flail_L7.mp4','493ded7df5b940d10173a3c3bf37a8abd0ade8a12ab56bc16d86a551ccac7a50'),
+  @('R2_EXIT','C:\Users\Administrator\k2_replica\K2_006A01_greybox_g1_flail_r2\EXIT_G1_FLAIL_r2.json','e96af016f5339ab3bbdaef45019372c6097596a9e4074894611fd0c83f9ce748'),
+  @('R3_EXIT','C:\Users\Administrator\k2_replica\K2_006A01_greybox_g1_flail_r3\EXIT_G1_FLAIL_r3.json','d84d805432b0cdc330b105ab4688addec7ac872b4878c8714e9f03a10eef5ce7'),
+  @('R3_FILM','C:\Users\Administrator\k2_replica\K2_006A01_greybox_g1_flail_r3\out\K2_006A01_g1_flail_L7.mp4','d192e3b1aa9c76aed98bb450c32565a7d86458f3bec1122a84e0575fb23b5578'),
+  @('R3_BLEND','C:\Users\Administrator\k2_replica\K2_006A01_greybox_g1_flail_r3\work\K2_006A01_greybox_g1_flail.blend','c92de9eed1212011a131653e5346112c8ae8a9a18390e6a7656e56e180a6e93a'),
+  @('R1_EXIT','C:\Users\Administrator\k2_replica\K2_006A01_greybox_g1_flail\EXIT_G1_FLAIL.json','24b4ae88e1277a0ee8250a9a86a36d168ddf00f2cad51b7dd8bbe46e40857c9d'),
+  @('G1P_BLEND','C:\Users\Administrator\k2_replica\K2_006A01_greybox_g1_phys\work\K2_006A01_greybox_g1_phys.blend','3ad2ac9b571f0cf181189b59293a002b5a73c6cf2080002a43cc7e7582387c23'),
+  @('G1P_FILM','C:\Users\Administrator\k2_replica\K2_006A01_greybox_g1_phys\out\K2_006A01_g1_phys_L7.mp4','80e3d7eefd240f2b9fa8b24a11d86195be183ce3fe0f1e820a5a8bf39a0b8823'),
+  @('G1P_EXIT','C:\Users\Administrator\k2_replica\K2_006A01_greybox_g1_phys\EXIT_G1_PHYS.json','db41eebb640054f05cb5fbf47adba8cb6e2fa798f39a41a3cd74fe0588f86f3c'),
+  @('MOTHER_A','C:\Users\Administrator\k2_scn01\v3e_r9_build\K2_SCN01_assembled_v3e_r9.blend','9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297'),
+  @('MOTHER_M','C:\Users\Administrator\k2_scn01\v3e_r9_build\K2_SCN01_modules_v3e_r9.blend','17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399')
+)
+foreach ($r in $rows) {
+  $got = Get-Sha256 $r[1]
+  $ok = if ($got -eq $r[2]) { 'OK' } else { 'MISMATCH' }
+  Write-Output ("{0} {1} {2}" -f $r[0], $ok, $got)
+}
+
+Write-Output '=== r4 start blend vs forbidden r3 blend ==='
+$r4blend = Join-Path $W 'work\K2_006A01_greybox_g1_flail.blend'
+Write-Output ('R4_BLEND ' + (Get-Sha256 $r4blend))
+
+Write-Output 'INSPECT_R4_DEADLINE_DONE'

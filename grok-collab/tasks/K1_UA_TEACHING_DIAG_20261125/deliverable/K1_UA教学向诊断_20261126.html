@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K1 投放教学向诊断 · 2026-11-26</title>
+<style>
+  @page { size: A4; margin: 14mm 13mm 16mm 13mm; }
+  :root {
+    --ink: #1c1917;
+    --muted: #57534e;
+    --line: #e7e5e4;
+    --paper: #faf8f5;
+    --card: #ffffff;
+    --accent: #9a3412;
+    --accent-soft: #fff7ed;
+    --gap: #1e3a5f;
+    --gap-bg: #f0f7fc;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Noto Sans CJK SC", "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.7;
+  }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 28px 24px 48px; }
+  header.hero { border-bottom: 2px solid var(--ink); padding-bottom: 16px; margin-bottom: 22px; }
+  .eyebrow { font-size: 11px; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 6px; }
+  h1 { font-size: 24px; line-height: 1.3; font-weight: 700; margin: 0 0 8px; letter-spacing: -0.02em; }
+  .meta { color: var(--muted); font-size: 12.5px; margin: 0; }
+  h2 { font-size: 17.5px; margin: 28px 0 10px; padding-top: 14px; border-top: 1px solid var(--line); font-weight: 700; }
+  h3 { font-size: 14.5px; margin: 18px 0 8px; font-weight: 700; }
+  p { margin: 0 0 10px; }
+  ol, ul { margin: 0 0 12px; padding-left: 1.3em; }
+  li { margin: 0 0 5px; }
+  .lead { font-size: 15px; line-height: 1.75; }
+  .box { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; margin: 12px 0 16px; background: var(--card); }
+  .box.verdict { background: var(--accent-soft); border-color: #fed7aa; }
+  .box.gap { background: var(--gap-bg); border-color: #dbeafe; }
+  .box .label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--accent); margin: 0 0 6px; }
+  .box.gap .label { color: var(--gap); }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; margin: 8px 0 14px; }
+  th, td { border-bottom: 1px solid var(--line); padding: 6px 7px; text-align: left; vertical-align: top; }
+  th { font-weight: 600; color: var(--muted); font-size: 11px; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .footnote { font-size: 11.5px; color: var(--muted); margin: -4px 0 14px; }
+  .small { font-size: 12.5px; color: var(--muted); }
+  .name { word-break: break-all; }
+  footer { margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); }
+  @media print {
+    body { background: #fff; }
+    .wrap { padding: 0; max-width: none; }
+    h2, h3 { break-after: avoid; }
+    .box, table { break-inside: avoid; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <p class="eyebrow">K1 / KOA · 教学向诊断 · 只读</p>
+  <h1>怎样看策略、把控效果，以及这次 K1 实际在做什么</h1>
+  <p class="meta">写给浩洋 · 2026-11-26 · 对外时区 Asia/Shanghai · 统计截止为源安装日 2026-11-24（该 UTC 日对应上海 11-24 08:00 至 11-25 08:00，右端开）· 观察窗：近 30 天 10-26～11-24，近 60 天 09-26～11-24。本稿只做诊断和学习，不改任何真实投放、出价或预算。</p>
+</header>
+
+<section>
+  <h2>先看结论</h2>
+  <p class="lead">如果问「项目大概能不能回本」，看全渠道。Global 用已成熟的 30 天队列（09-26～10-25）估算：D30 ROI 53.27%，乘历史 D360/D30 倍率 3.4554，得到 D360 约 <strong>184.06%</strong>。军团同样口径约 <strong>53.27%</strong>，还在 100% 以下，而且历史倍率只有 10 个正消耗日，把握比 Global 小。</p>
+  <p class="lead">如果问「钱花得值不值、该不该往某处加量」，看付费桶。Global 约 <strong>65.67%</strong>（换两段历史倍率，情景大约 59.65%～72.19%），军团约 <strong>41.97%</strong>。两个付费桶估算都低于 100%。Global 全渠道之所以好看，主要是因为同一批安装日里，Untracked 贡献了 $102,914.15 收入、Organic 贡献了 $32,939.58，而付费渠道自己只贡献了 $75,026.54。全渠道数字不能理解成「付费投放已经回本」。</p>
+  <div class="box verdict">
+    <p class="label">这次最重要的三条</p>
+    <ol>
+      <li>近 30 天还没有成熟的 D30，不能用最近这一轮花费判断加量。D7、D3 只作早期观察。</li>
+      <li>Global 的 Incent/CPE 近 30 / 60 天占付费花费 21.17% / 25.05%，早期 D7 ROI 看起来不低（近 30 天 25.06%），但历史后期倍率只有约 2.00 倍，其余付费渠道合计约 4.28 倍。不能因为早期好看就加这类量。</li>
+      <li>现在能核对到的出价、预算调整，只覆盖 Global 的两条 Google 计划，而且调整后的 D30 / D360 都还没成熟、前后观察窗还重叠。调整有没有让回本变好，这次尚不能判断。Facebook、军团 Google 的操作历史是缺口，不是「没有调整」。</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <h2>看数之前，先分清两件事</h2>
+  <p>投放里其实一直在回答两个不同的问题。混在一起，就会用错数字。</p>
+  <p>第一件是<strong>项目回本</strong>：把这个包所有安装日队列上的收入和花费放在一起，看长时间后能不能把钱收回来。这里用<strong>全渠道</strong>——付费、自然量（Organic）、以及没有归属到具体渠道的收入（Untracked）都算进来。计算时，用已经走完足够天数的同一批安装日，把后期收入合计除以前期收入合计，得到「成熟倍率」；再用近期已成熟的早期 ROI 乘上这个倍率，估一个更长窗口的回报。多天、多渠道都是先把金额加总，再相除，不对各天的比率做平均。</p>
+  <p>第二件是<strong>投放效果</strong>：广告本身花出去的钱，换回来多少。这里只用<strong>付费桶</strong>——有实际花费的付费渠道，不含 Organic、Untracked。比较渠道、计划、素材，以及要不要往某处加量，都看这一套。加量看的是「付费桶早期 ROI × 同一渠道自己的成熟倍率」，不是谁的 D7 更高。</p>
+  <div class="box">
+    <p class="label">常见误区</p>
+    <p style="margin:0;">把全渠道很高的回报，直接当成「这条广告投得好」。自然量和未归因收入会把项目数字抬上去，但不告诉你多花一美元还值不值。反过来，只盯付费桶、完全不看全渠道，也会低估项目整体回收。正确用法是：回本看全渠道，加减量看付费桶和该渠道自己的后期倍率。D7 再好看，也不能单独决定加量。</p>
+  </div>
+  <p class="small">数据由数据分析用 AdClaw 与 DataLens 对同一条仓库 SQL 交叉核对：经营、回本、素材所用仓库查询两边逐格一致。跨视图的差额（素材表与主表、Google 资产表与主表）已分开列，没有取平均。出价和预算的平台操作日志是 AdClaw 单源，随后花费和收入仍用双源一致的安装日队列。下面引用的数字都来自这批只读校对包。</p>
+</section>
+
+<section>
+  <h2>K1 当前的回本展望</h2>
+  <p>近 30 天没有已成熟的 D30（D30 的安装日上界是 10-25）。所以回本展望用的是近 60 天里已经成熟的那 30 个安装日：09-26～10-25。倍率来自更早一批已经走到 D360 的安装日：2025-10-01～11-29。近期这批用户实际会不会走到同样的 D360，以及加量之后还能不能维持，这次尚不能判断。</p>
+  <table>
+    <thead>
+      <tr><th>包</th><th>口径</th><th class="num">D30 成熟花费</th><th class="num">D30 收入</th><th class="num">D30 ROI</th><th class="num">历史 D360/D30</th><th class="num">D360 估算</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Global</td><td>全渠道</td><td class="num">$395,892.26</td><td class="num">$210,880.33</td><td class="num">53.27%</td><td class="num">3.4554×</td><td class="num"><strong>184.06%</strong></td></tr>
+      <tr><td>Global</td><td>付费桶</td><td class="num">$395,892.26</td><td class="num">$75,026.54</td><td class="num">18.95%</td><td class="num">3.4650×</td><td class="num"><strong>65.67%</strong></td></tr>
+      <tr><td>军团</td><td>全渠道</td><td class="num">$357,396.17</td><td class="num">$117,828.70</td><td class="num">32.97%</td><td class="num">1.6157×</td><td class="num"><strong>53.27%</strong></td></tr>
+      <tr><td>军团</td><td>付费桶</td><td class="num">$357,396.17</td><td class="num">$92,945.07</td><td class="num">26.01%</td><td class="num">1.6137×</td><td class="num"><strong>41.97%</strong></td></tr>
+    </tbody>
+  </table>
+  <p class="footnote">同一批成熟队列里，全渠道和付费桶的花费相同，差别只在收入。Global 这段历史倍率若拆成前 30 天和后 30 天两段，套到同一近期 D30 上，全渠道情景约 161.48%～206.81%，付费桶约 59.65%～72.19%。这只说明「选哪一段历史」会改变估算，不是统计置信区间。军团前 30 天没有可算的 D30 收入基数，两段之间稳不稳尚不能判断。若把 D30 基准加宽到 08-27～10-25，Global 全渠道 / 付费桶约为 210.57% / 78.18%，军团约为 51.57% / 38.09%。</p>
+
+  <h3>全渠道和付费桶差在哪里</h3>
+  <table>
+    <thead>
+      <tr><th>包</th><th>归因来源</th><th class="num">D30 成熟花费</th><th class="num">校准安装</th><th class="num">D30 校准收入</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Global</td><td>付费桶</td><td class="num">$395,892.26</td><td class="num">31,194</td><td class="num">$75,026.54</td></tr>
+      <tr><td>Global</td><td>Organic</td><td class="num">$0.00</td><td class="num">25,447</td><td class="num">$32,939.58</td></tr>
+      <tr><td>Global</td><td>Untracked</td><td class="num">$0.00</td><td class="num">13,322</td><td class="num">$102,914.15</td></tr>
+      <tr><td>军团</td><td>付费桶</td><td class="num">$357,396.17</td><td class="num">49,522</td><td class="num">$92,945.07</td></tr>
+      <tr><td>军团</td><td>Organic</td><td class="num">$0.00</td><td class="num">21,045</td><td class="num">$22,557.08</td></tr>
+      <tr><td>军团</td><td>Untracked</td><td class="num">$0.00</td><td class="num">4,145</td><td class="num">$2,326.54</td></tr>
+    </tbody>
+  </table>
+  <p class="footnote">来源上记下来的收入，不能单独用来判断「这些收入就是广告带来的增量」。本轮没有地理分组、停投或 holdout 一类增量实验，Untracked 尤其不能直接当成投放效果。</p>
+
+  <h3>近 30 天钱主要花在哪</h3>
+  <p>两个包近 30 天的付费花费，Global 为 $421,136.95，军团为 $316,989.86。全渠道和付费桶的花费相同，因为 Organic、Untracked 没有投放成本；差别出现在安装数、CPI 和收入上。近 30 天 D30 尚未成熟，下表的 D7 只作早期观察。</p>
+  <table>
+    <thead>
+      <tr><th>包</th><th>渠道</th><th class="num">花费</th><th class="num">占付费桶</th><th class="num">CPI</th><th class="num">D7 ROI</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Global</td><td>Facebook</td><td class="num">$216,309.16</td><td class="num">51.36%</td><td class="num">$14.08</td><td class="num">4.75%</td></tr>
+      <tr><td>Global</td><td>Google</td><td class="num">$112,113.50</td><td class="num">26.62%</td><td class="num">$3.19</td><td class="num">4.64%</td></tr>
+      <tr><td>Global</td><td>Incent CPE</td><td class="num">$89,160.35</td><td class="num">21.17%</td><td class="num">$14.22</td><td class="num">25.06%</td></tr>
+      <tr><td>Global</td><td>Other</td><td class="num">$3,553.94</td><td class="num">0.84%</td><td class="num">$7.34</td><td class="num">99.55%</td></tr>
+      <tr><td>军团</td><td>Facebook</td><td class="num">$251,527.62</td><td class="num">79.35%</td><td class="num">$9.08</td><td class="num">8.88%</td></tr>
+      <tr><td>军团</td><td>Google</td><td class="num">$32,628.24</td><td class="num">10.29%</td><td class="num">$3.55</td><td class="num">13.57%</td></tr>
+      <tr><td>军团</td><td>Test</td><td class="num">$24,190.42</td><td class="num">7.63%</td><td class="num">$6.98</td><td class="num">14.35%</td></tr>
+      <tr><td>军团</td><td>Other</td><td class="num">$8,643.58</td><td class="num">2.73%</td><td class="num">$9.47</td><td class="num">31.86%</td></tr>
+    </tbody>
+  </table>
+  <p class="footnote">Other 花费很小，早期 ROI 很高也不能拿来外推。Global 近 60 天 Other 的 D30 ROI 为 303.05%，同样建立在只有 $6,367.56 花费上。军团近 60 天没有 Incent/CPE 花费。</p>
+
+  <h3>为什么不能只看 CPE 的早期数字</h3>
+  <p>Global 的 Incent/CPE 在近 60 天占付费花费 25.05%。在最近完整的 30 个已成熟 D30 安装日里，它的 D30 ROI 是 23.98%；按它自己的历史倍率约 2.00 倍去估，D360 约 47.86%。如果误用付费桶平均倍率 3.4650 倍去套，会把这条渠道估高。其余付费渠道在同一历史窗合计约 4.28 倍。按各渠道自己的倍率加权后，Global 付费 D360 约为 68.56%，和按付费桶自身倍率得到的 65.67% 都低于 100%。</p>
+  <p>历史参考里，Facebook 约 3.92 倍，Google 约 5.04 倍，CPE 约 2.00 倍。早期 ROI 高、后期涨得慢，是这类渠道最容易看走眼的地方。</p>
+  <p>军团的历史直接倍率样本更薄：参考窗里全渠道有记录 26 天、正消耗只有 10 天，花费 $36,563.43。有成熟付费倍率的渠道只有 Facebook 和 Test，两者合计占近 30 天付费花费 86.98%。军团 Google、Other 的渠道级 D360 尚不能判断。军团用的是直接同批倍率，不用跨期链式倍率。</p>
+</section>
+
+<section>
+  <h2>一、出价调整</h2>
+  <h3>这一步在调什么，常见误区是什么</h3>
+  <p>出价调的不是「今天最多花多少」，而是告诉平台：为了拿到一次转化或一美元回收，你愿意出到什么位置。K1 这次能看到的，是 Google 的目标 ROAS（目标广告支出回报率）。把目标调低，平台通常会买得更宽，花费更容易出去；把目标调高，则更挑回收，花费可能收缩。它改变的是买量的松紧，不直接改善用户质量。</p>
+  <div class="box">
+    <p class="label">常见误区</p>
+    <p style="margin:0;">用刚投出去几天的 D3、D7 判断这次调价对不对；同一天里来回改，或刚新建计划就把出价和转化事件一起改，学习期被打乱，事后说不清是哪一次起作用；看到早期 ROI 好看就放松目标、扩大购买，却不问这条渠道后期还能不能涨上去。固定金额出价和目标 ROAS 也不是一回事，不能混着复盘。</p>
+  </div>
+
+  <h3>K1 当前实际怎么做</h3>
+  <p>平台事件来自 AdClaw 单源。能核对到的出价调整，只有 Global 一条 Google 计划 <span class="name">KOA_AND_WW_UAC3.0_IAP_20261118_D3_ZYX</span>（计划 ID 24478322766）的 4 次目标 ROAS 修改，按百分比记录。固定金额出价有没有改，尚不能判断。军团包在本轮对象范围内，尚不能判断实际出价调整。</p>
+  <table>
+    <thead>
+      <tr><th>执行时间（上海）</th><th>调前 → 调后</th><th>口径</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>2026-11-18 18:32:42</td><td class="num">6.75 → 5.75</td><td>目标 ROAS %</td></tr>
+      <tr><td>2026-11-25 00:09:29</td><td class="num">5.75 → 6.75</td><td>目标 ROAS %</td></tr>
+      <tr><td>2026-11-25 00:10:43</td><td class="num">6.75 → 6.95</td><td>目标 ROAS %</td></tr>
+      <tr><td>2026-11-25 00:18:07</td><td class="num">6.95 → 7.35</td><td>目标 ROAS %</td></tr>
+    </tbody>
+  </table>
+  <p>这条计划本身是 11-18 18:08（上海）创建、初始日预算 $800，11-19 10:58 更新后启用。11-18 同一笔记录还改了转化动作。近 30 天它花费 $4,959.51，约占 Global 付费 1.18%。</p>
+  <p>随后效果按事件 UTC 日之前、之后各 7 个安装日比较，跳过操作当天。后窗按实际经过的天数计，D3 只含已成熟部分。11-18 这一次：后窗经过 6/7 天，其中 D3 成熟 3 天，计划花费从无可比前期变为 $4,959.51，计划 D3 ROI 为 1.12%，同期包内付费桶 D3 ROI 从 7.01% 到 7.50%。11-25 上海凌晨那三次，对应事件 UTC 日是 11-24，截止日后还没有完整安装日，后窗为 0/7 天，没有可比的后窗花费或 ROI。</p>
+
+  <h3>判断、风险和建议</h3>
+  <p>尚不能判断这些调价对回本的影响。原因很具体：11-18 的后窗和计划启用、转化动作修改重叠；11-24 的三次操作共用同一个安装日，截止时后窗还是空的；调整后的 D30、D360 都尚未成熟。</p>
+  <p>从学习角度看，这条计划在创建当天先把目标 ROAS 从 6.75 降到 5.75，隔日凌晨又在九分钟里连调三次、回到并超过原目标。这样密集改，即使以后有了成熟队列，也很难把效果记到其中某一次上。建议是把同一计划的出价改动放稀、一次看清楚再动下一次，而不是现在就根据 D3 去加减。操作仍由你决定，本稿不改真实出价。</p>
+</section>
+
+<section>
+  <h2>二、预算调整</h2>
+  <h3>这一步在调什么，常见误区是什么</h3>
+  <p>预算调的是「这条计划每天最多能花多少」。它限制或放开花费规模，并不自动改善转化质量。加预算后，平台往往会买到更边上的流量，原来的 CPI 和 ROI 不一定能保持。减预算则可能把花费压下来，但也让样本变少，更难看清效果。</p>
+  <div class="box">
+    <p class="label">常见误区</p>
+    <p style="margin:0;">早期 ROI 好看就加预算，尤其是后期倍率偏低的激励类渠道；短短几天变差就立刻砍预算；一周内多次上下调，前后观察窗叠在一起，事后无法归因；看见某条计划花费涨了或跌了，就当成一定有人手调了预算——花费变化还可能来自出价、审核、库存或系统自动分配。学习期内频繁大改，也会让平台重新摸索。</p>
+  </div>
+
+  <h3>K1 当前实际怎么做</h3>
+  <p>同样是 AdClaw 单源的 Google 事件。能核对到的预算调整，只有 Global 另一条 Google 计划 <span class="name">KOA_AND_WW_UAC3.0_IAP_20261029_YY_DTC_maxconv.value_D7</span>（计划 ID 24410405192）的 4 次日预算修改，单位为美元/日。该预算在创建回执中为非共享，当前配置为按日、非共享、引用数 1。军团包在本轮对象范围内，尚不能判断实际预算调整。</p>
+  <table>
+    <thead>
+      <tr><th>执行时间（上海）</th><th>调前 → 调后</th><th>口径</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>2026-11-17 10:09:57</td><td class="num">$1,288.00 → $1,088.00</td><td>美元/日</td></tr>
+      <tr><td>2026-11-19 11:05:34</td><td class="num">$1,088.00 → $888.00</td><td>美元/日</td></tr>
+      <tr><td>2026-11-21 11:23:12</td><td class="num">$888.00 → $976.80</td><td>美元/日</td></tr>
+      <tr><td>2026-11-24 18:51:20</td><td class="num">$976.80 → $1,200.80</td><td>美元/日</td></tr>
+    </tbody>
+  </table>
+  <p>这条计划 10-29 创建时日预算就是 $1,288.00。近 30 天花费 $32,519.40，约占 Global 付费 7.72%，安装 19,381，D7 ROI 为 3.38%（早期观察，D30 未成熟）。比较窗口同样是事件日前后各 7 个安装日，跳过当天：</p>
+  <table>
+    <thead>
+      <tr><th>事件 UTC 日</th><th class="num">后窗经过 / 目标</th><th class="num">后窗 D3 成熟日</th><th class="num">计划花费 前 → 后</th><th class="num">计划 D3 ROI 前 → 后</th><th class="num">包内付费 D3 前 → 后</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>2026-11-17</td><td class="num">7 / 7</td><td class="num">4</td><td class="num">$8,927.52 → $7,216.97</td><td class="num">2.72% → 9.59%</td><td class="num">7.20% → 7.85%</td></tr>
+      <tr><td>2026-11-19</td><td class="num">5 / 7</td><td class="num">2</td><td class="num">$8,829.85 → $5,162.97</td><td class="num">2.82% → 1.24%</td><td class="num">6.60% → 7.44%</td></tr>
+      <tr><td>2026-11-21</td><td class="num">3 / 7</td><td class="num">0</td><td class="num">$8,045.13 → $3,265.61</td><td class="num">6.13% → —</td><td class="num">7.07% → —</td></tr>
+      <tr><td>2026-11-24</td><td class="num">0 / 7</td><td class="num">0</td><td class="num">$7,112.31 → —</td><td class="num">7.52% → —</td><td class="num">7.47% → —</td></tr>
+    </tbody>
+  </table>
+  <p class="footnote">表中「—」表示尚无可比数值。D3 只作早期观察。</p>
+
+  <h3>判断、风险和建议</h3>
+  <p>尚不能判断这些调预算对回本的影响。调整后的 D30、D360 都未成熟，后窗相互重叠，同日若有其他动作还会共用同一个安装日对照。11-17 下调后，计划花费从 $8,927.52 降到 $7,216.97，D3 ROI 从 2.72% 升到 9.59%，看起来像「花少了、早期回收好了」；但紧接着 11-19 再下调，已看到的后窗 D3 又从 2.82% 降到 1.24%，而且只有 2 个成熟日。这两次方向相反的早期信号，都不能当作回本结论，更不能据此决定下一刀加还是砍。</p>
+  <p>从学习角度看，这条计划在 7 天里先连降两步（$1,288 → $1,088 → $888），再连升两步（到 $976.80，再到 $1,200.80）。这样排，复盘时很难把效果记到某一次预算上。以后若要判断调预算有没有用，需要把改动放稀，并等到足够长的成熟队列。本稿不改真实预算。</p>
+</section>
+
+<section>
+  <h2>三、素材和计划调整，以及效果分析</h2>
+  <h3>这一步在调什么，常见误区是什么</h3>
+  <p>这一步调的是钱花在哪条计划、哪条素材上，以及计划或素材的开关、定向、命名。它决定结构：新计划起投、老计划收缩、素材替换或停用。和出价、预算不同，这里改变的是「买谁、买什么内容」，而不只是买的松紧或上限。</p>
+  <div class="box">
+    <p class="label">常见误区</p>
+    <p style="margin:0;">只按 D7 给素材或计划排序，早期好看的可能后期涨不上去；用渠道平均数掩盖里面差的计划；看见某条计划花费出现或消失，就写成「有人新建或关停」——在没有操作日志时，这只是窗内花费变化；素材表和主表对不上时，仍按精确占比做决策；新计划第一个星期就下输赢结论。一次同时改素材、定向和预算，也没有办法把效果拆开。</p>
+  </div>
+
+  <h3>K1 当前实际怎么做</h3>
+  <p>近 30 天花费很集中。Global 花费最高的五条计划合计占付费 69.26%，军团最高的五条合计占 70.83%。D7 仍只作早期观察。</p>
+  <table>
+    <thead>
+      <tr><th>包</th><th>渠道</th><th>计划</th><th class="num">花费</th><th class="num">占付费桶</th><th class="num">D7 ROI</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Global</td><td>Facebook</td><td class="name">KOA_iOS14_WW_3A_VO_20261029_通投_SHQ</td><td class="num">$89,128.20</td><td class="num">21.16%</td><td class="num">4.61%</td></tr>
+      <tr><td>Global</td><td>Google</td><td class="name">KOA_AND_WW_UAC3.0_ciap_20250228_YY_AS购物词+YouTube链接_t7.250822_D7</td><td class="num">$74,634.59</td><td class="num">17.72%</td><td class="num">5.17%</td></tr>
+      <tr><td>Global</td><td>Facebook</td><td class="name">KOA_iOS14_WWex_3A_VO_20260522_AEM_Q2_1</td><td class="num">$64,806.01</td><td class="num">15.39%</td><td class="num">4.82%</td></tr>
+      <tr><td>Global</td><td>Google</td><td class="name">KOA_AND_WW_UAC3.0_IAP_20261029_YY_DTC_maxconv.value_D7</td><td class="num">$32,519.40</td><td class="num">7.72%</td><td class="num">3.38%</td></tr>
+      <tr><td>Global</td><td>Facebook</td><td class="name">KOA_iOS14_WWexT3_3A_VO_20261112_AEM_Q4_RULES_ZYX</td><td class="num">$30,605.63</td><td class="num">7.27%</td><td class="num">1.28%</td></tr>
+      <tr><td>军团</td><td>Facebook</td><td class="name">KOALOF2_3A_Android_US+T1_VO_20260904_通投_单组_SHQ</td><td class="num">$94,018.51</td><td class="num">29.66%</td><td class="num">13.08%</td></tr>
+      <tr><td>军团</td><td>Facebook</td><td class="name">KOALOF2_iOS14_3A_US+T1_VO_20260731_老素材回捞</td><td class="num">$90,104.43</td><td class="num">28.43%</td><td class="num">8.64%</td></tr>
+      <tr><td>军团</td><td>Google</td><td class="name">KOALOF2_AND_WW优_UAC3.0_iap_20261020_ZH_D3</td><td class="num">$14,285.03</td><td class="num">4.51%</td><td class="num">24.27%</td></tr>
+      <tr><td>军团</td><td>Facebook</td><td class="name">KOALOF2_iOS14_3A_US+T1_VO_20261026_通投</td><td class="num">$13,344.89</td><td class="num">4.21%</td><td class="num">4.32%</td></tr>
+      <tr><td>军团</td><td>Facebook</td><td class="name">KOALOF2_iOS14_3A_GeoBlacklist_VO_20261113_通投</td><td class="num">$12,762.33</td><td class="num">4.03%</td><td class="num">10.79%</td></tr>
+    </tbody>
+  </table>
+
+  <p>如果把相邻两个 30 天（09-26～10-25 与 10-26～11-24）的计划花费放在一起，只能描述「窗内花费怎么变了」，不能直接写成某次人工加预算或关停。差额最大的几条是：</p>
+  <table>
+    <thead>
+      <tr><th>包</th><th>观察</th><th>计划</th><th class="num">前期花费</th><th class="num">后期花费</th><th class="num">前期 D7</th><th class="num">后期 D7</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Global</td><td>后 30 天首见正花费</td><td class="name">KOA_iOS14_WW_3A_VO_20261029_通投_SHQ</td><td class="num">$0.00</td><td class="num">$89,128.20</td><td class="num">—</td><td class="num">4.61%</td></tr>
+      <tr><td>Global</td><td>后 30 天无净花费</td><td class="name">KOA_iOS14_T1_3A_VO_20261009_AEM_Q4_1</td><td class="num">$14,989.31</td><td class="num">$0.00</td><td class="num">3.68%</td><td class="num">—</td></tr>
+      <tr><td>Global</td><td>两期都有，上升</td><td class="name">KOA_iOS_US_CPE_20260619_Scrambly_high cpi</td><td class="num">$13,306.00</td><td class="num">$20,420.00</td><td class="num">0.00%</td><td class="num">0.00%</td></tr>
+      <tr><td>Global</td><td>两期都有，下降</td><td class="name">KOA_iOS14_WWex_3A_VO_20260522_AEM_Q2_1</td><td class="num">$152,973.64</td><td class="num">$64,806.01</td><td class="num">3.15%</td><td class="num">4.82%</td></tr>
+      <tr><td>军团</td><td>后 30 天首见正花费</td><td class="name">KOALOF2_iOS14_3A_US+T1_VO_20261026_通投</td><td class="num">$0.00</td><td class="num">$13,344.89</td><td class="num">—</td><td class="num">4.32%</td></tr>
+      <tr><td>军团</td><td>后 30 天无净花费</td><td class="name">KOALOF2_3A_Android_WW_VO_20261017_放量素材测试_SHQ_1012批次素材</td><td class="num">$10,619.94</td><td class="num">$0.00</td><td class="num">4.63%</td><td class="num">—</td></tr>
+      <tr><td>军团</td><td>两期都有，上升</td><td class="name">KOALOF2_AND_WW优_UAC3.0_iap_20261020_ZH_D3</td><td class="num">$2,785.81</td><td class="num">$14,285.03</td><td class="num">3.69%</td><td class="num">24.27%</td></tr>
+      <tr><td>军团</td><td>两期都有，下降</td><td class="name">KOALOF2_iOS14_3A_US+T1_VO_20260731_老素材回捞</td><td class="num">$115,464.65</td><td class="num">$90,104.43</td><td class="num">8.16%</td><td class="num">8.64%</td></tr>
+    </tbody>
+  </table>
+  <p class="footnote">Global 那条 10-29 起投的通投计划，自首见花费日起的头 7 个日历日花费 $9,877.84，D7 ROI 为 3.58%（7 个安装日均已成熟到 D7）。军团 10-26 起投的通投计划，头 7 日花费 $12,601.40，D7 ROI 为 4.57%。后 30 天 D30 成熟安装日为 0，这些计划的长线回收尚不能判断。</p>
+
+  <p>平台操作日志方面，Global 已绑定的 4 个 Google 计划中，3 个计划返回了 357 条事件，其中包括 2 次计划创建、2 次状态更新（更新后启用）、以及广告组、广告资源和定向等大量字段变更。上面两条 Google 计划的创建和启用时间可以落到点：10-29 创建并启用的是预算那条 DTC 计划，随后 7 个安装日花费 $9,470.63，D7 ROI 为 1.88%，同期包内付费 D7 为 8.12%；11-18 / 11-19 创建并启用的是出价那条计划，随后窗口里 D7 尚未成熟。</p>
+  <p>主表里近 60 天有明确数值 ID、单一有效起投日且有正净消耗的计划，Global 22 条、军团 43 条。状态字段没有变更时间；同名计划可以有不同 ID。</p>
+
+  <p>素材侧，主表近 60 天付费渠道的视频编号都是空值，所以用素材报表补充。Facebook 近 30 天与主表渠道花费几乎闭合（Global 差额 +$0.0022，军团 +$0.0123）。Google 资产表则高于主表：Global +$10,406.02，军团 +$9,154.21，资产或组合记账与计划归因粒度不同，各原因占差额多少尚不能判断。Global 的 Incent/CPE 素材表比主表低 $55,024.64，且这 $34,135.71 素材表花费全部落在无编号行，具体是哪条素材在花，尚不能判断。</p>
+  <table>
+    <thead>
+      <tr><th>包</th><th>渠道</th><th>素材标识</th><th class="num">花费</th><th class="num">占该渠道素材表</th><th class="num">相对主表付费总额</th><th class="num">D7 ROI</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Global</td><td>Facebook</td><td>KOA_17952G01</td><td class="num">$32,995.99</td><td class="num">15.25%</td><td class="num">7.83%</td><td class="num">9.75%</td></tr>
+      <tr><td>Global</td><td>Facebook</td><td>KOA_18404G01</td><td class="num">$26,612.43</td><td class="num">12.30%</td><td class="num">6.32%</td><td class="num">7.56%</td></tr>
+      <tr><td>Global</td><td>Facebook</td><td>KOA_18585U01</td><td class="num">$15,031.11</td><td class="num">6.95%</td><td class="num">3.57%</td><td class="num">3.95%</td></tr>
+      <tr><td>Global</td><td>Google</td><td>Protect_your</td><td class="num">$6,305.87</td><td class="num">5.15%</td><td class="num">1.50%</td><td class="num">4.80%</td></tr>
+      <tr><td>Global</td><td>Google</td><td>Adventure_or</td><td class="num">$6,167.98</td><td class="num">5.03%</td><td class="num">1.46%</td><td class="num">1.71%</td></tr>
+      <tr><td>Global</td><td>Google</td><td>KOA_15292G01</td><td class="num">$5,864.95</td><td class="num">4.79%</td><td class="num">1.39%</td><td class="num">4.92%</td></tr>
+      <tr><td>军团</td><td>Facebook</td><td>KOA_16327D05</td><td class="num">$26,224.96</td><td class="num">10.43%</td><td class="num">8.27%</td><td class="num">19.22%</td></tr>
+      <tr><td>军团</td><td>Facebook</td><td>KOA_18404G01</td><td class="num">$25,120.14</td><td class="num">9.99%</td><td class="num">7.92%</td><td class="num">11.70%</td></tr>
+      <tr><td>军团</td><td>Facebook</td><td>KOA_17952G01</td><td class="num">$23,812.23</td><td class="num">9.47%</td><td class="num">7.51%</td><td class="num">5.59%</td></tr>
+      <tr><td>军团</td><td>Google</td><td>Hatch_dragons,</td><td class="num">$3,222.42</td><td class="num">7.71%</td><td class="num">1.02%</td><td class="num">4.40%</td></tr>
+      <tr><td>军团</td><td>Google</td><td>KOA_14031V01</td><td class="num">$3,097.14</td><td class="num">7.41%</td><td class="num">0.98%</td><td class="num">4.73%</td></tr>
+      <tr><td>军团</td><td>Google</td><td>Build_Your</td><td class="num">$3,024.83</td><td class="num">7.24%</td><td class="num">0.95%</td><td class="num">5.56%</td></tr>
+    </tbody>
+  </table>
+  <p>几条 Facebook 主要素材在本期窗内的首见情况和随后 7 日早期观察如下。尚不能判断它们的真实首次上线时间，或是否有人专门加量。</p>
+  <table>
+    <thead>
+      <tr><th>包</th><th>素材</th><th class="num">前 30 天有花费天数</th><th>本期首见</th><th class="num">随后 7 日花费</th><th class="num">D7 成熟日</th><th class="num">D7 ROI</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Global</td><td>KOA_17952G01</td><td class="num">0</td><td>2026-10-26</td><td class="num">$13,582.96</td><td class="num">7</td><td class="num">14.32%</td></tr>
+      <tr><td>Global</td><td>KOA_18404G01</td><td class="num">0</td><td>2026-11-05</td><td class="num">$12,972.94</td><td class="num">7</td><td class="num">7.39%</td></tr>
+      <tr><td>Global</td><td>KOA_18585U01</td><td class="num">0</td><td>2026-11-16</td><td class="num">$13,081.59</td><td class="num">2</td><td class="num">3.95%</td></tr>
+      <tr><td>军团</td><td>KOA_16327D05</td><td class="num">30</td><td>2026-10-26</td><td class="num">$10,481.68</td><td class="num">7</td><td class="num">6.66%</td></tr>
+      <tr><td>军团</td><td>KOA_17952G01</td><td class="num">2</td><td>2026-10-26</td><td class="num">$12,534.62</td><td class="num">7</td><td class="num">5.99%</td></tr>
+      <tr><td>军团</td><td>KOA_18404G01</td><td class="num">0</td><td>2026-11-07</td><td class="num">$13,499.41</td><td class="num">7</td><td class="num">12.57%</td></tr>
+      <tr><td>军团</td><td>KOA_18585U01</td><td class="num">0</td><td>2026-11-16</td><td class="num">$10,469.11</td><td class="num">2</td><td class="num">7.51%</td></tr>
+    </tbody>
+  </table>
+  <p>Google 素材报表还能看到相邻日状态变化：Global 有 233 条从启用到删除、64 条从删除到启用；军团分别是 146 和 82。变化日期以安装日报表标记，尚不能判断操作人、实际操作时点，或单次状态变化的独立收益。</p>
+
+  <h3>判断、风险和建议</h3>
+  <p>结构上，Global 最近 30 天明显多了一条大体量 Facebook 通投（$89,128.20），同时一条老的 AEM 计划花费从 $152,973.64 降到 $64,806.01。这是「钱换了地方」，还不是「已经验证换得更值」——两边的 D30 都还没到。军团里，一条 Google 计划花费从 $2,785.81 升到 $14,285.03，D7 从 3.69% 升到 24.27%，最容易触发「D7 好看、想加量」；但军团 Google 没有可用的渠道级历史 D360 倍率，后 30 天 D30 也未成熟，这次不能把加量建立在这条 D7 上。</p>
+  <p>另外要单独记下：Global 的 CPE 计划 <span class="name">KOA_iOS_US_CPE_20260619_Scrambly_high cpi</span> 两期 D7 ROI 都是 0.00%，花费却从 $13,306.00 升到 $20,420.00。渠道整体近 30 天 D7 是 25.06%，说明渠道平均数会把这类计划盖住。这只是早期观察，不是关停建议；它的后期回收同样尚不能判断，但值得在后续成熟队列里单独看，不要被渠道平均早期 ROI 带着走。</p>
+  <p>素材结论目前只能谈到「花费落在哪些标识上、早期观察如何」，不能谈到精确包级占比，更不能谈到单条素材的增量收入。CPE 无编号、Google 资产表与主表有差额，跨渠道总排名尚不能判断。Facebook 指定对象的规则历史为 0 条，军团 8 个有消耗的 Google 计划在可读客户中未命中，所以花费涨跌还不能写成某次素材或计划操作的结果。本稿不关停素材，也不改计划。</p>
+</section>
+
+<section>
+  <h2>这次看不清楚的地方</h2>
+  <div class="box gap">
+    <p class="label">源里没有、或队列尚未成熟，一律按「尚不能判断」写，不补猜测</p>
+    <ul>
+      <li>出价、预算调整历史目前只覆盖 Global Google；军团 Google 在可读客户中未命中。</li>
+      <li>Facebook 指定的 50 个计划和 17 个广告组，规则历史返回 0 条，接口也没有给出覆盖起止日。其他广告组、广告和人工操作历史尚不能判断。</li>
+      <li>Google 变更接口按完整 UTC 日只读到 10-27～11-24，更早被 30 天回溯限制拒绝。</li>
+      <li>精确包级素材占比尚不能判断：CPE 素材表近 30 天低计且全部无编号；Google 资产表与主表有差额。</li>
+      <li>调整后的 D30、D360 均未成熟，前后窗重叠，因果尚不能判断。</li>
+      <li>军团历史倍率样本小；Google、Other 的渠道级 D360 尚不能判断。</li>
+      <li>归因窗口字段存在多个取值，点击和展示回溯的完整设置尚不能判断。</li>
+      <li>近期实际 D360、以及加量后能否维持，尚不能判断。</li>
+    </ul>
+  </div>
+  <p>若要补证，优先三件：把 Facebook 人工调整历史读出来；让军团 Google 计划能对上可读账号；给 CPE 花费补上素材编号。在这些缺口补上之前，不要把花费涨跌解释成某一次调价、调预算或关停。</p>
+</section>
+
+<section>
+  <h2>以后自己怎么看：一张检查顺序</h2>
+  <ol>
+    <li>先问自己这次是在看「项目回本」还是「投放效果」。前者用全渠道，后者用付费桶。两套都看，但不要混着用。</li>
+    <li>确认队列成不成熟。没走到 D30 的近 30 天，只描述经营规模和早期观察，不用它决定加量。</li>
+    <li>用已成熟队列算 ROI，再乘<strong>同一口径、同一渠道</strong>的历史倍率。多天先加总再相除。激励类渠道必须用它自己的后期倍率，不能借用别的渠道。</li>
+    <li>看结构：花费是不是过度集中、有没有早期很差但花费还在涨的计划、新计划体量是否已经很大但长窗还没到。</li>
+    <li>再看调整历史。没有操作日志，就只写花费变化，不写原因。有日志时，也要看前后窗是否重叠、长窗是否成熟；不成熟就写尚不能判断。</li>
+    <li>最后才谈建议。建议针对判断和风险，不直接改真实投放。涉及出价、预算、关停，交给你来决定。</li>
+  </ol>
+</section>
+
+<section>
+  <h2>理论清单自查</h2>
+  <p>本轮对照 <span class="name">/workspace/theory/UA_theory_checklist.md</span>。用到的条目：</p>
+  <ul>
+    <li><strong>3、4、5</strong>：倍率用同一批已成熟队列的后期收入合计除以前期收入合计；D360 估算 = 已成熟 D30 ROI × 同口径历史 D360/D30，并写明倍率来自 2025-10-01～11-29。</li>
+    <li><strong>6、7、18</strong>：讲解加量应看预测长窗回报，而不是 D7；CPE 作为「早期好看、后期倍率低」的例子；预算应留出观察间隔，而不是一周内来回改。本轮只讲原则，不提出具体加减预算单。</li>
+    <li><strong>8</strong>：全渠道与付费桶分列，并拆出 Organic、Untracked 收入。</li>
+    <li><strong>10</strong>：记录归因窗口多值，完整点击 / 展示设置作为缺口，不跨渠道强行统一后做结论。</li>
+    <li><strong>11、13、14</strong>：样本不足、窗口重叠或长窗未成熟时写尚不能判断；指出学习期内密集改出价和预算的风险；同日多项改动无法做单变量归因。</li>
+  </ul>
+  <p>未用到的条目及原因：<strong>1</strong> 本包未按国家、操作系统拆 LTV/CAC，不做分市场决策；<strong>2</strong> 本轮用成熟节点和倍率，未画 D0–D360 逐日曲线；<strong>9</strong> 没有地理分组、停投或 holdout，不能把未归因收入当成投放增量；<strong>12</strong> 本轮不对计划和素材做输赢裁定，因此未套最低测试花费门槛；<strong>15</strong> 本包没有频次、点击率一类疲劳指标；<strong>16</strong> 只描述了花费集中度，未给出爆款 / 次爆款 / 测试的组合比例建议；<strong>17</strong> 素材合规不在本次范围。</p>
+</section>
+
+<footer>
+  <p>证据入口：<span class="name">/workspace/tasks/K1_UA_TEACHING_DIAG_20261125/</span>，以 STATUS.md 为总览，范围见 SCOPE.md，交叉校对见 crosscheck_log.md，复算见 raw/README.md。包范围：Global = koa.global.prod，现行军团 = koa.legion_lof02.prod；未纳入 PC、历史军团、ROM。取数机为公司 Mac，adclaw-cli 0.3.17，DataLens v1.0.10。本稿由 UA 根据数据分析已复核通过的只读交叉包撰写，数字如与该包不一致，以该包为准。</p>
+</footer>
+</div>
+</body>
+</html>

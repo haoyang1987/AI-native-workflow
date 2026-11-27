@@ -1,0 +1,55 @@
+{
+  "stage": "G2_PHYS",
+  "session": "01a1d427-6b87-7762-8011-300dd92734bc",
+  "result": "PASS_WITH_VISUAL_NOTES",
+  "technical_hard_gates_pass": true,
+  "silent_playback": {
+    "performed": true,
+    "player": "ffplay",
+    "muted": true,
+    "speed": 1.0,
+    "wall_clock_sec": 15.170834,
+    "frames": 450,
+    "dropped_frames": 0,
+    "evidence": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g2_phys\\qa\\g5_playback.json",
+    "screenshots_visually_inspected": true
+  },
+  "small_screen": {
+    "performed": true,
+    "size_each": [
+      240,
+      300
+    ],
+    "evidence": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g2_phys\\qa\\small_screen_contact.png",
+    "result": "PASS_WITH_NOTES",
+    "observations": "英雄推进、双球与墙体破碎可辨；S05/S06碎块密集，部分帧遮挡躯干与链条，动作清晰度弱于参考。"
+  },
+  "keyframe_contact": {
+    "performed": true,
+    "evidence": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g2_phys\\qa\\keyframe_contact.png",
+    "samples": 20,
+    "result": "PASS",
+    "observations": "五组主墙/门事件均具备砸前完整结构、命中拼块、空中散开、后续落地状态；门链及锁属于同次门事件，另有physics_events逐件记录。"
+  },
+  "camera": {
+    "result": "PASS_CAMERA_CLASS",
+    "film_camera_class": "oblique_perspective_follow",
+    "is_straight_down_ortho": false,
+    "evidence": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g2_phys\\qa\\camera_vs_ref.json"
+  },
+  "collision": {
+    "hits": 0,
+    "actor_frame_rows": 2250,
+    "minimum_clearance_m": 0.06699665939419042,
+    "evidence": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g2_phys\\qa\\K2_006A01_g2_phys_collision_summary.json"
+  },
+  "known_visual_differences": [
+    "冻结仓库布局与参考监狱围栏形态不同，上半画面背景较空。",
+    "角色与双球均为灰模，C18英雄和骷髅轮廓不同于参考；没有复刻正式走路/布娃娃动画。",
+    "碎块较大且密集，S05/S06瞬间遮挡主体；没有声称所有帧无遮挡。",
+    "本片持续跟随英雄，未复刻参考23秒英雄大部离开画面底边的构图。"
+  ],
+  "human_final_qc": "待Jarvis/浩洋抽查；本地技术门和视觉检查不替代人工签收。",
+  "seedance_started": false,
+  "external_upload_or_publish": false
+}

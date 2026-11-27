@@ -1,0 +1,12 @@
+# STATUS（runner）VERIFY_MAC
+- 开始：2026-11-26T16:56:40+08:00（Asia/Shanghai）｜模型 gpt-6.2-astra｜推理 ultra｜tier=default｜新会话不 resume｜hop=1
+- runner：./run_verify_mac.sh（PID 41881）｜工作目录 /Users/zhaohaoyang/Documents/Codex/2026-11-26/web_game_ai_reskin_006_demo_v03/verify_mac
+- Codex：/Users/zhaohaoyang/.local/bin/codex
+- preflight：输入 SHA 与 app SHA 一致；模型 gpt-6.2-astra 在 models_cache；codex=codex-cli 0.169.0
+- HEADER r1：model=gpt-6.2-astra reasoning_effort=ultra tier=default session=01a21712-3dba-7711-8144-63918b931be0 HEADER_OK=2026-11-26T16:56:46+08:00 截止(HEADER+90min)=2026-11-26T18:26:46+08:00 Asia/Shanghai sandbox=workspace-write [workdir, /tmp, $TMPDIR]
+- 满载同类，第 1 次，600s 后同档重试（不降级、不换机）
+- HEADER r2：model=gpt-6.2-astra reasoning_effort=ultra tier=default session=01a21735-ac54-75e1-8aa1-35202553c1c0 HEADER_OK=2026-11-26T17:35:26+08:00 截止(HEADER+90min)=2026-11-26T19:05:26+08:00 Asia/Shanghai sandbox=workspace-write [workdir, /tmp, $TMPDIR]
+- 满载同类，第 2 次，600s 后同档重试（不降级、不换机）
+- HEADER r3：model=gpt-6.2-astra reasoning_effort=ultra tier=default session=01a21746-0ee9-7830-9a80-46de2b2145e8 HEADER_OK=2026-11-26T17:53:19+08:00 截止(HEADER+90min)=2026-11-26T19:23:19+08:00 Asia/Shanghai sandbox=workspace-write [workdir, /tmp, $TMPDIR]
+- EXIT 机器门通过，见 /Users/zhaohaoyang/Documents/Codex/2026-11-26/web_game_ai_reskin_006_demo_v03/verify_mac/runner/logs/exit_validate.log
+- 结束：2026-11-26T17:55:48+08:00 结论 **PASS**（EXIT_OK）；证据 /Users/zhaohaoyang/Documents/Codex/2026-11-26/web_game_ai_reskin_006_demo_v03/verify_mac/EXIT_VERIFY_MAC.json

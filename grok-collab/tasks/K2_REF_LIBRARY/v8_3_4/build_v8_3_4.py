@@ -1,0 +1,556 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""v8.3.4: 把 2026-11-25 灵感日报去重并入 v8.3.3，不改孵化事实，不覆盖 v8.3.3 源文件。"""
+from __future__ import annotations
+
+import hashlib
+import html
+import json
+import re
+import subprocess
+from collections import OrderedDict
+from datetime import datetime
+from html.parser import HTMLParser
+from pathlib import Path
+
+ROOT = Path("/workspace/tasks")
+REPORT_DIR = ROOT / "SLG_INTEL/reports"
+BASE = ROOT / "K2_REF_LIBRARY/v8_3_3/K2_新包装与新孵化_参考原型库_v8.3.3_2026-11-24.html"
+OUT_DIR = ROOT / "K2_REF_LIBRARY/v8_3_4"
+OUT = OUT_DIR / "K2_新包装与新孵化_参考原型库_v8.3.4_2026-11-25.html"
+OUT_JSON = OUT_DIR / "daily_items_v8_3_4.json"
+OUT_LOG = OUT_DIR / "INGEST_LOG.md"
+SHA_FILE = OUT_DIR / "SHA256SUMS.txt"
+
+DAILY_DATES = [
+    "2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20", "2026-11-23", "2026-11-24", "2026-11-25",
+]
+TOPIC_ORDER = ["K1", "K2", "NEO", "孵化"]
+ITEM_RE = re.compile(r"^##\s+(\d+)\s*·\s*(.+?)\s*$", re.M)
+FIELD_RE = {
+    "saw": re.compile(r"\*\*看到了什么\*\*：\s*(.*?)(?=\n\*\*|\Z)", re.S),
+    "relation": re.compile(r"\*\*和我们有什么关系\*\*：\s*(.*?)(?=\n\*\*|\Z)", re.S),
+    "how": re.compile(r"\*\*我们能怎么用\*\*：\s*(.*?)(?=\n\*\*|\Z)", re.S),
+    "board": re.compile(r"\*\*要不要浩洋拍板\*\*：\s*(.*?)(?=\n\*\*|\Z)", re.S),
+}
+LINK_RE = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
+YT_RE = re.compile(r"(?:youtube\.com/watch\?v=|youtu\.be/|youtube\.com/embed/|youtube\.com/shorts/)([A-Za-z0-9_-]{11})")
+GAP_HINT = re.compile(r"(未核实|待核|先并存|片源缺口|未把其中一种当成|先核后再当|未声称|待验证)")
+
+DAY_NOTES = {
+    "2026-11-16": "新口径首发，正文 8 条，均为视频原型；附录未写数量缺口。",
+    "2026-11-17": "正文 7 条，附录写明无数量缺口。当日已在公司 PC 成稿，当时未推送飞书；11-18 补推了其中 3 条，入库按来源去重，保留 11-17 原文。",
+    "2026-11-18": "正文 8 条，附录写明数量达标、无须写数量缺口。其中 Topdeck Automat、Bannerlings、Clicky Islands 注明为 11-17 补入，已去重。",
+    "2026-11-19": "正文 6 条，均为已核开的视频原型；6 条在 6–8 口径内，正文未写数量缺口。附录写明与 11-18 已推送的 Cash & Ammo 去重，该条未进当日正文，本轮也未另计。",
+    "2026-11-20": "正文 6 条，均为已核开的视频原型；6 条在 6–8 口径内，正文未写数量缺口。",
+    "2026-11-23": "新口径试跑周一日报。正文 8 条，均为已核 YouTube oEmbed 的视频原型；条数与视频原型数已达标，无需写缺口。",
+    "2026-11-24": "正文 8 条，均为已核 YouTube oEmbed 的视频原型；条数与视频原型数已达标，无需写缺口。",
+    "2026-11-25": "正文 6 条，均为可参考视频原型；窗口内新视频 8 条，去重后正文 6 条，条数与视频原型数已达标。Call of Dragons 1.0.55 更新预告与 11-24 已报同属一次更新，按 7 天同对象合并不进正文；IGN 与 GameTrailers 的 Stylia 预告为同一官方片，只保留 IGN 链接。",
+}
+
+HISTORY = [
+    {"date": "2026-11-11", "status": "未按灵感卡补录", "reason": "当日仍是旧版式（TopN / 竞品变化 / 选题候选），正文没有「看到了什么 / 能怎么用」四行结构，不能改写成新口径条目。"},
+    {"date": "2026-11-12", "status": "无条目", "reason": "正文仅为「今日无重点」，没有可入库灵感卡。"},
+    {"date": "2026-11-13", "status": "无条目", "reason": "正文仅为「今日无重点」，没有可入库灵感卡。"},
+    {"date": "2026-11-14", "status": "无本地日报", "reason": "周六，任务卡与 reports/ 下没有当日日报文件。"},
+    {"date": "2026-11-15", "status": "无本地日报", "reason": "周日，任务卡与 reports/ 下没有当日日报文件。"},
+    {"date": "2026-11-21", "status": "无本地日报", "reason": "周六，例程仅工作日跑，reports/ 下没有当日日报文件。"},
+    {"date": "2026-11-22", "status": "无本地日报", "reason": "周日，例程仅工作日跑，reports/ 下没有当日日报文件。"},
+]
+
+
+def sha256_file(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def compact(s: str) -> str:
+    return re.sub(r"\s+", " ", (s or "").strip())
+
+
+def youtube_id(url: str):
+    m = YT_RE.search(url or "")
+    return m.group(1) if m else None
+
+
+def source_key(links):
+    for lk in links:
+        yid = youtube_id(lk["url"])
+        if yid:
+            return "youtube:" + yid
+    if links:
+        return "url:" + re.sub(r"[#?].*$", "", links[0]["url"]).rstrip("/")
+    return ""
+
+
+def topics_of(relation: str):
+    return [t for t in TOPIC_ORDER if t in (relation or "")]
+
+
+def extract_source(saw: str, links):
+    lead = compact(LINK_RE.sub("", saw or ""))
+    if "，" in lead:
+        lead = lead.split("，", 1)[0]
+    if "。" in lead:
+        lead = lead.split("。", 1)[0]
+    labels = "；".join(lk["label"] for lk in links)
+    if labels and labels not in lead:
+        return compact(f"{lead}（{labels}）") if lead else labels
+    return lead or labels or "来源见原文链接"
+
+
+def item_gap_text(body: str) -> str:
+    sents = re.split(r"(?<=[。；])", compact(body))
+    hits = [s.strip() for s in sents if s.strip() and GAP_HINT.search(s)]
+    return "".join(hits)
+
+
+def parse_report(date: str) -> dict:
+    md_path = REPORT_DIR / f"slg_intel_{date.replace('-', '')}.md"
+    text = md_path.read_text(encoding="utf-8")
+    rec = {"date": date, "path": str(md_path), "sha256": sha256_file(md_path), "lead": "", "items": []}
+    first = ITEM_RE.search(text)
+    rec["lead"] = compact(text[: first.start()] if first else text)
+    matches = list(ITEM_RE.finditer(text))
+    for i, m in enumerate(matches):
+        body = text[m.end(): matches[i + 1].start() if i + 1 < len(matches) else len(text)].strip()
+        fields = {k: compact(rx.search(body).group(1) if rx.search(body) else "") for k, rx in FIELD_RE.items()}
+        blob = fields["saw"] + "\n" + fields["relation"] + "\n" + fields["how"]
+        links = [{"label": a, "url": b} for a, b in LINK_RE.findall(blob)]
+        rec["items"].append({
+            "date": date,
+            "n": int(m.group(1)),
+            "title": compact(m.group(2)),
+            "saw": fields["saw"],
+            "relation": fields["relation"],
+            "how": fields["how"],
+            "board": fields["board"],
+            "links": links,
+            "topics": topics_of(fields["relation"]),
+            "source": extract_source(fields["saw"], links),
+            "source_key": source_key(links),
+            "item_gaps": item_gap_text(body),
+        })
+    return rec
+
+
+def ingest():
+    days = [parse_report(d) for d in DAILY_DATES]
+    seen = OrderedDict()
+    deduped = []
+    kept = []
+    for day in days:
+        for it in day["items"]:
+            key = it["source_key"] or f"{it['date']}:{it['n']}:{it['title']}"
+            it["dedup_key"] = key
+            if key in seen:
+                prev = seen[key]
+                deduped.append({
+                    "key": key,
+                    "title": it["title"],
+                    "url": it["links"][0]["url"] if it["links"] else "",
+                    "skipped_date": it["date"],
+                    "skipped_n": it["n"],
+                    "kept_date": prev["date"],
+                    "kept_n": prev["n"],
+                    "reason": f"与 {prev['date']} 第 {prev['n']} 条来源相同（{key}），按日期及条目来源去重，保留较早原文。",
+                })
+                continue
+            seen[key] = it
+            kept.append(it)
+    for it in kept:
+        it["id"] = f"daily-{it['date'].replace('-', '')}-{it['n']:02d}"
+    return {
+        "built_at": datetime.now().astimezone().strftime("%Y-%m-%d %H:%M:%S %Z"),
+        "base_html": str(BASE),
+        "base_sha256": sha256_file(BASE),
+        "days": [{
+            "date": d["date"], "path": d["path"], "sha256": d["sha256"],
+            "lead": d["lead"], "raw_item_count": len(d["items"]), "note": DAY_NOTES[d["date"]],
+        } for d in days],
+        "history_notes": HISTORY,
+        "deduped": deduped,
+        "items": kept,
+        "counts": {
+            "raw_items": sum(len(d["items"]) for d in days),
+            "kept": len(kept),
+            "deduped": len(deduped),
+            "by_date_kept": {d: sum(1 for it in kept if it["date"] == d) for d in DAILY_DATES},
+            "new_today": sum(1 for it in kept if it["date"] == "2026-11-25"),
+        },
+    }
+
+
+def write_log(data):
+    lines = [
+        "# 灵感日报入库日志 · v8.3.4",
+        "",
+        f"- 生成时间：{data['built_at']}",
+        f"- 基底 HTML：`{data['base_html']}`",
+        f"- 基底 sha256：`{data['base_sha256']}`",
+        f"- 入库日期范围：{DAILY_DATES[0]} ～ {DAILY_DATES[-1]}（另核 11-11 至 11-15、11-21、11-22）",
+        f"- 正文原始条数：{data['counts']['raw_items']}",
+        f"- 去重后入库：{data['counts']['kept']}",
+        f"- 去重跳过：{data['counts']['deduped']}",
+        f"- 今日（2026-11-25）新入库：{data['counts']['new_today']}",
+        "",
+        "## 按日保留条数",
+        "",
+    ]
+    for d in data["days"]:
+        kept_n = data["counts"]["by_date_kept"][d["date"]]
+        lines.append(f"- {d['date']}：原文 {d['raw_item_count']} 条，入库 {kept_n} 条。{d['note']} 源 `{d['path']}` sha256 `{d['sha256']}`")
+    lines += ["", "## 去重（有原文证据）", ""]
+    if data["deduped"]:
+        for x in data["deduped"]:
+            lines.append(f"- 跳过 {x['skipped_date']} 第 {x['skipped_n']} 条「{x['title']}」，保留 {x['kept_date']} 第 {x['kept_n']} 条。{x['reason']} 链接：{x['url']}")
+    else:
+        lines.append("- 无。")
+    lines += ["", "## 未按灵感卡补录的历史日报", ""]
+    for h in data["history_notes"]:
+        lines.append(f"- {h['date']}：{h['status']}。{h['reason']}")
+    lines += [
+        "",
+        "## 处理原则",
+        "",
+        "- 只转录已出日报正文，不重新采集，不编数据，不改原有孵化内容（含 v8.3 已并入的 W6 84–93 候选）。",
+        "- 每条保留日期、原始来源、可点击视频/试玩链接、「能怎么用」和原文里已写的缺口。",
+        "- 用日期及条目来源（优先 YouTube 视频 ID）去重，保留较早日期的原文。重跑不重复加入。",
+        "- 日报入库不等于批准制作，不自动开启 K1/K2 等生产任务。",
+        "",
+    ]
+    OUT_LOG.write_text("\n".join(lines), encoding="utf-8")
+
+
+def md_links_to_html(text: str) -> str:
+    parts = []
+    last = 0
+    for m in LINK_RE.finditer(text or ""):
+        parts.append(html.escape(text[last:m.start()]))
+        label, url = m.group(1), m.group(2)
+        parts.append(
+            '<a href="%s" target="_blank" rel="noopener">%s</a>'
+            % (html.escape(url, quote=True), html.escape(label))
+        )
+        last = m.end()
+    parts.append(html.escape((text or "")[last:]))
+    return compact("".join(parts))
+
+
+def daily_card_html(it: dict) -> str:
+    topics = it.get("topics") or []
+    chips = "".join('<span class="chip">%s</span>' % html.escape(t) for t in topics)
+    links_html = []
+    for i, lk in enumerate(it["links"]):
+        cls = "open-link" if i == 0 else "open-link secondary"
+        links_html.append(
+            '<a class="%s" href="%s" target="_blank" rel="noopener">%s ↗</a>'
+            % (cls, html.escape(lk["url"], quote=True), html.escape(lk["label"]))
+        )
+    if not links_html:
+        links_html.append('<span class="small">本条正文没有可点击视频或试玩链接</span>')
+    gap = it.get("item_gaps") or ""
+    gap_html = ('<p class="small"><b>原文缺口：</b>%s</p>' % html.escape(gap)) if gap else ""
+    search = " ".join([
+        it["date"], it["title"], " ".join(topics), it.get("source") or "",
+        it["how"], it["saw"], it["relation"],
+    ])
+    return (
+        '<article class="card daily-card" id="{id}" data-kind="daily" data-project="灵感日报" '
+        'data-date="{date}" data-topics="{topics}" data-source-key="{skey}" data-search="{search}">'
+        '<div class="top"><span class="kicker">{date} · 灵感日报</span><div class="chips">{chips}</div></div>'
+        "<h3>{title}</h3>"
+        '<div class="card-conclusion"><p class="k-label">能怎么用</p>'
+        '<p class="how"><b>我们能怎么用：</b>{how}</p>'
+        '<p class="open-links">{links}</p></div>'
+        '<details class="more-detail"><summary>看到了什么、和我们的关系、来源与缺口</summary>'
+        '<p class="fact"><b>看到了什么：</b>{saw}</p>'
+        '<p class="meta"><b>和我们有什么关系：</b>{relation}</p>'
+        '<p class="small"><b>日期：</b>{date}　<b>原始来源：</b>{source}　'
+        "<b>要不要浩洋拍板：</b>{board}</p>{gap}</details></article>"
+    ).format(
+        id=it["id"],
+        date=it["date"],
+        topics=html.escape(" ".join(topics), quote=True),
+        skey=html.escape(it.get("source_key") or "", quote=True),
+        search=html.escape(search),
+        chips=chips,
+        title=html.escape(it["title"]),
+        how=html.escape(it["how"]),
+        links="".join(links_html),
+        saw=md_links_to_html(it["saw"]),
+        relation=html.escape(it["relation"]),
+        source=html.escape(it.get("source") or ""),
+        board=html.escape(it.get("board") or "—"),
+        gap=gap_html,
+    )
+
+
+def daily_section(data: dict) -> str:
+    days = {d["date"]: d for d in data["days"]}
+    date_nav = "".join(
+        '<a href="#daily-%s">%s（%s）</a>' % (d, d, data["counts"]["by_date_kept"][d])
+        for d in reversed(DAILY_DATES)
+        if data["counts"]["by_date_kept"][d]
+    )
+    topic_btns = '<button class="topic-filter active" data-topic="all">全部课题</button>' + "".join(
+        '<button class="topic-filter" data-topic="%s">%s</button>' % (t, t) for t in TOPIC_ORDER
+    )
+    groups = []
+    for d in reversed(DAILY_DATES):
+        items = [it for it in data["items"] if it["date"] == d]
+        if not items:
+            continue
+        day = days[d]
+        cards = "\n".join(daily_card_html(it) for it in items)
+        groups.append(
+            '<section class="daily-day" id="daily-%s" data-kind="daily-day" data-project="灵感日报">'
+            "<h3>%s · %s 条</h3><p class=\"note\">%s %s</p>"
+            '<div class="grid">%s</div></section>'
+            % (d, d, len(items), html.escape(day["lead"]), html.escape(day["note"]), cards)
+        )
+    hist = "".join(
+        "<li>%s：%s。%s</li>" % (h["date"], html.escape(h["status"]), html.escape(h["reason"]))
+        for h in data["history_notes"]
+    )
+    if data["deduped"]:
+        dedup = "".join(
+            "<li>跳过 %s「%s」，已保留 %s 原文（%s）。</li>"
+            % (x["skipped_date"], html.escape(x["title"]), x["kept_date"], html.escape(x["key"]))
+            for x in data["deduped"]
+        )
+    else:
+        dedup = "<li>无跨日重复。</li>"
+    kept = data["counts"]["kept"]
+    # 筛选项紧挨 h2，沿用 v8.2.2 第一次点击可见的顺序
+    return (
+        '<section id="daily-intel" class="tab-only" data-project="灵感日报">'
+        "<h2>灵感日报</h2>"
+        '<div class="date-nav">%s</div><div class="topic-nav" id="daily-topic-nav">%s</div>'
+        '<p class="note"><b>本区只归档已出灵感日报正文</b>（日期范围 %s 至 %s，去重后 %s 条）。'
+        "分类沿用原报的 K1 / K2 / NEO / 孵化，不另建词表，也不改上面的 K2 与新孵化方向卡。"
+        "每条先给「能怎么用」和可点击视频/试玩链接，细节默认折叠。去重按日期和条目来源（视频 ID）。"
+        "入库不等于批准制作。</p>"
+        "%s"
+        '<details class="changelog" id="daily-history-notes"><summary>历史日报核对与去重说明</summary>'
+        '<ul class="source-list">%s%s</ul></details></section>'
+        % (date_nav, topic_btns, DAILY_DATES[0], DAILY_DATES[-1], kept, "".join(groups), hist, dedup)
+    )
+
+
+def section_span(raw: str, at: int):
+    open_tag = at if raw.startswith("<section", at) else raw.rfind("<section", 0, at + 1)
+    if open_tag < 0:
+        raise SystemExit("section open not found")
+    pos = raw.find(">", open_tag) + 1
+    depth = 1
+    for m in re.finditer(r"</?section\b[^>]*>", raw[pos:]):
+        if m.group().startswith("</"):
+            depth -= 1
+            if depth == 0:
+                return open_tag, pos + m.end()
+        else:
+            depth += 1
+    raise SystemExit("section unclosed")
+
+
+def payload_of(h: str):
+    i = h.index("{", h.index("const payload = "))
+    pl, _ = json.JSONDecoder().raw_decode(h[i:])
+    return pl
+
+
+CHANGELOG = (
+    '<details class="changelog" id="changelog-v8-3-4" open>'
+    "<summary>v8.3.4 变更日志（2026-11-25）</summary><ul>"
+    "<li>把 2026-11-25 灵感日报去重后并入本库，并保留 2026-11-16 至 2026-11-24 已入库条目；不改原有孵化事实（含 v8.3 的 W6 84–93 候选，以及 v8.3.2 的剪法补全与 86 规则更正），不编评分，不另建库。</li>"
+    "<li>当前入口仍为报告 c7ff5ea9-1201-4c52-b8e1-de30127ee996，用 report update 出新版本路径；旧报告 cd50d25e-71c8-4400-bb7f-1612c6af8b90 只保留历史，不再写入。</li>"
+    "<li>基底为尚未上线的 v8.3.3（11-24 日报 8 条已本地入库但因公司 PC 离线未发布）。本版同时准备发布此前未上线的 v8.3.3 内容（含 v8.3.2 的剪法补全与 86 规则更正，以及 11-24 日报）。入库不等于批准制作，不自动开启生产任务。</li>"
+    "</ul></details>"
+)
+
+
+def patch(raw: str, data: dict) -> str:
+    kept = data["counts"]["kept"]
+    raw = raw.replace(
+        "<title>K2 新包装与新孵化参考原型库 · v8.3.3 · 2026-11-24</title>",
+        "<title>K2 新包装与新孵化参考原型库 · v8.3.4 · 2026-11-25</title>",
+        1,
+    )
+    raw = raw.replace(
+        '<div class="verbar" id="version-bar"><span>版本 <b>v8.3.3</b> · 2026-11-24</span><span>上一版 v8.3.2 · 2026-11-23</span><a href="#changelog">变更日志</a></div>',
+        '<div class="verbar" id="version-bar"><span>版本 <b>v8.3.4</b> · 2026-11-25</span><span>上一版 v8.3.3 · 2026-11-24</span><a href="#changelog">变更日志</a></div>',
+        1,
+    )
+    raw = raw.replace("当前库（v8.3.3）：", "当前库（v8.3.4）：", 1)
+    old_daily = "灵感日报去重后 48 条（2026-11-16 至 2026-11-24）"
+    new_daily = f"灵感日报去重后 {kept} 条（2026-11-16 至 2026-11-25）"
+    if old_daily not in raw:
+        raise SystemExit("lead daily count text not found")
+    raw = raw.replace(old_daily, new_daily, 1)
+    raw = raw.replace(
+        '<button class="tab" data-project-tab="灵感日报">灵感日报（48）</button>',
+        f'<button class="tab" data-project-tab="灵感日报">灵感日报（{kept}）</button>',
+        1,
+    )
+    if CHANGELOG.split("id=")[1].split('"')[1] not in raw:
+        if '<details class="changelog" id="changelog-v8-3-3" open>' not in raw:
+            raise SystemExit("changelog-v8-3-3 not found")
+        raw = raw.replace(
+            '<details class="changelog" id="changelog-v8-3-3" open>',
+            CHANGELOG + '<details class="changelog" id="changelog-v8-3-3">',
+            1,
+        )
+    daily_open = raw.find('<section id="daily-intel"')
+    if daily_open < 0:
+        raise SystemExit("cannot find daily-intel section")
+    da, db = section_span(raw, daily_open)
+    raw = raw[:da] + daily_section(data) + raw[db:]
+    return raw
+
+
+def validate_structure(html_text: str, base: str, data: dict) -> dict:
+    VOID = {"meta", "br", "input", "img", "link", "hr", "source", "area", "base", "col", "embed", "param", "track", "wbr"}
+
+    class P(HTMLParser):
+        def __init__(s):
+            super().__init__()
+            s.stack, s.err, s.ids = [], [], []
+
+        def handle_starttag(s, t, a):
+            a = dict(a)
+            if "id" in a:
+                s.ids.append(a["id"])
+            if t not in VOID:
+                s.stack.append(t)
+
+        def handle_endtag(s, t):
+            if t in VOID:
+                return
+            if not s.stack or s.stack[-1] != t:
+                s.err.append((t, s.stack[-1] if s.stack else None))
+            for k in range(len(s.stack) - 1, -1, -1):
+                if s.stack[k] == t:
+                    del s.stack[k:]
+                    break
+
+    p = P()
+    p.feed(html_text)
+    p.close()
+    kept_ids = [it["id"] for it in data["items"]]
+    missing = [i for i in kept_ids if f'id="{i}"' not in html_text]
+    da, db = section_span(html_text, html_text.find('<section id="daily-intel"'))
+    dir_open = html_text.find('<section id="direction-section">')
+    span = html_text[da:db]
+    report = {
+        "struct_errors": len(p.err),
+        "unclosed": list(p.stack),
+        "dup_ids": [x for x in set(p.ids) if p.ids.count(x) > 1],
+        "daily_cards": html_text.count('class="card daily-card"'),
+        "direction_cards": len(re.findall(r'class="card direction-card', html_text)),
+        "video_cards": len(re.findall(r'class="card video-card"', html_text)),
+        "payload_equal": payload_of(html_text) == payload_of(base),
+        "quoted_keys": "'机制分类':v.category" in html_text and "r['标记状态']" in html_text,
+        "subnav_before_header": html_text.find('id="subnav"') < html_text.find("<header>"),
+        "daily_before_direction": html_text.find('id="daily-intel"') < html_text.find('id="direction-section"'),
+        "has_reveal": "window._revealActiveProject=function" in html_text,
+        "storage_key": "k2IncubationReferenceVideoMarksV1" in html_text,
+        "daily_closed_before_dir": 0 < db <= dir_open,
+        "all_days_in_daily": all(
+            s in span
+            for s in (
+                'id="daily-2026-11-16"',
+                'id="daily-2026-11-17"',
+                'id="daily-2026-11-18"',
+                'id="daily-2026-11-19"',
+                'id="daily-2026-11-20"',
+                'id="daily-2026-11-23"',
+                'id="daily-2026-11-24"',
+                'id="daily-2026-11-25"',
+                'id="daily-history-notes"',
+            )
+        ),
+        "filters_after_h2": bool(re.search(
+            r'<h2>灵感日报</h2><div class="date-nav">.*</div><div class="topic-nav" id="daily-topic-nav">',
+            span,
+            re.S,
+        )),
+        "w6_present": html_text.count('id="dir-inc-w6-84"') == 1 and html_text.count('id="dir-inc-w6-93"') == 1,
+        "inc_tab_58": "新孵化项目（58 + 研究 4）" in html_text,
+        "fffd": html_text.count("\ufffd"),
+        "daily_missing_ids": missing,
+        "today_ids_present": all(f'id="daily-20261125-{n:02d}"' in html_text for n in range(1, 7)),
+    }
+    return report
+
+
+def node_check(html_text: str) -> str:
+    scripts = re.findall(r"<script>(.*?)</script>", html_text, re.S)
+    if not scripts:
+        return "NO_SCRIPT"
+    tmp = OUT_DIR / "_script_check.js"
+    tmp.write_text("\n".join(scripts), encoding="utf-8")
+    r = subprocess.run(["node", "--check", str(tmp)], capture_output=True, text=True)
+    tmp.unlink(missing_ok=True)
+    if r.returncode != 0:
+        return "FAIL: " + (r.stderr or r.stdout)
+    return "PASS"
+
+
+def main():
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    if sha256_file(BASE) != "661f0da184451bf8662810eb42d261ee4b714800863b68c10ed72e3f5f183fc4":
+        raise SystemExit("v8.3.3 base sha mismatch")
+    data = ingest()
+    OUT_JSON.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    write_log(data)
+    base = BASE.read_text(encoding="utf-8")
+    out = patch(base, data)
+    report = validate_structure(out, base, data)
+    OUT.write_text(out, encoding="utf-8")
+    digest = sha256_file(OUT)
+    node = node_check(out)
+    report["node_check"] = node
+    SHA_FILE.write_text(
+        f"{data['base_sha256']}  {BASE}\n{digest}  {OUT}\n{sha256_file(OUT_JSON)}  {OUT_JSON}\n{sha256_file(OUT_LOG)}  {OUT_LOG}\n",
+        encoding="utf-8",
+    )
+    summary = {
+        "out": str(OUT),
+        "sha256": digest,
+        "bytes": OUT.stat().st_size,
+        "counts": data["counts"],
+        "deduped": data["deduped"],
+        "validate": report,
+    }
+    print(json.dumps(summary, ensure_ascii=False, indent=2))
+    hard = (
+        report["struct_errors"]
+        or report["unclosed"]
+        or report["dup_ids"]
+        or (not report["payload_equal"])
+        or (not report["quoted_keys"])
+        or (not report["subnav_before_header"])
+        or (not report["daily_before_direction"])
+        or (not report["has_reveal"])
+        or (not report["daily_closed_before_dir"])
+        or (not report["all_days_in_daily"])
+        or (not report["filters_after_h2"])
+        or (not report["w6_present"])
+        or (not report["inc_tab_58"])
+        or report["fffd"]
+        or report["daily_missing_ids"]
+        or (not report["today_ids_present"])
+        or report["daily_cards"] != data["counts"]["kept"]
+        or report["direction_cards"] != 64
+        or report["video_cards"] != 207
+        or (not report["storage_key"])
+        or node != "PASS"
+        or data["counts"]["new_today"] != 6
+    )
+    if hard:
+        raise SystemExit("structure validate failed")
+    print("STRUCTURE_OK")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,46 @@
+{
+ "result": "PASS",
+ "session": "2026-11-10T18:59:28+08:00",
+ "stage": "P2_segment_family",
+ "evidence": [
+  {
+   "check": "segment_table.csv 内容与字段硬门",
+   "path": "segment_table.csv",
+   "sha256": "0938d0ecbadb1d4de905ec85c9d74a42c7eb89877540361b0305100fe0d6eb28"
+  },
+  {
+   "check": "family_lineage_p2.csv 家族谱系与拆分",
+   "path": "family_lineage_p2.csv",
+   "sha256": "c97d2a901f9f63581102289cfd10f61ce7a12a8bdbeaab0e2ef88ddd25fcdb48"
+  },
+  {
+   "check": "cross_number_candidates.csv 跨编号候选清单",
+   "path": "cross_number_candidates.csv",
+   "sha256": "e06bf9aa1313e71841f4d0ca83fdfff926af29f8e8d711f11631d723875e14ba"
+  },
+  {
+   "check": "coverage.csv 素材覆盖状态",
+   "path": "coverage.csv",
+   "sha256": "0774f4b35332a3b0ef4fd16b538a8d7b35ee8317faad0fbec64d8d26f595de24"
+  },
+  {
+   "check": "dual_source_caption.csv 双源 caption 对比",
+   "path": "dual_source_caption.csv",
+   "sha256": "64ce234855b8258cefef0d5ef4cc83307c24072039e0d364414130d6c98a6b5c"
+  },
+  {
+   "check": "summary.json 汇总与 hard_gates",
+   "path": "summary.json",
+   "sha256": "c8a292568719b101685b2098c363c1ae2ed7b35eeb44ebb25c75dd110eec6878"
+  },
+  {
+   "check": "STATUS.md 收尾状态",
+   "path": "STATUS.md",
+   "sha256": "8ecadc60297b86909da74ac65ceaf9f4f8f93b6a113d775df0f869cf5bc09834"
+  }
+ ],
+ "runner_check": {
+  "sha_mismatch": [],
+  "checked_at": "2026-11-10 19:00:09 +0800"
+ }
+}

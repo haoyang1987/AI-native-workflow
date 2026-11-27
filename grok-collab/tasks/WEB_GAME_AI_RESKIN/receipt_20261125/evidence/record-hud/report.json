@@ -1,0 +1,39 @@
+{
+  "result": "PASS",
+  "browser": "141.0.7390.37",
+  "build": "006-v0.1-16db29ae4914",
+  "packageSha256": "e1e55d38baabb61ac5d05a2a9e517c5cc7af260885b6a7912a1435cd87950822",
+  "check": "在同一次浏览器录制中按 C 进入并退出清洁画面，从下载的 WebM 各抽一帧，核对画面左上角同一片屋顶及 HUD 色块。",
+  "videoSha256": "ff88864d3b3411c309b689728b36aee3938f03b61475e08454d4fb7ec55b4d78",
+  "requested": true,
+  "recordedChanges": [
+    {
+      "tick": 31,
+      "hud": true
+    },
+    {
+      "tick": 129,
+      "hud": false
+    },
+    {
+      "tick": 212,
+      "hud": true
+    }
+  ],
+  "sampleSeconds": [
+    0.6955,
+    2.0685000000000002,
+    3.441
+  ],
+  "redChannelMeans": [
+    25.06,
+    97.5,
+    25.05
+  ],
+  "frames": "video-hud-on-off-on.png",
+  "order": [
+    "录入 HUD",
+    "清洁视图",
+    "恢复 HUD"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "start": "2026-11-26T00:08:08+08:00",
+  "finish": "2026-11-26T00:08:11+08:00",
+  "command": [
+    "/Users/zhaohaoyang/.local/bin/datalens",
+    "sql",
+    "WITH a AS (\n  SELECT APP_ID, INSTALL_SOURCE_GROUP AS channel, COALESCE(NULLIF(TRIM(CAST(VIDEO_ID AS STRING)),''),'__NULL__') AS video_id, SUM(COST) AS cost\n  FROM rs_dw.ad_tech.v_koa_agg_marketing_roi_test_geo\n  WHERE GAMECODE='koa' AND APP_ID IN ('koa.global.prod','koa.legion_lof02.prod') AND COALESCE(CAST(IS_PC AS INT),0)=0\n    AND INSTALL_DATE BETWEEN DATE('2026-09-26') AND DATE('2026-11-24') AND INSTALL_SOURCE_GROUP IS NOT NULL\n    AND LOWER(INSTALL_SOURCE_GROUP) NOT LIKE '%organic%' AND LOWER(INSTALL_SOURCE_GROUP) NOT LIKE '%untracked%'\n  GROUP BY 1,2,3\n), b AS (\n  SELECT *,ROW_NUMBER() OVER (PARTITION BY APP_ID,channel ORDER BY cost DESC,video_id) AS rk,\n  COUNT(*) OVER(PARTITION BY APP_ID,channel) AS distinct_video,SUM(cost) OVER(PARTITION BY APP_ID,channel) AS channel_cost FROM a\n)\nSELECT * FROM b WHERE rk<=4 AND channel_cost>0 ORDER BY APP_ID,channel,rk",
+    "--max-rows",
+    "10000",
+    "--json"
+  ],
+  "exit_code": 0,
+  "ok": true,
+  "actual": 8,
+  "reported": 8,
+  "has_more": null,
+  "truncated": null
+}

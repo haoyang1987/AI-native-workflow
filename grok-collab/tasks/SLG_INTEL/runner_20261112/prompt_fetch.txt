@@ -1,0 +1,17 @@
+你是公司 PC 上的 Codex，执行 SLG_INTEL P0 日报 2026-11-12 的【阶段 A：抓取】。全部说明文字用简体中文。
+只读：RD\BRIEF.md、RD\inputs\RULES_AGENTS_S6.md、RD\inputs\plan_v2_s2_s4.md（§2 统一条目格式）、RD\inputs\sources.yaml、RD\inputs\FORMAT_v2.md 的「未采」名单、两份 csv。RD = C:\Users\Administrator\slg_intel\run_20261112（即当前工作目录）。昨日基线只读：C:\Users\Administrator\slg_intel\run_20261111\work\raw\。不读其他任务历史。hop=1，不再转派。
+
+要做：
+1. 在 RD\work\sources\<源名>\ 写 fetch.py（Python 3.12 已装；只用标准库或已装库，必要时 pip install --user requests 等常见库），每源输出 RD\work\raw\<源名>\20261112.jsonl，一行一条，字段严格按 plan §2 统一条目格式（id/source/type/object/title/summary/url/fetched_at(+08:00)/published_at/login_required/login_used/metrics/raw_ref/lang/region）。失败写 RD\work\raw\<源名>\20261112.error（写原因）并跳过，不拖垮其他源。每源 README.md ≤30 行。
+2. 源与范围（总时长控制在 35 分钟内，单请求超时 20s，礼貌限频）。sources.yaml 里 enabled:false 的源和 creators_disabled 列出的博主/榜单一律不抓，只写 .error「停用不抓」：
+   - store_public：watchlist 分区=监测清单 的 30 款 + 自家对照组，GP 公开页（hl=en&gl=US）：抓 版本号（若页面给）、最近更新日期、What's new 文本、评分、评分数、安装量档；快照 HTML 存 RD\work\snap\store\。以昨日 jsonl 为基线做逐款比对，metrics 里写 baseline_ref=20261111，并标 changed=true/false（版本号、What's new、更新日期任一不同即为变化）。jsonl 仍写全部成功抓到的款，供筛选使用。有 iOS 链接的可顺带抓 App Store 公开页，失败不影响。昨日基线文件缺失则标 baseline_missing=true，退回「近 1 天有更新」（更新日期为 2026-11-11 或 2026-11-12），不要用近 7 天窗口，以免重复昨天已报过的条目。
+   - creator_play：creator_sources_v1.csv 中 优先级=P0 的 YouTube 频道走其 RSS（feeds/videos.xml），取 published_at 晚于 2026-11-11T07:12:32+08:00 的视频 标题/简介前 200 字/发布时间/链接；X 公开页能免登录抓就抓（同样只收该时点之后），不能就写进该账号的失败原因。必须跳过 creators_disabled 这三行，不得请求其 URL：TapTap 安卓预约榜、Apk Gaming（YouTube UCkeDo2NpXfi-PW3Kw2O745w）、Deconstructor of Fun（YouTube UCbJdp9rI3sDhVzKKZkWDZuw）。可用昨日 creator_play jsonl 去重，已出现的 url 不再写入。
+   - x_public：没有账号清单，写 .error「账号清单待补」即可（不编账号）。
+   - industry_news：sources.yaml 写明「RSS 列表待补，不编」——不要自建清单，写 .error「RSS 列表待补」。
+   - github：enabled:false，写 .error「停用不抓」，不要请求 GitHub API。
+   - sensortower_public：每周一才跑，今天周四，写 .error「非周一不跑」。
+   - ad_library_public：按定位方案，在投素材不自己抓，写 .error「见飞书周报，本轮不抓」，不要访问广告库页面。
+   - feishu_internal、datalens_creative 及所有 P1 登录源（adclaw Sensor Tower、小红书、AGG、UX Insights、own_perf）：不接，写 .error「P0 不接登录态源」。
+3. 写 RD\work\fetch_summary.md（中文 UTF-8）：每源 条数/状态/失败原因、总条数、商店相对昨日变化的款数。
+4. 最后写 RD\EXIT_fetch.json（UTF-8 无 BOM），result PASS 条件：store_public 有 ≥20 款成功；evidence 至少列 store_public 与 creator_play 的 jsonl（或 creator_play 的 .error）、fetch_summary.md，每项 sha256 全长小写（自己用 Python hashlib 算）。session 填 "slg20261112_fetch"，stage 填 "fetch"。
+禁止：登录任何账号、下载视频、发帖/上传/发消息、改 inputs、改昨日 run、编造任何数据或链接、抓取停用源。不要 sleep 等待。

@@ -1,0 +1,98 @@
+{
+  "route_checks": [
+    {
+      "frames": [
+        1,
+        90
+      ],
+      "expected_endpoints": [
+        [
+          21.8,
+          4.2
+        ],
+        [
+          18.2,
+          4.2
+        ]
+      ],
+      "actual_endpoints": [
+        [
+          21.799999237060547,
+          4.199999809265137
+        ],
+        [
+          18.200000762939453,
+          4.199999809265137
+        ]
+      ],
+      "max_line_deviation_m": 1.9073486345888568e-07
+    },
+    {
+      "frames": [
+        91,
+        180
+      ],
+      "expected_endpoints": [
+        [
+          18.2,
+          4.2
+        ],
+        [
+          16.5,
+          8.2
+        ]
+      ],
+      "actual_endpoints": [
+        [
+          18.200000762939453,
+          4.199999809265137
+        ],
+        [
+          16.5,
+          8.199999809265137
+        ]
+      ],
+      "max_line_deviation_m": 1.987981348650669e-06
+    },
+    {
+      "frames": [
+        181,
+        270
+      ],
+      "expected_endpoints": [
+        [
+          16.5,
+          8.2
+        ],
+        [
+          18.5,
+          10.5
+        ]
+      ],
+      "actual_endpoints": [
+        [
+          16.5,
+          8.199999809265137
+        ],
+        [
+          18.5,
+          10.5
+        ]
+      ],
+      "max_line_deviation_m": 1.6896081255217838e-06
+    }
+  ],
+  "image_texture_nodes": [],
+  "film_camera": "K2G1_Camera",
+  "film_type": "PERSP",
+  "frame_range": [
+    1,
+    270
+  ],
+  "resolution": [
+    800,
+    1000
+  ],
+  "fps": 30,
+  "rigid_body_cache_baked": true
+}

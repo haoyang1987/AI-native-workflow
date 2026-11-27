@@ -1,0 +1,598 @@
+{
+  "result": "PARTIAL",
+  "stage": "FOLLOWUP_20261123",
+  "substage_delivery": "已完成本轮限定补研及本地交付",
+  "acceptance": "待独立验收",
+  "started_at": "2026-11-23T19:12:01+08:00",
+  "deadline": "2026-11-23T20:42:01+08:00",
+  "finished_at": "2026-11-23T20:20:34+08:00",
+  "elapsed_seconds": 4113,
+  "timezone": "Asia/Shanghai",
+  "queue_excluded": true,
+  "thread": "01a07190-b4f6-77d1-8dae-fec4f1f4e7c0",
+  "hop": 1,
+  "model_requested": {
+    "model": "gpt-6.2-astra",
+    "effort": "ultra",
+    "service_tier": "default"
+  },
+  "model_actual": {
+    "model": "gpt-6.2-astra",
+    "effort": "max",
+    "service_tier": null,
+    "speed_evidence": "本轮元数据与本机线程记录均无速度字段；未见显式加速配置，实际速度未披露"
+  },
+  "baseline": {
+    "local": {
+      "path": "../annual_20261120/01_主课题_主流素材与年度趋势.html",
+      "bytes": 382173,
+      "sha256": "d4f8091c9de3752c918ff1179fb0bb657bdd20e9decd3e23ba000b6d6a0664aa"
+    },
+    "effective_report_id": "f3652357-7257-4c3a-9279-11ba04fec02e",
+    "effective_version": 3,
+    "published_sha256": "5f7c6edbc310b9c5a9bfe91695b752f0084dc3260ec47200aa14b6f84f42c2c1",
+    "neutral_brief": {
+      "path": "BRIEF_FOLLOWUP_20261123.md",
+      "bytes": 6801,
+      "sha256": "51cc0c4030c8f51ae2a4a2ab09c6a0f41585194307e072b2707a3b9df3c63915"
+    }
+  },
+  "root": "/Users/zhaohaoyang/Documents/Codex/2026-11-19/slg-ai-slg/FOLLOWUP_20261123",
+  "files": [
+    {
+      "path": "HEADER.json",
+      "bytes": 2158,
+      "sha256": "0da4f64423dd5436871ce3ce3dabfe4a4756c04658de72844b3cf4381dffb617"
+    },
+    {
+      "path": "STATUS.md",
+      "bytes": 2538,
+      "sha256": "ff78ff6282c80d2f43820d2841af4e7085b4aec49d099b814536a1a2ba604a25"
+    },
+    {
+      "path": "V4_DRAFT.html",
+      "bytes": 232609,
+      "sha256": "2cacf09f5216a3f829b52ce848c87c79c5c9ab5f08f322482d2823a2f10d7bf3"
+    },
+    {
+      "path": "证据与缺口.csv",
+      "bytes": 5194,
+      "sha256": "ddae021e5798e5fb816b42d613fdbfb7be8c89b31aaf04b72a0f171bf2fcc848"
+    },
+    {
+      "path": "原问题对照.csv",
+      "bytes": 2519,
+      "sha256": "1b6a4221b70a6f400132cf3529a1f0eea6214317cc0ae5cdbd22463eb9ece4eb"
+    },
+    {
+      "path": "01_买量30款逐项对照.csv",
+      "bytes": 16477,
+      "sha256": "748c868602764bca1db9257e8fdb68c45e530911b557924e8207afdd8cdf16aa"
+    },
+    {
+      "path": "02_已见13个发行节点.csv",
+      "bytes": 3918,
+      "sha256": "9d3c6a55f898c987de5051fd3aec4f2c8b8d75b8c7efbb1cdf0f2e44b56a0cfb"
+    },
+    {
+      "path": "03_新品测试与待认领.csv",
+      "bytes": 8897,
+      "sha256": "62300f6a27d7960f74a86303ac92e9360638f44abb01c99a469952288a51c28f"
+    },
+    {
+      "path": "04_年度216条逐片结构证据.csv",
+      "bytes": 187385,
+      "sha256": "8fb49f6e081e8676c1ee3da0546ab56a2a33997de20b52122a8378f9820729fb"
+    },
+    {
+      "path": "05_结构计数与上下界.csv",
+      "bytes": 15629,
+      "sha256": "e735ba583427a9803fc87cb0b21ec79b83dfd2919fdda68f83e3ef837c1ca37f"
+    },
+    {
+      "path": "06_K2实际字段目录.csv",
+      "bytes": 4706,
+      "sha256": "0323da2680fa8b25ba2991866379abe8f62a9dc18a87e142a76206ac0b352a72"
+    },
+    {
+      "path": "07_K2字段键成熟度与缺口.csv",
+      "bytes": 5258,
+      "sha256": "bc88b61229f1083537d5fcdd98be40ed956a529d13f91bff8c75275b08979c4b"
+    },
+    {
+      "path": "LOCAL_CHECK.json",
+      "bytes": 2559,
+      "sha256": "fe5d8e1ec29d3989a63bc525087b516ccd3ab095be81f10e02d9a2233574d313"
+    },
+    {
+      "path": "evidence/原始证据SHA256.csv",
+      "bytes": 178022,
+      "sha256": "395a049be84ecb17104ad5c2e4981124d33de1f03799eaac8456e1091ee11c10"
+    },
+    {
+      "path": "evidence/复核方法.json",
+      "bytes": 1639,
+      "sha256": "b54a91875e636c493e6800ddd2198ae6686432bdbaa2e3418665bda4dd2c66d4"
+    },
+    {
+      "path": "evidence/报告版式核验.json",
+      "bytes": 573,
+      "sha256": "e5390e8acd7b6de8a5c8011182a3aa5c8d19eca164741fdf9216d65116c1270f"
+    }
+  ],
+  "claims": [
+    {
+      "id": "E01",
+      "question": "当前有效版本",
+      "type": "事实",
+      "finding": "基线源稿与指定SHA吻合，AdClaw标题对应同一ID及v3。原报告和剧情分支原样复用。",
+      "counterevidence_or_missing": "出现同ID更高生效版本才需重建复用映射。",
+      "evidence": [
+        {
+          "path": "HEADER.json",
+          "bytes": 2158,
+          "sha256": "0da4f64423dd5436871ce3ce3dabfe4a4756c04658de72844b3cf4381dffb617"
+        },
+        {
+          "path": "raw/版本/20261123/当前AdClaw版本.json",
+          "bytes": 507,
+          "sha256": "0b94abfab710915a0ba08dce0ca5ca70338492f30f1486f7b55230e06e7f5db3"
+        },
+        {
+          "path": "../annual_20261120/01_主课题_主流素材与年度趋势.html",
+          "bytes": 382173,
+          "sha256": "d4f8091c9de3752c918ff1179fb0bb657bdd20e9decd3e23ba000b6d6a0664aa"
+        },
+        {
+          "path": "../annual_20261120/02_剧情分支_K1和K2同场景剧情提案.html",
+          "bytes": 838802,
+          "sha256": "767c8a01d5c4db0ac694b4860cf0f65d4248c6274d09bae1fc97bc48933d82b5"
+        },
+        {
+          "path": "../annual_20261120/AdClaw内网发布回执.json",
+          "bytes": 1273,
+          "sha256": "fda14e387a865b10c759c7e858780d625e2cb3c9c660e5a193fdf35517a1c984"
+        }
+      ]
+    },
+    {
+      "id": "E02",
+      "question": "公司和产品池覆盖",
+      "type": "事实＋缺口",
+      "finding": "权威仍为飞书指定表。30个商业样本中6个与此前可核13个GL节点重合，24个未匹配该13项；13项中7个不在30。全表分母未知。",
+      "counterevidence_or_missing": "完整的公司—产品—账号授权视图或必要列的既有共享快照，可重算差集和覆盖率。",
+      "evidence": [
+        {
+          "path": "01_买量30款逐项对照.csv",
+          "bytes": 16477,
+          "sha256": "748c868602764bca1db9257e8fdb68c45e530911b557924e8207afdd8cdf16aa"
+        },
+        {
+          "path": "02_已见13个发行节点.csv",
+          "bytes": 3918,
+          "sha256": "9d3c6a55f898c987de5051fd3aec4f2c8b8d75b8c7efbb1cdf0f2e44b56a0cfb"
+        },
+        {
+          "path": "../evidence/ux_cohort.csv",
+          "bytes": 2045,
+          "sha256": "7d6b300da108d0faaf7c5bd0f7ac838b7a3274507f70141dd426abe16898fa9c"
+        },
+        {
+          "path": "../social/样本筛选.csv",
+          "bytes": 15012,
+          "sha256": "2fa6793756b7c432ff6f2072eee3e188054b0509c6bd6ae079aa2305631484ff"
+        },
+        {
+          "path": "../social/raw/全球4X下载前50_query.json",
+          "bytes": 1974,
+          "sha256": "56f46c30de9cffe4b5c51eb3e432593ab7b13b4140d487a4c7c553027a1e4357"
+        },
+        {
+          "path": "raw/飞书/20261123/主表只读核验.json",
+          "bytes": 381,
+          "sha256": "cf28d314e2e3d31dda4958ad34f3c50fc639b7b2437ebdacf6b518a5855fee49"
+        },
+        {
+          "path": "raw/飞书/20261123/浏览器只读核对.json",
+          "bytes": 840,
+          "sha256": "9c33cf061f6e0c54f8ba15152dd5163b1474a1cbb8d82eeab78851f4baf2ad62"
+        }
+      ]
+    },
+    {
+      "id": "E03",
+      "question": "公司策略与新产品认领",
+      "type": "事实＋推断",
+      "finding": "点点旗下Whiteout、Kingshot和Lordrush在同一十月样本中分别有3、2、1条直接玩法（各3条）。13条历史测试/软启线索独立列档，测试账号待认领。",
+      "counterevidence_or_missing": "不能解释立项动机；需要主表已登记账号、同商店ID、对应测试日期和发行主体。",
+      "evidence": [
+        {
+          "path": "01_买量30款逐项对照.csv",
+          "bytes": 16477,
+          "sha256": "748c868602764bca1db9257e8fdb68c45e530911b557924e8207afdd8cdf16aa"
+        },
+        {
+          "path": "03_新品测试与待认领.csv",
+          "bytes": 8897,
+          "sha256": "62300f6a27d7960f74a86303ac92e9360638f44abb01c99a469952288a51c28f"
+        },
+        {
+          "path": "../annual_20261120/stage/90条分阶段记录.csv",
+          "bytes": 22520,
+          "sha256": "fec1f67ed84cd448b34469a456261fb490e8eb8956005606930d84543e551b22"
+        },
+        {
+          "path": "../annual_20261120/stage/30款日期与指标.csv",
+          "bytes": 9759,
+          "sha256": "62656b30402cb9f32e81ec0ef852f7e2a44afabe6f4e0461244b179d93c45392"
+        }
+      ]
+    },
+    {
+      "id": "E04",
+      "question": "年度回看与新增结构",
+      "type": "事实",
+      "finding": "216个产品月、214个不同视频文件全部取得并核过全长画面。四标签可多选，明确命中7、11、5、4，待判30、8、25、51。未核原片0。",
+      "counterevidence_or_missing": "非英语、秒间短镜头、字幕与动作先后或是否恢复同一流程未清时，保持待判。",
+      "evidence": [
+        {
+          "path": "04_年度216条逐片结构证据.csv",
+          "bytes": 187385,
+          "sha256": "8fb49f6e081e8676c1ee3da0546ab56a2a33997de20b52122a8378f9820729fb"
+        },
+        {
+          "path": "05_结构计数与上下界.csv",
+          "bytes": 15629,
+          "sha256": "e735ba583427a9803fc87cb0b21ec79b83dfd2919fdda68f83e3ef837c1ca37f"
+        },
+        {
+          "path": "evidence/逐片二次裁定.tsv",
+          "bytes": 33737,
+          "sha256": "b7fc55f52dd495229669cdfee676d9577189f18b18973ce137b8f82211c94600"
+        },
+        {
+          "path": "evidence/复核方法.json",
+          "bytes": 1639,
+          "sha256": "b54a91875e636c493e6800ddd2198ae6686432bdbaa2e3418665bda4dd2c66d4"
+        },
+        {
+          "path": "../annual_20261120/market/raw/ST年度内容抽样.json",
+          "bytes": 97639,
+          "sha256": "f23ef7350bfbfa11dbc17818040f40e09bb4eb6ceb0c76a947b7697457c9106f"
+        },
+        {
+          "path": "raw/原片/20261123/原片_164.mp4",
+          "bytes": 12807884,
+          "sha256": "b4e9b8fe606fec02b21a1b34b09221b161b0b32c08c5e8f84d1d671e6b9d4d7d"
+        },
+        {
+          "path": "raw/原片/20261123/原片_163.mp4",
+          "bytes": 4153302,
+          "sha256": "5e10ae5c1becbb6ac83ce8dae9fc0b4d42eaf0100cdc7a7b1402aef56b6ff484"
+        },
+        {
+          "path": "raw/原片/20261123/原片_144.mp4",
+          "bytes": 12293226,
+          "sha256": "9ed8d8ce8f1151eed7b00058b0af1e938fc199ba079a382dd10e5a56c14dbca2"
+        },
+        {
+          "path": "raw/原片/20261123/原片_210.mp4",
+          "bytes": 19477768,
+          "sha256": "bc0e5c3ad58edfcacbe209dded6bff6209d83f7ceace345549a908efd83d3a16"
+        },
+        {
+          "path": "evidence/片段_164.jpg",
+          "bytes": 66295,
+          "sha256": "bd63ebd8da90b8a4451ca4af368e6323f52019689e4c861547d8f74c71dfc23a"
+        },
+        {
+          "path": "evidence/片段_163.jpg",
+          "bytes": 92837,
+          "sha256": "7abb641979bbe254ad2192adf9f25ba7f2305fe302c1158b747c7a81bd2b4b57"
+        },
+        {
+          "path": "evidence/片段_144.jpg",
+          "bytes": 125869,
+          "sha256": "6c54c3cdb138b6ed65d498f999e41def8c69b9b7953fa0330e884005826b5db6"
+        },
+        {
+          "path": "evidence/片段_210.jpg",
+          "bytes": 154037,
+          "sha256": "6d7ce8b76424e1fcc6004affae01ad790d1e5608980a5c0d4249669ad7dd3ccb"
+        },
+        {
+          "path": "evidence/片段_152.jpg",
+          "bytes": 92292,
+          "sha256": "bf2a466cca2c6166562326d8448ebe382676cd0c6558590cbe94a69a1aa6af04"
+        },
+        {
+          "path": "evidence/片段_168.jpg",
+          "bytes": 102447,
+          "sha256": "a434e78f41bf358af03febde28d1713d47c352425f172b754472d6aeeb1852c4"
+        },
+        {
+          "path": "evidence/片段_187.jpg",
+          "bytes": 105310,
+          "sha256": "49f733eda1947a998be569349d7132e1d791552c517104c96d6384bb3960ec43"
+        },
+        {
+          "path": "raw/原片/20261123/音轨_164.json",
+          "bytes": 3392,
+          "sha256": "cb5b9e12eeb45b4ece876c831e7242469e22d6d1b106d490770cf900ab9a85f9"
+        },
+        {
+          "path": "raw/原片/20261123/音轨_144.json",
+          "bytes": 2572,
+          "sha256": "efa4907fdc0cfab09fddfa20ff3af4bed06a2b3ae7da1666f6f2fc679b328e41"
+        }
+      ]
+    },
+    {
+      "id": "E05",
+      "question": "头部形式或结构是否普及",
+      "type": "事实＋边界",
+      "finding": "11个同局重置中10个为X-Clash。去掉该产品只剩1/204确证。少数产品重复出现的结构难当全市场红利。",
+      "counterevidence_or_missing": "跨独立产品、创意族、季度和渠道仍上升，才提升市场判断。",
+      "evidence": [
+        {
+          "path": "05_结构计数与上下界.csv",
+          "bytes": 15629,
+          "sha256": "e735ba583427a9803fc87cb0b21ec79b83dfd2919fdda68f83e3ef837c1ca37f"
+        },
+        {
+          "path": "evidence/片段_163.jpg",
+          "bytes": 92837,
+          "sha256": "7abb641979bbe254ad2192adf9f25ba7f2305fe302c1158b747c7a81bd2b4b57"
+        },
+        {
+          "path": "evidence/近看_201.jpg",
+          "bytes": 116291,
+          "sha256": "887baaae72db8dd6641885258e5b0d38638abc5d7c17151bd7bcddfedba37408"
+        },
+        {
+          "path": "raw/原片/20261123/解码_163.json",
+          "bytes": 721,
+          "sha256": "1548840df7eee3007e4c134404e7fb361454c5040616456ecad2289a20ed90ec"
+        },
+        {
+          "path": "raw/原片/20261123/解码_201.json",
+          "bytes": 1035,
+          "sha256": "9fac91847af0df0b0da247fe0066f1a1d695964bea21e5dc79fa1e4733e85db7"
+        }
+      ]
+    },
+    {
+      "id": "E06",
+      "question": "人物开头、AI与独立试玩",
+      "type": "复用事实＋缺口",
+      "finding": "人物开头季度8/12/13/15，各期54条；48条中28条同场回应，延续到后半2条。全期10/216槽有正披露曝光份额；AI工艺和效果未知。",
+      "counterevidence_or_missing": "需制作来源标签/披露及可比曝光排序，不能从镜头风格认定AI主导。",
+      "evidence": [
+        {
+          "path": "../annual_20261120/market/年度原片分期.csv",
+          "bytes": 614,
+          "sha256": "2d46d35361a9212d1322da9b97f9e70aabb5cd9b4ed23cc32791f69339a3734d"
+        },
+        {
+          "path": "../annual_20261120/market/剧情后段/季度汇总.csv",
+          "bytes": 952,
+          "sha256": "a8644b5f3b1b6503abad394c42860d71a655bc00db792983097c8acfd6fbf1d6"
+        },
+        {
+          "path": "../annual_20261120/market/年度原片216条.csv",
+          "bytes": 81441,
+          "sha256": "121db25a8454b44d0941c23c2daf571b3cdc310599f2af665defe92467662a1f"
+        },
+        {
+          "path": "../annual_20261120/market/剧情后段/56条逐片复核.csv",
+          "bytes": 25288,
+          "sha256": "8eddab0b5265915a7e829f547cf791d6c311a4ee388b5886223c15c810f38d01"
+        }
+      ]
+    },
+    {
+      "id": "E07",
+      "question": "玩法表达与渠道变化",
+      "type": "复用事实",
+      "finding": "共同13款的独立试玩榜位，AppLovin四季30.01%、24.24%、17.65%、30.48%，AdMob为2.16%、2.67%、2.89%、4.44%。TikTok全年固定分母缺失；AGG社媒近三月完整榜2/270。",
+      "counterevidence_or_missing": "曝光排名、榜位结构、消耗和回收分别取证。",
+      "evidence": [
+        {
+          "path": "../annual_20261120/channels/跨渠道共同产品.csv",
+          "bytes": 1170,
+          "sha256": "a404bfab4e1159900a1d1f72a6128009b8fed1ead1e40f714c0b0e75beb46e5a"
+        },
+        {
+          "path": "../annual_20261120/channels/渠道覆盖.csv",
+          "bytes": 2444,
+          "sha256": "7c631ac0c51fd2201f41aeac47508679676f5679fe94e65028a4329b0d838eff"
+        },
+        {
+          "path": "../annual_20261120/market/AGG近三月社媒覆盖.csv",
+          "bytes": 35540,
+          "sha256": "0b2790550bb23ae1d70905bb85e40260d75528240aab49a7c96d63245292d58e"
+        },
+        {
+          "path": "../annual_20261120/panel/三月区间形式.csv",
+          "bytes": 32759,
+          "sha256": "28828e7ec314178aec93ff73f79184db4a458c0447aa3adb30c6d297a861a5b6"
+        },
+        {
+          "path": "../annual_20261120/market/Meta两组完整榜/两榜口径对照.csv",
+          "bytes": 516,
+          "sha256": "c760fd9100256ce3dfc8bc1a5665fa807aeaeea108ce37bb68df4fc538fa43e4"
+        },
+        {
+          "path": "../annual_20261120/market/Meta两组完整榜/两榜200条.csv",
+          "bytes": 97407,
+          "sha256": "18e1d3954b62faa0b206cd7b62bc48d4795138d538f2e285507be5ff276d50aa"
+        },
+        {
+          "path": "../annual_20261120/panel/末季榜内初见证据.csv",
+          "bytes": 13293,
+          "sha256": "2a7faf6e8b41582e5035f6acfda74db55e5d5705cae5d6e6bec6d9a0b88a2d48"
+        },
+        {
+          "path": "../annual_20261120/panel/findings.md",
+          "bytes": 9602,
+          "sha256": "d0a129f04add7c60d78a1c298b5cb46a4cc0c515650d930c8e0e3670efccc266"
+        }
+      ]
+    },
+    {
+      "id": "E08",
+      "question": "K2能否看到后链路",
+      "type": "新增事实",
+      "finding": "143个正花费素材中127有安装，71有D7留存人数，82有D30收入（均指在正花费桶有正值）。独立按素材去重。",
+      "counterevidence_or_missing": "此覆盖数不回答哪种结构的用户更好。",
+      "evidence": [
+        {
+          "path": "raw/DataLens/20261123/同日正消耗广告桶.json",
+          "bytes": 1024,
+          "sha256": "799b0b7dc6864762b03adc438ddbe8c9a90b062823e952b648f9577b49671785"
+        },
+        {
+          "path": "raw/DataLens/20261123/同日正消耗广告桶.sql",
+          "bytes": 1876,
+          "sha256": "921c3f828dbadf8e2c9381b921b86566b0c3791a63031ed669dce404f7557031"
+        },
+        {
+          "path": "raw/DataLens/20261123/同路由分事实类别.json",
+          "bytes": 959,
+          "sha256": "10f45468b62953f8effe7936737102bb7c7251b8a52b9db458c60fac954d7d1d"
+        },
+        {
+          "path": "raw/DataLens/20261123/同日正消耗素材桶.json",
+          "bytes": 1024,
+          "sha256": "8d51d84793ff5cf5e3abcdc46467114101f1fd75d4e004325293e0b22b6456c6"
+        },
+        {
+          "path": "raw/DataLens/20261123/正消耗字段覆盖.json",
+          "bytes": 1371,
+          "sha256": "8c1115f0d1c566c737016559e64b7e4757fe78e45efa2146b9f872ad07c0b103"
+        }
+      ]
+    },
+    {
+      "id": "E09",
+      "question": "K2能否检验素材找人",
+      "type": "事实＋缺口",
+      "finding": "正式库有486广告ID、101父号、143素材号。本地3份清单与17个MP4内，正式素材号→文件版本确证0/143。结构×用户质量不可估。",
+      "counterevidence_or_missing": "先取得少量同包、同版本的创意映射及指定关键事件，再比较；无需申请全表权限。",
+      "evidence": [
+        {
+          "path": "raw/DataLens/20261123/广告素材键关系.json",
+          "bytes": 501,
+          "sha256": "84cd0296e9be272776101462e4956c0e13351f61bf9fa583e472859bf19fe7ee"
+        },
+        {
+          "path": "raw/DataLens/20261123/正消耗字段覆盖.json",
+          "bytes": 1371,
+          "sha256": "8c1115f0d1c566c737016559e64b7e4757fe78e45efa2146b9f872ad07c0b103"
+        },
+        {
+          "path": "raw/DataLens/20261123/K2本地媒体对账.json",
+          "bytes": 5381,
+          "sha256": "d96eda4c3997fe918f355c0aba1cf992ee0f559c435e1fafdaf368f6516b57ac"
+        },
+        {
+          "path": "raw/DataLens/20261123/K2素材库范围核对.json",
+          "bytes": 692,
+          "sha256": "6fded77800a791b2afdce104491dc9db232db3f199c5d3beb8b4a9f18d8e1da0"
+        },
+        {
+          "path": "07_K2字段键成熟度与缺口.csv",
+          "bytes": 5258,
+          "sha256": "bc88b61229f1083537d5fcdd98be40ed956a529d13f91bff8c75275b08979c4b"
+        },
+        {
+          "path": "raw/DataLens/20261123/K2域媒体列目录.json",
+          "bytes": 259,
+          "sha256": "863d53cd8de127de57f64a85910b5bf9044890243a4f5c8038e0ec49d535d3a1"
+        },
+        {
+          "path": "raw/DataLens/20261123/K2语义目录.json",
+          "bytes": 306,
+          "sha256": "68109f0c0b7057c3003416a06b8de358ad59bad6d2c8be661d4091b8e9f82b33"
+        },
+        {
+          "path": "06_K2实际字段目录.csv",
+          "bytes": 4706,
+          "sha256": "0323da2680fa8b25ba2991866379abe8f62a9dc18a87e142a76206ac0b352a72"
+        }
+      ]
+    },
+    {
+      "id": "E10",
+      "question": "K1与K2可以先核什么",
+      "type": "建议",
+      "finding": "K1同关卡预测与核对、K2让救援或补件解除具体瓶颈，均是待检的表达组合。K1两包头部18编号中未见全套组合；K2本地样片有动作与结果、实投对应尚缺。",
+      "counterevidence_or_missing": "宽口径吸量改善而同队列有效留存/关键行为恶化，或无法在产品重现行动结果，应下调。",
+      "evidence": [
+        {
+          "path": "../annual_20261120/internal/K1头部18条.csv",
+          "bytes": 6810,
+          "sha256": "6cff33a9ddaf5f6cfe720b6b4552b5e07609e78f39768a9d678f9778b63908a2"
+        },
+        {
+          "path": "../annual_20261120/internal/证据.csv",
+          "bytes": 16614,
+          "sha256": "78c2d1c6d9ee400f3989c566158dd999734d179d3e445271a5ac81bfe3275438"
+        },
+        {
+          "path": "../annual_20261120/internal/findings.md",
+          "bytes": 7668,
+          "sha256": "bb5200b77f0116414b913f9a1a4baa16781d6604272048813bec5688d0cf2a21"
+        },
+        {
+          "path": "evidence/片段_164.jpg",
+          "bytes": 66295,
+          "sha256": "bd63ebd8da90b8a4451ca4af368e6323f52019689e4c861547d8f74c71dfc23a"
+        },
+        {
+          "path": "evidence/片段_210.jpg",
+          "bytes": 154037,
+          "sha256": "6d7ce8b76424e1fcc6004affae01ad790d1e5608980a5c0d4249669ad7dd3ccb"
+        },
+        {
+          "path": "../annual_20261120/internal/images/KOA_14694A02.jpg",
+          "bytes": 120968,
+          "sha256": "7a5508434e28e090e0af56f55e15ccc2eab91f2955d40f2a302655538e4e3a6e"
+        },
+        {
+          "path": "../annual_20261120/internal/images/A-AI11-R3-001.jpg",
+          "bytes": 71641,
+          "sha256": "ffdcf5f440f925b0ad445b7e435fc16aa8a441367359c1ba3e83d0713d961f58"
+        },
+        {
+          "path": "../annual_20261120/02_剧情分支_K1和K2同场景剧情提案.html",
+          "bytes": 838802,
+          "sha256": "767c8a01d5c4db0ac694b4860cf0f65d4248c6274d09bae1fc97bc48933d82b5"
+        }
+      ]
+    }
+  ],
+  "open_items": [
+    "未取得权威公司—产品—账号主表全量分母，表外新账号待认领",
+    "K2 正消耗素材号到本地实际投放文件版本确证 0/143，尚不能估结构对应的用户质量",
+    "AI 工艺、覆盖不全的曝光榜、竞争成本和回收没有足以支撑整个市场因果判断的证据"
+  ],
+  "validation": {
+    "independent_runner": false,
+    "status": "未独立runner验证",
+    "local_check": {
+      "path": "LOCAL_CHECK.json",
+      "bytes": 2559,
+      "sha256": "fe5d8e1ec29d3989a63bc525087b516ccd3ab095be81f10e02d9a2233574d313"
+    },
+    "reason": "本课题目录及现有工作区未发现适配本阶段的现成验收器，已定位的其他课题验收器写死课程PPT/PDF文件及版本。"
+  },
+  "scope": {
+    "read_current_grok_draft": false,
+    "published_or_uploaded": false,
+    "sent_external_messages": false,
+    "production_or_campaign_launched": false,
+    "changed_permissions": false,
+    "incremental_cost": 0
+  }
+}

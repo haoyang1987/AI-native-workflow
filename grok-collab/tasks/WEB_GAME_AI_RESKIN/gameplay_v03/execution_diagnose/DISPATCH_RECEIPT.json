@@ -1,0 +1,92 @@
+{
+  "stage": "DIAGNOSE",
+  "status": "HEADER_OK_ENQUEUED",
+  "note": "本阶段只入队并实核HEADER后交回；未等完整诊断，未出包，未录屏，未重开制作，未自建例程，未换机，未启T-2，未resume旧VERIFY。父端须按HEADER_OK建立唯一90分钟截止并交Jarvis。这是入队收据，不是诊断结论，更不是能玩结论。",
+  "machine": "BJQJPC-0853",
+  "machineId": "d812de87-cbd5-4df2-999c-d02ba6616ca1",
+  "workdir": "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v03_T3_r2",
+  "session_id": "01a21690-6238-7802-8833-26732f344957",
+  "new_session_not_resume": true,
+  "not_resume_of": "01a2132e-7901-7de0-81b1-5f3796ac5fef",
+  "official_exe": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1120.6357.0_x64__2p2nqsd0c76g0\\app\\resources\\codex.exe",
+  "official_exe_note": "先前核过的 26.1120.5083.0 包已不在。本机现有官方 WindowsApps：已安装 26.1117.4957.0（codex-cli 0.171.0-alpha.13，含sandbox-service）；磁盘上另有 26.1120.6357.0（cli 0.171.0-alpha.13.2，含sandbox-service，Get-AppxPackage -AllUsers 为 Servicing/Staged）。本阶段按授权“以目标机实际存在路径为准”采用 26.1120.6357.0，因其与上次成功HEADER同一CLI版本且文件可执行。未使用 AppData Local bin。",
+  "official_version": "codex-cli 0.171.0-alpha.13.2",
+  "cli_version_header": "0.171.0-alpha.13.2",
+  "launch_flags": {
+    "ignore_user_config": true,
+    "sandbox_cli": "workspace-write",
+    "windows_sandbox": "elevated",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra",
+    "service_tier": "default",
+    "priority_forbidden": true,
+    "network_access_override": false,
+    "danger_full_access": false,
+    "bypass_approvals": false,
+    "project_doc_max_bytes": 0
+  },
+  "runner_pid": 57816,
+  "codex_pid": 47448,
+  "runner_alive_at_receipt": true,
+  "codex_alive_at_receipt": true,
+  "header_ok_time": "2026-11-26T14:34:54+08:00",
+  "deadline_time": "2026-11-26T16:04:54+08:00",
+  "timezone": "Asia/Shanghai",
+  "deadline_rule": "unique 90 minutes from HEADER_OK; do not invent; parent creates the only fallback routine",
+  "verified": {
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra",
+    "service_tier": "default",
+    "service_tier_rollout": "default",
+    "sandbox_type": "workspace-write",
+    "network_access": false,
+    "permission_profile_type": "managed",
+    "workdir_write": true,
+    "approval_policy": "never",
+    "header_sha256": "b4a0f1ac4a62a17f9683f44c15204d569321a45f400f0e3babf2c443eda19f61",
+    "err_log_bytes_at_short_check": 0,
+    "header_block_file_present": false,
+    "real_policy_rejection_at_short_check": false,
+    "early_commands": "Get-Content BRIEF.md exit_code=0; Get-ChildItem exit_code=0; one later command exit_code=1 is rg --files evidence_verify, looks like rg-not-in-PATH, not CreateProcess rejection"
+  },
+  "brief_backup": {
+    "path": "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v03_T3_r2\\BRIEF_VERIFY.md",
+    "sha256": "c6b3329fd8adf20599c2b65602079716670e9de59c6644008c93e26a447e1965",
+    "created_before_diagnose_brief_transfer": true,
+    "approval_verify_backup_sha256": "ba0137e2ff9c557a2e828b968f844c2ca30a9c766187d1cc7ad11ed07dedfb06"
+  },
+  "diagnose_brief_pre_deadline_sha256": "4b7173999cee1e2ea651d3f2fb7fea92ef787792339c4857e8accab5b0a3268d",
+  "diagnose_brief_after_deadline_append_sha256": "330fe10c0b447b9473892d6589b932f4ecd0452bfad478520487a2a523172b3a",
+  "diagnose_approval_sha256": "b7f3a16e6e8ab7ba7ff5e551706f20b592f9bbb573e193861a240b5e02bb3010",
+  "new_runner": {
+    "run_diagnose_py": "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v03_T3_r2\\runner\\run_diagnose.py",
+    "run_diagnose_sha256": "a00650df40677c731f73e8da2db5c791d6ca01611382cf5f83c5b3b7cd2d44a2",
+    "start_diagnose_ps1": "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v03_T3_r2\\runner\\start_diagnose.ps1",
+    "start_diagnose_sha256": "8e39e164298a641ec2cc0e20492b3dda773e83a44c5553a63efde94f1b0e872a",
+    "prompt_diagnose_sha256": "a9630ff69e8807e914383fda4b02458781bb62b9395846903126a5344c6c3c10",
+    "old_run_modify_py_unchanged_sha256": "a1dbffd8e22a694e288f0f6cf337883e8ac539aec3701a2cf0facd16235b9f74",
+    "old_run_verify_py_unchanged_sha256": "54a062043542776d4e10b1566bf85502ea5a87e72de51f191518ef519612a9c3"
+  },
+  "official_old_exits_unchanged": {
+    "EXIT_MODIFY.json": "75cb1a93e5a84a3389f5ce08ca128bdf68ce8b6943bf315ffcbf941b136b6ba1",
+    "EXIT_VERIFY.json": "545ec17ddf8cb2916dd4262e9d7bc6d3d9a8cfcbef2e7de140788bbe73b31ff2",
+    "CONFIG_APPROVED_SNAPSHOT.json": "90f61c67fe504c87a9a97a12175599a48a90c1f75df4ec43c38de57ec270862e"
+  },
+  "lock": {
+    "present": true,
+    "stage": "DIAGNOSE",
+    "hop": 1,
+    "pid": 57816,
+    "codex_pid": 47448,
+    "prior_lock_absent_at_preflight": true,
+    "box_WEB_GAME_AI_RESKIN_RUNNING_lock_untouched": true
+  },
+  "rollout_path": "C:\\Users\\Administrator\\.codex\\sessions\\2026\\11\\26\\rollout-2026-11-26T14-34-51-01a21690-6238-7802-8833-26732f344957.jsonl",
+  "started_at_shanghai": "2026-11-26T14:34:52.016000+08:00",
+  "authorization": {
+    "jarvis_session": "5e70bd5f-a81f-454e-ae5d-468c4aafcecc",
+    "question_card_position": 6824,
+    "user_answer": "先在公司 PC 排查 Chrome/Edge 的 GPU 崩溃，修好后只重做核验",
+    "parent_readtranscript_verified": true
+  }
+}

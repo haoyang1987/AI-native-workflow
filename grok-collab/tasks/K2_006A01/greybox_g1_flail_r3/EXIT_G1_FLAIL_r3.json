@@ -1,0 +1,176 @@
+{
+    "result":  "FAIL",
+    "session":  "01a1d8f4-b7e5-7a20-a735-2dbf6d04e946",
+    "stage":  "G1_FLAIL_r3",
+    "hop":  1,
+    "base_sha_before":  {
+                            "assembled":  "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297",
+                            "modules":  "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399"
+                        },
+    "base_sha_after":  {
+                           "assembled":  "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297",
+                           "modules":  "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399"
+                       },
+    "failures":  [
+                     {
+                         "check":  "host_failure",
+                         "reason":  "WinError 10054 / EXCEPTION_ACCESS_VIOLATION; mandatory stop; persistence verification incomplete.",
+                         "path":  "qa\\host_failure.json"
+                     }
+                 ],
+    "evidence":  [
+                     {
+                         "check":  "全片视频",
+                         "path":  "out\\K2_006A01_g1_flail_L7.mp4",
+                         "sha256":  "d192e3b1aa9c76aed98bb450c32565a7d86458f3bec1122a84e0575fb23b5578"
+                     },
+                     {
+                         "check":  "flail_setup",
+                         "path":  "qa\\flail_setup.json",
+                         "sha256":  "970cfd5358c87af87334621525b0941c435d103a6fd9ffee7c24ea11e6eb6e6d"
+                     },
+                     {
+                         "check":  "flail_bake",
+                         "path":  "qa\\flail_bake.json",
+                         "sha256":  "a5a1f3fdff1d0fa0e95d5e07d2d60ec07293fabb6642ec9dce2f6d8744511b14"
+                     },
+                     {
+                         "check":  "furniture_break",
+                         "path":  "qa\\furniture_break.json",
+                         "sha256":  "228ff628513039c9aa73667d993ab2b9c909e8be58f4a5ef493d9bc83375f029"
+                     },
+                     {
+                         "check":  "穿插摘要",
+                         "path":  "qa\\K2_006A01_g1_flail_collision_summary.json",
+                         "sha256":  "956e4db107b6814256e9e51ce55f5c35fc722fc90fcd8ce46a5e92ad94f57fcb"
+                     },
+                     {
+                         "check":  "穿插逐帧",
+                         "path":  "qa\\K2_006A01_g1_flail_collision_frames.csv",
+                         "sha256":  "46185b03fa51cbed6db83bbb9f0a323fef50d32ab5c0449df5d0027affd72d17"
+                     },
+                     {
+                         "check":  "俯视S01",
+                         "path":  "out\\K2_006A01_g1_flail_top_S01.png",
+                         "sha256":  "32edce7bc9a089b79886924b686003056cb935437cafa012f9f67aedd2b09782"
+                     },
+                     {
+                         "check":  "俯视S02",
+                         "path":  "out\\K2_006A01_g1_flail_top_S02.png",
+                         "sha256":  "f7264b5d09d0642dfa9d9dd4e27e7e8c4f7a140578b66f9fb9d11ee280968e5f"
+                     },
+                     {
+                         "check":  "俯视S03",
+                         "path":  "out\\K2_006A01_g1_flail_top_S03.png",
+                         "sha256":  "07c76c41fe4e4294e7d7d65573a18b1d1dcf913d88e955c877887eafd26e0a43"
+                     },
+                     {
+                         "check":  "俯视总览",
+                         "path":  "out\\K2_006A01_g1_flail_top_overview.png",
+                         "sha256":  "8bbd299b6b6a1da317f0ebd6d084fdd72688dedc0828352baefb43be3952dde9"
+                     },
+                     {
+                         "check":  "并排S01",
+                         "path":  "out\\compare\\K2_006A01_g1_flail_S01_sidebyside.png",
+                         "sha256":  "e2d77326694bff8a66bd6cfad55f5ba68b839e56216dbca92c87352297aa13cb"
+                     },
+                     {
+                         "check":  "并排S02",
+                         "path":  "out\\compare\\K2_006A01_g1_flail_S02_sidebyside.png",
+                         "sha256":  "c856e2d2ff1374dc38fa86f6313097fc698d7d9dc40a9a548be8339dcc863c42"
+                     },
+                     {
+                         "check":  "并排S03",
+                         "path":  "out\\compare\\K2_006A01_g1_flail_S03_sidebyside.png",
+                         "sha256":  "cb38bf29601e7e7bdebd26174065d3b016a4864cab0581f9bffaf1a4aa83eee3"
+                     },
+                     {
+                         "check":  "greybox_review",
+                         "path":  "qa\\greybox_review.json",
+                         "sha256":  "44b69112b8ca834061ed8b1c8c67504c463d2cf36d00c77d81782213d9384d12"
+                     },
+                     {
+                         "check":  "camera_vs_ref",
+                         "path":  "qa\\camera_vs_ref.json",
+                         "sha256":  "bc33da67ab2912ccb32a7f0867ddab9bbe882a88b652a03722256c4aed4dc203"
+                     },
+                     {
+                         "check":  "g5_playback",
+                         "path":  "qa\\g5_playback.json",
+                         "sha256":  "2c15b4da2de60e8497c9fc4931af422b9f5fd2b38ed44708a9ac5cd1c3366ed8"
+                     },
+                     {
+                         "check":  "g5_start",
+                         "path":  "qa\\g5_playback\\start.png",
+                         "sha256":  "e90e8716f9e1f283ca0d5a55ce948ac7d3eff289f71ea1594420ee80723d63fc"
+                     },
+                     {
+                         "check":  "g5_end",
+                         "path":  "qa\\g5_playback\\end.png",
+                         "sha256":  "57dd512baeaf9e02b6117e41ab767e8ad5dcc10cf1e1d2c8233a44511e13c527"
+                     },
+                     {
+                         "check":  "工作复制件",
+                         "path":  "work\\K2_006A01_greybox_g1_flail.blend",
+                         "sha256":  "c92de9eed1212011a131653e5346112c8ae8a9a18390e6a7656e56e180a6e93a"
+                     },
+                     {
+                         "check":  "母文件开工前 SHA",
+                         "path":  "qa\\base_sha_before.json",
+                         "sha256":  "9019addecfc24d62afe1416a4a5d7e9cde4fb0a1f373fd8f7195aa8bcde781bc"
+                     },
+                     {
+                         "check":  "母文件收尾后 SHA",
+                         "path":  "qa\\base_sha_after.json",
+                         "sha256":  "1e950647fca7f6ed89a9dc7d47c65aa564c7cdf205fe9423c4c7abda0b6b72e6"
+                     },
+                     {
+                         "check":  "阶段状态",
+                         "path":  "STATUS.md",
+                         "sha256":  "7f9f17283b235d00ec3bc035fe520899c20f05f001324a8de5d5bf49e821cf36"
+                     },
+                     {
+                         "check":  "host_failure",
+                         "path":  "qa\\host_failure.json",
+                         "sha256":  "888a628922b11e35be27eabe5001da9b56095539848de350991645f371142593"
+                     },
+                     {
+                         "check":  "host_crash_log",
+                         "path":  "logs\\host_failure_crash.txt",
+                         "sha256":  "40ab4fe8cb5564c97ae6515289fa9667a5dcf53a29cdf2c290c21a833de76dae"
+                     },
+                     {
+                         "check":  "host_stdout_snapshot",
+                         "path":  "logs\\host_failure_stdout_snapshot.log",
+                         "sha256":  "494415c554b3d0cefa4410a2c172fc4d705b45ce5d4c0fc225818428579789a0"
+                     },
+                     {
+                         "check":  "host_stderr_snapshot",
+                         "path":  "logs\\host_failure_stderr_snapshot.log",
+                         "sha256":  "dbfa8252b71f3e2cd9e2d8d2a18f6a47335147ab594fe4660d03f70177ffc979"
+                     },
+                     {
+                         "check":  "关键帧联系表",
+                         "path":  "qa\\keyframe_contact_sheet.png",
+                         "sha256":  "b48551255be931b58c7d4dbbb0a204988af6fdc698c05ac8a102b07e22f4d611"
+                     },
+                     {
+                         "check":  "家具前后对照",
+                         "path":  "qa\\furniture_before_after.png",
+                         "sha256":  "ad2ee03b934ac6d81aee30a73f38e8b4a9750c57824c662a28f1b033236b8f46"
+                     },
+                     {
+                         "check":  "局部避穿插调整",
+                         "path":  "qa\\local_clearance_adjustment.json",
+                         "sha256":  "27a2c36055973f664bfb2512ac7855721a9a24d1c69bde3c400dbdd08c27bb53"
+                     },
+                     {
+                         "check":  "视频规格",
+                         "path":  "qa\\film_probe.json",
+                         "sha256":  "052460841dacefafef9e9cd1e340b6470011df63bf17acd9e84353a99655d344"
+                     }
+                 ],
+    "runner_fail_reasons":  [
+                                "codex result=FAIL"
+                            ]
+}

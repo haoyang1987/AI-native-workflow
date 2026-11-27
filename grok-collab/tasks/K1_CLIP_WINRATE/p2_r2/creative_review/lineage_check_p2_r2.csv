@@ -1,0 +1,4 @@
+fix,row,verdict,note
+①,family_lineage_p2_r2.csv:708 KOA_16680B02,对,family_id_p2r2=KOA_16680、core=否 都对。两个小尾巴：codex_reason 列还是旧文字；same_base 偏移写的是 2.0，看片是 2.5（A01 2.0s = B02 4.5s）
+②,family_lineage_p2_r2.csv:50 KOA_14304D10,错,D10 = 14304A01 同一底片，只加了羊皮纸/素描滤镜和新旁白（证据：watch_notes/14304A01_vs_D10_8s_15s_23s.png）。核心没换（大炮清场→包抄→炮轰要塞→升旗），应并回 KOA_14304，core=否，归入「只改滤镜+旁白」。D09/D11/D12 和 D10 是同一底片（corr 0.995），很可能同理，需要复核。P2 时我写的「绿地行军混战、与 D01 不同底片」漏看了大炮，r2 的理由就是照这句写的，这里一并更正
+③,cross_number_candidates.csv:4985 KOA_16678A01↔KOA_16680B02,对,0–4.5s 是同一段哈丁战役地图动画，记为「跨编号复用钩子」，不并族

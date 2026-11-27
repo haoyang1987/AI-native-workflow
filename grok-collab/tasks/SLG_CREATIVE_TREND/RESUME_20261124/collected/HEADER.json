@@ -1,0 +1,63 @@
+{
+  "session": "01a07190-b4f6-77d1-8dae-fec4f1f4e7c0",
+  "turn_id": "01a20d1d-78e2-79f1-a664-3acd855f6594",
+  "pid": 33144,
+  "hop": 2,
+  "state": "running",
+  "started_at": "2026-11-24T18:33:50+08:00",
+  "deadline": "2026-11-24T20:03:50+08:00",
+  "heartbeat": "2026-11-24T18:33:50+08:00",
+  "header": "HEADER_OK",
+  "timezone": "Asia/Shanghai",
+  "queue_excluded": true,
+  "requested": {
+    "model": "gpt-6.2-astra",
+    "effort": "ultra",
+    "service_tier": "default"
+  },
+  "actual": {
+    "model": "gpt-6.2-astra",
+    "effort": "max",
+    "service_tier": null,
+    "speed_evidence": "turn_context未披露速度字段"
+  },
+  "pid_role": "本阶段在原线程启动的锁与心跳进程",
+  "metadata": {
+    "path": "/Users/zhaohaoyang/.codex/sessions/2026/09/05/rollout-2026-09-05T20-35-04-01a07190-b4f6-77d1-8dae-fec4f1f4e7c0.jsonl",
+    "turn_context_at": "2026-11-24T10:32:47.273Z",
+    "event_sha256": "7683e977e8f67484d684f5a882165549aae6a0a4ed13a155bcef06e970e12086"
+  },
+  "brief_sha256": "bede4a502bae90aa7253fb9286937268a288e517fc389424c8ee55f6dbe512e4",
+  "v4_sha256": "2cacf09f5216a3f829b52ce848c87c79c5c9ab5f08f322482d2823a2f10d7bf3",
+  "input_manifest": [
+    {
+      "path": "BRIEF_RESUME_20261124.md",
+      "sha256": "bede4a502bae90aa7253fb9286937268a288e517fc389424c8ee55f6dbe512e4",
+      "bytes": 7634
+    },
+    {
+      "path": "raw/GEMINI_report_full.txt",
+      "sha256": "ea98577e6dd4d9dff6df7262470db5e1d6b54b8e89945dac02062464242c8b5b",
+      "bytes": 30405
+    },
+    {
+      "path": "raw/GEMINI_report_assessment.md",
+      "sha256": "14e40d9982fcf2dc8f02ab6f7ffb61064358499ccd427450358c6743c60f707d",
+      "bytes": 3152
+    },
+    {
+      "path": "raw/CODEX_V4_GEMINI_INTEGRATED_v3.html",
+      "sha256": "d3d27aa18fb9b6b1a55714b9ee280616f844df0fa1d045056dfe4daaabe41800",
+      "bytes": 76894
+    }
+  ],
+  "previous_stage": {
+    "result": "PARTIAL",
+    "finished_at": "2026-11-23T20:20:34+08:00"
+  },
+  "limits": {
+    "external_queries_including_articles": 12,
+    "new_full_media": 40,
+    "minutes": 90
+  }
+}

@@ -1,0 +1,23 @@
+# BRIEF · SLG_INTEL 2026-11-23 周一日报+周报（UX 派，hop=1，新口径试跑第二期周一）
+- 目标：08:45 Asia/Shanghai 前产出四份简体中文 UTF-8：RD\reports\slg_intel_20261123.md 与 _appendix.md；RD\reports\slg_weekly_20261123.md 与 _appendix.md。版式见 inputs\FORMAT_v3.md。本阶段截止 08:38 Asia/Shanghai。今日是周一，必须同时写日报和周报。
+- 执行机：公司 PC BJQJPC-0853；工作根 C:\Users\Administrator\slg_intel\run_20261123（下称 RD）。
+- 口径：浩洋 11-11 拍 POSITIONING_v1；11-13 晚改口径（日报更多创意灵感、多找可参考视频原型；日报每个工作日出、周报只周一出）。定位补记 inputs\POSITIONING_v1.1.md。本例程为「新口径试跑」，转不转常驻仍由浩洋决定。
+- 模型：新启动会话用 6.2 sol / 6.2 astra（2026-11-18 浩洋定）。阶段 A 抓取用 6.2 sol max，阶段 B 成稿用 6.2 astra max；priority 不开，只用 default。实际 slug 以本机 Codex 可用清单为准，启动后核 HEADER，不猜、不静默回退旧型号。
+- 去重窗口：上次成功交件并已推送的是 2026-11-20（交件 07:37，Jarvis 09:27 已推飞书）。今日只收 published_at 晚于 2026-11-20T07:37:00+08:00 的新内容。11-16、11-17、11-18、11-19、11-20 已入报条目一律不要再写入充数。inbox 自 11-16 后再无新转条目。
+- 输入（只读，在 RD\inputs；SHA 交件前用 Python 对文件实算，须与下列全长小写一致）：
+  - filter_rules.yaml v0.2 SHA 9280490b54f3200cddb0622ee3f7f224ed8ae03fadf66199a53e016f114fd4da（不动）
+  - sources.yaml v0.4 SHA a11456c217cf618da96340d31d043fa99b4cb5d9efc83b2a4f9239b058806b09（只含顶层指针 video_sources，不动）
+  - video_sources_v1.md SHA 90ca42796139e86b9f5056e9bb5a5a1ea468b62799794a8bbf3af6d1417f41b0（日报主扫）
+  - video_sources_scan_rules_v1.md SHA d27dc1f89cb6367827043f5158e038ccd2e0125974951c70aff476620252d58c（严格执行）
+  - FORMAT_v3.md SHA 65d05f3329dc1f7658954b362a02b3b16328ff47b29e426ef292e1a6800c5731
+  - POSITIONING_v1.1.md SHA f19317bae8253bb3a85a686ddca79e2af65334447a8d58e643155f37f6b63013
+  - jarvis_fyi_20261116.md SHA f8b241a237f10183c28573c4f571182bd7a310e7e9fb07d06c9c1f3b6d6b3616（inbox 补充；周报可引用，不改写飞书结论；其中录屏不计为已核验可播放视频原型）
+  - jarvis_fyi_20261113.md SHA d1fe124126938d166a66b5fbf657ff0528ddcc6fb6a59d2c572e0eba263bd101（周报可引用，不重抓飞书）
+  - UX_theory_checklist.md SHA 8111783d967ea742c1b66360eed760356e4394ec735c0f56bb100141acd58866
+  - RULES_AGENTS_S6.md SHA ac7c36606c686e387781e4172856a05ae994f8951ba5cc0839d444365c8a196b（已按 2026-11-19 21:17 更新后的 AGENTS §6 重摘）
+  - competitor_watchlist_v1.csv、creator_sources_v1.csv、plan_v2_s2_s4.md（只用 §2 统一条目格式）、already_listed_prototypes.txt、prior_reports\、weekly_candidates_*.md（含 20261120，编号 84–93）。
+- 上次成功基线（只读，勿改）：C:\Users\Administrator\slg_intel\run_20261120\work\raw\store_public\20261120.jsonl（及同目录 creator_play / video_prototype）。缺失则标 baseline_missing=true。更早 raw 若在，只读参考，勿改。
+- 阶段 A 抓取（6.2 sol max）：prompt_fetch.txt → EXIT_fetch.json。
+- 阶段 B 筛选成稿（6.2 astra max）：prompt_write.txt → EXIT_write.json。
+- 禁止：改 inputs 与既有 run（含 11-16 至 11-20）；enabled:false 源与 creators_disabled 不抓；登录态源附录写「未采」；不下载视频；不发帖/不提交/不上传/不发消息；priority 不开；0 编造（没有或打不开的链接标「未核实」，不编链接）；新频道必须核真实存在。
+- EXIT 格式：{"result":"PASS|FAIL","session":"...","stage":"...","evidence":[{"check":"...","path":"绝对路径","sha256":"全长小写"}],"notes":"..."}；runner 重算校验。只读 AGENTS §6 + BRIEF + 本包 inputs，不读 TASK 历史。

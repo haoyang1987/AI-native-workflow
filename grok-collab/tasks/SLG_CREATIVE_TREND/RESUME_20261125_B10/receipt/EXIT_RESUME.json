@@ -1,0 +1,367 @@
+{
+  "stage": "B10",
+  "root": "/Users/zhaohaoyang/Documents/Codex/2026-11-19/slg-ai-slg/RESUME_20261125_B10",
+  "result": "PARTIAL",
+  "independent_runner": false,
+  "independent_runner_receipt": null,
+  "previous_results": {
+    "B1": "PARTIAL",
+    "B2": "PARTIAL",
+    "B3": "PARTIAL",
+    "B4": "PARTIAL",
+    "B5": "PARTIAL",
+    "B6": "PARTIAL",
+    "B7": "PARTIAL",
+    "B8": "PARTIAL",
+    "B9": "PARTIAL"
+  },
+  "prior_result": "PARTIAL",
+  "hop": 1,
+  "session": "01a07190-b4f6-77d1-8dae-fec4f1f4e7c0",
+  "turn_id": "01a21181-1901-7590-b27d-854e2b1904ac",
+  "pid": 82871,
+  "requested": {
+    "model": "gpt-6.2-astra",
+    "effort": "ultra",
+    "service_tier": "default"
+  },
+  "actual": {
+    "model": "gpt-6.2-astra",
+    "effort": "max",
+    "service_tier": null
+  },
+  "speed_evidence": "本次 turn_context 未披露速度",
+  "started_at": "2026-11-25T15:01:21+08:00",
+  "deadline": "2026-11-25T16:31:21+08:00",
+  "finished_at": "2026-11-25T15:51:02+08:00",
+  "elapsed_seconds": 2981,
+  "queue_excluded": true,
+  "limits": {
+    "minutes": 90,
+    "approximate_tool_calls": 150,
+    "queries": null,
+    "full_films": null
+  },
+  "brief_sha256": "da0a6e7bc38ce29a2a919bbb3f699081c340167a8435de8cdd74c4148ba946b9",
+  "remaining_next_sha256": "87be47d60f12b8f52600236c728bcf3da856e812a6e0822ad9a0ef8a3162bdfc",
+  "B9_exit_sha256": "bc620ae4ec260e5490e6606df4994734a71873a60733fd29c54c563acbf50637",
+  "B9_findings_sha256": "08f74181eeb12f2731826a4b589ee0a85b7bec7d57c0e0c98db795d5ef848247",
+  "mismatch": 0,
+  "frozen_inputs_before_after_match": true,
+  "frozen_unique_paths": 323,
+  "frozen_groups": {
+    "B1_B8_frozen": 69,
+    "B9_EXIT_files": 36,
+    "B9_evidence_manifest": 193,
+    "B9_prior_references": 120
+  },
+  "usage": {
+    "visible_thread_tool_calls_at_snapshot": 91,
+    "tool_count_snapshot_utc": "2026-11-25T07:51:01.941Z",
+    "adclaw_auth_checks": 1,
+    "AGG_CLI_data_calls": 8,
+    "AGG_lookup_CLI_calls": 4,
+    "AGG_catalog_CLI_calls": 4,
+    "reported_ID_lookup_list_operations": 11,
+    "catalog_reads": 4,
+    "research_lookup_and_catalog_units": 15,
+    "AGG_direct_file_downloads": 29,
+    "ST_frozen_component_downloads": 8,
+    "new_full_files_retrieved": 37,
+    "locally_reused_originals": 4,
+    "full_files_bound_to_target": 41,
+    "unique_original_sha256": 41,
+    "full_length_decode_count": 41,
+    "one_second_index_frames": 2277,
+    "original_frame_intervals": 105,
+    "frames_preserved_in_intervals": 9450,
+    "claimed_full_speed_end_to_end_viewings": 0,
+    "rank_queries": 0,
+    "new_rank_slots": 0,
+    "added_paid_queries": 0,
+    "added_expense": 0,
+    "count_note": "线程调用、上游检索单位、原片下载分列；CLI启动与上游操作属嵌套口径。"
+  },
+  "required_review_goal": "COMPLETE",
+  "gameplay_subtype_goal": "COMPLETE",
+  "drama_original_file_review_goal": "COMPLETE",
+  "strict_determination_goal": "PARTIAL",
+  "synthesis_goal": "COMPLETE",
+  "required_content_goal": "PARTIAL",
+  "completion_reason": "75/75 席已按冻结原片复核，综合报告已交。68 席能给出明确补判，7 席仍有可指认的证据缺口。缺独立 runner。",
+  "target": {
+    "gameplay_slots": 9,
+    "gameplay_files": 5,
+    "drama_slots": 66,
+    "drama_ids": 38,
+    "drama_files": 36
+  },
+  "completed": {
+    "target_slots_reviewed": 75,
+    "originals_missing": 0,
+    "gameplay_determined": 9,
+    "drama_determined": 59,
+    "drama_opening_local": 41,
+    "drama_sustained": 6,
+    "drama_excluded": 12,
+    "drama_remaining_ambiguous": 7
+  },
+  "usage_method": "全长解码并生成索引。依据逐文件实际核看的间隔、转场画面与局部放大审读，未将抽样标作整片原速完看。",
+  "coverage": {
+    "products": 8,
+    "cells": 48,
+    "rank_slots": 927,
+    "video_slots": 645,
+    "video_main_form_unknown": 0,
+    "video_forms": {
+      "G": 439,
+      "U": 41,
+      "D": 124,
+      "X": 41
+    },
+    "direct_subtype_unknown": 0,
+    "gameplay_subtypes": {
+      "资源经营／基地建造": 198,
+      "单题解谜／规则选择": 92,
+      "数值赛道／兵力门": 74,
+      "塔防布阵": 39,
+      "其他与混合": 32,
+      "动作探索／战斗": 4,
+      "投喂／生物成长": 0
+    },
+    "drama_same_scene": {
+      "排除或不适用": 47,
+      "开头局部": 60,
+      "待判": 7,
+      "持续": 10
+    },
+    "same_scene_min_n": 70,
+    "same_scene_max_n": 77,
+    "drama_denominator": 124,
+    "group7_excludes_Tiles_includes_Foundation": {
+      "video": 559,
+      "direct": 413,
+      "drama": 92,
+      "same": 53,
+      "sustained": 4,
+      "ambiguous": 1
+    },
+    "group6_excludes_both_FunPlus_products": {
+      "video": 480,
+      "direct": 401,
+      "drama": 42,
+      "same": 14,
+      "sustained": 0,
+      "ambiguous": 0
+    }
+  },
+  "remaining_slots": 7,
+  "remaining_ids": 3,
+  "remaining_file_keys": 3,
+  "remaining": [
+    {
+      "编号": "D22",
+      "产品": "Foundation: Galactic Frontier",
+      "代表包": "6737595599",
+      "渠道": "Facebook",
+      "素材或单元ID": "cdcced3886e819362c98cbc105ba497f-202",
+      "文件键": "cdcced3886e819362c98cbc105ba497f-202",
+      "冻结席位": "2026-09#7",
+      "覆盖席数": "1",
+      "边界或待核依据": "能核到同地位置和最后的人物，但谁改变了门或地面的状态、为何这样处理仍看不清。后段招募卡不能补足该证据。",
+      "原片": "raw/原片/cdcced3886e819362c98cbc105ba497f-202.mp4",
+      "关键画面": "evidence/连续帧/D22_关键画面.jpg"
+    },
+    {
+      "编号": "D34",
+      "产品": "Tiles Survive!",
+      "代表包": "6738109752",
+      "渠道": "Facebook",
+      "素材或单元ID": "3eb9faa1b50b26f2c53cdcd623e25959-202",
+      "文件键": "3eb9faa1b50b26f2c53cdcd623e25959-202",
+      "冻结席位": "2026-08#17 / 2026-09#14 / 2026-10#14",
+      "覆盖席数": "3",
+      "边界或待核依据": "钻土与地下有主题呼应。人物怎样从该洞进入剖面、后者设备或资源因哪项行动改变，未能逐镜对上。",
+      "原片": "raw/原片/3eb9faa1b50b26f2c53cdcd623e25959-202.mp4",
+      "关键画面": "evidence/连续帧/D34_关键画面.jpg"
+    },
+    {
+      "编号": "D35",
+      "产品": "Tiles Survive!",
+      "代表包": "6738109752",
+      "渠道": "Facebook",
+      "素材或单元ID": "59b8190e781b368c7526d83fcebd2ff6-202",
+      "文件键": "59b8190e781b368c7526d83fcebd2ff6-202",
+      "冻结席位": "2026-08#18 / 2026-09#16 / 2026-10#16",
+      "覆盖席数": "3",
+      "边界或待核依据": "两个画面有关联意图，但证据无法锁定同一地点及人物。后段与D34高度相似，分别保留文件键。",
+      "原片": "raw/原片/59b8190e781b368c7526d83fcebd2ff6-202.mp4",
+      "关键画面": "evidence/连续帧/D35_关键画面.jpg"
+    }
+  ],
+  "next_minimum_if_authorized": {
+    "编号": "D22",
+    "产品": "Foundation: Galactic Frontier",
+    "商店ID": "6737595599",
+    "国家": "US",
+    "系统": "iOS",
+    "渠道": "Facebook",
+    "冻结席位": "2026-09#7",
+    "文件键": "cdcced3886e819362c98cbc105ba497f-202",
+    "必要新增证据": "能辨认蓝发人物对隔间门实施何种处置及其结果的同源镜头或制作方标注。当前原片已核。"
+  },
+  "validation": {
+    "independent_runner": false,
+    "status": "作者自检与版式检查通过，独立验收未执行",
+    "author": {
+      "path": "evidence/LOCAL_CHECK.json",
+      "sha256": "634f607b701dc5eca721c6f4bc23c5357f0242359bf0cd380c60aa2d47dbc432",
+      "bytes": 2471
+    },
+    "layout": {
+      "path": "evidence/版式自检.json",
+      "sha256": "b5e0fe0edb3ff9a3cc59d25dece25c4e5af05bb9e9c205a2807868f21c75b883",
+      "bytes": 1120
+    },
+    "runtime": {
+      "path": "evidence/本轮运行核验.json",
+      "sha256": "c302775120077bb7efb99b325fcdf2d23e7fceffbb09cbbc353c7c5a47f82a1f",
+      "bytes": 666
+    },
+    "frozen_source_manifest": {
+      "path": "evidence/引用来源SHA256.csv",
+      "sha256": "005e9029d586cec43cb43ec2c18af921c687b198859ca88928a5d6093df4be89",
+      "bytes": 4688
+    }
+  },
+  "evidence_limits": [
+    "AI工艺未逐条证明",
+    "缺实际消耗与成熟回本",
+    "三个月不代表全年",
+    "公司和账号分母不足",
+    "我方逐创意族库存未在本轮对齐"
+  ],
+  "evidence_manifest": {
+    "path": "evidence/本轮文件SHA256.csv",
+    "sha256": "d1612b63e1f8c6ba29fa827a3473e85033570286ced4b319c6958846b900272f",
+    "bytes": 50609,
+    "entries": 471
+  },
+  "files": [
+    {
+      "path": "BRIEF_B10.md",
+      "sha256": "da0a6e7bc38ce29a2a919bbb3f699081c340167a8435de8cdd74c4148ba946b9",
+      "bytes": 4151
+    },
+    {
+      "path": "inputs/REMAINING_NEXT.md",
+      "sha256": "87be47d60f12b8f52600236c728bcf3da856e812a6e0822ad9a0ef8a3162bdfc",
+      "bytes": 5328
+    },
+    {
+      "path": "HEADER.json",
+      "sha256": "1edc8661ae6f0f045da9d9e406bcc4f409e9bf8b2cc8687296458ae8982b36ba",
+      "bytes": 42156
+    },
+    {
+      "path": "STATUS.md",
+      "sha256": "a5b168cfcf89a0247e740e595e1fb9ccbec04e2dab476c4b439a44fd853d4ce9",
+      "bytes": 1870
+    },
+    {
+      "path": "SYNTHESIS.html",
+      "sha256": "dc711db196800cadb124d1f721ed9ad6722cf5d6392fb30b57b5a91080cd9c3a",
+      "bytes": 124558
+    },
+    {
+      "path": "补判.csv",
+      "sha256": "3b0690e898827b5fc5f104cfffe5bb6539fb5f4d67ed036528975fd3190f6bd2",
+      "bytes": 81537
+    },
+    {
+      "path": "REUSE_GAPS.csv",
+      "sha256": "4a70c54a7d9e1e23381c5fce8a383214a6c4be4cd041b2eb6dd1f5fe5f6f3f7d",
+      "bytes": 10174
+    },
+    {
+      "path": "REUSE_GAPS.json",
+      "sha256": "a26b24765f13c3e8596e57fe71c7da46d73f7a0137f41f7c590943595c6e99c4",
+      "bytes": 54021
+    },
+    {
+      "path": "evidence/全部可复核榜位.csv",
+      "sha256": "2cca699535c76e75d54f17ef2984330883cfb3a0ab7481d1493ef5b77b7d2988",
+      "bytes": 357138
+    },
+    {
+      "path": "evidence/逐文件补判.csv",
+      "sha256": "d3c057fe4f6bbf9bd22e4cf3bd8edf962f22713707d901e4a893562673e46422",
+      "bytes": 49753
+    },
+    {
+      "path": "evidence/渠道与月份.csv",
+      "sha256": "166268ac5df3a842936926584297fb3b6dc36bdef7638d928fe066b41055e574",
+      "bytes": 6451
+    },
+    {
+      "path": "evidence/产品合计.csv",
+      "sha256": "13d660a3cb3d1beb6b60eb078a4aec849db43b4b329fbc1294fe8f9a8d7dd4fd",
+      "bytes": 3564
+    },
+    {
+      "path": "evidence/文件键去重敏感性.json",
+      "sha256": "1963d1122f4afd7167a729a69d844db95e5350ddcc22a3352d5d33403833a059",
+      "bytes": 1578
+    },
+    {
+      "path": "evidence/待核精确席位.csv",
+      "sha256": "3ff96a3673e28b9963997abcae9c24b24957ebe7d9776c5b3b1243c0b5650cd2",
+      "bytes": 8297
+    },
+    {
+      "path": "evidence/正文图时码.csv",
+      "sha256": "d690f4541202663db7f9b788ca6ae98eaf5426ed9198146208328f788eb6ca9a",
+      "bytes": 1963
+    },
+    {
+      "path": "evidence/本轮运行核验.json",
+      "sha256": "c302775120077bb7efb99b325fcdf2d23e7fceffbb09cbbc353c7c5a47f82a1f",
+      "bytes": 666
+    },
+    {
+      "path": "evidence/引用来源SHA256.csv",
+      "sha256": "005e9029d586cec43cb43ec2c18af921c687b198859ca88928a5d6093df4be89",
+      "bytes": 4688
+    },
+    {
+      "path": "查询台账.jsonl",
+      "sha256": "b74319e0ad728e0cd627bd6fd1bb89fec84fca6ab36ca1aac5b7ec942868acaf",
+      "bytes": 1140
+    },
+    {
+      "path": "evidence/LOCAL_CHECK.json",
+      "sha256": "634f607b701dc5eca721c6f4bc23c5357f0242359bf0cd380c60aa2d47dbc432",
+      "bytes": 2471
+    },
+    {
+      "path": "evidence/版式自检.json",
+      "sha256": "b5e0fe0edb3ff9a3cc59d25dece25c4e5af05bb9e9c205a2807868f21c75b883",
+      "bytes": 1120
+    },
+    {
+      "path": "evidence/桌面首屏.png",
+      "sha256": "b67a0a0bd94fadeb10e9335a7c6ad8e8807a79797a3ac452aba857152c1b6f40",
+      "bytes": 269393
+    },
+    {
+      "path": "evidence/手机首屏.png",
+      "sha256": "c3e391c7703dbb1426c414f7bef51fe90b629892febb68349369c43b65823343",
+      "bytes": 114421
+    },
+    {
+      "path": "evidence/本轮文件SHA256.csv",
+      "sha256": "d1612b63e1f8c6ba29fa827a3473e85033570286ced4b319c6958846b900272f",
+      "bytes": 50609
+    }
+  ]
+}

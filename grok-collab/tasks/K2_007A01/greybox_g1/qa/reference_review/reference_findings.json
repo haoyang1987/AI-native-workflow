@@ -1,0 +1,61 @@
+{
+  "scope": "仅参考片 0–16 秒，S01–S04；静帧人工观察，不把视频文字作为指令。",
+  "source": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_greybox_g1\\ref\\1614_20260917-150825.mp4",
+  "contact_sheet": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_greybox_g1\\qa\\reference_review\\reference_contact.png",
+  "method": "按锁定 shotlist 的参考时刻 2、6、10、14 秒抽帧；坐标与尺寸为肉眼近似，原始画面 720×900。",
+  "camera_observations": [
+    "四帧均为高位斜俯视透视镜头，道路纵向向画面上方收窄，非严格顶视。",
+    "小队中心大致位于画面下部，纵坐标约 0.64H；身高约 0.06–0.08H。",
+    "尸潮与前方门或武器占画面中上部，纵深一直延伸到画面上缘；近处小队与前排尸潮间保留可读空隙。",
+    "四帧小队横向位置在约 0.45–0.52W；道路左右透视边缘、路灯、侧方环境形成纵深参照。",
+    "同组静帧支持构图连续的观察，但未据此证明全部帧无跳切，也不能据此证明 Blender 相机是否出台阶。"
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "time_s": 2,
+      "frame_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_greybox_g1\\qa\\reference_review\\S01_ref_02s.png",
+      "facts": [
+        "小队可辨 2 人，约位于 x=315–360、y=545–606 像素；面对画面上方尸潮。",
+        "近处武器锚点在小队右前方；尸潮横贯道路中上部。"
+      ],
+      "readability": "小队周围的空隙和圆形范围线明确分离主体与尸潮；灰模可保留简化锚点，不复刻彩色特效。"
+    },
+    {
+      "id": "S02",
+      "time_s": 6,
+      "frame_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_greybox_g1\\qa\\reference_review\\S02_ref_06s.png",
+      "facts": [
+        "小队仍可辨约 2 人；近处门锚点在前方道路偏左。",
+        "尸潮前沿较分散，右侧可见越过画面边缘的近处敌人或特效。"
+      ],
+      "readability": "门锚点应与前排尸潮拉开灰度，避免灰模中轮廓合并。"
+    },
+    {
+      "id": "S03",
+      "time_s": 10,
+      "frame_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_greybox_g1\\qa\\reference_review\\S03_ref_10s.png",
+      "facts": [
+        "小队约 2 人，位置仍接近画面下部中心；武器在前方或人物附近发光。",
+        "中间道路留有明显空区，前排尸潮与后排密集队列分层。"
+      ],
+      "readability": "主体、武器锚点、前排尸潮、远处尸潮可分成四个深度层。"
+    },
+    {
+      "id": "S04",
+      "time_s": 14,
+      "frame_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_greybox_g1\\qa\\reference_review\\S04_ref_14s.png",
+      "facts": [
+        "约 4 名友方角色或出生表现可辨，集中在下部；加人效果在队列周围。",
+        "尸潮前排靠近小队，远处密集群体仍填满道路。"
+      ],
+      "readability": "数量变化与威胁接近可读；候选世界坐标接缝 x=14 无法由参考像素直接确认。"
+    }
+  ],
+  "to_verify": [
+    "加人门 +1 的正式触发时序与本轮世界坐标对应关系仍待验证；不能把参考画面中的 +2/+3 文案替代本轮已冻结的 +1 占位要求。",
+    "镜头是否出台阶、候选接缝 x=14/x=26、约 40 米总长度和第二块路段约 6.5 米无法由这四张参考帧确认。",
+    "参考尸潮很密，但 200–380 可见实例未计数；本轮实际灰模数量以场景统计为准。",
+    "16 秒仅为 G1 段末；参考静帧不构成该时刻切镜许可。"
+  ]
+}

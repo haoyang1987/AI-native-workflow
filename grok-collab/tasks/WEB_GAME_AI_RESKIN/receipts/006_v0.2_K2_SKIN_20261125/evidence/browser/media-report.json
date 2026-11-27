@@ -1,0 +1,76 @@
+{
+  "result": "PASS",
+  "ffmpeg": "ffmpeg version 4.4-tessus  https://evermeet.cx/ffmpeg/  Copyright (c) 2000-2021 the FFmpeg developers",
+  "webm": {
+    "path": "k2-rescue.webm",
+    "bytes": 2110194,
+    "sha256": "747d12b8eb6aba9487133e9314e51a6e04752ca84b06d526eeaaa708311fbcca",
+    "width": 540,
+    "height": 960,
+    "decodedFrames": 247,
+    "uniqueFrames": 230,
+    "durationSeconds": 9.45,
+    "codec": "video/webm;codecs=vp8"
+  },
+  "h264": {
+    "path": "k2-rescue.mp4",
+    "sha256": "4b0dd518419e4825c094a912c46dc8d789cf4df0b15010b147cdb3de90ceae17",
+    "decodedFrames": 283
+  },
+  "decodedStages": {
+    "start": {
+      "matchingBrowserTick": 20,
+      "videoFrame": 21,
+      "seconds": 0.733,
+      "thumbnailMAE": 2.572
+    },
+    "wall": {
+      "matchingBrowserTick": 220,
+      "videoFrame": 102,
+      "seconds": 3.633,
+      "thumbnailMAE": 3.468
+    },
+    "furniture": {
+      "matchingBrowserTick": 359,
+      "videoFrame": 150,
+      "seconds": 5.833,
+      "thumbnailMAE": 2.957
+    },
+    "rescue": {
+      "matchingBrowserTick": 395,
+      "videoFrame": 168,
+      "seconds": 6.433,
+      "thumbnailMAE": 2.816
+    }
+  },
+  "terminalTick": 483,
+  "skinPixels": {
+    "hero": {
+      "box": [
+        257,
+        301,
+        349,
+        400
+      ],
+      "pixels": 2136,
+      "excludesOtherActorBounds": true,
+      "closerToK2Fraction": 1.0,
+      "meanAbsErrorToK2": 3.694,
+      "meanAbsErrorToOriginal": 62.197
+    },
+    "survivor": {
+      "box": [
+        285,
+        277,
+        362,
+        363
+      ],
+      "pixels": 272,
+      "excludesOtherActorBounds": true,
+      "closerToK2Fraction": 0.98897,
+      "meanAbsErrorToK2": 5.68,
+      "meanAbsErrorToOriginal": 55.38
+    }
+  },
+  "comparison": "WebM 最后一个解码帧分别与相同物理终点的原版、K2 画布截图作 RGB 三通道差异比对。仅取两个皮肤差异超过 19/255 的人物区域像素。若两角色区域有交叉，优先使用独占区。"
+}

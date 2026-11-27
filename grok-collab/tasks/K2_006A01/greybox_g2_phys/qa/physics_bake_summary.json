@@ -1,0 +1,98 @@
+{
+  "actual_bullet_solver": true,
+  "frames": 450,
+  "objects": 170,
+  "events": [
+    {
+      "source": "R1C_CORRIDOR_WALL_S_A",
+      "frame": 298,
+      "fragments": 55,
+      "min_displacement_60f": 1.0700816746135045,
+      "max_displacement_60f": 5.825046697928742,
+      "final_center_z_range": [
+        0.18902067840099335,
+        0.8173670172691345
+      ]
+    },
+    {
+      "source": "R1C_CORRIDOR_WALL_N_B",
+      "frame": 443,
+      "fragments": 20,
+      "min_displacement_60f": 1.180217548841802,
+      "max_displacement_60f": 7.845944314240283,
+      "final_center_z_range": [
+        0.18898673355579376,
+        0.40209266543388367
+      ]
+    },
+    {
+      "source": "R1C_SIDE_ROOM_N_E",
+      "frame": 470,
+      "fragments": 30,
+      "min_displacement_60f": 1.0114739677220914,
+      "max_displacement_60f": 5.37011514522488,
+      "final_center_z_range": [
+        0.18902868032455444,
+        0.5140805840492249
+      ]
+    },
+    {
+      "source": "R1C_CORRIDOR_WALL_N_C",
+      "frame": 605,
+      "fragments": 25,
+      "min_displacement_60f": 0.5169739006742263,
+      "max_displacement_60f": 4.753579171557138,
+      "final_center_z_range": [
+        0.18909546732902527,
+        1.6100291013717651
+      ]
+    },
+    {
+      "source": "R1C_CHAIN_DOOR_01",
+      "frame": 670,
+      "fragments": 30,
+      "min_displacement_60f": 0.7568809469549245,
+      "max_displacement_60f": 5.278546864661258,
+      "final_center_z_range": [
+        0.16929887235164642,
+        0.40407121181488037
+      ]
+    },
+    {
+      "source": "R1C_CHAIN_DOOR_CHAIN_01",
+      "frame": 670,
+      "fragments": 2,
+      "min_displacement_60f": 1.395878619080965,
+      "max_displacement_60f": 3.8080318095056707,
+      "final_center_z_range": [
+        0.14454995095729828,
+        0.14454995095729828
+      ]
+    },
+    {
+      "source": "R1C_CHAIN_DOOR_CHAIN_02",
+      "frame": 670,
+      "fragments": 2,
+      "min_displacement_60f": 1.4334016854467315,
+      "max_displacement_60f": 1.7476838869817972,
+      "final_center_z_range": [
+        0.1445481926202774,
+        0.1445494443178177
+      ]
+    },
+    {
+      "source": "R1C_CHAIN_DOOR_LOCK",
+      "frame": 670,
+      "fragments": 2,
+      "min_displacement_60f": 2.2707934226603115,
+      "max_displacement_60f": 2.5621691092553336,
+      "final_center_z_range": [
+        0.16929951310157776,
+        0.16929969191551208
+      ]
+    }
+  ],
+  "replay": "all 450 evaluated Bullet transforms keyed; solver disabled only for deterministic playback",
+  "collision_shapes": "fragments BOX; skeleton CONVEX_HULL; floor/unbroken walls PASSIVE",
+  "disk_cache_issue": "5.2 access violation when enabling use_disk_cache; memory bake succeeded"
+}

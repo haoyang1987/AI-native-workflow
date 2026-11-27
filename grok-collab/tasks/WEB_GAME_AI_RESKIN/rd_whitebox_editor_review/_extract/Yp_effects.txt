@@ -1,0 +1,28 @@
+# 'Yp=' total=2
+
+----- L4576 -----
+"?Uh:mm,Ba={beacon:"灯塔",guard:"岸防炮",keep:"主堡",dock:"船坞",loot:"补给箱",mine:"矿场",farm:"农田",grove:"伐木场",spawn:"刷兵点",marker:"航点",camp:"步兵营门",plot:"建设空地",ridge:"岩脊",pines:"松林"},fM={blue:"蓝方",red:"红方",violet:"紫方",neutral:"中立"},ZC={...fM,green:"绿方"},qp=i=>i.scenario==="march"?ZC:fM,mm={capture:"占领",destroy:"摧毁",reach:"抵达",collect:"拾取",produce:"开工生产",upgrade:"安装部件",clear:"消灭守军",smash:"击碎资源箱",build:"建造伐木场"},Yp={none:"进入下一步",spawn:"指定位置出现追兵",other:"从未选的目标出动追兵",reward:"发放金币"},_p={legs:"机械足",gun:"双联炮",armor:"装甲舱"},lt={...Tt,objects:160,islands:50,vertices:160,steps:100},Aa=i=>i+"-"+(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+"-"+Math.random().toString(36).slice(2)),wo=i=>structuredClone(i);zh=(i,e,t)=>(e.x-i.x)*(t.z-i.z)-(e.z-i.z)*(t.x-i.x);Gp=i=>typeof i=="string"&&/^[\p{L}\p{N}_-]{1,96}$/
+
+----- L6442 -----
+os.xyz );
+		vec2 st0 = dFdx( uv.st );
+		vec2 st1 = dFdy( uv.st );
+		vec3 N = surf_norm;
+		vec3 q1perp = cross( q1, N );
+		vec3 q0perp = cross( N, q0 );
+		vec3 T = q1perp * st0.x + q0perp * st1.x;
+		vec3 B = q1perp * st0.y + q0perp * st1.y;
+		float det = max( dot( T, T ), dot( B, B ) );
+		float scale = ( det == 0.0 ) ? 0.0 : inversesqrt( det );
+		return mat3( T * scale, B * scale, N );
+	}
+#endif\`,Yp=\`#ifdef USE_CLEARCOAT
+	vec3 clearcoatNormal = nonPerturbedNormal;
+#endif\`,Zp=\`#ifdef USE_CLEARCOAT_NORMALMAP
+	vec3 clearcoatMapN = texture2D( clearcoatNormalMap, vClearcoatNormalMapUv ).xyz * 2.0 - 1.0;
+	clearcoatMapN.xy *= clearcoatNormalScale;
+	clearcoatNormal = normalize( tbn2 * clearcoatMapN );
+#endif\`,Jp=\`#ifdef USE_CLEARCOATMAP
+	uniform sampler2D clearcoatMap;
+#endif
+#ifdef USE_CLEARCOA

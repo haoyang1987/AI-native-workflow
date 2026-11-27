@@ -1,0 +1,28 @@
+{
+  "source_sha256": "265f156362edb1db4d173e4eaf2218fab22f0bf30cede1705a7e543a42437c5d",
+  "derived_sha256": "59c0ebf7b8f876411461b557d58664998b56d176d9f9af7d785b4c25f6ee768a",
+  "diff_sha256": "7b77face0655b58dd0b1c3abb43658201cbe9e6a0c7024d6f7e1f46d2bfb6054",
+  "changes": [
+    "new W/stage r16 to r17",
+    "G5 path-only derivation from r15 script with reverse-replace equality",
+    "add frozen checks for r16 work/ASK/EXIT/STATUS/gate/chair/furniture evidence and rename-only waiting_ask lock archive",
+    "add r16 session to forbidSessions and r16 tree to Assert-SafeTarget",
+    "keep r15 archive frozen at known rename-only path",
+    "scoped check_matrix: cap and pre SHA unchanged; cap applies only to unauthorized objects; authorized set includes chair pose/unshattered assembly/release and out-of-bounds furniture shards"
+  ],
+  "gate_values_changed": false,
+  "thresholds_unchanged": [
+    "3.814697265625e-06",
+    "skeleton06 20.393",
+    "film 9.0s/270/30/800x1000",
+    "capsule hits=0",
+    "baseline pre 9e157bfa02d7c6dca4af9aebebffabd415d46ffcaedb97c2ee22ef8bc75b7ea0",
+    "chair contact definition r7 gap<=0 after 0.52m"
+  ],
+  "g5": {
+    "source_sha256": "1ada70ced4cebb06a67fc28a71cd4939eff7db1b64e7b646b469144ff9469d78",
+    "r17_sha256": "2e8db720f4bbadb8dd92e781cb46f742482c5a3f73852b093351ded18f7960f5",
+    "only_change": "greybox_g1_flail_r15 -> greybox_g1_flail_r17",
+    "reverse_replace_equal": true
+  }
+}

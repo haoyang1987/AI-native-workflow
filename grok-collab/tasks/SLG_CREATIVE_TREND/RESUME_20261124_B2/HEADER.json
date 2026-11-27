@@ -1,0 +1,38 @@
+{
+  "header": "HEADER_OK",
+  "stage": "B2",
+  "session": "01a07190-b4f6-77d1-8dae-fec4f1f4e7c0",
+  "turn_id": "01a20dda-4547-77a2-885b-c8179276e160",
+  "pid": 83449,
+  "pid_role": "本轮锁进程",
+  "hop": 1,
+  "timezone": "Asia/Shanghai",
+  "started_at": "2026-11-24T22:00:17+08:00",
+  "deadline": "2026-11-24T23:30:17+08:00",
+  "queue_excluded": true,
+  "requested": {
+    "model": "gpt-6.2-astra",
+    "effort": "ultra",
+    "service_tier": "default"
+  },
+  "actual": {
+    "model": "gpt-6.2-astra",
+    "effort": "max",
+    "service_tier": null
+  },
+  "speed_evidence": "本轮 turn_context 未披露速度",
+  "context_at": "2026-11-24T13:59:00.336Z",
+  "context_sha256": "00882814815b0b337b4c925a17cd3f5d920e93a2fb7bceb3d0b4a6bed895769a",
+  "frozen_inputs": {
+    "BRIEF_RESUME_B2_20261124.md": "6c71db8cb42129aa08b2d404209e37cd35f38449a24da27a55100ff01ee5298c",
+    "../RESUME_20261124/EXIT_RESUME.json": "ce9290df5275d102289bd5c59950be78c88a5f544e9b771b0838f6e5c187b2d5",
+    "../RESUME_20261124/RESUME_FINDINGS.html": "38d7a2d6267f7b074bde6f8ff68aaf84570378799de0adec092e95d529efc5c8",
+    "../RESUME_20261124/REUSE_GAPS.csv": "3bdc11e310348e2960e704a48bd173d2b410a5a6b13f41fa2debf096a9a51a72"
+  },
+  "previous_result": "PARTIAL",
+  "limits": {
+    "research_queries": 12,
+    "complete_films": 20,
+    "minutes": 90
+  }
+}

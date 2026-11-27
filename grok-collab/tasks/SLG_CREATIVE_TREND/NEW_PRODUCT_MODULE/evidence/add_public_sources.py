@@ -1,0 +1,33 @@
+from pathlib import Path
+import json,csv,datetime
+r=Path('/workspace/tasks/SLG_CREATIVE_TREND/NEW_PRODUCT_MODULE')
+D='2026-11-25（北京时间，本轮实际打开）'
+P=[]
+def add(i,product,url,typ,date,facts,limits):P.append(dict(id=i,product=product,url=url,source_type=typ,page_date=date,read_date_CST=D,supported_facts=facts,cannot_support=limits))
+add('P01','我在古代有座城','https://apps.apple.com/cn/app/id6821266319','App Store开发者简介/版本记录；附公开用户评论','版本1.2.1：11月16日；1.0.4：11月14日（页面展示）','开发者栏安徽盈趣；官方承诺医馆经营、救治名将、建设城池和御敌；版本文案列县衙审案/军需押运/古城寻宝；可见评论既有认可经营，也有经营转城战/后期经营少的反馈。','官方营销文案非实机；个别评论不是总体满意度/留存；不能据商店主体确认集团归属；版本日期非首次全渠道上线。')
+add('P02','我在古代有座城','https://www.taptap.cn/app/1009083','公开产品页/供应商简介','页面上线日期2026-11-12，更新2026-11-17','页面供应商海南尚轩；厂商栏貔貔工作室；公开定位古风经营，介绍从医馆、名将到城池御敌。','不能把TapTap上线日期当所有渠道唯一上线日；与App Store主体不同不能猜公司关系；动态评分和下载不作为效果结论。')
+add('P03','我在古代有座城','https://www.taptap.cn/moment/870014877287055682','产品宣传帖正文','提取正文未显示发布日期；本轮读取','宣传通过病床/药柜/病房扩建、医治名将、募乡勇和御敌，把经营目标与建设守城连接。','作者身份徽标/具体投放广告未核；不能当开发者立项原话、独立实机或投放成效。')
+add('P04','The Last Duo','https://play.google.com/store/apps/details?id=com.proximabeta.spark','Google Play发行方简介','Updated 2026-11-11','包名com.proximabeta.spark；发行方显示Level Infinite；宣传人与狗Buddy的搜集/战斗/撤离、建营地、招募幸存者、联盟及low-poly画风。','不证明实际上手时长、物资经济平衡、SLG具体框架、国家上线范围、广告制作工艺与商业成绩。')
+add('P05','Last Beacon: Survival','https://play.google.com/store/apps/details?id=com.hnhs.endlesssea.gp','Google Play发行方简介/更新说明；公开用户评论','Updated 2026-11-07；可见评论2026-11-14/20/21','发行方YG Technology FZ-LLC；官方承诺海上庇护所、生产、舰队探索、联盟和海域争夺；更新提到联盟红包/活动更换/月卡券；个别用户抱怨强制引导或期待单机却遇多人攻击。','不能由商店页证实AI短剧、投放地区力度、下载/流水归因；评论只是风险线索，不能证实所有广告承诺或缺陷发生率。')
+add('P06','Battleburg','https://play.google.com/store/apps/details?id=com.falcon.and.nbw','Google Play发行方简介；公开用户评论','Updated 2026-09-22；评论2026-09-25/28','发行方LuckyLink；宣传一指移动城堡割草、村庄管理、升级防御，再转4X世界地图和联盟；可见评论批评过长强制教学、付费差距。','不证明吞噬/Buff的版本变化、移动城堡后期占比或改善留存；评论无代表性；不能由更新时间推断停止投放。')
+add('P07','Ugga Bugga: Bonkdom Rising','https://play.google.com/store/apps/details?id=com.tribe.and','Google Play发行方简介','Updated 2026-10-14','发行方Zikoapps；宣传部落居民分工、采集种田、建筑科技、英雄探索及联盟领土竞争。','不能证明5v5细节/前期等待强度；官方称休闲不证明实际轻松；集团/研发归属未由此确认。')
+add('P08','Farm Rise: Survival','https://play.google.com/store/apps/details?id=com.frsslg.global','Google Play发行方简介','Updated 2026-11-05','发行方xh&puzzle；宣传伐木、鸡蛋流水线、扩产、木材制武器及塔防抗尸。','该页不足以证明存在LW式大地图/联盟承接；不能把塔防或末日题材自动归为SLG；三七归属未由该页核实。')
+add('P09','Ant Survival: Merge Empire','https://play.google.com/store/apps/details?id=com.antsurvival.us.and','Google Play发行方简介','Updated 2026-11-23','发行方HarmoPlay；简介聚焦二合资源、订单、蚁后/巢穴成长与放松定位。','当前简介未说明SLG/大地图；不能据此证明存在或不存在隐藏SLG后端，更不能核实50分钟转大地图；集团归属未由此确认。')
+add('P10','Top Lords','https://play.google.com/store/apps/details?hl=en&id=com.gamespark.topking.gp','Google Play发行方简介/版本更新；公开用户评论','Updated 2026-11-19；可见评论2026-11-22/24','发行方GAME SPARK PTE. LTD.；简介将简单滑动、扩军与领地/封臣/税收及英雄相连；更新明确Griffin progression改为War Engine，资源相应转换；有用户批评城建/支线前置条件多。','不能核家臣数值或更新收入影响；简介仍写Griffin不自动证明虚假宣传，可能文案未同步或表现并存；评论不是总体数据。')
+add('P11','Crownstone Survival','https://play.google.com/store/apps/details?hl=en&id=com.proximabeta.kingswar','Google Play发行方简介','本次页面Updated 2026-11-20','发行方Level Infinite；石化诅咒/救人、资源居民管理、英雄召唤、墙外探索与联盟实时战争；页面明示随机物品内购。','可读商店页面不证明全球均已上线；不证明其开发者自称创新已获商业验证。')
+add('P12','Crownstone Survival','https://apps.apple.com/us/app/crownstone-survival/id6761405590','美国App Store预发布页面','Expected 2027-03-16（本轮页面所示，非保证）','US iOS页显示Expected Mar16,2027；卖方Proxima Beta；简介同样承诺石化救助/庇护所/英雄/联盟。','不得与Android/其他地区发布时间混为一谈；预计日期可能改变，不能说已全球上线或尚未任何测试。')
+add('P13','Crownstone Survival','https://www.pocketgamer.com/interviews/crownstone-survival/','公开开发团队采访（Catherine Dellosa）','页面显示Oct6，正文提late October目标；提取正文未显示年份','团队直接解释像素风对休闲用户/怀旧的吸引力、借亚瑟传说降低原创背景理解成本、一键强力技能的安全感；承认休闲与核心需求难平衡、早期数据不足；期待后期联盟大战。','只是团队自述意图/挑战；并非本研究用户验证，不能推断普遍玩家偏好或立项成功。年份不凭空补齐。')
+add('P14','Crownstone Survival','https://www.pockettactics.com/crownstone-survival/interview','公开开发者采访＋记者上手（Daz Skubich）','Updated 2026-11-09','团队解释像素风区分同类、老RPG怀旧、低配设备性能目标；叙事取材熟悉传说；团队谈加速与外观混合商业化；记者称叙事理由帮助其连接游戏；文中称部分地区10月已发布。','性能是团队声称非本研究基准测试；记者个人体验非普适效果；该文区域发布不能替代US iOS页；商业化方案非回本证据。')
+add('P15','Crownstone Survival','https://www.pocketgamer.com/ahead-of-the-game/crownstone-survival/','记者公开早期体验（Catherine Dellosa）','页面显示Sep7，提取正文未显示年份','记者描述像素表现/群敌战斗，同时称仍是计时器、资源、升级的常见城建结构；当时为部分地区Android早期测试。','仅记者当时版本体验；不能用其当时无iOS计划否定当前预订页；其AI语音体感不当工艺证明。')
+(r/'public_raw/PUBLIC_EVIDENCE_NOTES.json').write_text(json.dumps(P,ensure_ascii=False,indent=2))
+rows=list(csv.DictReader((r/'SOURCE_MATRIX.csv').open(encoding='utf-8-sig')))
+fields=list(dict.fromkeys(list(rows[0])+['public_source_ids','public_verified_urls','public_product_or_publishing_facts','public_evidence_boundaries','public_checked_CST']))
+for row in rows:
+ hits=[p for p in P if p['product']==row['product']]
+ row.update(public_source_ids=' | '.join(x['id'] for x in hits),public_verified_urls=' | '.join(x['url'] for x in hits),public_product_or_publishing_facts='\n'.join(x['id']+': '+x['supported_facts'] for x in hits),public_evidence_boundaries='\n'.join(x['id']+': '+x['cannot_support'] for x in hits),public_checked_CST=D if hits else '本轮未作公开交叉核')
+with (r/'SOURCE_MATRIX.csv').open('w',encoding='utf-8-sig',newline='') as f:w=csv.DictWriter(f,fieldnames=fields);w.writeheader();w.writerows(rows)
+text='# 新品模块公开来源交叉核\n\n读取日期：2026-11-25，北京时间。15个实际打开的公开页面，涉及9个产品；不是新增15个样本，也不是15份独立用户研究。同一商店/同一采访团队并非独立验证。仅核公开承诺、作者自述与个别体验，不核消耗/成熟ROI。本轮没有游戏实机。\n\n'
+for p in P:text+=f"## {p['id']} {p['product']}\n- URL：{p['url']}\n- 类型/日期：{p['source_type']}；{p['page_date']}。\n- 可支持：{p['supported_facts']}\n- 不支持：{p['cannot_support']}\n\n"
+text+='''## 实质修正与未读来源\n\n1. **立项意图不再全部未知**：Crownstone已有公开团队采访，能引用其像素风/熟悉传说/轻重平衡的自述意图；但不能据此推及其他产品或判断有效。\n2. **入口与后端必须逐层核**：The Last Duo、Battleburg、Last Beacon、Ugga、Crownstone官方简介明确提联盟/世界地图/领土等承接；Farm Rise和Ant的当前简介不足以证明相同后端，保留未知，不能凑成同一模板。\n3. **发行承诺不是广告成效**：本清单主要核官方商店/产品介绍，未核实际买量创意全集与消耗；用户评论中出现的预期落差只支持风险线索。\n4. **发布不能写一个全球日期**：我在古代TapTap显示11/12，内部此前记录11/15，保留渠道/版本差异待核；Crownstone US iOS显示预计2027/03/16，与Android及媒体所写地区发布并存。\n5. 游戏新知《字节跳动再战RO手游，腾讯储备两款轻度SLG》URL `https://www.youxixinzhi.com/?p=31282`：搜索返回11/05条目和摘要，但WebFetch及同一公开页面普通HTTP抓取均500；**未读全文，不放Gemini事实包**。不是不存在的证据。\n6. 三国杀官网 `https://fengyance.com/` 本轮WebFetch为504；未读，不填公开产品事实，也不转私有接口。\n7. 两篇内部待补全文仍是《我在古代有座城》与《The Last Duo》，公开资料不冒充这两篇内部报告。\n\n## 访问与可复核性\n\n上述每条URL均在本轮WebFetch成功返回正文；本地PUBLIC_EVIDENCE_NOTES.json保存最小必要的证据笔记与边界，不复制完整文章或评论个人联系方式。页面可变化，报告不依赖动态评分/榜位/下载数。父端若给Gemini输入，只使用GEMINI_PUBLIC_BRIEF.txt，不发送内部SOURCE_MATRIX/UX原文。\n'''
+(r/'PUBLIC_SOURCES.md').write_text(text)
+print('PUBLIC sources',len(P),'products',len(set(p['product'] for p in P)),'matrix',len(rows),'matched',sum(bool(x['public_source_ids']) for x in rows))

@@ -1,0 +1,115 @@
+{
+  "task": "T-3",
+  "stage": "MODIFY_DIAGNOSIS_READONLY",
+  "diagnosed_at": "2026-11-25T19:53:14+08:00",
+  "timezone": "Asia/Shanghai",
+  "target_failed_session": {
+    "session_id": "01a21281-d565-7a30-9b68-c65aeff9f961",
+    "codex_pid": 5188,
+    "runner_pid": 25448,
+    "machineId": "d812de87-cbd5-4df2-999c-d02ba6616ca1",
+    "workdir": "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v03_T3",
+    "rollout_path": "C:\\Users\\Administrator\\.codex\\sessions\\2026\\11\\25\\rollout-2026-11-25T19-40-28-01a21281-d565-7a30-9b68-c65aeff9f961.jsonl",
+    "codex_err_log_path": "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v03_T3\\runner\\codex.err.log"
+  },
+  "rejection_layer": {
+    "exact_layer": "codex_cli_local_runtime_policy_gate (codex_core::tools::router / CreateProcess Rejected blocked by policy inside codex.exe 0.171.0-alpha.13)",
+    "is_grok_bot_auto_review_block": false,
+    "is_windows_os_applocker_or_defender_block": false,
+    "is_org_ban_on_codex_execution_on_machine": false,
+    "prior_inference_correction": "sandbox_policy=read-only alone only blocks writes and does not explain why read-only exec_command calls (Get-Content BRIEF.md, cmd.exe /c type BRIEF.md, rg) were rejected with CreateProcess Rejected blocked by policy in 0.0s."
+  },
+  "proven_facts": {
+    "cli_binary": "C:\\Users\\Administrator\\AppData\\Local\\OpenAI\\Codex\\bin\\31fb36cfc4b38f05\\codex.exe",
+    "cli_version": "codex-cli 0.171.0-alpha.13",
+    "launch_flags": [
+      "exec",
+      "--ignore-user-config",
+      "--skip-git-repo-check",
+      "-s",
+      "workspace-write",
+      "-m",
+      "gpt-6.2-astra",
+      "-c",
+      "model_reasoning_effort=\"ultra\"",
+      "-c",
+      "service_tier=\"default\"",
+      "-c",
+      "sandbox_workspace_write.network_access=true",
+      "-c",
+      "project_doc_max_bytes=0",
+      "-C",
+      "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v03_T3",
+      "--json",
+      "--color",
+      "never",
+      "-o",
+      "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v03_T3\\runner\\last_message.md",
+      "-"
+    ],
+    "effective_turn_context_L10": {
+      "approval_policy": "never",
+      "approvals_reviewer": "user",
+      "sandbox_policy": {
+        "type": "read-only"
+      },
+      "permission_profile": {
+        "type": "managed",
+        "file_system": {
+          "type": "restricted",
+          "entries": [
+            {
+              "path": {
+                "type": "special",
+                "value": {
+                  "kind": "root"
+                }
+              },
+              "access": "read"
+            }
+          ]
+        },
+        "network": "restricted"
+      },
+      "file_system_sandbox_policy_present": false
+    },
+    "user_config_toml_non_secret": {
+      "path": "C:\\Users\\Administrator\\.codex\\config.toml",
+      "lines_93_94": "[windows] sandbox = \"elevated\"",
+      "ignored_by_flag": "--ignore-user-config"
+    },
+    "missing_sandbox_service_in_appdata_bin": true,
+    "windowsapps_dir_has_sandbox_service": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1120.5083.0_x64__2p2nqsd0c76g0\\app\\resources\\codex-windows-sandbox-service.exe",
+    "verbatim_error_sample": "ERROR codex_core::tools::router: error=exec_command failed: CreateProcess { message: \"Rejected(\\\"`\\\\\\\"C:\\\\\\\\Windows\\\\\\\\System32\\\\\\\\WindowsPowerShell\\\\\\\\v1.0\\\\\\\\powershell.exe\\\\\\\" -Command 'Get-Content -Raw -Encoding UTF8 -LiteralPath BRIEF.md'` rejected: blocked by policy\\\")\" }",
+    "mcp_list_resources_succeeded": true,
+    "blocked_read_commands_count": 7
+  },
+  "undetermined_without_new_session_probe": [
+    "Whether -s workspace-write -> sandbox_policy=read-only downgrade was caused primarily by --ignore-user-config skipping [windows] sandbox=\"elevated\", by missing codex-windows-sandbox-service.exe in AppData bin, by sandbox_workspace_write.network_access=true, or by managed permission_profile + approval_policy=\"never\" interaction.",
+    "Why CreateProcess in codex_core::tools::router emitted blocked by policy for all read-only powershell.exe/cmd.exe commands under read-only + approval_policy=\"never\" + managed(root read) (since the only other read-only session 01a21198 did not invoke exec_command)."
+  ],
+  "minimal_normal_fix_proposal": {
+    "drop_ignore_user_config_or_pass_windows_sandbox_elevated": true,
+    "align_codex_exe_to_windowsapps_package": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1120.5083.0_x64__2p2nqsd0c76g0\\app\\resources\\codex.exe",
+    "omit_unneeded_workspace_network_access_override": true,
+    "keep_explicit_model_effort_tier_overrides": [
+      "gpt-6.2-astra",
+      "ultra",
+      "default"
+    ],
+    "no_bypass_no_full_access_no_global_config_edit": true,
+    "requires_user_confirmation_before_runner_update_and_redispatch": true
+  },
+  "diagnostic_markdown": {
+    "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v03/execution/DIAGNOSIS_POLICY_FAIL.md",
+    "sha256": "b24f523e825c4b677247f3435327c5ee29f365e0ac33b302a934eadea544ad9d"
+  },
+  "protected_originals_unchanged": {
+    "APPROVAL.json": "a3424ae1d9d57bb8e6a905633e43c8bc18ce442c738d141faa07b4cba9c49236",
+    "CONFIG_APPROVED_SNAPSHOT.json": "90f61c67fe504c87a9a97a12175599a48a90c1f75df4ec43c38de57ec270862e",
+    "EXIT_MODIFY_PC.json": "9d6b619e8d661f71119ab8457b2b22f26c32988b413ef7f9062afbb3d729dfe9",
+    "DISPATCH_RECEIPT.json": "1c509618594388e4d2b8247203a558e56200a34c5432b4a5b8d97262a73525e3",
+    "HEADER_PC.json": "aaaea97df3458bba676e2303e260001255d17ae661952ddbe23c5fde3b1bdaed",
+    "STATUS.md": "ed925406c4c09edc3d2d56d27941f957a15b4af07c7b32ddb9f4cffd04a7c9cb"
+  }
+}

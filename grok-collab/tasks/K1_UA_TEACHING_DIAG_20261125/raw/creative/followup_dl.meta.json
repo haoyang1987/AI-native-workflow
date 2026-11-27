@@ -1,0 +1,18 @@
+{
+  "start": "2026-11-26T00:09:56+08:00",
+  "finish": "2026-11-26T00:10:01+08:00",
+  "command": [
+    "/Users/zhaohaoyang/.local/bin/datalens",
+    "sql",
+    "WITH daily AS (\n  SELECT APP_ID AS app, MATERIAL_ID AS asset_id, INSTALL_DATE AS dt,\n         SUM(COST) AS cost, SUM(NEW_INSTALLS_C) AS inst, SUM(D3_REVENUE_C) AS d3, SUM(D7_REVENUE_C) AS d7\n  FROM rs_dw.ad_tech.v_koa_agg_material_roi_view_v2\n  WHERE GAMECODE='koa' AND SOURCE_GROUP='Facebook Install Source' AND LOWER(OS) IN ('android','ios')\n    AND APP_ID IN ('koa.global.prod','koa.legion_lof02.prod')\n    AND MATERIAL_ID IN ('KOA_17952G01','KOA_18404G01','KOA_18585U01','KOA_16327D05')\n    AND INSTALL_DATE BETWEEN DATE('2026-09-26') AND DATE('2026-11-24')\n  GROUP BY APP_ID,MATERIAL_ID,INSTALL_DATE\n), marked AS (\n  SELECT *, MIN(CASE WHEN dt>=DATE('2026-10-26') AND cost>0 THEN dt END) OVER(PARTITION BY app,asset_id) AS reported_first_recent,\n            COUNT(CASE WHEN dt<DATE('2026-10-26') AND cost>0 THEN 1 END) OVER(PARTITION BY app,asset_id) AS prior_spend_days\n  FROM daily\n)\nSELECT app,asset_id,reported_first_recent,prior_spend_days,\n  COUNT(DISTINCT dt) AS observed_install_days, COUNT(DISTINCT CASE WHEN cost>0 THEN dt END) AS spend_days,\n  MIN(dt) AS first_dt, MAX(dt) AS last_dt,SUM(cost) AS cost,SUM(inst) AS installs_c,\n  COUNT(DISTINCT CASE WHEN dt<=DATE('2026-11-21') THEN dt END) AS m3_days,\n  SUM(CASE WHEN dt<=DATE('2026-11-21') THEN d3 END) AS m3_rev,\n  SUM(CASE WHEN dt<=DATE('2026-11-21') THEN cost END) AS m3_cost,\n  COUNT(DISTINCT CASE WHEN dt<=DATE('2026-11-17') THEN dt END) AS m7_days,\n  SUM(CASE WHEN dt<=DATE('2026-11-17') THEN d7 END) AS m7_rev,\n  SUM(CASE WHEN dt<=DATE('2026-11-17') THEN cost END) AS m7_cost\nFROM marked\nWHERE dt BETWEEN reported_first_recent AND DATE_ADD(reported_first_recent,6)\nGROUP BY app,asset_id,reported_first_recent,prior_spend_days\nORDER BY app,asset_id",
+    "--max-rows",
+    "10000",
+    "--json"
+  ],
+  "exit_code": 0,
+  "ok": true,
+  "actual": 8,
+  "reported": 8,
+  "has_more": null,
+  "truncated": null
+}

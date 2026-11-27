@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "browser": "Playwright Chromium",
+  "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "deviceScaleFactor": 3,
+  "isMobile": true,
+  "screenshots": [
+    "shots/s4b_01_card_no_answer_before.png",
+    "shots/s4b_02_mcq_no_answer_before.png"
+  ],
+  "evidence": {
+    "words": {
+      "state": "before",
+      "hasAnswerPanel": false,
+      "containsMeaningLabel": false,
+      "textExcerpt": "考研词库全量 · 必考词 UNIT1-1 radiate /ˈreɪdieɪt/ purchased-personal-use materials_purchased/practice/【1】必考词Unit01-26配套练习合集.pdf 作答前仅显示词形与发音，请先在心里回忆。 我已回忆，显示释义"
+    },
+    "wordsAfter": {
+      "hasAnswerPanel": true
+    },
+    "exam": {
+      "state": "before",
+      "hasAnswerPanel": false,
+      "markedOptionCount": 0,
+      "containsFeedback": false,
+      "textExcerpt": "2010 年考研英语一真题 · USE OF ENGLISH 2010 英语一 完形填空第 1 空 A. affected B. achieved C. extracted D. restored 作答前不会显示判分信息或解析。"
+    },
+    "examAfter": {
+      "hasAnswerPanel": true,
+      "markedOptionCount": 1
+    }
+  },
+  "pageErrors": [],
+  "capturedAt": "2026-11-04T18:45:08.755Z"
+}

@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "/Users/zhaohaoyang/.local/bin/datalens",
+    "sql",
+    "SELECT INSTALL_DATE AS day, INSTALL_SOURCE_GROUP AS source_group,\n  COUNT(*) AS fact_rows,\n  SUM(COST) AS cost,\n  SUM(NEW_INSTALLS_C) AS installs,\n  SUM(D30_REVENUE_C) AS r30,\n  SUM(D30_PAYERS_C) AS p30,\n  SUM(D360_REVENUE_C) AS r360,\n  SUM(CASE WHEN D360_REVENUE_C IS NULL THEN D30_REVENUE_C END) AS r30_on_missing_r360,\n  SUM(CASE WHEN D30_REVENUE_C IS NULL THEN D360_REVENUE_C END) AS r360_on_missing_r30,\n  COUNT(D360_REVENUE_C) AS present_r360,\n  COUNT(D30_REVENUE_C) AS present_r30\nFROM rs_dw.ad_tech.v_koa_agg_marketing_roi_test_geo\nWHERE GAMECODE='koa' AND APP_ID='koa.global.prod'\n  AND COALESCE(CAST(IS_PC AS INT),0)=0\n  AND INSTALL_DATE BETWEEN DATE('2025-10-01') AND DATE('2025-11-29')\nGROUP BY INSTALL_DATE, INSTALL_SOURCE_GROUP\nORDER BY INSTALL_DATE, INSTALL_SOURCE_GROUP",
+    "--max-rows",
+    "10000",
+    "--json"
+  ],
+  "start": "2026-11-26T00:07:49.998621+08:00",
+  "end": "2026-11-26T00:07:56.274130+08:00",
+  "exit_code": 0,
+  "sql_sha256": "13776ce0ebf5d9f3c292d1577da5ca58e10f30f715c0c2575229654326db931a",
+  "ok": true,
+  "metadata": {
+    "rowCount": 666,
+    "executionTime": 1867,
+    "query": "SELECT INSTALL_DATE AS day, INSTALL_SOURCE_GROUP AS source_group,\n  COUNT(*) AS fact_rows,\n  SUM(COST) AS cost,\n  SUM(NEW_INSTALLS_C) AS installs,\n  SUM(D30_REVENUE_C) AS r30,\n  SUM(D30_PAYERS_C) AS p30,\n  SUM(D360_REVENUE_C) AS r360,\n  SUM(CASE WHEN D360_REVENUE_C IS NULL THEN D30_REVENUE_C END) AS r30_on_missing_r360,\n  SUM(CASE WHEN D30_REVENUE_C IS NULL THEN D360_REVENUE_C END) AS r360_on_missing_r30,\n  COUNT(D360_REVENUE_C) AS present_r360,\n  COUNT(D30_REVENUE_C) AS present_r30\nFROM rs_dw.ad_tech.v_koa_agg_marketing_roi_test_geo\nWHERE GAMECODE='koa' AND APP_ID='koa.global.prod'\n  AND COALESCE(CAST(IS_PC AS INT),0)=0\n  AND INSTALL_DATE BETWEEN DATE('2025-10-01') AND DATE('2025-11-29')\nGROUP BY INSTALL_DATE, INSTALL_SOURCE_GROUP\nORDER BY INSTALL_DATE, INSTALL_SOURCE_GROUP",
+    "requestId": "09e2e09e-fc60-4b19-8408-6932e2a16d4d"
+  },
+  "rows_returned": 666
+}

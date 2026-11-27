@@ -1,7 +1,9 @@
 # K2_003P01 WOS1 冻熊烤肉店
 > 本卡是该任务唯一准的版本。查不到写"待补"，不编；区分 事实 / 假设 / 待验证。
 - 编号：K2_003P01　项目：K2　类型：P（试玩）　序号：01
-- 状态：K2B v0.2.4 在做（只改显示层，加驱赶反馈；CONFIG 1C83BC65… 不动，2026-10-30 15:10 浩洋定）；v0.2.3 已实拖；v0.2.1 已收口
+- 当前版本：K2B v0.2.12（dist 4DC38B9D…，zip 09030F1E…；EXIT DONE，gaps=cta_slow_gt180s,readability_by_creative）
+- 负责人：当前步=暂停；Jarvis 维护，恢复须浩洋明确开口
+- 状态：K2B 已暂停（浩洋 2026-11-06 11:15 原话「这个也先停了吧。」）；保留 v0.2.12，停止催实拖、不启新版；CONFIG 不变，原版底座 v1.2.10 不覆盖
 - 更新：2026-10-30 09:45（UTC+8）by Jarvis（K2B v0.2.1 硬门不过）
 - 来源：`/workspace/playable/wos1/STATUS_v1.2*.md`、`/workspace/playable/wos1/K2_003P01_v1.2.4_expansion_spec.html`、`/workspace/playable/wos1/_v12/run6/`、`/workspace/playable/wos1/shots_K2_003P01_v1.2.5/real_play.out`。镜头 y300 等历史见 `/workspace/playable/wos1/STATUS_v1.1.7.md`、`STATUS_v1.1.8.md`。
 
@@ -119,6 +121,7 @@
 - [ ] 已解决：v1.2.4 包路径与 SHA 不一致（19:00 已还原为 d3b5d2b4…，本次实测确认）
 
 ## 下一步（每步写负责人）
+- 当前（11-05 刷新）：浩洋实拖 K2B v0.2.12（/workspace/playable/k2b_v0_2_12/K2_003P01_K2B_v0.2.12.html）；实拖后下一步卡内未定（未知）（以下为旧下一步）
 1. 浩洋实拖 v1.2.8（浩洋）
 2. 栅栏碰撞、围栏/雪地/Logo、g4↔g5 若实拖糊，另开版（产品/Web）
 
@@ -419,3 +422,43 @@
 
 ## 2026-11-04 22:53 Asia/Shanghai · 开 v0.2.11（Jarvis 拍）
 - 只改 05c 取帧 + bot puppeteer 路径（os.homedir）；acc L86 = dropBackFlyMid 或 单狼+位移≥0.9+离桌可见；底座 v0.2.10 BC539BCF…/CONFIG 1C83BC65… 冻；dist v0.2.11 = 45F0F863…（仅版本串）；家里 PC astra/max/default；HEADER session 01a1a70c-f3a1-7bb0-8c2e-b99f15d9f433（wrapper 35472）；BRIEF `BRIEF_K2B_v0.2.11.md`；等 EXIT。
+
+## 2026-11-05 00:30 Asia/Shanghai · Jarvis 定：K2B v0.2.11 EXIT FAIL 处理
+原因只有 status_missing_or_no_sha：Codex 在 STATUS 里把 dist SHA 末位「2」漏抄（…6C1CB728 vs 实际 …6C1CB7282）；其余硬门全过（dist=PRE 45F0F863…CB7282、CONFIG 1C83BC65… 未漂、acc_base 41/41、acc_new 33/33、bot 5/5×2）。
+定：①不重跑 Codex/bot，只做门判复跑：原 STATUS 原样留档为 STATUS.orig，另写 STATUS_fix 只补全该 SHA 并注明「Jarvis 00:30 授权补抄，值由 runner 对 dist 重算」，runner 重判；②过了按新门禁处理：05c 截图可读性不作硬门，记 gap，候选帧一并静音交创意挑，创意判是否还需修 05c（再修=v0.2.12，下次再开）；③runner 以后对 SHA 改为自己重算 dist 后比对，不信抄写值（并进下一版 BRIEF）。
+
+## 2026-11-05 00:35 Asia/Shanghai · Jarvis 拍：开 v0.2.12（05c 第 5 轮，最后一轮自拍）
+v0.2.11 重判 DONE（REGATE 包 f94abf95…）；创意静音不过，仍卡 05c：狼贴桌、红!在、头朝桌、肉堆桌上、看不到回飞。
+v0.2.12 范围：底座 v0.2.11，只改显示层，CONFIG 冻 1C83BC65…D582AA。
+① 狼咬完转身往围栏外跑开，红!消失；② 飞肉从狼位置沿弧线飞回桌面，取帧时≥1 块在半空；③ 取帧在逃开中段，2–3 张候选。
+机器可判（写进 shots_log，runner 读）：fleeDisp ≥ 1 个狼身位、meatAirborne ≥ 1、redMark=false；三项不满足的候选不算候选。可读性仍记 gap 由创意挑。
+档位 astra max（已连续 4 轮卡同一镜，需判断）；家里 PC；runner 自算 SHA。
+止损：v0.2.12 创意还不过，不再自开，整理 05c 问题报浩洋定（换镜头或砍掉 05c）。
+
+## 2026-11-05 00:41 Asia/Shanghai · Web：v0.2.12 家里 PC runner 已起（HEADER）
+- HEADER：`HEADER r1 model=gpt-6-astra reasoning_effort=max session=01a1a76e-9ac8-7ef3-a0eb-a16f4f3e420f 2026-11-05T00:40:21+08:00`（tier=default，--disable memories --disable hooks，新会话 hop=1）
+- PID：wrapper 9628，Codex cmd 40000｜工程 C:\Users\Admin\playable_k2\k2b_v0_2_12\（自 v0.2.11 复制，旧包未动）｜runner C:\Users\Admin\Documents\Codex\k2b_v0_2_12- EXIT：C:\Users\Admin\Documents\Codex\k2b_v0_2_12\EXIT_k2b0212.flag（+ EXIT_evidence_k2b0212.json）
+- PRE（runner 现场重算）：版本预构建 dist 616A943DC4F337F205597323F0ED308772B0D5375439C7391DCF2EC0DE8DBEA7；CONFIG 1C83BC65C1CFF0C0F12242ED44A93BD0848D9C499A4B04C449B50DF524D582AA；受保护 71 个文件 OK
+- BRIEF：/workspace/tasks/K2_003P01/BRIEF_K2B_v0.2.12.md sha256=e6068974ae05b4f99a71367d05118c5d38012714fa9bc510629284dc11900d79（4892B）｜runner 副本 /workspace/tasks/K2_003P01/_pc_runner_v0212_home/｜看守 out_v0212/WATCH_HINTS_v0212_home.md
+- 口径：只改显示层（thief/actors/art/scene 可改，其余 src 锁）；改完 dist 必须变；acc_v0212 预改两处（日志允许 0–3 候选帧；L86 改为 05c 三字段齐全），候选 fleeDisp≥1∧meatAirborne≥1∧redMark=false 由 runner cand_k2b0212.cjs 计，<2 记 gap；cta_slow、可读性只记 gap。
+
+## 2026-11-05 02:22 Asia/Shanghai · Jarvis 收：K2B v0.2.12 EXIT DONE
+- 父端抽查：EXIT 首行 DONE；CONFIG 冻 `1C83BC65…D582AA` 未漂；dist `4DC38B9D…`（≠预构建 616A943D…、≠v0.2.11 45F0F863…）；zip `09030F1E…` 现场重算一致；manifest 28/28。
+- gaps=`cta_slow_gt180s,readability_by_creative` 不挡硬门。
+- 05c 机器候选 4/4：`wolf_flee`+cand1/2/3，均 fleeDisp≥1 ∧ meatAirborne=3 ∧ redMark=false（`cand_k2b0212.json`）。
+- 路径：`/workspace/tasks/K2_003P01/out_v0212/home/`（EXIT / evidence / xfer / unpacked shots）。
+- 状态：Web 已静音交创意策划挑帧；群不发。**止损仍生效**：创意再不过 → 不开 v0.2.13，整理 05c 报浩洋（换镜头或砍 05c）。
+- 锁：`RUNNING.lock` = FINISHED_PASS；例程 k2b-v0-2-12-home 已删。
+
+## 2026-11-05 02:25 Asia/Shanghai · 创意静音过 → Jarvis 发卡实拖
+- 创意结论：**过**（一对一；详情 `out_v0212/CREATIVE_mute_v0.2.12.md`）
+- 05c 采用帧：`K2B0212_05c_cand3.png`（fleeDisp≈1.36；SHA `eeff2be0…`）
+- 包：`/workspace/playable/k2b_v0_2_12/K2_003P01_K2B_v0.2.12.html`｜dist `4DC38B9D…`｜CONFIG 冻 `1C83BC65…D582AA`
+- GAP：cta_slow 179–182s 只记；05c 可残留吼!/黄环（BRIEF 允许）
+- Jarvis：飞书私聊 + Grok 选择卡交浩洋实拖；**按创意口径群里不发**。
+
+## 2026-11-05 12:16 Asia/Shanghai · Jarvis 刷新卡头（按末段归并，历史不动）
+
+## 2026-11-06 11:15 Asia/Shanghai · 浩洋暂停 K2B
+- 浩洋回复 v0.2.12 试玩交付：「这个也先停了吧。」
+- K2B 暂停，保留 v0.2.12 与已有证据；不再催实拖，不启新版，不改 CONFIG。此条不表示实拖通过或不过。恢复须浩洋明确开口。

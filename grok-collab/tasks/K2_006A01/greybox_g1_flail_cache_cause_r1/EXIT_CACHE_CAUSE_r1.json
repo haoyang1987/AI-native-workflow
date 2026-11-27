@@ -1,0 +1,210 @@
+{
+  "result": "PASS",
+  "session": "01a1e82c-9a4d-7b83-ab48-1720486e7567",
+  "stage": "G1_FLAIL_CACHE_CAUSE_r1",
+  "scope": "read_only_investigation",
+  "production_r10_result": "ASK",
+  "hop": 1,
+  "try_number": 1,
+  "state": "completed_static_investigation",
+  "completed_at": "2026-11-17T14:46:44.858433+08:00",
+  "official_source_mapping": "v5.2.4 -> cd5dc428cce1993a4b35986f227c6a24e42a365c",
+  "root_cause": "unknown_as_exclusively_observed_runtime_cause",
+  "limitations": [
+    "源码机制与历史观察相容，不等于实际分支已实测。",
+    "矩阵和磁盘结论来自已冻结文本；相同宿主不外推新进程。",
+    "不修改原验收门，不宣称缓存问题解决或生产r10通过。"
+  ],
+  "official_validation": {
+    "producer": "_runner/validate_exit.ps1",
+    "path": "EXIT_CACHE_CAUSE_r1.validation.json",
+    "status": "separate_official_validator_required"
+  },
+  "evidence": [
+    {
+      "check": "STATUS",
+      "path": "STATUS.md",
+      "sha256": "26b506623c7d554109a3a213110dd74d6a765d69a5ad582553980f49c70b9cb4"
+    },
+    {
+      "check": "input_manifest",
+      "path": "input_manifest.json",
+      "sha256": "128d5f7f18aa1cbc4b4638f1e5c9ae96fe392e317c6dcbe56940a683b72452b9"
+    },
+    {
+      "check": "source_manifest",
+      "path": "source_manifest.json",
+      "sha256": "50d8fdb2c2ed4d4213c5c1d4ed4e7a9c3e56c6ae131b276d88265e529fac465f"
+    },
+    {
+      "check": "CACHE_CAUSE",
+      "path": "CACHE_CAUSE.md",
+      "sha256": "fc54b303d8e9f2d06a3bc5a3f12462153ccf9119ab570eafe646dde8d7b64f3a"
+    },
+    {
+      "check": "static_evidence_4",
+      "path": "logs/static_evidence_review.md",
+      "sha256": "17acc9ab11b8a30c81c48ebb683c40349f7476d2bdf1200d7fc489df8be8db03"
+    },
+    {
+      "check": "static_evidence_5",
+      "path": "logs/source_cross_review.md",
+      "sha256": "7824ada74d4f5632fe98202ab5ccc990867bbbf47f46ee499906fdbc953128e4"
+    },
+    {
+      "check": "static_evidence_6",
+      "path": "logs/integrity_checks.json",
+      "sha256": "c743bc50655d92f0c87634cc09fc07f1bea78ff73e0805159a197284a971fcda"
+    },
+    {
+      "check": "static_evidence_7",
+      "path": "logs/delivery_integrity.json",
+      "sha256": "f67d713c7f7d3663e8472044720f3871780003dab2cdb1e750eb5e64aff9429a"
+    },
+    {
+      "check": "static_evidence_8",
+      "path": "raw/projects_blender/20261117/tag_v5.2.4_refs.json",
+      "sha256": "96a39134333391b9c3f7c9173a7ee42ae990b656c2c877bfabff7f0a96b610e9"
+    },
+    {
+      "check": "static_evidence_9",
+      "path": "raw/projects_blender/20261117/commit_cd5dc428cce1.json",
+      "sha256": "f7810631e12d69fd23b52ee6d1eb75900cfb2624f7dd20f0df06eee9f4e138d2"
+    },
+    {
+      "check": "static_evidence_10",
+      "path": "raw/blender_download/20261117/Blender5.2_index.html",
+      "sha256": "7f11bed5f4bc5ac671eb70314a22e9e8a27e708754d9344cd6af65fab8b66c40"
+    },
+    {
+      "check": "static_evidence_11",
+      "path": "raw/projects_blender/20261117/tag_v5.2.4_version.h",
+      "sha256": "3366a6d66eda4d7c18f17538896b6e96dc3ff68354e0d4f571d5ce630166feee"
+    },
+    {
+      "check": "static_evidence_12",
+      "path": "raw/projects_blender/20261117/source/blender/blenkernel/BKE_blender_version.h",
+      "sha256": "42a2c2eb7ec90d0ab16f73bcc57fbe2047e8306411c1a3bd704fcb5d3154df0b"
+    },
+    {
+      "check": "static_evidence_13",
+      "path": "raw/projects_blender/20261117/source/blender/blenkernel/intern/pointcache.cc",
+      "sha256": "fa8fe98bc346ea8b5c1cf364f661b4ec7a037047ebd66b90cfda0839be038f33"
+    },
+    {
+      "check": "static_evidence_14",
+      "path": "raw/projects_blender/20261117/source/blender/blenkernel/intern/rigidbody.cc",
+      "sha256": "83493dfe758dba0dca943becdef8c1fc5eb7d50bb1c5eb82a693fe2d65a66234"
+    },
+    {
+      "check": "static_evidence_15",
+      "path": "raw/projects_blender/20261117/source/blender/blenkernel/intern/scene.cc",
+      "sha256": "5a1a4aca68eff3b30cedebc8d2be3c2b16691caedb99488375c084ce8909e365"
+    },
+    {
+      "check": "static_evidence_16",
+      "path": "raw/projects_blender/20261117/source/blender/makesrna/intern/rna_pointcache.cc.http-error-body",
+      "sha256": "82ce090371f3e7e7040cb8e91428f3467b5e0f10cfc755511217bfe62466f82b"
+    },
+    {
+      "check": "static_evidence_17",
+      "path": "raw/blender_download/20261117/blender-5.2.4.sha256",
+      "sha256": "46a68bce3b8f43198297df76346dfd602f7395ed99a4fc2d3fbe787ef196082a"
+    },
+    {
+      "check": "static_evidence_18",
+      "path": "raw/projects_blender/20261117/source/blender/makesrna/intern/CMakeLists.txt",
+      "sha256": "90cc69786883fd5b9b24c512f2491e481716fed6f9bcbaee7d161ac0b1d7c7e9"
+    },
+    {
+      "check": "static_evidence_19",
+      "path": "raw/projects_blender/20261117/source/blender/makesrna/intern/rna_scene_api.cc",
+      "sha256": "e42d6639c4641c8e0d57692d90c97cd7aef37f0f267f0a68d1b37da6b6a6c1ac"
+    },
+    {
+      "check": "static_evidence_20",
+      "path": "raw/projects_blender/20261117/source/blender/makesdna/DNA_object_force_types.h",
+      "sha256": "86518bddc0d9ea6f1c051d79792ff2fd39f00f06237c17d4c03bb196a3ea6fdd"
+    },
+    {
+      "check": "static_evidence_21",
+      "path": "raw/projects_blender/20261117/source/blender/depsgraph/intern/builder/deg_builder_nodes.cc",
+      "sha256": "d1d944e808f180656bc2bdc530e618bc34145455089507be5fdde45d86352ee6"
+    },
+    {
+      "check": "static_evidence_22",
+      "path": "raw/projects_blender/20261117/source/blender/depsgraph/intern/builder/deg_builder_relations.cc",
+      "sha256": "49493fb225406404df417cdcf400aa7bcd89cd1bd00e643ac08a7a35418e8f58"
+    },
+    {
+      "check": "static_evidence_23",
+      "path": "raw/projects_blender/20261117/source/blender/makesrna/intern/rna_object_force.cc",
+      "sha256": "f103dd5a3be5943b7fba679d604f537eada3acc8bc23ec691e13813a093cb433"
+    },
+    {
+      "check": "static_evidence_24",
+      "path": "raw/projects_blender/20261117/source/blender/blenkernel/BKE_pointcache.h",
+      "sha256": "3a550d71f2107cac7ed14eb55987f383200293485e2df2ada00d34fd8c05fe2a"
+    },
+    {
+      "check": "static_evidence_25",
+      "path": "raw/projects_blender/20261117/source/blender/blenkernel/intern/object_update.cc",
+      "sha256": "97450819813757f7457e72248190e68faf15c6954a585223b12e23cb4d57831a"
+    },
+    {
+      "check": "static_evidence_26",
+      "path": "raw/projects_blender/20261117/source/blender/windowmanager/intern/wm_files.cc",
+      "sha256": "e05bdc88ecbbd6772490b5cd8e81dc151341722bd2a699f3beaff1e69e843cf8"
+    },
+    {
+      "check": "static_evidence_27",
+      "path": "raw/projects_blender/20261117/source/blender/depsgraph/intern/depsgraph_eval.cc",
+      "sha256": "fa2b8aa7abe2b26df283208a72320696504e67f64724751d0adaf49a6e6d2413"
+    },
+    {
+      "check": "static_evidence_28",
+      "path": "raw/projects_blender/20261117/source/blender/makesdna/DNA_pointcache_types.h",
+      "sha256": "cdec2004d0fbbecd7c6b6f32df3839307fe9098c16b215af0b2c881b8f51e467"
+    },
+    {
+      "check": "static_evidence_29",
+      "path": "raw/projects_blender/20261117/source/blender/windowmanager/intern/wm_event_system.cc",
+      "sha256": "e0caa124e8833fac80c622081af22c2a4f6be3cde5e2ac1bddd4cf342989f2ba"
+    },
+    {
+      "check": "static_evidence_30",
+      "path": "raw/projects_blender/20261117/source/blender/blenkernel/intern/blendfile.cc",
+      "sha256": "00f1b2d5171867d5dcc6d5843662c1ac2546a6a75ec6941798419be216096ffe"
+    },
+    {
+      "check": "static_evidence_31",
+      "path": "raw/projects_blender/20261117/source/blender/blenloader/intern/writefile.cc",
+      "sha256": "1028e0ef5b3b50dfc159349dffd30cd10fa5b3878b8857fdf9e301b6891d95a8"
+    },
+    {
+      "check": "static_evidence_32",
+      "path": "raw/projects_blender/20261117/source/blender/blenloader/intern/readfile.cc",
+      "sha256": "a9c9584e42241f6ed4c9e37762cfe50be34ead4f425845915ae33eb364507761"
+    },
+    {
+      "check": "static_evidence_33",
+      "path": "raw/projects_blender/20261117/source/blender/blenloader/intern/readblenfile.cc.http-error-body",
+      "sha256": "cd84e6f376e511ea663142ec649e7128484cfce130aa09986ea68b4fd294cc8c"
+    },
+    {
+      "check": "static_evidence_34",
+      "path": "raw/projects_blender/20261117/source/blender/editors/physics/physics_pointcache.cc",
+      "sha256": "3aa44eaa1facf19cb3cfcbbd14ed6992b3469dc001c554a9f8852e1204909753"
+    },
+    {
+      "check": "static_evidence_35",
+      "path": "raw/projects_blender/20261117/source/blender/blenloader/CMakeLists.txt",
+      "sha256": "0921d13fb8195eff298ed3495a2be5e9870251e3c79eed4c56d947a0ce785a21"
+    },
+    {
+      "check": "static_evidence_36",
+      "path": "raw/projects_blender/20261117/source/blender/blenloader/intern/readblenentry.cc",
+      "sha256": "0c2b344775098df5e77d25b76f8a6daaaddea7c01feaca6abf9794269cb6b130"
+    }
+  ]
+}

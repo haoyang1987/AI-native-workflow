@@ -1,0 +1,135 @@
+{
+  "passed": true,
+  "screenshots": [
+    {
+      "path": "shots/01_entry.png",
+      "kind": "entry",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "html": "src/01_entry.html",
+      "img_selector": "[data-comic-scene-image]",
+      "naturalWidth": 596,
+      "naturalHeight": 842,
+      "checks": {
+        "answerState": null,
+        "overflow": {
+          "document": true,
+          "body": true,
+          "overflowing": []
+        }
+      }
+    },
+    {
+      "path": "shots/02_wordcard.png",
+      "kind": "wordcard",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "html": "src/02_wordcard.html",
+      "img_selector": "[data-comic-word-image]",
+      "naturalWidth": 596,
+      "naturalHeight": 842,
+      "checks": {
+        "answerState": {
+          "state": "before",
+          "answerDisplay": "none",
+          "hasAnswerLabel": false
+        },
+        "overflow": {
+          "document": true,
+          "body": true,
+          "overflowing": []
+        }
+      }
+    },
+    {
+      "path": "shots/03_scene.png",
+      "kind": "scene",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "html": "src/03_scene.html",
+      "img_selector": "[data-comic-scene-image]",
+      "naturalWidth": 596,
+      "naturalHeight": 842,
+      "checks": {
+        "answerState": null,
+        "overflow": {
+          "document": true,
+          "body": true,
+          "overflowing": []
+        }
+      }
+    },
+    {
+      "path": "shots/04_phone.png",
+      "kind": "phone",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "html": "src/04_phone.html",
+      "img_selector": "[data-comic-word-image]",
+      "naturalWidth": 596,
+      "naturalHeight": 842,
+      "checks": {
+        "answerState": {
+          "state": "before",
+          "answerDisplay": "none",
+          "hasAnswerLabel": false
+        },
+        "overflow": {
+          "document": true,
+          "body": true,
+          "overflowing": []
+        }
+      }
+    }
+  ],
+  "snapshot_checks": [
+    {
+      "html": "src/01_entry.html",
+      "imageNaturalWidths": [
+        596
+      ],
+      "answerState": null,
+      "noHorizontalOverflow": true
+    },
+    {
+      "html": "src/02_wordcard.html",
+      "imageNaturalWidths": [
+        596
+      ],
+      "answerState": {
+        "state": "before",
+        "answerDisplay": "none",
+        "hasAnswerLabel": false
+      },
+      "noHorizontalOverflow": true
+    },
+    {
+      "html": "src/03_scene.html",
+      "imageNaturalWidths": [
+        596
+      ],
+      "answerState": null,
+      "noHorizontalOverflow": true
+    },
+    {
+      "html": "src/04_phone.html",
+      "imageNaturalWidths": [
+        596
+      ],
+      "answerState": {
+        "state": "before",
+        "answerDisplay": "none",
+        "hasAnswerLabel": false
+      },
+      "noHorizontalOverflow": true
+    }
+  ]
+}

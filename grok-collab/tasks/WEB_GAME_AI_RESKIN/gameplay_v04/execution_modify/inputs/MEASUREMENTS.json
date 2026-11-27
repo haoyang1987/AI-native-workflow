@@ -1,0 +1,325 @@
+{
+  "title": "006 v0.3 vs v0.2 角色与建筑比例对照测量",
+  "created_at_asia_shanghai": "2026-11-26T17:17:24+08:00",
+  "scope": "只读对照。未改游戏文件、未改已批数值、未出包、未录屏、未触碰 Mac 核验目录。",
+  "not_a_playable_verdict": true,
+  "measurement_method": {
+    "coordinate": "世界坐标系 Y 向上，单位米。两版均为 Three.js OrthographicCamera，正交投影下物体像素大小不随进深变化；世界竖直 1m 的屏幕投影长度之比即身高之比。",
+    "character_height": "脚底（鞋底贴地顶点，不含脚下阴影盘）到头顶（含头发，不含武器、铁球、头顶任务锥/旗标）。英雄采用 Idle 第 1 帧包络高 1.966m，并列出静息包络 2.015m。",
+    "wall_height": "地面到砖墙顶面。v0.2 含顶部压顶上沿（约 1.80m）；背面骷髅牌楼单独计量（实体顶 2.99m，角/牙未计入）。v0.3 为三皮均分的 1.65m，无压顶。",
+    "warehouse": "v0.3 0 级仓棚：柱高 2.00m，屋顶中心 y=2.10、半高 0.11，屋顶上沿 2.21m。",
+    "ball": "球体屏幕轮廓直径应按相机平面 2R 计，不等于世界 Y 投影。本对照不以铁球为比例主证据。",
+    "doorway": "两版均无门洞，破墙进入。",
+    "v03_canvas_crop": {
+      "page": "2880x1724 chrome_desktop_cdp.png",
+      "box_xyxy_exclusive": [
+        1010,
+        216,
+        1793,
+        1608
+      ],
+      "size": [
+        783,
+        1392
+      ],
+      "aspect": "9:16",
+      "note": "页面 CSS canvas 记录为 392x696，截图像素为 2x，实际内容框 783x1392（恰为 9:16）。换算到 540x960 便于与 v0.2 证据帧并排。"
+    }
+  },
+  "cameras": {
+    "v0.2": {
+      "type": "OrthographicCamera",
+      "view_width_m": 8.82,
+      "view_height_m": 15.68,
+      "offset": [
+        4.0,
+        16.4,
+        13.1
+      ],
+      "focus": [
+        0.12,
+        0.36,
+        -0.11
+      ],
+      "follow": "fixed",
+      "px_per_meter_world_up_on_540x960": 39.24636879258162,
+      "px_per_camera_unit_on_540x960": 61.224489795918366,
+      "angle_from_vertical_deg": 39.86822080924946,
+      "source": "receipt_20261125/out/src/art.js 与 v0.2 包内同样数值 let g=8.82"
+    },
+    "v0.3": {
+      "type": "OrthographicCamera",
+      "view_width_m": 10.8,
+      "view_height_m": 19.200000000000003,
+      "offset": [
+        1.7,
+        15.0,
+        12.0
+      ],
+      "focus_formula": "(hero.x, 0.55, hero.z-0.64), lerp 跟随",
+      "focus_assumed_at_spawn": [
+        0.0,
+        0.55,
+        7.11
+      ],
+      "follow": "smooth follow",
+      "px_per_meter_world_up_on_540x960": 31.423812120152263,
+      "px_per_meter_world_up_on_783x1392": 45.56452757422078,
+      "px_per_camera_unit_on_540x960": 50.0,
+      "angle_from_vertical_deg": 38.93779172269834,
+      "zoom_out_vs_v02": 1.2244897959183674,
+      "source": "app/src/art.js + config.json camera_width / camera_offset"
+    }
+  },
+  "world_meters": {
+    "hero_glb_identical": true,
+    "survivor_glb_identical": true,
+    "hero_rest_height_m": 2.014715232951409,
+    "hero_idle_frame1_height_m": 1.966,
+    "hero_physics_capsule_height_m": 1.58,
+    "hero_body_half_height": 0.49,
+    "hero_body_radius": 0.3,
+    "hero_body_center_y": 0.8,
+    "survivor_source_height_m_before_scale": 0.2976269,
+    "survivor_display_scale_factor_baked_in_glb": 4.5694794388544855,
+    "survivor_rest_height_m": 1.3600000755073998,
+    "skeleton_capsule_top_m": 1.54,
+    "v0.2": {
+      "wall_physics_height_m": 1.8,
+      "wall_courses_physics": 2,
+      "wall_course_height_m": 0.89,
+      "wall_thickness_m": 0.36,
+      "coping_top_m": 1.80214,
+      "back_facade_solid_top_m": 2.99,
+      "cabinet_height_m": 1.5,
+      "room_inner_width_m": 5.4,
+      "room_inner_depth_m": 4.3,
+      "street_paver_m": {
+        "x": 1.372,
+        "z": 0.704
+      },
+      "ball_radius_m": 0.34,
+      "effective_chain_length_m": 1.08,
+      "background_house_body_heights_m": [
+        2.8,
+        2.25,
+        2.7,
+        1.5,
+        1.4,
+        0.77,
+        0.74
+      ],
+      "background_house_max_ridge_m": 3.4299999999999997
+    },
+    "v0.3": {
+      "wall_height_m": 1.65,
+      "wall_visual_courses": 3,
+      "wall_course_height_m": 0.5499999999999999,
+      "wall_thickness_m": 0.42,
+      "room_width_m": 6.2,
+      "room_depth_m": 5.3,
+      "shed_post_height_tier0_m": 2.0,
+      "shed_roof_top_tier0_m": 2.21,
+      "shed_height_formula": "2 + tier*0.42, roof at height+0.10 with half-extent 0.11",
+      "safe_pad_radius_m": 1.65,
+      "upgrade_pad_radius_m": 0.86,
+      "street_paver_m": {
+        "x": 2.01,
+        "z": 1.326
+      },
+      "ball_radius_m": 0.34,
+      "effective_chain_length_m": 2.16,
+      "back_facade": null,
+      "background_houses": null
+    }
+  },
+  "ratios": {
+    "hero_idle_over_v02_wall": 1.0922222222222222,
+    "hero_idle_over_v03_wall": 1.1915151515151516,
+    "hero_idle_over_v02_facade": 0.6575250836120401,
+    "hero_idle_over_v03_shed_roof": 0.8895927601809954,
+    "survivor_over_v02_wall": 0.7555555975041109,
+    "survivor_over_v03_wall": 0.8242424700044847,
+    "v03_wall_vs_v02_wall": 0.9166666666666666,
+    "v03_shed_roof_vs_v02_facade": 0.7391304347826086,
+    "notes": {
+      "hero_vs_wall": "v0.2 英雄已略高于侧墙（1.09×），但低于 2.99m 牌楼（0.66×）。v0.3 英雄高于房间墙 1.19×，且没有牌楼/街屋可压过角色。",
+      "hero_vs_shed": "v0.3 0 级仓棚屋顶只比英雄高 12%（2.21/1.97），观感几乎与人同高。",
+      "survivor_vs_wall": "v0.2 难民是侧墙的 0.76；v0.3 是 0.82，再加牛仔帽与 2.0m 任务锥，头已贴近墙顶。"
+    }
+  },
+  "pixel_confirmation_v0.3_screenshot": {
+    "canvas": "v0.3_crop_783x1392",
+    "method": "脚底不含阴影、不含铁球：发顶取棕色发丝最高像素 y=653（x≈388–392）；鞋底取角色中轴附近、进入地砖色之前的最下沿 y≈745（x≈380–385）。不取 y=776 的暗像素（铁球/脚下阴影盘）。",
+    "hair_top_xy": [
+      388,
+      653
+    ],
+    "sole_xy": [
+      385,
+      745
+    ],
+    "height_px": 92,
+    "predicted_idle_height_px": 89.57986121091805,
+    "px_per_meter_world_up": 45.56452757422078
+  },
+  "code_evidence": {
+    "v0.2_character_loader": "包内函数 ch()/yh()：校验 heightMeters ∈ [0.6,3]，metersPerUnit=1，按脚底 clearance 贴地，无额外 uniform scale。pose-audit 记录 hero.heightMeters=2.0147，survivor.heightMeters=1.3600。",
+    "v0.3_characters_js": "createCharacters：GLB 以原始单位加载，root.position 贴地时减去 sole Y，不对 root/scene 做 scale。难民 position.y = -civilianFloor。注释写明 retaining the original units。",
+    "v0.3_wall": "layout.js walls[].height = C.wall_height = 1.65；art.js masonry courses=3，每皮 t.height/3。",
+    "v0.3_shed": "art.js warehouse h=2+tier*0.42；sim.js 初值 posts 高 2、屋顶 y=2.1 半高 0.11。",
+    "v0.2_wall": "sim.js wall() 两行，砖高 0.89，中心 y=0.45+row*0.90，顶约 1.80m。art.js 仅在 row===1 加压顶。",
+    "v0.2_facade_and_houses": "art.js architecture()：牌楼块顶 y=2.87、h=0.24 → 2.99m；街屋墙身最高 2.8m。v0.3 street() 无这些网格。"
+  },
+  "approved_snapshot_keys_vs_layout": {
+    "in_approved_snapshot_do_not_change_without_haoyang": [
+      "effective_chain_length_m=2.16",
+      "ball_radii_m",
+      "ball_mass_kg_per_level",
+      "warehouse_upgrade_brick_costs",
+      "brick_capacities",
+      "unique_wall_units",
+      "pickup_radius_m",
+      "rescue_trigger_radius_m",
+      "follower_distance_m",
+      "base_old_values",
+      "visible_brick_layers_max"
+    ],
+    "in_config_json_but_not_in_approved_snapshot": [
+      "wall_height",
+      "wall_thickness",
+      "room_half_width",
+      "room_half_depth",
+      "camera_width",
+      "camera_offset",
+      "camera_max_level_retreat",
+      "shed_center",
+      "safe_radius",
+      "pad_radius",
+      "hero_spawn"
+    ],
+    "visual_only_in_art_js": [
+      "masonry course count and coping",
+      "back facade / skull sign",
+      "background houses",
+      "warehouse decorative roof scale if physics kept"
+    ]
+  },
+  "files": {
+    "sources": {
+      "v03_screenshot": {
+        "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v03/mac_trial/chrome_desktop_cdp.png",
+        "sha256": "02466876569a6bf0410b582bd6f35f80b8c8ed02ee516a47e3dcdf521464532a",
+        "bytes": 1006298
+      },
+      "v03_screenshot_meta": {
+        "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v03/mac_trial/chrome_desktop_cdp_meta.json",
+        "sha256": "71fd06b8eb218362b746ed7778be7ebf3b5d8b1913cd0c2ec58a4afc0b24cd8d",
+        "bytes": 594
+      },
+      "v03_app_zip": {
+        "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v03/mac_trial/WEB_GAME_AI_RESKIN_006_v0.3_app.zip",
+        "sha256": "d848109d5b2b28067ea2520df80f72c63ac13071991c24f7e93381405f38b899",
+        "bytes": 1519959
+      },
+      "v03_config_json": {
+        "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v03/proportion_compare/app_v03_readonly/app/config.json",
+        "sha256": "82b5c6442a70a293a0fcddb06b057b99671802dfb9bf43f2ea4fd404e9c5d4ed",
+        "bytes": 4254
+      },
+      "v03_hero_glb": {
+        "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v03/proportion_compare/app_v03_readonly/app/assets/k2/hero.glb",
+        "sha256": "3fc28f69a80a08b964f2bd13fa3e19b20d09c3de279bcf3330ef21429472ffea",
+        "bytes": 394848
+      },
+      "v03_survivor_glb": {
+        "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v03/proportion_compare/app_v03_readonly/app/assets/k2/survivor.glb",
+        "sha256": "9047bb1168057192db910a75af50ee9815e38d1102e607098a8ff559dddbbe85",
+        "bytes": 315948
+      },
+      "approved_snapshot": {
+        "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v03/execution_verify_mac/inputs/CONFIG_APPROVED_SNAPSHOT.json",
+        "sha256": "90f61c67fe504c87a9a97a12175599a48a90c1f75df4ec43c38de57ec270862e",
+        "bytes": 2476
+      },
+      "v02_hero_glb": {
+        "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/receipts/006_v0.2_K2_SKIN_20261125/playable/assets/k2/hero.glb",
+        "sha256": "3fc28f69a80a08b964f2bd13fa3e19b20d09c3de279bcf3330ef21429472ffea",
+        "bytes": 394848
+      },
+      "v02_survivor_glb": {
+        "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/receipts/006_v0.2_K2_SKIN_20261125/playable/assets/k2/survivor.glb",
+        "sha256": "9047bb1168057192db910a75af50ee9815e38d1102e607098a8ff559dddbbe85",
+        "bytes": 315948
+      },
+      "v02_live_start": {
+        "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/receipts/006_v0.2_K2_SKIN_20261125/evidence/browser/live-start.png",
+        "sha256": "770811213247feb7578074c1a001fcb31323671f3abf2c0534456de07146c493",
+        "bytes": 372557
+      },
+      "v02_k2_same_tick": {
+        "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/receipts/006_v0.2_K2_SKIN_20261125/evidence/browser/k2-same-tick.png",
+        "sha256": "6f6d598e3c22f8597f5399fef2d700f154cfe0498761a0012fc1b9556eb2087b",
+        "bytes": 241279
+      },
+      "v02_live_wall": {
+        "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/receipts/006_v0.2_K2_SKIN_20261125/evidence/browser/live-wall.png",
+        "sha256": "3f781005facd8f705b427d6831863d115994847d0920eda0c08e3ea974740346",
+        "bytes": 378510
+      },
+      "conversion_json": {
+        "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/receipts/006_v0.2_K2_SKIN_20261125/evidence/conversion/conversion.json",
+        "sha256": "af8aac17dcf2281c2b613e37d0d447db2a95637f4a0bb8a3a82c182178a5c80a",
+        "bytes": 31228
+      },
+      "pose_audit": {
+        "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/receipts/006_v0.2_K2_SKIN_20261125/evidence/alignment/pose-audit.json",
+        "sha256": "febc946e6be3e353842b1008bea6e227b2616f9519854f5b8f408490d2b6742f",
+        "bytes": 12347
+      },
+      "start_same_tick": {
+        "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/receipts/006_v0.2_K2_SKIN_20261125/evidence/browser/start-same-tick.json",
+        "sha256": "b7e8b07ac141c01f9cc9f77b0172e707a1a57167aa8873af4872893ea6853b25",
+        "bytes": 1057
+      }
+    },
+    "outputs": {
+      "v03_canvas_crop_783x1392": {
+        "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v03/proportion_compare/annotated/v03_canvas_crop_783x1392.png",
+        "sha256": "bacdfb2279584537bfbb72900415d5250bcb2b7b4695b26322900fbb761eeeb0",
+        "bytes": 226089
+      },
+      "v03_canvas_540x960": {
+        "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v03/proportion_compare/annotated/v03_canvas_540x960.png",
+        "sha256": "2bf85f67393a490228e99a2cd1fd0d4f2eab4c1b0489b4b3f1f22e894e600028",
+        "bytes": 155680
+      },
+      "compare_start_side_by_side": {
+        "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v03/proportion_compare/annotated/compare_start_side_by_side.png",
+        "sha256": "fde2db9de1878c8340f149a5e95df780859548562aa69f08562b3cc40912e87d",
+        "bytes": 455106
+      },
+      "compare_inside_and_camp": {
+        "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v03/proportion_compare/annotated/compare_inside_and_camp.png",
+        "sha256": "49033147f60c1507616e185227f9d62a1c519c6a25e72999ffb6484d38d479df",
+        "bytes": 463749
+      },
+      "compare_height_bars": {
+        "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v03/proportion_compare/annotated/compare_height_bars.png",
+        "sha256": "4d79839ff3c0565ada123f962a3b3042e6c74ce504c39317f79b81fb91018a0f",
+        "bytes": 140313
+      },
+      "compare_wall_closeup": {
+        "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v03/proportion_compare/annotated/compare_wall_closeup.png",
+        "sha256": "1ddbcbf5e8160f374007e22582ee1932029aaa45f0e23f545197536100a3cb47",
+        "bytes": 298385
+      },
+      "REPORT_md": {
+        "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v03/proportion_compare/REPORT.md",
+        "sha256": "8e1661b7934c1ee307b9502d5071e4a371c1c43b2f7ba920450faa24e6b82877",
+        "bytes": 12325
+      }
+    },
+    "outputs_note": "_debug_v03_projection.png 为投影核对草图，非正式交付图。"
+  }
+}

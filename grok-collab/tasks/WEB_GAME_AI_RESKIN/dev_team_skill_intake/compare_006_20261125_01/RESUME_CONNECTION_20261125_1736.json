@@ -1,0 +1,34 @@
+{
+  "time_asia_shanghai": "2026-11-25T17:38:22+08:00",
+  "stage": "COMPARE_006_DISPATCH",
+  "state": "受阻",
+  "resume_from": "既定原生CopyFromBox传包步骤，无重做方案/换机",
+  "machineId": "d812de87-cbd5-4df2-999c-d02ba6616ca1",
+  "native_shell_probe": {
+    "time": "2026-11-25T17:36:00+08:00",
+    "success": true,
+    "workdir_exists": false,
+    "dispatch_archive_exists": false,
+    "free_memory_kib": 18900048,
+    "strategy_pids_13076_52508": "均未返回存活进程"
+  },
+  "native_transfer_probe": {
+    "tool": "CopyFromBox",
+    "source": "/workspace/tasks/WEB_GAME_AI_RESKIN/dev_team_skill_intake/compare_006_20261125_01/compare_dispatch.zip",
+    "destination": "C:\\Users\\Administrator\\Downloads\\006_skill_compare_dispatch_20261125_01.zip",
+    "success": false,
+    "error": "Your computer \"BJQJPC-0853\" is temporarily unreachable. Retry the request in a moment."
+  },
+  "model_session_started": false,
+  "header_ok": null,
+  "session": null,
+  "deadline": null,
+  "no_fallback_transfer": true,
+  "v03_included": false,
+  "v02_readonly_handoff_noted": {
+    "package_sha256": "a1c7053e6bdecf357d3993d32a624b68f86f657bb83eec4b2a1d89bf7ff01db5",
+    "scope": "已收到Jarvis只读交接；未获取/改动该包，未改历史旗或混入当前派工包",
+    "status": "Codex EXIT PASS，历史runner旗FAIL abnormal_exit；不称全阶段PASS",
+    "frozen_chain": "4节×0.27m，不改"
+  }
+}

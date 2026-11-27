@@ -1,0 +1,375 @@
+{
+  "result": "PASS",
+  "session": "01a1da1a-f7bd-7081-b0d2-000e94df9231",
+  "stage": "COMIC_SCENE_STYLE",
+  "hop": 1,
+  "scope": "本地漫画场景页整页关联预览；未部署，待浩洋审看",
+  "buildSha": "2f1360ab52472f555e5871f7df6da207faa14ca05100dd785f72004aa271326c",
+  "evidence": [
+    {
+      "check": "本轮临时浏览器配置和缓存清理",
+      "path": "out/cleanup_verification.json",
+      "sha256": "bf1c3f26f685a548c3549f974d7b5c50fbd2da624d0763b9194c959822f4ff85"
+    },
+    {
+      "check": "实际最终断言明细",
+      "path": "out/final_checks.json",
+      "sha256": "dbd46009deb40f4664dfa185b3390a3e54a5c95c1d724a40222cfd6158279827"
+    },
+    {
+      "check": "完整站点与冻结字节一致性",
+      "path": "out/freeze_verification.json",
+      "sha256": "969962cad1f40cd9c4521bf6a67c54ff3948ba6dc5e0bc28806256dfa72002fc"
+    },
+    {
+      "check": "仅四个前端文件的局部补丁",
+      "path": "out/FRONTEND_COMIC_SCENE_STYLE.patch",
+      "sha256": "1d49b5e8b183fbdd5f90d75c7bea8c5a2470a5293fdabcb5604fad964140fc74"
+    },
+    {
+      "check": "独立前端源码及真实数据渲染审阅",
+      "path": "out/frontend_review.md",
+      "sha256": "5f278fd279432c8c75ad39740e9cf8bb11a5f164a38abc731678e5852304396e"
+    },
+    {
+      "check": "标准最终门禁与原因",
+      "path": "out/GATE_COMIC_SCENE_STYLE.log",
+      "sha256": "56fc31555e7cf4547daf082d5a4ffcf3dfe78ac1aff62c5406ea442e21be5af6"
+    },
+    {
+      "check": "底座与 BRIEF 开始前 SHA 验证",
+      "path": "out/input_verification.json",
+      "sha256": "3e60dbd1192ab60ba38184094bf14230b58a0b7124671720f163a53b81f04e22"
+    },
+    {
+      "check": "现有映射与字段审计结构化证据",
+      "path": "out/mapping_audit.json",
+      "sha256": "ec699c1beee7b19777706b82906d8ac06391491c95e48c8dc161304130ccd158"
+    },
+    {
+      "check": "精确落点缺口与字段限制说明",
+      "path": "out/mapping_audit.md",
+      "sha256": "6720d28d20736b9b87abfda2db001f89436f2f865793b5e7502119cf796bdad5"
+    },
+    {
+      "check": "最终交付目录本地 HTTP 启动实测",
+      "path": "out/output_smoke.json",
+      "sha256": "703ad795b15cef7450a86a506555e54c59e3419bd856380abd8d6746211df4cc"
+    },
+    {
+      "check": "实际应用补丁后的四文件 SHA 比较",
+      "path": "out/patch_verification.json",
+      "sha256": "94bd67d6803ee7e451b68a2b9366b96a9ce24bf9d5b4e0463ae08ba5bd4b01ea"
+    },
+    {
+      "check": "仅监听本机的本地预览器",
+      "path": "out/preview.mjs",
+      "sha256": "49d1283c706857e21c5e8a9e1324d0dd8caa29c66a74e17ac15e413b74f6d2e4"
+    },
+    {
+      "check": "14 组真实浏览器交互与回归测试",
+      "path": "out/qa_results.json",
+      "sha256": "0e4ca9abce13a7daa8d573803ebbe285b75b5022b397893f95bb8ee47d1c35a9"
+    },
+    {
+      "check": "对比度、窄屏目标和图片重试实测",
+      "path": "out/qa_supplement.json",
+      "sha256": "455fb341bc8abfc1f1b9a5d72c570adc00d6b4e9389de98bd130081882d59fe8"
+    },
+    {
+      "check": "416 个站点文件的完整 SHA 清单，含全部 390 张图",
+      "path": "out/site_manifest.sha256",
+      "sha256": "940472f321271bcea5fb8f787596c73adfdfa7b7ca980e47150499d1087d165c"
+    },
+    {
+      "check": "本地预览启动入口",
+      "path": "out/START_PREVIEW.cmd",
+      "sha256": "ef167b2401d3c826342b9ff401ea50f54460cdadb83254d1259b91d9e8e17098"
+    },
+    {
+      "check": "本阶段状态、设计应用、冻结清单、缺口与截图范围",
+      "path": "out/STATUS_COMIC_SCENE_STYLE.md",
+      "sha256": "bebdda60182c435801cd2c340a0e0f3c240e9e29a8f8a286359316c1183d65d3"
+    },
+    {
+      "check": "独立交付报告一致性审阅",
+      "path": "out/status_review.md",
+      "sha256": "fd3293bf24ab52b8fdbb73f991d893e355e11432d68d1478cbf88af40c3693d5"
+    },
+    {
+      "check": "Codex 图像复核记录，不代表用户批准",
+      "path": "out/visual_review.json",
+      "sha256": "9f8c6820e06ac2e0cf3e4545cc794d0d420f686c1469095a037a8bbed4c5734a"
+    },
+    {
+      "check": "真实浏览器截图",
+      "path": "out/shots/baseline_desktop.png",
+      "sha256": "4a3e084f7aa42f997c20d635171cebbc8e8ed6839b5ed1909c6b7f051a5f9042"
+    },
+    {
+      "check": "真实浏览器截图",
+      "path": "out/shots/baseline_mobile.png",
+      "sha256": "982dbb17346a5d27ebbb78d99b48a413cd1fc69a005649778299b7c3dc5113d3"
+    },
+    {
+      "check": "真实浏览器截图",
+      "path": "out/shots/desktop_dense_last_group.png",
+      "sha256": "19028246731a677b80830573a9732b649bd91cf51952072f445c6de907237441"
+    },
+    {
+      "check": "真实浏览器截图",
+      "path": "out/shots/desktop_long_end.png",
+      "sha256": "8165dd724e1f1a823f9e8168c20c809a4fcb3995691527aefac95b8766d32ed1"
+    },
+    {
+      "check": "真实浏览器截图",
+      "path": "out/shots/desktop_long_scroll.png",
+      "sha256": "f3426dec548698e48ae3c4d61b289a67333307ca156aeec44be52502e10ebe33"
+    },
+    {
+      "check": "真实浏览器截图",
+      "path": "out/shots/desktop_notes_collapsed.png",
+      "sha256": "0301d98b2c8877c206ed6097b9e01d01ff1ec3e41584d4ded15284df8e394584"
+    },
+    {
+      "check": "真实浏览器截图",
+      "path": "out/shots/desktop_reader.png",
+      "sha256": "27d8fad980a18a28f8d7457f64c1a0ab68cc41556e457e78d641626ce17e66d3"
+    },
+    {
+      "check": "真实浏览器截图",
+      "path": "out/shots/desktop_scene.png",
+      "sha256": "388834b8243573e864ad399e2680d814a4c513f6b69922e10a554a64a4148167"
+    },
+    {
+      "check": "真实浏览器截图",
+      "path": "out/shots/desktop_topic_scene.png",
+      "sha256": "459134e2cc120edb56df7ca3abd625545920ed10c77537603bb3d1102a046557"
+    },
+    {
+      "check": "真实浏览器截图",
+      "path": "out/shots/landscape_scene.png",
+      "sha256": "2c681326113e26f34a300b0744eae63730f70b8b82221e499ad8abd71a395b62"
+    },
+    {
+      "check": "截图状态、尺寸、路由与 SHA 清单",
+      "path": "out/shots/manifest.json",
+      "sha256": "75fe964f1ead867110cb60979de6dc713b6b670d917e8fa62b195d2d37bb5340"
+    },
+    {
+      "check": "真实浏览器截图",
+      "path": "out/shots/mobile_long_end.png",
+      "sha256": "849ff8b4c5099ba5530bdb4cfbdcf9b95b1061b5718e785cc5a49ecda7ab2575"
+    },
+    {
+      "check": "真实浏览器截图",
+      "path": "out/shots/mobile_long_scroll.png",
+      "sha256": "1145f31aa4d0b0c7a3661d4041b5c7413301dd86fb4864aadbc9c1ad72801a7f"
+    },
+    {
+      "check": "真实浏览器截图",
+      "path": "out/shots/mobile_notes_collapsed.png",
+      "sha256": "a8dcbd109a3694f54a1c9e7a759131afdf126bc6cdb4425b1f4b7ef32c4bf668"
+    },
+    {
+      "check": "真实浏览器截图",
+      "path": "out/shots/mobile_notes_expanded.png",
+      "sha256": "11403813bb1ee32cf44b1aa4b94d5b4be7be43d8cc5069f3c12bbf22a8fde4da"
+    },
+    {
+      "check": "真实浏览器截图",
+      "path": "out/shots/mobile_reader_zoom.png",
+      "sha256": "839b0f7480e2ab92b47ac1a7f468c498e842d6af3196e9b5b58b9a2a5f146b15"
+    },
+    {
+      "check": "真实浏览器截图",
+      "path": "out/shots/mobile_scene.png",
+      "sha256": "9538a126c7673a2c6edf39ac75866c0ef3a79ae7a12916863aba728a39147628"
+    },
+    {
+      "check": "真实浏览器截图",
+      "path": "out/shots/output_local_preview.png",
+      "sha256": "269189ed44b231ad276fc6ab6c089baf5b25a55c6dc9f577281889da3088b982"
+    },
+    {
+      "check": "真实浏览器截图",
+      "path": "out/shots/tablet_scene.png",
+      "sha256": "7f17fe3ed5dbb7ec1e660b048432c17a08cd425f1367f090c967a4f96fc94827"
+    },
+    {
+      "check": "三个设计 skill 的加载、检索、实际设计应用证据",
+      "path": "out/skill_evidence/canvas-design.SKILL.md",
+      "sha256": "a1f288079624402f30682753c1d43920b6664785698d21d3e7aa197450a6448b"
+    },
+    {
+      "check": "三个设计 skill 的加载、检索、实际设计应用证据",
+      "path": "out/skill_evidence/canvas_application.md",
+      "sha256": "ca3ef4e6c742d7f9c3ca6a156e9abf64e8045eb8513a9bf5094645120d8f3b91"
+    },
+    {
+      "check": "三个设计 skill 的加载、检索、实际设计应用证据",
+      "path": "out/skill_evidence/canvas_scene_direction.png",
+      "sha256": "1d80945c2dc6dd11514e53b3743e90561ed287bd3853d5ff274d618465763e4f"
+    },
+    {
+      "check": "三个设计 skill 的加载、检索、实际设计应用证据",
+      "path": "out/skill_evidence/content_truncation_expand.txt",
+      "sha256": "2341c0c41a8581fe5628ff616bf0b37c844e8f7c345e9f654c7d4c9eb1a28656"
+    },
+    {
+      "check": "三个设计 skill 的加载、检索、实际设计应用证据",
+      "path": "out/skill_evidence/design_philosophy.md",
+      "sha256": "71a7cd4ba093ae69cb7e809b6d2742fdf79ef4262d1fc1de6a46fb68c6c10241"
+    },
+    {
+      "check": "三个设计 skill 的加载、检索、实际设计应用证据",
+      "path": "out/skill_evidence/focus_not_obscured.txt",
+      "sha256": "e28a231a132344e52849555503f52ba991e0abe6a2a9411701b7febb1186a9c6"
+    },
+    {
+      "check": "三个设计 skill 的加载、检索、实际设计应用证据",
+      "path": "out/skill_evidence/keyboard_focus_modal.txt",
+      "sha256": "fb8b889668f81d94d55871a78c8d8964d17eee75c86c54f5535c8368ded4bba6"
+    },
+    {
+      "check": "三个设计 skill 的加载、检索、实际设计应用证据",
+      "path": "out/skill_evidence/loaded.json",
+      "sha256": "976bf67504bfdfefb2fdf337436ed5a4476fdbba1ff7424444a5d6082e376833"
+    },
+    {
+      "check": "三个设计 skill 的加载、检索、实际设计应用证据",
+      "path": "out/skill_evidence/redesign-existing-projects.SKILL.md",
+      "sha256": "98ad3e5b051bfb71b2795f7e8a6aa0d32b51ee095606c098a4b2822ac07926c9"
+    },
+    {
+      "check": "三个设计 skill 的加载、检索、实际设计应用证据",
+      "path": "out/skill_evidence/redesign_audit.md",
+      "sha256": "0c7a6737fae10aab2d8f16a95fe720f549065297d99e324f9471b235223cbcc6"
+    },
+    {
+      "check": "三个设计 skill 的加载、检索、实际设计应用证据",
+      "path": "out/skill_evidence/ui-ux-pro-max.SKILL.md",
+      "sha256": "1bdfb422c97d5e813768af422750882b71ff1554978da0b8a43c95de242765f7"
+    },
+    {
+      "check": "三个设计 skill 的加载、检索、实际设计应用证据",
+      "path": "out/skill_evidence/ui_ux_application.md",
+      "sha256": "bcafd50c359b6f751a31ff7407de1cbc3edf39c0dad38698aa7000a3eb98793b"
+    },
+    {
+      "check": "改动后的漫画场景前端源码",
+      "path": "out/dist/site/app.mjs",
+      "sha256": "865feb27aaea868daa9527363f6b10a3c1b226855dd6f892bd568054bb21e9b8"
+    },
+    {
+      "check": "改动后的漫画场景前端源码",
+      "path": "out/dist/site/styles.css",
+      "sha256": "1fee7545c13d75cea733363d3d3fb787a93db33fb89ab703f9d47599abe01500"
+    },
+    {
+      "check": "改动后的漫画场景前端源码",
+      "path": "out/dist/site/views/render.mjs",
+      "sha256": "89e673ad045667f45cb7706417d4882c996083720a733f4c5fc121ce05c0c81d"
+    },
+    {
+      "check": "改动后的漫画场景前端源码",
+      "path": "out/dist/site/views/comic-scene.mjs",
+      "sha256": "ff3f40a2a76f4106785026b18de6617bef4f67ebba341e14437556db13e8a0e2"
+    },
+    {
+      "check": "保持字节不变的冻结文件；sha256 为文件字节摘要",
+      "path": "out/dist/site/content/s4c_words.json",
+      "sha256": "4782c32523ba0df2fc65ab0e79828b9456bca149abb07921b7de45076aac3107"
+    },
+    {
+      "check": "保持字节不变的冻结文件；sha256 为文件字节摘要",
+      "path": "out/dist/site/content/s4c_topics_taxonomy.json",
+      "sha256": "42912e87c6068dafbe0f036efd87daa2dcf9e4a37d59e733f65559cd2e010b2a"
+    },
+    {
+      "check": "保持字节不变的冻结文件；sha256 为文件字节摘要",
+      "path": "out/dist/site/content/comics_s4d.json",
+      "sha256": "57f1dc072c58d64ffec8f9c7ae11d64b789311af3a26b0a81d422813b8d42f2d"
+    },
+    {
+      "check": "保持字节不变的冻结文件；sha256 为文件字节摘要",
+      "path": "out/dist/site/comics_webp/bikao/page_001.webp",
+      "sha256": "bf0ebddadf8dbb116cb639ee91b8f98e3ab53358d122d6ab14497d72f4a88a60"
+    },
+    {
+      "check": "保持字节不变的冻结文件；sha256 为文件字节摘要",
+      "path": "out/dist/site/index.html",
+      "sha256": "281d1f5c1db0e014231fbcc69187dd339d85f1fc69e3cb76a04401f67ee2a96e"
+    },
+    {
+      "check": "保持字节不变的冻结文件；sha256 为文件字节摘要",
+      "path": "out/dist/site/build.sha256",
+      "sha256": "8af14d6e008ebe1e557bf2b1041836f9edd7d5d3cdeb0f3fef3849a313084686"
+    },
+    {
+      "check": "本轮可复现检查、设计源或回归证据",
+      "path": "work/browser-harness.mjs",
+      "sha256": "53440bfaa34b38e5192e56d850dcda49bf4e8cea158323bacddcdbe9330077d0"
+    },
+    {
+      "check": "本轮可复现检查、设计源或回归证据",
+      "path": "work/qa-browser.mjs",
+      "sha256": "d08845cb84f2233e64cb3387571376b1b7674b24576369027e33568f2b7f0517"
+    },
+    {
+      "check": "本轮可复现检查、设计源或回归证据",
+      "path": "work/qa-supplement.mjs",
+      "sha256": "a5c1a14031be55b5853aa2c33cde46353c426702a744eac0f83fecb8edfba22d"
+    },
+    {
+      "check": "本轮可复现检查、设计源或回归证据",
+      "path": "work/output-smoke.mjs",
+      "sha256": "b9459e861970a9715f0d55a8e0bf8ea367290ad93df6f0af48efd5856885c8ea"
+    },
+    {
+      "check": "本轮可复现检查、设计源或回归证据",
+      "path": "work/final_gate.py",
+      "sha256": "0018e2d4856da737fa2fb039fb57623d4897a00201815ed5e461e81f02a77e1b"
+    },
+    {
+      "check": "本轮可复现检查、设计源或回归证据",
+      "path": "work/final_reports.py",
+      "sha256": "966db5769896dd08917fa5d996995f3c345c1b23c87ae1d98d79797e20b36ac2"
+    },
+    {
+      "check": "本轮可复现检查、设计源或回归证据",
+      "path": "work/make-board.mjs",
+      "sha256": "834e6c8f5a9659afc744f5e59ba9d056f40aaf9e08a60f6ec070784127c6a508"
+    },
+    {
+      "check": "本轮可复现检查、设计源或回归证据",
+      "path": "work/design-board.html",
+      "sha256": "fa544e7abaab713946298f489b51ba574996541d85cfe9d3129a7601f16671e4"
+    },
+    {
+      "check": "本轮可复现检查、设计源或回归证据",
+      "path": "work/check-patch.py",
+      "sha256": "2ec879e98814d1b979a7bdfef0cef5bc3fe14173afe6d980b02dc228d7fe3c40"
+    },
+    {
+      "check": "本轮可复现检查、设计源或回归证据",
+      "path": "work/baseline_manifest.json",
+      "sha256": "6afeb77cadf5430618a149f10d2c5c03842be5de460d3a23b6257fd3ad088042"
+    },
+    {
+      "check": "本轮可复现检查、设计源或回归证据",
+      "path": "work/regression_english_before.png",
+      "sha256": "ee79c0b8df33dab3c2c39f773799554fef2b964556e75526b1a85e2293e63ed8"
+    },
+    {
+      "check": "本轮可复现检查、设计源或回归证据",
+      "path": "work/regression_english_after.png",
+      "sha256": "ee79c0b8df33dab3c2c39f773799554fef2b964556e75526b1a85e2293e63ed8"
+    }
+  ],
+  "remaining": [
+    "未完成精准图上标词：缺少可靠词 ID 到图中坐标/边框及其基准数据。",
+    "冻结词库原有字段截断、错位及音标缺项未修订；515 gap 保持不变。",
+    "浩洋主观审看和真实移动设备/其他浏览器验证尚未进行。"
+  ]
+}

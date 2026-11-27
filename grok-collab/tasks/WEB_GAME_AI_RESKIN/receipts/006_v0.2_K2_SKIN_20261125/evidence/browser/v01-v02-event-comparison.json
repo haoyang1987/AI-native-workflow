@@ -1,0 +1,626 @@
+{
+  "baselinePageSha256": "e1e55d38baabb61ac5d05a2a9e517c5cc7af260885b6a7912a1435cd87950822",
+  "baselineBuild": "006-v0.1-16db29ae4914",
+  "k2Build": "006-v0.2-e3ee8ce1f8ec",
+  "method": "两版分别通过原有载入日志界面重播。仅替换外层 build 标记。逐项核对记录的操作、主事件完整对象、发生 tick、最终英雄/铁球/幸存者坐标。",
+  "runs": [
+    {
+      "label": "manual",
+      "seed": 606,
+      "ticks": 241,
+      "inputTransitions": 5,
+      "inputSha256": "37fcc61f7e10226c1ea19af6ad6c7620119d44ad87614513855dffa9ef8e0cee",
+      "eventSha256": "01c43118cf3d5cb609de36072cbe71ab2885e63850b9c02847b5a53cbf56d19c",
+      "majorCount": 12,
+      "maxTickDifference": 0,
+      "final": {
+        "hero": {
+          "x": -0.35,
+          "y": 0,
+          "z": -2.4105581590905785,
+          "yaw": 31.060588860116315,
+          "moving": 0.8752882499999999,
+          "swing": false
+        },
+        "ball": {
+          "x": -1.7327500581741333,
+          "y": 1.0891724824905396,
+          "z": -2.207231283187866,
+          "radius": 0.34,
+          "speed": 10.97470654325142
+        },
+        "survivor": {
+          "x": -0.0420270509260431,
+          "y": 0,
+          "z": -3.2605126376154834,
+          "rescued": true
+        }
+      },
+      "k2Events": [
+        {
+          "tick": 134,
+          "type": "wall",
+          "id": "front-0-3",
+          "x": 0.3885,
+          "y": 0.8549,
+          "z": 0.101,
+          "speed": 19.6752,
+          "minSpeed": 4,
+          "impulse": 29.0618,
+          "threshold": 1.15
+        },
+        {
+          "tick": 134,
+          "type": "wall",
+          "id": "front-1-3",
+          "x": 0.3885,
+          "y": 0.9687,
+          "z": 0.0826,
+          "speed": 19.6752,
+          "minSpeed": 4,
+          "impulse": 23.3932,
+          "threshold": 1.15
+        },
+        {
+          "tick": 136,
+          "type": "wall",
+          "id": "front-0-2",
+          "x": -0.012,
+          "y": 0.8825,
+          "z": 0.1639,
+          "speed": 10.6761,
+          "minSpeed": 4,
+          "impulse": 3.6699,
+          "threshold": 1.15
+        },
+        {
+          "tick": 138,
+          "type": "wall",
+          "id": "front-1-2",
+          "x": -0.4563,
+          "y": 1.172,
+          "z": 0.1795,
+          "speed": 11.144,
+          "minSpeed": 4,
+          "impulse": 17.6662,
+          "threshold": 1.15
+        },
+        {
+          "tick": 170,
+          "type": "wall",
+          "id": "front-0-4",
+          "x": 1.4508,
+          "y": 0.875,
+          "z": 0.1612,
+          "speed": 17.5287,
+          "minSpeed": 4,
+          "impulse": 2.0687,
+          "threshold": 1.15
+        },
+        {
+          "tick": 170,
+          "type": "wall",
+          "id": "front-1-4",
+          "x": 1.3158,
+          "y": 1.1029,
+          "z": 0.1285,
+          "speed": 17.5287,
+          "minSpeed": 4,
+          "impulse": 79.7648,
+          "threshold": 1.15
+        },
+        {
+          "tick": 170,
+          "type": "wall",
+          "id": "front-1-5",
+          "x": 1.4508,
+          "y": 1.1029,
+          "z": 0.1076,
+          "speed": 17.5287,
+          "minSpeed": 4,
+          "impulse": 15.8105,
+          "threshold": 1.15
+        },
+        {
+          "tick": 178,
+          "type": "wall",
+          "id": "front-0-1",
+          "x": -0.9146,
+          "y": 0.8864,
+          "z": 0.1755,
+          "speed": 19.8007,
+          "minSpeed": 4,
+          "impulse": 37.7735,
+          "threshold": 1.15
+        },
+        {
+          "tick": 184,
+          "type": "furniture",
+          "id": "cabinet",
+          "x": -0.8274,
+          "y": 1.4309,
+          "z": -1.4832,
+          "speed": 14.8339,
+          "minSpeed": 4,
+          "impulse": 37.269,
+          "threshold": 1.4
+        },
+        {
+          "tick": 203,
+          "type": "wall",
+          "id": "front-1-1",
+          "x": -1.3574,
+          "y": 0.9499,
+          "z": -0.1373,
+          "speed": 8.1044,
+          "minSpeed": 4,
+          "impulse": 24.6959,
+          "threshold": 1.15
+        },
+        {
+          "tick": 232,
+          "type": "wall",
+          "id": "back-1-2",
+          "x": -0.7146,
+          "y": 1.7927,
+          "z": -4.1285,
+          "speed": 18.1695,
+          "minSpeed": 4,
+          "impulse": 3.1579,
+          "threshold": 1.15
+        },
+        {
+          "tick": 238,
+          "type": "rescue",
+          "id": "survivor",
+          "x": 0,
+          "y": 0,
+          "z": -3.38
+        }
+      ],
+      "v01Events": [
+        {
+          "tick": 134,
+          "type": "wall",
+          "id": "front-0-3",
+          "x": 0.3885,
+          "y": 0.8549,
+          "z": 0.101,
+          "speed": 19.6752,
+          "minSpeed": 4,
+          "impulse": 29.0618,
+          "threshold": 1.15
+        },
+        {
+          "tick": 134,
+          "type": "wall",
+          "id": "front-1-3",
+          "x": 0.3885,
+          "y": 0.9687,
+          "z": 0.0826,
+          "speed": 19.6752,
+          "minSpeed": 4,
+          "impulse": 23.3932,
+          "threshold": 1.15
+        },
+        {
+          "tick": 136,
+          "type": "wall",
+          "id": "front-0-2",
+          "x": -0.012,
+          "y": 0.8825,
+          "z": 0.1639,
+          "speed": 10.6761,
+          "minSpeed": 4,
+          "impulse": 3.6699,
+          "threshold": 1.15
+        },
+        {
+          "tick": 138,
+          "type": "wall",
+          "id": "front-1-2",
+          "x": -0.4563,
+          "y": 1.172,
+          "z": 0.1795,
+          "speed": 11.144,
+          "minSpeed": 4,
+          "impulse": 17.6662,
+          "threshold": 1.15
+        },
+        {
+          "tick": 170,
+          "type": "wall",
+          "id": "front-0-4",
+          "x": 1.4508,
+          "y": 0.875,
+          "z": 0.1612,
+          "speed": 17.5287,
+          "minSpeed": 4,
+          "impulse": 2.0687,
+          "threshold": 1.15
+        },
+        {
+          "tick": 170,
+          "type": "wall",
+          "id": "front-1-4",
+          "x": 1.3158,
+          "y": 1.1029,
+          "z": 0.1285,
+          "speed": 17.5287,
+          "minSpeed": 4,
+          "impulse": 79.7648,
+          "threshold": 1.15
+        },
+        {
+          "tick": 170,
+          "type": "wall",
+          "id": "front-1-5",
+          "x": 1.4508,
+          "y": 1.1029,
+          "z": 0.1076,
+          "speed": 17.5287,
+          "minSpeed": 4,
+          "impulse": 15.8105,
+          "threshold": 1.15
+        },
+        {
+          "tick": 178,
+          "type": "wall",
+          "id": "front-0-1",
+          "x": -0.9146,
+          "y": 0.8864,
+          "z": 0.1755,
+          "speed": 19.8007,
+          "minSpeed": 4,
+          "impulse": 37.7735,
+          "threshold": 1.15
+        },
+        {
+          "tick": 184,
+          "type": "furniture",
+          "id": "cabinet",
+          "x": -0.8274,
+          "y": 1.4309,
+          "z": -1.4832,
+          "speed": 14.8339,
+          "minSpeed": 4,
+          "impulse": 37.269,
+          "threshold": 1.4
+        },
+        {
+          "tick": 203,
+          "type": "wall",
+          "id": "front-1-1",
+          "x": -1.3574,
+          "y": 0.9499,
+          "z": -0.1373,
+          "speed": 8.1044,
+          "minSpeed": 4,
+          "impulse": 24.6959,
+          "threshold": 1.15
+        },
+        {
+          "tick": 232,
+          "type": "wall",
+          "id": "back-1-2",
+          "x": -0.7146,
+          "y": 1.7927,
+          "z": -4.1285,
+          "speed": 18.1695,
+          "minSpeed": 4,
+          "impulse": 3.1579,
+          "threshold": 1.15
+        },
+        {
+          "tick": 238,
+          "type": "rescue",
+          "id": "survivor",
+          "x": 0,
+          "y": 0,
+          "z": -3.38
+        }
+      ]
+    },
+    {
+      "label": "auto",
+      "seed": 606,
+      "ticks": 483,
+      "inputTransitions": 224,
+      "inputSha256": "952b9634ce83734ce3d3126e47ae6aef11a0b78489a5b4165b09fdab2d6aaea3",
+      "eventSha256": "1f3443c7c54271bdcfacca077eef8ae4f824cb210a1713c2cde298df0c28e42c",
+      "majorCount": 11,
+      "maxTickDifference": 0,
+      "final": {
+        "hero": {
+          "x": -0.07281469811957775,
+          "y": 0,
+          "z": -2.3986682671788,
+          "yaw": 40.76797970927828,
+          "moving": 4.8358015958116256e-14,
+          "swing": false
+        },
+        "ball": {
+          "x": 0.25223490595817566,
+          "y": 0.504377007484436,
+          "z": -2.8680102825164795,
+          "radius": 0.34,
+          "speed": 2.233040216915443
+        },
+        "survivor": {
+          "x": -0.012950768290057733,
+          "y": 0,
+          "z": -3.2054600637596136,
+          "rescued": true
+        }
+      },
+      "k2Events": [
+        {
+          "tick": 214,
+          "type": "wall",
+          "id": "front-1-2",
+          "x": -0.4581,
+          "y": 0.9055,
+          "z": 0.1379,
+          "speed": 21.3316,
+          "minSpeed": 4,
+          "impulse": 10.4641,
+          "threshold": 1.15
+        },
+        {
+          "tick": 214,
+          "type": "wall",
+          "id": "front-1-3",
+          "x": -0.4435,
+          "y": 0.9055,
+          "z": 0.1377,
+          "speed": 21.3316,
+          "minSpeed": 4,
+          "impulse": 8.3704,
+          "threshold": 1.15
+        },
+        {
+          "tick": 215,
+          "type": "wall",
+          "id": "front-0-1",
+          "x": -0.9062,
+          "y": 0.8857,
+          "z": 0.1796,
+          "speed": 17.9873,
+          "minSpeed": 4,
+          "impulse": 24.0041,
+          "threshold": 1.15
+        },
+        {
+          "tick": 246,
+          "type": "wall",
+          "id": "front-0-4",
+          "x": 1.4673,
+          "y": 0.8804,
+          "z": 0.1721,
+          "speed": 13.3633,
+          "minSpeed": 4,
+          "impulse": 37.0168,
+          "threshold": 1.15
+        },
+        {
+          "tick": 246,
+          "type": "wall",
+          "id": "front-1-5",
+          "x": 1.4673,
+          "y": 0.9056,
+          "z": 0.1726,
+          "speed": 13.3633,
+          "minSpeed": 4,
+          "impulse": 7.9407,
+          "threshold": 1.15
+        },
+        {
+          "tick": 251,
+          "type": "wall",
+          "id": "front-0-3",
+          "x": 0.8938,
+          "y": 0.7918,
+          "z": 0.1789,
+          "speed": 6.5623,
+          "minSpeed": 4,
+          "impulse": 7.5464,
+          "threshold": 1.15
+        },
+        {
+          "tick": 259,
+          "type": "wall",
+          "id": "front-0-2",
+          "x": -0.0071,
+          "y": 0.6661,
+          "z": 0.1715,
+          "speed": 9.8719,
+          "minSpeed": 4,
+          "impulse": 22.4338,
+          "threshold": 1.15
+        },
+        {
+          "tick": 269,
+          "type": "wall",
+          "id": "front-1-1",
+          "x": -1.3667,
+          "y": 0.9889,
+          "z": 0.1768,
+          "speed": 8.3038,
+          "minSpeed": 4,
+          "impulse": 29.1631,
+          "threshold": 1.15
+        },
+        {
+          "tick": 294,
+          "type": "wall",
+          "id": "front-1-4",
+          "x": 0.4623,
+          "y": 1.4916,
+          "z": 0.1338,
+          "speed": 13.2378,
+          "minSpeed": 4,
+          "impulse": 88.0146,
+          "threshold": 1.15
+        },
+        {
+          "tick": 352,
+          "type": "furniture",
+          "id": "cabinet",
+          "x": 0.8012,
+          "y": 1.0542,
+          "z": -1.6612,
+          "speed": 13.3333,
+          "minSpeed": 4,
+          "impulse": 35.9005,
+          "threshold": 1.4
+        },
+        {
+          "tick": 383,
+          "type": "rescue",
+          "id": "survivor",
+          "x": 0,
+          "y": 0,
+          "z": -3.38
+        }
+      ],
+      "v01Events": [
+        {
+          "tick": 214,
+          "type": "wall",
+          "id": "front-1-2",
+          "x": -0.4581,
+          "y": 0.9055,
+          "z": 0.1379,
+          "speed": 21.3316,
+          "minSpeed": 4,
+          "impulse": 10.4641,
+          "threshold": 1.15
+        },
+        {
+          "tick": 214,
+          "type": "wall",
+          "id": "front-1-3",
+          "x": -0.4435,
+          "y": 0.9055,
+          "z": 0.1377,
+          "speed": 21.3316,
+          "minSpeed": 4,
+          "impulse": 8.3704,
+          "threshold": 1.15
+        },
+        {
+          "tick": 215,
+          "type": "wall",
+          "id": "front-0-1",
+          "x": -0.9062,
+          "y": 0.8857,
+          "z": 0.1796,
+          "speed": 17.9873,
+          "minSpeed": 4,
+          "impulse": 24.0041,
+          "threshold": 1.15
+        },
+        {
+          "tick": 246,
+          "type": "wall",
+          "id": "front-0-4",
+          "x": 1.4673,
+          "y": 0.8804,
+          "z": 0.1721,
+          "speed": 13.3633,
+          "minSpeed": 4,
+          "impulse": 37.0168,
+          "threshold": 1.15
+        },
+        {
+          "tick": 246,
+          "type": "wall",
+          "id": "front-1-5",
+          "x": 1.4673,
+          "y": 0.9056,
+          "z": 0.1726,
+          "speed": 13.3633,
+          "minSpeed": 4,
+          "impulse": 7.9407,
+          "threshold": 1.15
+        },
+        {
+          "tick": 251,
+          "type": "wall",
+          "id": "front-0-3",
+          "x": 0.8938,
+          "y": 0.7918,
+          "z": 0.1789,
+          "speed": 6.5623,
+          "minSpeed": 4,
+          "impulse": 7.5464,
+          "threshold": 1.15
+        },
+        {
+          "tick": 259,
+          "type": "wall",
+          "id": "front-0-2",
+          "x": -0.0071,
+          "y": 0.6661,
+          "z": 0.1715,
+          "speed": 9.8719,
+          "minSpeed": 4,
+          "impulse": 22.4338,
+          "threshold": 1.15
+        },
+        {
+          "tick": 269,
+          "type": "wall",
+          "id": "front-1-1",
+          "x": -1.3667,
+          "y": 0.9889,
+          "z": 0.1768,
+          "speed": 8.3038,
+          "minSpeed": 4,
+          "impulse": 29.1631,
+          "threshold": 1.15
+        },
+        {
+          "tick": 294,
+          "type": "wall",
+          "id": "front-1-4",
+          "x": 0.4623,
+          "y": 1.4916,
+          "z": 0.1338,
+          "speed": 13.2378,
+          "minSpeed": 4,
+          "impulse": 88.0146,
+          "threshold": 1.15
+        },
+        {
+          "tick": 352,
+          "type": "furniture",
+          "id": "cabinet",
+          "x": 0.8012,
+          "y": 1.0542,
+          "z": -1.6612,
+          "speed": 13.3333,
+          "minSpeed": 4,
+          "impulse": 35.9005,
+          "threshold": 1.4
+        },
+        {
+          "tick": 383,
+          "type": "rescue",
+          "id": "survivor",
+          "x": 0,
+          "y": 0,
+          "z": -3.38
+        }
+      ]
+    }
+  ],
+  "originalRender": {
+    "tick": 483,
+    "pixels": 518400,
+    "differentPixels": 0,
+    "differenceOver16": 0,
+    "maxChannelDifference": 0,
+    "channelMAE": 0
+  }
+}

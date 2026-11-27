@@ -1,0 +1,1502 @@
+{
+  "project": "K2_007A01",
+  "stage": "L3",
+  "time_range_s": [
+    0,
+    26
+  ],
+  "reference_resolution": [
+    720,
+    900
+  ],
+  "reference_fps": 30,
+  "reference_sha256": "2bcd92ac3923ec8585099c152d9ae6d2967934519b8fdefaa20bcc72b65fa79f",
+  "measurement_method": {
+    "frames": "原片第0、30、60至780帧，每秒一帧；事件补查仅限0–26秒",
+    "squad": "逐秒画面人工数角色头部、躯干和脚底圆环；14秒和22秒结合前后帧区分过渡光效",
+    "horde_gap": "画面中最近可见尸潮轮廓与最近小队身体轮廓之间的二维净空，忽略子弹、血条、受击火焰和地面圆环；归一化单兵可见高度55像素。侧翼接近时计侧向净空，而非只量垂直距离。此量不是两者脚点之间的地面投影距离。",
+    "road": "比较整数秒与其后7/30秒画面中可唯一配对的灰白虚线连通域质心；记录水平变化以显示侧向镜头影响；y向下为正；误差约40像素/秒，不推导唯一米/秒",
+    "coverage": "人工核对后方密集主体是否覆盖两侧路缘、是否触及顶边；不从画面估计完整尸潮总数"
+  },
+  "facts": [
+    "小队逐秒可见数量为1→2→4→7，不是通过+2门获得中间增员",
+    "道路标线出现向上和向下的分段位移，不能把0–26秒全部记成后撤",
+    "0–26秒未见尸潮后沿；后方主体一直延伸到顶边",
+    "0–26秒是一条连续跟随画面，16秒没有剪切可见证据"
+  ],
+  "assumptions": [
+    "以55像素作为单兵投影身高代表值，实际约50–65像素",
+    "用标线纵向位移推断相对地面运动依赖相机大体跟随小队；推拉、俯仰与路面透视会影响速度"
+  ],
+  "uncertain": [
+    "原片没有提供真实角色身高、路宽、相机标定，无法唯一反解世界米/秒或焦距",
+    "遮挡导致不能可靠逐个统计尸潮总人数；200–380仍不能当作实测",
+    "+2门未见拾取；其移出画面不等于发生触发",
+    "门和武器片首已经存在，真正生成时间早于或等于0秒，无法再细化"
+  ],
+  "events": [
+    {
+      "id": "gate_add_1",
+      "kind": "加人门",
+      "label": "+1",
+      "first_visible_s": 0,
+      "first_visible_note": "片首已存在，真正生成时刻不确定",
+      "pickup_interval_s": [
+        0.5,
+        0.75
+      ],
+      "visible_outcome": "0.75秒出现加人光效；1秒可见两人",
+      "squad_before": 1,
+      "squad_after": 2
+    },
+    {
+      "id": "weapon_1",
+      "kind": "武器锚点",
+      "label": "首个右侧枪械",
+      "first_visible_s": 0,
+      "first_visible_note": "片首已存在",
+      "pickup_interval_s": [
+        3.25,
+        3.5
+      ],
+      "visible_outcome": "3.25秒枪械与小队重合，3.50秒图标消失并出现拾取光效；人数仍为两人"
+    },
+    {
+      "id": "gate_add_2",
+      "kind": "加人门",
+      "label": "+2",
+      "first_visible_s": 0,
+      "last_visible_integer_s": 11,
+      "pickup_s": "不确定",
+      "pickup_observed": false,
+      "visible_outcome": "小队从右侧绕过；12秒门不再可见，未观察到人数增加；不能把消失当作拾取"
+    },
+    {
+      "id": "gate_multiply_2",
+      "kind": "倍增门",
+      "label": "×2",
+      "first_visible_s": 0,
+      "pickup_interval_s": [
+        13.5,
+        13.75
+      ],
+      "visible_outcome": "13.50秒门接近小队；13.75秒门消失且出现加人过渡；14秒四人可见",
+      "squad_before": 2,
+      "squad_after": 4
+    },
+    {
+      "id": "gate_add_3",
+      "kind": "加人门",
+      "label": "+3",
+      "first_visible_s": 0,
+      "pickup_interval_s": [
+        21.5,
+        21.75
+      ],
+      "visible_outcome": "21.50秒与小队重叠；21.75秒加人光效；22秒七人可见",
+      "squad_before": 4,
+      "squad_after": 7
+    },
+    {
+      "id": "weapon_far_left",
+      "kind": "武器锚点",
+      "label": "远处左侧重型枪械",
+      "first_visible_s": 0,
+      "pickup_s": "不确定",
+      "pickup_observed": false,
+      "visible_outcome": "0–26秒持续可辨或短暂被尸潮遮挡，26秒仍在小队前方，未观察到拾取"
+    },
+    {
+      "id": "weapon_far_right",
+      "kind": "武器锚点",
+      "label": "远处右侧步枪",
+      "first_visible_s": 0,
+      "pickup_s": "不确定",
+      "pickup_observed": false,
+      "visible_outcome": "0–26秒持续可辨或短暂被尸潮遮挡，26秒仍在小队前方，未观察到拾取"
+    }
+  ],
+  "frames": [
+    {
+      "time_s": 0,
+      "frame_index": 0,
+      "frame_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_layout_l3\\qa\\ref_frames\\ref_01.png",
+      "squad_count": 1,
+      "squad_count_certainty": "可见角色及脚底圆环人工核对",
+      "squad_vertical_position": 0.637,
+      "squad_vertical_position_definition": "可见队员身体中心的近似平均值，0为顶、1为底；不计血条、枪口光效和地面光圈",
+      "squad_feet_vertical_position": 0.657,
+      "squad_position_error_px": 12,
+      "squad_visible_height_px_range": [
+        50,
+        65
+      ],
+      "gates_visible": [
+        "+1",
+        "+2",
+        "×2",
+        "+3"
+      ],
+      "weapons_visible": [
+        "首个右侧枪械",
+        "远处左侧重型枪械",
+        "远处右侧步枪"
+      ],
+      "event_ids_near_this_second": [
+        "gate_add_1"
+      ],
+      "road_marking_motion": {
+        "direction": "向上",
+        "dy_px": -35.4,
+        "dt_s": 0.23333333333333334,
+        "approx_vertical_speed_px_s": -152,
+        "approx_speed_range_px_s": [
+          -192,
+          -112
+        ],
+        "feature_y_px": [
+          478.4,
+          443.0
+        ],
+        "feature_x_px": [
+          367.3,
+          366.4
+        ],
+        "evidence_note": "起步段同一条中央虚线",
+        "relative_squad_motion_inference": "局部后撤",
+        "certainty": "事实：标线位移；推断：假设相机大体跟随小队时的道路相对运动"
+      },
+      "horde_front_squad_gap_px_range": [
+        145,
+        180
+      ],
+      "horde_front_squad_gap_squad_heights_range": [
+        2.6,
+        3.3
+      ],
+      "horde_distance_certainty": "人工近似，非世界距离；动态受击角色的边界约有半个身高误差",
+      "horde_fills_road_width": true,
+      "horde_fills_road_width_note": "后方密集主体横跨可见道路两侧；前沿有缺口与散兵，不能理解为每一横截面都满",
+      "horde_extends_to_frame_top": true,
+      "horde_back_edge_visible": false
+    },
+    {
+      "time_s": 1,
+      "frame_index": 30,
+      "frame_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_layout_l3\\qa\\ref_frames\\ref_02.png",
+      "squad_count": 2,
+      "squad_count_certainty": "可见角色及脚底圆环人工核对",
+      "squad_vertical_position": 0.637,
+      "squad_vertical_position_definition": "可见队员身体中心的近似平均值，0为顶、1为底；不计血条、枪口光效和地面光圈",
+      "squad_feet_vertical_position": 0.667,
+      "squad_position_error_px": 12,
+      "squad_visible_height_px_range": [
+        50,
+        65
+      ],
+      "gates_visible": [
+        "+2",
+        "×2",
+        "+3"
+      ],
+      "weapons_visible": [
+        "首个右侧枪械",
+        "远处左侧重型枪械",
+        "远处右侧步枪"
+      ],
+      "event_ids_near_this_second": [
+        "gate_add_1"
+      ],
+      "road_marking_motion": {
+        "direction": "向下",
+        "dy_px": 14.1,
+        "dt_s": 0.23333333333333334,
+        "approx_vertical_speed_px_s": 60,
+        "approx_speed_range_px_s": [
+          20,
+          100
+        ],
+        "feature_y_px": [
+          402.0,
+          416.1
+        ],
+        "feature_x_px": [
+          344.3,
+          315.0
+        ],
+        "evidence_note": "小队前方中央虚线",
+        "relative_squad_motion_inference": "局部向尸潮方向推进",
+        "certainty": "事实：标线位移；推断：假设相机大体跟随小队时的道路相对运动"
+      },
+      "horde_front_squad_gap_px_range": [
+        185,
+        220
+      ],
+      "horde_front_squad_gap_squad_heights_range": [
+        3.4,
+        4.0
+      ],
+      "horde_distance_certainty": "人工近似，非世界距离；动态受击角色的边界约有半个身高误差",
+      "horde_fills_road_width": true,
+      "horde_fills_road_width_note": "后方密集主体横跨可见道路两侧；前沿有缺口与散兵，不能理解为每一横截面都满",
+      "horde_extends_to_frame_top": true,
+      "horde_back_edge_visible": false
+    },
+    {
+      "time_s": 2,
+      "frame_index": 60,
+      "frame_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_layout_l3\\qa\\ref_frames\\ref_03.png",
+      "squad_count": 2,
+      "squad_count_certainty": "可见角色及脚底圆环人工核对",
+      "squad_vertical_position": 0.637,
+      "squad_vertical_position_definition": "可见队员身体中心的近似平均值，0为顶、1为底；不计血条、枪口光效和地面光圈",
+      "squad_feet_vertical_position": 0.667,
+      "squad_position_error_px": 12,
+      "squad_visible_height_px_range": [
+        50,
+        65
+      ],
+      "gates_visible": [
+        "+2",
+        "×2",
+        "+3"
+      ],
+      "weapons_visible": [
+        "首个右侧枪械",
+        "远处左侧重型枪械",
+        "远处右侧步枪"
+      ],
+      "event_ids_near_this_second": [],
+      "road_marking_motion": {
+        "direction": "不确定",
+        "approx_vertical_speed_px_s": "不确定",
+        "relative_squad_motion_inference": "不确定",
+        "reason": "该秒附近标线被尸潮、小队或画面裁切遮挡，且侧向镜头运动明显，未能唯一匹配同一条标线；不以邻秒推定"
+      },
+      "horde_front_squad_gap_px_range": [
+        160,
+        180
+      ],
+      "horde_front_squad_gap_squad_heights_range": [
+        2.9,
+        3.3
+      ],
+      "horde_distance_certainty": "人工近似，非世界距离；动态受击角色的边界约有半个身高误差",
+      "horde_fills_road_width": true,
+      "horde_fills_road_width_note": "后方密集主体横跨可见道路两侧；前沿有缺口与散兵，不能理解为每一横截面都满",
+      "horde_extends_to_frame_top": true,
+      "horde_back_edge_visible": false
+    },
+    {
+      "time_s": 3,
+      "frame_index": 90,
+      "frame_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_layout_l3\\qa\\ref_frames\\ref_04.png",
+      "squad_count": 2,
+      "squad_count_certainty": "可见角色及脚底圆环人工核对",
+      "squad_vertical_position": 0.637,
+      "squad_vertical_position_definition": "可见队员身体中心的近似平均值，0为顶、1为底；不计血条、枪口光效和地面光圈",
+      "squad_feet_vertical_position": 0.667,
+      "squad_position_error_px": 12,
+      "squad_visible_height_px_range": [
+        50,
+        65
+      ],
+      "gates_visible": [
+        "+2",
+        "×2",
+        "+3"
+      ],
+      "weapons_visible": [
+        "首个右侧枪械",
+        "远处左侧重型枪械",
+        "远处右侧步枪"
+      ],
+      "event_ids_near_this_second": [
+        "weapon_1"
+      ],
+      "road_marking_motion": {
+        "direction": "不确定",
+        "approx_vertical_speed_px_s": "不确定",
+        "relative_squad_motion_inference": "不确定",
+        "reason": "该秒附近标线被尸潮、小队或画面裁切遮挡，且侧向镜头运动明显，未能唯一匹配同一条标线；不以邻秒推定"
+      },
+      "horde_front_squad_gap_px_range": [
+        115,
+        150
+      ],
+      "horde_front_squad_gap_squad_heights_range": [
+        2.1,
+        2.7
+      ],
+      "horde_distance_certainty": "人工近似，非世界距离；动态受击角色的边界约有半个身高误差",
+      "horde_fills_road_width": true,
+      "horde_fills_road_width_note": "后方密集主体横跨可见道路两侧；前沿有缺口与散兵，不能理解为每一横截面都满",
+      "horde_extends_to_frame_top": true,
+      "horde_back_edge_visible": false
+    },
+    {
+      "time_s": 4,
+      "frame_index": 120,
+      "frame_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_layout_l3\\qa\\ref_frames\\ref_05.png",
+      "squad_count": 2,
+      "squad_count_certainty": "可见角色及脚底圆环人工核对",
+      "squad_vertical_position": 0.637,
+      "squad_vertical_position_definition": "可见队员身体中心的近似平均值，0为顶、1为底；不计血条、枪口光效和地面光圈",
+      "squad_feet_vertical_position": 0.667,
+      "squad_position_error_px": 12,
+      "squad_visible_height_px_range": [
+        50,
+        65
+      ],
+      "gates_visible": [
+        "+2",
+        "×2",
+        "+3"
+      ],
+      "weapons_visible": [
+        "远处左侧重型枪械",
+        "远处右侧步枪"
+      ],
+      "event_ids_near_this_second": [
+        "weapon_1"
+      ],
+      "road_marking_motion": {
+        "direction": "向上",
+        "dy_px": -30.3,
+        "dt_s": 0.23333333333333334,
+        "approx_vertical_speed_px_s": -130,
+        "approx_speed_range_px_s": [
+          -170,
+          -90
+        ],
+        "feature_y_px": [
+          572.2,
+          541.9
+        ],
+        "feature_x_px": [
+          201.2,
+          265.6
+        ],
+        "evidence_note": "小队左前方同一条虚线",
+        "relative_squad_motion_inference": "局部后撤",
+        "certainty": "事实：标线位移；推断：假设相机大体跟随小队时的道路相对运动"
+      },
+      "horde_front_squad_gap_px_range": [
+        90,
+        140
+      ],
+      "horde_front_squad_gap_squad_heights_range": [
+        1.6,
+        2.5
+      ],
+      "horde_distance_certainty": "人工近似，非世界距离；动态受击角色的边界约有半个身高误差",
+      "horde_fills_road_width": true,
+      "horde_fills_road_width_note": "后方密集主体横跨可见道路两侧；前沿有缺口与散兵，不能理解为每一横截面都满",
+      "horde_extends_to_frame_top": true,
+      "horde_back_edge_visible": false
+    },
+    {
+      "time_s": 5,
+      "frame_index": 150,
+      "frame_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_layout_l3\\qa\\ref_frames\\ref_06.png",
+      "squad_count": 2,
+      "squad_count_certainty": "可见角色及脚底圆环人工核对",
+      "squad_vertical_position": 0.637,
+      "squad_vertical_position_definition": "可见队员身体中心的近似平均值，0为顶、1为底；不计血条、枪口光效和地面光圈",
+      "squad_feet_vertical_position": 0.667,
+      "squad_position_error_px": 12,
+      "squad_visible_height_px_range": [
+        50,
+        65
+      ],
+      "gates_visible": [
+        "+2",
+        "×2",
+        "+3"
+      ],
+      "weapons_visible": [
+        "远处左侧重型枪械",
+        "远处右侧步枪"
+      ],
+      "event_ids_near_this_second": [],
+      "road_marking_motion": {
+        "direction": "向下",
+        "dy_px": 28.2,
+        "dt_s": 0.23333333333333334,
+        "approx_vertical_speed_px_s": 121,
+        "approx_speed_range_px_s": [
+          81,
+          161
+        ],
+        "feature_y_px": [
+          545.2,
+          573.4
+        ],
+        "feature_x_px": [
+          491.3,
+          561.2
+        ],
+        "evidence_note": "小队右侧同一条虚线",
+        "relative_squad_motion_inference": "局部向尸潮方向推进",
+        "certainty": "事实：标线位移；推断：假设相机大体跟随小队时的道路相对运动"
+      },
+      "horde_front_squad_gap_px_range": [
+        80,
+        125
+      ],
+      "horde_front_squad_gap_squad_heights_range": [
+        1.5,
+        2.3
+      ],
+      "horde_distance_certainty": "人工近似，非世界距离；动态受击角色的边界约有半个身高误差",
+      "horde_fills_road_width": true,
+      "horde_fills_road_width_note": "后方密集主体横跨可见道路两侧；前沿有缺口与散兵，不能理解为每一横截面都满",
+      "horde_extends_to_frame_top": true,
+      "horde_back_edge_visible": false
+    },
+    {
+      "time_s": 6,
+      "frame_index": 180,
+      "frame_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_layout_l3\\qa\\ref_frames\\ref_07.png",
+      "squad_count": 2,
+      "squad_count_certainty": "可见角色及脚底圆环人工核对",
+      "squad_vertical_position": 0.637,
+      "squad_vertical_position_definition": "可见队员身体中心的近似平均值，0为顶、1为底；不计血条、枪口光效和地面光圈",
+      "squad_feet_vertical_position": 0.667,
+      "squad_position_error_px": 12,
+      "squad_visible_height_px_range": [
+        50,
+        65
+      ],
+      "gates_visible": [
+        "+2",
+        "×2",
+        "+3"
+      ],
+      "weapons_visible": [
+        "远处左侧重型枪械",
+        "远处右侧步枪"
+      ],
+      "event_ids_near_this_second": [],
+      "road_marking_motion": {
+        "direction": "不确定",
+        "approx_vertical_speed_px_s": "不确定",
+        "relative_squad_motion_inference": "不确定",
+        "reason": "该秒附近标线被尸潮、小队或画面裁切遮挡，且侧向镜头运动明显，未能唯一匹配同一条标线；不以邻秒推定"
+      },
+      "horde_front_squad_gap_px_range": [
+        135,
+        160
+      ],
+      "horde_front_squad_gap_squad_heights_range": [
+        2.5,
+        2.9
+      ],
+      "horde_distance_certainty": "人工近似，非世界距离；动态受击角色的边界约有半个身高误差",
+      "horde_fills_road_width": true,
+      "horde_fills_road_width_note": "后方密集主体横跨可见道路两侧；前沿有缺口与散兵，不能理解为每一横截面都满",
+      "horde_extends_to_frame_top": true,
+      "horde_back_edge_visible": false
+    },
+    {
+      "time_s": 7,
+      "frame_index": 210,
+      "frame_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_layout_l3\\qa\\ref_frames\\ref_08.png",
+      "squad_count": 2,
+      "squad_count_certainty": "可见角色及脚底圆环人工核对",
+      "squad_vertical_position": 0.637,
+      "squad_vertical_position_definition": "可见队员身体中心的近似平均值，0为顶、1为底；不计血条、枪口光效和地面光圈",
+      "squad_feet_vertical_position": 0.667,
+      "squad_position_error_px": 12,
+      "squad_visible_height_px_range": [
+        50,
+        65
+      ],
+      "gates_visible": [
+        "+2",
+        "×2",
+        "+3"
+      ],
+      "weapons_visible": [
+        "远处左侧重型枪械",
+        "远处右侧步枪"
+      ],
+      "event_ids_near_this_second": [],
+      "road_marking_motion": {
+        "direction": "不确定",
+        "approx_vertical_speed_px_s": "不确定",
+        "relative_squad_motion_inference": "不确定",
+        "reason": "该秒附近标线被尸潮、小队或画面裁切遮挡，且侧向镜头运动明显，未能唯一匹配同一条标线；不以邻秒推定"
+      },
+      "horde_front_squad_gap_px_range": [
+        90,
+        135
+      ],
+      "horde_front_squad_gap_squad_heights_range": [
+        1.6,
+        2.5
+      ],
+      "horde_distance_certainty": "人工近似，非世界距离；动态受击角色的边界约有半个身高误差",
+      "horde_fills_road_width": true,
+      "horde_fills_road_width_note": "后方密集主体横跨可见道路两侧；前沿有缺口与散兵，不能理解为每一横截面都满",
+      "horde_extends_to_frame_top": true,
+      "horde_back_edge_visible": false
+    },
+    {
+      "time_s": 8,
+      "frame_index": 240,
+      "frame_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_layout_l3\\qa\\ref_frames\\ref_09.png",
+      "squad_count": 2,
+      "squad_count_certainty": "可见角色及脚底圆环人工核对",
+      "squad_vertical_position": 0.637,
+      "squad_vertical_position_definition": "可见队员身体中心的近似平均值，0为顶、1为底；不计血条、枪口光效和地面光圈",
+      "squad_feet_vertical_position": 0.667,
+      "squad_position_error_px": 12,
+      "squad_visible_height_px_range": [
+        50,
+        65
+      ],
+      "gates_visible": [
+        "+2",
+        "×2",
+        "+3"
+      ],
+      "weapons_visible": [
+        "远处左侧重型枪械",
+        "远处右侧步枪"
+      ],
+      "event_ids_near_this_second": [],
+      "road_marking_motion": {
+        "direction": "不确定",
+        "approx_vertical_speed_px_s": "不确定",
+        "relative_squad_motion_inference": "不确定",
+        "reason": "该秒附近标线被尸潮、小队或画面裁切遮挡，且侧向镜头运动明显，未能唯一匹配同一条标线；不以邻秒推定"
+      },
+      "horde_front_squad_gap_px_range": [
+        145,
+        190
+      ],
+      "horde_front_squad_gap_squad_heights_range": [
+        2.6,
+        3.5
+      ],
+      "horde_distance_certainty": "人工近似，非世界距离；动态受击角色的边界约有半个身高误差",
+      "horde_fills_road_width": true,
+      "horde_fills_road_width_note": "后方密集主体横跨可见道路两侧；前沿有缺口与散兵，不能理解为每一横截面都满",
+      "horde_extends_to_frame_top": true,
+      "horde_back_edge_visible": false
+    },
+    {
+      "time_s": 9,
+      "frame_index": 270,
+      "frame_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_layout_l3\\qa\\ref_frames\\ref_10.png",
+      "squad_count": 2,
+      "squad_count_certainty": "可见角色及脚底圆环人工核对",
+      "squad_vertical_position": 0.637,
+      "squad_vertical_position_definition": "可见队员身体中心的近似平均值，0为顶、1为底；不计血条、枪口光效和地面光圈",
+      "squad_feet_vertical_position": 0.667,
+      "squad_position_error_px": 12,
+      "squad_visible_height_px_range": [
+        50,
+        65
+      ],
+      "gates_visible": [
+        "+2",
+        "×2",
+        "+3"
+      ],
+      "weapons_visible": [
+        "远处左侧重型枪械",
+        "远处右侧步枪"
+      ],
+      "event_ids_near_this_second": [],
+      "road_marking_motion": {
+        "direction": "向下",
+        "dy_px": 15.7,
+        "dt_s": 0.23333333333333334,
+        "approx_vertical_speed_px_s": 67,
+        "approx_speed_range_px_s": [
+          27,
+          107
+        ],
+        "feature_y_px": [
+          611.2,
+          626.9
+        ],
+        "feature_x_px": [
+          488.0,
+          444.6
+        ],
+        "evidence_note": "小队右侧同一条虚线",
+        "relative_squad_motion_inference": "局部向尸潮方向推进",
+        "certainty": "事实：标线位移；推断：假设相机大体跟随小队时的道路相对运动"
+      },
+      "horde_front_squad_gap_px_range": [
+        110,
+        155
+      ],
+      "horde_front_squad_gap_squad_heights_range": [
+        2.0,
+        2.8
+      ],
+      "horde_distance_certainty": "人工近似，非世界距离；动态受击角色的边界约有半个身高误差",
+      "horde_fills_road_width": true,
+      "horde_fills_road_width_note": "后方密集主体横跨可见道路两侧；前沿有缺口与散兵，不能理解为每一横截面都满",
+      "horde_extends_to_frame_top": true,
+      "horde_back_edge_visible": false
+    },
+    {
+      "time_s": 10,
+      "frame_index": 300,
+      "frame_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_layout_l3\\qa\\ref_frames\\ref_11.png",
+      "squad_count": 2,
+      "squad_count_certainty": "可见角色及脚底圆环人工核对",
+      "squad_vertical_position": 0.637,
+      "squad_vertical_position_definition": "可见队员身体中心的近似平均值，0为顶、1为底；不计血条、枪口光效和地面光圈",
+      "squad_feet_vertical_position": 0.667,
+      "squad_position_error_px": 12,
+      "squad_visible_height_px_range": [
+        50,
+        65
+      ],
+      "gates_visible": [
+        "+2",
+        "×2",
+        "+3"
+      ],
+      "weapons_visible": [
+        "远处左侧重型枪械",
+        "远处右侧步枪"
+      ],
+      "event_ids_near_this_second": [],
+      "road_marking_motion": {
+        "direction": "向下",
+        "dy_px": 49.9,
+        "dt_s": 0.23333333333333334,
+        "approx_vertical_speed_px_s": 214,
+        "approx_speed_range_px_s": [
+          174,
+          254
+        ],
+        "feature_y_px": [
+          732.4,
+          782.3
+        ],
+        "feature_x_px": [
+          341.0,
+          306.6
+        ],
+        "evidence_note": "小队后方同一条长虚线",
+        "relative_squad_motion_inference": "局部向尸潮方向推进",
+        "certainty": "事实：标线位移；推断：假设相机大体跟随小队时的道路相对运动"
+      },
+      "horde_front_squad_gap_px_range": [
+        70,
+        95
+      ],
+      "horde_front_squad_gap_squad_heights_range": [
+        1.3,
+        1.7
+      ],
+      "horde_distance_certainty": "人工近似，非世界距离；动态受击角色的边界约有半个身高误差",
+      "horde_fills_road_width": true,
+      "horde_fills_road_width_note": "后方密集主体横跨可见道路两侧；前沿有缺口与散兵，不能理解为每一横截面都满",
+      "horde_extends_to_frame_top": true,
+      "horde_back_edge_visible": false
+    },
+    {
+      "time_s": 11,
+      "frame_index": 330,
+      "frame_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_layout_l3\\qa\\ref_frames\\ref_12.png",
+      "squad_count": 2,
+      "squad_count_certainty": "可见角色及脚底圆环人工核对",
+      "squad_vertical_position": 0.637,
+      "squad_vertical_position_definition": "可见队员身体中心的近似平均值，0为顶、1为底；不计血条、枪口光效和地面光圈",
+      "squad_feet_vertical_position": 0.667,
+      "squad_position_error_px": 12,
+      "squad_visible_height_px_range": [
+        50,
+        65
+      ],
+      "gates_visible": [
+        "+2",
+        "×2",
+        "+3"
+      ],
+      "weapons_visible": [
+        "远处左侧重型枪械",
+        "远处右侧步枪"
+      ],
+      "event_ids_near_this_second": [],
+      "road_marking_motion": {
+        "direction": "向下",
+        "dy_px": 23.3,
+        "dt_s": 0.23333333333333334,
+        "approx_vertical_speed_px_s": 100,
+        "approx_speed_range_px_s": [
+          60,
+          140
+        ],
+        "feature_y_px": [
+          574.2,
+          597.5
+        ],
+        "feature_x_px": [
+          233.1,
+          200.9
+        ],
+        "evidence_note": "小队左侧同一条虚线",
+        "relative_squad_motion_inference": "局部向尸潮方向推进",
+        "certainty": "事实：标线位移；推断：假设相机大体跟随小队时的道路相对运动"
+      },
+      "horde_front_squad_gap_px_range": [
+        70,
+        120
+      ],
+      "horde_front_squad_gap_squad_heights_range": [
+        1.3,
+        2.2
+      ],
+      "horde_distance_certainty": "人工近似，非世界距离；动态受击角色的边界约有半个身高误差",
+      "horde_fills_road_width": true,
+      "horde_fills_road_width_note": "后方密集主体横跨可见道路两侧；前沿有缺口与散兵，不能理解为每一横截面都满",
+      "horde_extends_to_frame_top": true,
+      "horde_back_edge_visible": false
+    },
+    {
+      "time_s": 12,
+      "frame_index": 360,
+      "frame_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_layout_l3\\qa\\ref_frames\\ref_13.png",
+      "squad_count": 2,
+      "squad_count_certainty": "可见角色及脚底圆环人工核对",
+      "squad_vertical_position": 0.637,
+      "squad_vertical_position_definition": "可见队员身体中心的近似平均值，0为顶、1为底；不计血条、枪口光效和地面光圈",
+      "squad_feet_vertical_position": 0.667,
+      "squad_position_error_px": 12,
+      "squad_visible_height_px_range": [
+        50,
+        65
+      ],
+      "gates_visible": [
+        "×2",
+        "+3"
+      ],
+      "weapons_visible": [
+        "远处左侧重型枪械",
+        "远处右侧步枪"
+      ],
+      "event_ids_near_this_second": [],
+      "road_marking_motion": {
+        "direction": "不确定",
+        "approx_vertical_speed_px_s": "不确定",
+        "relative_squad_motion_inference": "不确定",
+        "reason": "该秒附近标线被尸潮、小队或画面裁切遮挡，且侧向镜头运动明显，未能唯一匹配同一条标线；不以邻秒推定"
+      },
+      "horde_front_squad_gap_px_range": [
+        130,
+        170
+      ],
+      "horde_front_squad_gap_squad_heights_range": [
+        2.4,
+        3.1
+      ],
+      "horde_distance_certainty": "人工近似，非世界距离；动态受击角色的边界约有半个身高误差",
+      "horde_fills_road_width": true,
+      "horde_fills_road_width_note": "后方密集主体横跨可见道路两侧；前沿有缺口与散兵，不能理解为每一横截面都满",
+      "horde_extends_to_frame_top": true,
+      "horde_back_edge_visible": false
+    },
+    {
+      "time_s": 13,
+      "frame_index": 390,
+      "frame_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_layout_l3\\qa\\ref_frames\\ref_14.png",
+      "squad_count": 2,
+      "squad_count_certainty": "可见角色及脚底圆环人工核对",
+      "squad_vertical_position": 0.637,
+      "squad_vertical_position_definition": "可见队员身体中心的近似平均值，0为顶、1为底；不计血条、枪口光效和地面光圈",
+      "squad_feet_vertical_position": 0.667,
+      "squad_position_error_px": 12,
+      "squad_visible_height_px_range": [
+        50,
+        65
+      ],
+      "gates_visible": [
+        "×2",
+        "+3"
+      ],
+      "weapons_visible": [
+        "远处左侧重型枪械",
+        "远处右侧步枪"
+      ],
+      "event_ids_near_this_second": [
+        "gate_multiply_2"
+      ],
+      "road_marking_motion": {
+        "direction": "不确定",
+        "approx_vertical_speed_px_s": "不确定",
+        "relative_squad_motion_inference": "不确定",
+        "reason": "该秒附近标线被尸潮、小队或画面裁切遮挡，且侧向镜头运动明显，未能唯一匹配同一条标线；不以邻秒推定"
+      },
+      "horde_front_squad_gap_px_range": [
+        75,
+        120
+      ],
+      "horde_front_squad_gap_squad_heights_range": [
+        1.4,
+        2.2
+      ],
+      "horde_distance_certainty": "人工近似，非世界距离；动态受击角色的边界约有半个身高误差",
+      "horde_fills_road_width": true,
+      "horde_fills_road_width_note": "后方密集主体横跨可见道路两侧；前沿有缺口与散兵，不能理解为每一横截面都满",
+      "horde_extends_to_frame_top": true,
+      "horde_back_edge_visible": false
+    },
+    {
+      "time_s": 14,
+      "frame_index": 420,
+      "frame_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_layout_l3\\qa\\ref_frames\\ref_15.png",
+      "squad_count": 4,
+      "squad_count_certainty": "可见角色及脚底圆环人工核对",
+      "squad_vertical_position": 0.645,
+      "squad_vertical_position_definition": "可见队员身体中心的近似平均值，0为顶、1为底；不计血条、枪口光效和地面光圈",
+      "squad_feet_vertical_position": 0.672,
+      "squad_position_error_px": 12,
+      "squad_visible_height_px_range": [
+        50,
+        65
+      ],
+      "gates_visible": [
+        "+3"
+      ],
+      "weapons_visible": [
+        "远处左侧重型枪械",
+        "远处右侧步枪"
+      ],
+      "event_ids_near_this_second": [
+        "gate_multiply_2"
+      ],
+      "road_marking_motion": {
+        "direction": "不确定",
+        "approx_vertical_speed_px_s": "不确定",
+        "relative_squad_motion_inference": "不确定",
+        "reason": "该秒附近标线被尸潮、小队或画面裁切遮挡，且侧向镜头运动明显，未能唯一匹配同一条标线；不以邻秒推定"
+      },
+      "horde_front_squad_gap_px_range": [
+        45,
+        80
+      ],
+      "horde_front_squad_gap_squad_heights_range": [
+        0.8,
+        1.5
+      ],
+      "horde_distance_certainty": "人工近似，非世界距离；动态受击角色的边界约有半个身高误差",
+      "horde_fills_road_width": true,
+      "horde_fills_road_width_note": "后方密集主体横跨可见道路两侧；前沿有缺口与散兵，不能理解为每一横截面都满",
+      "horde_extends_to_frame_top": true,
+      "horde_back_edge_visible": false
+    },
+    {
+      "time_s": 15,
+      "frame_index": 450,
+      "frame_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_layout_l3\\qa\\ref_frames\\ref_16.png",
+      "squad_count": 4,
+      "squad_count_certainty": "可见角色及脚底圆环人工核对",
+      "squad_vertical_position": 0.645,
+      "squad_vertical_position_definition": "可见队员身体中心的近似平均值，0为顶、1为底；不计血条、枪口光效和地面光圈",
+      "squad_feet_vertical_position": 0.672,
+      "squad_position_error_px": 12,
+      "squad_visible_height_px_range": [
+        50,
+        65
+      ],
+      "gates_visible": [
+        "+3"
+      ],
+      "weapons_visible": [
+        "远处左侧重型枪械",
+        "远处右侧步枪"
+      ],
+      "event_ids_near_this_second": [],
+      "road_marking_motion": {
+        "direction": "向上",
+        "dy_px": -49.3,
+        "dt_s": 0.23333333333333334,
+        "approx_vertical_speed_px_s": -211,
+        "approx_speed_range_px_s": [
+          -251,
+          -171
+        ],
+        "feature_y_px": [
+          566.5,
+          517.2
+        ],
+        "feature_x_px": [
+          216.2,
+          253.7
+        ],
+        "evidence_note": "小队左侧同一条虚线",
+        "relative_squad_motion_inference": "局部后撤",
+        "certainty": "事实：标线位移；推断：假设相机大体跟随小队时的道路相对运动"
+      },
+      "horde_front_squad_gap_px_range": [
+        60,
+        110
+      ],
+      "horde_front_squad_gap_squad_heights_range": [
+        1.1,
+        2.0
+      ],
+      "horde_distance_certainty": "人工近似，非世界距离；动态受击角色的边界约有半个身高误差",
+      "horde_fills_road_width": true,
+      "horde_fills_road_width_note": "后方密集主体横跨可见道路两侧；前沿有缺口与散兵，不能理解为每一横截面都满",
+      "horde_extends_to_frame_top": true,
+      "horde_back_edge_visible": false
+    },
+    {
+      "time_s": 16,
+      "frame_index": 480,
+      "frame_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_layout_l3\\qa\\ref_frames\\ref_17.png",
+      "squad_count": 4,
+      "squad_count_certainty": "可见角色及脚底圆环人工核对",
+      "squad_vertical_position": 0.645,
+      "squad_vertical_position_definition": "可见队员身体中心的近似平均值，0为顶、1为底；不计血条、枪口光效和地面光圈",
+      "squad_feet_vertical_position": 0.672,
+      "squad_position_error_px": 12,
+      "squad_visible_height_px_range": [
+        50,
+        65
+      ],
+      "gates_visible": [
+        "+3"
+      ],
+      "weapons_visible": [
+        "远处左侧重型枪械",
+        "远处右侧步枪"
+      ],
+      "event_ids_near_this_second": [],
+      "road_marking_motion": {
+        "direction": "不确定",
+        "approx_vertical_speed_px_s": "不确定",
+        "relative_squad_motion_inference": "不确定",
+        "reason": "该秒附近标线被尸潮、小队或画面裁切遮挡，且侧向镜头运动明显，未能唯一匹配同一条标线；不以邻秒推定"
+      },
+      "horde_front_squad_gap_px_range": [
+        110,
+        160
+      ],
+      "horde_front_squad_gap_squad_heights_range": [
+        2.0,
+        2.9
+      ],
+      "horde_distance_certainty": "人工近似，非世界距离；动态受击角色的边界约有半个身高误差",
+      "horde_fills_road_width": true,
+      "horde_fills_road_width_note": "后方密集主体横跨可见道路两侧；前沿有缺口与散兵，不能理解为每一横截面都满",
+      "horde_extends_to_frame_top": true,
+      "horde_back_edge_visible": false
+    },
+    {
+      "time_s": 17,
+      "frame_index": 510,
+      "frame_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_layout_l3\\qa\\ref_frames\\ref_18.png",
+      "squad_count": 4,
+      "squad_count_certainty": "可见角色及脚底圆环人工核对",
+      "squad_vertical_position": 0.645,
+      "squad_vertical_position_definition": "可见队员身体中心的近似平均值，0为顶、1为底；不计血条、枪口光效和地面光圈",
+      "squad_feet_vertical_position": 0.672,
+      "squad_position_error_px": 12,
+      "squad_visible_height_px_range": [
+        50,
+        65
+      ],
+      "gates_visible": [
+        "+3"
+      ],
+      "weapons_visible": [
+        "远处左侧重型枪械",
+        "远处右侧步枪"
+      ],
+      "event_ids_near_this_second": [],
+      "road_marking_motion": {
+        "direction": "向下",
+        "dy_px": 16.9,
+        "dt_s": 0.23333333333333334,
+        "approx_vertical_speed_px_s": 72,
+        "approx_speed_range_px_s": [
+          32,
+          112
+        ],
+        "feature_y_px": [
+          575.4,
+          592.3
+        ],
+        "feature_x_px": [
+          560.7,
+          585.8
+        ],
+        "evidence_note": "小队右侧同一条虚线",
+        "relative_squad_motion_inference": "局部向尸潮方向推进",
+        "certainty": "事实：标线位移；推断：假设相机大体跟随小队时的道路相对运动"
+      },
+      "horde_front_squad_gap_px_range": [
+        80,
+        125
+      ],
+      "horde_front_squad_gap_squad_heights_range": [
+        1.5,
+        2.3
+      ],
+      "horde_distance_certainty": "人工近似，非世界距离；动态受击角色的边界约有半个身高误差",
+      "horde_fills_road_width": true,
+      "horde_fills_road_width_note": "后方密集主体横跨可见道路两侧；前沿有缺口与散兵，不能理解为每一横截面都满",
+      "horde_extends_to_frame_top": true,
+      "horde_back_edge_visible": false
+    },
+    {
+      "time_s": 18,
+      "frame_index": 540,
+      "frame_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_layout_l3\\qa\\ref_frames\\ref_19.png",
+      "squad_count": 4,
+      "squad_count_certainty": "可见角色及脚底圆环人工核对",
+      "squad_vertical_position": 0.645,
+      "squad_vertical_position_definition": "可见队员身体中心的近似平均值，0为顶、1为底；不计血条、枪口光效和地面光圈",
+      "squad_feet_vertical_position": 0.672,
+      "squad_position_error_px": 12,
+      "squad_visible_height_px_range": [
+        50,
+        65
+      ],
+      "gates_visible": [
+        "+3"
+      ],
+      "weapons_visible": [
+        "远处左侧重型枪械",
+        "远处右侧步枪"
+      ],
+      "event_ids_near_this_second": [],
+      "road_marking_motion": {
+        "direction": "向上",
+        "dy_px": -12.4,
+        "dt_s": 0.23333333333333334,
+        "approx_vertical_speed_px_s": -53,
+        "approx_speed_range_px_s": [
+          -93,
+          -13
+        ],
+        "feature_y_px": [
+          575.2,
+          562.8
+        ],
+        "feature_x_px": [
+          526.7,
+          481.9
+        ],
+        "evidence_note": "小队右侧同一条虚线",
+        "relative_squad_motion_inference": "局部后撤",
+        "certainty": "事实：标线位移；推断：假设相机大体跟随小队时的道路相对运动"
+      },
+      "horde_front_squad_gap_px_range": [
+        120,
+        145
+      ],
+      "horde_front_squad_gap_squad_heights_range": [
+        2.2,
+        2.6
+      ],
+      "horde_distance_certainty": "人工近似，非世界距离；动态受击角色的边界约有半个身高误差",
+      "horde_fills_road_width": true,
+      "horde_fills_road_width_note": "后方密集主体横跨可见道路两侧；前沿有缺口与散兵，不能理解为每一横截面都满",
+      "horde_extends_to_frame_top": true,
+      "horde_back_edge_visible": false
+    },
+    {
+      "time_s": 19,
+      "frame_index": 570,
+      "frame_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_layout_l3\\qa\\ref_frames\\ref_20.png",
+      "squad_count": 4,
+      "squad_count_certainty": "可见角色及脚底圆环人工核对",
+      "squad_vertical_position": 0.645,
+      "squad_vertical_position_definition": "可见队员身体中心的近似平均值，0为顶、1为底；不计血条、枪口光效和地面光圈",
+      "squad_feet_vertical_position": 0.672,
+      "squad_position_error_px": 12,
+      "squad_visible_height_px_range": [
+        50,
+        65
+      ],
+      "gates_visible": [
+        "+3"
+      ],
+      "weapons_visible": [
+        "远处左侧重型枪械",
+        "远处右侧步枪"
+      ],
+      "event_ids_near_this_second": [],
+      "road_marking_motion": {
+        "direction": "不确定",
+        "approx_vertical_speed_px_s": "不确定",
+        "relative_squad_motion_inference": "不确定",
+        "reason": "该秒附近标线被尸潮、小队或画面裁切遮挡，且侧向镜头运动明显，未能唯一匹配同一条标线；不以邻秒推定"
+      },
+      "horde_front_squad_gap_px_range": [
+        165,
+        210
+      ],
+      "horde_front_squad_gap_squad_heights_range": [
+        3.0,
+        3.8
+      ],
+      "horde_distance_certainty": "人工近似，非世界距离；动态受击角色的边界约有半个身高误差",
+      "horde_fills_road_width": true,
+      "horde_fills_road_width_note": "后方密集主体横跨可见道路两侧；前沿有缺口与散兵，不能理解为每一横截面都满",
+      "horde_extends_to_frame_top": true,
+      "horde_back_edge_visible": false
+    },
+    {
+      "time_s": 20,
+      "frame_index": 600,
+      "frame_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_layout_l3\\qa\\ref_frames\\ref_21.png",
+      "squad_count": 4,
+      "squad_count_certainty": "可见角色及脚底圆环人工核对",
+      "squad_vertical_position": 0.645,
+      "squad_vertical_position_definition": "可见队员身体中心的近似平均值，0为顶、1为底；不计血条、枪口光效和地面光圈",
+      "squad_feet_vertical_position": 0.672,
+      "squad_position_error_px": 12,
+      "squad_visible_height_px_range": [
+        50,
+        65
+      ],
+      "gates_visible": [
+        "+3"
+      ],
+      "weapons_visible": [
+        "远处左侧重型枪械",
+        "远处右侧步枪"
+      ],
+      "event_ids_near_this_second": [],
+      "road_marking_motion": {
+        "direction": "向下",
+        "dy_px": 43.4,
+        "dt_s": 0.23333333333333334,
+        "approx_vertical_speed_px_s": 186,
+        "approx_speed_range_px_s": [
+          146,
+          226
+        ],
+        "feature_y_px": [
+          630.5,
+          673.9
+        ],
+        "feature_x_px": [
+          188.6,
+          184.4
+        ],
+        "evidence_note": "小队左侧同一条虚线",
+        "relative_squad_motion_inference": "局部向尸潮方向推进",
+        "certainty": "事实：标线位移；推断：假设相机大体跟随小队时的道路相对运动"
+      },
+      "horde_front_squad_gap_px_range": [
+        100,
+        155
+      ],
+      "horde_front_squad_gap_squad_heights_range": [
+        1.8,
+        2.8
+      ],
+      "horde_distance_certainty": "人工近似，非世界距离；动态受击角色的边界约有半个身高误差",
+      "horde_fills_road_width": true,
+      "horde_fills_road_width_note": "后方密集主体横跨可见道路两侧；前沿有缺口与散兵，不能理解为每一横截面都满",
+      "horde_extends_to_frame_top": true,
+      "horde_back_edge_visible": false
+    },
+    {
+      "time_s": 21,
+      "frame_index": 630,
+      "frame_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_layout_l3\\qa\\ref_frames\\ref_22.png",
+      "squad_count": 4,
+      "squad_count_certainty": "可见角色及脚底圆环人工核对",
+      "squad_vertical_position": 0.645,
+      "squad_vertical_position_definition": "可见队员身体中心的近似平均值，0为顶、1为底；不计血条、枪口光效和地面光圈",
+      "squad_feet_vertical_position": 0.672,
+      "squad_position_error_px": 12,
+      "squad_visible_height_px_range": [
+        50,
+        65
+      ],
+      "gates_visible": [
+        "+3"
+      ],
+      "weapons_visible": [
+        "远处左侧重型枪械",
+        "远处右侧步枪"
+      ],
+      "event_ids_near_this_second": [
+        "gate_add_3"
+      ],
+      "road_marking_motion": {
+        "direction": "不确定",
+        "approx_vertical_speed_px_s": "不确定",
+        "relative_squad_motion_inference": "不确定",
+        "reason": "该秒附近标线被尸潮、小队或画面裁切遮挡，且侧向镜头运动明显，未能唯一匹配同一条标线；不以邻秒推定"
+      },
+      "horde_front_squad_gap_px_range": [
+        85,
+        135
+      ],
+      "horde_front_squad_gap_squad_heights_range": [
+        1.5,
+        2.5
+      ],
+      "horde_distance_certainty": "人工近似，非世界距离；动态受击角色的边界约有半个身高误差",
+      "horde_fills_road_width": true,
+      "horde_fills_road_width_note": "后方密集主体横跨可见道路两侧；前沿有缺口与散兵，不能理解为每一横截面都满",
+      "horde_extends_to_frame_top": true,
+      "horde_back_edge_visible": false
+    },
+    {
+      "time_s": 22,
+      "frame_index": 660,
+      "frame_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_layout_l3\\qa\\ref_frames\\ref_23.png",
+      "squad_count": 7,
+      "squad_count_certainty": "可见角色及脚底圆环人工核对",
+      "squad_vertical_position": 0.645,
+      "squad_vertical_position_definition": "可见队员身体中心的近似平均值，0为顶、1为底；不计血条、枪口光效和地面光圈",
+      "squad_feet_vertical_position": 0.68,
+      "squad_position_error_px": 12,
+      "squad_visible_height_px_range": [
+        50,
+        65
+      ],
+      "gates_visible": [],
+      "weapons_visible": [
+        "远处左侧重型枪械",
+        "远处右侧步枪"
+      ],
+      "event_ids_near_this_second": [
+        "gate_add_3"
+      ],
+      "road_marking_motion": {
+        "direction": "不确定",
+        "approx_vertical_speed_px_s": "不确定",
+        "relative_squad_motion_inference": "不确定",
+        "reason": "该秒附近标线被尸潮、小队或画面裁切遮挡，且侧向镜头运动明显，未能唯一匹配同一条标线；不以邻秒推定"
+      },
+      "horde_front_squad_gap_px_range": [
+        70,
+        125
+      ],
+      "horde_front_squad_gap_squad_heights_range": [
+        1.3,
+        2.3
+      ],
+      "horde_distance_certainty": "人工近似，非世界距离；动态受击角色的边界约有半个身高误差",
+      "horde_fills_road_width": true,
+      "horde_fills_road_width_note": "后方密集主体横跨可见道路两侧；前沿有缺口与散兵，不能理解为每一横截面都满",
+      "horde_extends_to_frame_top": true,
+      "horde_back_edge_visible": false
+    },
+    {
+      "time_s": 23,
+      "frame_index": 690,
+      "frame_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_layout_l3\\qa\\ref_frames\\ref_24.png",
+      "squad_count": 7,
+      "squad_count_certainty": "可见角色及脚底圆环人工核对",
+      "squad_vertical_position": 0.645,
+      "squad_vertical_position_definition": "可见队员身体中心的近似平均值，0为顶、1为底；不计血条、枪口光效和地面光圈",
+      "squad_feet_vertical_position": 0.68,
+      "squad_position_error_px": 12,
+      "squad_visible_height_px_range": [
+        50,
+        65
+      ],
+      "gates_visible": [],
+      "weapons_visible": [
+        "远处左侧重型枪械",
+        "远处右侧步枪"
+      ],
+      "event_ids_near_this_second": [],
+      "road_marking_motion": {
+        "direction": "向下",
+        "dy_px": 29.0,
+        "dt_s": 0.23333333333333334,
+        "approx_vertical_speed_px_s": 124,
+        "approx_speed_range_px_s": [
+          84,
+          164
+        ],
+        "feature_y_px": [
+          570.5,
+          599.5
+        ],
+        "feature_x_px": [
+          453.5,
+          481.8
+        ],
+        "evidence_note": "小队右侧同一条虚线，首帧局部被光圈影响",
+        "relative_squad_motion_inference": "局部向尸潮方向推进",
+        "certainty": "事实：标线位移；推断：假设相机大体跟随小队时的道路相对运动"
+      },
+      "horde_front_squad_gap_px_range": [
+        150,
+        180
+      ],
+      "horde_front_squad_gap_squad_heights_range": [
+        2.7,
+        3.3
+      ],
+      "horde_distance_certainty": "人工近似，非世界距离；动态受击角色的边界约有半个身高误差",
+      "horde_fills_road_width": true,
+      "horde_fills_road_width_note": "后方密集主体横跨可见道路两侧；前沿有缺口与散兵，不能理解为每一横截面都满",
+      "horde_extends_to_frame_top": true,
+      "horde_back_edge_visible": false
+    },
+    {
+      "time_s": 24,
+      "frame_index": 720,
+      "frame_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_layout_l3\\qa\\ref_frames\\ref_25.png",
+      "squad_count": 7,
+      "squad_count_certainty": "可见角色及脚底圆环人工核对",
+      "squad_vertical_position": 0.645,
+      "squad_vertical_position_definition": "可见队员身体中心的近似平均值，0为顶、1为底；不计血条、枪口光效和地面光圈",
+      "squad_feet_vertical_position": 0.68,
+      "squad_position_error_px": 12,
+      "squad_visible_height_px_range": [
+        50,
+        65
+      ],
+      "gates_visible": [],
+      "weapons_visible": [
+        "远处左侧重型枪械",
+        "远处右侧步枪"
+      ],
+      "event_ids_near_this_second": [],
+      "road_marking_motion": {
+        "direction": "向下",
+        "dy_px": 19.0,
+        "dt_s": 0.23333333333333334,
+        "approx_vertical_speed_px_s": 81,
+        "approx_speed_range_px_s": [
+          41,
+          121
+        ],
+        "feature_y_px": [
+          700.0,
+          719.0
+        ],
+        "feature_x_px": [
+          534.0,
+          511.1
+        ],
+        "evidence_note": "小队右后方同一条虚线",
+        "relative_squad_motion_inference": "局部向尸潮方向推进",
+        "certainty": "事实：标线位移；推断：假设相机大体跟随小队时的道路相对运动"
+      },
+      "horde_front_squad_gap_px_range": [
+        105,
+        155
+      ],
+      "horde_front_squad_gap_squad_heights_range": [
+        1.9,
+        2.8
+      ],
+      "horde_distance_certainty": "人工近似，非世界距离；动态受击角色的边界约有半个身高误差",
+      "horde_fills_road_width": true,
+      "horde_fills_road_width_note": "后方密集主体横跨可见道路两侧；前沿有缺口与散兵，不能理解为每一横截面都满",
+      "horde_extends_to_frame_top": true,
+      "horde_back_edge_visible": false
+    },
+    {
+      "time_s": 25,
+      "frame_index": 750,
+      "frame_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_layout_l3\\qa\\ref_frames\\ref_26.png",
+      "squad_count": 7,
+      "squad_count_certainty": "可见角色及脚底圆环人工核对",
+      "squad_vertical_position": 0.645,
+      "squad_vertical_position_definition": "可见队员身体中心的近似平均值，0为顶、1为底；不计血条、枪口光效和地面光圈",
+      "squad_feet_vertical_position": 0.68,
+      "squad_position_error_px": 12,
+      "squad_visible_height_px_range": [
+        50,
+        65
+      ],
+      "gates_visible": [],
+      "weapons_visible": [
+        "远处左侧重型枪械",
+        "远处右侧步枪"
+      ],
+      "event_ids_near_this_second": [],
+      "road_marking_motion": {
+        "direction": "向下",
+        "dy_px": 12.9,
+        "dt_s": 0.23333333333333334,
+        "approx_vertical_speed_px_s": 55,
+        "approx_speed_range_px_s": [
+          15,
+          95
+        ],
+        "feature_y_px": [
+          775.7,
+          788.6
+        ],
+        "feature_x_px": [
+          375.1,
+          361.4
+        ],
+        "evidence_note": "小队后方同一条虚线，次帧末端轻微截断",
+        "relative_squad_motion_inference": "局部向尸潮方向推进",
+        "certainty": "事实：标线位移；推断：假设相机大体跟随小队时的道路相对运动"
+      },
+      "horde_front_squad_gap_px_range": [
+        90,
+        130
+      ],
+      "horde_front_squad_gap_squad_heights_range": [
+        1.6,
+        2.4
+      ],
+      "horde_distance_certainty": "人工近似，非世界距离；动态受击角色的边界约有半个身高误差",
+      "horde_fills_road_width": true,
+      "horde_fills_road_width_note": "后方密集主体横跨可见道路两侧；前沿有缺口与散兵，不能理解为每一横截面都满",
+      "horde_extends_to_frame_top": true,
+      "horde_back_edge_visible": false
+    },
+    {
+      "time_s": 26,
+      "frame_index": 780,
+      "frame_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_layout_l3\\qa\\ref_frames\\ref_27.png",
+      "squad_count": 7,
+      "squad_count_certainty": "可见角色及脚底圆环人工核对",
+      "squad_vertical_position": 0.645,
+      "squad_vertical_position_definition": "可见队员身体中心的近似平均值，0为顶、1为底；不计血条、枪口光效和地面光圈",
+      "squad_feet_vertical_position": 0.68,
+      "squad_position_error_px": 12,
+      "squad_visible_height_px_range": [
+        50,
+        65
+      ],
+      "gates_visible": [],
+      "weapons_visible": [
+        "远处左侧重型枪械",
+        "远处右侧步枪"
+      ],
+      "event_ids_near_this_second": [],
+      "road_marking_motion": {
+        "direction": "不确定",
+        "approx_vertical_speed_px_s": "不确定",
+        "relative_squad_motion_inference": "不确定",
+        "reason": "该秒附近标线被尸潮、小队或画面裁切遮挡，且侧向镜头运动明显，未能唯一匹配同一条标线；不以邻秒推定"
+      },
+      "horde_front_squad_gap_px_range": [
+        35,
+        90
+      ],
+      "horde_front_squad_gap_squad_heights_range": [
+        0.6,
+        1.6
+      ],
+      "horde_distance_certainty": "人工近似，非世界距离；动态受击角色的边界约有半个身高误差",
+      "horde_fills_road_width": true,
+      "horde_fills_road_width_note": "后方密集主体横跨可见道路两侧；前沿有缺口与散兵，不能理解为每一横截面都满",
+      "horde_extends_to_frame_top": true,
+      "horde_back_edge_visible": false
+    }
+  ]
+}

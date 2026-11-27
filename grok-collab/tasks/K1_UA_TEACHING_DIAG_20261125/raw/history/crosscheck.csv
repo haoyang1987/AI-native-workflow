@@ -1,0 +1,11 @@
+table,status,adclaw_rows,datalens_rows,diagnosis,evidence
+roi_schema,双源一致,0,0,760个字段顺序、字段名一致。,"raw/history/roi_schema_{adclaw,datalens}.raw"
+campaign_bindings,双源一致,106,106,金额及所有对象维度逐行完全一致。,"raw/history/campaign_bindings_{adclaw,datalens}.raw"
+start_follow,双源一致,65,65,起投及随后的成熟分子分母逐行完全一致。,"raw/history/start_follow_{adclaw,datalens}.raw"
+event_follow_daily,双源一致,1549,1549,分包、安装日、对象、花费、安装及D3/D7/D30收入逐行完全一致。,"raw/history/event_follow_daily_{adclaw,datalens}.raw"
+google_change_event,单源,357,,AdClaw平台事件，DataLens主表缺少同粒度时间及前后值。字段掩码首次失败，去除该字段重拉。200行返回另分两段全量重拉184+16，ID与前后值完全闭合。,raw/history/google_events.csv
+google_customer / campaign / campaign_budget,单源,16个授权客户；4个绑定对象,,AdClaw账户时区和预算币种、周期、共享属性。6个客户在按ID读取时被拒绝或停用。,raw/history/receipts.csv
+facebook_adrules_history_get,单源,0,,AdClaw逐对象返回0条规则动作。实际人工操作或其他对象尚不能判断。,raw/history/receipts.csv
+DataLens.semantic,单源,,5,按koa项目检索事件术语，返回指标释义。,raw/history/event_terms.raw
+ad-platform tools,单源,49,,AdClaw项目工具目录。,raw/history/platform_tools.raw
+information_schema.tables（权限探针）,双端无结果,,,两侧授权拒绝，无数据可比。,raw/history/history_catalog_adclaw.raw | raw/history/history_catalog_datalens.err

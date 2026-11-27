@@ -1,0 +1,142 @@
+{
+  "source": "ref_audio/raw/ref_audio_B_26m22s_20261119.m4a",
+  "source_sha256": "dc24f6a1fddf26bc3dbfa201f8c6916adea5a17c8cc21036f643fd407c7de2d1",
+  "start": "2026-11-20T02:19:56+08:00",
+  "finish": "2026-11-20T02:20:05+08:00",
+  "elapsed_s": 9.013,
+  "input_duration_s": 60.0,
+  "language": "zh",
+  "decoder": {
+    "language": "zh",
+    "translate": false,
+    "n_threads": 4,
+    "no_context": true,
+    "no_timestamps": false,
+    "print_progress": false,
+    "print_realtime": false,
+    "temperature": 0.0,
+    "temperature_inc": 0.2,
+    "beam_search": {
+      "beam_size": 5,
+      "patience": -1.0
+    }
+  },
+  "context": {
+    "use_gpu": true,
+    "flash_attn": true
+  },
+  "sampling": "beam_search",
+  "prompt": null,
+  "model": "ggml-large-v3-q5_0.bin",
+  "engine": "pywhispercpp 1.5.1 / whisper.cpp",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 6.0,
+      "text": "就比如说,我们的气体,不是有一个锻造生活",
+      "model_score": 0.37512
+    },
+    {
+      "start": 6.0,
+      "end": 8.0,
+      "text": "这个就千奇百怪了",
+      "model_score": 0.65315
+    },
+    {
+      "start": 8.0,
+      "end": 14.0,
+      "text": "我们的锻造三一功能是否会失败的",
+      "model_score": 0.59339
+    },
+    {
+      "start": 14.0,
+      "end": 19.0,
+      "text": "失败了以后,不增加或者降低的时候",
+      "model_score": 0.77929
+    },
+    {
+      "start": 19.0,
+      "end": 22.0,
+      "text": "这种情况就构成了国际日期",
+      "model_score": 0.84332
+    },
+    {
+      "start": 22.0,
+      "end": 27.0,
+      "text": "这种国际日期,我们默认的两个条件",
+      "model_score": 0.71982
+    },
+    {
+      "start": 27.0,
+      "end": 31.0,
+      "text": "一个,就是跟人民币挂钩,再说了",
+      "model_score": 0.57127
+    },
+    {
+      "start": 31.0,
+      "end": 33.0,
+      "text": "我还是挂了几道弯",
+      "model_score": 0.54773
+    },
+    {
+      "start": 33.0,
+      "end": 39.0,
+      "text": "人民币挂钩,这个情况才判断",
+      "model_score": 0.78031
+    },
+    {
+      "start": 39.0,
+      "end": 42.0,
+      "text": "另一个,就是单一性的数值",
+      "model_score": 0.81308
+    },
+    {
+      "start": 42.0,
+      "end": 46.0,
+      "text": "不增加或者不增加,构成了国际日期",
+      "model_score": 0.88222
+    },
+    {
+      "start": 46.0,
+      "end": 48.0,
+      "text": "那么,唯一正向的增加",
+      "model_score": 0.78206
+    },
+    {
+      "start": 48.0,
+      "end": 52.0,
+      "text": "我们现在放分到不构成的国际日期",
+      "model_score": 0.78748
+    },
+    {
+      "start": 52.0,
+      "end": 55.0,
+      "text": "比如公鸡的数值,它加一可以",
+      "model_score": 0.5861
+    },
+    {
+      "start": 55.0,
+      "end": 57.0,
+      "text": "有时候,加不十",
+      "model_score": 0.61747
+    },
+    {
+      "start": 57.0,
+      "end": 58.0,
+      "text": "也可以",
+      "model_score": 0.36858
+    },
+    {
+      "start": 58.0,
+      "end": 59.0,
+      "text": "这个",
+      "model_score": 0.41894
+    },
+    {
+      "start": 59.0,
+      "end": 60.0,
+      "text": "我们现在",
+      "model_score": 0.67681
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+ 271|        if ((Test-Path -LiteralPath $ss) -and ((Get-Item -LiteralPath $ss).LastWriteTime -le $start)) { [void]$fails.Add("stale screenshot $ss") }
+ 272|        if ((Test-Path -LiteralPath $es) -and ((Get-Item -LiteralPath $es).LastWriteTime -le $start)) { [void]$fails.Add("stale screenshot $es") }
+ 273|        [void](Test-RealPng $ss 'g5_start')
+ 274|        [void](Test-RealPng $es 'g5_end')
+ 275|        if ((Test-Path -LiteralPath $ss) -and (Test-Path -LiteralPath $es)) {
+ 276|          $hs = Get-Sha256 $ss; $he = Get-Sha256 $es
+ 277|          if ($hs -eq $he) { [void]$fails.Add('start and end screenshots have the same SHA (not a real end capture)') }
+ 278|          [void]$checked.Add("start_shot $hs")
+ 279|          [void]$checked.Add("end_shot $he")
+ 280|        }
+ 281|      }
+ 282|      if (-not $performed) { [void]$fails.Add('g5 silent_playback.performed is not true') }
+ 283|      if ($wall -lt 16.0) { [void]$fails.Add("wall_clock_sec=$wall < 16.0") }
+ 284|      [void]$checked.Add("g5 performed=$performed muted=$muted wall=$wall")
+ 285|    } catch { [void]$fails.Add("g5_playback unreadable: $_") }
+ 286|  } else { [void]$fails.Add('qa\g5_playback.json missing') }
+ 287|
+ 288|  $stfile = Join-Path $Root 'STATUS.md'
+ 289|  if (Test-Path $stfile) {
+ 290|    $s = [IO.File]::ReadAllText($stfile,[Text.Encoding]::UTF8)
+ 291|    if ($s -notmatch '[\u4e00-\u9fff]') { [void]$fails.Add('STATUS has no Chinese (UTF-8 broken?)') }
+ 292|    if ($s -match '\?{3,}') { [void]$fails.Add('STATUS contains ??? (Chinese lost)') }
+ 293|  } else { [void]$fails.Add('STATUS.md missing') }
+ 294|}
+ 295|
+ 296|function Check-Frozen([string]$path, [string]$exp, [string]$label) {
+ 297|  if (-not (Test-Path $path)) { [void]$fails.Add("$label missing (unexpected): $path"); return }
+ 298|  $s = Get-Sha256 $path
+ 299|  if ($s -ne $exp) { [void]$fails.Add("$label mutated: $s") }
+ 300|  else { [void]$checked.Add("$label $s") }
+ 301|}
+ 302|
+ 303|# This tree: original official FAIL EXIT/validation and frozen film/blend must be untouched
+ 304|Check-Frozen $origEx $expOrigExit 'orig_EXIT_G3_PHYS'
+ 305|Check-Frozen $origVal $expOrigVal 'orig_validation_G3_PHYS'
+ 306|Check-Frozen (Join-Path $Root 'out\K2_006A01_g3_phys_L11.mp4') $expFilm 'this_tree_film'
+ 307|Check-Frozen (Join-Path $Root 'work\K2_006A01_greybox_g3_phys.blend') $expBlend 'this_tree_blend'
+ 308|Check-Frozen (Join-Path $Root 'ref\run_live_playback.py') $expScriptAfter 'playback_script_after'
+ 309|
+ 310|$g1root = 'C:\Users\Administrator\k2_replica\K2_006A01_greybox_g1'
+ 311|Check-Frozen (Join-Path $g1root 'work\K2_006A01_greybox_g1.blend') 'c3f165efa71221a7d5f5846c23b965216292531010b311a44a6003e344b6d2e3' 'G1 blend'
+ 312|Check-Frozen (Join-Path $g1root 'EXIT_G1.json') 'cc7ec20af0d001b8f249311b5587e25ec63b73624e51454174b8d5df5ba78399' 'G1 EXIT'
+ 313|Check-Frozen (Join-Path $g1root 'out\K2_006A01_g1_L7.mp4') '045c162b59936ea0d7e3dc4c4cc1b2c68d22147675232b0bca62fd68ac0df7c7' 'G1 mp4'
+ 314|
+ 315|$g1proot = 'C:\Users\Administrator\k2_replica\K2_006A01_greybox_g1_phys'
+ 316|Check-Frozen (Join-Path $g1proot 'work\K2_006A01_greybox_g1_phys.blend') '3ad2ac9b571f0cf181189b59293a002b5a73c6cf2080002a43cc7e7582387c23' 'G1_PHYS blend'
+ 317|Check-Frozen (Join-Path $g1proot 'EXIT_G1_PHYS.json') 'db41eebb640054f05cb5fbf47adba8cb6e2fa798f39a41a3cd74fe0588f86f3c' 'G1_PHYS EXIT'
+ 318|Check-Frozen (Join-Path $g1proot 'EXIT_G1_PHYS_G5.json') '58dc182cd86394d752f59f0e845a9a3d3cd40214b5067afde26e5c019688656c' 'G1_PHYS EXIT_G5'
+ 319|Check-Frozen (Join-Path $g1proot 'out\K2_006A01_g1_phys_L7.mp4') '80e3d7eefd240f2b9fa8b24a11d86195be183ce3fe0f1e820a5a8bf39a0b8823' 'G1_PHYS film'
+ 320|Check-Frozen (Join-Path $g1proot 'qa\camera_vs_ref.json') 'a487f6ebeaa0a58a5ad52d0a2c6f6db67d847c5c83c6189daf4109a4e084f2ca' 'G1_PHYS camera_vs_ref'
+ 321|
+ 322|$g2root = 'C:\Users\Administrator\k2_replica\K2_006A01_greybox_g2'
+ 323|Check-Frozen (Join-Path $g2root 'work\K2_006A01_greybox_g2.blend') 'cc1dc6758047debbaf0f1a4b5b0bf5784d3a7cadb140ea357e223518eb8e0991' 'G2 blend'
+ 324|Check-Frozen (Join-Path $g2root 'EXIT_G2.json') '169591213c57f3169b11e9df77e3efd7a5ef3eeab4b265c0034cf3abf552c767' 'G2 EXIT'
+ 325|Check-Frozen (Join-Path $g2root 'out\K2_006A01_g2_L10.mp4') '1b8ad5b70aad47d21e104c292d07461db89392d15869214ab0391c46a27323cb' 'G2 mp4'
+ 326|
+ 327|$g2proot = 'C:\Users\Administrator\k2_replica\K2_006A01_greybox_g2_phys'
+ 328|Check-Frozen (Join-Path $g2proot 'work\K2_006A01_greybox_g2_phys.blend') 'b0f288932903bc92e86982678b711ffafc108e2e4eb6f98e6b447f6c6fc66ece' 'G2_PHYS blend'
+ 329|Check-Frozen (Join-Path $g2proot 'EXIT_G2_PHYS.json') 'dce5f537df70ad07aa657b315cb242d0b4731b76f81a36308fcecf0dc16e3d88' 'G2_PHYS EXIT'
+ 330|Check-Frozen (Join-Path $g2proot 'out\K2_006A01_g2_phys_L10.mp4') '0c5b845c4734b3124ff7f6a1093a751d18b191153ad7127feb23922ebd682237' 'G2_PHYS film'
+ 331|Check-Frozen (Join-Path $g2proot 'EXIT_G2_PHYS.validation.json') 'ea1ac261dc33df8942a322e083d5e663794f485dc449572a38f5965f861aed66' 'G2_PHYS validation live (runner_final)'
+ 332|
+ 333|$g3root = 'C:\Users\Administrator\k2_replica\K2_006A01_greybox_g3'
+ 334|Check-Frozen (Join-Path $g3root 'work\K2_006A01_greybox_g3.blend') 'f2b31dcec0883848ee4249d606869601a952d8ca76fddb0c64e51f1c23b02313' 'G3 blend'
+ 335|Check-Frozen (Join-Path $g3root 'EXIT_G3.json') '1ec02b3b5a6f0b9afbd79dfc3839bc7423ba51878b609a51b1379bf001f344c0' 'G3 EXIT'
+ 336|Check-Frozen (Join-Path $g3root 'out\K2_006A01_g3_L11.mp4') 'fbf5f9fdfa4264e39f94048e7efb1d2246937e208c8f028e46053ed61b947afd' 'G3 mp4'
+ 337|
+ 338|$valPath = Join-Path $Root 'EXIT_G3_PHYS_G5.validation.json'
+ 339|Assert-SafeTarget $valPath
+ 340|Assert-SafeTarget $ex
+ 341|$res = [ordered]@{ validated_at=(Get-Date).ToString('yyyy-MM-ddTHH:mm:sszzz'); session_start=$SessionStart; mother_assembled=$ma; mother_modules=$mm; film=$expFilm; blend=$expBlend; orig_exit=$expOrigExit; script_before=$expScriptBefore; script_after=$expScriptAfter; checked=$checked; fails=$fails; verdict=$(if($fails.Count -eq 0){'PASS'}else{'FAIL'}) }
+ 342|[IO.File]::WriteAllText($valPath, ($res | ConvertTo-Json -Depth 6), (New-Object Text.UTF8Encoding $false))
+ 343|if ($fails.Count -gt 0) {
+ 344|  if (Test-Path $ex) {
+ 345|    Assert-SafeTarget $ex
+ 346|    $bak = $ex + '.bak_' + (Get-Date -Format 'yyyyMMdd_HHmmss')
+ 347|    Assert-SafeTarget $bak
+ 348|    Copy-Item -LiteralPath $ex -Destination $bak -Force
+ 349|    Write-Output ("BACKED_UP_EXIT $bak")
+ 350|  }
+ 351|  if ($j) { $j.result = 'FAIL'; $j | Add-Member -NotePropertyName runner_fail_reasons -NotePropertyValue @($fails) -Force; $out = $j }
+ 352|  else { $out = [ordered]@{ result='FAIL'; stage=$Phase; runner_fail_reasons=@($fails) } }
+ 353|  Assert-SafeTarget $ex
+ 354|  [IO.File]::WriteAllText($ex, ($out | ConvertTo-Json -Depth 8), (New-Object Text.UTF8Encoding $false))
+ 355|  Write-Output ("VALIDATION FAIL: " + ($fails -join ' | '))
+ 356|} else { Write-Output 'VALIDATION PASS' }

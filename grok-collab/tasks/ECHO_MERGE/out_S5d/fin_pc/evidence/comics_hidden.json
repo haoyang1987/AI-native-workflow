@@ -1,0 +1,74 @@
+{
+  "ok": true,
+  "comics_hidden_before_submit": true,
+  "pages": [
+    {
+      "kind": "spell",
+      "html": "out_S5d/src/s5d_spell.html",
+      "static_comic_visible": false,
+      "measured": {
+        "ready": false,
+        "error": "error:bad escape \\s at position 1331 (line 25, column 69)"
+      },
+      "measured_ready": false,
+      "visible_comics_count": null
+    },
+    {
+      "kind": "dictation",
+      "html": "out_S5d/src/s5d_dictation.html",
+      "static_comic_visible": false,
+      "measured": {
+        "ready": false,
+        "error": "error:bad escape \\s at position 1331 (line 25, column 69)"
+      },
+      "measured_ready": false,
+      "visible_comics_count": null
+    }
+  ],
+  "runtime_check": {
+    "word": "candidate",
+    "checks": {
+      "spellPerLetter": true,
+      "spellSubmit": true,
+      "dictationRetry": true,
+      "noComicImages": true,
+      "storeLog": true
+    }
+  },
+  "shots_meta": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "checks": {
+      "realAnswerPages": true,
+      "comicsHiddenBeforeSubmit": true,
+      "noFullWordInSpell": true
+    },
+    "spell": {
+      "path": "shots/s5d_spell.png",
+      "html": "src/s5d_spell.html",
+      "submitState": "before",
+      "comicImages": 0,
+      "bodyHasFullWord": false,
+      "hint": "首字母提示：c · 9 个字母",
+      "spellAnswer": ""
+    },
+    "dictation": {
+      "path": "shots/s5d_dictation.png",
+      "html": "src/s5d_dictation.html",
+      "submitState": "before",
+      "comicImages": 0,
+      "inputValue": "",
+      "bodyText": "← 练习\n听写 · 1/17\n🔊 发音\n\n听写练习\n\n听发音，写出单词\n\n/ˈkændɪdət/ · n.\n\n候选人；应试者\n\n输入完整拼写\n提交 ↵\n跳过（Tab）\n本轮进度\n0/17\n\n提交前只显示释义、音标和发音；Enter 提交，Tab 跳过。"
+    }
+  },
+  "runtime_no_comic_images": true,
+  "shots_comic_counts": {
+    "spell": 0,
+    "dictation": 0
+  },
+  "shots_comics_hidden_flag": true,
+  "why": [],
+  "note": "交卷前作答页静态检查与 Chrome measure_html（390×844）均不得露出漫画；未增加像素差阈值。"
+}

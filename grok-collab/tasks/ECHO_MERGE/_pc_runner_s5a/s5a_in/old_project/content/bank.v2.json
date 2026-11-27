@@ -1,0 +1,2376 @@
+{
+  "schemaVersion": "2.0",
+  "bankId": "echo-merge-s2",
+  "version": "0.2.0",
+  "license": {
+    "name": "CC0-1.0",
+    "sourceUrl": "urn:local:original",
+    "rightsVerified": true
+  },
+  "items": [
+    {
+      "id": "en-retain-001",
+      "kind": "mcq",
+      "subject": "english",
+      "domain": "词汇",
+      "prompt": "Which word is closest in meaning to ‘retain’?",
+      "options": [
+        "forget",
+        "keep",
+        "remove",
+        "divide"
+      ],
+      "answerIndex": 1,
+      "explanation": "retain means to keep or continue to have.",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "vocabulary",
+        "mnemonic"
+      ],
+      "source": {
+        "type": "original",
+        "title": "家庭版 MBA MVP 原创入门题",
+        "locator": "question-bank.sample.json",
+        "license": "CC0-1.0",
+        "attribution": "MBA Family Learning MVP"
+      }
+    },
+    {
+      "id": "math-ratio-001",
+      "kind": "mcq",
+      "subject": "math",
+      "domain": "比例",
+      "prompt": "若 3 本书价格为 45 元，5 本同价书价格是多少？",
+      "options": [
+        "60",
+        "70",
+        "75",
+        "90",
+        "105"
+      ],
+      "answerIndex": 2,
+      "explanation": "单价为 45 ÷ 3 = 15 元，5 × 15 = 75 元。",
+      "difficulty": 2,
+      "holdout": false,
+      "tags": [
+        "ratio",
+        "unit-rate"
+      ],
+      "source": {
+        "type": "original",
+        "title": "家庭版 MBA MVP 原创入门题",
+        "locator": "question-bank.sample.json",
+        "license": "CC0-1.0",
+        "attribution": "MBA Family Learning MVP"
+      }
+    },
+    {
+      "id": "logic-selection-001",
+      "kind": "mcq",
+      "subject": "logic",
+      "domain": "因果与选择偏差",
+      "prompt": "某方案声称‘参加培训的人业绩更好，因此培训提高了业绩’。最有效的削弱是？",
+      "options": [
+        "培训内容很丰富",
+        "参加者原本就是高绩效员工",
+        "培训时间很短",
+        "业绩可以被统计",
+        "培训场地舒适"
+      ],
+      "answerIndex": 1,
+      "explanation": "如果高绩效员工更愿意参加培训，观察到的差异可能来自自选择偏差，而非培训本身。",
+      "difficulty": 5,
+      "holdout": true,
+      "tags": [
+        "causality",
+        "selection-bias"
+      ],
+      "source": {
+        "type": "original",
+        "title": "家庭版 MBA MVP 原创入门题",
+        "locator": "question-bank.sample.json",
+        "license": "CC0-1.0",
+        "attribution": "MBA Family Learning MVP"
+      }
+    },
+    {
+      "id": "vocab-interview-v3-01",
+      "kind": "vocab",
+      "subject": "english",
+      "domain": "scene-vocabulary",
+      "options": [
+        "候选人；应试者",
+        "面试官",
+        "证书"
+      ],
+      "answerIndex": 0,
+      "explanation": "场景主角，求职/竞选/考试三类阅读都高频",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "scene",
+        "vocabulary"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo 求职面试场景原创词卡",
+        "license": "原创",
+        "locator": "inputs/echo/build_v3.py"
+      },
+      "book": "kaoyan",
+      "word": "candidate",
+      "phonetic": "/ˈkændɪdət/",
+      "pos": "n.",
+      "meaningZh": "候选人；应试者",
+      "example": "The candidate waited outside the room.",
+      "sceneId": "interview_v3",
+      "hotspot": {
+        "x": 14,
+        "y": 93,
+        "zx": 17,
+        "zy": 68
+      },
+      "why": "场景主角，求职/竞选/考试三类阅读都高频"
+    },
+    {
+      "id": "vocab-interview-v3-02",
+      "kind": "vocab",
+      "subject": "english",
+      "domain": "scene-vocabulary",
+      "options": [
+        "紧张的；不安的",
+        "自信的",
+        "疲倦的"
+      ],
+      "answerIndex": 0,
+      "explanation": "画面里汗珠和表情直接对应，情绪词在阅读态度题常见",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "scene",
+        "vocabulary"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo 求职面试场景原创词卡",
+        "license": "原创",
+        "locator": "inputs/echo/build_v3.py"
+      },
+      "book": "kaoyan",
+      "word": "nervous",
+      "phonetic": "/ˈnɜːvəs/",
+      "pos": "adj.",
+      "meaningZh": "紧张的；不安的",
+      "example": "He felt nervous before the interview.",
+      "sceneId": "interview_v3",
+      "hotspot": {
+        "x": 15,
+        "y": 39,
+        "zx": 17,
+        "zy": 46
+      },
+      "why": "画面里汗珠和表情直接对应，情绪词在阅读态度题常见"
+    },
+    {
+      "id": "vocab-interview-v3-03",
+      "kind": "vocab",
+      "subject": "english",
+      "domain": "scene-vocabulary",
+      "options": [
+        "资格；资历；证书",
+        "质量；品质",
+        "数量"
+      ],
+      "answerIndex": 0,
+      "explanation": "手里的证书对应，易和 quality / quantity 混，适合做干扰项",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "scene",
+        "vocabulary"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo 求职面试场景原创词卡",
+        "license": "原创",
+        "locator": "inputs/echo/build_v3.py"
+      },
+      "book": "kaoyan",
+      "word": "qualification",
+      "phonetic": "/ˌkwɒlɪfɪˈkeɪʃn/",
+      "pos": "n.",
+      "meaningZh": "资格；资历；证书",
+      "example": "She has the right qualifications for the job.",
+      "sceneId": "interview_v3",
+      "hotspot": {
+        "x": 40,
+        "y": 70,
+        "zx": 39,
+        "zy": 58
+      },
+      "why": "手里的证书对应，易和 quality / quantity 混，适合做干扰项"
+    },
+    {
+      "id": "vocab-interview-v3-04",
+      "kind": "vocab",
+      "subject": "english",
+      "domain": "scene-vocabulary",
+      "options": [
+        "面试；采访",
+        "会议",
+        "讲座"
+      ],
+      "answerIndex": 0,
+      "explanation": "整页场景本身，写作和新闻类阅读都会用",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "scene",
+        "vocabulary"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo 求职面试场景原创词卡",
+        "license": "原创",
+        "locator": "inputs/echo/build_v3.py"
+      },
+      "book": "kaoyan",
+      "word": "interview",
+      "phonetic": "/ˈɪntəvjuː/",
+      "pos": "n./v.",
+      "meaningZh": "面试；采访",
+      "example": "The interview lasted thirty minutes.",
+      "sceneId": "interview_v3",
+      "hotspot": {
+        "x": 62,
+        "y": 36,
+        "zx": 66,
+        "zy": 55
+      },
+      "why": "整页场景本身，写作和新闻类阅读都会用"
+    },
+    {
+      "id": "vocab-interview-v3-05",
+      "kind": "vocab",
+      "subject": "english",
+      "domain": "scene-vocabulary",
+      "options": [
+        "给…留下深刻印象",
+        "表达",
+        "压迫"
+      ],
+      "answerIndex": 0,
+      "explanation": "竖拇指的面试官对应；派生 impression / impressive 一起带出，易和 express / oppress 混",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "scene",
+        "vocabulary"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo 求职面试场景原创词卡",
+        "license": "原创",
+        "locator": "inputs/echo/build_v3.py"
+      },
+      "book": "kaoyan",
+      "word": "impress",
+      "phonetic": "/ɪmˈpres/",
+      "pos": "v.",
+      "meaningZh": "给…留下深刻印象",
+      "example": "Her answers impressed the panel.",
+      "sceneId": "interview_v3",
+      "hotspot": {
+        "x": 84,
+        "y": 72,
+        "zx": 85,
+        "zy": 58
+      },
+      "why": "竖拇指的面试官对应；派生 impression / impressive 一起带出，易和 express / oppress 混"
+    },
+    {
+      "id": "math-s2-002",
+      "kind": "mcq",
+      "subject": "math",
+      "domain": "分数运算",
+      "prompt": "2/3 + 1/6 等于多少？",
+      "options": [
+        "1/2",
+        "2/3",
+        "5/6",
+        "1",
+        "7/6"
+      ],
+      "answerIndex": 2,
+      "explanation": "通分为 4/6 + 1/6 = 5/6。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "arithmetic",
+        "fraction"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创数学模拟题",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "math-s2-003",
+      "kind": "mcq",
+      "subject": "math",
+      "domain": "一元一次方程",
+      "prompt": "若 3x + 5 = 20，x 等于多少？",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "answerIndex": 2,
+      "explanation": "两边减 5 得 3x = 15，所以 x = 5。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "algebra",
+        "equation"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创数学模拟题",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "math-s2-004",
+      "kind": "mcq",
+      "subject": "math",
+      "domain": "百分比",
+      "prompt": "240 元商品打 15% 折扣后价格是多少？",
+      "options": [
+        "196",
+        "200",
+        "204",
+        "210",
+        "216"
+      ],
+      "answerIndex": 2,
+      "explanation": "折后支付 85%，240 × 0.85 = 204。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "percentage"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创数学模拟题",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "math-s2-005",
+      "kind": "mcq",
+      "subject": "math",
+      "domain": "平均数",
+      "prompt": "5 个数平均数为 18，再加入一个 30，新的平均数是多少？",
+      "options": [
+        "18",
+        "19",
+        "20",
+        "21",
+        "22"
+      ],
+      "answerIndex": 2,
+      "explanation": "原总和 90，加 30 得 120，120 ÷ 6 = 20。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "average"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创数学模拟题",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "math-s2-006",
+      "kind": "mcq",
+      "subject": "math",
+      "domain": "工程问题",
+      "prompt": "甲单独 6 天完成，乙单独 3 天完成，两人合作几天完成？",
+      "options": [
+        "1",
+        "1.5",
+        "2",
+        "2.5",
+        "3"
+      ],
+      "answerIndex": 2,
+      "explanation": "合计效率为 1/6 + 1/3 = 1/2，每天完成一半，需 2 天。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "work-rate"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创数学模拟题",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "math-s2-007",
+      "kind": "mcq",
+      "subject": "math",
+      "domain": "概率",
+      "prompt": "两枚公平骰子点数和为 7 的概率是多少？",
+      "options": [
+        "1/12",
+        "1/8",
+        "1/6",
+        "1/4",
+        "1/3"
+      ],
+      "answerIndex": 2,
+      "explanation": "和为 7 有 6 种，全部 36 种，概率为 6/36 = 1/6。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "probability"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创数学模拟题",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "math-s2-008",
+      "kind": "mcq",
+      "subject": "math",
+      "domain": "数列",
+      "prompt": "数列 2、5、10、17 的下一项是多少？",
+      "options": [
+        "22",
+        "24",
+        "26",
+        "28",
+        "30"
+      ],
+      "answerIndex": 2,
+      "explanation": "相邻差为 3、5、7，下一差为 9，所以为 26。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "sequence"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创数学模拟题",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "math-s2-009",
+      "kind": "mcq",
+      "subject": "math",
+      "domain": "不等式",
+      "prompt": "不等式 |x − 3| < 2 的解集是？",
+      "options": [
+        "x < 1",
+        "1 < x < 5",
+        "x > 5",
+        "−2 < x < 2",
+        "0 < x < 3"
+      ],
+      "answerIndex": 1,
+      "explanation": "距离 3 小于 2，故 x 在 1 与 5 之间。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "inequality"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创数学模拟题",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "math-s2-010",
+      "kind": "mcq",
+      "subject": "math",
+      "domain": "比例",
+      "prompt": "若 x:y = 3:5 且 x+y=64，x 等于多少？",
+      "options": [
+        "18",
+        "21",
+        "24",
+        "27",
+        "30"
+      ],
+      "answerIndex": 2,
+      "explanation": "总份数 8，每份 8，x=3×8=24。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "ratio"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创数学模拟题",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "math-s2-011",
+      "kind": "mcq",
+      "subject": "math",
+      "domain": "利息",
+      "prompt": "本金 1000 元，年单利率 5%，存 2 年利息是多少？",
+      "options": [
+        "50",
+        "75",
+        "100",
+        "125",
+        "150"
+      ],
+      "answerIndex": 2,
+      "explanation": "单利 = 1000 × 5% × 2 = 100 元。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "interest"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创数学模拟题",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "math-s2-012",
+      "kind": "mcq",
+      "subject": "math",
+      "domain": "集合",
+      "prompt": "40 人喜欢 A，25 人喜欢 B，10 人两者都喜欢，至少喜欢一种的有多少人？",
+      "options": [
+        "45",
+        "50",
+        "55",
+        "60",
+        "65"
+      ],
+      "answerIndex": 2,
+      "explanation": "容斥：40 + 25 − 10 = 55。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "set"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创数学模拟题",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "math-s2-013",
+      "kind": "mcq",
+      "subject": "math",
+      "domain": "浓度",
+      "prompt": "10 升 20% 溶液与若干升 50% 溶液混合成 30%，需要多少升 50% 溶液？",
+      "options": [
+        "2",
+        "4",
+        "5",
+        "6",
+        "8"
+      ],
+      "answerIndex": 2,
+      "explanation": "2 + 0.5x = 0.3(10+x)，解得 x=5。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "mixture"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创数学模拟题",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "math-s2-014",
+      "kind": "mcq",
+      "subject": "math",
+      "domain": "二次方程",
+      "prompt": "方程 x² − 5x + 6 = 0 的两根之和是多少？",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "answerIndex": 2,
+      "explanation": "由韦达定理，两根之和等于 −(−5)=5。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "quadratic"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创数学模拟题",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "math-s2-015",
+      "kind": "mcq",
+      "subject": "math",
+      "domain": "路程",
+      "prompt": "汽车以 60 千米/时行驶 1.5 小时，行驶了多少千米？",
+      "options": [
+        "75",
+        "80",
+        "90",
+        "100",
+        "120"
+      ],
+      "answerIndex": 2,
+      "explanation": "路程 = 速度 × 时间 = 60 × 1.5 = 90。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "distance"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创数学模拟题",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "math-s2-016",
+      "kind": "mcq",
+      "subject": "math",
+      "domain": "几何",
+      "prompt": "矩形周长为 30，长为 10，面积是多少？",
+      "options": [
+        "40",
+        "45",
+        "50",
+        "55",
+        "60"
+      ],
+      "answerIndex": 2,
+      "explanation": "2(10+w)=30，w=5，面积 10×5=50。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "geometry"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创数学模拟题",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "math-s2-017",
+      "kind": "mcq",
+      "subject": "math",
+      "domain": "数字问题",
+      "prompt": "两位数十位与个位之和为 9，十位比个位大 3，该数是多少？",
+      "options": [
+        "36",
+        "54",
+        "63",
+        "72",
+        "81"
+      ],
+      "answerIndex": 2,
+      "explanation": "个位 3，十位 6，组成 63。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "digits"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创数学模拟题",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "math-s2-018",
+      "kind": "mcq",
+      "subject": "math",
+      "domain": "统计",
+      "prompt": "数据 3、7、8、12、20 的中位数是多少？",
+      "options": [
+        "3",
+        "7",
+        "8",
+        "12",
+        "20"
+      ],
+      "answerIndex": 2,
+      "explanation": "五个有序数据的中间项是 8。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "median"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创数学模拟题",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "math-s2-019",
+      "kind": "mcq",
+      "subject": "math",
+      "domain": "增长率",
+      "prompt": "本金 100 元连续增长 2 年后为 121 元，年复合增长率是多少？",
+      "options": [
+        "5%",
+        "8%",
+        "10%",
+        "12%",
+        "15%"
+      ],
+      "answerIndex": 2,
+      "explanation": "100(1+r)²=121，故 1+r=1.1，r=10%。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "growth"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创数学模拟题",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "math-s2-020",
+      "kind": "mcq",
+      "subject": "math",
+      "domain": "函数",
+      "prompt": "若 f(x)=2x−1，则 f(4) 等于多少？",
+      "options": [
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "answerIndex": 2,
+      "explanation": "代入 x=4：2×4−1=7。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "function"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创数学模拟题",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "logic-s2-002",
+      "kind": "mcq",
+      "subject": "logic",
+      "domain": "因果削弱",
+      "prompt": "培训后业绩上升，所以培训提升了业绩。哪项最能削弱？",
+      "options": [
+        "培训材料很清楚",
+        "同期上线了更快的工具",
+        "培训只有两小时",
+        "业绩按月记录",
+        "员工喜欢培训"
+      ],
+      "answerIndex": 1,
+      "explanation": "若同期工具升级，业绩上升可能由工具造成，培训与结果的因果链被削弱。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "causality",
+        "weaken"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创逻辑模拟题",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "logic-s2-003",
+      "kind": "mcq",
+      "subject": "logic",
+      "domain": "演绎推理",
+      "prompt": "所有项目组成员都通过了测验。林是项目组成员。必然可推出？",
+      "options": [
+        "林通过了测验",
+        "林是组长",
+        "林喜欢测验",
+        "项目组只有林",
+        "测验很容易"
+      ],
+      "answerIndex": 0,
+      "explanation": "把“所有成员”规则应用到林这一成员，只有“林通过了测验”必然成立。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "deduction"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创逻辑模拟题",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "logic-s2-004",
+      "kind": "mcq",
+      "subject": "logic",
+      "domain": "充分条件",
+      "prompt": "如果警报已设置，指示灯就会闪烁。现在指示灯没有闪烁。可推出？",
+      "options": [
+        "警报没有设置",
+        "警报一定损坏",
+        "房间没人",
+        "灯泡一定正常",
+        "无法观察灯光"
+      ],
+      "answerIndex": 0,
+      "explanation": "由“设置警报→灯闪烁”的逆否命题，灯未闪烁可推出警报未设置。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "conditional"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创逻辑模拟题",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "logic-s2-005",
+      "kind": "mcq",
+      "subject": "logic",
+      "domain": "集合推理",
+      "prompt": "有些 A 是 B，所有 B 都是 C。必然可推出？",
+      "options": [
+        "有些 A 是 C",
+        "所有 A 都是 C",
+        "有些 C 不是 B",
+        "所有 C 都是 A",
+        "A 与 C 没关系"
+      ],
+      "answerIndex": 0,
+      "explanation": "那一部分既属于 A 又属于 B，而所有 B 属于 C，所以它也属于 C。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "set"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创逻辑模拟题",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "logic-s2-006",
+      "kind": "mcq",
+      "subject": "logic",
+      "domain": "集合推理",
+      "prompt": "没有 M 是 N，所有 P 都是 M。必然可推出？",
+      "options": [
+        "没有 P 是 N",
+        "所有 N 都是 P",
+        "有些 P 是 N",
+        "M 与 P 无关",
+        "所有 P 都是 N"
+      ],
+      "answerIndex": 0,
+      "explanation": "P 是 M 的子集，而 M 与 N 不相交，因此 P 与 N 也不相交。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "set"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创逻辑模拟题",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "logic-s2-007",
+      "kind": "mcq",
+      "subject": "logic",
+      "domain": "样本偏差",
+      "prompt": "只调查自愿报名者就断言全校学生都喜欢新食堂。哪项最能削弱？",
+      "options": [
+        "问卷很短",
+        "自愿者可能比其他学生更喜欢新食堂",
+        "食堂营业时间长",
+        "答案可匿名",
+        "新食堂有菜单"
+      ],
+      "answerIndex": 1,
+      "explanation": "自愿样本可能与全体学生不同，样本代表性不足会削弱总体结论。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "sampling",
+        "weaken"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创逻辑模拟题",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "logic-s2-008",
+      "kind": "mcq",
+      "subject": "logic",
+      "domain": "因果加强",
+      "prompt": "新学习软件能提高记忆效率。哪项最能加强？",
+      "options": [
+        "软件颜色明亮",
+        "随机分组且两组只差软件使用",
+        "很多人听说过软件",
+        "软件有登录页",
+        "使用者都很自律"
+      ],
+      "answerIndex": 1,
+      "explanation": "随机分组并控制其他条件，能更好地把效率差异归因于软件。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "experiment",
+        "strengthen"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创逻辑模拟题",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "logic-s2-009",
+      "kind": "mcq",
+      "subject": "logic",
+      "domain": "条件推理",
+      "prompt": "若周一开会，则周二提交纪要。周一确实开会。必然可推出？",
+      "options": [
+        "周二提交纪要",
+        "周二一定放假",
+        "周一没有纪要",
+        "会议一定线上",
+        "无法判断日期"
+      ],
+      "answerIndex": 0,
+      "explanation": "题干给出周一开会这一前件，直接得到周二提交纪要。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "conditional"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创逻辑模拟题",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "logic-s2-010",
+      "kind": "mcq",
+      "subject": "logic",
+      "domain": "析取推理",
+      "prompt": "甲乙两项只能选一项，不能同时选。若甲未选，必然？",
+      "options": [
+        "乙被选",
+        "甲乙都未选",
+        "甲乙都被选",
+        "无法选择",
+        "乙也未选"
+      ],
+      "answerIndex": 0,
+      "explanation": "“只能二选一”意味着恰好一项被选，甲未选则乙被选。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "exclusive-or"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创逻辑模拟题",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "logic-s2-011",
+      "kind": "mcq",
+      "subject": "logic",
+      "domain": "因果削弱",
+      "prompt": "降价后销量上升，因此销量上升由降价导致。哪项最能削弱？",
+      "options": [
+        "商品包装没变",
+        "同期进行了大规模广告投放",
+        "降价幅度明确",
+        "销量按周统计",
+        "顾客知道价格"
+      ],
+      "answerIndex": 1,
+      "explanation": "广告投放是同时发生的替代原因，无法把销量增长单独归因于降价。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "causality",
+        "weaken"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创逻辑模拟题",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "logic-s2-012",
+      "kind": "mcq",
+      "subject": "logic",
+      "domain": "充分性",
+      "prompt": "要判断 x 是否等于 6：①x+y=10；②y=4。下列判断正确？",
+      "options": [
+        "①单独足够",
+        "②单独足够",
+        "两者合在一起足够，单独都不够",
+        "任一单独都足够",
+        "合在一起仍不够"
+      ],
+      "answerIndex": 2,
+      "explanation": "两式合用可得 x=10−4=6；各自单独都不能确定 x。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "data-sufficiency"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创逻辑模拟题",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "logic-s2-013",
+      "kind": "mcq",
+      "subject": "logic",
+      "domain": "充分性",
+      "prompt": "要判断 n 是否为偶数：①n 能被 4 整除；②n 能被 6 整除。下列判断正确？",
+      "options": [
+        "①单独足够",
+        "②单独足够",
+        "两者合在一起足够，单独都不够",
+        "任一单独都足够",
+        "合在一起仍不够"
+      ],
+      "answerIndex": 3,
+      "explanation": "能被 4 或能被 6 整除都必为偶数，所以任一条件单独都足够。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "data-sufficiency"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创逻辑模拟题",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "logic-s2-014",
+      "kind": "mcq",
+      "subject": "logic",
+      "domain": "充分性",
+      "prompt": "要判断 a>b：①a−b=3；②b=0。下列判断正确？",
+      "options": [
+        "①单独足够",
+        "②单独足够",
+        "两者合在一起足够，单独都不够",
+        "任一单独都足够",
+        "合在一起仍不够"
+      ],
+      "answerIndex": 0,
+      "explanation": "条件①直接给出 a−b 为正，因此单独足够；②单独无法判断 a。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "data-sufficiency"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创逻辑模拟题",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "logic-s2-015",
+      "kind": "mcq",
+      "subject": "logic",
+      "domain": "隐藏假设",
+      "prompt": "员工运动者压力报告更低，因此运动能降低压力。论证必须假设？",
+      "options": [
+        "运动者与非运动者没有任何差别",
+        "运动者不是本来就更少焦虑的人",
+        "压力无法测量",
+        "报告一定匿名",
+        "运动没有成本"
+      ],
+      "answerIndex": 1,
+      "explanation": "若本来低焦虑的人更愿意运动，差异可能来自自选择而非运动效果。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "assumption"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创逻辑模拟题",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "logic-s2-016",
+      "kind": "mcq",
+      "subject": "logic",
+      "domain": "顺序",
+      "prompt": "A 在 B 前，B 在 C 前。必然成立的是？",
+      "options": [
+        "A 在 C 前",
+        "C 在 A 前",
+        "A 与 C 同时",
+        "B 在 A 前",
+        "无法比较 A 与 C"
+      ],
+      "answerIndex": 0,
+      "explanation": "前后关系具有传递性：A 在 B 前且 B 在 C 前，所以 A 在 C 前。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "ordering"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创逻辑模拟题",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "logic-s2-017",
+      "kind": "mcq",
+      "subject": "logic",
+      "domain": "必要条件",
+      "prompt": "只有持有门禁卡才能进入实验室。小周进入了实验室。必然可推出？",
+      "options": [
+        "小周持有门禁卡",
+        "小周是管理员",
+        "门一直开着",
+        "小周没有门禁卡",
+        "实验室无人"
+      ],
+      "answerIndex": 0,
+      "explanation": "“只有卡才能进”表示进入以持卡为必要条件，进入者必持卡。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "necessary-condition"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创逻辑模拟题",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "logic-s2-018",
+      "kind": "mcq",
+      "subject": "logic",
+      "domain": "枚举",
+      "prompt": "三项任务中至少完成两项。已完成甲，未完成乙。为了满足要求，丙应？",
+      "options": [
+        "完成丙",
+        "不完成丙",
+        "甲也要重做",
+        "乙必须先完成",
+        "无法判断"
+      ],
+      "answerIndex": 0,
+      "explanation": "已有甲一项，乙未完成，要达到至少两项只能完成丙。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "counting"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创逻辑模拟题",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "logic-s2-019",
+      "kind": "mcq",
+      "subject": "logic",
+      "domain": "比较",
+      "prompt": "方案甲成本低于方案乙，方案乙低于方案丙。必然成立的是？",
+      "options": [
+        "甲成本低于丙",
+        "丙成本低于甲",
+        "甲乙成本相同",
+        "乙丙成本相同",
+        "无法比较"
+      ],
+      "answerIndex": 0,
+      "explanation": "低于关系可传递，甲低于乙且乙低于丙，所以甲低于丙。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "ordering"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创逻辑模拟题",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "logic-s2-020",
+      "kind": "mcq",
+      "subject": "logic",
+      "domain": "解释",
+      "prompt": "记录显示早班迟到少，因此早班制度降低迟到。哪项最能提供替代解释？",
+      "options": [
+        "早班人数更多",
+        "早班员工本来住得更近",
+        "迟到按分钟记录",
+        "制度公告很清楚",
+        "考勤设备更新"
+      ],
+      "answerIndex": 1,
+      "explanation": "如果早班员工通勤更近，迟到少可能由通勤距离造成。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "causality",
+        "alternative"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创逻辑模拟题",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "vocab-study-v3-01",
+      "kind": "vocab",
+      "subject": "english",
+      "domain": "scene-vocabulary",
+      "options": [
+        "提纲；概述",
+        "结果；结论",
+        "入口；通道"
+      ],
+      "answerIndex": 0,
+      "explanation": "学习场景中先列提纲能帮助把握文章结构。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "scene",
+        "vocabulary",
+        "kaoyan"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 考研场景原创词卡",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      },
+      "book": "kaoyan",
+      "word": "outline",
+      "phonetic": "/ˈaʊtlaɪn/",
+      "pos": "n./v.",
+      "meaningZh": "提纲；概述",
+      "example": "She wrote an outline before reading the chapter.",
+      "sceneId": "study_v3",
+      "hotspot": {
+        "x": 18,
+        "y": 28,
+        "zx": 18,
+        "zy": 18
+      },
+      "why": "学习场景中先列提纲能帮助把握文章结构。"
+    },
+    {
+      "id": "vocab-study-v3-02",
+      "kind": "vocab",
+      "subject": "english",
+      "domain": "scene-vocabulary",
+      "options": [
+        "标出重点；亮点",
+        "隐藏；遮盖",
+        "复制；粘贴"
+      ],
+      "answerIndex": 0,
+      "explanation": "阅读笔记里 highlight 常表示标出重点。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "scene",
+        "vocabulary",
+        "kaoyan"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 考研场景原创词卡",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      },
+      "book": "kaoyan",
+      "word": "highlight",
+      "phonetic": "/ˈhaɪlaɪt/",
+      "pos": "v./n.",
+      "meaningZh": "标出重点；亮点",
+      "example": "Please highlight the key sentence.",
+      "sceneId": "study_v3",
+      "hotspot": {
+        "x": 48,
+        "y": 38,
+        "zx": 18,
+        "zy": 18
+      },
+      "why": "阅读笔记里 highlight 常表示标出重点。"
+    },
+    {
+      "id": "vocab-study-v3-03",
+      "kind": "vocab",
+      "subject": "english",
+      "domain": "scene-vocabulary",
+      "options": [
+        "回忆；召回",
+        "拒绝；否认",
+        "预测；猜测"
+      ],
+      "answerIndex": 0,
+      "explanation": "不看答案回忆定义，是主动检索练习。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "scene",
+        "vocabulary",
+        "kaoyan"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 考研场景原创词卡",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      },
+      "book": "kaoyan",
+      "word": "recall",
+      "phonetic": "/rɪˈkɔːl/",
+      "pos": "v./n.",
+      "meaningZh": "回忆；召回",
+      "example": "Try to recall the definition without looking.",
+      "sceneId": "study_v3",
+      "hotspot": {
+        "x": 82,
+        "y": 30,
+        "zx": 18,
+        "zy": 18
+      },
+      "why": "不看答案回忆定义，是主动检索练习。"
+    },
+    {
+      "id": "vocab-study-v3-04",
+      "kind": "vocab",
+      "subject": "english",
+      "domain": "scene-vocabulary",
+      "options": [
+        "集中；专注",
+        "分散；稀释",
+        "延迟；推迟"
+      ],
+      "answerIndex": 0,
+      "explanation": "安静环境常帮助学习者 concentrate on a task。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "scene",
+        "vocabulary",
+        "kaoyan"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 考研场景原创词卡",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      },
+      "book": "kaoyan",
+      "word": "concentrate",
+      "phonetic": "/ˈkɒnsəntreɪt/",
+      "pos": "v.",
+      "meaningZh": "集中；专注",
+      "example": "A quiet room helps me concentrate.",
+      "sceneId": "study_v3",
+      "hotspot": {
+        "x": 24,
+        "y": 65,
+        "zx": 18,
+        "zy": 18
+      },
+      "why": "安静环境常帮助学习者 concentrate on a task。"
+    },
+    {
+      "id": "vocab-study-v3-05",
+      "kind": "vocab",
+      "subject": "english",
+      "domain": "scene-vocabulary",
+      "options": [
+        "日程；安排",
+        "证据；证明",
+        "空间；范围"
+      ],
+      "answerIndex": 0,
+      "explanation": "把复习任务写入 schedule 可减少临时决策。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "scene",
+        "vocabulary",
+        "kaoyan"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 考研场景原创词卡",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      },
+      "book": "kaoyan",
+      "word": "schedule",
+      "phonetic": "/ˈʃedjuːl/",
+      "pos": "n./v.",
+      "meaningZh": "日程；安排",
+      "example": "I made a study schedule for the week.",
+      "sceneId": "study_v3",
+      "hotspot": {
+        "x": 70,
+        "y": 66,
+        "zx": 18,
+        "zy": 18
+      },
+      "why": "把复习任务写入 schedule 可减少临时决策。"
+    },
+    {
+      "id": "vocab-study-v3-06",
+      "kind": "vocab",
+      "subject": "english",
+      "domain": "scene-vocabulary",
+      "options": [
+        "准确的",
+        "复杂的",
+        "偶然的"
+      ],
+      "answerIndex": 0,
+      "explanation": "核对答案时要关注是否 accurate，而不只看速度。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "scene",
+        "vocabulary",
+        "kaoyan"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 考研场景原创词卡",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      },
+      "book": "kaoyan",
+      "word": "accurate",
+      "phonetic": "/ˈækjərət/",
+      "pos": "adj.",
+      "meaningZh": "准确的",
+      "example": "Check that your answer is accurate.",
+      "sceneId": "study_v3",
+      "hotspot": {
+        "x": 78,
+        "y": 82,
+        "zx": 18,
+        "zy": 18
+      },
+      "why": "核对答案时要关注是否 accurate，而不只看速度。"
+    },
+    {
+      "id": "vocab-meeting-v3-01",
+      "kind": "vocab",
+      "subject": "english",
+      "domain": "scene-vocabulary",
+      "options": [
+        "议程",
+        "利润",
+        "仓库"
+      ],
+      "answerIndex": 0,
+      "explanation": "会议开始前通常先确认 agenda 上的项目。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "scene",
+        "vocabulary",
+        "mba"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 MBA场景原创词卡",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      },
+      "book": "mba",
+      "word": "agenda",
+      "phonetic": "/əˈdʒendə/",
+      "pos": "n.",
+      "meaningZh": "议程",
+      "example": "The first item on the agenda is the budget.",
+      "sceneId": "meeting_v3",
+      "hotspot": {
+        "x": 16,
+        "y": 25,
+        "zx": 18,
+        "zy": 18
+      },
+      "why": "会议开始前通常先确认 agenda 上的项目。"
+    },
+    {
+      "id": "vocab-meeting-v3-02",
+      "kind": "vocab",
+      "subject": "english",
+      "domain": "scene-vocabulary",
+      "options": [
+        "预算；编预算",
+        "顾客；客户",
+        "合同；协议"
+      ],
+      "answerIndex": 0,
+      "explanation": "项目会议要先看预算，再讨论资源安排。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "scene",
+        "vocabulary",
+        "mba"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 MBA场景原创词卡",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      },
+      "book": "mba",
+      "word": "budget",
+      "phonetic": "/ˈbʌdʒɪt/",
+      "pos": "n./v.",
+      "meaningZh": "预算；编预算",
+      "example": "The team reviewed the project budget.",
+      "sceneId": "meeting_v3",
+      "hotspot": {
+        "x": 48,
+        "y": 38,
+        "zx": 18,
+        "zy": 18
+      },
+      "why": "项目会议要先看预算，再讨论资源安排。"
+    },
+    {
+      "id": "vocab-meeting-v3-03",
+      "kind": "vocab",
+      "subject": "english",
+      "domain": "scene-vocabulary",
+      "options": [
+        "策略；战略",
+        "库存；存货",
+        "噪音；嘈杂"
+      ],
+      "answerIndex": 0,
+      "explanation": "strategy 关注长期方向，不只是某一次行动。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "scene",
+        "vocabulary",
+        "mba"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 MBA场景原创词卡",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      },
+      "book": "mba",
+      "word": "strategy",
+      "phonetic": "/ˈstrætədʒi/",
+      "pos": "n.",
+      "meaningZh": "策略；战略",
+      "example": "The new strategy focuses on steady growth.",
+      "sceneId": "meeting_v3",
+      "hotspot": {
+        "x": 82,
+        "y": 27,
+        "zx": 18,
+        "zy": 18
+      },
+      "why": "strategy 关注长期方向，不只是某一次行动。"
+    },
+    {
+      "id": "vocab-meeting-v3-04",
+      "kind": "vocab",
+      "subject": "english",
+      "domain": "scene-vocabulary",
+      "options": [
+        "截止日期",
+        "出发地点",
+        "折扣价格"
+      ],
+      "answerIndex": 0,
+      "explanation": "项目管理中 deadline 是需要按时完成的时间点。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "scene",
+        "vocabulary",
+        "mba"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 MBA场景原创词卡",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      },
+      "book": "mba",
+      "word": "deadline",
+      "phonetic": "/ˈdedlaɪn/",
+      "pos": "n.",
+      "meaningZh": "截止日期",
+      "example": "We must meet the deadline on Friday.",
+      "sceneId": "meeting_v3",
+      "hotspot": {
+        "x": 26,
+        "y": 65,
+        "zx": 18,
+        "zy": 18
+      },
+      "why": "项目管理中 deadline 是需要按时完成的时间点。"
+    },
+    {
+      "id": "vocab-meeting-v3-05",
+      "kind": "vocab",
+      "subject": "english",
+      "domain": "scene-vocabulary",
+      "options": [
+        "谈判；协商",
+        "测量；计算",
+        "搬运；运输"
+      ],
+      "answerIndex": 0,
+      "explanation": "双方就合同条款交换条件时是在 negotiate。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "scene",
+        "vocabulary",
+        "mba"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 MBA场景原创词卡",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      },
+      "book": "mba",
+      "word": "negotiate",
+      "phonetic": "/nɪˈɡəʊʃieɪt/",
+      "pos": "v.",
+      "meaningZh": "谈判；协商",
+      "example": "They will negotiate a fair contract.",
+      "sceneId": "meeting_v3",
+      "hotspot": {
+        "x": 68,
+        "y": 65,
+        "zx": 18,
+        "zy": 18
+      },
+      "why": "双方就合同条款交换条件时是在 negotiate。"
+    },
+    {
+      "id": "vocab-meeting-v3-06",
+      "kind": "vocab",
+      "subject": "english",
+      "domain": "scene-vocabulary",
+      "options": [
+        "反馈；意见",
+        "燃料；能源",
+        "方向；朝向"
+      ],
+      "answerIndex": 0,
+      "explanation": "收集 feedback 能帮助团队改进方案。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "scene",
+        "vocabulary",
+        "mba"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 MBA场景原创词卡",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      },
+      "book": "mba",
+      "word": "feedback",
+      "phonetic": "/ˈfiːdbæk/",
+      "pos": "n.",
+      "meaningZh": "反馈；意见",
+      "example": "The designer asked for feedback.",
+      "sceneId": "meeting_v3",
+      "hotspot": {
+        "x": 82,
+        "y": 82,
+        "zx": 18,
+        "zy": 18
+      },
+      "why": "收集 feedback 能帮助团队改进方案。"
+    },
+    {
+      "id": "sentence-s2-001",
+      "kind": "sentence",
+      "subject": "english",
+      "domain": "cn2en",
+      "prompt": "我每天早上读十分钟。",
+      "answer": "I read for ten minutes every morning.",
+      "hint": "注意时长短语 for ten minutes 和时间状语 every morning。",
+      "grammar": "一般现在时：主语 I + 动词 read + 时长 + 时间。",
+      "options": [],
+      "explanation": "一般现在时：主语 I + 动词 read + 时长 + 时间。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "cn2en",
+        "sentence",
+        "daily"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创中译英句包",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "sentence-s2-002",
+      "kind": "sentence",
+      "subject": "english",
+      "domain": "cn2en",
+      "prompt": "她正在整理会议记录。",
+      "answer": "She is organizing the meeting notes.",
+      "hint": "正在发生的动作要用 is organizing。",
+      "grammar": "现在进行时：主语 + be + 动词-ing。",
+      "options": [],
+      "explanation": "现在进行时：主语 + be + 动词-ing。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "cn2en",
+        "sentence",
+        "present-continuous"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创中译英句包",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "sentence-s2-003",
+      "kind": "sentence",
+      "subject": "english",
+      "domain": "cn2en",
+      "prompt": "我们已经完成计划。",
+      "answer": "We have finished the plan.",
+      "hint": "“已经”提示 have finished。",
+      "grammar": "现在完成时：have/has + 过去分词。",
+      "options": [],
+      "explanation": "现在完成时：have/has + 过去分词。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "cn2en",
+        "sentence",
+        "present-perfect"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创中译英句包",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "sentence-s2-004",
+      "kind": "sentence",
+      "subject": "english",
+      "domain": "cn2en",
+      "prompt": "如果下雨，我们就改期。",
+      "answer": "If it rains, we will reschedule.",
+      "hint": "if 从句用一般现在时，主句用 will。",
+      "grammar": "第一条件句：If + 一般现在时，主句 will + 动词。",
+      "options": [],
+      "explanation": "第一条件句：If + 一般现在时，主句 will + 动词。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "cn2en",
+        "sentence",
+        "conditional"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创中译英句包",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "sentence-s2-005",
+      "kind": "sentence",
+      "subject": "english",
+      "domain": "cn2en",
+      "prompt": "这份报告比上一份更清晰。",
+      "answer": "This report is clearer than the previous one.",
+      "hint": "比较级 clearer 后接 than。",
+      "grammar": "形容词比较级：be + clearer + than。",
+      "options": [],
+      "explanation": "形容词比较级：be + clearer + than。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "cn2en",
+        "sentence",
+        "comparative"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创中译英句包",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "sentence-s2-006",
+      "kind": "sentence",
+      "subject": "english",
+      "domain": "cn2en",
+      "prompt": "请把重点词圈出来。",
+      "answer": "Please circle the key words.",
+      "hint": "祈使句直接用动词原形 circle。",
+      "grammar": "祈使句：Please + 动词原形 + 宾语。",
+      "options": [],
+      "explanation": "祈使句：Please + 动词原形 + 宾语。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "cn2en",
+        "sentence",
+        "imperative"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创中译英句包",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "sentence-s2-007",
+      "kind": "sentence",
+      "subject": "english",
+      "domain": "cn2en",
+      "prompt": "他昨天没有参加讨论。",
+      "answer": "He did not join the discussion yesterday.",
+      "hint": "过去否定用 did not，后面动词回到原形。",
+      "grammar": "一般过去时否定：did not + 动词原形。",
+      "options": [],
+      "explanation": "一般过去时否定：did not + 动词原形。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "cn2en",
+        "sentence",
+        "past"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创中译英句包",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "sentence-s2-008",
+      "kind": "sentence",
+      "subject": "english",
+      "domain": "cn2en",
+      "prompt": "你能解释这个步骤吗？",
+      "answer": "Can you explain this step?",
+      "hint": "Can 后面接动词原形 explain。",
+      "grammar": "情态动词疑问句：Can + 主语 + 动词原形？",
+      "options": [],
+      "explanation": "情态动词疑问句：Can + 主语 + 动词原形？",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "cn2en",
+        "sentence",
+        "modal"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创中译英句包",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "sentence-s2-009",
+      "kind": "sentence",
+      "subject": "english",
+      "domain": "cn2en",
+      "prompt": "我想先确认时间。",
+      "answer": "I want to confirm the time first.",
+      "hint": "want 后面接 to confirm。",
+      "grammar": "want to do：want + to + 动词原形。",
+      "options": [],
+      "explanation": "want to do：want + to + 动词原形。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "cn2en",
+        "sentence",
+        "infinitive"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创中译英句包",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "sentence-s2-010",
+      "kind": "sentence",
+      "subject": "english",
+      "domain": "cn2en",
+      "prompt": "他们正在寻找更简单的方案。",
+      "answer": "They are looking for a simpler solution.",
+      "hint": "look for 是“寻找”，比较级 simpler 修饰 solution。",
+      "grammar": "现在进行时 + look for 短语动词。",
+      "options": [],
+      "explanation": "现在进行时 + look for 短语动词。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "cn2en",
+        "sentence",
+        "phrasal"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创中译英句包",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "sentence-s2-011",
+      "kind": "sentence",
+      "subject": "english",
+      "domain": "cn2en",
+      "prompt": "会议在三点开始。",
+      "answer": "The meeting starts at three.",
+      "hint": "固定日程可用一般现在时。",
+      "grammar": "一般现在时表示安排：The meeting starts…",
+      "options": [],
+      "explanation": "一般现在时表示安排：The meeting starts…",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "cn2en",
+        "sentence",
+        "schedule"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创中译英句包",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "sentence-s2-012",
+      "kind": "sentence",
+      "subject": "english",
+      "domain": "cn2en",
+      "prompt": "我花了两小时复习。",
+      "answer": "I spent two hours reviewing.",
+      "hint": "spend 后面接时间和动名词 reviewing。",
+      "grammar": "spend time doing：spend + 时间 + 动词-ing。",
+      "options": [],
+      "explanation": "spend time doing：spend + 时间 + 动词-ing。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "cn2en",
+        "sentence",
+        "gerund"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创中译英句包",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "sentence-s2-013",
+      "kind": "sentence",
+      "subject": "english",
+      "domain": "cn2en",
+      "prompt": "这个例子说明了差异。",
+      "answer": "This example shows the difference.",
+      "hint": "主语 This example 是第三人称单数，show 要加 s。",
+      "grammar": "一般现在时三单：主语 + shows + 宾语。",
+      "options": [],
+      "explanation": "一般现在时三单：主语 + shows + 宾语。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "cn2en",
+        "sentence",
+        "third-person"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创中译英句包",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "sentence-s2-014",
+      "kind": "sentence",
+      "subject": "english",
+      "domain": "cn2en",
+      "prompt": "除非你保存，否则修改会丢失。",
+      "answer": "Unless you save, the changes will be lost.",
+      "hint": "unless 表示“除非”，从句里不用 will。",
+      "grammar": "unless 条件句：Unless + 一般现在时，主句 will。",
+      "options": [],
+      "explanation": "unless 条件句：Unless + 一般现在时，主句 will。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "cn2en",
+        "sentence",
+        "unless"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创中译英句包",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "sentence-s2-015",
+      "kind": "sentence",
+      "subject": "english",
+      "domain": "cn2en",
+      "prompt": "她被要求提前到达。",
+      "answer": "She was asked to arrive early.",
+      "hint": "被要求用 was asked，to arrive 是不定式。",
+      "grammar": "一般过去时被动：was/were + 过去分词。",
+      "options": [],
+      "explanation": "一般过去时被动：was/were + 过去分词。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "cn2en",
+        "sentence",
+        "passive"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创中译英句包",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "sentence-s2-016",
+      "kind": "sentence",
+      "subject": "english",
+      "domain": "cn2en",
+      "prompt": "我们需要把问题分成两部分。",
+      "answer": "We need to divide the problem into two parts.",
+      "hint": "need 后面接 to divide，固定搭配 divide into。",
+      "grammar": "need to do：need + to + 动词原形。",
+      "options": [],
+      "explanation": "need to do：need + to + 动词原形。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "cn2en",
+        "sentence",
+        "infinitive"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创中译英句包",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "sentence-s2-017",
+      "kind": "sentence",
+      "subject": "english",
+      "domain": "cn2en",
+      "prompt": "我不确定答案是否正确。",
+      "answer": "I am not sure whether the answer is correct.",
+      "hint": "whether 引导嵌入的一般疑问句。",
+      "grammar": "形容词后接 whether 从句表达不确定。",
+      "options": [],
+      "explanation": "形容词后接 whether 从句表达不确定。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "cn2en",
+        "sentence",
+        "clause"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创中译英句包",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "sentence-s2-018",
+      "kind": "sentence",
+      "subject": "english",
+      "domain": "cn2en",
+      "prompt": "完成后请告诉我。",
+      "answer": "Please tell me after you finish.",
+      "hint": "after 从句表示将来时也常用一般现在时。",
+      "grammar": "时间状语从句：after + 主语 + 一般现在时。",
+      "options": [],
+      "explanation": "时间状语从句：after + 主语 + 一般现在时。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "cn2en",
+        "sentence",
+        "time-clause"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创中译英句包",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "sentence-s2-019",
+      "kind": "sentence",
+      "subject": "english",
+      "domain": "cn2en",
+      "prompt": "这次练习帮助我发现弱点。",
+      "answer": "This practice helps me find my weak points.",
+      "hint": "help 后可接宾语加动词原形 find。",
+      "grammar": "help + 宾语 + 动词原形。",
+      "options": [],
+      "explanation": "help + 宾语 + 动词原形。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "cn2en",
+        "sentence",
+        "causative"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创中译英句包",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    },
+    {
+      "id": "sentence-s2-020",
+      "kind": "sentence",
+      "subject": "english",
+      "domain": "cn2en",
+      "prompt": "虽然很累，他还是继续学习。",
+      "answer": "Although he was tired, he kept studying.",
+      "hint": "although 引导让步从句，keep 后接 studying。",
+      "grammar": "让步从句 + keep doing：Although + 从句，主句 keep + -ing。",
+      "options": [],
+      "explanation": "让步从句 + keep doing：Although + 从句，主句 keep + -ing。",
+      "difficulty": 3,
+      "holdout": false,
+      "tags": [
+        "cn2en",
+        "sentence",
+        "although"
+      ],
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S2 原创中译英句包",
+        "license": "CC0-1.0（原创，个人非商用）",
+        "locator": "scripts/generate_s2_content.mjs",
+        "attribution": "Echo Merge S2"
+      }
+    }
+  ]
+}

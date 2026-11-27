@@ -1,0 +1,96 @@
+{
+  "session": "01a1e415-9c29-73c0-868e-607b72f2ad3e",
+  "result": "PROPOSAL_ONLY_NOT_APPLIED",
+  "requested_unfreeze": "Only K2G1_Skeleton_06 approved standing position / X location",
+  "actual_current_capsule_hits": 23,
+  "actual_current_hit_frames": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "actual_current_pair": [
+    "K2G1_Skeleton_06",
+    "DESK_WORK.002"
+  ],
+  "current_root_location_m": [
+    20.399999618530273,
+    6.599999904632568,
+    0.0
+  ],
+  "candidates": [
+    {
+      "dx_m": -0.007,
+      "counterfactual_hits": 0,
+      "minimum_clearance_m": 0.00015546302353344754,
+      "minimum": {
+        "frame": 1,
+        "obstacle": "DESK_WORK.002",
+        "surface_distance_m": 0.18015554619442387,
+        "signed_clearance_m": 0.00015546302353344754,
+        "centerline_midpoint_inside": "outside",
+        "closest_centerline_point_world_m": [
+          20.39299964904785,
+          6.599999904632568,
+          0.7119998931884766
+        ],
+        "closest_mesh_point_world_m": [
+          20.520336151123047,
+          6.536820888519287,
+          0.8226789236068726
+        ],
+        "tested_triangle_count": 137
+      },
+      "frames_evaluated": 270
+    },
+    {
+      "dx_m": -0.01,
+      "counterfactual_hits": 0,
+      "minimum_clearance_m": 0.0022884462776439907,
+      "minimum": {
+        "frame": 1,
+        "obstacle": "DESK_WORK.002",
+        "surface_distance_m": 0.1822885294485344,
+        "signed_clearance_m": 0.0022884462776439907,
+        "centerline_midpoint_inside": "outside",
+        "closest_centerline_point_world_m": [
+          20.389999389648438,
+          6.599999904632568,
+          0.7119998931884766
+        ],
+        "closest_mesh_point_world_m": [
+          20.520336151123047,
+          6.536820888519287,
+          0.8226789236068726
+        ],
+        "tested_triangle_count": 140
+      },
+      "frames_evaluated": 270
+    }
+  ],
+  "scene_modified": false,
+  "new_proxy_created": false,
+  "capsule_size_changed": false,
+  "threshold_changed": false,
+  "method": "Same frozen capsule and distance functions, translating only the two axis endpoints numerically. No Blender object or keyframe was modified. Existing actual-scene summary remains hits=23.",
+  "verification_limit": "Counterfactual capsule-to-static-solid check only. Applied scene still requires real 270-frame revalidation, visible asset check, rebake/save/reopen, furniture work and final visual gates."
+}

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>创意库 · 测试素材命名规则草稿 v0</title>
+<style>
+:root{
+  --bg:#f5f7fb; --card:#fff; --ink:#1c2430; --muted:#5b6573;
+  --line:#e6eaf0; --blue:#2b6de0; --blue-soft:#e8f0fe;
+  --header:#eef4ff; --green:#0f8a4b; --green-soft:#e8f7ee;
+  --red:#c0392b; --red-soft:#fdeeee; --amber:#9a6b00; --amber-soft:#fff6de;
+  --shadow:0 1px 2px rgba(16,24,40,.04), 0 8px 24px rgba(16,24,40,.06);
+  --radius:14px;
+  --font:"Noto Sans CJK SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 var(--font)}
+.page{width:min(920px,calc(100% - 32px));margin:24px auto 56px}
+.hero{background:linear-gradient(180deg,#f7faff 0%,var(--header) 100%);border:1px solid #d9e4fb;border-radius:18px;padding:22px 24px 18px;box-shadow:var(--shadow)}
+.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:-.02em;color:#1a3d8f}
+.hero .sub{color:#3c5aa0;font-size:13px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+.badge{display:inline-flex;align-items:center;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;border:1px solid transparent}
+.badge.ok{background:var(--green-soft);color:var(--green);border-color:#c9ebd6}
+.badge.info{background:var(--blue-soft);color:var(--blue);border-color:#c9daf8}
+.badge.warn{background:var(--amber-soft);color:var(--amber);border-color:#f0e0a8}
+h2{font-size:16px;margin:26px 0 10px;display:flex;align-items:baseline;gap:8px}
+h2 .n{color:var(--blue);font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 8px;font-size:14px}
+.metric{font-size:13px;color:var(--muted)}
+.metric b{display:block;font-size:22px;color:var(--ink);line-height:1.2;margin-bottom:4px}
+.ok{color:var(--green);font-weight:600}
+.warn{color:var(--amber);font-weight:600}
+.bad{color:var(--red);font-weight:600}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);font-size:13px}
+th:first-child,td:first-child{white-space:nowrap;width:4.5em}
+th{background:#f8fafc;color:#4b5565;font-weight:600;font-size:12px}
+tr:last-child td{border-bottom:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:#f3f5f8;padding:1px 5px;border-radius:4px}
+.ex{background:#f8fafc;border:1px dashed #d5dbe3;border-radius:10px;padding:10px 12px;margin:8px 0 0;font-size:12.5px}
+.note{font-size:12.5px;color:var(--muted);margin-top:8px}
+.footer{margin-top:28px;color:#8a93a0;font-size:12px}
+@media print{
+  body{background:#fff}
+  .page{width:auto;margin:0;padding:0}
+  .hero,.card,table{box-shadow:none}
+  h2{break-after:avoid}
+  .card,table,tr{break-inside:avoid}
+}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="hero">
+    <h1>创意库 · 测试素材命名规则</h1>
+    <div class="sub">草稿 v0 · 2026-11-11 · 需处理和判断 · 词表与规则均未冻结</div>
+    <div class="badges">
+      <span class="badge info">最新稿</span>
+      <span class="badge ok">历史文件名不动</span>
+      <span class="badge ok">官方 LABEL_NAME 保留</span>
+      <span class="badge warn">词表不冻</span>
+    </div>
+  </header>
+
+  <h2><span class="n">1</span> 请你拍板</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>待处理</h3>
+      <p class="metric"><b>3 个选项</b>后续测试素材命名层，以及词表要不要先冻。</p>
+      <p>飞书卡片和本页都列了同一组选项，点一边即可。未点头前不改成片命名、不改创意库页面。</p>
+    </div>
+    <div class="card">
+      <h3>建议</h3>
+      <p class="ok">按这层命名规则试行；词表先不冻；模块②先追踪「真人」「塔防」。</p>
+      <p class="note">其余官方方向先作候选。LABEL 全历史字典和文件名 3136 个解析词尚未逐条收，冻前如需可再补，仍不新造。</p>
+    </div>
+  </div>
+
+  <h2><span class="n">2</span> 新增追踪层（只用于新产出）</h2>
+  <div class="card">
+    <p>在现有成片名（编号 + 原有比例 / 语言 / 日期等段）<strong>末尾固定追加两段</strong>：</p>
+    <div class="ex"><code>{现有成片名}_T-{专题原词}_V-{测的变量}</code></div>
+    <p class="note"><code>T-</code> 用词必须是已收词表里的原词，不新造；一条可挂多个专题，用 <code>+</code> 连接。没有变量的母版写 <code>V-母版</code>。历史素材没有这两段时，库里回退读 LABEL_NAME 和旧后缀，对不上标「未标注」，不改旧名。</p>
+    <div class="ex">K1 示例：<code>KOA_xxxxxZ01_169_EN_20261112_ARS_T-真人+塔防_V-AOF包装</code><br>
+    K2 示例：<code>K2_008A01_T-数值成长表达_V-母版</code><br>
+    孵化示例：<code>INC_W4_xx_T-城建生存/注意力分配_V-日建夜守</code></div>
+  </div>
+
+  <h2><span class="n">3</span> 模块②建议先认的专项</h2>
+  <table>
+    <thead><tr><th>专项</th><th>已有原词（并列不合并）</th><th>注意</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>真人</td>
+        <td>多源同词「真人」（编号字母 Z、生产大类、dsp 父级/子标签、文件名样例）</td>
+        <td>近词单列：真人实拍管线、真人出镜（片段层）、拟真；U=「AI拟真的玩法」，不合并</td>
+      </tr>
+      <tr>
+        <td>塔防</td>
+        <td>战地塔防 / 塔防 / 策略塔防 / 塔防^策略 / 跑酷+塔防</td>
+        <td>编号字母 T=贴片，不是塔防。孵化「射击塔防」不并进 K1 表。8–9 月新素材 LABEL 切片未见「战地塔防」</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="note">候选专项仍挂着，等你点哪些升成追踪专题：军团对抗、经营建造、世界观、骑砍等官方 LABEL；以及 dsp 里的 SLG、模拟经营、抡大刀、王权、吞噬、BN、RPG、KG圈地、3624 等。图片 / 轮播 / 无标签 / 其他不升方向专项。NEO 不进。</p>
+
+  <h2><span class="n">4</span> 词表与缺口</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>已收（不冻）</h3>
+      <p>K2 + 孵化词表、模块② K1 专项词表均从现有命名收，不新造。K2 已产编号里目前没有专题词；孵化专题词在方向卡标题和 chip、周筛「轮换大类」里。</p>
+    </div>
+    <div class="card">
+      <h3>缺口</h3>
+      <p class="bad">未拉 LABEL 全历史字典；文件名解析 3136 个标签未逐词收。</p>
+      <p class="note">冻前如需可再补，仍不新造词。</p>
+    </div>
+  </div>
+
+  <h2><span class="n">5</span> 飞书推送规则（已按你今晚口径执行）</h2>
+  <table>
+    <thead><tr><th>规则</th><th>做法</th></tr></thead>
+    <tbody>
+      <tr><td>推送形态</td><td>用飞书卡片组件做成可扫读的卡片，不要只发纯文本。</td></tr>
+      <tr><td>不发 md</td><td>以后不再把 md 文件推到你飞书。</td></tr>
+      <tr><td>方案 / 计划</td><td>需要你处理和判断的，输出 PDF（手机）或 HTML（电脑浏览器）。</td></tr>
+      <tr><td>完整版式</td><td>飞书卡片做不到日报那种完整版式时，改走 AdClaw HTML 报告，再把链接做进卡片。</td></tr>
+    </tbody>
+  </table>
+  <p class="note">本次先发飞书卡片 + 本页 HTML / PDF。AdClaw 报告上传在公司 PC（<code>adclaw-cli report upload</code>），我这台电脑没有登录态，链接稍后补，不挡你先看稿。</p>
+
+  <div class="footer">内部草稿 · 非正式冻结文件 · 生成于 2026-11-11 23:35 Asia/Shanghai</div>
+</div>
+</body>
+</html>

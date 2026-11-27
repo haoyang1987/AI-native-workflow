@@ -1,0 +1,124 @@
+{
+  "stage": "G1_FLAIL_r3",
+  "session": "01a1d8f4-b7e5-7a20-a735-2dbf6d04e946",
+  "grip_parent": "GP_HeroRig/Wrist_R (BONE)",
+  "grip_objects": [
+    {
+      "name": "R2_FlailHandle",
+      "parent": "GP_HeroRig",
+      "parent_type": "BONE",
+      "parent_bone": "Wrist_R"
+    },
+    {
+      "name": "R2_GripShaft",
+      "parent": "GP_HeroRig",
+      "parent_type": "BONE",
+      "parent_bone": "Wrist_R"
+    }
+  ],
+  "grip_world_height_m": {
+    "first": 0.93135666847229,
+    "min": 0.7946467399597168,
+    "max": 1.2382516860961914
+  },
+  "hand_attachment": true,
+  "max_hand_mesh_grip_distance_m": 0.00022710320810739195,
+  "shot_length_changed": false,
+  "ball_location_keyframes": false,
+  "ball_diameter_m": [
+    1.0399997234344482,
+    1.0399996042251587,
+    1.0399999618530273
+  ],
+  "links": 12,
+  "joint_count": 13,
+  "chain_initial_grip_to_ball_center_m": 2.439932418829329,
+  "handle_kinematic": true,
+  "ball_kinematic": false,
+  "solver": "Bullet",
+  "substeps_per_frame": 12,
+  "solver_iterations": 100,
+  "route_matrix_max_difference": 0,
+  "camera_matrix_max_difference": 0,
+  "chain_geometry_and_constraint_types_changed": false,
+  "joints": [
+    {
+      "name": "R2_FlailJoint_00",
+      "type": "FIXED",
+      "object1": "R2_FlailHandle",
+      "object2": "R2_FlailLink_00"
+    },
+    {
+      "name": "R2_FlailJoint_01",
+      "type": "HINGE",
+      "object1": "R2_FlailLink_00",
+      "object2": "R2_FlailLink_01"
+    },
+    {
+      "name": "R2_FlailJoint_02",
+      "type": "HINGE",
+      "object1": "R2_FlailLink_01",
+      "object2": "R2_FlailLink_02"
+    },
+    {
+      "name": "R2_FlailJoint_03",
+      "type": "HINGE",
+      "object1": "R2_FlailLink_02",
+      "object2": "R2_FlailLink_03"
+    },
+    {
+      "name": "R2_FlailJoint_04",
+      "type": "HINGE",
+      "object1": "R2_FlailLink_03",
+      "object2": "R2_FlailLink_04"
+    },
+    {
+      "name": "R2_FlailJoint_05",
+      "type": "HINGE",
+      "object1": "R2_FlailLink_04",
+      "object2": "R2_FlailLink_05"
+    },
+    {
+      "name": "R2_FlailJoint_06",
+      "type": "HINGE",
+      "object1": "R2_FlailLink_05",
+      "object2": "R2_FlailLink_06"
+    },
+    {
+      "name": "R2_FlailJoint_07",
+      "type": "HINGE",
+      "object1": "R2_FlailLink_06",
+      "object2": "R2_FlailLink_07"
+    },
+    {
+      "name": "R2_FlailJoint_08",
+      "type": "HINGE",
+      "object1": "R2_FlailLink_07",
+      "object2": "R2_FlailLink_08"
+    },
+    {
+      "name": "R2_FlailJoint_09",
+      "type": "HINGE",
+      "object1": "R2_FlailLink_08",
+      "object2": "R2_FlailLink_09"
+    },
+    {
+      "name": "R2_FlailJoint_10",
+      "type": "HINGE",
+      "object1": "R2_FlailLink_09",
+      "object2": "R2_FlailLink_10"
+    },
+    {
+      "name": "R2_FlailJoint_11",
+      "type": "HINGE",
+      "object1": "R2_FlailLink_10",
+      "object2": "R2_FlailLink_11"
+    },
+    {
+      "name": "R2_FlailJoint_12",
+      "type": "HINGE",
+      "object1": "R2_FlailLink_11",
+      "object2": "R2_FlailBall"
+    }
+  ]
+}

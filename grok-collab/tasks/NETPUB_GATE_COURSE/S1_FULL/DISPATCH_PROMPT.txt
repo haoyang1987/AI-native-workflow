@@ -1,0 +1,11 @@
+任务标题：内容把关课程｜全课件样式与讲课展示 S1_FULL
+
+请只读本目录 BRIEF_S1_FULL.md，以及中央规则
+/Users/zhaohaoyang/Documents/ChatGPT/AI 工作台/research/_company_rules/
+中的 AGENTS.md §6、START.md 与会话接续规则，并只读 S0/STATUS.md 与已交 S0 样片。不要读 TASK 全部历史，不要改根目录 TASK.md、BRIEF_S0.md、BRIEF_AUDIO_R1.md、BRIEF_S1_FULL.md。本课题无单独项目规则。hop=1。
+
+浩洋 2026-11-20 02:01 Asia/Shanghai t1172u 授权：「看上去效果还可以，把所有页面都改完看看」。按 BRIEF 用后台 exec 独立新会话执行，不必等待桌面可见会话，不冒称手机或桌面可见。
+
+复用 S0 既有样式与生成/渲染流程，接续已交 14 页样片，覆盖源课件 1–71 页（拆页后总页数不必等于 71）。产物与本阶段锁只写到 S1_FULL/。S0 与 raw/ 只读，不得覆盖或改写已交 S0。不得改 ref_audio/ 及音频阶段锁与产物。不要改工程根 S0 锁，不要改中央规则。不要打断会话 01a1f464-7ec1-7031-90d5-6408dd18dd13 或音频会话 01a1f4fd-945d-76a3-812a-750b06d40056（PID 29777），不要杀相关进程，不要重启 app-server，不要改 sqlite。不要读取或改动 /Users/zhaohaoyang/Documents/Codex/2026-11-19/slg-ai-slg，也不要介入市场会话 01a07190-b4f6-77d1-8dae-fec4f1f4e7c0 或其他在跑会话。重负载（全页渲染导出）须避免与音频转写同时吃满 CPU/内存，必要时错开，不得杀任务。
+
+开工后先在 S1_FULL/STATUS.md 写会话头：实际模型标识、推理档、速度档、会话 ID、开始时间（Asia/Shanghai）。然后按 BRIEF 出完整可编辑 PPT、可用则出 PDF、预览、源页映射与订正/待核清单。HEADER_OK 后 90 分钟收口，写出 EXIT_S1_FULL.json（含 result/session/stage/evidence 路径+全SHA）。不开配音/字幕/成片，不对外发送发布。

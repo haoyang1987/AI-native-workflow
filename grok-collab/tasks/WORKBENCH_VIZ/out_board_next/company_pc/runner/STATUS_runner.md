@@ -1,0 +1,11 @@
+﻿# STATUS (runner) BOARD_NEXT
+- started: 2026-11-26T19:21:44+08:00 (Asia/Shanghai) | model gpt-6.2-astra | effort max | service_tier=default (priority off) | new session no resume | --disable memories --disable hooks | hop=1
+- runner: C:\Users\Administrator\codex-runs\board_next\runner\run_board_next.ps1 (PID 61332) | seg C:\Users\Administrator\codex-runs\board_next | host=WIN-GBFB1H6D049 machineId=d812de87-cbd5-4df2-999c-d02ba6616ca1 | hard timeout 90min from HEADER_OK (no HEADER wait 25min) | BRIEF sha256=f7aa7ea99f9f3fc2142ecb3266dcf7d55497e5a05a9ed37e9404055a4d632169
+- runtime: system Python/Git/Node (STATUS/runner logs only, never data.json)
+  - python=C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe
+  - git=C:\Program Files\Git\cmd\git.exe
+  - node=C:\Program Files\nodejs\node.exe
+- CLI: C:\Program Files\WindowsApps\OpenAI.Codex_26.1120.6357.0_x64__2p2nqsd0c76g0\app\resources\codex.exe (must be 0.171.0-alpha.13.2; do not use desktop 0.171.0-alpha.13, old Store 26.1117, or 0.163/0.169)
+- HEADER_OK r1：model=gpt-6.2-astra reasoning_effort=max service_tier=default session=01a21797-0ec4-73a0-86a4-cde27355f0a7 src=C:\Users\Administrator\.codex\sessions\2026\11\26\rollout-2026-11-26T19-21-46-01a21797-0ec4-73a0-86a4-cde27355f0a7.jsonl 2026-11-26T19:46:37+08:00；硬超时自此时起 90min
+- 发现 EXIT：C:\Users\Administrator\codex-runs\board_next\out\EXIT 首行 'BOARD_NEXT FAIL'
+- 结束：RESULT=FAIL WHY=CODEX_EXIT_FAIL SESSION=01a21797-0ec4-73a0-86a4-cde27355f0a7 HEADER_AT=2026-11-26T19:46:37+08:00 2026-11-26T19:46:42+08:00

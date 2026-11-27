@@ -1,0 +1,21 @@
+﻿table,status,rows,method,limits
+entity_global,双源一致,395,AdClaw 与 DataLens 同 SQL；全部维度、日期、美元净额按行比对，Decimal 比较；总行数、唯一行数、双层成功及截断检查通过。,同一 ROI 视图；正花费标记为 MAX(COST)>0。
+entity_legion,双源一致,360,AdClaw 与 DataLens 同 SQL；全部维度、日期、美元净额按行比对，Decimal 比较；总行数、唯一行数、双层成功及截断检查通过。,同一 ROI 视图；正花费标记为 MAX(COST)>0。
+entity_material_legion,双源一致,12,AdClaw 与 DataLens 同 SQL；全部维度、日期、美元净额按行比对，Decimal 比较；总行数、唯一行数、双层成功及截断检查通过。,同一 ROI 视图；正花费标记为 MAX(COST)>0。
+other_keys,双源一致,223,其余非 Organic/Untracked 来源，同 SQL 按完整计划键和仓名核对。,包含 Incent CPI 的 Facebook 映射；不改渠道。
+other_channels,双源一致,12,其他来源出现正花费的渠道及计划键统计；应用和渠道不混加。,同一 ROI 视图。
+incent_bridge,双源一致,9,Incent CPI 中以账号和计划 ID 核对 Facebook 的全部正花费仓记录。,同时保留原 Incent CPI 渠道。
+entity_links.csv,双源 ID 登记＋平台单源,990,同一实体唯一 ID 归属；Facebook 使用账户与计划 ID，Google 使用返回客户与计划 ID。,原计划重命名可出现多个仓名；保留名称是否一致列。
+campaign_settings.csv,单源 AdClaw 平台,731,原生当前状态、目标、出价与预算快照，ID 同双源桥接。,提取时设置；不追溯年度逐日设置。
+facebook_adset_settings.csv,单源 AdClaw 平台,1160,广告组回连年度有花费的父计划。,当前可见广告组，与历史广告组总数可不同。
+facebook_targeting_examples.csv,单源 AdClaw 平台,17,包×计划命名功能实际广告组快照，目标、地域和语言来自 targeting 结构。,按示例抽取；同一广告组可对应多个命名功能；样本无预算或 ROI 代表性。
+facebook_archived_links.csv,单源 AdClaw 平台,1281,已不在当前广告列表里的对象以活动对象完整字符串 ID 逐个反查，返回对象与账户、父计划 ID 均相符。,数值型父 ID 可能已经舍入；只筛查请求候选，归属只取实体返回的完整字符串。
+facebook_operations.csv,单源 AdClaw 平台,84477,按账户和对象 ID 回连；初拉截断或临时错误切月并继续二分；仅完整叶子统计，按账户和原事件完整载荷 SHA 去重。,覆盖以 facebook_coverage.csv 为准；按快照无法定位的历史对象另记未命中。
+facebook_feature_edits.csv,单源 AdClaw 平台,3162,同一账户、事件时间与对象 ID 规则，提取定向、优化目标、价值规则或排期原生活动。,原生设置变更，不使用计划名推断年份或操作人。
+facebook_coverage.csv,单源 AdClaw 平台,116,所有账户上海时区目标窗逐叶登记，截断及失败行均排除。,完整返回仅表示该账户日期 API 已完成分页。
+facebook_rule_settings.csv,单源 AdClaw 平台,16,执行对象过滤 ID 全部唯一回连到同包的规则。,其他账号通用规则、缺对象范围或跨项目归属项保留在原始返回。
+facebook_rule_actions.csv,单源 AdClaw 平台；同源入口返回不同,72,账户汇总 hide_no_changes=true 与逐规则返回分列；后者逐条取 results[].actions[]，用账户、规则、时间、对象和动作去重。,账户汇总返回 0；逐规则限定当前可见规则。非全量历史，对账不与 FB 活动日志相加。
+google_operations.csv,单源 AdClaw 平台,54,选 change_event.old_resource/new_resource；按 native customer.time_zone 转上海，按完整注册 ID 或唯一预算对象 ID 回连。,过去 30 天接口；10/27 起点接口拒绝，起点按各客户 10/28 本地零时。FieldMask 序列化失败，展示旧新有效字段差。
+google_coverage.csv,单源 AdClaw 平台,12,所有实际匹配客户逐一记录明确日期查询及更早边界的错误。,军团未命中可读取客户，不能据此补零。
+window_operation_counts.csv,单源 AdClaw 平台,414,分别按事件上海时间计算全年、前后、自然月、三段；单记录可进入多种窗口。,不同平台及规则单位保留；前后之和闭合至全年。
+pull_receipts.csv,执行记录,1670,逐调用记录命令、时刻、行数、原始载荷和错误 SHA。,已截断初拉与失败原始结果仅用于诊断。

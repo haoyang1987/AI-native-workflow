@@ -1,0 +1,3791 @@
+{
+  "source": "ref_audio/raw/ref_audio_B_26m22s_20261119.m4a",
+  "source_sha256": "dc24f6a1fddf26bc3dbfa201f8c6916adea5a17c8cc21036f643fd407c7de2d1",
+  "start": "2026-11-20T02:30:44+08:00",
+  "finish": "2026-11-20T02:35:18+08:00",
+  "elapsed_s": 273.825,
+  "clip_start_s": 0,
+  "input_duration_s": 1582.765,
+  "language": "zh",
+  "engine": "pywhispercpp 1.5.1 / whisper.cpp",
+  "model": "ggml-large-v3-q5_0.bin",
+  "decoder": {
+    "language": "zh",
+    "translate": false,
+    "n_threads": 4,
+    "no_context": true,
+    "no_timestamps": false,
+    "print_progress": false,
+    "print_realtime": false,
+    "temperature": 0.0,
+    "temperature_inc": 0.2,
+    "beam_search": {
+      "beam_size": 5,
+      "patience": -1.0
+    }
+  },
+  "context": {
+    "use_gpu": true,
+    "flash_attn": true
+  },
+  "sampling": "beam_search",
+  "prompt": null,
+  "windowing": "在 22–28 秒处选能量最低的 220 ms 区域中点；窗互不重叠。最后一窗可至 29 秒。每窗独立调用 transcribe。",
+  "windows": [
+    {
+      "id": 1,
+      "start": 0.0,
+      "end": 22.61,
+      "rms": 0.019843,
+      "model_rows": 2,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 2,
+      "start": 22.61,
+      "end": 45.89,
+      "rms": 0.019195,
+      "model_rows": 4,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 3,
+      "start": 45.89,
+      "end": 72.45,
+      "rms": 0.018109,
+      "model_rows": 10,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 4,
+      "start": 72.45,
+      "end": 97.99,
+      "rms": 0.016548,
+      "model_rows": 7,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 5,
+      "start": 97.99,
+      "end": 121.93,
+      "rms": 0.013572,
+      "model_rows": 5,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 6,
+      "start": 121.93,
+      "end": 145.55,
+      "rms": 0.020789,
+      "model_rows": 3,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 7,
+      "start": 145.55,
+      "end": 170.11,
+      "rms": 0.015152,
+      "model_rows": 6,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 8,
+      "start": 170.11,
+      "end": 195.53,
+      "rms": 0.019002,
+      "model_rows": 8,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 9,
+      "start": 195.53,
+      "end": 219.39,
+      "rms": 0.024369,
+      "model_rows": 5,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 10,
+      "start": 219.39,
+      "end": 245.37,
+      "rms": 0.023969,
+      "model_rows": 7,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 11,
+      "start": 245.37,
+      "end": 272.11,
+      "rms": 0.019426,
+      "model_rows": 4,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 12,
+      "start": 272.11,
+      "end": 298.21,
+      "rms": 0.017945,
+      "model_rows": 3,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 13,
+      "start": 298.21,
+      "end": 326.17,
+      "rms": 0.016953,
+      "model_rows": 10,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 14,
+      "start": 326.17,
+      "end": 352.09,
+      "rms": 0.017036,
+      "model_rows": 4,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 15,
+      "start": 352.09,
+      "end": 379.35,
+      "rms": 0.021151,
+      "model_rows": 4,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 16,
+      "start": 379.35,
+      "end": 401.83,
+      "rms": 0.017415,
+      "model_rows": 8,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 17,
+      "start": 401.83,
+      "end": 426.89,
+      "rms": 0.019862,
+      "model_rows": 4,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 18,
+      "start": 426.89,
+      "end": 450.13,
+      "rms": 0.017306,
+      "model_rows": 7,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 19,
+      "start": 450.13,
+      "end": 473.29,
+      "rms": 0.02458,
+      "model_rows": 1,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 20,
+      "start": 473.29,
+      "end": 499.15,
+      "rms": 0.023538,
+      "model_rows": 5,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 21,
+      "start": 499.15,
+      "end": 523.99,
+      "rms": 0.022099,
+      "model_rows": 5,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 22,
+      "start": 523.99,
+      "end": 550.19,
+      "rms": 0.020633,
+      "model_rows": 3,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 23,
+      "start": 550.19,
+      "end": 572.53,
+      "rms": 0.02202,
+      "model_rows": 1,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 24,
+      "start": 572.53,
+      "end": 598.69,
+      "rms": 0.021862,
+      "model_rows": 4,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 25,
+      "start": 598.69,
+      "end": 620.97,
+      "rms": 0.017894,
+      "model_rows": 11,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 26,
+      "start": 620.97,
+      "end": 646.89,
+      "rms": 0.024909,
+      "model_rows": 7,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 27,
+      "start": 646.89,
+      "end": 673.87,
+      "rms": 0.021899,
+      "model_rows": 9,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 28,
+      "start": 673.87,
+      "end": 699.17,
+      "rms": 0.019403,
+      "model_rows": 8,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 29,
+      "start": 699.17,
+      "end": 726.75,
+      "rms": 0.023668,
+      "model_rows": 7,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 30,
+      "start": 726.75,
+      "end": 753.19,
+      "rms": 0.021652,
+      "model_rows": 9,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 31,
+      "start": 753.19,
+      "end": 776.77,
+      "rms": 0.031755,
+      "model_rows": 3,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 32,
+      "start": 776.77,
+      "end": 801.67,
+      "rms": 0.027402,
+      "model_rows": 7,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 33,
+      "start": 801.67,
+      "end": 824.45,
+      "rms": 0.024099,
+      "model_rows": 8,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 34,
+      "start": 824.45,
+      "end": 849.57,
+      "rms": 0.0242,
+      "model_rows": 6,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 35,
+      "start": 849.57,
+      "end": 876.91,
+      "rms": 0.01954,
+      "model_rows": 4,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 36,
+      "start": 876.91,
+      "end": 903.17,
+      "rms": 0.01845,
+      "model_rows": 5,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 37,
+      "start": 903.17,
+      "end": 930.61,
+      "rms": 0.019814,
+      "model_rows": 10,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 38,
+      "start": 930.61,
+      "end": 958.61,
+      "rms": 0.023879,
+      "model_rows": 5,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 39,
+      "start": 958.61,
+      "end": 986.53,
+      "rms": 0.016653,
+      "model_rows": 2,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 40,
+      "start": 986.53,
+      "end": 1011.81,
+      "rms": 0.020152,
+      "model_rows": 7,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 41,
+      "start": 1011.81,
+      "end": 1036.87,
+      "rms": 0.014604,
+      "model_rows": 6,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 42,
+      "start": 1036.87,
+      "end": 1059.39,
+      "rms": 0.025341,
+      "model_rows": 6,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 43,
+      "start": 1059.39,
+      "end": 1081.75,
+      "rms": 0.026216,
+      "model_rows": 10,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 44,
+      "start": 1081.75,
+      "end": 1109.17,
+      "rms": 0.020808,
+      "model_rows": 5,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 45,
+      "start": 1109.17,
+      "end": 1135.47,
+      "rms": 0.021312,
+      "model_rows": 6,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 46,
+      "start": 1135.47,
+      "end": 1162.95,
+      "rms": 0.024064,
+      "model_rows": 7,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 47,
+      "start": 1162.95,
+      "end": 1186.09,
+      "rms": 0.027708,
+      "model_rows": 4,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 48,
+      "start": 1186.09,
+      "end": 1208.09,
+      "rms": 0.021279,
+      "model_rows": 3,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 49,
+      "start": 1208.09,
+      "end": 1231.79,
+      "rms": 0.02355,
+      "model_rows": 5,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 50,
+      "start": 1231.79,
+      "end": 1258.17,
+      "rms": 0.027553,
+      "model_rows": 4,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 51,
+      "start": 1258.17,
+      "end": 1282.53,
+      "rms": 0.022591,
+      "model_rows": 11,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 52,
+      "start": 1282.53,
+      "end": 1307.67,
+      "rms": 0.014041,
+      "model_rows": 5,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 53,
+      "start": 1307.67,
+      "end": 1330.71,
+      "rms": 0.020498,
+      "model_rows": 4,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 54,
+      "start": 1330.71,
+      "end": 1355.71,
+      "rms": 0.020113,
+      "model_rows": 5,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 55,
+      "start": 1355.71,
+      "end": 1379.77,
+      "rms": 0.020145,
+      "model_rows": 1,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 56,
+      "start": 1379.77,
+      "end": 1402.55,
+      "rms": 0.017426,
+      "model_rows": 5,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 57,
+      "start": 1402.55,
+      "end": 1429.87,
+      "rms": 0.019438,
+      "model_rows": 7,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 58,
+      "start": 1429.87,
+      "end": 1456.29,
+      "rms": 0.020637,
+      "model_rows": 7,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 59,
+      "start": 1456.29,
+      "end": 1481.99,
+      "rms": 0.021897,
+      "model_rows": 6,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 60,
+      "start": 1481.99,
+      "end": 1508.85,
+      "rms": 0.018685,
+      "model_rows": 7,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 61,
+      "start": 1508.85,
+      "end": 1531.09,
+      "rms": 0.017816,
+      "model_rows": 7,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 62,
+      "start": 1531.09,
+      "end": 1558.09,
+      "rms": 0.016135,
+      "model_rows": 7,
+      "max_identical_rows": 1
+    },
+    {
+      "id": 63,
+      "start": 1558.09,
+      "end": 1582.765,
+      "rms": 0.018928,
+      "model_rows": 5,
+      "max_identical_rows": 1
+    }
+  ],
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 8.0,
+      "window": 1,
+      "raw_window_start": 0.0,
+      "raw_window_end": 8.0,
+      "text": "就比如说,我们的气体,不是有一个锻造效果,这个就千奇百怪了。",
+      "model_score": 0.50084
+    },
+    {
+      "start": 8.0,
+      "end": 22.6,
+      "window": 1,
+      "raw_window_start": 8.0,
+      "raw_window_end": 22.6,
+      "text": "我们这个锻造三一功能的时候,会失败,失败了以后,不增加,或者降低的时候,这种情况就构成了国际日期。",
+      "model_score": 0.72392
+    },
+    {
+      "start": 22.61,
+      "end": 27.17,
+      "window": 2,
+      "raw_window_start": 0.0,
+      "raw_window_end": 4.56,
+      "text": "这种国际税我们托数了,我们托认了两个条件",
+      "model_score": 0.55042
+    },
+    {
+      "start": 27.53,
+      "end": 33.09,
+      "window": 2,
+      "raw_window_start": 4.92,
+      "raw_window_end": 10.48,
+      "text": "一个就是跟人民币网络,我们再说它是我们的寄到班",
+      "model_score": 0.44953
+    },
+    {
+      "start": 33.09,
+      "end": 38.37,
+      "window": 2,
+      "raw_window_start": 10.48,
+      "raw_window_end": 15.76,
+      "text": "跟人民币网络,这个情况才判断",
+      "model_score": 0.68763
+    },
+    {
+      "start": 39.21,
+      "end": 45.89,
+      "window": 2,
+      "raw_window_start": 16.6,
+      "raw_window_end": 23.28,
+      "text": "另一个就是单一性的数值,负增加或者不负增加投资国际税",
+      "model_score": 0.7875
+    },
+    {
+      "start": 45.89,
+      "end": 48.45,
+      "window": 3,
+      "raw_window_start": 0.0,
+      "raw_window_end": 2.56,
+      "text": "那么唯一正向的动家",
+      "model_score": 0.53067
+    },
+    {
+      "start": 48.45,
+      "end": 51.33,
+      "window": 3,
+      "raw_window_start": 2.56,
+      "raw_window_end": 5.44,
+      "text": "我们现在放分到不够的环境",
+      "model_score": 0.47653
+    },
+    {
+      "start": 51.33,
+      "end": 53.81,
+      "window": 3,
+      "raw_window_start": 5.44,
+      "raw_window_end": 7.92,
+      "text": "如果攻击的属性了",
+      "model_score": 0.55277
+    },
+    {
+      "start": 53.81,
+      "end": 55.37,
+      "window": 3,
+      "raw_window_start": 7.92,
+      "raw_window_end": 9.48,
+      "text": "加1可以",
+      "model_score": 0.42068
+    },
+    {
+      "start": 55.37,
+      "end": 58.01,
+      "window": 3,
+      "raw_window_start": 9.48,
+      "raw_window_end": 12.12,
+      "text": "有时候加多10也可以",
+      "model_score": 0.50229
+    },
+    {
+      "start": 58.01,
+      "end": 61.09,
+      "window": 3,
+      "raw_window_start": 12.12,
+      "raw_window_end": 15.2,
+      "text": "这个我们现在算不过接力了",
+      "model_score": 0.43951
+    },
+    {
+      "start": 61.09,
+      "end": 62.69,
+      "window": 3,
+      "raw_window_start": 15.2,
+      "raw_window_end": 16.8,
+      "text": "但是",
+      "model_score": 0.19629
+    },
+    {
+      "start": 62.69,
+      "end": 65.61,
+      "window": 3,
+      "raw_window_start": 16.8,
+      "raw_window_end": 19.72,
+      "text": "如果这个有三个属性",
+      "model_score": 0.74401
+    },
+    {
+      "start": 65.61,
+      "end": 69.53,
+      "window": 3,
+      "raw_window_start": 19.72,
+      "raw_window_end": 23.64,
+      "text": "有攻击、破坏、防御三个属性",
+      "model_score": 0.77973
+    },
+    {
+      "start": 69.53,
+      "end": 72.45,
+      "window": 3,
+      "raw_window_start": 23.64,
+      "raw_window_end": 26.56,
+      "text": "随机加1这个不可能解决",
+      "model_score": 0.61368
+    },
+    {
+      "start": 72.45,
+      "end": 74.91,
+      "window": 4,
+      "raw_window_start": 0.0,
+      "raw_window_end": 2.46,
+      "text": "才是属于国际律",
+      "model_score": 0.40849
+    },
+    {
+      "start": 74.91,
+      "end": 81.39,
+      "window": 4,
+      "raw_window_start": 2.46,
+      "raw_window_end": 8.94,
+      "text": "因为可能这个武器最重仗是因为魔法出现了",
+      "model_score": 0.50781
+    },
+    {
+      "start": 81.39,
+      "end": 84.05,
+      "window": 4,
+      "raw_window_start": 8.94,
+      "raw_window_end": 11.6,
+      "text": "但是你每一次随机加减力",
+      "model_score": 0.45253
+    },
+    {
+      "start": 84.05,
+      "end": 85.95,
+      "window": 4,
+      "raw_window_start": 11.6,
+      "raw_window_end": 13.5,
+      "text": "都会被加一个魔法",
+      "model_score": 0.36602
+    },
+    {
+      "start": 85.95,
+      "end": 88.67,
+      "window": 4,
+      "raw_window_start": 13.5,
+      "raw_window_end": 16.22,
+      "text": "那不断的图形上是个生机律",
+      "model_score": 0.41812
+    },
+    {
+      "start": 88.67,
+      "end": 92.17,
+      "window": 4,
+      "raw_window_start": 16.22,
+      "raw_window_end": 19.72,
+      "text": "那么这个就够是国际律了",
+      "model_score": 0.74081
+    },
+    {
+      "start": 92.17,
+      "end": 97.99,
+      "window": 4,
+      "raw_window_start": 19.72,
+      "raw_window_end": 25.54,
+      "text": "下面这张图是告诉我海洋五世代的经历",
+      "model_score": 0.54012
+    },
+    {
+      "start": 97.99,
+      "end": 105.79,
+      "window": 5,
+      "raw_window_start": 0.0,
+      "raw_window_end": 7.8,
+      "text": "洗炼回答案",
+      "model_score": 0.35537
+    },
+    {
+      "start": 105.79,
+      "end": 110.65,
+      "window": 5,
+      "raw_window_start": 7.8,
+      "raw_window_end": 12.66,
+      "text": "这个是说使用洗炼石等类似道具",
+      "model_score": 0.6639
+    },
+    {
+      "start": 110.65,
+      "end": 114.35,
+      "window": 5,
+      "raw_window_start": 12.66,
+      "raw_window_end": 16.36,
+      "text": "或者装备或者小色属性进行洗炼",
+      "model_score": 0.71483
+    },
+    {
+      "start": 114.35,
+      "end": 117.71,
+      "window": 5,
+      "raw_window_start": 16.36,
+      "raw_window_end": 19.72,
+      "text": "学习和凝固改造的操作时",
+      "model_score": 0.55553
+    },
+    {
+      "start": 117.71,
+      "end": 121.93,
+      "window": 5,
+      "raw_window_start": 19.72,
+      "raw_window_end": 23.94,
+      "text": "随其上述和统一的手术对应的处置",
+      "model_score": 0.58139
+    },
+    {
+      "start": 121.93,
+      "end": 127.95,
+      "window": 6,
+      "raw_window_start": 0.0,
+      "raw_window_end": 6.02,
+      "text": "其中呢,洗链石,需要花费货币进行购买,这是有关的。",
+      "model_score": 0.58402
+    },
+    {
+      "start": 127.95,
+      "end": 134.99,
+      "window": 6,
+      "raw_window_start": 6.02,
+      "raw_window_end": 13.06,
+      "text": "这个呢,刚才听明白了的同样的,其实啊,和上一年的判断标准是一致的。",
+      "model_score": 0.61099
+    },
+    {
+      "start": 134.99,
+      "end": 145.55,
+      "window": 6,
+      "raw_window_start": 13.06,
+      "raw_window_end": 23.62,
+      "text": "虽然呢,零货代价,对应的情景也不一样,但这个也是会出随机制,那么同样的原则下来,",
+      "model_score": 0.58588
+    },
+    {
+      "start": 145.55,
+      "end": 148.55,
+      "window": 7,
+      "raw_window_start": 0.0,
+      "raw_window_end": 3.0,
+      "text": "只要单一功能的时候会失败",
+      "model_score": 0.76155
+    },
+    {
+      "start": 148.55,
+      "end": 152.35,
+      "window": 7,
+      "raw_window_start": 3.0,
+      "raw_window_end": 6.8,
+      "text": "失败了以后都增加或者有降低的情况",
+      "model_score": 0.66344
+    },
+    {
+      "start": 152.35,
+      "end": 154.07,
+      "window": 7,
+      "raw_window_start": 6.8,
+      "raw_window_end": 8.52,
+      "text": "就构成了恶性的因素",
+      "model_score": 0.45173
+    },
+    {
+      "start": 154.07,
+      "end": 157.87,
+      "window": 7,
+      "raw_window_start": 8.52,
+      "raw_window_end": 12.32,
+      "text": "那么一定的增加也可以处理",
+      "model_score": 0.42696
+    },
+    {
+      "start": 157.87,
+      "end": 160.87,
+      "window": 7,
+      "raw_window_start": 12.32,
+      "raw_window_end": 15.32,
+      "text": "但是随机加益也是不行的",
+      "model_score": 0.63359
+    },
+    {
+      "start": 160.87,
+      "end": 170.11,
+      "window": 7,
+      "raw_window_start": 15.32,
+      "raw_window_end": 24.56,
+      "text": "这就是咱们变的故事其中",
+      "model_score": 0.4876
+    },
+    {
+      "start": 170.11,
+      "end": 173.65,
+      "window": 8,
+      "raw_window_start": 0.0,
+      "raw_window_end": 3.54,
+      "text": "鉴定网坛,这个网坛很早就有了",
+      "model_score": 0.52555
+    },
+    {
+      "start": 173.65,
+      "end": 177.57,
+      "window": 8,
+      "raw_window_start": 3.54,
+      "raw_window_end": 7.46,
+      "text": "这个好像是这个NC会实际开始吧",
+      "model_score": 0.25572
+    },
+    {
+      "start": 177.57,
+      "end": 180.35,
+      "window": 8,
+      "raw_window_start": 7.46,
+      "raw_window_end": 10.24,
+      "text": "我记得那时候鉴定出来一个好装备",
+      "model_score": 0.66437
+    },
+    {
+      "start": 180.35,
+      "end": 182.27,
+      "window": 8,
+      "raw_window_start": 10.24,
+      "raw_window_end": 12.16,
+      "text": "那个是真心算的",
+      "model_score": 0.50206
+    },
+    {
+      "start": 182.27,
+      "end": 184.45,
+      "window": 8,
+      "raw_window_start": 12.16,
+      "raw_window_end": 14.34,
+      "text": "那时候还是单机的",
+      "model_score": 0.54536
+    },
+    {
+      "start": 184.45,
+      "end": 189.07,
+      "window": 8,
+      "raw_window_start": 14.34,
+      "raw_window_end": 18.96,
+      "text": "现在我们游领的这个设定已经比较普遍了",
+      "model_score": 0.64022
+    },
+    {
+      "start": 189.07,
+      "end": 191.35,
+      "window": 8,
+      "raw_window_start": 18.96,
+      "raw_window_end": 21.24,
+      "text": "那么鉴定的时候呢",
+      "model_score": 0.71068
+    },
+    {
+      "start": 191.35,
+      "end": 195.53,
+      "window": 8,
+      "raw_window_start": 21.24,
+      "raw_window_end": 25.42,
+      "text": "有的是收金币,有的是用道具",
+      "model_score": 0.8779
+    },
+    {
+      "start": 195.53,
+      "end": 201.73,
+      "window": 9,
+      "raw_window_start": 0.0,
+      "raw_window_end": 6.2,
+      "text": "这里面呢,先要判断是不是所需要的东西最终会需要发现的带子",
+      "model_score": 0.58199
+    },
+    {
+      "start": 202.23,
+      "end": 205.13,
+      "window": 9,
+      "raw_window_start": 6.7,
+      "raw_window_end": 9.6,
+      "text": "那么如果需要呢,就是国际对法",
+      "model_score": 0.49275
+    },
+    {
+      "start": 206.23,
+      "end": 211.13,
+      "window": 9,
+      "raw_window_start": 10.7,
+      "raw_window_end": 15.6,
+      "text": "鉴定玩法不存在这个数值上升或者下降",
+      "model_score": 0.82513
+    },
+    {
+      "start": 211.33,
+      "end": 214.73,
+      "window": 9,
+      "raw_window_start": 15.8,
+      "raw_window_end": 19.2,
+      "text": "因为呢,没鉴定之前啊,它是没有数值嘛",
+      "model_score": 0.77407
+    },
+    {
+      "start": 215.23,
+      "end": 219.39,
+      "window": 9,
+      "raw_window_start": 19.7,
+      "raw_window_end": 23.86,
+      "text": "那你说,认为鉴定这个啊,就是都增加了啊",
+      "model_score": 0.83009
+    },
+    {
+      "start": 219.39,
+      "end": 221.63,
+      "window": 10,
+      "raw_window_start": 0.0,
+      "raw_window_end": 2.24,
+      "text": "这个不要埋屈自己",
+      "model_score": 0.45604
+    },
+    {
+      "start": 221.63,
+      "end": 224.03,
+      "window": 10,
+      "raw_window_start": 2.24,
+      "raw_window_end": 4.64,
+      "text": "这个都不要重新增加",
+      "model_score": 0.40501
+    },
+    {
+      "start": 224.03,
+      "end": 227.31,
+      "window": 10,
+      "raw_window_start": 4.64,
+      "raw_window_end": 7.92,
+      "text": "这个要全都是随机性",
+      "model_score": 0.48383
+    },
+    {
+      "start": 227.31,
+      "end": 233.53,
+      "window": 10,
+      "raw_window_start": 7.92,
+      "raw_window_end": 14.14,
+      "text": "那么现在也是一种玩法",
+      "model_score": 0.55271
+    },
+    {
+      "start": 233.53,
+      "end": 235.85,
+      "window": 10,
+      "raw_window_start": 14.14,
+      "raw_window_end": 16.46,
+      "text": "比如正常逻辑",
+      "model_score": 0.62919
+    },
+    {
+      "start": 235.85,
+      "end": 239.35,
+      "window": 10,
+      "raw_window_start": 16.46,
+      "raw_window_end": 19.96,
+      "text": "语气叫做红白的道具",
+      "model_score": 0.44794
+    },
+    {
+      "start": 239.35,
+      "end": 245.37,
+      "window": 10,
+      "raw_window_start": 19.96,
+      "raw_window_end": 25.98,
+      "text": "然后花钱卷着或者各种方式的鉴定",
+      "model_score": 0.73876
+    },
+    {
+      "start": 245.37,
+      "end": 248.93,
+      "window": 11,
+      "raw_window_start": 0.0,
+      "raw_window_end": 3.56,
+      "text": "还有呢,就是鉴定是统费",
+      "model_score": 0.39013
+    },
+    {
+      "start": 248.93,
+      "end": 257.73,
+      "window": 11,
+      "raw_window_start": 3.56,
+      "raw_window_end": 12.36,
+      "text": "有点不晓得,但是大家自己得去买没有属性的告具,拿来鉴定",
+      "model_score": 0.54245
+    },
+    {
+      "start": 257.73,
+      "end": 264.47,
+      "window": 11,
+      "raw_window_start": 12.36,
+      "raw_window_end": 19.1,
+      "text": "这个本质是一样的,都是化学鉴定,一天买50寸",
+      "model_score": 0.6107
+    },
+    {
+      "start": 269.27,
+      "end": 272.11,
+      "window": 11,
+      "raw_window_start": 23.9,
+      "raw_window_end": 26.74,
+      "text": "造型传通,打造",
+      "model_score": 0.58258
+    },
+    {
+      "start": 272.11,
+      "end": 289.11,
+      "window": 12,
+      "raw_window_start": 0.0,
+      "raw_window_end": 17.0,
+      "text": "玩家消耗材料进行武器锻造,打造,操作之类的,获得的武器种类存在随机性,或打造出的物品附加属性存在随机性,",
+      "model_score": 0.73914
+    },
+    {
+      "start": 289.11,
+      "end": 294.11,
+      "window": 12,
+      "raw_window_start": 17.0,
+      "raw_window_end": 22.0,
+      "text": "其中所需材料可通过这个货币楼线购买。",
+      "model_score": 0.60139
+    },
+    {
+      "start": 294.11,
+      "end": 298.21,
+      "window": 12,
+      "raw_window_start": 22.0,
+      "raw_window_end": 26.1,
+      "text": "这个方式也是分为两种形式。",
+      "model_score": 0.87425
+    },
+    {
+      "start": 298.21,
+      "end": 300.73,
+      "window": 13,
+      "raw_window_start": 0.0,
+      "raw_window_end": 2.52,
+      "text": "一种是雅造手绘",
+      "model_score": 0.51912
+    },
+    {
+      "start": 301.61,
+      "end": 304.65,
+      "window": 13,
+      "raw_window_start": 3.4,
+      "raw_window_end": 6.44,
+      "text": "一种是雅造手绘的原料手绘",
+      "model_score": 0.76638
+    },
+    {
+      "start": 305.57,
+      "end": 308.05,
+      "window": 13,
+      "raw_window_start": 7.36,
+      "raw_window_end": 9.84,
+      "text": "或者是某种必须的原料手绘",
+      "model_score": 0.76752
+    },
+    {
+      "start": 309.01,
+      "end": 310.57,
+      "window": 13,
+      "raw_window_start": 10.8,
+      "raw_window_end": 12.36,
+      "text": "但咱就会说了",
+      "model_score": 0.43374
+    },
+    {
+      "start": 310.57,
+      "end": 312.57,
+      "window": 13,
+      "raw_window_start": 12.36,
+      "raw_window_end": 14.36,
+      "text": "这个不是都一样的",
+      "model_score": 0.58
+    },
+    {
+      "start": 312.57,
+      "end": 314.09,
+      "window": 13,
+      "raw_window_start": 14.36,
+      "raw_window_end": 15.88,
+      "text": "变成一个形式",
+      "model_score": 0.59968
+    },
+    {
+      "start": 314.65,
+      "end": 318.93,
+      "window": 13,
+      "raw_window_start": 16.44,
+      "raw_window_end": 20.72,
+      "text": "这个是由于都被导致结构复杂",
+      "model_score": 0.61269
+    },
+    {
+      "start": 318.93,
+      "end": 322.41,
+      "window": 13,
+      "raw_window_start": 20.72,
+      "raw_window_end": 24.2,
+      "text": "在不同的设计方式",
+      "model_score": 0.64583
+    },
+    {
+      "start": 322.41,
+      "end": 323.77,
+      "window": 13,
+      "raw_window_start": 24.2,
+      "raw_window_end": 25.56,
+      "text": "表现形式",
+      "model_score": 0.65666
+    },
+    {
+      "start": 323.77,
+      "end": 326.17,
+      "window": 13,
+      "raw_window_start": 25.56,
+      "raw_window_end": 27.96,
+      "text": "运作方式都各不相同",
+      "model_score": 0.88715
+    },
+    {
+      "start": 326.17,
+      "end": 329.25,
+      "window": 14,
+      "raw_window_start": 0.0,
+      "raw_window_end": 3.08,
+      "text": "因此啊,审查难度会比较大",
+      "model_score": 0.45235
+    },
+    {
+      "start": 329.25,
+      "end": 340.41,
+      "window": 14,
+      "raw_window_start": 3.08,
+      "raw_window_end": 14.24,
+      "text": "比如说,颜色会触发到有些玩家强迫症的心理",
+      "model_score": 0.53351
+    },
+    {
+      "start": 340.41,
+      "end": 348.21,
+      "window": 14,
+      "raw_window_start": 14.24,
+      "raw_window_end": 22.04,
+      "text": "听各位这位游戏玩家的话,他喜欢看全橙色的蓝橙色",
+      "model_score": 0.51162
+    },
+    {
+      "start": 348.21,
+      "end": 352.09,
+      "window": 14,
+      "raw_window_start": 22.04,
+      "raw_window_end": 25.92,
+      "text": "就像我们的蓝橙色",
+      "model_score": 0.44315
+    },
+    {
+      "start": 352.09,
+      "end": 357.79,
+      "window": 15,
+      "raw_window_start": 0.0,
+      "raw_window_end": 5.7,
+      "text": "然后,为了达到这个目的,他就在一件装备上头落,就上车了。",
+      "model_score": 0.5326
+    },
+    {
+      "start": 357.79,
+      "end": 366.89,
+      "window": 15,
+      "raw_window_start": 5.7,
+      "raw_window_end": 14.8,
+      "text": "而这个角色一身装备,总共8件,全部使出了最佳品质的服务,就可以拿到上外面了。",
+      "model_score": 0.59901
+    },
+    {
+      "start": 366.89,
+      "end": 374.89,
+      "window": 15,
+      "raw_window_start": 14.8,
+      "raw_window_end": 22.8,
+      "text": "所以说,不同的城市,都会有不同的人来单,实际上为什么会这样?",
+      "model_score": 0.64201
+    },
+    {
+      "start": 374.89,
+      "end": 379.35,
+      "window": 15,
+      "raw_window_start": 22.8,
+      "raw_window_end": 27.26,
+      "text": "我学了好多例子,但是还有好多没有讲到的。",
+      "model_score": 0.65658
+    },
+    {
+      "start": 379.35,
+      "end": 383.15,
+      "window": 16,
+      "raw_window_start": 0.0,
+      "raw_window_end": 3.8,
+      "text": "因为随机现行就是游戏中很有趣的一环",
+      "model_score": 0.70884
+    },
+    {
+      "start": 383.15,
+      "end": 386.57,
+      "window": 16,
+      "raw_window_start": 3.8,
+      "raw_window_end": 7.22,
+      "text": "如果上面讲的这些都没有设计过病",
+      "model_score": 0.72077
+    },
+    {
+      "start": 386.57,
+      "end": 389.49,
+      "window": 16,
+      "raw_window_start": 7.22,
+      "raw_window_end": 10.14,
+      "text": "那这些游戏就是非常好玩的",
+      "model_score": 0.77802
+    },
+    {
+      "start": 389.49,
+      "end": 392.37,
+      "window": 16,
+      "raw_window_start": 10.14,
+      "raw_window_end": 13.02,
+      "text": "但是承商和赚钱",
+      "model_score": 0.44736
+    },
+    {
+      "start": 392.37,
+      "end": 394.83,
+      "window": 16,
+      "raw_window_start": 13.02,
+      "raw_window_end": 15.48,
+      "text": "一个游戏里面可能全免费",
+      "model_score": 0.73083
+    },
+    {
+      "start": 394.83,
+      "end": 397.37,
+      "window": 16,
+      "raw_window_start": 15.48,
+      "raw_window_end": 18.02,
+      "text": "我举例来讲很多",
+      "model_score": 0.65933
+    },
+    {
+      "start": 397.37,
+      "end": 400.13,
+      "window": 16,
+      "raw_window_start": 18.02,
+      "raw_window_end": 20.78,
+      "text": "是因为这种例子有的太多了",
+      "model_score": 0.67311
+    },
+    {
+      "start": 400.13,
+      "end": 401.83,
+      "window": 16,
+      "raw_window_start": 20.78,
+      "raw_window_end": 22.48,
+      "text": "只有比起古大了",
+      "model_score": 0.47623
+    },
+    {
+      "start": 401.83,
+      "end": 406.93,
+      "window": 17,
+      "raw_window_start": 0.0,
+      "raw_window_end": 5.1,
+      "text": "往往在一个游戏里,会有多个不涉及国际队的团队",
+      "model_score": 0.61689
+    },
+    {
+      "start": 406.93,
+      "end": 412.93,
+      "window": 17,
+      "raw_window_start": 5.1,
+      "raw_window_end": 11.1,
+      "text": "我们审图的时候,就务必擦亮眼镜,找到主审团队",
+      "model_score": 0.58524
+    },
+    {
+      "start": 416.93,
+      "end": 420.93,
+      "window": 17,
+      "raw_window_start": 15.1,
+      "raw_window_end": 19.1,
+      "text": "道具检修,预约",
+      "model_score": 0.5381
+    },
+    {
+      "start": 420.93,
+      "end": 426.89,
+      "window": 17,
+      "raw_window_start": 19.1,
+      "raw_window_end": 25.06,
+      "text": "比如这个呢,一般这种游戏,我们都觉得人畜无害",
+      "model_score": 0.72346
+    },
+    {
+      "start": 426.89,
+      "end": 429.89,
+      "window": 18,
+      "raw_window_start": 0.0,
+      "raw_window_end": 3.0,
+      "text": "什么都知道基本上都是个大毛病",
+      "model_score": 0.42581
+    },
+    {
+      "start": 429.89,
+      "end": 432.85,
+      "window": 18,
+      "raw_window_start": 3.0,
+      "raw_window_end": 5.96,
+      "text": "我们学习道理也不在这边",
+      "model_score": 0.46371
+    },
+    {
+      "start": 432.85,
+      "end": 434.81,
+      "window": 18,
+      "raw_window_start": 5.96,
+      "raw_window_end": 7.92,
+      "text": "有摸上这个图吗",
+      "model_score": 0.47601
+    },
+    {
+      "start": 434.81,
+      "end": 439.45,
+      "window": 18,
+      "raw_window_start": 7.92,
+      "raw_window_end": 12.56,
+      "text": "这个玩家在培育过程中发挥货币进行加速",
+      "model_score": 0.76628
+    },
+    {
+      "start": 439.45,
+      "end": 442.13,
+      "window": 18,
+      "raw_window_start": 12.56,
+      "raw_window_end": 15.24,
+      "text": "必须将其体验成功",
+      "model_score": 0.49697
+    },
+    {
+      "start": 442.13,
+      "end": 444.65,
+      "window": 18,
+      "raw_window_start": 15.24,
+      "raw_window_end": 17.76,
+      "text": "有可能出现培育失败的情况",
+      "model_score": 0.83214
+    },
+    {
+      "start": 444.65,
+      "end": 450.13,
+      "window": 18,
+      "raw_window_start": 17.76,
+      "raw_window_end": 23.24,
+      "text": "或者培育成功后产出的物品种类属性存在学习性",
+      "model_score": 0.76723
+    },
+    {
+      "start": 450.13,
+      "end": 473.29,
+      "window": 19,
+      "raw_window_start": 0.0,
+      "raw_window_end": 23.16,
+      "text": "这类游戏呢,比如你培养的一个宝物,没有培养别的的,要不然,就是要不然就是耗时间,这个三亿三亿的宝剂游戏啊,是常用的啊,你要等多少小时,让它完成,然后呢,就有了加速办法,花钱就可以完成了。",
+      "model_score": 0.6921
+    },
+    {
+      "start": 473.29,
+      "end": 479.29,
+      "window": 20,
+      "raw_window_start": 0.0,
+      "raw_window_end": 6.0,
+      "text": "如果花钱立刻是四百多,是任何一个问题。",
+      "model_score": 0.42382
+    },
+    {
+      "start": 479.29,
+      "end": 487.29,
+      "window": 20,
+      "raw_window_start": 6.0,
+      "raw_window_end": 14.0,
+      "text": "当你花钱买时间了,但有的游戏,它花钱的还一定是有什么关系。",
+      "model_score": 0.55552
+    },
+    {
+      "start": 487.29,
+      "end": 489.29,
+      "window": 20,
+      "raw_window_start": 14.0,
+      "raw_window_end": 16.0,
+      "text": "这个是伙计率。",
+      "model_score": 0.63108
+    },
+    {
+      "start": 489.29,
+      "end": 495.29,
+      "window": 20,
+      "raw_window_start": 16.0,
+      "raw_window_end": 22.0,
+      "text": "这个图上写的120%的成功率,这个成功率确实是有点太低了。",
+      "model_score": 0.7781
+    },
+    {
+      "start": 495.29,
+      "end": 499.15,
+      "window": 20,
+      "raw_window_start": 22.0,
+      "raw_window_end": 25.86,
+      "text": "但是90%的成功率,它也是伙计率。",
+      "model_score": 0.83473
+    },
+    {
+      "start": 499.15,
+      "end": 503.71,
+      "window": 21,
+      "raw_window_start": 0.0,
+      "raw_window_end": 4.56,
+      "text": "或者是立刻完成",
+      "model_score": 0.26427
+    },
+    {
+      "start": 503.71,
+      "end": 509.35,
+      "window": 21,
+      "raw_window_start": 4.56,
+      "raw_window_end": 10.2,
+      "text": "但是完成之后,可能不是在打印机",
+      "model_score": 0.41932
+    },
+    {
+      "start": 509.35,
+      "end": 512.99,
+      "window": 21,
+      "raw_window_start": 10.2,
+      "raw_window_end": 13.84,
+      "text": "没准出来一个打印机,或者是抽小鸭",
+      "model_score": 0.53525
+    },
+    {
+      "start": 512.99,
+      "end": 517.11,
+      "window": 21,
+      "raw_window_start": 13.84,
+      "raw_window_end": 17.96,
+      "text": "在这有手机了,这个都不行",
+      "model_score": 0.48416
+    },
+    {
+      "start": 517.11,
+      "end": 523.99,
+      "window": 21,
+      "raw_window_start": 17.96,
+      "raw_window_end": 24.84,
+      "text": "抽卡玩法,角色招募",
+      "model_score": 0.90394
+    },
+    {
+      "start": 523.99,
+      "end": 535.99,
+      "window": 22,
+      "raw_window_start": 0.0,
+      "raw_window_end": 12.0,
+      "text": "本家使用货币进行角色招募,获取招贩的可以使用的发现,获得的角色在随机现场。",
+      "model_score": 0.59391
+    },
+    {
+      "start": 535.99,
+      "end": 544.99,
+      "window": 22,
+      "raw_window_start": 12.0,
+      "raw_window_end": 21.0,
+      "text": "这个手法文化也是比较强烈的,多数是发现进行角色招募,招贩服务。",
+      "model_score": 0.68694
+    },
+    {
+      "start": 544.99,
+      "end": 550.19,
+      "window": 22,
+      "raw_window_start": 21.0,
+      "raw_window_end": 26.2,
+      "text": "发现出的角色一般都不利,储蓄也高。",
+      "model_score": 0.64036
+    },
+    {
+      "start": 550.19,
+      "end": 572.53,
+      "window": 23,
+      "raw_window_start": 0.0,
+      "raw_window_end": 22.34,
+      "text": "那么首先呢,就说这种一样的货品,它里面啊,前面开宝箱讲过的一样,还有一个次数而已,就是下面它换一次,交换十次,十次呢,上面十次,里面五十次,有的厂商呢,在一次这儿,交付了最多收入五十次。",
+      "model_score": 0.67196
+    },
+    {
+      "start": 572.53,
+      "end": 575.77,
+      "window": 24,
+      "raw_window_start": 0.0,
+      "raw_window_end": 3.24,
+      "text": "在实测界感觉标诺了一个物质设备",
+      "model_score": 0.4899
+    },
+    {
+      "start": 575.77,
+      "end": 577.97,
+      "window": 24,
+      "raw_window_start": 3.24,
+      "raw_window_end": 5.44,
+      "text": "就是分析物质的力量",
+      "model_score": 0.30236
+    },
+    {
+      "start": 577.97,
+      "end": 580.57,
+      "window": 24,
+      "raw_window_start": 5.44,
+      "raw_window_end": 8.04,
+      "text": "你试做一遍就无碍事了",
+      "model_score": 0.32281
+    },
+    {
+      "start": 592.69,
+      "end": 598.69,
+      "window": 24,
+      "raw_window_start": 20.16,
+      "raw_window_end": 26.16,
+      "text": "但是这个铺盘宝场有一个唯一的力量",
+      "model_score": 0.68803
+    },
+    {
+      "start": 598.69,
+      "end": 600.69,
+      "window": 25,
+      "raw_window_start": 0.0,
+      "raw_window_end": 2.0,
+      "text": "就是包括夏音音的帮衣架",
+      "model_score": 0.2986
+    },
+    {
+      "start": 600.69,
+      "end": 602.69,
+      "window": 25,
+      "raw_window_start": 2.0,
+      "raw_window_end": 4.0,
+      "text": "都是一个性质的模仿",
+      "model_score": 0.75965
+    },
+    {
+      "start": 602.69,
+      "end": 604.69,
+      "window": 25,
+      "raw_window_start": 4.0,
+      "raw_window_end": 6.0,
+      "text": "有这么一个力量",
+      "model_score": 0.50546
+    },
+    {
+      "start": 604.69,
+      "end": 606.69,
+      "window": 25,
+      "raw_window_start": 6.0,
+      "raw_window_end": 8.0,
+      "text": "做一下",
+      "model_score": 0.28732
+    },
+    {
+      "start": 606.69,
+      "end": 608.69,
+      "window": 25,
+      "raw_window_start": 8.0,
+      "raw_window_end": 10.0,
+      "text": "不建议模仿",
+      "model_score": 0.91836
+    },
+    {
+      "start": 608.69,
+      "end": 610.69,
+      "window": 25,
+      "raw_window_start": 10.0,
+      "raw_window_end": 12.0,
+      "text": "你不知道有多少人能做这种",
+      "model_score": 0.42453
+    },
+    {
+      "start": 610.69,
+      "end": 612.69,
+      "window": 25,
+      "raw_window_start": 12.0,
+      "raw_window_end": 14.0,
+      "text": "如实的做啊",
+      "model_score": 0.66451
+    },
+    {
+      "start": 612.69,
+      "end": 614.69,
+      "window": 25,
+      "raw_window_start": 14.0,
+      "raw_window_end": 16.0,
+      "text": "听说过应该说",
+      "model_score": 0.78997
+    },
+    {
+      "start": 614.69,
+      "end": 616.69,
+      "window": 25,
+      "raw_window_start": 16.0,
+      "raw_window_end": 18.0,
+      "text": "听过吧 暴雪的那种",
+      "model_score": 0.82019
+    },
+    {
+      "start": 616.69,
+      "end": 618.69,
+      "window": 25,
+      "raw_window_start": 18.0,
+      "raw_window_end": 20.0,
+      "text": "我也有这个玩意",
+      "model_score": 0.50561
+    },
+    {
+      "start": 618.69,
+      "end": 620.97,
+      "window": 25,
+      "raw_window_start": 20.0,
+      "raw_window_end": 22.28,
+      "text": "但是呢 就是",
+      "model_score": 0.81035
+    },
+    {
+      "start": 620.97,
+      "end": 626.21,
+      "window": 26,
+      "raw_window_start": 0.0,
+      "raw_window_end": 5.24,
+      "text": "举例子啊,卢士坤说啊,他也是地球团",
+      "model_score": 0.4628
+    },
+    {
+      "start": 626.21,
+      "end": 628.57,
+      "window": 26,
+      "raw_window_start": 5.24,
+      "raw_window_end": 7.6,
+      "text": "按锅呢,也是国阶论",
+      "model_score": 0.44249
+    },
+    {
+      "start": 628.57,
+      "end": 632.77,
+      "window": 26,
+      "raw_window_start": 7.6,
+      "raw_window_end": 11.8,
+      "text": "因为啊,你想要的那个团啊,你可能也听不到",
+      "model_score": 0.42804
+    },
+    {
+      "start": 632.77,
+      "end": 636.01,
+      "window": 26,
+      "raw_window_start": 11.8,
+      "raw_window_end": 15.04,
+      "text": "但是啊,他有一个碎片的现象",
+      "model_score": 0.63153
+    },
+    {
+      "start": 636.01,
+      "end": 639.65,
+      "window": 26,
+      "raw_window_start": 15.04,
+      "raw_window_end": 18.68,
+      "text": "就是你不想要的团,你可以把它变成碎片",
+      "model_score": 0.82179
+    },
+    {
+      "start": 639.65,
+      "end": 643.05,
+      "window": 26,
+      "raw_window_start": 18.68,
+      "raw_window_end": 22.08,
+      "text": "然后呢,他有一个所有卡的列表",
+      "model_score": 0.85954
+    },
+    {
+      "start": 643.05,
+      "end": 646.89,
+      "window": 26,
+      "raw_window_start": 22.08,
+      "raw_window_end": 25.92,
+      "text": "标明了用多少碎片就可以直接兑换",
+      "model_score": 0.85901
+    },
+    {
+      "start": 646.89,
+      "end": 651.31,
+      "window": 27,
+      "raw_window_start": 0.0,
+      "raw_window_end": 4.42,
+      "text": "就是你对于用不够的送票就用任何一张你想要的",
+      "model_score": 0.54031
+    },
+    {
+      "start": 651.69,
+      "end": 654.81,
+      "window": 27,
+      "raw_window_start": 4.8,
+      "raw_window_end": 7.92,
+      "text": "就怎么样把所有的卡都交价了",
+      "model_score": 0.58485
+    },
+    {
+      "start": 655.57,
+      "end": 659.65,
+      "window": 27,
+      "raw_window_start": 8.68,
+      "raw_window_end": 12.76,
+      "text": "这比万最贵的折算回来可能得一万块钱",
+      "model_score": 0.6435
+    },
+    {
+      "start": 660.05,
+      "end": 662.45,
+      "window": 27,
+      "raw_window_start": 13.16,
+      "raw_window_end": 15.56,
+      "text": "但是它有了平板标价",
+      "model_score": 0.59765
+    },
+    {
+      "start": 663.09,
+      "end": 665.49,
+      "window": 27,
+      "raw_window_start": 16.2,
+      "raw_window_end": 18.6,
+      "text": "哎就是你可以花一百块钱啊",
+      "model_score": 0.59772
+    },
+    {
+      "start": 665.57,
+      "end": 666.89,
+      "window": 27,
+      "raw_window_start": 18.68,
+      "raw_window_end": 20.0,
+      "text": "抽同运",
+      "model_score": 0.29648
+    },
+    {
+      "start": 667.13,
+      "end": 668.53,
+      "window": 27,
+      "raw_window_start": 20.24,
+      "raw_window_end": 21.64,
+      "text": "但是你完全没有运",
+      "model_score": 0.44236
+    },
+    {
+      "start": 668.89,
+      "end": 671.29,
+      "window": 27,
+      "raw_window_start": 22.0,
+      "raw_window_end": 24.4,
+      "text": "你也可以在花到一万块钱之上",
+      "model_score": 0.69347
+    },
+    {
+      "start": 671.41,
+      "end": 673.87,
+      "window": 27,
+      "raw_window_start": 24.52,
+      "raw_window_end": 26.98,
+      "text": "随便拿手票还换了",
+      "model_score": 0.52259
+    },
+    {
+      "start": 673.87,
+      "end": 678.61,
+      "window": 28,
+      "raw_window_start": 0.0,
+      "raw_window_end": 4.74,
+      "text": "所以这个游戏的这个环境就没有被转变过去",
+      "model_score": 0.52702
+    },
+    {
+      "start": 678.61,
+      "end": 684.39,
+      "window": 28,
+      "raw_window_start": 4.74,
+      "raw_window_end": 10.52,
+      "text": "讲这个就是因为它主动的把握机制的不确定性",
+      "model_score": 0.77004
+    },
+    {
+      "start": 684.39,
+      "end": 686.77,
+      "window": 28,
+      "raw_window_start": 10.52,
+      "raw_window_end": 12.9,
+      "text": "有上限了",
+      "model_score": 0.41544
+    },
+    {
+      "start": 686.77,
+      "end": 689.73,
+      "window": 28,
+      "raw_window_start": 12.9,
+      "raw_window_end": 15.86,
+      "text": "对于厂商来说呢",
+      "model_score": 0.62147
+    },
+    {
+      "start": 689.73,
+      "end": 692.09,
+      "window": 28,
+      "raw_window_start": 15.86,
+      "raw_window_end": 18.22,
+      "text": "也不带来的效果",
+      "model_score": 0.44564
+    },
+    {
+      "start": 692.09,
+      "end": 694.75,
+      "window": 28,
+      "raw_window_start": 18.22,
+      "raw_window_end": 20.88,
+      "text": "所以我们说不建议模仿",
+      "model_score": 0.68455
+    },
+    {
+      "start": 694.75,
+      "end": 696.45,
+      "window": 28,
+      "raw_window_start": 20.88,
+      "raw_window_end": 22.58,
+      "text": "就是共鸣大厂",
+      "model_score": 0.63296
+    },
+    {
+      "start": 696.45,
+      "end": 698.39,
+      "window": 28,
+      "raw_window_start": 22.58,
+      "raw_window_end": 24.52,
+      "text": "但还屁股在那里玩",
+      "model_score": 0.48236
+    },
+    {
+      "start": 699.17,
+      "end": 704.55,
+      "window": 29,
+      "raw_window_start": 0.0,
+      "raw_window_end": 5.38,
+      "text": "举个例子,比如这个游戏,这个比较设置不便宜",
+      "model_score": 0.58718
+    },
+    {
+      "start": 704.55,
+      "end": 709.31,
+      "window": 29,
+      "raw_window_start": 5.38,
+      "raw_window_end": 10.14,
+      "text": "然后上级菜单设置了一个比如说明日堂",
+      "model_score": 0.63003
+    },
+    {
+      "start": 709.31,
+      "end": 712.87,
+      "window": 29,
+      "raw_window_start": 10.14,
+      "raw_window_end": 13.7,
+      "text": "进去就用货币买所有的物件",
+      "model_score": 0.69415
+    },
+    {
+      "start": 712.87,
+      "end": 717.09,
+      "window": 29,
+      "raw_window_start": 13.7,
+      "raw_window_end": 17.92,
+      "text": "也是怎么样的,比如物件、配件都上线了",
+      "model_score": 0.47507
+    },
+    {
+      "start": 717.09,
+      "end": 719.29,
+      "window": 29,
+      "raw_window_start": 17.92,
+      "raw_window_end": 20.12,
+      "text": "但是这样不行",
+      "model_score": 0.36625
+    },
+    {
+      "start": 719.29,
+      "end": 723.61,
+      "window": 29,
+      "raw_window_start": 20.12,
+      "raw_window_end": 24.44,
+      "text": "比如这个股票,商店贷卖一万块钱",
+      "model_score": 0.4982
+    },
+    {
+      "start": 723.61,
+      "end": 726.75,
+      "window": 29,
+      "raw_window_start": 24.44,
+      "raw_window_end": 27.58,
+      "text": "收款标单一万块钱都是色彩",
+      "model_score": 0.46549
+    },
+    {
+      "start": 726.75,
+      "end": 731.31,
+      "window": 30,
+      "raw_window_start": 0.0,
+      "raw_window_end": 4.56,
+      "text": "那玩家一定还是不出这个银河前面来",
+      "model_score": 0.47672
+    },
+    {
+      "start": 731.31,
+      "end": 732.75,
+      "window": 30,
+      "raw_window_start": 4.56,
+      "raw_window_end": 6.0,
+      "text": "他花了一千块钱",
+      "model_score": 0.64704
+    },
+    {
+      "start": 732.75,
+      "end": 734.27,
+      "window": 30,
+      "raw_window_start": 6.0,
+      "raw_window_end": 7.52,
+      "text": "说甚至花了一万块钱",
+      "model_score": 0.5695
+    },
+    {
+      "start": 734.27,
+      "end": 735.91,
+      "window": 30,
+      "raw_window_start": 7.52,
+      "raw_window_end": 9.16,
+      "text": "也没出到这个",
+      "model_score": 0.41624
+    },
+    {
+      "start": 736.23,
+      "end": 737.95,
+      "window": 30,
+      "raw_window_start": 9.48,
+      "raw_window_end": 11.2,
+      "text": "这个意思明白了吧",
+      "model_score": 0.3916
+    },
+    {
+      "start": 737.95,
+      "end": 739.71,
+      "window": 30,
+      "raw_window_start": 11.2,
+      "raw_window_end": 12.96,
+      "text": "商店这样跑四格",
+      "model_score": 0.39907
+    },
+    {
+      "start": 739.71,
+      "end": 741.67,
+      "window": 30,
+      "raw_window_start": 12.96,
+      "raw_window_end": 14.92,
+      "text": "明码就要变成上线",
+      "model_score": 0.47598
+    },
+    {
+      "start": 741.67,
+      "end": 746.75,
+      "window": 30,
+      "raw_window_start": 14.92,
+      "raw_window_end": 20.0,
+      "text": "但是这个上线并没有关联出甲骨机率的上限",
+      "model_score": 0.60832
+    },
+    {
+      "start": 746.75,
+      "end": 753.19,
+      "window": 30,
+      "raw_window_start": 20.0,
+      "raw_window_end": 26.44,
+      "text": "所以他进行这样的设置也是不行的",
+      "model_score": 0.68369
+    },
+    {
+      "start": 753.19,
+      "end": 765.19,
+      "window": 31,
+      "raw_window_start": 0.0,
+      "raw_window_end": 12.0,
+      "text": "双五酱当中,刚才这个方式很类似,但是还是有一些不同。",
+      "model_score": 0.49623
+    },
+    {
+      "start": 765.19,
+      "end": 772.19,
+      "window": 31,
+      "raw_window_start": 12.0,
+      "raw_window_end": 19.0,
+      "text": "双五酱星床,也是这个华山广播中一项常见的双五酱。",
+      "model_score": 0.58814
+    },
+    {
+      "start": 772.19,
+      "end": 776.77,
+      "window": 31,
+      "raw_window_start": 19.0,
+      "raw_window_end": 23.58,
+      "text": "其实质与随机发生变动的相同。",
+      "model_score": 0.73615
+    },
+    {
+      "start": 776.77,
+      "end": 780.49,
+      "window": 32,
+      "raw_window_start": 0.0,
+      "raw_window_end": 3.72,
+      "text": "招募的程序根据游戏的内容",
+      "model_score": 0.69464
+    },
+    {
+      "start": 780.49,
+      "end": 783.77,
+      "window": 32,
+      "raw_window_start": 3.72,
+      "raw_window_end": 7.0,
+      "text": "可以算是从酒馆、客栈",
+      "model_score": 0.45252
+    },
+    {
+      "start": 783.77,
+      "end": 786.69,
+      "window": 32,
+      "raw_window_start": 7.0,
+      "raw_window_end": 9.92,
+      "text": "也可以是公司、俱乐部",
+      "model_score": 0.72662
+    },
+    {
+      "start": 786.69,
+      "end": 791.49,
+      "window": 32,
+      "raw_window_start": 9.92,
+      "raw_window_end": 14.72,
+      "text": "招募的对象也可以是三国名校、选组神仙",
+      "model_score": 0.66788
+    },
+    {
+      "start": 791.49,
+      "end": 792.93,
+      "window": 32,
+      "raw_window_start": 14.72,
+      "raw_window_end": 16.16,
+      "text": "金融武侠",
+      "model_score": 0.75165
+    },
+    {
+      "start": 792.93,
+      "end": 798.43,
+      "window": 32,
+      "raw_window_start": 16.16,
+      "raw_window_end": 21.66,
+      "text": "也可以是世界阶级精英、公民球员等等",
+      "model_score": 0.63716
+    },
+    {
+      "start": 798.43,
+      "end": 801.67,
+      "window": 32,
+      "raw_window_start": 21.66,
+      "raw_window_end": 24.9,
+      "text": "悉恐通常也会一段时间",
+      "model_score": 0.53947
+    },
+    {
+      "start": 801.67,
+      "end": 804.93,
+      "window": 33,
+      "raw_window_start": 0.0,
+      "raw_window_end": 3.26,
+      "text": "就会是VT刷新级的配属人物",
+      "model_score": 0.46894
+    },
+    {
+      "start": 804.93,
+      "end": 807.47,
+      "window": 33,
+      "raw_window_start": 3.26,
+      "raw_window_end": 5.8,
+      "text": "人物的品质会有高低",
+      "model_score": 0.67396
+    },
+    {
+      "start": 807.47,
+      "end": 810.11,
+      "window": 33,
+      "raw_window_start": 5.8,
+      "raw_window_end": 8.44,
+      "text": "系统经常会让相对高品质的人物",
+      "model_score": 0.67591
+    },
+    {
+      "start": 810.11,
+      "end": 812.51,
+      "window": 33,
+      "raw_window_start": 8.44,
+      "raw_window_end": 10.84,
+      "text": "展示在玩家眼前作为诱惑",
+      "model_score": 0.80612
+    },
+    {
+      "start": 812.51,
+      "end": 815.55,
+      "window": 33,
+      "raw_window_start": 10.84,
+      "raw_window_end": 13.88,
+      "text": "如果玩家想发出高品质人选",
+      "model_score": 0.75881
+    },
+    {
+      "start": 815.55,
+      "end": 819.11,
+      "window": 33,
+      "raw_window_start": 13.88,
+      "raw_window_end": 17.44,
+      "text": "则必须使用不配合此方法进行快速刷新",
+      "model_score": 0.63584
+    },
+    {
+      "start": 819.11,
+      "end": 821.11,
+      "window": 33,
+      "raw_window_start": 17.44,
+      "raw_window_end": 19.44,
+      "text": "才有可能入院",
+      "model_score": 0.63718
+    },
+    {
+      "start": 821.11,
+      "end": 824.45,
+      "window": 33,
+      "raw_window_start": 19.44,
+      "raw_window_end": 22.78,
+      "text": "这个是刚才抽卡的",
+      "model_score": 0.64691
+    },
+    {
+      "start": 824.45,
+      "end": 828.11,
+      "window": 34,
+      "raw_window_start": 0.0,
+      "raw_window_end": 3.66,
+      "text": "区别在于抽卡是抽一个特定的卡",
+      "model_score": 0.74731
+    },
+    {
+      "start": 828.11,
+      "end": 832.45,
+      "window": 34,
+      "raw_window_start": 3.66,
+      "raw_window_end": 8.0,
+      "text": "但刷五样刷一集将流耗的快",
+      "model_score": 0.34036
+    },
+    {
+      "start": 833.25,
+      "end": 839.45,
+      "window": 34,
+      "raw_window_start": 8.8,
+      "raw_window_end": 15.0,
+      "text": "他们这里主要出力的有刷新还有抽取",
+      "model_score": 0.55748
+    },
+    {
+      "start": 839.45,
+      "end": 843.95,
+      "window": 34,
+      "raw_window_start": 15.0,
+      "raw_window_end": 19.5,
+      "text": "如果刷一次之后还要在五个里面抽",
+      "model_score": 0.76121
+    },
+    {
+      "start": 843.95,
+      "end": 846.61,
+      "window": 34,
+      "raw_window_start": 19.5,
+      "raw_window_end": 22.16,
+      "text": "那就是两种合金的行为",
+      "model_score": 0.42818
+    },
+    {
+      "start": 846.61,
+      "end": 849.57,
+      "window": 34,
+      "raw_window_start": 22.16,
+      "raw_window_end": 25.12,
+      "text": "每天各自五十次上线",
+      "model_score": 0.91916
+    },
+    {
+      "start": 849.57,
+      "end": 854.15,
+      "window": 35,
+      "raw_window_start": 0.0,
+      "raw_window_end": 4.58,
+      "text": "这种形式不止是在商务区一样特定的场合",
+      "model_score": 0.5593
+    },
+    {
+      "start": 854.15,
+      "end": 857.69,
+      "window": 35,
+      "raw_window_start": 4.58,
+      "raw_window_end": 8.12,
+      "text": "非常多的游戏内容都会出现",
+      "model_score": 0.7091
+    },
+    {
+      "start": 857.69,
+      "end": 865.35,
+      "window": 35,
+      "raw_window_start": 8.12,
+      "raw_window_end": 15.78,
+      "text": "比如说 《职场精英》 《厨人》 还是《信誉》都是一样的状态",
+      "model_score": 0.51472
+    },
+    {
+      "start": 873.13,
+      "end": 876.91,
+      "window": 35,
+      "raw_window_start": 23.56,
+      "raw_window_end": 27.34,
+      "text": "《创伤链》 这些创作就是《创伤链》",
+      "model_score": 0.69811
+    },
+    {
+      "start": 876.91,
+      "end": 883.01,
+      "window": 36,
+      "raw_window_start": 0.0,
+      "raw_window_end": 6.1,
+      "text": "市主通常准备一段时间就会刷新商店的应用物品",
+      "model_score": 0.61279
+    },
+    {
+      "start": 883.01,
+      "end": 888.71,
+      "window": 36,
+      "raw_window_start": 6.1,
+      "raw_window_end": 11.8,
+      "text": "如果玩家想要刷出更多、更好、或者想要的执行道具",
+      "model_score": 0.64157
+    },
+    {
+      "start": 888.71,
+      "end": 894.01,
+      "window": 36,
+      "raw_window_start": 11.8,
+      "raw_window_end": 17.1,
+      "text": "就可以发掘货币立刻刷新商店的应用物品链条",
+      "model_score": 0.74701
+    },
+    {
+      "start": 894.01,
+      "end": 899.31,
+      "window": 36,
+      "raw_window_start": 17.1,
+      "raw_window_end": 22.4,
+      "text": "就是说商店里卖的物资可能越紧俏的物资",
+      "model_score": 0.82381
+    },
+    {
+      "start": 899.31,
+      "end": 903.17,
+      "window": 36,
+      "raw_window_start": 22.4,
+      "raw_window_end": 26.26,
+      "text": "越必需的物资越不经常出现",
+      "model_score": 0.87423
+    },
+    {
+      "start": 903.17,
+      "end": 907.65,
+      "window": 37,
+      "raw_window_start": 0.0,
+      "raw_window_end": 4.48,
+      "text": "要么呢你就花时间自动发新",
+      "model_score": 0.45516
+    },
+    {
+      "start": 907.65,
+      "end": 910.45,
+      "window": 37,
+      "raw_window_start": 4.48,
+      "raw_window_end": 7.28,
+      "text": "那你如果要召集来呢",
+      "model_score": 0.50189
+    },
+    {
+      "start": 910.45,
+      "end": 912.45,
+      "window": 37,
+      "raw_window_start": 7.28,
+      "raw_window_end": 9.28,
+      "text": "就得发新发",
+      "model_score": 0.48155
+    },
+    {
+      "start": 912.45,
+      "end": 915.65,
+      "window": 37,
+      "raw_window_start": 9.28,
+      "raw_window_end": 12.48,
+      "text": "这个图上有个承诺上面",
+      "model_score": 0.59764
+    },
+    {
+      "start": 915.65,
+      "end": 916.93,
+      "window": 37,
+      "raw_window_start": 12.48,
+      "raw_window_end": 13.76,
+      "text": "每日特供",
+      "model_score": 0.69819
+    },
+    {
+      "start": 916.93,
+      "end": 920.53,
+      "window": 37,
+      "raw_window_start": 13.76,
+      "raw_window_end": 17.36,
+      "text": "特供呢也许都会有非常好的成绩",
+      "model_score": 0.67317
+    },
+    {
+      "start": 920.53,
+      "end": 922.37,
+      "window": 37,
+      "raw_window_start": 17.36,
+      "raw_window_end": 19.2,
+      "text": "但是按游戏设定呢",
+      "model_score": 0.78905
+    },
+    {
+      "start": 922.37,
+      "end": 924.93,
+      "window": 37,
+      "raw_window_start": 19.2,
+      "raw_window_end": 21.76,
+      "text": "可能每天才更新一次",
+      "model_score": 0.8693
+    },
+    {
+      "start": 924.93,
+      "end": 927.25,
+      "window": 37,
+      "raw_window_start": 21.76,
+      "raw_window_end": 24.08,
+      "text": "那你想要更多更好的经济呢",
+      "model_score": 0.7161
+    },
+    {
+      "start": 927.25,
+      "end": 930.61,
+      "window": 37,
+      "raw_window_start": 24.08,
+      "raw_window_end": 27.44,
+      "text": "你就必须8小时发新",
+      "model_score": 0.8845
+    },
+    {
+      "start": 930.61,
+      "end": 935.61,
+      "window": 38,
+      "raw_window_start": 0.0,
+      "raw_window_end": 5.0,
+      "text": "那么发商店和刚才说的刷物价非常相似",
+      "model_score": 0.76901
+    },
+    {
+      "start": 935.61,
+      "end": 941.61,
+      "window": 38,
+      "raw_window_start": 5.0,
+      "raw_window_end": 11.0,
+      "text": "但这个游戏做的好像是让玩家过不来的时间",
+      "model_score": 0.64593
+    },
+    {
+      "start": 941.61,
+      "end": 946.61,
+      "window": 38,
+      "raw_window_start": 11.0,
+      "raw_window_end": 16.0,
+      "text": "就不用等了,立刻就到了商店更新的时间了",
+      "model_score": 0.77718
+    },
+    {
+      "start": 946.61,
+      "end": 952.61,
+      "window": 38,
+      "raw_window_start": 16.0,
+      "raw_window_end": 22.0,
+      "text": "可是那种发商店是一个过一晚,不能不换要的",
+      "model_score": 0.61078
+    },
+    {
+      "start": 952.61,
+      "end": 958.61,
+      "window": 38,
+      "raw_window_start": 22.0,
+      "raw_window_end": 28.0,
+      "text": "所以这样也是不能规避往前进的事情的",
+      "model_score": 0.59311
+    },
+    {
+      "start": 958.61,
+      "end": 979.33,
+      "window": 39,
+      "raw_window_start": 0.0,
+      "raw_window_end": 20.72,
+      "text": "人家发挥货币、飞机、刷新订单那些,每次刷新后出现在订单内的数量就有飞机项目。",
+      "model_score": 0.50334
+    },
+    {
+      "start": 979.33,
+      "end": 986.53,
+      "window": 39,
+      "raw_window_start": 20.72,
+      "raw_window_end": 27.92,
+      "text": "刷订单是我们国际的起步方法,经常在国内的企业下比较多见。",
+      "model_score": 0.65949
+    },
+    {
+      "start": 986.53,
+      "end": 988.97,
+      "window": 40,
+      "raw_window_start": 0.0,
+      "raw_window_end": 2.44,
+      "text": "也非是发热的东西",
+      "model_score": 0.40944
+    },
+    {
+      "start": 988.97,
+      "end": 994.01,
+      "window": 40,
+      "raw_window_start": 2.44,
+      "raw_window_end": 7.48,
+      "text": "那么这种游戏一般订单完成后会有些奖励",
+      "model_score": 0.68363
+    },
+    {
+      "start": 994.01,
+      "end": 996.49,
+      "window": 40,
+      "raw_window_start": 7.48,
+      "raw_window_end": 9.96,
+      "text": "如果想要好一点的奖励",
+      "model_score": 0.70567
+    },
+    {
+      "start": 996.49,
+      "end": 998.89,
+      "window": 40,
+      "raw_window_start": 9.96,
+      "raw_window_end": 12.36,
+      "text": "可能需要用8小时",
+      "model_score": 0.41804
+    },
+    {
+      "start": 998.89,
+      "end": 1002.93,
+      "window": 40,
+      "raw_window_start": 12.36,
+      "raw_window_end": 16.4,
+      "text": "或者订单的难度都比较大",
+      "model_score": 0.82644
+    },
+    {
+      "start": 1002.93,
+      "end": 1007.73,
+      "window": 40,
+      "raw_window_start": 16.4,
+      "raw_window_end": 21.2,
+      "text": "通过发订单来找到简单过关的订单",
+      "model_score": 0.83846
+    },
+    {
+      "start": 1007.73,
+      "end": 1011.81,
+      "window": 40,
+      "raw_window_start": 21.2,
+      "raw_window_end": 25.28,
+      "text": "这个形式也是一条和平的时间新关",
+      "model_score": 0.73302
+    },
+    {
+      "start": 1011.81,
+      "end": 1017.51,
+      "window": 41,
+      "raw_window_start": 0.0,
+      "raw_window_end": 5.7,
+      "text": "让我儿子觉得我只是花钱提前了新任的发布的时间",
+      "model_score": 0.62666
+    },
+    {
+      "start": 1017.51,
+      "end": 1021.11,
+      "window": 41,
+      "raw_window_start": 5.7,
+      "raw_window_end": 9.3,
+      "text": "但咱们只知道判断",
+      "model_score": 0.57062
+    },
+    {
+      "start": 1021.11,
+      "end": 1024.31,
+      "window": 41,
+      "raw_window_start": 9.3,
+      "raw_window_end": 12.5,
+      "text": "是否跟预办官有不确定性",
+      "model_score": 0.51195
+    },
+    {
+      "start": 1024.31,
+      "end": 1028.31,
+      "window": 41,
+      "raw_window_start": 12.5,
+      "raw_window_end": 16.5,
+      "text": "因为你发出来的订单每次不是固定来的",
+      "model_score": 0.68891
+    },
+    {
+      "start": 1028.31,
+      "end": 1032.81,
+      "window": 41,
+      "raw_window_start": 16.5,
+      "raw_window_end": 21.0,
+      "text": "所以这个也是每天最多五十次",
+      "model_score": 0.56841
+    },
+    {
+      "start": 1032.81,
+      "end": 1036.87,
+      "window": 41,
+      "raw_window_start": 21.0,
+      "raw_window_end": 25.06,
+      "text": "但是有的厂商会在每天关注我们的审查",
+      "model_score": 0.76214
+    },
+    {
+      "start": 1036.87,
+      "end": 1043.55,
+      "window": 42,
+      "raw_window_start": 0.0,
+      "raw_window_end": 6.68,
+      "text": "将这个随机刷新单刷商链的功能设置在蓝天游戏游车后边",
+      "model_score": 0.65261
+    },
+    {
+      "start": 1043.91,
+      "end": 1046.91,
+      "window": 42,
+      "raw_window_start": 7.04,
+      "raw_window_end": 10.04,
+      "text": "比如设置在了这个场外公关之后",
+      "model_score": 0.50758
+    },
+    {
+      "start": 1046.91,
+      "end": 1048.67,
+      "window": 42,
+      "raw_window_start": 10.04,
+      "raw_window_end": 11.8,
+      "text": "或者分时段开放",
+      "model_score": 0.68739
+    },
+    {
+      "start": 1048.99,
+      "end": 1052.39,
+      "window": 42,
+      "raw_window_start": 12.12,
+      "raw_window_end": 15.52,
+      "text": "这个既可以用现实开放来刺激玩家们",
+      "model_score": 0.69987
+    },
+    {
+      "start": 1052.39,
+      "end": 1054.99,
+      "window": 42,
+      "raw_window_start": 15.52,
+      "raw_window_end": 18.12,
+      "text": "又可以在一定程度上避开现场",
+      "model_score": 0.67326
+    },
+    {
+      "start": 1055.71,
+      "end": 1059.39,
+      "window": 42,
+      "raw_window_start": 18.84,
+      "raw_window_end": 22.52,
+      "text": "比如我们讲到这个手机这个",
+      "model_score": 0.44088
+    },
+    {
+      "start": 1059.39,
+      "end": 1061.59,
+      "window": 43,
+      "raw_window_start": 0.0,
+      "raw_window_end": 2.2,
+      "text": "我指的例子是单一形式",
+      "model_score": 0.41078
+    },
+    {
+      "start": 1061.59,
+      "end": 1065.09,
+      "window": 43,
+      "raw_window_start": 2.2,
+      "raw_window_end": 5.7,
+      "text": "我呢是故意单一形式的例子",
+      "model_score": 0.53401
+    },
+    {
+      "start": 1065.09,
+      "end": 1067.31,
+      "window": 43,
+      "raw_window_start": 5.7,
+      "raw_window_end": 7.92,
+      "text": "因为我们不知道",
+      "model_score": 0.4672
+    },
+    {
+      "start": 1067.31,
+      "end": 1069.03,
+      "window": 43,
+      "raw_window_start": 7.92,
+      "raw_window_end": 9.64,
+      "text": "刚刚对什么合作",
+      "model_score": 0.25286
+    },
+    {
+      "start": 1069.03,
+      "end": 1071.55,
+      "window": 43,
+      "raw_window_start": 9.64,
+      "raw_window_end": 12.16,
+      "text": "那么我们是拿着什么",
+      "model_score": 0.44267
+    },
+    {
+      "start": 1071.55,
+      "end": 1073.39,
+      "window": 43,
+      "raw_window_start": 12.16,
+      "raw_window_end": 14.0,
+      "text": "叫能够通电队",
+      "model_score": 0.25498
+    },
+    {
+      "start": 1073.39,
+      "end": 1075.01,
+      "window": 43,
+      "raw_window_start": 14.0,
+      "raw_window_end": 15.62,
+      "text": "以我们的合作就行",
+      "model_score": 0.50544
+    },
+    {
+      "start": 1075.01,
+      "end": 1076.71,
+      "window": 43,
+      "raw_window_start": 15.62,
+      "raw_window_end": 17.32,
+      "text": "我们怎么管门",
+      "model_score": 0.4361
+    },
+    {
+      "start": 1076.71,
+      "end": 1078.17,
+      "window": 43,
+      "raw_window_start": 17.32,
+      "raw_window_end": 18.78,
+      "text": "都要通电队",
+      "model_score": 0.41567
+    },
+    {
+      "start": 1078.17,
+      "end": 1079.19,
+      "window": 43,
+      "raw_window_start": 18.78,
+      "raw_window_end": 19.8,
+      "text": "这是主意",
+      "model_score": 0.23285
+    },
+    {
+      "start": 1081.75,
+      "end": 1089.75,
+      "window": 44,
+      "raw_window_start": 0.0,
+      "raw_window_end": 8.0,
+      "text": "好,还是刷新的地方,这个刷坏点",
+      "model_score": 0.43009
+    },
+    {
+      "start": 1089.75,
+      "end": 1095.75,
+      "window": 44,
+      "raw_window_start": 8.0,
+      "raw_window_end": 14.0,
+      "text": "人家呢,发挥,发挥莫名啊,随机刷新对亮的角色",
+      "model_score": 0.56065
+    },
+    {
+      "start": 1095.75,
+      "end": 1099.75,
+      "window": 44,
+      "raw_window_start": 14.0,
+      "raw_window_end": 18.0,
+      "text": "随时刷新出现的这个对手啊,具有随机性",
+      "model_score": 0.80432
+    },
+    {
+      "start": 1099.75,
+      "end": 1104.75,
+      "window": 44,
+      "raw_window_start": 18.0,
+      "raw_window_end": 23.0,
+      "text": "如果人家想要挑战指定的对手啊,获得想要的道具等利益",
+      "model_score": 0.80933
+    },
+    {
+      "start": 1104.75,
+      "end": 1109.17,
+      "window": 44,
+      "raw_window_start": 23.0,
+      "raw_window_end": 27.42,
+      "text": "他需要不断刷新,直至出现想要的角色",
+      "model_score": 0.83129
+    },
+    {
+      "start": 1109.17,
+      "end": 1114.37,
+      "window": 45,
+      "raw_window_start": 0.0,
+      "raw_window_end": 5.2,
+      "text": "所以对我们的机率性不配刷怪",
+      "model_score": 0.30209
+    },
+    {
+      "start": 1114.37,
+      "end": 1118.15,
+      "window": 45,
+      "raw_window_start": 5.2,
+      "raw_window_end": 8.98,
+      "text": "是网络中经常可以见到的困扰",
+      "model_score": 0.56457
+    },
+    {
+      "start": 1118.15,
+      "end": 1121.17,
+      "window": 45,
+      "raw_window_start": 8.98,
+      "raw_window_end": 12.0,
+      "text": "只是最高的怪被击杀以后",
+      "model_score": 0.57343
+    },
+    {
+      "start": 1121.17,
+      "end": 1124.67,
+      "window": 45,
+      "raw_window_start": 12.0,
+      "raw_window_end": 15.5,
+      "text": "可能掉落的场地比较好",
+      "model_score": 0.55295
+    },
+    {
+      "start": 1124.67,
+      "end": 1130.17,
+      "window": 45,
+      "raw_window_start": 15.5,
+      "raw_window_end": 21.0,
+      "text": "但在每段时间内系统发生的坏处是随机的",
+      "model_score": 0.71773
+    },
+    {
+      "start": 1130.17,
+      "end": 1135.47,
+      "window": 45,
+      "raw_window_start": 21.0,
+      "raw_window_end": 26.3,
+      "text": "玩家的时间可能是透过了写到的卡的这个怪",
+      "model_score": 0.64449
+    },
+    {
+      "start": 1135.47,
+      "end": 1141.39,
+      "window": 46,
+      "raw_window_start": 0.0,
+      "raw_window_end": 5.92,
+      "text": "因此 统计网络中设置了允许玩家不被刷怪的功能",
+      "model_score": 0.59139
+    },
+    {
+      "start": 1141.39,
+      "end": 1145.47,
+      "window": 46,
+      "raw_window_start": 5.92,
+      "raw_window_end": 10.0,
+      "text": "这玩家可以花钱刷出自己想要打的怪",
+      "model_score": 0.74101
+    },
+    {
+      "start": 1145.47,
+      "end": 1147.47,
+      "window": 46,
+      "raw_window_start": 10.0,
+      "raw_window_end": 12.0,
+      "text": "然后进行击杀",
+      "model_score": 0.734
+    },
+    {
+      "start": 1147.47,
+      "end": 1151.47,
+      "window": 46,
+      "raw_window_start": 12.0,
+      "raw_window_end": 16.0,
+      "text": "这里要说一下随机性的判断",
+      "model_score": 0.80015
+    },
+    {
+      "start": 1151.47,
+      "end": 1155.15,
+      "window": 46,
+      "raw_window_start": 16.0,
+      "raw_window_end": 19.68,
+      "text": "首先 如果刷出的怪能是随机的",
+      "model_score": 0.6846
+    },
+    {
+      "start": 1155.15,
+      "end": 1157.47,
+      "window": 46,
+      "raw_window_start": 19.68,
+      "raw_window_end": 22.0,
+      "text": "那这个就已经是随机性了",
+      "model_score": 0.7888
+    },
+    {
+      "start": 1157.47,
+      "end": 1162.95,
+      "window": 46,
+      "raw_window_start": 22.0,
+      "raw_window_end": 27.48,
+      "text": "他可能得刷好多次才能碰到自己想要打的怪",
+      "model_score": 0.84671
+    },
+    {
+      "start": 1162.95,
+      "end": 1168.83,
+      "window": 47,
+      "raw_window_start": 0.0,
+      "raw_window_end": 5.88,
+      "text": "但是如果这个怪物是不利用的,就是花钱就能选中需要的",
+      "model_score": 0.62129
+    },
+    {
+      "start": 1168.83,
+      "end": 1176.69,
+      "window": 47,
+      "raw_window_start": 5.88,
+      "raw_window_end": 13.74,
+      "text": "比如这个画面的蜘蛛,它每次也是必定掉落一个固定的同样的道具",
+      "model_score": 0.72902
+    },
+    {
+      "start": 1176.69,
+      "end": 1183.25,
+      "window": 47,
+      "raw_window_start": 13.74,
+      "raw_window_end": 20.3,
+      "text": "不存在随机性的,那就可以判断这个过期率了",
+      "model_score": 0.59067
+    },
+    {
+      "start": 1183.25,
+      "end": 1186.09,
+      "window": 47,
+      "raw_window_start": 20.3,
+      "raw_window_end": 23.14,
+      "text": "这种情况比较少见",
+      "model_score": 0.94503
+    },
+    {
+      "start": 1186.09,
+      "end": 1194.09,
+      "window": 48,
+      "raw_window_start": 0.0,
+      "raw_window_end": 8.0,
+      "text": "但是我们判断的时候也不能一概而定,一般来说这种情况尤其是多数人有的荒谬。",
+      "model_score": 0.67126
+    },
+    {
+      "start": 1199.09,
+      "end": 1202.09,
+      "window": 48,
+      "raw_window_start": 13.0,
+      "raw_window_end": 16.0,
+      "text": "查复杂:任务",
+      "model_score": 0.52933
+    },
+    {
+      "start": 1202.09,
+      "end": 1208.09,
+      "window": 48,
+      "raw_window_start": 16.0,
+      "raw_window_end": 22.0,
+      "text": "随机创新日常的任务,是在很多宝座中的一项途径工程。",
+      "model_score": 0.69013
+    },
+    {
+      "start": 1208.09,
+      "end": 1214.05,
+      "window": 49,
+      "raw_window_start": 0.0,
+      "raw_window_end": 5.96,
+      "text": "系统在每一段时间内随机刷出的日常任务不仅数量不限",
+      "model_score": 0.74505
+    },
+    {
+      "start": 1214.05,
+      "end": 1216.75,
+      "window": 49,
+      "raw_window_start": 5.96,
+      "raw_window_end": 8.66,
+      "text": "而且品质也有高有低",
+      "model_score": 0.59754
+    },
+    {
+      "start": 1216.75,
+      "end": 1222.25,
+      "window": 49,
+      "raw_window_start": 8.66,
+      "raw_window_end": 14.16,
+      "text": "如果玩家想快速完成更多的日常任务",
+      "model_score": 0.82116
+    },
+    {
+      "start": 1222.25,
+      "end": 1226.59,
+      "window": 49,
+      "raw_window_start": 14.16,
+      "raw_window_end": 18.5,
+      "text": "并且是完成典型可带来高收益高品质的日常任务",
+      "model_score": 0.76106
+    },
+    {
+      "start": 1226.59,
+      "end": 1231.79,
+      "window": 49,
+      "raw_window_start": 18.5,
+      "raw_window_end": 23.7,
+      "text": "那就需要对应到商家提供的不费长时间的话",
+      "model_score": 0.58553
+    },
+    {
+      "start": 1231.79,
+      "end": 1241.57,
+      "window": 50,
+      "raw_window_start": 0.0,
+      "raw_window_end": 9.78,
+      "text": "这个时机其实上一页说到往往副本的分头就是双盖掉到柱子里的木屋",
+      "model_score": 0.4514
+    },
+    {
+      "start": 1242.09,
+      "end": 1244.77,
+      "window": 50,
+      "raw_window_start": 10.3,
+      "raw_window_end": 12.98,
+      "text": "当然游戏有各种各样",
+      "model_score": 0.57705
+    },
+    {
+      "start": 1245.25,
+      "end": 1250.69,
+      "window": 50,
+      "raw_window_start": 13.46,
+      "raw_window_end": 18.9,
+      "text": "总之奖励一定是游戏里的稀缺资源或者是必需资源",
+      "model_score": 0.82287
+    },
+    {
+      "start": 1251.57,
+      "end": 1258.17,
+      "window": 50,
+      "raw_window_start": 19.78,
+      "raw_window_end": 26.38,
+      "text": "这里面需要注意的一点就是有的游戏将至常在我们的创新平台",
+      "model_score": 0.74707
+    },
+    {
+      "start": 1258.17,
+      "end": 1260.57,
+      "window": 51,
+      "raw_window_start": 0.0,
+      "raw_window_end": 2.4,
+      "text": "转移到这个国家工会内部",
+      "model_score": 0.56852
+    },
+    {
+      "start": 1261.37,
+      "end": 1262.57,
+      "window": 51,
+      "raw_window_start": 3.2,
+      "raw_window_end": 4.4,
+      "text": "从表面上看",
+      "model_score": 0.63136
+    },
+    {
+      "start": 1262.57,
+      "end": 1264.17,
+      "window": 51,
+      "raw_window_start": 4.4,
+      "raw_window_end": 6.0,
+      "text": "人家刷新建厂是什么",
+      "model_score": 0.63718
+    },
+    {
+      "start": 1264.17,
+      "end": 1265.17,
+      "window": 51,
+      "raw_window_start": 6.0,
+      "raw_window_end": 7.0,
+      "text": "不需要花钱",
+      "model_score": 0.74131
+    },
+    {
+      "start": 1265.57,
+      "end": 1268.17,
+      "window": 51,
+      "raw_window_start": 7.4,
+      "raw_window_end": 10.0,
+      "text": "只消耗这个工会的贡献值",
+      "model_score": 0.86245
+    },
+    {
+      "start": 1268.57,
+      "end": 1270.37,
+      "window": 51,
+      "raw_window_start": 10.4,
+      "raw_window_end": 12.2,
+      "text": "而工会的贡献值呢",
+      "model_score": 0.85641
+    },
+    {
+      "start": 1270.37,
+      "end": 1273.97,
+      "window": 51,
+      "raw_window_start": 12.2,
+      "raw_window_end": 15.8,
+      "text": "是可以通过大家在工会捐钱获得的",
+      "model_score": 0.72706
+    },
+    {
+      "start": 1274.77,
+      "end": 1276.97,
+      "window": 51,
+      "raw_window_start": 16.6,
+      "raw_window_end": 18.8,
+      "text": "而这种设计的优点呢",
+      "model_score": 0.76265
+    },
+    {
+      "start": 1276.97,
+      "end": 1277.97,
+      "window": 51,
+      "raw_window_start": 18.8,
+      "raw_window_end": 19.8,
+      "text": "是年号的",
+      "model_score": 0.40758
+    },
+    {
+      "start": 1278.57,
+      "end": 1279.77,
+      "window": 51,
+      "raw_window_start": 20.4,
+      "raw_window_end": 21.6,
+      "text": "在领域方面",
+      "model_score": 0.67562
+    },
+    {
+      "start": 1279.77,
+      "end": 1282.53,
+      "window": 51,
+      "raw_window_start": 21.6,
+      "raw_window_end": 24.36,
+      "text": "将工会专业成功的处理",
+      "model_score": 0.4134
+    },
+    {
+      "start": 1282.53,
+      "end": 1287.53,
+      "window": 52,
+      "raw_window_start": 0.0,
+      "raw_window_end": 5.0,
+      "text": "另外这一张写生的,从表面的看起来还不得规",
+      "model_score": 0.3855
+    },
+    {
+      "start": 1287.53,
+      "end": 1292.03,
+      "window": 52,
+      "raw_window_start": 5.0,
+      "raw_window_end": 9.5,
+      "text": "可谓是像是荒报小说,在实质上是不得规的",
+      "model_score": 0.37388
+    },
+    {
+      "start": 1292.03,
+      "end": 1295.83,
+      "window": 52,
+      "raw_window_start": 9.5,
+      "raw_window_end": 13.3,
+      "text": "这个大家可以举一反三,可能不是公会",
+      "model_score": 0.65527
+    },
+    {
+      "start": 1295.83,
+      "end": 1299.83,
+      "window": 52,
+      "raw_window_start": 13.3,
+      "raw_window_end": 17.3,
+      "text": "可能是俱乐部,咖啡厅,民政吧",
+      "model_score": 0.65655
+    },
+    {
+      "start": 1299.83,
+      "end": 1303.63,
+      "window": 52,
+      "raw_window_start": 17.3,
+      "raw_window_end": 21.1,
+      "text": "这种会出现特殊信息的场合",
+      "model_score": 0.68939
+    },
+    {
+      "start": 1307.67,
+      "end": 1316.23,
+      "window": 53,
+      "raw_window_start": 0.0,
+      "raw_window_end": 8.56,
+      "text": "下面是发飙车,以前是结飙车,现在是水泳标和浮游。",
+      "model_score": 0.48658
+    },
+    {
+      "start": 1316.23,
+      "end": 1322.83,
+      "window": 53,
+      "raw_window_start": 8.56,
+      "raw_window_end": 15.16,
+      "text": "这个玩法是一样的,当人家发费货币发行飙车品质时,",
+      "model_score": 0.67173
+    },
+    {
+      "start": 1322.83,
+      "end": 1327.55,
+      "window": 53,
+      "raw_window_start": 15.16,
+      "raw_window_end": 19.88,
+      "text": "有一定的机率出现飙车品质变化或下降的情况。",
+      "model_score": 0.68733
+    },
+    {
+      "start": 1327.55,
+      "end": 1330.71,
+      "window": 53,
+      "raw_window_start": 19.88,
+      "raw_window_end": 23.04,
+      "text": "其中发生次数是这样的。",
+      "model_score": 0.64635
+    },
+    {
+      "start": 1330.71,
+      "end": 1336.71,
+      "window": 54,
+      "raw_window_start": 0.0,
+      "raw_window_end": 6.0,
+      "text": "也没有提供不备时间获得最高品质飙车的类似的功能",
+      "model_score": 0.66427
+    },
+    {
+      "start": 1336.71,
+      "end": 1339.71,
+      "window": 54,
+      "raw_window_start": 6.0,
+      "raw_window_end": 9.0,
+      "text": "这个图片是其中一种情况",
+      "model_score": 0.66289
+    },
+    {
+      "start": 1339.71,
+      "end": 1344.71,
+      "window": 54,
+      "raw_window_start": 9.0,
+      "raw_window_end": 14.0,
+      "text": "那我们图标的肯定是需要品质特别好的飙车",
+      "model_score": 0.77464
+    },
+    {
+      "start": 1344.71,
+      "end": 1350.71,
+      "window": 54,
+      "raw_window_start": 14.0,
+      "raw_window_end": 20.0,
+      "text": "防御也特别高,运的东西也多,得到的报酬也高",
+      "model_score": 0.78655
+    },
+    {
+      "start": 1350.71,
+      "end": 1355.71,
+      "window": 54,
+      "raw_window_start": 20.0,
+      "raw_window_end": 25.0,
+      "text": "我没玩过这个游戏,这是以前的图",
+      "model_score": 0.82391
+    },
+    {
+      "start": 1355.71,
+      "end": 1379.77,
+      "window": 55,
+      "raw_window_start": 0.0,
+      "raw_window_end": 24.06,
+      "text": "比如啊,这个任务可能比较难,那么它提供的这个飙车呢,属性都不够好,那就花钱刷新,有可能呢是刷出一个更好的飙车,有可能呢是刷出特殊属性,只要刷出的内容不是固定性,那就属于极限,但是啊,比如啊,这个,",
+      "model_score": 0.79489
+    },
+    {
+      "start": 1379.77,
+      "end": 1384.11,
+      "window": 56,
+      "raw_window_start": 0.0,
+      "raw_window_end": 4.34,
+      "text": "这个刷新按钮啊,改成了一个强化",
+      "model_score": 0.55777
+    },
+    {
+      "start": 1384.11,
+      "end": 1389.87,
+      "window": 56,
+      "raw_window_start": 4.34,
+      "raw_window_end": 10.1,
+      "text": "强化一次啊,一二次啊,固定,加防御反应之二",
+      "model_score": 0.41623
+    },
+    {
+      "start": 1389.87,
+      "end": 1394.05,
+      "window": 56,
+      "raw_window_start": 10.1,
+      "raw_window_end": 14.28,
+      "text": "那没问题,你愿意换下加了防御反应之二",
+      "model_score": 0.52143
+    },
+    {
+      "start": 1394.05,
+      "end": 1398.63,
+      "window": 56,
+      "raw_window_start": 14.28,
+      "raw_window_end": 18.86,
+      "text": "因为呢,已经固定了,那就不再使用国际理论",
+      "model_score": 0.47986
+    },
+    {
+      "start": 1398.63,
+      "end": 1402.55,
+      "window": 56,
+      "raw_window_start": 18.86,
+      "raw_window_end": 22.78,
+      "text": "这个都不变了啊",
+      "model_score": 0.56325
+    },
+    {
+      "start": 1402.55,
+      "end": 1406.65,
+      "window": 57,
+      "raw_window_start": 0.0,
+      "raw_window_end": 4.1,
+      "text": "技能学习",
+      "model_score": 0.53577
+    },
+    {
+      "start": 1406.65,
+      "end": 1411.09,
+      "window": 57,
+      "raw_window_start": 4.1,
+      "raw_window_end": 8.54,
+      "text": "这个是今天整个计率的最后一个形态",
+      "model_score": 0.6097
+    },
+    {
+      "start": 1411.09,
+      "end": 1414.97,
+      "window": 57,
+      "raw_window_start": 8.54,
+      "raw_window_end": 12.42,
+      "text": "就是当本家用某个技能",
+      "model_score": 0.67199
+    },
+    {
+      "start": 1414.97,
+      "end": 1417.43,
+      "window": 57,
+      "raw_window_start": 12.42,
+      "raw_window_end": 14.88,
+      "text": "让小伙伴已经学习的时候",
+      "model_score": 0.55663
+    },
+    {
+      "start": 1417.43,
+      "end": 1422.45,
+      "window": 57,
+      "raw_window_start": 14.88,
+      "raw_window_end": 19.9,
+      "text": "其中会有可能随机替换掉一个已经学会的技能",
+      "model_score": 0.80766
+    },
+    {
+      "start": 1422.45,
+      "end": 1426.53,
+      "window": 57,
+      "raw_window_start": 19.9,
+      "raw_window_end": 23.98,
+      "text": "因此为了整个处理好这个小伙伴的技能",
+      "model_score": 0.80121
+    },
+    {
+      "start": 1426.53,
+      "end": 1429.87,
+      "window": 57,
+      "raw_window_start": 23.98,
+      "raw_window_end": 27.32,
+      "text": "需要不断地进行技能学习操作",
+      "model_score": 0.89153
+    },
+    {
+      "start": 1429.87,
+      "end": 1432.77,
+      "window": 58,
+      "raw_window_start": 0.0,
+      "raw_window_end": 2.9,
+      "text": "同时随机替换到不想要的技能",
+      "model_score": 0.67833
+    },
+    {
+      "start": 1432.77,
+      "end": 1435.27,
+      "window": 58,
+      "raw_window_start": 2.9,
+      "raw_window_end": 5.4,
+      "text": "因此成败及伤害",
+      "model_score": 0.34292
+    },
+    {
+      "start": 1436.49,
+      "end": 1440.71,
+      "window": 58,
+      "raw_window_start": 6.62,
+      "raw_window_end": 10.84,
+      "text": "这个分类其实有各种形态",
+      "model_score": 0.77899
+    },
+    {
+      "start": 1440.71,
+      "end": 1443.33,
+      "window": 58,
+      "raw_window_start": 10.84,
+      "raw_window_end": 13.46,
+      "text": "这个角色可以是本家人物",
+      "model_score": 0.70825
+    },
+    {
+      "start": 1443.33,
+      "end": 1448.93,
+      "window": 58,
+      "raw_window_start": 13.46,
+      "raw_window_end": 19.06,
+      "text": "也可以是童话或者其他实在学习能力的游戏角色",
+      "model_score": 0.76946
+    },
+    {
+      "start": 1448.93,
+      "end": 1452.67,
+      "window": 58,
+      "raw_window_start": 19.06,
+      "raw_window_end": 22.8,
+      "text": "比如前面讲到的一个是地域的分类",
+      "model_score": 0.58966
+    },
+    {
+      "start": 1452.67,
+      "end": 1456.29,
+      "window": 58,
+      "raw_window_start": 22.8,
+      "raw_window_end": 26.42,
+      "text": "经常会和技能学习合作",
+      "model_score": 0.68696
+    },
+    {
+      "start": 1456.29,
+      "end": 1460.45,
+      "window": 59,
+      "raw_window_start": 0.0,
+      "raw_window_end": 4.16,
+      "text": "但是这里面有一个替换和补格的概念",
+      "model_score": 0.55598
+    },
+    {
+      "start": 1460.45,
+      "end": 1463.95,
+      "window": 59,
+      "raw_window_start": 4.16,
+      "raw_window_end": 7.66,
+      "text": "这已经是不容扣的机率性了",
+      "model_score": 0.58421
+    },
+    {
+      "start": 1463.95,
+      "end": 1467.93,
+      "window": 59,
+      "raw_window_start": 7.66,
+      "raw_window_end": 11.64,
+      "text": "像图片上这个,还有一个",
+      "model_score": 0.38983
+    },
+    {
+      "start": 1467.93,
+      "end": 1472.05,
+      "window": 59,
+      "raw_window_start": 11.64,
+      "raw_window_end": 15.76,
+      "text": "这个要发出极限诊断,它不是让人复杂的",
+      "model_score": 0.38995
+    },
+    {
+      "start": 1472.05,
+      "end": 1475.13,
+      "window": 59,
+      "raw_window_start": 15.76,
+      "raw_window_end": 18.84,
+      "text": "这句话都是要有限制的",
+      "model_score": 0.36045
+    },
+    {
+      "start": 1475.13,
+      "end": 1481.99,
+      "window": 59,
+      "raw_window_start": 18.84,
+      "raw_window_end": 25.7,
+      "text": "我记得这个玩意儿,这个就是保证的方法",
+      "model_score": 0.33384
+    },
+    {
+      "start": 1481.99,
+      "end": 1486.19,
+      "window": 60,
+      "raw_window_start": 0.0,
+      "raw_window_end": 4.2,
+      "text": "这是大事,与别人相连",
+      "model_score": 0.24313
+    },
+    {
+      "start": 1486.19,
+      "end": 1490.53,
+      "window": 60,
+      "raw_window_start": 4.2,
+      "raw_window_end": 8.54,
+      "text": "其实我们这个季幕也不够前面",
+      "model_score": 0.45661
+    },
+    {
+      "start": 1490.53,
+      "end": 1492.75,
+      "window": 60,
+      "raw_window_start": 8.54,
+      "raw_window_end": 10.76,
+      "text": "只是个大概的规律",
+      "model_score": 0.55046
+    },
+    {
+      "start": 1492.75,
+      "end": 1496.27,
+      "window": 60,
+      "raw_window_start": 10.76,
+      "raw_window_end": 14.28,
+      "text": "别忘了刚才讲过的温馨",
+      "model_score": 0.62283
+    },
+    {
+      "start": 1496.27,
+      "end": 1499.43,
+      "window": 60,
+      "raw_window_start": 14.28,
+      "raw_window_end": 17.44,
+      "text": "另外还要提供付诸的方式",
+      "model_score": 0.55788
+    },
+    {
+      "start": 1499.43,
+      "end": 1504.25,
+      "window": 60,
+      "raw_window_start": 17.44,
+      "raw_window_end": 22.26,
+      "text": "一个就是收拾过去的婚联",
+      "model_score": 0.57104
+    },
+    {
+      "start": 1504.25,
+      "end": 1508.85,
+      "window": 60,
+      "raw_window_start": 22.26,
+      "raw_window_end": 26.86,
+      "text": "刚才工会任务隐藏的方式",
+      "model_score": 0.69371
+    },
+    {
+      "start": 1508.85,
+      "end": 1512.49,
+      "window": 61,
+      "raw_window_start": 0.0,
+      "raw_window_end": 3.64,
+      "text": "还有一个就是等缺时间的方式",
+      "model_score": 0.48755
+    },
+    {
+      "start": 1512.49,
+      "end": 1516.81,
+      "window": 61,
+      "raw_window_start": 3.64,
+      "raw_window_end": 7.96,
+      "text": "其实这些类型之间也存在着交换关系",
+      "model_score": 0.67125
+    },
+    {
+      "start": 1516.81,
+      "end": 1520.29,
+      "window": 61,
+      "raw_window_start": 7.96,
+      "raw_window_end": 11.44,
+      "text": "所以分类的其实就没有太大分别",
+      "model_score": 0.60581
+    },
+    {
+      "start": 1520.29,
+      "end": 1522.77,
+      "window": 61,
+      "raw_window_start": 11.44,
+      "raw_window_end": 13.92,
+      "text": "说白了就是我们游戏中",
+      "model_score": 0.70276
+    },
+    {
+      "start": 1522.77,
+      "end": 1525.25,
+      "window": 61,
+      "raw_window_start": 13.92,
+      "raw_window_end": 16.4,
+      "text": "正在存在机率性的环节",
+      "model_score": 0.66411
+    },
+    {
+      "start": 1525.25,
+      "end": 1527.33,
+      "window": 61,
+      "raw_window_start": 16.4,
+      "raw_window_end": 18.48,
+      "text": "如我和人类比方说的话",
+      "model_score": 0.52202
+    },
+    {
+      "start": 1527.33,
+      "end": 1531.09,
+      "window": 61,
+      "raw_window_start": 18.48,
+      "raw_window_end": 22.24,
+      "text": "就都由客舱成为火机的导火",
+      "model_score": 0.57627
+    },
+    {
+      "start": 1531.09,
+      "end": 1537.09,
+      "window": 62,
+      "raw_window_start": 0.0,
+      "raw_window_end": 6.0,
+      "text": "而伯基罗尔坊呢,确实也是手上不尿的出入来源",
+      "model_score": 0.48223
+    },
+    {
+      "start": 1537.09,
+      "end": 1541.09,
+      "window": 62,
+      "raw_window_start": 6.0,
+      "raw_window_end": 10.0,
+      "text": "所以伯基罗尔坊也是想尽管的,规定比较开心的",
+      "model_score": 0.65866
+    },
+    {
+      "start": 1541.09,
+      "end": 1544.09,
+      "window": 62,
+      "raw_window_start": 10.0,
+      "raw_window_end": 13.0,
+      "text": "这也是给我们造成了很多困难的",
+      "model_score": 0.65605
+    },
+    {
+      "start": 1544.09,
+      "end": 1548.09,
+      "window": 62,
+      "raw_window_start": 13.0,
+      "raw_window_end": 17.0,
+      "text": "这里呢,我也没有责怪伯基罗尔坊的意思",
+      "model_score": 0.86116
+    },
+    {
+      "start": 1548.09,
+      "end": 1550.09,
+      "window": 62,
+      "raw_window_start": 17.0,
+      "raw_window_end": 19.0,
+      "text": "只是给大家建议",
+      "model_score": 0.62341
+    },
+    {
+      "start": 1550.09,
+      "end": 1555.09,
+      "window": 62,
+      "raw_window_start": 19.0,
+      "raw_window_end": 24.0,
+      "text": "首先伯基罗尔坊规定了每天50次的限制",
+      "model_score": 0.81658
+    },
+    {
+      "start": 1555.09,
+      "end": 1558.09,
+      "window": 62,
+      "raw_window_start": 24.0,
+      "raw_window_end": 27.0,
+      "text": "每天50次探导",
+      "model_score": 0.60323
+    },
+    {
+      "start": 1558.09,
+      "end": 1564.69,
+      "window": 63,
+      "raw_window_start": 0.0,
+      "raw_window_end": 6.6,
+      "text": "我们合理的遵守国际的游戏的确定和可玩性的考虑出发",
+      "model_score": 0.51221
+    },
+    {
+      "start": 1564.69,
+      "end": 1568.69,
+      "window": 63,
+      "raw_window_start": 6.6,
+      "raw_window_end": 10.6,
+      "text": "如果每天 如果每个玩家只能点几次",
+      "model_score": 0.64294
+    },
+    {
+      "start": 1568.69,
+      "end": 1571.29,
+      "window": 63,
+      "raw_window_start": 10.6,
+      "raw_window_end": 13.2,
+      "text": "那就已经是非常大的成功了",
+      "model_score": 0.54775
+    },
+    {
+      "start": 1571.29,
+      "end": 1575.53,
+      "window": 63,
+      "raw_window_start": 13.2,
+      "raw_window_end": 17.44,
+      "text": "我们不要想着靠开箱和卖药",
+      "model_score": 0.5618
+    },
+    {
+      "start": 1575.53,
+      "end": 1582.765,
+      "window": 63,
+      "raw_window_start": 17.44,
+      "raw_window_end": 24.68,
+      "text": "对 这样的游戏不是也不能成就于人吗",
+      "model_score": 0.65812
+    }
+  ]
+}

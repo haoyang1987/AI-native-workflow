@@ -1,0 +1,208 @@
+{
+  "generated_at": "2026-11-25T15:50:16+08:00",
+  "machine": "HaoyangMacBook Pro",
+  "machineId": "1c4e281f-300d-4b31-ae1e-6f044a08cd59",
+  "install_dir": "/Users/zhaohaoyang/.codex/skills/gameplay-prototype-workflow",
+  "session_id": "01a211ab-dc8e-70f2-aa6a-05e2eb11b288",
+  "header": {
+    "stage": "SKILL_TRIAL",
+    "header_ok_time": "2026-11-25T15:46:47+08:00",
+    "deadline_time": "2026-11-25T15:56:47+08:00",
+    "timezone": "Asia/Shanghai",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra",
+    "service_tier": "default",
+    "collaboration_mode": "default",
+    "session_id": "01a211ab-dc8e-70f2-aa6a-05e2eb11b288",
+    "codex_pid": 89937,
+    "runner_pid": 89915,
+    "workdir": "/Users/zhaohaoyang/Documents/Codex/2026-11-25/gameplay_skill_trial_01",
+    "machineId": "1c4e281f-300d-4b31-ae1e-6f044a08cd59",
+    "sandbox": {
+      "type": "workspace-write",
+      "network_access": false,
+      "exclude_tmpdir_env_var": false,
+      "exclude_slash_tmp": false
+    },
+    "source": "rollout_jsonl_turn_context_and_session_meta"
+  },
+  "turn_context": {
+    "model": "gpt-6.2-astra",
+    "effort": "ultra",
+    "collaboration_mode": {
+      "mode": "default",
+      "settings": {
+        "model": "gpt-6.2-astra",
+        "reasoning_effort": "ultra",
+        "developer_instructions": null
+      }
+    },
+    "sandbox_policy": {
+      "type": "workspace-write",
+      "network_access": false,
+      "exclude_tmpdir_env_var": false,
+      "exclude_slash_tmp": false
+    },
+    "approval_policy": "never"
+  },
+  "rollout_jsonl_path": "/Users/zhaohaoyang/.codex/sessions/2026/11/25/rollout-2026-11-25T15-46-47-01a211ab-dc8e-70f2-aa6a-05e2eb11b288.jsonl",
+  "startup_context_discovery": {
+    "auto_discovered": true,
+    "matched_entries": [
+      "- gameplay-prototype-workflow: 把玩法口述、分镜或参考视频转成可编辑、可试玩的关卡原型，并支持编辑器扩展、实机反馈修复、换皮验证和带图美术交接。用于从设计到试玩的完整流程或其中一段；不用于单纯素材检索、只改文 (file: r0/gameplay-prototype-workflow/SKILL.md)"
+    ]
+  },
+  "explicit_file_read_evidence": {
+    "skill_md_read_via_tool": true,
+    "workflow_sop_read_via_tool": true,
+    "rollout_tool_events": [
+      {
+        "timestamp": "2026-11-25T07:47:05.604Z",
+        "item_type": "custom_tool_call",
+        "name": "exec",
+        "call_id": "call_c63aabf5c0704aa18b81bdf65570a92f",
+        "arguments_or_action": "const cmd = [\n[\"inputs\",`python3 -B - <<'PY'\nfrom pathlib import Path\nimport hashlib,re\nfor name,expected in [('AGENTS_snapshot.md','62a20e2fb0109303223de45dca7b905c019bdee96cb6f3757e47e9ca1a3e3acd'),('BRIEF_TRIAL.md','95fb5b7ac793e0f1deeb03474baeca88c5503e0f3c2c5e5455e401a8c0fcba47')]:\n    p=Path('inputs')/name\n    data=p.read_bytes()\n    actual=hashlib.sha256(data).hexdigest()\n    print(str(p),actual)\n    if actual!=expected:\n        raise SystemExit('Input digest mismatch')\n    if name=='AGENTS_snapshot.md':\n        emit=False\n        for line in data.decode('utf-8-sig').splitlines():\n            header=re.match(r'^(#{1,6})\\\\s+(.*)',line)\n            if header and re.match(r'^(?:§\\\\s*)?6(?:\\\\s|[.、:：)）]|$)',header[2]):\n                if not emit:\n                    emit=True\n                    depth=len(header[1])\n            elif emit and header and len(header[1])<=depth:\n                break\n            if emit:\n                print(line)\n        if not emit:\n            print('Section heading not matched')\n    else:\n        print(data.decode('utf-8-sig'))\nPY`],\n[\"skill\",`cat /Users/zhaohaoyang/.codex/skills/gameplay-prototype-workflow/SKILL.md`],\n[\"sop\",`awk '/^#/ {sec=$0; show=(sec !~ /^## / || sec ~ /^## ([01237][.、 ）):]|[^0-9])/); print; next} show {print}' /Users/zhaohaoyang/.codex/skills/gameplay-prototype-workflow/references/workflow-sop.md`],\n[\"targets\",`for dest in PLAN_DRAFT.md STATUS.md EXIT_TRIAL.json; do if [[ -e \"$dest\" || -L \"$dest\" ]]; then stat -f '%N | %HT | %z bytes' \"$dest\"; else echo \"$dest available\"; fi; done`]\n]; const results=await Promise.allSettled(cmd.map(([,s])=>tools.exec_command({cmd:s,max_output_tokens:5200})));for (let i=0;i<results.length;i++)text([cmd[i][0],results[i]]);\n"
+      },
+      {
+        "timestamp": "2026-11-25T07:47:57.235Z",
+        "item_type": "custom_tool_call",
+        "name": "exec",
+        "call_id": "call_e99a52ac29cd4b849d6d3ab2546f212c",
+        "arguments_or_action": "text(await tools.apply_patch(`*** Begin Patch\n*** Add File: PLAN_DRAFT.md\n+## 最简操作—状态—空间关联\n+\n+**已知约束**　玩家移动，接近包裹后拾取，带着包裹绕过障碍，到投递区完成投递，随后重置。出生点须能到达拾取处，携带包裹也须能绕行到投递区。\n+\n+**推定行为**　下表给出后续可用玩家输入检验的规则草案。\n+\n+| 玩家操作与所在位置 | 状态变化 | 玩家能看到的结果 |\n+| --- | --- | --- |\n+| 从出生点移向包裹，进入拾取范围 | 空手 → 携带 | 地面包裹消失，玩家身上出现包裹标记 |\n+| 带包裹尝试直穿障碍，再沿边绕行 | 保持携带 | 直行受阻，空隙可通行；贴边或停下时包裹仍在 |\n+| 空手先到投递区，或携带包裹进入投递区 | 空手时保持原状；携带时转为投递完成 | 有包裹才显示完成反馈，停留或再次进入不会重复结算 |\n+| 投递完成后重置 | 已完成 → 空手待拾取 | 玩家回到出生点，包裹回到拾取处，完成提示清除，可再玩一轮 |\n+\n+**待后续正式卡确认**　移动输入方式、投递是否需要按键、重置由谁触发、反馈样式均待定。地图与对象尺寸、坐标、移动速度、碰撞边界、触发距离均待定。\n+\n+## 流程如何应用\n+\n+按 \\`$gameplay-prototype-workflow\\` 的设计交接范围，取 \\`workflow-sop.md\\` §1–2，将口述动作、空间位置与反馈对应在同一张表中。群岛工坊案例的地图、步骤数、资源规格不适用于这个虚拟小样。\n+\n+后续正式卡若启动制作，按当前规则 C11 先画出起点、拾取处、障碍、绕行路线和投递区，交浩洋看过后再开工。按 SOP §3 只做上表的手动短链，拾取和结算由玩家的位置及携带状态触发。按 §7 把操作、预期、实测与版本关联起来；若直穿障碍或空手也能完成，记录触发位置和操作，修正后在新版重走同一路线。\n+\n+## 若后续真制作所需的最小依赖盘点\n+\n+假设正式卡沿用当前规则 C5 的网页试玩路线，以几何占位区分玩家、包裹、障碍和投递区。下表是拟用依赖，本轮未探测制作环境。\n+\n+| 用途 | 最低成本路线 | 待现场核实 |\n+| --- | --- | --- |\n+| 运行时 | Phaser 3 负责输入、碰撞与绘制，以 TypeScript 编写状态逻辑 | 正式卡指定的版本及本地依赖是否可用 |\n+| 构建 | 优先复用已有 Node.js、包管理器及 TypeScript 打包工具，产出本地可打开的单文件 HTML | 构建命令、依赖能否内联、入口能否离线打开 |\n+| 浏览器实玩 | 用正式卡指定的目标浏览器；本地桌面初验可候选 Chrome | 浏览器版本、输入设备及本地入口能否配合使用 |\n+| 连续录屏 | 优先用系统自带录屏工具捕捉浏览器窗口，交浩洋查看时附 H.264 版本 | 录屏权限、实际采集效果和编码格式；需要转码时再核实可用工具 |\n+\n+## 关键验证清单\n+\n+**本次仅完成规划核验，未制作、未实玩、未录屏。** 下表按 SOP §7 安排后续检查，四项均未执行。交接时各项分别记录版本、操作、实际结果及证据路径；受阻时写明缺什么、接手者从哪一步复查。\n+\n+| 层级 | 必须检查 | 交接证据 |\n+| --- | --- | --- |\n+| 静态构建 | 类型检查和构建通过；单文件入口包含所需资源，拾取、碰撞、投递和重置均绑定到对应对象 | 构建命令、结果日志、入口路径及包 SHA-256 |\n+| 逻辑模拟 | 模拟空手先到投递区、接近拾取、携带时碰撞与绕行、投递后停留或重入、重置后再次拾取。核对每步前后状态及每轮只结算一次 | 输入顺序、预期与实际状态轨迹、结算记录 |\n+| 浏览器实玩 | 在目标浏览器从交付入口手动走完整轮，再验证重置后可重玩；贴边检查碰撞与画面对齐，亲眼核对拾取、携带和完成提示 | 浏览器与输入方式、可复现步骤、实测结果及关键状态截图 |\n+| 连续录屏 | 原速连续录下出生、拾取、遇阻绕行、投递、重置和再次拾取。回看是否有卡住、跳变或反馈丢失 | 录像按版本另存，标注采集条件、实际时长及剪辑或加速情况；流畅性以连续采集画面核验 |\n*** End Patch`));\n"
+      },
+      {
+        "timestamp": "2026-11-25T07:48:09.402Z",
+        "item_type": "custom_tool_call",
+        "name": "exec",
+        "call_id": "call_2a4bdbdaf71d4ad2858fa7a16b045eee",
+        "arguments_or_action": "text(await tools.exec_command({cmd:`python3 -B - <<'PY'\nfrom pathlib import Path\nimport hashlib\np=Path('PLAN_DRAFT.md')\ns=p.read_text(encoding='utf-8')\ns=s.replace('可通行；','可通行，').replace('保持原状；','保持原状，').replace('关联起来；若','关联起来。若').replace('浏览器；本地桌面初验可候选 Chrome','浏览器，本地桌面初验可选 Chrome').replace('编码格式；需要','编码格式，需要').replace('证据路径；受阻','证据路径。受阻').replace('构建通过；单文件','构建通过，单文件').replace('可重玩；贴边','可重玩。贴边').replace('情况；流畅性','情况。流畅性')\np.write_bytes(s.encode('utf-8'))\nfor f in [p,Path('/Users/zhaohaoyang/.codex/skills/gameplay-prototype-workflow/SKILL.md'),Path('/Users/zhaohaoyang/.codex/skills/gameplay-prototype-workflow/references/workflow-sop.md')]:\n    print(hashlib.sha256(f.read_bytes()).hexdigest(), f)\nPY`}));\n"
+      },
+      {
+        "timestamp": "2026-11-25T07:48:33.974Z",
+        "item_type": "custom_tool_call",
+        "name": "exec",
+        "call_id": "call_79c1dc88910d4b5cad71fa368af33eae",
+        "arguments_or_action": "text(await tools.apply_patch(`*** Begin Patch\n*** Add File: STATUS.md\n+# 投递方块 · 技能隔离试用\n+\n+**PASS｜SKILL_TRIAL｜hop=1**　启动上下文的可用技能列表中确有 \\`gameplay-prototype-workflow\\`。本会话显式调用该技能，通过命令工具读取下列安装原文件，并将操作、状态、空间和分级验证要求用于规划。技能发现与文件读取均已核实。\n+\n+## 读取证据\n+\n+| 实际读取路径 | 读取范围与用途 | 实测 SHA-256（整文件） |\n+| --- | --- | --- |\n+| \\`/Users/zhaohaoyang/.codex/skills/gameplay-prototype-workflow/SKILL.md\\` | 用 \\`cat\\` 读取入口原文，确定仅做设计交接 | \\`7a9cb627e934eb4541329d48b599f2b43d20e0ff18c94737af3b83258cd94f91\\` |\n+| \\`/Users/zhaohaoyang/.codex/skills/gameplay-prototype-workflow/references/workflow-sop.md\\` | 用 \\`awk\\` 读取相关阶段，规划采用 §1–3 与 §7 | \\`0dd03fdfbc035775aeae861fb17506e844763391068ea6d5ee18749c07f59fe0\\` |\n+| \\`inputs/AGENTS_snapshot.md\\` | 正文仅读 §6，文件摘要与任务指定值一致 | \\`62a20e2fb0109303223de45dca7b905c019bdee96cb6f3757e47e9ca1a3e3acd\\` |\n+| \\`inputs/BRIEF_TRIAL.md\\` | 读取隔离试用任务卡，文件摘要与任务指定值一致 | \\`95fb5b7ac793e0f1deeb03474baeca88c5503e0f3c2c5e5455e401a8c0fcba47\\` |\n+\n+## 范围与交接\n+\n+本轮只完成规划。未访问 006、市场或其他工程，未更改技能或全局配置，未设置或冻结 CONFIG 与布局数值。未编写游戏代码、运行示例、构建、模拟、实玩或录屏，未调用付费生成、上传或发布。运行环境和操作细节留待正式制作卡核实。\n+\n+本轮产物目录为 \\`/Users/zhaohaoyang/Documents/Codex/2026-11-25/gameplay_skill_trial_01/\\`。按本次限定，读取证据并入本页，仅对上表两份技能原文件计算摘要。runner 启动档位与安装包全量核验不在本次结果内。\n+\n+| 产物路径（相对本目录） | 用途 | SHA-256 记录位置 |\n+| --- | --- | --- |\n+| \\`PLAN_DRAFT.md\\` | 四块试用规划 | \\`59c92a25407b358610e84a20881e45208c390e7dd2a53ad53373f64c897f6dd9\\` |\n+| \\`STATUS.md\\` | 技能发现、读取和范围记录 | 见 \\`EXIT_TRIAL.json\\` 中 \\`status_utf8.sha256\\`（按 \\`evidence[].check\\` 定位） |\n+| \\`EXIT_TRIAL.json\\` | 本阶段机器回执，\\`session\\` 留空供 runner 填写 | 填写会话前的整文件摘要见交付回复。外置摘要避免与本页形成循环引用 |\n*** End Patch`));\n"
+      },
+      {
+        "timestamp": "2026-11-25T07:48:44.749Z",
+        "item_type": "custom_tool_call",
+        "name": "exec",
+        "call_id": "call_c13c8bd30ed7401684d568cd0e478dfe",
+        "arguments_or_action": "text(await tools.exec_command({cmd:`python3 -B - <<'PY'\nfrom pathlib import Path\nimport json,hashlib\nskill=Path('/Users/zhaohaoyang/.codex/skills/gameplay-prototype-workflow')\nevidence=[]\nfor name,check in [('PLAN_DRAFT.md','plan_draft'),('STATUS.md','status_utf8')]:\n    raw=Path(name).read_bytes()\n    assert not raw.startswith(b'\\\\xef\\\\xbb\\\\xbf')\n    doc=raw.decode('utf-8')\n    if check=='plan_draft':\n        headings=[line[3:] for line in doc.splitlines() if line.startswith('## ')]\n        assert headings==['最简操作—状态—空间关联','流程如何应用','若后续真制作所需的最小依赖盘点','关键验证清单']\n        assert '本次仅完成规划核验，未制作、未实玩、未录屏' in doc\n    else:\n        assert evidence[0]['sha256'] in doc\n    evidence.append(dict(check=check,path=name,sha256=hashlib.sha256(raw).hexdigest()))\nreceipt=dict(result='PASS',stage='SKILL_TRIAL',session='',skill_discovered_in_startup_list=True,skill_files_read=[str(skill/'SKILL.md'),str(skill/'references/workflow-sop.md')],evidence=evidence)\ndest=Path('EXIT_TRIAL.json')\nwith dest.open('x',encoding='utf-8') as fp:\n    fp.write(json.dumps(receipt,ensure_ascii=False,indent=2)+'\\\\n')\nPY`}));\n"
+      }
+    ],
+    "json_stream_completed_items": [
+      {
+        "item_type": "agent_message",
+        "id": "item_0",
+        "command": null,
+        "status": null,
+        "exit_code": null,
+        "output_len": 0
+      },
+      {
+        "item_type": "command_execution",
+        "id": "item_2",
+        "command": "/bin/zsh -lc 'cat /Users/zhaohaoyang/.codex/skills/gameplay-prototype-workflow/SKILL.md'",
+        "status": "completed",
+        "exit_code": 0,
+        "output_len": 2663
+      },
+      {
+        "item_type": "command_execution",
+        "id": "item_3",
+        "command": "/bin/zsh -lc \"awk '/\"'^#/ {sec=$0; show=(sec !~ /''^## / || sec ~ /''^## ([01237][.、 ）):]|[''^0-9])/); print; next} show {print}'\"' /Users/zhaohaoyang/.codex/skills/gameplay-prototype-workflow/references/workflow-sop.md\"",
+        "status": "completed",
+        "exit_code": 0,
+        "output_len": 2580
+      },
+      {
+        "item_type": "command_execution",
+        "id": "item_4",
+        "command": "/bin/zsh -lc \"python3 -B - <<'PY'\nfrom pathlib import Path\nimport hashlib,re\nfor name,expected in [('AGENTS_snapshot.md','62a20e2fb0109303223de45dca7b905c019bdee96cb6f3757e47e9ca1a3e3acd'),('BRIEF_TRIAL.md','95fb5b7ac793e0f1deeb03474baeca88c5503e0f3c2c5e5455e401a8c0fcba47')]:\n    p=Path('inputs')/name\n    data=p.read_bytes()\n    actual=hashlib.sha256(data).hexdigest()\n    print(str(p),actual)\n    if actual\"'!=expected:\n        raise SystemExit('\"'Input digest mismatch')\n    if name=='AGENTS_snapshot.md':\n        emit=False\n        for line in data.decode('utf-8-sig').splitlines():\n            header=re.match(r'\"'^(#{1,6})'\"\\\\s+(.*)',line)\n            if header and re.match(r'\"'^(?:§'\"\\\\s*)?6(?:\\\\s|[.、:：)）]|\"'$)'\"',header[2]):\n                if not emit:\n                    emit=True\n                    depth=len(header[1])\n            elif emit and header and len(header[1])<=depth:\n                break\n            if emit:\n                print(line)\n        if not emit:\n            print('Section heading not matched')\n    else:\n        print(data.decode('utf-8-sig'))\nPY\"",
+        "status": "completed",
+        "exit_code": 0,
+        "output_len": 9468
+      },
+      {
+        "item_type": "command_execution",
+        "id": "item_6",
+        "command": "/bin/zsh -lc \"python3 -B - <<'PY'\nfrom pathlib import Path\nimport hashlib\np=Path('PLAN_DRAFT.md')\ns=p.read_text(encoding='utf-8')\ns=s.replace('可通行；','可通行，').replace('保持原状；','保持原状，').replace('关联起来；若','关联起来。若').replace('浏览器；本地桌面初验可候选 Chrome','浏览器，本地桌面初验可选 Chrome').replace('编码格式；需要','编码格式，需要').replace('证据路径；受阻','证据路径。受阻').replace('构建通过；单文件','构建通过，单文件').replace('可重玩；贴边','可重玩。贴边').replace('情况；流畅性','情况。流畅性')\np.write_bytes(s.encode('utf-8'))\nfor f in [p,Path('/Users/zhaohaoyang/.codex/skills/gameplay-prototype-workflow/SKILL.md'),Path('/Users/zhaohaoyang/.codex/skills/gameplay-prototype-workflow/references/workflow-sop.md')]:\n    print(hashlib.sha256(f.read_bytes()).hexdigest(), f)\nPY\"",
+        "status": "completed",
+        "exit_code": 0,
+        "output_len": 367
+      },
+      {
+        "item_type": "command_execution",
+        "id": "item_8",
+        "command": "/bin/zsh -lc \"python3 -B - <<'PY'\nfrom pathlib import Path\nimport json,hashlib\nskill=Path('/Users/zhaohaoyang/.codex/skills/gameplay-prototype-workflow')\nevidence=[]\nfor name,check in [('PLAN_DRAFT.md','plan_draft'),('STATUS.md','status_utf8')]:\n    raw=Path(name).read_bytes()\n    assert not raw.startswith(b'\\\\xef\\\\xbb\\\\xbf')\n    doc=raw.decode('utf-8')\n    if check=='plan_draft':\n        headings=[line[3:] for line in doc.splitlines() if line.startswith('## ')]\n        assert headings==['最简操作—状态—空间关联','流程如何应用','若后续真制作所需的最小依赖盘点','关键验证清单']\n        assert '本次仅完成规划核验，未制作、未实玩、未录屏' in doc\n    else:\n        assert evidence[0]['sha256'] in doc\n    evidence.append(dict(check=check,path=name,sha256=hashlib.sha256(raw).hexdigest()))\nreceipt=dict(result='PASS',stage='SKILL_TRIAL',session='',skill_discovered_in_startup_list=True,skill_files_read=[str(skill/'SKILL.md'),str(skill/'references/workflow-sop.md')],evidence=evidence)\ndest=Path('EXIT_TRIAL.json')\nwith dest.open('x',encoding='utf-8') as fp:\n    fp.write(json.dumps(receipt,ensure_ascii=False,indent=2)+'\\\\n')\nPY\"",
+        "status": "completed",
+        "exit_code": 0,
+        "output_len": 0
+      },
+      {
+        "item_type": "agent_message",
+        "id": "item_11",
+        "command": null,
+        "status": null,
+        "exit_code": null,
+        "output_len": 0
+      }
+    ]
+  },
+  "installed_8_files_sha_recheck": {
+    "all_match": true,
+    "files": [
+      {
+        "path": "/Users/zhaohaoyang/.codex/skills/gameplay-prototype-workflow/agents/openai.yaml",
+        "expected_sha256": "416f8003025833fd5e81d947424cdec62c654914dae044bd46915a1e5051ee53",
+        "actual_sha256": "416f8003025833fd5e81d947424cdec62c654914dae044bd46915a1e5051ee53",
+        "match": true
+      },
+      {
+        "path": "/Users/zhaohaoyang/.codex/skills/gameplay-prototype-workflow/assets/art-resource-fields.json",
+        "expected_sha256": "e5b2c22cc460a5818ac4649eaecae2747a28f188388f592f18f97ede2e162106",
+        "actual_sha256": "e5b2c22cc460a5818ac4649eaecae2747a28f188388f592f18f97ede2e162106",
+        "match": true
+      },
+      {
+        "path": "/Users/zhaohaoyang/.codex/skills/gameplay-prototype-workflow/assets/level-plan-template.md",
+        "expected_sha256": "b6fca87ba9cdad7d9fd887b1821558692004a4910fb14dfbf8deba540a7ae917",
+        "actual_sha256": "b6fca87ba9cdad7d9fd887b1821558692004a4910fb14dfbf8deba540a7ae917",
+        "match": true
+      },
+      {
+        "path": "/Users/zhaohaoyang/.codex/skills/gameplay-prototype-workflow/assets/project-state-template.md",
+        "expected_sha256": "9b53e80f1bb3e6841a8555764750f83ef58c5147c12b72a7ad46df30f9668eb9",
+        "actual_sha256": "9b53e80f1bb3e6841a8555764750f83ef58c5147c12b72a7ad46df30f9668eb9",
+        "match": true
+      },
+      {
+        "path": "/Users/zhaohaoyang/.codex/skills/gameplay-prototype-workflow/references/art-handoff.md",
+        "expected_sha256": "f07d1777ed24fcdf9e47346db1b2f8d88f39d0db1f3acccab57562991750f5aa",
+        "actual_sha256": "f07d1777ed24fcdf9e47346db1b2f8d88f39d0db1f3acccab57562991750f5aa",
+        "match": true
+      },
+      {
+        "path": "/Users/zhaohaoyang/.codex/skills/gameplay-prototype-workflow/references/island-workshop-adapter.md",
+        "expected_sha256": "e95750341cb4297ae78994c8f7a14b77febcd3d8441a6324701049b0fa2276fb",
+        "actual_sha256": "e95750341cb4297ae78994c8f7a14b77febcd3d8441a6324701049b0fa2276fb",
+        "match": true
+      },
+      {
+        "path": "/Users/zhaohaoyang/.codex/skills/gameplay-prototype-workflow/references/workflow-sop.md",
+        "expected_sha256": "0dd03fdfbc035775aeae861fb17506e844763391068ea6d5ee18749c07f59fe0",
+        "actual_sha256": "0dd03fdfbc035775aeae861fb17506e844763391068ea6d5ee18749c07f59fe0",
+        "match": true
+      },
+      {
+        "path": "/Users/zhaohaoyang/.codex/skills/gameplay-prototype-workflow/SKILL.md",
+        "expected_sha256": "7a9cb627e934eb4541329d48b599f2b43d20e0ff18c94737af3b83258cd94f91",
+        "actual_sha256": "7a9cb627e934eb4541329d48b599f2b43d20e0ff18c94737af3b83258cd94f91",
+        "match": true
+      }
+    ]
+  },
+  "usage_scope": "仅短加载、启动上下文发现核验与虚拟「投递方块」只读规划；未写实施代码、未设CONFIG/布局数值、未实玩/录屏"
+}

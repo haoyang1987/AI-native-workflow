@@ -1,0 +1,79 @@
+# K2_006A01 任务卡（Blender 母版 + MCP 复刻）
+- 当前版本：v0（G1_PHYS / G2_PHYS / G3_PHYS_G5 已全门过；已派 STITCH 拼 0–40s，保留 9s、24s 切镜；不开 Seedance）
+- 组：K2　taskboard：—
+- 飞书 message_id: om_x100b606464bf4ca8ce7a374613d09a0
+- 参考原片：/workspace/tasks/K2_REPLICA_INBOX/1614_3588154883786494088.mp4（sha256 42b4b556de141650619f554216766f2009a2b0a81eb9759b12ba24e71797f671）
+- 创意拆解：/workspace/tasks/K2_REPLICA_INBOX/creative/CREATIVE_breakdown_v0.md（sha256 34b5ee98…）
+- 内容：甩铁球拆墙越狱，三关，单链球升级双头球拆光墙；母版贴合高。【假设】K2 包装：英雄抡链球砸穿骷髅占据的街区屋子救幸存者，骷髅打飞散架，上军用皮卡撤离，结尾补 CTA。
+- 母版：K2_SCN01 assembled 9d32328b…（只在复制件上做，不改母版）
+- 冻结 CONFIG：无（灰模阶段仍不锁 CONFIG）
+- 执行：公司 PC BJQJPC-0853 Codex（Blender MCP 只在此机跑通），所有 Blender 交 Codex
+
+## 浩洋原话
+- 2026-11-11 15:45（K2 群）：「尝试用blender我们搭的场景母版和MCP复刻这两条素材」
+- 2026-11-11 16:14 飞书私聊发来原片
+- 2026-11-11 23:49（私聊）：「那两个片子的布局我没什么太大问题，先继续推进吧，我先睡觉了」
+- 2026-11-12 09:24（Grok 选择卡）：拼成 0–40s 全片，保留 9s 和 24s 切镜；先不开 Seedance
+- 2026-11-12 09:28：「006要做出物理碰撞的效果，视角与参考保持一致」
+- 2026-11-13 16:41（Grok 选择卡）：「006 的 9–40 秒按同口径开改」
+
+## 验收口径
+- 门禁①：布局示意图（站位、来怪方向、镜头动线）浩洋看过才复刻（AGENTS.md §2）
+- 完成只认 EXIT 机器门（证据路径+SHA）
+
+## 负责人 / 下一步
+- 创意策划：拆解已交；素材制作：G1_PHYS、G2_PHYS、G3_PHYS_G5 已全门过，正在跑 STITCH；Jarvis：已核收 G3_PHYS_G5 并派 BRIEF_STITCH.md
+- 下一步：等 STITCH EXIT，Jarvis 独立核收后再交浩洋看 0–40s 全片。不开 Seedance。007 L4、KOA r3、SCN01 MCP r2 等本段拼接收口后再依次放行。
+
+## 进度
+- 2026-11-11 16:18 创意定编号，Jarvis 建卡
+
+- 2026-11-11 19:12 布局图 layout_r1 EXIT_L PASS（runner 18:49 rc=0），Jarvis 在 box 重算 SHA 全部对上，母版 assembled 仍是 9d32328b…，RUNNING.lock 已清。已发浩洋看图，他看过之前不开复刻。
+
+- 2026-11-11 23:25 浩洋在 K2 群说看不到布局图，要求把图片+决策做成飞书卡片发他。Jarvis 已向飞书私聊发交互任务卡（进度、006 总览、007 可行性图、两边待拍板按钮）。看过并点头之前仍不开复刻。
+
+- 2026-11-11 23:51 浩洋私聊定布局按现版过，开复刻。Jarvis 落笔 BRIEF.md（阶段 G1，先做 L7 0–9s / S01–S03），旧布局 BRIEF 存为 BRIEF_layout_r1.md。不改母版、不改已批动线。已派素材制作启动。K2_007A01 分镜 L2 等本段结束、MCP 空闲再开。
+
+- 2026-11-12 01:00 Jarvis 核收灰模 G1 EXIT PASS。公司 PC runner 00:50:17 写出 RUNNER_DONE rc=0，VALIDATE PASS。box 重算证据 14/14 SHA 与 EXIT 一致；EXIT 磁盘 sha256=cc7ec20af0d001b8f249311b5587e25ec63b73624e51454174b8d5df5ba78399（session 写成 unknown，实际启动会话 01a1cb54-4890-7a72-b3e1-698ac72d1c00）；STATUS sha256=36cd67497a2ed5dc3bf1d3c669223cabf024528710e2f559f9478ee9b52bdea7；成片 `greybox_g1/K2_006A01_g1_L7.mp4` sha256=045c162b59936ea0d7e3dc4c4cc1b2c68d22147675232b0bca62fd68ac0df7c7，ffprobe 为 H.264、9.0s、270 帧、30fps、800×1000、无音轨；工作复制件 sha256=c3f165efa71221a7d5f5846c23b965216292531010b311a44a6003e344b6d2e3；母版 assembled 仍为 9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297，modules 17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399；碰撞 hits=0，最小净空 0.060001 m；G5 review failures_count=0，未调用 Seedance。父端抽查俯视/对照图与成片关键帧：英雄从右下经 S02 破墙进入内间，与总览动线一致。软注：总览/俯视图例有「?」字，不重开 G1；STATUS 所列部分 qa 文件未拷回 box，14 项 EXIT 证据已齐。今晚不转浩洋。已令素材制作立刻开 007 L2；006 G2 等 L2 结束、MCP 空闲后再开。
+
+- 2026-11-12 01:55 Jarvis 核收 007 L2 PASS，MCP 已报空闲，允开本卡 G2。已落笔 BRIEF_G2.md sha256=8ece0c093c8be5e0d05b125d3b9725b57f9b924a94980cc5b5a2774b95fe9b14：档位 gpt-6-astra ultra，priority 不开；新工程 `C:\Users\Administrator\k2_replica\K2_006A01_greybox_g2`，从 G1 复制件接续；片段 15.0s / 450 帧 / 30fps / 800×1000；9s 按 shotlist 作 L7→L10 切镜，不得新造连接动线；EXIT 拷回 `/workspace/tasks/K2_006A01/greybox_g2/`。中间过程不向浩洋或 K2 群发。
+
+- 2026-11-12 02:52 Jarvis 核：G2 不能宣称完成。runner 02:37:16 收口 rc=0 exit=FAIL，唯一原因 EXIT not valid JSON；校验脚本覆写 EXIT 且无备份，原文已不在；Codex 自称 PASS（sha 311183d0…）不作数；证据 SHA / mp4 / 碰撞门未跑到；box greybox_g2/ 仍空。母版 assembled 仍为 9d32328b…、modules 17e24117…，G1 复制件仍为 c3f165ef…（岗位报告，待 r2 回传后复核）。不开 Fin-only，不改口 PASS，不开 G3。已落笔 BRIEF_G2_r2.md sha256=660277cde16d1157179a2167f9fd5c9ee7c810cc47b2d859b5551eb886dfa85a，令素材制作立刻开 r2。今晚不转浩洋。
+
+- 2026-11-12 03:40 Jarvis 核收灰模 G2 r2 EXIT PASS。公司 PC runner 03:07:19 写出 RUNNER_G2_r2_DONE rc=0，VALIDATE PASS。box 重算证据 14/14 SHA 与 EXIT 一致；EXIT 磁盘 sha256=169591213c57f3169b11e9df77e3efd7a5ef3eeab4b265c0034cf3abf552c767（session=01a1cbf9-033a-7b60-ba51-a89dd125bbfc，orig_session=01a1cbc3-a448-7071-89bc-248609622149）；STATUS sha256=97ced326b71d02783968974812cb5737daa646d3a4a9db344a051f70cc1c19b3；成片 `greybox_g2/out/K2_006A01_g2_L10.mp4` sha256=1b8ad5b70aad47d21e104c292d07461db89392d15869214ab0391c46a27323cb，ffprobe 为 H.264 High、15.0s、450 帧、30fps、800×1000、无音轨；工作复制件 sha256=cc1dc6758047debbaf0f1a4b5b0bf5784d3a7cadb140ea357e223518eb8e0991；母版 assembled 仍为 9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297，modules 17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399；G1 blend/EXIT/mp4 未变；碰撞 hits=0，最小净空 0.358 m；未调用 Seedance，未拼 0–24s。父端抽查俯视/对照图：S04–S06 动线与 shotlist 起止一致，经本镜允许砸墙走向皮卡点。软注：STATUS 正文仍写 orig 会话号（以 EXIT 为准）；mcp_calls.jsonl 未拷回 box；俯视例中皮卡黄点不够显。今晚不转浩洋。已落笔 BRIEF_G3.md sha256=69e2333bee18cde758f700e446515956f4a5cb43eda69ee0707f0d2a53f5da1c，令素材制作立刻开 G3。007 灰模仍不开。
+
+- 2026-11-12 05:08 Jarvis 核收灰模 G3 EXIT PASS。公司 PC runner 04:55:59 写出 RUNNER_G3_DONE rc=0，VALIDATE PASS。box 重算证据 14/14 SHA 与 EXIT 一致；EXIT 磁盘 sha256=1ec02b3b5a6f0b9afbd79dfc3839bc7423ba51878b609a51b1379bf001f344c0（session=01a1cc25-2857-7c82-a52f-060e7914f41d）；validation sha256=4563417fbca174b24ae7aa62d66036f667a70ed3a293f713a1717591d43c7d78，verdict=PASS、fails 空；STATUS sha256=9d6f5c076a9ed925d1686516eac2ce90c3df69bada06b1bbf178879b1afd72e7；成片 `greybox_g3/out/K2_006A01_g3_L11.mp4` sha256=fbf5f9fdfa4264e39f94048e7efb1d2246937e208c8f028e46053ed61b947afd，ffprobe 为 H.264 High、16.0s、480 帧、30fps、800×1000、无音轨；工作复制件 sha256=f2b31dcec0883848ee4249d606869601a952d8ca76fddb0c64e51f1c23b02313（开工前为 G2 的 cc1dc675…）；母版 assembled 仍为 9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297，modules 17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399；G1/G2 blend、EXIT、成片均未变；碰撞 hits=0，最小净空 0.024622 m（frame 1145，WALL_STR_2M_INST_048）；未调用 Seedance，未拼 0–40s。父端抽查俯视/对照图：S07–S09 起止与 shotlist 一致，24s 按 L10→L11 切镜处理，西侧提取点为 R9_VEHICLE_INST_04。软注：净空偏紧；俯视标注较密；mcp_calls / camera_parameter_table / 部分 runner 日志未拷回 box。今晚不转浩洋。007 灰模与 Seedance 均不开，等白天再按流程发卡。
+
+- 2026-11-12 08:10 Asia/Shanghai Jarvis 已把 006 G1–G3 成片、007 L2 总览和三项拍板交浩洋：飞书私聊卡片 `om_x100b606464bf4ca8ce7a374613d09a0`，并附 PDF/HTML（`/workspace/tasks/K2_006A01/review_20261112/morning.pdf` / `morning.html`）与 007 总览图。三段 mp4 在 Grok 对话里直接看（飞书侧视频消息未发出，改在对话附件里交）。拍板选项只放 Grok 选择卡。
+
+- 2026-11-12 09:24 Asia/Shanghai 浩洋在 Grok 选择卡拍板：①拼成 0–40s 全片，保留 9s 和 24s 两处切镜；②先不开 Seedance，再看看灰模。已清「等拍板自」。已落笔 BRIEF_STITCH.md sha256=0eeea4636534ef9a672d1b904613abf755fc8b2bd89e66fa602859689d997e66：档位 gpt-6.1-sol max，priority 不开；只 ffmpeg 拼接已核三段，不重渲、不启 Blender、不抢 MCP；产物 `greybox_full/K2_006A01_full_0-40.mp4`，40.0s / 1200 帧 / 30fps / 800×1000。已派素材制作启动。
+
+- 2026-11-12 09:28 Asia/Shanghai 浩洋定：「006要做出物理碰撞的效果，视角与参考保持一致」。对照现有并排图：旧成片为正下方 ORTHO，参考片为斜俯视透视跟拍；砸墙多为隐藏/切开，没有可见碎块。已令素材制作停 STITCH（BRIEF_STITCH.md 暂不执行，已核 G1–G3 旧树不覆盖）。已落笔 BRIEF_G1_PHYS.md sha256=766d08edb5740dc3be0a814ac1909b103687a5b85e154ab789ee3ba22333f1bb：档位 gpt-6-astra ultra，priority 不开；新工程 `K2_006A01_greybox_g1_phys`，从已核 G1 复制件接续；成片相机改斜俯视透视跟拍，S02 完整墙段+刚体碎裂；规格仍 9.0s / 270 帧 / 30fps / 800×1000；EXIT 拷回 `/workspace/tasks/K2_006A01/greybox_g1_phys/`。MCP 若被 007 G1 占用则等其收口，未上锁则可先开本阶段。不开 Seedance，不拼旧片。
+
+- 2026-11-12 09:40 Asia/Shanghai 素材制作回报：STITCH 已停并作废。runner 于 09:39:11 自行写出 RUNNER_DONE rc=0 exit=PASS（session 01a1cd63-73bf-7043-90bb-3f464de2778b），按 09:28 新口径不作数。09:40:12 已将 EXIT/成片/STATUS/ffprobe/seams 移到公司 PC `C:\Users\Administrator\k2_replica\K2_006A01_stitch\voided_20261112_094012\`，并写 STITCH_VOID.txt。公司 PC 与 box 的 STITCH RUNNING.lock 已清（box 留 `RUNNING.lock.stitch_voided.bak`），收结果例程已删，STITCH 进程已不在。Jarvis 核：box 无 `greybox_full/`，未拷回全片。007 灰模 G1 仍在跑并占 MCP（session 01a1cd63-aa7c-7803-829b-23ebe248bf1a，Blender 36840 监听 127.0.0.1:9876）。G1_PHYS 按已核 BRIEF sha256=766d08edb5740dc3be0a814ac1909b103687a5b85e154ab789ee3ba22333f1bb，等 007 收口且 MCP 空闲后再开（新目录，不覆盖旧 G1/G2/G3）。不开 Seedance，不双开 Blender。
+
+- 2026-11-12 10:14 Asia/Shanghai 007 G1 官方 FAIL（g5_silent_playback_unverified），MCP 已空闲。Jarvis 定：不改口 007 PASS，先按 BRIEF_G1_PHYS.md sha256=766d08edb5740dc3be0a814ac1909b103687a5b85e154ab789ee3ba22333f1bb 立刻开本卡 G1_PHYS（新目录，不覆盖旧 G1/G2/G3）。007 G5 窄 r2 等本阶段收口后再开。不开 Seedance。
+
+- 2026-11-12 10:24 Asia/Shanghai 素材制作回报：G1_PHYS 已 HEADER_OK。session=01a1cd90-ea40-7052-940b-faa91d4be9e1；档位 gpt-6-astra ultra，priority 不开；工程 `C:\Users\Administrator\k2_replica\K2_006A01_greybox_g1_phys`（新目录，未覆盖旧 G1/G2/G3）；runner PID 20428、Codex 26416、MCP 宿主 Blender 35812 监听 127.0.0.1:9876；BRIEF sha256=766d08edb5740dc3be0a814ac1909b103687a5b85e154ab789ee3ba22333f1bb 已核。起点从已核 G1 复制件 c3f165ef… 拷入后先核 SHA 再改；母版只读 assembled 9d32328b… / modules 17e24117…。已建收结果例程。不自动开 G2_PHYS / Seedance / 旧片拼接 / 007 G5 r2。
+- 2026-11-12 10:55 Jarvis 核收 G1_PHYS 官方 PASS：EXIT db41eebb640054f05cb5fbf47adba8cb6e2fa798f39a41a3cd74fe0588f86f3c，validation d6660ef0…，27/27 SHA box 重算一致；成片 80e3d7eefd240f2b9fa8b24a11d86195be183ce3fe0f1e820a5a8bf39a0b8823（H.264、9.000s、270帧、30fps、800×1000）；hits=0；camera_vs_ref 斜俯视透视 PERSP。软注：G5 实时回放 PARTIAL（已派补证据）、F1 英雄距东墙 0.0185m 偏紧、碎块为灰模占位、3 个 NPC 局部挪位。G2_PHYS 等浩洋看片再定。
+
+- 2026-11-12 13:53 Asia/Shanghai 007 G2 已核收、MCP/桌面空闲。Jarvis 下令按 BRIEF_G1_PHYS_G5.md 另开会话补 G1_PHYS 的 G5 实时静音回放（sol max，不启 Blender、不重渲、不改原 EXIT）。不开 G2_PHYS（仍等浩洋点 9–40s 卡）、不开 Seedance / 拼接。
+- 2026-11-12 14:03:14 G1_PHYS_G5 HEADER_OK：session 01a1ce59-8163-7ca3-b36d-5bfd21738796，sol max，hop=1，runner 43556 / Codex 36784，不启 Blender、不占 MCP；BRIEF 64a203ea… 已核；一次性兜底 15:33（k2-006a01-g1-phys-g5）。等官方 EXIT。
+- 2026-11-12 14:30 Jarvis 核收 G1_PHYS_G5 官方 PASS：EXIT_G1_PHYS_G5 sha256=58dc182cd86394d752f59f0e845a9a3d3cd40214b5067afde26e5c019688656c，validation ec64d04137061fa4b7c5500023f50c7f4a67784623f2344dc26fc0b6b3a4c95f（verdict PASS，fails 空，14:07:28）。box 重算：EXIT 20 项中 18 项按文件名对齐；2 项差异已查明非问题——①box 根目录 STATUS.md 是 G5 前旧版（=c1d482…，即 STATUS_backup_before_G5），G5 版在 qa/g1_phys_g5/STATUS.md=d2eafafc… 与 EXIT 一致；②EXIT 记的 validation 634a6ad9… 是 14:06 那次，runner 14:07:28 重跑覆写为 ec64d041…，最终版 PASS。ffplay 可见窗口、静音、1.0x、无跳转、1 遍，墙钟 9.148189s，270 帧，丢帧 0。原 EXIT db41eebb…、成片 80e3d7ee…、复制件 3ad2ac9b…、母版均未改。G1_PHYS（0–9s 斜俯视+S02 刚体碎裂）至此全门过；9–40s 怎么推仍等浩洋（卡 t977s4063），不开 G2_PHYS、不拼接、不开 Seedance。
+- 软注：PC 上原 G1_PHYS 的 qa\base_sha_before/after.json 被本轮同名覆盖、无备份；原件仍在 box greybox_g1_phys/qa/（f6177f3c… / 58812b06…）。
+
+- 2026-11-13 16:41 Asia/Shanghai 浩洋在 Grok 选择卡定：「006 的 9–40 秒按同口径开改」（同口径=G1_PHYS 的斜俯视透视跟拍+可见刚体碎裂）。Jarvis 落笔 BRIEF_G2_PHYS.md（9–24s，S04–S06；起点为已核 G1_PHYS 工作副本 3ad2ac9b…；G3_PHYS 不过本门不开；三段过后再拼，保留切镜；不开 Seedance）。本轮只落文件，未派、未启 Blender。
+
+- 2026-11-13 18:46 Asia/Shanghai Jarvis 核收 G2_PHYS 官方 PASS：EXIT_G2_PHYS sha256=dce5f537df70ad07aa657b315cb242d0b4731b76f81a36308fcecf0dc16e3d88（session=01a1d427-6b87-7762-8011-300dd92734bc，17:26:37），validation sha256=51cf9057c4c0adb054b460bc6e32ba332037d2c0d034d5d60aa2ad54009967e5（verdict PASS，fails 空，17:26:56）。box 重算证据 28/28 SHA 与 EXIT 一致；STATUS sha256=1e14a856b7caf4d26a908d113ad5b405929850dbba616e8e2b5407150e7bcc33；成片 `greybox_g2_phys/out/K2_006A01_g2_phys_L10.mp4` sha256=0c5b845c4734b3124ff7f6a1093a751d18b191153ad7127feb23922ebd682237，box ffprobe 为 H.264、15.000s、450 帧、30fps、800×1000、无音轨；工作复制件终态 sha256=b0f288932903bc92e86982678b711ffafc108e2e4eb6f98e6b447f6c6fc66ece（起点 3ad2ac9b…）；母版 assembled 仍为 9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297，modules 17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399；穿插 hits=0。未调用 Seedance，未拼 0–40s，未覆盖旧 G1/G1_PHYS/G2/G3。Jarvis 落笔 BRIEF_G3_PHYS.md sha256=ef913499fc5aed085f236f306bc3638640e8f0f7ca8645a02e699a6e31c97b44（24–40s，S07–S09；起点为已核 G2_PHYS 工作副本 b0f28893…；三段过后再拼，保留 9s、24s 切镜；不开 Seedance）。本轮只落文件，未派、未启 Blender。
+
+## 2026-11-13 20:45 G3_PHYS 核收：FAIL（仅 G5）
+- EXIT b7ccb1af…（result=FAIL）、validation f33f7085…（verdict=FAIL）；box 重算 27/27 一致，缺 qa/g5_playback/end.png。
+- 成片 043a94f7…：16.000s / 480 帧 / 30fps / 800×1000，hits=0；工作副本终态 6287ef79…；母版未变。
+- 原因：ffplay 加了 -autoexit，16s 后先退出，脚本没采到 end.png。
+- Jarvis 拍板（不改 CONFIG）：只补跑 G5，不重渲、不动 blend 和成片；去掉 -autoexit，采到 end.png 后由超时回收关闭 ffplay；官方脚本的计时条件和阈值不动，如需改调用参数，前后 SHA 都记下来；补跑后重出 EXIT 和 validation，证据仍按 28 项。
+
+## 2026-11-13 22:40 Asia/Shanghai · G3_PHYS_G5 核收 PASS，已派 STITCH
+- Jarvis 在 box 独立核收，不采信岗位自报：EXIT_G3_PHYS_G5.json sha256=a9462731a52a3e9335d0c80dd1b358b1f15a250bb699459198a6072a29342d9f（result=PASS）；validation sha256=debe6533baf01b05619679feb2be105a28d48ab7336c04ccf09eff3b8fe3b2ba（verdict=PASS，fails=0）；STATUS sha256=fff5bdddf5162cff262df8f2a7c43cd2d06ae3c75b9dd2d264f916a58d142876（failures=0）。证据 28/28 SHA 全部一致。
+- end.png 真实存在：PNG 魔数 89504e47…，415916 字节，sha256=4fecdf0170e2363973a64ddc0c75bb2b26ab04acd6859aaf58c0c498aa9bc905；窗标题为「16.00/16.00s 静音 完成 | 2026-11-13 20:56:09.451 +08:00」。argv/command 均无 -autoexit。silent_playback.performed=true，墙钟间隔 16.188793 秒，丢帧 0，480 帧。
+- 成片与工作副本未变：mp4 043a94f7…（16.000s / 480 帧 / 30fps / 800×1000 / H.264 High / 无音轨），blend 6287ef79…；原 G3_PHYS EXIT b7ccb1af…（FAIL）仍保留。母版 assembled 9d32328b… / modules 17e24117… 未改。脚本改前 16d52274…、改后 11a1773f…。
+- 按浩洋 11-12 09:24 已批口径，落笔并派 BRIEF_STITCH.md（源片改用物理修订版；旧 BRIEF 备份 BRIEF_STITCH_v0_pre_phys.md.bak）。新 BRIEF sha256=041da0675c0dcdf846c257762f83ff1db177f146d353c87fda8b934a728771a5。工程目录 `K2_006A01_stitch_phys`。不开 Seedance，不自开 007 L4 / KOA r3 / SCN01 MCP r2。

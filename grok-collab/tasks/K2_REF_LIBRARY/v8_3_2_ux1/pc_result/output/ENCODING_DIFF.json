@@ -1,0 +1,2112 @@
+{
+  "method": "严格 UTF-8 解码；明显乱码使用常见替换残留、UTF-8 误解码片段与 C1 控制符的保守签名。",
+  "mojibake_regex": "锟斤拷|烫烫烫|屯屯屯|ï¿½|Ã[\\x80-\\xbf]|Â[\\x80-\\xbf]|â€[™œž“”¦“]|[\\x80-\\x9f]",
+  "scans": {
+    "base": {
+      "utf8_strict": true,
+      "u_fffd": [],
+      "explicit_mojibake": [],
+      "u_fffd_html_references": [],
+      "counts": {
+        "u_fffd": 0,
+        "explicit_mojibake": 0,
+        "u_fffd_html_references": 0
+      }
+    },
+    "local_v8_3_2": {
+      "utf8_strict": true,
+      "u_fffd": [],
+      "explicit_mojibake": [],
+      "u_fffd_html_references": [],
+      "counts": {
+        "u_fffd": 0,
+        "explicit_mojibake": 0,
+        "u_fffd_html_references": 0
+      }
+    },
+    "inserted_or_replaced_ranges_in_v8_3_2": {
+      "utf8_strict": true,
+      "u_fffd": [],
+      "explicit_mojibake": [],
+      "u_fffd_html_references": [],
+      "counts": {
+        "u_fffd": 0,
+        "explicit_mojibake": 0,
+        "u_fffd_html_references": 0
+      }
+    },
+    "cached_platform_v3": {
+      "utf8_strict": true,
+      "u_fffd": [
+        {
+          "value": "�",
+          "char_offset_0": 10146,
+          "byte_offset_0": 11240,
+          "line_1": 25,
+          "column_1": 2833
+        },
+        {
+          "value": "�",
+          "char_offset_0": 10147,
+          "byte_offset_0": 11243,
+          "line_1": 25,
+          "column_1": 2834
+        },
+        {
+          "value": "�",
+          "char_offset_0": 10148,
+          "byte_offset_0": 11246,
+          "line_1": 25,
+          "column_1": 2835
+        },
+        {
+          "value": "�",
+          "char_offset_0": 52465,
+          "byte_offset_0": 80474,
+          "line_1": 64,
+          "column_1": 699
+        },
+        {
+          "value": "�",
+          "char_offset_0": 52466,
+          "byte_offset_0": 80477,
+          "line_1": 64,
+          "column_1": 700
+        },
+        {
+          "value": "�",
+          "char_offset_0": 52467,
+          "byte_offset_0": 80480,
+          "line_1": 64,
+          "column_1": 701
+        },
+        {
+          "value": "�",
+          "char_offset_0": 62427,
+          "byte_offset_0": 96469,
+          "line_1": 70,
+          "column_1": 346
+        },
+        {
+          "value": "�",
+          "char_offset_0": 62428,
+          "byte_offset_0": 96472,
+          "line_1": 70,
+          "column_1": 347
+        },
+        {
+          "value": "�",
+          "char_offset_0": 62429,
+          "byte_offset_0": 96475,
+          "line_1": 70,
+          "column_1": 348
+        },
+        {
+          "value": "�",
+          "char_offset_0": 83291,
+          "byte_offset_0": 128377,
+          "line_1": 111,
+          "column_1": 61
+        },
+        {
+          "value": "�",
+          "char_offset_0": 83292,
+          "byte_offset_0": 128380,
+          "line_1": 111,
+          "column_1": 62
+        },
+        {
+          "value": "�",
+          "char_offset_0": 83293,
+          "byte_offset_0": 128383,
+          "line_1": 111,
+          "column_1": 63
+        },
+        {
+          "value": "�",
+          "char_offset_0": 111139,
+          "byte_offset_0": 167996,
+          "line_1": 246,
+          "column_1": 304
+        },
+        {
+          "value": "�",
+          "char_offset_0": 111140,
+          "byte_offset_0": 167999,
+          "line_1": 246,
+          "column_1": 305
+        },
+        {
+          "value": "�",
+          "char_offset_0": 111141,
+          "byte_offset_0": 168002,
+          "line_1": 246,
+          "column_1": 306
+        },
+        {
+          "value": "�",
+          "char_offset_0": 116511,
+          "byte_offset_0": 175946,
+          "line_1": 273,
+          "column_1": 169
+        },
+        {
+          "value": "�",
+          "char_offset_0": 116512,
+          "byte_offset_0": 175949,
+          "line_1": 273,
+          "column_1": 170
+        },
+        {
+          "value": "�",
+          "char_offset_0": 116513,
+          "byte_offset_0": 175952,
+          "line_1": 273,
+          "column_1": 171
+        },
+        {
+          "value": "�",
+          "char_offset_0": 126322,
+          "byte_offset_0": 190868,
+          "line_1": 320,
+          "column_1": 30
+        },
+        {
+          "value": "�",
+          "char_offset_0": 126323,
+          "byte_offset_0": 190871,
+          "line_1": 320,
+          "column_1": 31
+        },
+        {
+          "value": "�",
+          "char_offset_0": 126324,
+          "byte_offset_0": 190874,
+          "line_1": 320,
+          "column_1": 32
+        },
+        {
+          "value": "�",
+          "char_offset_0": 144416,
+          "byte_offset_0": 215560,
+          "line_1": 411,
+          "column_1": 42
+        },
+        {
+          "value": "�",
+          "char_offset_0": 144417,
+          "byte_offset_0": 215563,
+          "line_1": 411,
+          "column_1": 43
+        },
+        {
+          "value": "�",
+          "char_offset_0": 144418,
+          "byte_offset_0": 215566,
+          "line_1": 411,
+          "column_1": 44
+        },
+        {
+          "value": "�",
+          "char_offset_0": 150330,
+          "byte_offset_0": 223442,
+          "line_1": 440,
+          "column_1": 203
+        },
+        {
+          "value": "�",
+          "char_offset_0": 150331,
+          "byte_offset_0": 223445,
+          "line_1": 440,
+          "column_1": 204
+        },
+        {
+          "value": "�",
+          "char_offset_0": 150332,
+          "byte_offset_0": 223448,
+          "line_1": 440,
+          "column_1": 205
+        },
+        {
+          "value": "�",
+          "char_offset_0": 161867,
+          "byte_offset_0": 239265,
+          "line_1": 498,
+          "column_1": 60
+        },
+        {
+          "value": "�",
+          "char_offset_0": 161868,
+          "byte_offset_0": 239268,
+          "line_1": 498,
+          "column_1": 61
+        },
+        {
+          "value": "�",
+          "char_offset_0": 161869,
+          "byte_offset_0": 239271,
+          "line_1": 498,
+          "column_1": 62
+        },
+        {
+          "value": "�",
+          "char_offset_0": 172945,
+          "byte_offset_0": 255223,
+          "line_1": 542,
+          "column_1": 276
+        },
+        {
+          "value": "�",
+          "char_offset_0": 172946,
+          "byte_offset_0": 255226,
+          "line_1": 542,
+          "column_1": 277
+        },
+        {
+          "value": "�",
+          "char_offset_0": 172947,
+          "byte_offset_0": 255229,
+          "line_1": 542,
+          "column_1": 278
+        },
+        {
+          "value": "�",
+          "char_offset_0": 212093,
+          "byte_offset_0": 310874,
+          "line_1": 716,
+          "column_1": 79
+        },
+        {
+          "value": "�",
+          "char_offset_0": 212094,
+          "byte_offset_0": 310877,
+          "line_1": 716,
+          "column_1": 80
+        },
+        {
+          "value": "�",
+          "char_offset_0": 212095,
+          "byte_offset_0": 310880,
+          "line_1": 716,
+          "column_1": 81
+        },
+        {
+          "value": "�",
+          "char_offset_0": 217755,
+          "byte_offset_0": 318815,
+          "line_1": 742,
+          "column_1": 235
+        },
+        {
+          "value": "�",
+          "char_offset_0": 217756,
+          "byte_offset_0": 318818,
+          "line_1": 742,
+          "column_1": 236
+        },
+        {
+          "value": "�",
+          "char_offset_0": 217757,
+          "byte_offset_0": 318821,
+          "line_1": 742,
+          "column_1": 237
+        },
+        {
+          "value": "�",
+          "char_offset_0": 228381,
+          "byte_offset_0": 333749,
+          "line_1": 762,
+          "column_1": 375
+        },
+        {
+          "value": "�",
+          "char_offset_0": 228382,
+          "byte_offset_0": 333752,
+          "line_1": 762,
+          "column_1": 376
+        },
+        {
+          "value": "�",
+          "char_offset_0": 228383,
+          "byte_offset_0": 333755,
+          "line_1": 762,
+          "column_1": 377
+        },
+        {
+          "value": "�",
+          "char_offset_0": 239646,
+          "byte_offset_0": 349654,
+          "line_1": 812,
+          "column_1": 26
+        },
+        {
+          "value": "�",
+          "char_offset_0": 239647,
+          "byte_offset_0": 349657,
+          "line_1": 812,
+          "column_1": 27
+        },
+        {
+          "value": "�",
+          "char_offset_0": 239648,
+          "byte_offset_0": 349660,
+          "line_1": 812,
+          "column_1": 28
+        },
+        {
+          "value": "�",
+          "char_offset_0": 240272,
+          "byte_offset_0": 350672,
+          "line_1": 817,
+          "column_1": 240
+        },
+        {
+          "value": "�",
+          "char_offset_0": 240273,
+          "byte_offset_0": 350675,
+          "line_1": 817,
+          "column_1": 241
+        },
+        {
+          "value": "�",
+          "char_offset_0": 240274,
+          "byte_offset_0": 350678,
+          "line_1": 817,
+          "column_1": 242
+        },
+        {
+          "value": "�",
+          "char_offset_0": 250277,
+          "byte_offset_0": 365656,
+          "line_1": 876,
+          "column_1": 179
+        },
+        {
+          "value": "�",
+          "char_offset_0": 250278,
+          "byte_offset_0": 365659,
+          "line_1": 876,
+          "column_1": 180
+        },
+        {
+          "value": "�",
+          "char_offset_0": 250279,
+          "byte_offset_0": 365662,
+          "line_1": 876,
+          "column_1": 181
+        },
+        {
+          "value": "�",
+          "char_offset_0": 267643,
+          "byte_offset_0": 390524,
+          "line_1": 973,
+          "column_1": 99
+        },
+        {
+          "value": "�",
+          "char_offset_0": 267644,
+          "byte_offset_0": 390527,
+          "line_1": 973,
+          "column_1": 100
+        },
+        {
+          "value": "�",
+          "char_offset_0": 267645,
+          "byte_offset_0": 390530,
+          "line_1": 973,
+          "column_1": 101
+        },
+        {
+          "value": "�",
+          "char_offset_0": 273001,
+          "byte_offset_0": 398511,
+          "line_1": 1006,
+          "column_1": 49
+        },
+        {
+          "value": "�",
+          "char_offset_0": 273002,
+          "byte_offset_0": 398514,
+          "line_1": 1006,
+          "column_1": 50
+        },
+        {
+          "value": "�",
+          "char_offset_0": 273003,
+          "byte_offset_0": 398517,
+          "line_1": 1006,
+          "column_1": 51
+        },
+        {
+          "value": "�",
+          "char_offset_0": 306459,
+          "byte_offset_0": 446228,
+          "line_1": 1190,
+          "column_1": 337
+        },
+        {
+          "value": "�",
+          "char_offset_0": 306460,
+          "byte_offset_0": 446231,
+          "line_1": 1190,
+          "column_1": 338
+        },
+        {
+          "value": "�",
+          "char_offset_0": 306461,
+          "byte_offset_0": 446234,
+          "line_1": 1190,
+          "column_1": 339
+        },
+        {
+          "value": "�",
+          "char_offset_0": 316766,
+          "byte_offset_0": 461147,
+          "line_1": 1246,
+          "column_1": 48
+        },
+        {
+          "value": "�",
+          "char_offset_0": 316767,
+          "byte_offset_0": 461150,
+          "line_1": 1246,
+          "column_1": 49
+        },
+        {
+          "value": "�",
+          "char_offset_0": 316768,
+          "byte_offset_0": 461153,
+          "line_1": 1246,
+          "column_1": 50
+        },
+        {
+          "value": "�",
+          "char_offset_0": 345313,
+          "byte_offset_0": 501893,
+          "line_1": 1401,
+          "column_1": 88
+        },
+        {
+          "value": "�",
+          "char_offset_0": 345314,
+          "byte_offset_0": 501896,
+          "line_1": 1401,
+          "column_1": 89
+        },
+        {
+          "value": "�",
+          "char_offset_0": 345315,
+          "byte_offset_0": 501899,
+          "line_1": 1401,
+          "column_1": 90
+        },
+        {
+          "value": "�",
+          "char_offset_0": 350403,
+          "byte_offset_0": 508826,
+          "line_1": 1430,
+          "column_1": 262
+        },
+        {
+          "value": "�",
+          "char_offset_0": 350404,
+          "byte_offset_0": 508829,
+          "line_1": 1430,
+          "column_1": 263
+        },
+        {
+          "value": "�",
+          "char_offset_0": 350405,
+          "byte_offset_0": 508832,
+          "line_1": 1430,
+          "column_1": 264
+        },
+        {
+          "value": "�",
+          "char_offset_0": 350963,
+          "byte_offset_0": 509850,
+          "line_1": 1432,
+          "column_1": 71
+        },
+        {
+          "value": "�",
+          "char_offset_0": 350964,
+          "byte_offset_0": 509853,
+          "line_1": 1432,
+          "column_1": 72
+        },
+        {
+          "value": "�",
+          "char_offset_0": 350965,
+          "byte_offset_0": 509856,
+          "line_1": 1432,
+          "column_1": 73
+        },
+        {
+          "value": "�",
+          "char_offset_0": 373171,
+          "byte_offset_0": 541712,
+          "line_1": 1513,
+          "column_1": 92
+        },
+        {
+          "value": "�",
+          "char_offset_0": 373172,
+          "byte_offset_0": 541715,
+          "line_1": 1513,
+          "column_1": 93
+        },
+        {
+          "value": "�",
+          "char_offset_0": 373173,
+          "byte_offset_0": 541718,
+          "line_1": 1513,
+          "column_1": 94
+        },
+        {
+          "value": "�",
+          "char_offset_0": 395288,
+          "byte_offset_0": 572566,
+          "line_1": 1585,
+          "column_1": 1240
+        },
+        {
+          "value": "�",
+          "char_offset_0": 395289,
+          "byte_offset_0": 572569,
+          "line_1": 1585,
+          "column_1": 1241
+        },
+        {
+          "value": "�",
+          "char_offset_0": 395290,
+          "byte_offset_0": 572572,
+          "line_1": 1585,
+          "column_1": 1242
+        },
+        {
+          "value": "�",
+          "char_offset_0": 406163,
+          "byte_offset_0": 588515,
+          "line_1": 1622,
+          "column_1": 30
+        },
+        {
+          "value": "�",
+          "char_offset_0": 406164,
+          "byte_offset_0": 588518,
+          "line_1": 1622,
+          "column_1": 31
+        },
+        {
+          "value": "�",
+          "char_offset_0": 406165,
+          "byte_offset_0": 588521,
+          "line_1": 1622,
+          "column_1": 32
+        },
+        {
+          "value": "�",
+          "char_offset_0": 417722,
+          "byte_offset_0": 604378,
+          "line_1": 1667,
+          "column_1": 2053
+        },
+        {
+          "value": "�",
+          "char_offset_0": 417723,
+          "byte_offset_0": 604381,
+          "line_1": 1667,
+          "column_1": 2054
+        },
+        {
+          "value": "�",
+          "char_offset_0": 417724,
+          "byte_offset_0": 604384,
+          "line_1": 1667,
+          "column_1": 2055
+        },
+        {
+          "value": "�",
+          "char_offset_0": 429151,
+          "byte_offset_0": 620268,
+          "line_1": 1708,
+          "column_1": 249
+        },
+        {
+          "value": "�",
+          "char_offset_0": 429152,
+          "byte_offset_0": 620271,
+          "line_1": 1708,
+          "column_1": 250
+        },
+        {
+          "value": "�",
+          "char_offset_0": 429153,
+          "byte_offset_0": 620274,
+          "line_1": 1708,
+          "column_1": 251
+        },
+        {
+          "value": "�",
+          "char_offset_0": 441288,
+          "byte_offset_0": 637164,
+          "line_1": 1750,
+          "column_1": 1258
+        },
+        {
+          "value": "�",
+          "char_offset_0": 441289,
+          "byte_offset_0": 637167,
+          "line_1": 1750,
+          "column_1": 1259
+        },
+        {
+          "value": "�",
+          "char_offset_0": 441290,
+          "byte_offset_0": 637170,
+          "line_1": 1750,
+          "column_1": 1260
+        },
+        {
+          "value": "�",
+          "char_offset_0": 463006,
+          "byte_offset_0": 668979,
+          "line_1": 1832,
+          "column_1": 975
+        },
+        {
+          "value": "�",
+          "char_offset_0": 463007,
+          "byte_offset_0": 668982,
+          "line_1": 1832,
+          "column_1": 976
+        },
+        {
+          "value": "�",
+          "char_offset_0": 463008,
+          "byte_offset_0": 668985,
+          "line_1": 1832,
+          "column_1": 977
+        },
+        {
+          "value": "�",
+          "char_offset_0": 472939,
+          "byte_offset_0": 683942,
+          "line_1": 1865,
+          "column_1": 2020
+        },
+        {
+          "value": "�",
+          "char_offset_0": 472940,
+          "byte_offset_0": 683945,
+          "line_1": 1865,
+          "column_1": 2021
+        },
+        {
+          "value": "�",
+          "char_offset_0": 472941,
+          "byte_offset_0": 683948,
+          "line_1": 1865,
+          "column_1": 2022
+        },
+        {
+          "value": "�",
+          "char_offset_0": 473659,
+          "byte_offset_0": 684938,
+          "line_1": 1868,
+          "column_1": 41
+        },
+        {
+          "value": "�",
+          "char_offset_0": 473660,
+          "byte_offset_0": 684941,
+          "line_1": 1868,
+          "column_1": 42
+        },
+        {
+          "value": "�",
+          "char_offset_0": 473661,
+          "byte_offset_0": 684944,
+          "line_1": 1868,
+          "column_1": 43
+        },
+        {
+          "value": "�",
+          "char_offset_0": 485147,
+          "byte_offset_0": 700842,
+          "line_1": 1909,
+          "column_1": 309
+        },
+        {
+          "value": "�",
+          "char_offset_0": 485148,
+          "byte_offset_0": 700845,
+          "line_1": 1909,
+          "column_1": 310
+        },
+        {
+          "value": "�",
+          "char_offset_0": 485149,
+          "byte_offset_0": 700848,
+          "line_1": 1909,
+          "column_1": 311
+        },
+        {
+          "value": "�",
+          "char_offset_0": 530126,
+          "byte_offset_0": 763409,
+          "line_1": 2074,
+          "column_1": 238
+        },
+        {
+          "value": "�",
+          "char_offset_0": 530127,
+          "byte_offset_0": 763412,
+          "line_1": 2074,
+          "column_1": 239
+        },
+        {
+          "value": "�",
+          "char_offset_0": 530128,
+          "byte_offset_0": 763415,
+          "line_1": 2074,
+          "column_1": 240
+        },
+        {
+          "value": "�",
+          "char_offset_0": 540862,
+          "byte_offset_0": 779356,
+          "line_1": 2108,
+          "column_1": 64
+        },
+        {
+          "value": "�",
+          "char_offset_0": 540863,
+          "byte_offset_0": 779359,
+          "line_1": 2108,
+          "column_1": 65
+        },
+        {
+          "value": "�",
+          "char_offset_0": 540864,
+          "byte_offset_0": 779362,
+          "line_1": 2108,
+          "column_1": 66
+        },
+        {
+          "value": "�",
+          "char_offset_0": 564359,
+          "byte_offset_0": 812099,
+          "line_1": 2195,
+          "column_1": 969
+        },
+        {
+          "value": "�",
+          "char_offset_0": 564360,
+          "byte_offset_0": 812102,
+          "line_1": 2195,
+          "column_1": 970
+        },
+        {
+          "value": "�",
+          "char_offset_0": 564361,
+          "byte_offset_0": 812105,
+          "line_1": 2195,
+          "column_1": 971
+        },
+        {
+          "value": "�",
+          "char_offset_0": 584459,
+          "byte_offset_0": 842833,
+          "line_1": 2239,
+          "column_1": 4426
+        },
+        {
+          "value": "�",
+          "char_offset_0": 584460,
+          "byte_offset_0": 842836,
+          "line_1": 2239,
+          "column_1": 4427
+        },
+        {
+          "value": "�",
+          "char_offset_0": 584461,
+          "byte_offset_0": 842839,
+          "line_1": 2239,
+          "column_1": 4428
+        },
+        {
+          "value": "�",
+          "char_offset_0": 593693,
+          "byte_offset_0": 859299,
+          "line_1": 2239,
+          "column_1": 13660
+        },
+        {
+          "value": "�",
+          "char_offset_0": 593694,
+          "byte_offset_0": 859302,
+          "line_1": 2239,
+          "column_1": 13661
+        },
+        {
+          "value": "�",
+          "char_offset_0": 593695,
+          "byte_offset_0": 859305,
+          "line_1": 2239,
+          "column_1": 13662
+        },
+        {
+          "value": "�",
+          "char_offset_0": 602236,
+          "byte_offset_0": 873895,
+          "line_1": 2239,
+          "column_1": 22203
+        },
+        {
+          "value": "�",
+          "char_offset_0": 602237,
+          "byte_offset_0": 873898,
+          "line_1": 2239,
+          "column_1": 22204
+        },
+        {
+          "value": "�",
+          "char_offset_0": 602238,
+          "byte_offset_0": 873901,
+          "line_1": 2239,
+          "column_1": 22205
+        },
+        {
+          "value": "�",
+          "char_offset_0": 611200,
+          "byte_offset_0": 889607,
+          "line_1": 2239,
+          "column_1": 31167
+        },
+        {
+          "value": "�",
+          "char_offset_0": 611201,
+          "byte_offset_0": 889610,
+          "line_1": 2239,
+          "column_1": 31168
+        },
+        {
+          "value": "�",
+          "char_offset_0": 611202,
+          "byte_offset_0": 889613,
+          "line_1": 2239,
+          "column_1": 31169
+        },
+        {
+          "value": "�",
+          "char_offset_0": 619585,
+          "byte_offset_0": 905386,
+          "line_1": 2239,
+          "column_1": 39552
+        },
+        {
+          "value": "�",
+          "char_offset_0": 619586,
+          "byte_offset_0": 905389,
+          "line_1": 2239,
+          "column_1": 39553
+        },
+        {
+          "value": "�",
+          "char_offset_0": 619587,
+          "byte_offset_0": 905392,
+          "line_1": 2239,
+          "column_1": 39554
+        },
+        {
+          "value": "�",
+          "char_offset_0": 628016,
+          "byte_offset_0": 921153,
+          "line_1": 2239,
+          "column_1": 47983
+        },
+        {
+          "value": "�",
+          "char_offset_0": 628017,
+          "byte_offset_0": 921156,
+          "line_1": 2239,
+          "column_1": 47984
+        },
+        {
+          "value": "�",
+          "char_offset_0": 628018,
+          "byte_offset_0": 921159,
+          "line_1": 2239,
+          "column_1": 47985
+        },
+        {
+          "value": "�",
+          "char_offset_0": 628531,
+          "byte_offset_0": 922123,
+          "line_1": 2239,
+          "column_1": 48498
+        },
+        {
+          "value": "�",
+          "char_offset_0": 628532,
+          "byte_offset_0": 922126,
+          "line_1": 2239,
+          "column_1": 48499
+        },
+        {
+          "value": "�",
+          "char_offset_0": 628533,
+          "byte_offset_0": 922129,
+          "line_1": 2239,
+          "column_1": 48500
+        },
+        {
+          "value": "�",
+          "char_offset_0": 636866,
+          "byte_offset_0": 936741,
+          "line_1": 2239,
+          "column_1": 56833
+        },
+        {
+          "value": "�",
+          "char_offset_0": 636867,
+          "byte_offset_0": 936744,
+          "line_1": 2239,
+          "column_1": 56834
+        },
+        {
+          "value": "�",
+          "char_offset_0": 636868,
+          "byte_offset_0": 936747,
+          "line_1": 2239,
+          "column_1": 56835
+        },
+        {
+          "value": "�",
+          "char_offset_0": 642156,
+          "byte_offset_0": 945427,
+          "line_1": 2239,
+          "column_1": 62123
+        },
+        {
+          "value": "�",
+          "char_offset_0": 642157,
+          "byte_offset_0": 945430,
+          "line_1": 2239,
+          "column_1": 62124
+        },
+        {
+          "value": "�",
+          "char_offset_0": 642158,
+          "byte_offset_0": 945433,
+          "line_1": 2239,
+          "column_1": 62125
+        },
+        {
+          "value": "�",
+          "char_offset_0": 646444,
+          "byte_offset_0": 952133,
+          "line_1": 2239,
+          "column_1": 66411
+        },
+        {
+          "value": "�",
+          "char_offset_0": 646445,
+          "byte_offset_0": 952136,
+          "line_1": 2239,
+          "column_1": 66412
+        },
+        {
+          "value": "�",
+          "char_offset_0": 646446,
+          "byte_offset_0": 952139,
+          "line_1": 2239,
+          "column_1": 66413
+        },
+        {
+          "value": "�",
+          "char_offset_0": 647014,
+          "byte_offset_0": 953107,
+          "line_1": 2239,
+          "column_1": 66981
+        },
+        {
+          "value": "�",
+          "char_offset_0": 647015,
+          "byte_offset_0": 953110,
+          "line_1": 2239,
+          "column_1": 66982
+        },
+        {
+          "value": "�",
+          "char_offset_0": 647016,
+          "byte_offset_0": 953113,
+          "line_1": 2239,
+          "column_1": 66983
+        },
+        {
+          "value": "�",
+          "char_offset_0": 696085,
+          "byte_offset_0": 1030881,
+          "line_1": 2239,
+          "column_1": 116052
+        },
+        {
+          "value": "�",
+          "char_offset_0": 696086,
+          "byte_offset_0": 1030884,
+          "line_1": 2239,
+          "column_1": 116053
+        },
+        {
+          "value": "�",
+          "char_offset_0": 696087,
+          "byte_offset_0": 1030887,
+          "line_1": 2239,
+          "column_1": 116054
+        },
+        {
+          "value": "�",
+          "char_offset_0": 705171,
+          "byte_offset_0": 1045455,
+          "line_1": 2239,
+          "column_1": 125138
+        },
+        {
+          "value": "�",
+          "char_offset_0": 705172,
+          "byte_offset_0": 1045458,
+          "line_1": 2239,
+          "column_1": 125139
+        },
+        {
+          "value": "�",
+          "char_offset_0": 705173,
+          "byte_offset_0": 1045461,
+          "line_1": 2239,
+          "column_1": 125140
+        }
+      ],
+      "explicit_mojibake": [],
+      "u_fffd_html_references": [],
+      "counts": {
+        "u_fffd": 150,
+        "explicit_mojibake": 0,
+        "u_fffd_html_references": 0
+      }
+    }
+  },
+  "added_text_ranges": 138,
+  "base_sha256": "0dfbe8faf58cf5759f55852b4e602e0d019dc2bc601580324520eca5fda1ac68",
+  "local_sha256": "bc8db484cd9b79c08cfc4263a3864aa28600052ed5fb47e457ff81b8912113d7",
+  "cached_platform_sha256": "c354d939ffaf414343bea8b05683c886a1e83491a8b37b9860a8ac502fa57971",
+  "cached_platform_bytes": 1082277,
+  "cached_platform_path": "C:\\Users\\Administrator\\k2_ref_library\\ux1_v8_3_2_20261123\\raw\\deployed_v3.html",
+  "platform_replacement_groups": 50,
+  "outside_groups_identical_to_clean_source": true,
+  "platform_groups": [
+    {
+      "index": 1,
+      "platform": {
+        "value": "���",
+        "context": " 用 report update 更���当前入口报告 c7ff5ea9-12",
+        "char_offset_0": 10146,
+        "byte_offset_0": 11240,
+        "line_1": 25,
+        "column_1": 2833
+      },
+      "clean_source": {
+        "value": "新",
+        "codepoint": "U+65B0",
+        "context": " 用 report update 更新当前入口报告 c7ff5ea9-12",
+        "char_offset_0": 10146,
+        "byte_offset_0": 11240,
+        "line_1": 25,
+        "column_1": 2833
+      }
+    },
+    {
+      "index": 2,
+      "platform": {
+        "value": "���",
+        "context": "p class=\"k-label\">���怎么用</p><p class=\"h",
+        "char_offset_0": 52465,
+        "byte_offset_0": 80474,
+        "line_1": 64,
+        "column_1": 699
+      },
+      "clean_source": {
+        "value": "能",
+        "codepoint": "U+80FD",
+        "context": "p class=\"k-label\">能怎么用</p><p class=\"h",
+        "char_offset_0": 52463,
+        "byte_offset_0": 80468,
+        "line_1": 64,
+        "column_1": 699
+      }
+    },
+    {
+      "index": 3,
+      "platform": {
+        "value": "���",
+        "context": "对照页，为孵化原型明确需要保留的决策���置。 Steam 自动战斗节预告说明",
+        "char_offset_0": 62427,
+        "byte_offset_0": 96469,
+        "line_1": 70,
+        "column_1": 346
+      },
+      "clean_source": {
+        "value": "位",
+        "codepoint": "U+4F4D",
+        "context": "对照页，为孵化原型明确需要保留的决策位置。 Steam 自动战斗节预告说明",
+        "char_offset_0": 62423,
+        "byte_offset_0": 96457,
+        "line_1": 70,
+        "column_1": 346
+      }
+    },
+    {
+      "index": 4,
+      "platform": {
+        "value": "���",
+        "context": "或切断路径 → 护送并汇流 → 容量���舍 → 结算升级</p><h4>关键",
+        "char_offset_0": 83291,
+        "byte_offset_0": 128377,
+        "line_1": 111,
+        "column_1": 61
+      },
+      "clean_source": {
+        "value": "取",
+        "codepoint": "U+53D6",
+        "context": "或切断路径 → 护送并汇流 → 容量取舍 → 结算升级</p><h4>关键",
+        "char_offset_0": 83285,
+        "byte_offset_0": 128359,
+        "line_1": 111,
+        "column_1": 61
+      }
+    },
+    {
+      "index": 5,
+      "platform": {
+        "value": "���",
+        "context": "新孵化项目 Dorfromantik���PlayStation 发售预告 地",
+        "char_offset_0": 111139,
+        "byte_offset_0": 167996,
+        "line_1": 246,
+        "column_1": 304
+      },
+      "clean_source": {
+        "value": "｜",
+        "codepoint": "U+FF5C",
+        "context": "新孵化项目 Dorfromantik｜PlayStation 发售预告 地",
+        "char_offset_0": 111131,
+        "byte_offset_0": 167972,
+        "line_1": 246,
+        "column_1": 304
+      }
+    },
+    {
+      "index": 6,
+      "platform": {
+        "value": "���",
+        "context": "取最划算？</p><p><b>买量/���材钩子（推断）：</b>产能数字快速",
+        "char_offset_0": 116511,
+        "byte_offset_0": 175946,
+        "line_1": 273,
+        "column_1": 169
+      },
+      "clean_source": {
+        "value": "素",
+        "codepoint": "U+7D20",
+        "context": "取最划算？</p><p><b>买量/素材钩子（推断）：</b>产能数字快速",
+        "char_offset_0": 116501,
+        "byte_offset_0": 175916,
+        "line_1": 273,
+        "column_1": 169
+      }
+    },
+    {
+      "index": 7,
+      "platform": {
+        "value": "���",
+        "context": "ass=\"small\"><b>建议观���片段：</b>00:00–00:35",
+        "char_offset_0": 126322,
+        "byte_offset_0": 190868,
+        "line_1": 320,
+        "column_1": 30
+      },
+      "clean_source": {
+        "value": "察",
+        "codepoint": "U+5BDF",
+        "context": "ass=\"small\"><b>建议观察片段：</b>00:00–00:35",
+        "char_offset_0": 126310,
+        "byte_offset_0": 190832,
+        "line_1": 320,
+        "column_1": 30
+      }
+    },
+    {
+      "index": 8,
+      "platform": {
+        "value": "���",
+        "context": "公开视频展示俯视生存射击，移动、搜装���、瞄准击败敌人。</p><p cla",
+        "char_offset_0": 144416,
+        "byte_offset_0": 215560,
+        "line_1": 411,
+        "column_1": 42
+      },
+      "clean_source": {
+        "value": "备",
+        "codepoint": "U+5907",
+        "context": "公开视频展示俯视生存射击，移动、搜装备、瞄准击败敌人。</p><p cla",
+        "char_offset_0": 144402,
+        "byte_offset_0": 215518,
+        "line_1": 411,
+        "column_1": 42
+      }
+    },
+    {
+      "index": 9,
+      "platform": {
+        "value": "���",
+        "context": "\" data-search=\"瞄准射���：一次命中改变资源窗口 新孵化项目 ",
+        "char_offset_0": 150330,
+        "byte_offset_0": 223442,
+        "line_1": 440,
+        "column_1": 203
+      },
+      "clean_source": {
+        "value": "击",
+        "codepoint": "U+51FB",
+        "context": "\" data-search=\"瞄准射击：一次命中改变资源窗口 新孵化项目 ",
+        "char_offset_0": 150314,
+        "byte_offset_0": 223394,
+        "line_1": 440,
+        "column_1": 203
+      }
+    },
+    {
+      "index": 10,
+      "platform": {
+        "value": "���",
+        "context": "夜守（UX 分类）<br><b>体验���签（Atlas）：</b>待补 · ",
+        "char_offset_0": 161867,
+        "byte_offset_0": 239265,
+        "line_1": 498,
+        "column_1": 60
+      },
+      "clean_source": {
+        "value": "标",
+        "codepoint": "U+6807",
+        "context": "夜守（UX 分类）<br><b>体验标签（Atlas）：</b>待补 · ",
+        "char_offset_0": 161849,
+        "byte_offset_0": 239211,
+        "line_1": 498,
+        "column_1": 60
+      }
+    },
+    {
+      "index": 11,
+      "platform": {
+        "value": "���",
+        "context": "ival｜W4 测片 71_2（第三���实机录屏） 日建夜守+塔防\">\n  ",
+        "char_offset_0": 172945,
+        "byte_offset_0": 255223,
+        "line_1": 542,
+        "column_1": 276
+      },
+      "clean_source": {
+        "value": "方",
+        "codepoint": "U+65B9",
+        "context": "ival｜W4 测片 71_2（第三方实机录屏） 日建夜守+塔防\">\n  ",
+        "char_offset_0": 172925,
+        "byte_offset_0": 255163,
+        "line_1": 542,
+        "column_1": 276
+      }
+    },
+    {
+      "index": 12,
+      "platform": {
+        "value": "���",
+        "context": "\" placeholder=\"例如：���先截取路线改道镜头\"></label",
+        "char_offset_0": 212093,
+        "byte_offset_0": 310874,
+        "line_1": 716,
+        "column_1": 79
+      },
+      "clean_source": {
+        "value": "优",
+        "codepoint": "U+4F18",
+        "context": "\" placeholder=\"例如：优先截取路线改道镜头\"></label",
+        "char_offset_0": 212071,
+        "byte_offset_0": 310808,
+        "line_1": 716,
+        "column_1": 79
+      }
+    },
+    {
+      "index": 13,
+      "platform": {
+        "value": "���",
+        "context": "l Refuge · 数字门注意力 ���孵化项目 W4 69 待定·SLG边",
+        "char_offset_0": 217755,
+        "byte_offset_0": 318815,
+        "line_1": 742,
+        "column_1": 235
+      },
+      "clean_source": {
+        "value": "新",
+        "codepoint": "U+65B0",
+        "context": "l Refuge · 数字门注意力 新孵化项目 W4 69 待定·SLG边",
+        "char_offset_0": 217731,
+        "byte_offset_0": 318743,
+        "line_1": 742,
+        "column_1": 235
+      }
+    },
+    {
+      "index": 14,
+      "platform": {
+        "value": "���",
+        "context": "hooter</a>（待定 · 学习���槛 中）</li><li><a hr",
+        "char_offset_0": 228381,
+        "byte_offset_0": 333749,
+        "line_1": 762,
+        "column_1": 375
+      },
+      "clean_source": {
+        "value": "门",
+        "codepoint": "U+95E8",
+        "context": "hooter</a>（待定 · 学习门槛 中）</li><li><a hr",
+        "char_offset_0": 228355,
+        "byte_offset_0": 333671,
+        "line_1": 762,
+        "column_1": 375
+      }
+    },
+    {
+      "index": 15,
+      "platform": {
+        "value": "���",
+        "context": "p class=\"meta\"><b>���法系统：</b>搜打撤/潜行偷盗（U",
+        "char_offset_0": 239646,
+        "byte_offset_0": 349654,
+        "line_1": 812,
+        "column_1": 26
+      },
+      "clean_source": {
+        "value": "玩",
+        "codepoint": "U+73A9",
+        "context": "p class=\"meta\"><b>玩法系统：</b>搜打撤/潜行偷盗（U",
+        "char_offset_0": 239618,
+        "byte_offset_0": 349570,
+        "line_1": 812,
+        "column_1": 26
+      }
+    },
+    {
+      "index": 16,
+      "platform": {
+        "value": "���",
+        "context": "00M+（2026-11-13 回读���。分类：Action / Asymm",
+        "char_offset_0": 240272,
+        "byte_offset_0": 350672,
+        "line_1": 817,
+        "column_1": 240
+      },
+      "clean_source": {
+        "value": "）",
+        "codepoint": "U+FF09",
+        "context": "00M+（2026-11-13 回读）。分类：Action / Asymm",
+        "char_offset_0": 240242,
+        "byte_offset_0": 350582,
+        "line_1": 817,
+        "column_1": 240
+      }
+    },
+    {
+      "index": 17,
+      "platform": {
+        "value": "���",
+        "context": "播实机或未标明官方渠道；A/B 拿不���，按低一级标 B。产品初筛未看完整视",
+        "char_offset_0": 250277,
+        "byte_offset_0": 365656,
+        "line_1": 876,
+        "column_1": 179
+      },
+      "clean_source": {
+        "value": "准",
+        "codepoint": "U+51C6",
+        "context": "播实机或未标明官方渠道；A/B 拿不准，按低一级标 B。产品初筛未看完整视",
+        "char_offset_0": 250245,
+        "byte_offset_0": 365560,
+        "line_1": 876,
+        "column_1": 179
+      }
+    },
+    {
+      "index": 18,
+      "platform": {
+        "value": "���",
+        "context": "t1 实机。创意未连看。UX 建议视���可表现：高（待创意判）。</p><p",
+        "char_offset_0": 267643,
+        "byte_offset_0": 390524,
+        "line_1": 973,
+        "column_1": 99
+      },
+      "clean_source": {
+        "value": "频",
+        "codepoint": "U+9891",
+        "context": "t1 实机。创意未连看。UX 建议视频可表现：高（待创意判）。</p><p",
+        "char_offset_0": 267609,
+        "byte_offset_0": 390422,
+        "line_1": 973,
+        "column_1": 99
+      }
+    },
+    {
+      "index": 19,
+      "platform": {
+        "value": "���",
+        "context": "连看）。UX 建议首 3 秒【假设】���炮弹划弧落下，体素掩体和敌坦克炸碎。",
+        "char_offset_0": 273001,
+        "byte_offset_0": 398511,
+        "line_1": 1006,
+        "column_1": 49
+      },
+      "clean_source": {
+        "value": "：",
+        "codepoint": "U+FF1A",
+        "context": "连看）。UX 建议首 3 秒【假设】：炮弹划弧落下，体素掩体和敌坦克炸碎。",
+        "char_offset_0": 272965,
+        "byte_offset_0": 398403,
+        "line_1": 1006,
+        "column_1": 49
+      }
+    },
+    {
+      "index": 20,
+      "platform": {
+        "value": "���",
+        "context": "；【待验证】ST Game IQ 本���未按包名取到。画面：3D 涂色。发行",
+        "char_offset_0": 306459,
+        "byte_offset_0": 446228,
+        "line_1": 1190,
+        "column_1": 337
+      },
+      "clean_source": {
+        "value": "轮",
+        "codepoint": "U+8F6E",
+        "context": "；【待验证】ST Game IQ 本轮未按包名取到。画面：3D 涂色。发行",
+        "char_offset_0": 306421,
+        "byte_offset_0": 446114,
+        "line_1": 1190,
+        "column_1": 337
+      }
+    },
+    {
+      "index": 21,
+      "platform": {
+        "value": "���",
+        "context": "6-11-20 oembed 核链（���回 200）。建议剪辑段（未逐帧核）",
+        "char_offset_0": 316766,
+        "byte_offset_0": 461147,
+        "line_1": 1246,
+        "column_1": 48
+      },
+      "clean_source": {
+        "value": "返",
+        "codepoint": "U+8FD4",
+        "context": "6-11-20 oembed 核链（返回 200）。建议剪辑段（未逐帧核）",
+        "char_offset_0": 316726,
+        "byte_offset_0": 461027,
+        "line_1": 1246,
+        "column_1": 48
+      }
+    },
+    {
+      "index": 22,
+      "platform": {
+        "value": "���",
+        "context": "lder=\"例如：优先截取路线改道镜���\"></label><label c",
+        "char_offset_0": 345313,
+        "byte_offset_0": 501893,
+        "line_1": 1401,
+        "column_1": 88
+      },
+      "clean_source": {
+        "value": "头",
+        "codepoint": "U+5934",
+        "context": "lder=\"例如：优先截取路线改道镜头\"></label><label c",
+        "char_offset_0": 345271,
+        "byte_offset_0": 501767,
+        "line_1": 1401,
+        "column_1": 88
+      }
+    },
+    {
+      "index": 23,
+      "platform": {
+        "value": "���",
+        "context": "026-11-20 回读 Play ���头）。分类：Play 分类 game",
+        "char_offset_0": 350403,
+        "byte_offset_0": 508826,
+        "line_1": 1430,
+        "column_1": 262
+      },
+      "clean_source": {
+        "value": "页",
+        "codepoint": "U+9875",
+        "context": "026-11-20 回读 Play 页头）。分类：Play 分类 game",
+        "char_offset_0": 350359,
+        "byte_offset_0": 508694,
+        "line_1": 1430,
+        "column_1": 262
+      }
+    },
+    {
+      "index": 24,
+      "platform": {
+        "value": "���",
+        "context": "20% 称王再守住」的胜负读数，比纯���满地图更好拍。产品尚未初筛，本卡状态",
+        "char_offset_0": 350963,
+        "byte_offset_0": 509850,
+        "line_1": 1432,
+        "column_1": 71
+      },
+      "clean_source": {
+        "value": "占",
+        "codepoint": "U+5360",
+        "context": "20% 称王再守住」的胜负读数，比纯占满地图更好拍。产品尚未初筛，本卡状态",
+        "char_offset_0": 350917,
+        "byte_offset_0": 509712,
+        "line_1": 1432,
+        "column_1": 71
+      }
+    },
+    {
+      "index": 25,
+      "platform": {
+        "value": "���",
+        "context": "0，频道非 Homa 官方。一句说明���需自行辨别是否剪辑实机；不作官方依据",
+        "char_offset_0": 373171,
+        "byte_offset_0": 541712,
+        "line_1": 1513,
+        "column_1": 92
+      },
+      "clean_source": {
+        "value": "：",
+        "codepoint": "U+FF1A",
+        "context": "0，频道非 Homa 官方。一句说明：需自行辨别是否剪辑实机；不作官方依据",
+        "char_offset_0": 373123,
+        "byte_offset_0": 541568,
+        "line_1": 1513,
+        "column_1": 92
+      }
+    },
+    {
+      "index": 26,
+      "platform": {
+        "value": "���",
+        "context": "】Moon Active；GP 介绍���滑动长大的黑洞收集物品，洞变大后能 ",
+        "char_offset_0": 395288,
+        "byte_offset_0": 572566,
+        "line_1": 1585,
+        "column_1": 1240
+      },
+      "clean_source": {
+        "value": "：",
+        "codepoint": "U+FF1A",
+        "context": "】Moon Active；GP 介绍：滑动长大的黑洞收集物品，洞变大后能 ",
+        "char_offset_0": 395238,
+        "byte_offset_0": 572416,
+        "line_1": 1585,
+        "column_1": 1240
+      }
+    },
+    {
+      "index": 27,
+      "platform": {
+        "value": "���",
+        "context": "ass=\"small\"><b>建议观���片段：</b>整条；跳过若有工作室 ",
+        "char_offset_0": 406163,
+        "byte_offset_0": 588515,
+        "line_1": 1622,
+        "column_1": 30
+      },
+      "clean_source": {
+        "value": "察",
+        "codepoint": "U+5BDF",
+        "context": "ass=\"small\"><b>建议观察片段：</b>整条；跳过若有工作室 ",
+        "char_offset_0": 406111,
+        "byte_offset_0": 588359,
+        "line_1": 1622,
+        "column_1": 30
+      }
+    },
+    {
+      "index": 28,
+      "platform": {
+        "value": "���",
+        "context": "来的人数就是兵力，配尺寸或跳级数字做���数。</p></div><h4>核心",
+        "char_offset_0": 417722,
+        "byte_offset_0": 604378,
+        "line_1": 1667,
+        "column_1": 2053
+      },
+      "clean_source": {
+        "value": "读",
+        "codepoint": "U+8BFB",
+        "context": "来的人数就是兵力，配尺寸或跳级数字做读数。</p></div><h4>核心",
+        "char_offset_0": 417668,
+        "byte_offset_0": 604216,
+        "line_1": 1667,
+        "column_1": 2053
+      }
+    },
+    {
+      "index": 29,
+      "platform": {
+        "value": "���",
+        "context": "08_2 未进主推（UX 筛选建议，���拍板） slither.io｜D08",
+        "char_offset_0": 429151,
+        "byte_offset_0": 620268,
+        "line_1": 1708,
+        "column_1": 249
+      },
+      "clean_source": {
+        "value": "非",
+        "codepoint": "U+975E",
+        "context": "08_2 未进主推（UX 筛选建议，非拍板） slither.io｜D08",
+        "char_offset_0": 429095,
+        "byte_offset_0": 620100,
+        "line_1": 1708,
+        "column_1": 249
+      }
+    },
+    {
+      "index": 30,
+      "platform": {
+        "value": "���",
+        "context": "b>商店/平台页数字与官方视频按源清���证据级录入；ST 档案为 2026-",
+        "char_offset_0": 441288,
+        "byte_offset_0": 637164,
+        "line_1": 1750,
+        "column_1": 1258
+      },
+      "clean_source": {
+        "value": "单",
+        "codepoint": "U+5355",
+        "context": "b>商店/平台页数字与官方视频按源清单证据级录入；ST 档案为 2026-",
+        "char_offset_0": 441230,
+        "byte_offset_0": 636990,
+        "line_1": 1750,
+        "column_1": 1258
+      }
+    },
+    {
+      "index": 31,
+      "platform": {
+        "value": "���",
+        "context": "将其击杀并吃掉残骸；有组队等。量级（���表原文）：【事实】TapTap「下载",
+        "char_offset_0": 463006,
+        "byte_offset_0": 668979,
+        "line_1": 1832,
+        "column_1": 975
+      },
+      "clean_source": {
+        "value": "总",
+        "codepoint": "U+603B",
+        "context": "将其击杀并吃掉残骸；有组队等。量级（总表原文）：【事实】TapTap「下载",
+        "char_offset_0": 462946,
+        "byte_offset_0": 668799,
+        "line_1": 1832,
+        "column_1": 975
+      }
+    },
+    {
+      "index": 32,
+      "platform": {
+        "value": "���",
+        "context": "前 30 分钟；机制见原作品事实中的���噬点，结论待验证）。</p><h4>",
+        "char_offset_0": 472939,
+        "byte_offset_0": 683942,
+        "line_1": 1865,
+        "column_1": 2020
+      },
+      "clean_source": {
+        "value": "吞",
+        "codepoint": "U+541E",
+        "context": "前 30 分钟；机制见原作品事实中的吞噬点，结论待验证）。</p><h4>",
+        "char_offset_0": 472877,
+        "byte_offset_0": 683756,
+        "line_1": 1865,
+        "column_1": 2020
+      }
+    },
+    {
+      "index": 33,
+      "platform": {
+        "value": "���",
+        "context": ">出处：FAZZ07 iOS 实机，��� 3:11。一句说明：短对局，人群从",
+        "char_offset_0": 473659,
+        "byte_offset_0": 684938,
+        "line_1": 1868,
+        "column_1": 41
+      },
+      "clean_source": {
+        "value": "约",
+        "codepoint": "U+7EA6",
+        "context": ">出处：FAZZ07 iOS 实机，约 3:11。一句说明：短对局，人群从",
+        "char_offset_0": 473595,
+        "byte_offset_0": 684746,
+        "line_1": 1868,
+        "column_1": 41
+      }
+    },
+    {
+      "index": 34,
+      "platform": {
+        "value": "���",
+        "context": "未做本条改造；方向卡转写了 UX 观���与创意三种因果【假设】）。</p>\n",
+        "char_offset_0": 485147,
+        "byte_offset_0": 700842,
+        "line_1": 1909,
+        "column_1": 309
+      },
+      "clean_source": {
+        "value": "察",
+        "codepoint": "U+5BDF",
+        "context": "未做本条改造；方向卡转写了 UX 观察与创意三种因果【假设】）。</p>\n",
+        "char_offset_0": 485081,
+        "byte_offset_0": 700644,
+        "line_1": 1909,
+        "column_1": 309
+      }
+    },
+    {
+      "index": 35,
+      "platform": {
+        "value": "���",
+        "context": "rel=\"noopener\">观看公���视频 / 入口 ↗</a>\n    ",
+        "char_offset_0": 530126,
+        "byte_offset_0": 763409,
+        "line_1": 2074,
+        "column_1": 238
+      },
+      "clean_source": {
+        "value": "开",
+        "codepoint": "U+5F00",
+        "context": "rel=\"noopener\">观看公开视频 / 入口 ↗</a>\n    ",
+        "char_offset_0": 530058,
+        "byte_offset_0": 763205,
+        "line_1": 2074,
+        "column_1": 238
+      }
+    },
+    {
+      "index": 36,
+      "platform": {
+        "value": "���",
+        "context": " class=\"small\"><b>���地原片：</b>/workspace",
+        "char_offset_0": 540862,
+        "byte_offset_0": 779356,
+        "line_1": 2108,
+        "column_1": 64
+      },
+      "clean_source": {
+        "value": "本",
+        "codepoint": "U+672C",
+        "context": " class=\"small\"><b>本地原片：</b>/workspace",
+        "char_offset_0": 540792,
+        "byte_offset_0": 779146,
+        "line_1": 2108,
+        "column_1": 64
+      }
+    },
+    {
+      "index": 37,
+      "platform": {
+        "value": "���",
+        "context": "原作品事实：</b>吞噬点（总表原文���：鲨鱼吃猎物进化，体型和突变部位变强",
+        "char_offset_0": 564359,
+        "byte_offset_0": 812099,
+        "line_1": 2195,
+        "column_1": 969
+      },
+      "clean_source": {
+        "value": "）",
+        "codepoint": "U+FF09",
+        "context": "原作品事实：</b>吞噬点（总表原文）：鲨鱼吃猎物进化，体型和突变部位变强",
+        "char_offset_0": 564287,
+        "byte_offset_0": 811883,
+        "line_1": 2195,
+        "column_1": 969
+      }
+    },
+    {
+      "index": 38,
+      "platform": {
+        "value": "���",
+        "context": "es\", \"project\": \"新���化项目\", \"title\": \"离线",
+        "char_offset_0": 584459,
+        "byte_offset_0": 842833,
+        "line_1": 2239,
+        "column_1": 4426
+      },
+      "clean_source": {
+        "value": "孵",
+        "codepoint": "U+5B75",
+        "context": "es\", \"project\": \"新孵化项目\", \"title\": \"离线",
+        "char_offset_0": 584385,
+        "byte_offset_0": 842611,
+        "line_1": 2239,
+        "column_1": 4426
+      }
+    },
+    {
+      "index": 39,
+      "platform": {
+        "value": "���",
+        "context": " 局内割草守线，无局内建造；未见「走���激活邻近」可读镜头。\", \"deci",
+        "char_offset_0": 593693,
+        "byte_offset_0": 859299,
+        "line_1": 2239,
+        "column_1": 13660
+      },
+      "clean_source": {
+        "value": "位",
+        "codepoint": "U+4F4D",
+        "context": " 局内割草守线，无局内建造；未见「走位激活邻近」可读镜头。\", \"deci",
+        "char_offset_0": 593617,
+        "byte_offset_0": 859071,
+        "line_1": 2239,
+        "column_1": 13658
+      }
+    },
+    {
+      "index": 40,
+      "platform": {
+        "value": "���",
+        "context": "击\", \"W5 搜打撤/射击\", \"���定\"], \"scope\": \"待补\"",
+        "char_offset_0": 602236,
+        "byte_offset_0": 873895,
+        "line_1": 2239,
+        "column_1": 22203
+      },
+      "clean_source": {
+        "value": "待",
+        "codepoint": "U+5F85",
+        "context": "击\", \"W5 搜打撤/射击\", \"待定\"], \"scope\": \"待补\"",
+        "char_offset_0": 602158,
+        "byte_offset_0": 873661,
+        "line_1": 2239,
+        "column_1": 22199
+      }
+    },
+    {
+      "index": 41,
+      "platform": {
+        "value": "���",
+        "context": "短片开场就能看见吞和升级变大。 创意���频可表现「高」（v2 增补原文名单之",
+        "char_offset_0": 611200,
+        "byte_offset_0": 889607,
+        "line_1": 2239,
+        "column_1": 31167
+      },
+      "clean_source": {
+        "value": "视",
+        "codepoint": "U+89C6",
+        "context": "短片开场就能看见吞和升级变大。 创意视频可表现「高」（v2 增补原文名单之",
+        "char_offset_0": 611120,
+        "byte_offset_0": 889367,
+        "line_1": 2239,
+        "column_1": 31161
+      }
+    },
+    {
+      "index": 42,
+      "platform": {
+        "value": "���",
+        "context": "口）。 对 SLG 有用的三种因果【���设】（创意 #23 全看，v2 增补",
+        "char_offset_0": 619585,
+        "byte_offset_0": 905386,
+        "line_1": 2239,
+        "column_1": 39552
+      },
+      "clean_source": {
+        "value": "假",
+        "codepoint": "U+5047",
+        "context": "口）。 对 SLG 有用的三种因果【假设】（创意 #23 全看，v2 增补",
+        "char_offset_0": 619503,
+        "byte_offset_0": 905140,
+        "line_1": 2239,
+        "column_1": 39544
+      }
+    },
+    {
+      "index": 43,
+      "platform": {
+        "value": "���",
+        "context": "#23 全看，v2 增补原文）：①吞���才打得过 Boss，吞不够会被反杀；",
+        "char_offset_0": 628016,
+        "byte_offset_0": 921153,
+        "line_1": 2239,
+        "column_1": 47983
+      },
+      "clean_source": {
+        "value": "够",
+        "codepoint": "U+591F",
+        "context": "#23 全看，v2 增补原文）：①吞够才打得过 Boss，吞不够会被反杀；",
+        "char_offset_0": 627932,
+        "byte_offset_0": 920901,
+        "line_1": 2239,
+        "column_1": 47973
+      }
+    },
+    {
+      "index": 44,
+      "platform": {
+        "value": "���",
+        "context": "总表原文）：环境细胞靠喷出质量推进，���更小的物质变大；碰到更大的会被反吞。",
+        "char_offset_0": 628531,
+        "byte_offset_0": 922123,
+        "line_1": 2239,
+        "column_1": 48498
+      },
+      "clean_source": {
+        "value": "吞",
+        "codepoint": "U+541E",
+        "context": "总表原文）：环境细胞靠喷出质量推进，吞更小的物质变大；碰到更大的会被反吞。",
+        "char_offset_0": 628445,
+        "byte_offset_0": 921865,
+        "line_1": 2239,
+        "column_1": 48486
+      }
+    },
+    {
+      "index": 45,
+      "platform": {
+        "value": "���",
+        "context": "e\": \"事实来自媒体/平台频道转载���预告（IGN、GameTrailer",
+        "char_offset_0": 636866,
+        "byte_offset_0": 936741,
+        "line_1": 2239,
+        "column_1": 56833
+      },
+      "clean_source": {
+        "value": "的",
+        "codepoint": "U+7684",
+        "context": "e\": \"事实来自媒体/平台频道转载的预告（IGN、GameTrailer",
+        "char_offset_0": 636778,
+        "byte_offset_0": 936477,
+        "line_1": 2239,
+        "column_1": 56819
+      }
+    },
+    {
+      "index": 46,
+      "platform": {
+        "value": "���",
+        "context": "标。\", \"fact\": \"公开视频���示 Voodoo 的 Hole.io",
+        "char_offset_0": 642156,
+        "byte_offset_0": 945427,
+        "line_1": 2239,
+        "column_1": 62123
+      },
+      "clean_source": {
+        "value": "展",
+        "codepoint": "U+5C55",
+        "context": "标。\", \"fact\": \"公开视频展示 Voodoo 的 Hole.io",
+        "char_offset_0": 642066,
+        "byte_offset_0": 945157,
+        "line_1": 2239,
+        "column_1": 62107
+      }
+    },
+    {
+      "index": 47,
+      "platform": {
+        "value": "���",
+        "context": "ategory\": \"移动狙击 / ���目标成长\", \"priority\":",
+        "char_offset_0": 646444,
+        "byte_offset_0": 952133,
+        "line_1": 2239,
+        "column_1": 66411
+      },
+      "clean_source": {
+        "value": "多",
+        "codepoint": "U+591A",
+        "context": "ategory\": \"移动狙击 / 多目标成长\", \"priority\":",
+        "char_offset_0": 646352,
+        "byte_offset_0": 951857,
+        "line_1": 2239,
+        "column_1": 66393
+      }
+    },
+    {
+      "index": 48,
+      "platform": {
+        "value": "���",
+        "context": "。\", \"inference\": \"���察枪械成长与地点推进如何形成易读的短",
+        "char_offset_0": 647014,
+        "byte_offset_0": 953107,
+        "line_1": 2239,
+        "column_1": 66981
+      },
+      "clean_source": {
+        "value": "观",
+        "codepoint": "U+89C2",
+        "context": "。\", \"inference\": \"观察枪械成长与地点推进如何形成易读的短",
+        "char_offset_0": 646920,
+        "byte_offset_0": 952825,
+        "line_1": 2239,
+        "column_1": 66961
+      }
+    },
+    {
+      "index": 49,
+      "platform": {
+        "value": "���",
+        "context": "act\": \"出处：官方 MV（A，���玩法）。二者本轮仍未下载（只补了主列",
+        "char_offset_0": 696085,
+        "byte_offset_0": 1030881,
+        "line_1": 2239,
+        "column_1": 116052
+      },
+      "clean_source": {
+        "value": "非",
+        "codepoint": "U+975E",
+        "context": "act\": \"出处：官方 MV（A，非玩法）。二者本轮仍未下载（只补了主列",
+        "char_offset_0": 695989,
+        "byte_offset_0": 1030593,
+        "line_1": 2239,
+        "column_1": 116030
+      }
+    },
+    {
+      "index": 50,
+      "platform": {
+        "value": "���",
+        "context": "约 10:20。一句说明：更长的无解���实机。实机/伪实机：实机录屏。大吃小",
+        "char_offset_0": 705171,
+        "byte_offset_0": 1045455,
+        "line_1": 2239,
+        "column_1": 125138
+      },
+      "clean_source": {
+        "value": "说",
+        "codepoint": "U+8BF4",
+        "context": "约 10:20。一句说明：更长的无解说实机。实机/伪实机：实机录屏。大吃小",
+        "char_offset_0": 705073,
+        "byte_offset_0": 1045161,
+        "line_1": 2239,
+        "column_1": 125114
+      }
+    }
+  ],
+  "current_online_readback": "本轮未联网复核"
+}

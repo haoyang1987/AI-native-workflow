@@ -1,0 +1,2 @@
+L4576
+.stringify(e)}function gM(){!qn&&["won","lost"].includes(ht.phase)&&Dm.length&&(bs={trace:structuredClone(Dm),config:structuredClone(ht.config),result:jc(ht),ticks:ht.tick})}function tD(){ht.held&&iD(!1)}function iD(i,e){Qn||$r||qn||(Xm(ht,i,e),Dm.push({tick:ht.tick,held:i,x:ht.aim.x,z:ht.aim.z}))}async function nD(){try{await Fo.rebuild(xt,ht)}catch(i){Yn("画面资源未载入："+i.message)}}function hl(i=!1){gM(),ht=$m(xt),Dm=[],qn=i?bs:null,pm=0,$r=!1,qh=0,Jm=performance.now(),it("sgCom

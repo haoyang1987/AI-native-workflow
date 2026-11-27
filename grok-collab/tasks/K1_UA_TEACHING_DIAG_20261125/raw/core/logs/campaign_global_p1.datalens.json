@@ -1,0 +1,16 @@
+{
+  "start": "2026-11-26T00:09:03+08:00",
+  "end": "2026-11-26T00:09:11+08:00",
+  "code": 0,
+  "source": "datalens",
+  "sql": "raw/core/sql/campaign_global_p1.sql",
+  "sql_sha256": "037698dfa183464def67779761508ae5049aacb6552b85433112ed97bc78f0c9",
+  "argv": [
+    "/Users/zhaohaoyang/.local/bin/datalens",
+    "sql",
+    "WITH scoped AS (\n SELECT APP_ID,INSTALL_DATE,INSTALL_SOURCE_GROUP,ACCOUNT_ID,CASE WHEN lower(trim(coalesce(CAMPAIGN_ID,''))) IN ('','--','unknown','(not set)','null','n/a','-') THEN NULL ELSE CAMPAIGN_ID END AS cid,CAMPAIGN,\n COST,NEW_INSTALLS_C,D3_REVENUE_C,D7_REVENUE_C,D30_REVENUE_C\n FROM rs_dw.ad_tech.v_koa_agg_marketing_roi_test_geo\n WHERE GAMECODE='koa' AND APP_ID='koa.global.prod' AND COALESCE(CAST(IS_PC AS INT),0)=0\n AND INSTALL_DATE BETWEEN DATE '2026-09-26' AND DATE '2026-10-25'\n)\nSELECT APP_ID, CAST(INSTALL_DATE AS STRING) AS day, INSTALL_SOURCE_GROUP AS source_group,\n ACCOUNT_ID AS account_id, cid, IF(cid IS NULL,CAMPAIGN,NULL) AS fallback_name,\n MAX(CAMPAIGN) AS display_name, COUNT(DISTINCT CAMPAIGN) AS name_variants,\n SUM(COST) AS cost, SUM(NEW_INSTALLS_C) AS installs,\n SUM(D3_REVENUE_C) AS r3, SUM(D7_REVENUE_C) AS r7, SUM(D30_REVENUE_C) AS r30\nFROM scoped\nGROUP BY APP_ID,INSTALL_DATE,INSTALL_SOURCE_GROUP,ACCOUNT_ID,cid,IF(cid IS NULL,CAMPAIGN,NULL)\nORDER BY APP_ID,day,source_group,account_id,cid,fallback_name\n",
+    "--max-rows",
+    "10000",
+    "--json"
+  ]
+}

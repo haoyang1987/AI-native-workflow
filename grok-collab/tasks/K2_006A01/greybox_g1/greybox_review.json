@@ -1,0 +1,123 @@
+{
+  "stage": "G1",
+  "stop_at": "G5",
+  "silent_playback": {
+    "status": "PASS",
+    "audio_streams": 0,
+    "video_streams": 1,
+    "duration_s": 9.0,
+    "codec": "h264"
+  },
+  "small_screen_check": {
+    "status": "PASS",
+    "thumbnail_path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1\\qa\\small_screen_preview.png",
+    "thumbnail_size": [
+      240,
+      300
+    ],
+    "grayscale_variance": 165.224,
+    "note": "240x300 缩略图静态可读性检查"
+  },
+  "keyframe_contact_table": [
+    {
+      "frame": 1,
+      "time_s": 0.0,
+      "label": "S01 英雄起点",
+      "expected_xy": [
+        21.8,
+        4.2
+      ],
+      "observed_xy": [
+        21.8,
+        4.2
+      ],
+      "contact_ok": true
+    },
+    {
+      "frame": 90,
+      "time_s": 2.966667,
+      "label": "S01 英雄终点",
+      "expected_xy": [
+        18.2,
+        4.2
+      ],
+      "observed_xy": [
+        18.2,
+        4.2
+      ],
+      "contact_ok": true
+    },
+    {
+      "frame": 91,
+      "time_s": 3.0,
+      "label": "S02 英雄起点",
+      "expected_xy": [
+        18.2,
+        4.2
+      ],
+      "observed_xy": [
+        18.2,
+        4.2
+      ],
+      "contact_ok": true
+    },
+    {
+      "frame": 150,
+      "time_s": 4.966667,
+      "label": "S02 撞墙接触",
+      "expected_xy": [
+        17.073034,
+        6.851685
+      ],
+      "observed_xy": [
+        17.073034,
+        6.851685
+      ],
+      "contact_ok": true
+    },
+    {
+      "frame": 180,
+      "time_s": 5.966667,
+      "label": "S02 英雄终点",
+      "expected_xy": [
+        16.5,
+        8.2
+      ],
+      "observed_xy": [
+        16.5,
+        8.2
+      ],
+      "contact_ok": true
+    },
+    {
+      "frame": 181,
+      "time_s": 6.0,
+      "label": "S03 英雄起点",
+      "expected_xy": [
+        16.5,
+        8.2
+      ],
+      "observed_xy": [
+        16.5,
+        8.2
+      ],
+      "contact_ok": true
+    },
+    {
+      "frame": 270,
+      "time_s": 8.966667,
+      "label": "S03 英雄终点",
+      "expected_xy": [
+        18.5,
+        10.5
+      ],
+      "observed_xy": [
+        18.5,
+        10.5
+      ],
+      "contact_ok": true
+    }
+  ],
+  "seedance_called": false,
+  "failures_count": 0
+}

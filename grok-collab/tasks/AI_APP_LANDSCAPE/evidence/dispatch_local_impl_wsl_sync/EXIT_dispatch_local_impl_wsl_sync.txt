@@ -1,0 +1,33 @@
+PASS dispatch_local_impl_wsl_sync evidence=8_synced_sha_match 2026-11-06T12:52:10+0800
+stage=dispatch_local_impl_wsl_sync
+result=PASS
+note=Administrator wsl.exe -u haoyang ran evidence wsl_sync.sh only; Codex FAIL EXIT untouched; Windows mirror not claimed as prior WSL landing
+script=C:\Users\Administrator\agent_autoloop_install\evidence\dispatch_local_impl\wsl_sync.sh
+script_sha256=d76e23598e9ac166e8add3da450d3c12d8d121ecae1627082a25a34f062def9a
+cmd=wsl.exe -u haoyang -- bash /mnt/c/Users/Administrator/agent_autoloop_install/evidence/dispatch_local_impl/wsl_sync.sh
+cmd_exit=0
+stdout=sync_only_complete
+prior_codex_exit=C:\Users\Administrator\agent_autoloop_install\EXIT_dispatch_local_impl.flag
+prior_codex_session=01a1af08-2424-7a72-8ce2-49eade59ecce
+sandbox_unchanged=workspace-write
+danger_not_restored=true
+no_resident=true
+no_live_send=true
+K2_002P01_enabled=false
+evidence_synced:
+- check=aal-dispatch/__init__.py path=/home/haoyang/aal-dispatch/__init__.py sha256=63edff2b2db990467bfc9ba12d6ec0a82cf3ce67b9425290a118030d87f1d873 match_src=true
+- check=aal-dispatch/feishu_dm.py path=/home/haoyang/aal-dispatch/feishu_dm.py sha256=3876ebeed46a3bc8adcebdccaffeaacdb3fed1d3bb57de487160807d45e4f05e match_src=true
+- check=aal-dispatch/rules.json path=/home/haoyang/aal-dispatch/rules.json sha256=c8a740034a22b2f024231f3767836933827ebc37f21535288eca50c7eadfbe3b match_src=true
+- check=aal-dispatch/README.md path=/home/haoyang/aal-dispatch/README.md sha256=b710e83923951cab4dbdb5955227ca500477abffe7f4eb4a3c18b241e9cd06ba match_src=true
+- check=dispatcher/feishu/__init__.py path=/home/haoyang/dispatcher/feishu/__init__.py sha256=eb3afe99c2a26c77c4010fe71f427a65105b4740a6d29c86b327d869a8cbff7b match_src=true
+- check=dispatcher/feishu/intake.py path=/home/haoyang/dispatcher/feishu/intake.py sha256=22470c036f6e54408b1ddca6d24ddf941811c6b38c3ebe73cbf54f51b6a675a9 match_src=true
+- check=dispatcher/feishu/send_dm.py path=/home/haoyang/dispatcher/feishu/send_dm.py sha256=a8fefc3f388d4d4c2b4f6d580cd00f387d96f539a04ceda7b27566f9e77beeab match_src=true
+- check=dispatcher/feishu/README.md path=/home/haoyang/dispatcher/feishu/README.md sha256=c852ca25313cc35f5f4ba1e69a856d174949ea26acf4f64de0c89930dedb3f31 match_src=true
+not_in_payload_unchanged_skeleton:
+- /home/haoyang/aal-dispatch/classify_fail.py sha256=4ac67c72a63a2492f5806b424dfaeeffa1fecaafc7e88a982930df9e2860af26
+- /home/haoyang/aal-dispatch/exit_check.py sha256=2db70f6a03ad9d691c524b2d7c6d8569db08b8cc81cd45143d64aafeeef51094
+- /home/haoyang/aal-dispatch/lock_guard.py sha256=ad1248c9a4c07dd49b50f7fbf1b3b79a83ddaf1d3923b62acc87ac4ad87d3436
+- /home/haoyang/aal-dispatch/retry_hop.py sha256=664c8608d2dfb41d5053137f5023f1341cb96e5466f69f2ca8043299ee143472
+- /home/haoyang/dispatcher/feishu/requirements.txt sha256=02532d124e2f716afa18c0dbc081fc9299d4586e6d2c842a1c474b2886414444
+rules_after_sync: maxParallel=3 autoAdvance=["补件","Fin复核","同BRIEF重渲","自检"] K2_002P01.enabled=false gateSelfFix.forbid=numeric_threshold
+remaining_gates: long_connection_live; send_adapter_live; rules_enable; K2_002P01_pilot; enterprise_app_type; send_scopes; WSL_feishu_ws_egress

@@ -1,0 +1,27 @@
+{
+  "session": "01a1ddee-e34e-7273-bcce-13f4c35cb4dc",
+  "stage": "G1_FLAIL_r5",
+  "timestamp": "2026-11-15T14:47:11.842525+08:00",
+  "result": "FAIL",
+  "status": "baseline_only_full_comparison_not_completed",
+  "film_camera_class": "oblique_perspective_follow",
+  "is_straight_down_ortho": false,
+  "camera_name": "K2G1_Camera",
+  "baseline_type": "PERSP",
+  "sample_frame": 1,
+  "baseline_lens_mm": 50.0,
+  "baseline_world_location": [
+    19.799999237060547,
+    -3.4000000953674316,
+    14.449999809265137
+  ],
+  "baseline_euler_rad": [
+    0.6738842129707336,
+    -1.986227360362136e-08,
+    -0.17985352873802185
+  ],
+  "camera_modified": false,
+  "side_by_side_completed": false,
+  "reference_differences": "本轮仅记录起始相机；三镜头并排与参考差异尚未核验。",
+  "reason": "Blender 5.2.4 LTS 在释放旧 bake 后启用 point_cache.use_disk_cache=True 时发生 EXCEPTION_ACCESS_VIOLATION；MCP 返回 WinError 10054。依用户硬性停机规则终止 Blender 工作。"
+}

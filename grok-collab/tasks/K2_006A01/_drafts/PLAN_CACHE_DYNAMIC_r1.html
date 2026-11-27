@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>r10 缓存有限观测｜待审批</title><style>
+:root{color-scheme:light}body{margin:0;background:#f3f5f8;color:#182334;font:16px/1.7 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}main{max-width:850px;margin:24px auto;padding:28px 32px;background:white;border-radius:14px}h1{font-size:1.65rem;line-height:1.35}h2{font-size:1.2rem;margin-top:1.65em;border-top:1px solid #dce2ec;padding-top:1em}h3{font-size:1rem}p,li{overflow-wrap:anywhere}li{margin:.5em 0}code{font-size:.88em;background:#eef2f7;padding:.1em .25em;border-radius:4px}strong{color:#142e52}ul,ol{padding-left:1.45em}details{font-size:13px;border-top:1px solid #dce2ec;padding-top:14px;margin-top:20px}summary{cursor:pointer;font-weight:700;color:#234c7c}@media(max-width:600px){main{margin:0;padding:20px 17px;border-radius:0}body{font-size:16px}h1{font-size:1.45rem}}@media print{body{background:white;font-size:9pt;line-height:1.35}main{max-width:none;margin:0;padding:0}h1{font-size:17pt}h2{font-size:12pt;margin-top:.8em;padding-top:.5em}h3{font-size:10pt}p,li{margin:.32em 0}h1,h2,h3{break-after:avoid}li{break-inside:avoid}@page{size:A4;margin:13mm}}
+</style></head><body><main><h1>r10 缓存：最小动态取证审批草案</h1>
+<p><strong>建议仅批准“有条件的有限观测”，不承诺查明内部实际分支；若不能证明写入隔离安全，就不启动 Blender，交回缺口。</strong></p>
+<p>待 Jarvis 审查｜2026-11-17 17:16 授权依据（Asia/Shanghai）：先准备方案，经浩洋批准后才执行。<strong>本稿不是执行许可。静态诊断 PASS ≠ 制作 PASS；r10 仍 ASK，现有即时重开验收门不变。</strong></p>
+<h2>1．范围与能力边界</h2>
+<ul>
+<li>只拟用已核官方 <strong>5.2.4 / cd5dc428cce1</strong>、冻结 r10 工程与缓存的逐字节副本，在全新隔离诊断 W 内有限加载/求值。原树只读，不重烘焙、不保存 blend、不渲染、不跑 G5、不制作 r11、不发布；不改场景数值、缓存名称/设置、安装或配置。[1–3]</li>
+<li>Python RNA 可直接读取 <code>is_outdated / is_baked / is_frame_skip</code> 等快照；不能给出写位者、调用栈、world 指针、内部读取返回值。相关源码有刚体求值入口的调试打印，关键置/清位行没有对应分支日志；入口打印即便启用也不等于命中内部条件。[4–5]</li>
+<li>所查本地 r10/静态调查回收目录<strong>没有发行 exe/PDB 本体</strong>。旧版本记录、宿主日志支持包/版本映射，但不能验证可用符号、发行日志开关或文件读跟踪能力；原启动脚本也未在 r10 回收目录找到。**不承诺现成内部 trace，不安装工具，不凭空使用调试参数。**旧日志只见加载、MCP、烘焙等记录，没有所需分支轨迹。[2,6]</li>
+<li>最小区分目标：①不加额外依赖图/矩阵采样，仅 <code>frame_set(2)</code> 是否已足以伴随清位；②全新宿主首次加载与同一宿主再加载是否不同。<strong>均不能排他区分“空 runtime 重建”与“对象失效/回调等置位”，更不能追认历史运行根因。</strong>[5,7]</li>
+</ul>
+<h2>2．最小设计：先安全门，再最多一个 Blender 进程、两次加载</h2>
+<h3>A．启动前静态安全门（不加载工程）</h3>
+<p>**操作/观测：**新建唯一 W（拟 <code>…\K2_006A01_cache_dynamic_r1_&lt;唯一后缀&gt;</code>），复制冻结工程及其完整 270 项缓存；保持 blend 基名、<code>work/blendcache_K2_006A01_greybox_g1_flail</code> 相对布局、原文件名/缓存名/索引和字节。工程期望 SHA 为 <code>16f6627be1a01c2941d1824fd63d0773867688a6db290d3351fa7f402900d6a8</code>；缓存逐项对照 r10 <code>cache_reopened.json</code> 清单，保留路径映射及源/副本 SHA、长度、mtime。只读核官方包及实际拟用二进制身份；不以新算 SHA 替换冻结期望。[1–3]</p>
+<p>**隔离是开跑前提，不是事后补救：**非 EXTERNAL 且 filepath 为空时，源码按 blend 所在目录派生缓存位置；搬副本会改变绝对路径，这是明确的诊断差异，不是原位重演。不得通过修改 RNA 路径/名称、符号链接、挂载、改 ACL、清空缓存或改启动配置“修通”实验。副本缓存保持普通可写，只允许在 W 内自然写入，不能靠拒写伪造正常行为。[8]</p>
+<p>只读核对现有启动方式、自动执行/驱动/回调、链接依赖及临时输出位置；**只有已有且不需改安装配置的隔离能力，能在启动前证实持久化写入均限 W、原树不可写，并且不会拦截本来应成功的必要写入，才可进入 B。**进程级临时目录调整也须说明语义；若必须新增重定向/保护或改变脚本执行语义才能安全运行，本授权不含该变更，立即停。当前本地资料不足以证明这一前提；不得用“未调用保存”代替写入隔离。只凭 SHA 末端不变也不能证明中间无写入。</p>
+<p>**能证明/不能证明：**通过只证明副本身份与已查隔离条件，不证明加载等价或内部根因。缺文件/哈希不符、依赖越界、隔离未知或会改变必要 I/O 语义 → <strong>不启动，ASK 收口</strong>。</p>
+<h3>B．最少观测（仅 A 通过且用户批准后）</h3>
+<p>**进程设计：**新启动 <strong>1 个后台官方 Blender 宿主 P1</strong>，不启动 MCP、不连 9876、不续旧 PID。一个诊断控制脚本串行完成下列动作，日志落 W；不增插件、handlers、timer、msgbus 或 ctypes/内存探针。控制/runner 不算第二个 Blender。总计最多两次加载、每次仅 F1/F2，不跑 270 帧。</p>
+<ol>
+<li>**新宿主首次加载副本 → S0：**加载返回即先记录 PID、版本/build、实际 filepath、当前帧，以及按固定顺序读取 <code>is_outdated → is_baked → is_frame_skip → use_disk_cache → use_external → name → filepath → index → frame_start/end</code>。必须是 F1；不先调 <code>frame_set(1)</code>、<code>evaluated_depsgraph_get</code>、<code>evaluated_get</code> 或读矩阵；不读有自定义更新函数的 <code>info</code>。[4] 加载本身已可能求值，S0 <strong>不是“求值前”</strong>。[7]</li>
+<li>**仅调用一次 <code>scene.frame_set(2, subframe=0)</code> → S1：**返回后立刻按同顺序读快照，暂不追加其他探针。它会主动触发图求值、改变内存模拟，且非 EXACT 分支可能写 F1/F2 缓存；不是只读操作。[5,9] S1 已清位仅能把变化缩至“加载返回后至该调用返回”的区间，不能定位 C++ 写位行。若未清位，也不能反证候选机制；本轮不追加依赖图调用，避免混杂与扩大实验。</li>
+<li>**外部对副本工程/缓存核 SHA、长度、mtime。**仅当文件均未变、无越界/异常且 S0=true、S1=false，才在同一个 P1 中再次加载同一个未变副本，重复 S0/S1 后退出；不保存、不重置回 F1。否则停止，不为凑对照重建/恢复/换名缓存。此对照比较“新宿主首载 / 同宿主再载”，后者并非旧 r10 烘焙后的全部宿主状态，不能外推新进程确定性或完全复现历史条件。</li>
+</ol>
+<p><strong>文件读事件：<strong>不以 <code>info</code>、文件存在、mtime 不变或矩阵相等推断成功读盘。当前没有证据证明现成 Procmon/ETW 会话或可用权限；本方案不安装、不启动跟踪器，因此默认</strong>不采集逐事件文件读轨迹</strong>。即便以后得到 OS 读事件，也只能证明 I/O 请求，不能证明解码成功或清位原因。[10]</p>
+<h2>3．收口、停止与另批升级</h2>
+<ul>
+<li><strong>90 分钟上限自 HEADER_OK 起</strong>，记录起止时间（Asia/Shanghai）；到点留已有证据并退出，不续期、不自动下一轮。A 未通过则不为用满时间而启动。异常/崩溃、帧或版本不符、意外回调/MCP、任何越界写入或副本文件变化，立即停止后续动作，留证并尽可能正常退出；不保存、不修复、不恢复覆盖原树。</li>
+<li>新 W 产物：输入/副本及末端清单、隔离与路径预检记录、诊断脚本和启动命令、PID/时间顺序、S0/S1 JSONL、stdout/stderr、结论与 EXIT/哈希。runner 只能校验真实产物；不伪填 validation。结果逐项分“观测/相容解释/未确认”，<strong>内部实际置位/清位分支仍 unknown</strong>，不得把布尔切换命名为根因 PASS。无观测能力也可如实 ASK 收口。</li>
+<li>真要确认实际写位分支，需<strong>另批</strong>与精确发行构建匹配的符号/源码级调试或最小插桩构建及其隔离方案：捕获置/清位调用栈、world/对象数/ltime/ctime、读取与解码返回值，考虑共享/求值副本。当前未证明有匹配符号或可附加能力；编译/补丁/调试安装不在本次授权内。缺隔离或需要改变路径语义时，也只提交必要升级，不私自绕过。</li>
+</ul>
+<h2>4．建议审批卡（只授权明确动作）</h2>
+<p>**选项一：批准按此方案做有限观测，不承诺根因。**仅授权 A 的只读核验与新 W 副本/留证；仅当隔离门通过，才授权 B 的一个新 Blender 宿主、最多两次加载及两次 F2 求值和新 W 内自然缓存写入。隔离失败即停；不含内部 trace、调试/编译、配置改动或验收门变更。正式 BRIEF/派发仍由 Jarvis 在批准后办理，本稿不动 TASK、规则或锁。</p>
+<p>**选项二：暂不执行。**保留方案与现有证据，r10 维持 ASK，不启动任何实验。</p>
+<details><summary>本地证据索引与源码行号（点开核查）</summary>
+<p>下列均相对 <code>/workspace/tasks/K2_006A01/</code>。C=<code>greybox_g1_flail_cache_cause_r1/</code>；R=<code>greybox_g1_flail_r10/</code>；S=<code>C/raw/projects_blender/20261117/source/blender/</code>。本稿已静态核对 manifest 中 20 份可用 <code>.cc/.h</code> 的 SHA，全匹配；未运行 Blender、未访问用户机器。</p>
+<ol>
+<li><code>BRIEF_G1_FLAIL_CACHE_CAUSE_r1.md:13–19,29–33</code>（冻结/禁改/边界）；<code>R/STATUS.md:9–17,26</code>（ASK 与最终工程）。</li>
+<li><code>C/CACHE_CAUSE.md:9–15</code>、<code>C/source_manifest.json:1133–1146</code>；<code>R/qa/blender_version.json:1</code>（包 SHA=<code>bbd78f8931dc940444da4ff2983374930f9f5c092ae0e330588e9760bb9d967c</code>，非本轮二进制实测）。</li>
+<li><code>R/qa/cache_save.json:1</code>；<code>R/qa/cache_reopen_immediate.json:8–25</code>；<code>C/CACHE_CAUSE.md:51–55</code>。</li>
+<li><code>S/makesrna/intern/rna_object_force.cc:1026–1052,1054–1087</code>（位映射、info 特殊取值）。</li>
+<li><code>S/blenkernel/intern/rigidbody.cc:2187–2212,2227–2262,2289–2291,2381–2400</code>；<code>S/blenkernel/intern/pointcache.cc:2887–2898</code>（多处可清位，入口打印非分支证据）。</li>
+<li><code>R/logs/mcp_host_20261117_112410.log:1–6</code>；本稿本地目录静态检索只覆盖 C/R，无 exe/PDB、无 R 下 <code>_runner/_mcp</code>，不代表用户机器没有。</li>
+<li><code>S/windowmanager/intern/wm_files.cc:774–795</code>；竞争失效入口见 <code>C/CACHE_CAUSE.md:31–47</code>，静态诊断结论边界见 <code>C/STATUS.md:13–23</code>。</li>
+<li><code>S/blenkernel/intern/pointcache.cc:1344–1372</code>（路径派生）；<code>C/CACHE_CAUSE.md:73</code>（改名会重命名文件，不用作诊断手段）。</li>
+<li><code>S/makesrna/intern/rna_scene_api.cc:56–72</code>；旧采样混合多 API 见 <code>R/qa/r10_cache_diagnostic.py:62–85</code>（本方案不执行旧脚本）。</li>
+<li><code>C/CACHE_CAUSE.md:53–59</code>；<code>S/blenkernel/intern/pointcache.cc:2201,2317–2318</code> 与 <code>rigidbody.cc:2246–2249</code>（返回类别与解码成功不可混同）。</li>
+</ol></details></main></body></html>

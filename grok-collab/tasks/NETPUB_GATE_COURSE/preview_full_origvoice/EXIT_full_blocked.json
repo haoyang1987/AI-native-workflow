@@ -1,0 +1,58 @@
+{
+  "task": "preview_full_origvoice candidate (t1443u / pt1443u)",
+  "status": "BLOCKED_MISSING_AUDIO",
+  "time": "2026-11-26 08:50 Asia/Shanghai (UTC+8)",
+  "workdir": "/workspace/tasks/NETPUB_GATE_COURSE/preview_full_origvoice",
+  "candidate_mp4": null,
+  "reason": "11段新录音仅落地2段（已按口播定为可见第13、14页）。其余9段在 agent-data、sand-data、/cursor/stores 均未出现。第一段08:22落地，第二段08:28落地，至08:50仍无后续。未编造音频，未把15–24页预填为已定页，未渲染所谓全课件成片，未送Gemini，未向用户交付。",
+  "ingested": [
+    {
+      "file": "ab0a9ce694c290915004137545ad7235df187e26478299f7b72c8199755ad73a.m4a",
+      "sha256": "fe7dc99a52086f30f0c5e1629c73ba643dc9b7d39738e4c46c9dab0b90da7cd9",
+      "container_dur_s": 91.712,
+      "wav16k_dur_s": 91.668,
+      "page": 13,
+      "title": "道具产出：武器锻造与装备打造",
+      "replace_old": false
+    },
+    {
+      "file": "28d14a326065d6341f50668aa35c7ccdefa452ea06855f724b9cc2d9edda0658.m4a",
+      "sha256": "b6622cf4debf03ec25082b3093146a3ca7007614ea0e04e2637a62bcd9e245b4",
+      "container_dur_s": 59.456,
+      "wav16k_dur_s": 59.412,
+      "page": 14,
+      "title": "道具产出：加速培育与随机产出",
+      "replace_old": false
+    }
+  ],
+  "missing_attachments": [
+    "07e5890e86b3d7cd24bacbb79447edb546cc7f84f24b3f9e698de59383dc2c92.m4a",
+    "8b6fd6b0f977c0ab57bd7634e9ac8d6aef3f07485aae0f39c1fa10d0c1ad94c6.m4a",
+    "298b330633c7ef28b87bd8e70272689f41deefe59b71d07bd06cd786b658d24a.m4a",
+    "8a9cc02a67ec8ffd3598436a119d4b595a25b877f8a826aed5076b8900706b92.m4a",
+    "4becdf9037bfc8d0aa1c9a1d57a38a85d364e97ea8c7f1ca8f382dab1d09d0a1.m4a",
+    "14e1a8fdf76abd9960f3a4128584e84f97845229865b8f63e527e738a4c91ad7.m4a",
+    "de3704db248eeb276e35f1f67a73de5451c8fcc4c9e875eab70c1c593311188c.m4a",
+    "525448decc6a01a5df449be98d44c42037b321c34b8919e9aa2577d62691138d.m4a",
+    "9b25afe38634ee15c2810d628dd8e4338cd4b50fe31fad8ac887838deaf39284.m4a"
+  ],
+  "unmapped_visible_slides_pending": "15-24（含感谢观看）及隐藏第25页目录：须待9段落地并按口播定页后才能最终确认",
+  "p1_12_reuse": "未发现重录替换；修订字幕与p3小标签保留待复用",
+  "old_films_not_overwritten": {
+    "p1_12_rev_mp4_sha256": "19ae4d32f58628246b7731ed8e7e8fd760aee670298d87442b69a8549ea78840",
+    "p1_9_mp4_sha256": "4b0da535b6ffa949a1e7b3d5f29e1d530987db5ba52a6e326cccbbd80db67d25"
+  },
+  "evidence": {
+    "STATUS": "/workspace/tasks/NETPUB_GATE_COURSE/preview_full_origvoice/STATUS.md",
+    "page_map": "/workspace/tasks/NETPUB_GATE_COURSE/preview_full_origvoice/页-音频对应.md",
+    "pre_loudness": "/workspace/tasks/NETPUB_GATE_COURSE/preview_full_origvoice/audio_proc/pre_loudness.json",
+    "spectrum_pre": "/workspace/tasks/NETPUB_GATE_COURSE/preview_full_origvoice/audio_proc/spectrum_pre.json",
+    "greedy_ctc_p13_p14": "/workspace/tasks/NETPUB_GATE_COURSE/preview_full_origvoice/alignment/greedy_ctc_p13_p14.json",
+    "cues_draft_p13_p14": "/workspace/tasks/NETPUB_GATE_COURSE/preview_full_origvoice/cues_p13_p14_draft.json",
+    "sha256_inputs": "/workspace/tasks/NETPUB_GATE_COURSE/preview_full_origvoice/sha256_inputs.txt"
+  },
+  "audio_alignment_not_applied": true,
+  "gemini_not_sent": true,
+  "not_delivered_to_user": true,
+  "next": "父端请重新落地其余9段m4a后再召回本工程继续：转写定页、校时、响度/轻度EQ对齐、渲染候选成片。监视进程若仍在运行可继续收文件，但本步因缺音频不能出全课件候选成片。"
+}

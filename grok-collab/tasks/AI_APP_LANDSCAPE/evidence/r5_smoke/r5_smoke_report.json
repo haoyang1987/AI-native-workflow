@@ -1,0 +1,50 @@
+{
+  "ts": "2026-11-06T11:07:57+0800",
+  "stage": "autoloop_openid_feishu_webhook_smoke",
+  "steps": {
+    "write_openid": {
+      "openid_match": true,
+      "openid_len": 35,
+      "mode_600": true,
+      "other_keys_still_nonempty": true,
+      "other_values_unchanged": true,
+      "mode_oct": "0o600"
+    },
+    "feishu_token": {
+      "http_code": 200,
+      "ok": true,
+      "feishu_code": 0,
+      "feishu_msg": "ok",
+      "error": null
+    },
+    "feishu_dm": {
+      "skipped": false,
+      "http_code": 200,
+      "feishu_code": 0,
+      "feishu_msg": "success",
+      "message_id": "om_x100b61e0062bf4b4b0e4b5ca999cbdf",
+      "error": null,
+      "receive_id_type": "chat_id",
+      "receive_id_prefix": "oc_"
+    },
+    "webhook_dry_run": {
+      "http_code": 200,
+      "ok_2xx": true,
+      "response_safe": {
+        "success": true,
+        "runUuid": "7b84dc3c-c8a6-403d-a83a-7caa239a0640"
+      },
+      "error": null,
+      "payload_flags": {
+        "dry_run": true,
+        "test": true,
+        "no_dispatch": true
+      }
+    },
+    "rules": {
+      "id": "K2_002P01",
+      "enabled": false,
+      "enabled_false": true
+    }
+  }
+}

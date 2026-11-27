@@ -1,0 +1,33 @@
+{
+  "result": "PASS",
+  "session": "slg20261113_fetch",
+  "stage": "fetch",
+  "evidence": [
+    {
+      "check": "store_public 实采条目",
+      "path": "C:\\Users\\Administrator\\slg_intel\\run_20261113\\work\\raw\\store_public\\20261113.jsonl",
+      "sha256": "3a099a55aa86cee37f035c4dd3e05a9cf3f8abb1d8bf3c7602ecb2b687f197ae"
+    },
+    {
+      "check": "creator_play 实采条目",
+      "path": "C:\\Users\\Administrator\\slg_intel\\run_20261113\\work\\raw\\creator_play\\20261113.jsonl",
+      "sha256": "2d1f32b0aa5012a1c993ff0c96beab2fdd9daee38794b889a2557692fa090dae"
+    },
+    {
+      "check": "中文逐源抓取汇总",
+      "path": "C:\\Users\\Administrator\\slg_intel\\run_20261113\\work\\fetch_summary.md",
+      "sha256": "15eb3c6901a1efe257117f7b0d6186f53065c269abc9b1ce8fa7867e44d5a802"
+    },
+    {
+      "check": "实采产物核验",
+      "path": "C:\\Users\\Administrator\\slg_intel\\run_20261113\\work\\fetch_validation.json",
+      "sha256": "39152a3e6ceca0120b2bdba3d8ff1e79c7d59e5cf8093db3a6e4d55d0163ea16"
+    },
+    {
+      "check": "指定输入与昨日基线完整性",
+      "path": "C:\\Users\\Administrator\\slg_intel\\run_20261113\\work\\input_integrity.json",
+      "sha256": "362457408de0d83c28b63ab7e92d7e51fec8cb32f205c966189a4b85c26d3339"
+    }
+  ],
+  "notes": "商店 46 条 / 31 款，创作者 8 条，总计 54 条；相对昨日字段变化 14 款，其中 7 款仅版本号由 null 变为可见值。局部缺口与未采源详见汇总；34 项核验，失败 0 项。"
+}

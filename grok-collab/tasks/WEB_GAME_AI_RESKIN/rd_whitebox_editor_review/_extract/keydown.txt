@@ -1,0 +1,19 @@
+# 'keydown' total=6 showing=6
+
+----- L4585 off=2771497 -----
+.id)||r.skinAssets.push(n),r.skins[t]=n.id},!1),Yn("已替换"+Xp[t]+"。")}catch(n){Yn(n.message)}};document.addEventListener("modelskinerror",i=>Yn(i.detail));document.addEventListener("keydown",i=>{/INPUT|SELECT|TEXTAREA/.test(i.target.tagName)||(i.code==="Escape"&&oD(!1),i.code==="KeyR"&&it("sgRetry").click(),i.code==="Space"&&(i.preventDefault(),ht.phase==="running"?(
+
+----- L8954 off=3448911 -----
+.has("d")||cn.has("arrowright")?1:0)-(cn.has("a")||cn.has("arrowleft")?1:0),(cn.has("s")||cn.has("arrowdown")?1:0)-(cn.has("w")||cn.has("arrowup")?1:0))}document.addEventListener("keydown",i=>{if(tt("editor").open||/INPUT|TEXTAREA|SELECT/.test(i.target.tagName))return;let t=i.key.toLowerCase();["w","a","s","d","arrowup","arrowdown","arrowleft","arrowright"].include
+
+----- L8968 off=7167709 -----
+U.preventDefault()),i.addEventListener("wheel",nt,{passive:!1}),i.addEventListener("dblclick",U=>{M().tool==="island"&&c.length>=3&&(U.preventDefault(),je())}),i.addEventListener("keydown",X),window.addEventListener("keyup",At),i.addEventListener("blur",()=>{f=!1}),new ResizeObserver(()=>Y()).observe(i),Y(),{render:Y,fit:E,zoom:Q,finish:je,cancel:Ee,previewPrefab(U
+
+----- L9025 off=7257271 -----
+function Tn(i,e,t="text",n={}){let r=Bt("input");return r.type=t,r.value=i,Object.entries(n).forEach(([s,a])=>r.setAttribute(s,a)),t==="text"&&(r.maxLength=90),r.addEventListener("keydown",s=>{s.key==="Enter"&&r.blur()}),r.addEventListener("change",()=>{let s=r.value.trim();if(t==="number"){if(s===""||!Number.isFinite(Number(s))){r.value=i;return}s=Number(s),n.min!
+
+----- L9025 off=7285554 -----
+地表。");return}vr({type:"island",id:i.id}),document.querySelector(".ground-choices")?.scrollIntoView({block:"nearest"})};Pe("docName").onchange=i=>fE(i.target.value);Pe("docName").onkeydown=i=>{i.key==="Enter"&&i.target.blur()};Pe("undo").onclick=()=>qm("undo");Pe("redo").onclick=()=>qm("redo");Pe("zoomIn").onclick=()=>Wt.zoom(1.23);Pe("zoomOut").onclick=()=>Wt.zoom(
+
+----- L9025 off=7287992 -----
+et n=JSON.parse((await e.text()).replace(/^\uFEFF/,""));EM(n)&&(n=Mm(n)),Bu(n),await tm(n),t===Eu&&Ym(n)&&hi("已导入关卡")}catch(n){hi("无法导入 · "+n.message)}};document.addEventListener("keydown",i=>{if(Jc||document.querySelector("dialog[open]")||i.isComposing)return;let e=/INPUT|SELECT|TEXTAREA/.test(i.target.tagName);if((i.ctrlKey||i.metaKey)&&i.key.toLowerCase()==="s")

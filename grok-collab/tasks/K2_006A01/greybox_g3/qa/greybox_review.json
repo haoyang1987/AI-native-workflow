@@ -1,0 +1,141 @@
+{
+  "stage": "G3",
+  "segment": "L11 24-40s (S07-S09)",
+  "silent_playback": {
+    "status": "通过",
+    "audio_streams": 0,
+    "duration_s": 16.0,
+    "frames": 480,
+    "fps": "30/1",
+    "resolution": [
+      800,
+      1000
+    ]
+  },
+  "small_screen_check": {
+    "status": "通过",
+    "target_resolution": [
+      800,
+      1000
+    ],
+    "readability": "灰模轮廓、墙体、角色和双头链球在 800x1000 中可辨",
+    "notes": "镜头为正下方 ORTHO；UI/FX 不作为本阶段结论"
+  },
+  "collision_gate": {
+    "status": "通过",
+    "hits": 0,
+    "min_clearance_m": 0.024622,
+    "frames_checked": 480
+  },
+  "keyframe_contact_table": [
+    {
+      "shot": "S07",
+      "frame": 721,
+      "reference_frame": 720,
+      "hero_xy": [
+        11.5,
+        21.0
+      ],
+      "flail_xy": [
+        11.5,
+        21.0
+      ],
+      "camera_position": [
+        10.0,
+        22.5,
+        24.0
+      ],
+      "camera_height": 24.0,
+      "ortho_scale": 15.0,
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "shot": "S08",
+      "frame": 841,
+      "reference_frame": 840,
+      "hero_xy": [
+        10.0,
+        24.0
+      ],
+      "flail_xy": [
+        10.0,
+        24.0
+      ],
+      "camera_position": [
+        8.0,
+        24.5,
+        24.0
+      ],
+      "camera_height": 24.0,
+      "ortho_scale": 14.0,
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "shot": "S09",
+      "frame": 991,
+      "reference_frame": 990,
+      "hero_xy": [
+        7.0,
+        27.5
+      ],
+      "flail_xy": [
+        7.0,
+        27.5
+      ],
+      "camera_position": [
+        6.0,
+        23.5,
+        26.0
+      ],
+      "camera_height": 26.0,
+      "ortho_scale": 16.0,
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "shot": "S09_END",
+      "frame": 1200,
+      "hero_xy": [
+        1.0,
+        19.5
+      ],
+      "flail_xy": [
+        1.0,
+        19.5
+      ]
+    }
+  ],
+  "camera_compare": [
+    {
+      "shot": "S07",
+      "reference_frame": 720,
+      "greybox_frame": 721,
+      "status": "已输出对照图"
+    },
+    {
+      "shot": "S08",
+      "reference_frame": 840,
+      "greybox_frame": 841,
+      "status": "已输出对照图"
+    },
+    {
+      "shot": "S09",
+      "reference_frame": 990,
+      "greybox_frame": 991,
+      "status": "已输出对照图"
+    }
+  ],
+  "stop_at": "G5",
+  "seedance_called": false
+}

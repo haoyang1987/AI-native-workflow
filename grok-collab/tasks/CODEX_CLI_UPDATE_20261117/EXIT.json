@@ -1,0 +1,59 @@
+{
+  "result": "PARTIAL",
+  "session": "CODEX_CLI_UPDATE_20261117",
+  "stage": "cli_update_verify",
+  "time": "2026-11-17 11:26:00+08:00 Asia/Shanghai",
+  "note": "CLI 已在 Mac npm 渠道与 PC sandbox-bin 渠道更新到稳定 0.169.0，并完成 version/help 与现有 runner 预检。未跑业务 exec，不能标 PASS。PC 桌面/Store 渠道未改；当时 r10 正在用 Store 包中的 0.169.0-alpha.11.1。",
+  "evidence": [
+    {
+      "check": "官方稳定版 0.169.0 当场查证（GitHub rust-v0.169.0 + npm latest）",
+      "path": "/workspace/tasks/CODEX_CLI_UPDATE_20261117/STATUS.md",
+      "sha256": "ebd3bda821c42b7b4382824161f28cab89c25eb7b16600496011fb298bb82d1c"
+    },
+    {
+      "check": "Mac 更新前安装状态与 SHA",
+      "path": "/workspace/tasks/CODEX_CLI_UPDATE_20261117/from_mac/_codex_cli_update_20261117/mac_before/install_state.txt",
+      "sha256": "c51f43fddd17d2a43cb27afddad92054f4e24696e2b79ad0764674fd2c67d1c3"
+    },
+    {
+      "check": "Mac 更新后 version 为 0.169.0",
+      "path": "/workspace/tasks/CODEX_CLI_UPDATE_20261117/from_mac/_codex_cli_update_20261117/mac_after/codex_version.txt",
+      "sha256": "f3807264176de3c20897352ed66cf258503bb4d52bf8428b5e8a3ac21c22cdcb"
+    },
+    {
+      "check": "Mac 更新后 SHA 与状态",
+      "path": "/workspace/tasks/CODEX_CLI_UPDATE_20261117/from_mac/_codex_cli_update_20261117/mac_after/sha256.txt",
+      "sha256": "8b7449045c8eae6750460f9b02ba990ef7f91fb7ddc230d744caa181d4fa3821"
+    },
+    {
+      "check": "Mac echo_merge runner 仅预检（无 exec）",
+      "path": "/workspace/tasks/CODEX_CLI_UPDATE_20261117/from_mac/_codex_cli_update_20261117/mac_smoke/echo_merge_preflight.txt",
+      "sha256": "671abec405e45af549987b86887813c00e2e0cb12ef36170f35d0f4494bccc66"
+    },
+    {
+      "check": "PC sandbox-bin 更新后为 0.169.0 且桌面二进制未改",
+      "path": "/workspace/tasks/CODEX_CLI_UPDATE_20261117/from_pc/_codex_cli_update_20261117/pc_after/install_state.txt",
+      "sha256": "75b846fae72a710286e0026b153bc60d2d9f98279099f59af1e7404c6c2faead"
+    },
+    {
+      "check": "PC echo_s6a_r2 runner 仅预检（无 exec / 未跑 prestart）",
+      "path": "/workspace/tasks/CODEX_CLI_UPDATE_20261117/from_pc/_codex_cli_update_20261117/pc_smoke/echo_s6a_r2_preflight.txt",
+      "sha256": "9b81d5212ea4c5e37beb45781e41b1eba61f406f4dcf63d28c63b1e94adda487"
+    },
+    {
+      "check": "PC 并发渠道与 r10 只读记录（Store CLI 未改）",
+      "path": "/workspace/tasks/CODEX_CLI_UPDATE_20261117/notes/pc_live_channels_20261117.txt",
+      "sha256": "90aa7219b0bea6454bbd930848c62c5d07bbc7255cc923efea8a2261084678f8"
+    },
+    {
+      "check": "STATUS 中文说明",
+      "path": "/workspace/tasks/CODEX_CLI_UPDATE_20261117/STATUS.md",
+      "sha256": "ebd3bda821c42b7b4382824161f28cab89c25eb7b16600496011fb298bb82d1c"
+    },
+    {
+      "check": "证据清单 SHA256SUMS",
+      "path": "/workspace/tasks/CODEX_CLI_UPDATE_20261117/SHA256SUMS.txt",
+      "sha256": "f00bc1cf3ca0d5be2f4b5426320bbbd3ddc256036fa0a3d6c37c06d6c560fadc"
+    }
+  ]
+}

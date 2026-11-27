@@ -1,0 +1,2277 @@
+{
+  "schema_version": 4,
+  "generated_at": "2026-11-26T17:00:00+08:00",
+  "source_root": "tasks",
+  "stage_order": [
+    "信息",
+    "选题",
+    "方案",
+    "布局图",
+    "Codex制作",
+    "门禁",
+    "创意审",
+    "浩洋实拖",
+    "已交付",
+    "暂停"
+  ],
+  "status_columns": [
+    "Codex 运行中",
+    "等浩洋",
+    "已交付",
+    "暂停",
+    "其他进行中"
+  ],
+  "counts": {
+    "Codex 运行中": 1,
+    "等浩洋": 6,
+    "已交付": 1,
+    "暂停": 6,
+    "其他进行中": 2
+  },
+  "state_counts": {
+    "异常": 0,
+    "等你拍板": 6,
+    "运行中": 1,
+    "已完成": 1,
+    "暂停": 6,
+    "其他进行中": 2
+  },
+  "group_order": [
+    "K1",
+    "K2",
+    "NEO",
+    "孵化",
+    "发行提效",
+    "AI应用",
+    "学习"
+  ],
+  "group_counts": {
+    "K1": 1,
+    "K2": 7,
+    "NEO": 0,
+    "孵化": 1,
+    "发行提效": 0,
+    "AI应用": 2,
+    "学习": 1
+  },
+  "pipeline_steps": [
+    "布局图待审",
+    "Codex制作",
+    "EXIT自测",
+    "创意审",
+    "等浩洋实拖/拍板",
+    "未知"
+  ],
+  "pipeline_counts": {
+    "布局图待审": 0,
+    "Codex制作": 1,
+    "EXIT自测": 0,
+    "创意审": 0,
+    "等浩洋实拖/拍板": 9,
+    "未知": 6
+  },
+  "tasks": [
+    {
+      "id": "AI_APP_LANDSCAPE",
+      "project": "AI应用",
+      "status_column": "等浩洋",
+      "stage": null,
+      "version": null,
+      "owner": null,
+      "next_step": null,
+      "status_text": "报告已交，等浩洋决定后续两项",
+      "updated_at": "2026-11-19T17:00:00+08:00",
+      "stale_days": 7,
+      "lock": null,
+      "latest_status": null,
+      "task_md_path": "tasks/AI_APP_LANDSCAPE/TASK.md",
+      "needs_haoyang": true,
+      "pending_decisions": [
+        "确认是否跟进工具试用"
+      ],
+      "exit_flags": [],
+      "group": "AI应用",
+      "state4": "等你拍板",
+      "version_current": null,
+      "version_chain": [],
+      "run": {
+        "pid": null,
+        "session": null,
+        "host": null,
+        "hop": null,
+        "heartbeat_at": null,
+        "heartbeat_src": null,
+        "age_min": null,
+        "state_raw": null,
+        "state_norm": null,
+        "capacity_retries": null,
+        "lock_file": null
+      },
+      "exit_latest": {
+        "verdict": null,
+        "reason_class": null,
+        "file": null,
+        "at": null
+      },
+      "taskboard_id": null,
+      "decision": {
+        "since": "2026-11-19T17:00:00+08:00",
+        "since_src": "mtime",
+        "one_line": "确认是否跟进工具试用",
+        "card_link": "tasks/AI_APP_LANDSCAPE/TASK.md",
+        "session_short": null,
+        "feishu_pushed": false
+      },
+      "tb": {
+        "identifier": null,
+        "status": null,
+        "lease_phase": null,
+        "last_event_at": null
+      },
+      "stuck_role": null,
+      "alerts": [
+        {
+          "task_id": "AI_APP_LANDSCAPE",
+          "type": "card_stale",
+          "scope": "archive",
+          "level": "info",
+          "text": "最近一次相关活动距今 7 天",
+          "evidence_file": "AI_APP_LANDSCAPE/TASK.md",
+          "age_min": 10080,
+          "stuck_role": null
+        }
+      ],
+      "pipeline_step": "等浩洋实拖/拍板",
+      "dwell_min": 10080,
+      "next_actor": "浩洋",
+      "runs": [],
+      "events": [],
+      "artifacts": [
+        {
+          "kind": "draft",
+          "label": "独立稿",
+          "url": null,
+          "missing": "无"
+        },
+        {
+          "kind": "screenshot",
+          "label": "截图",
+          "url": null,
+          "missing": "无"
+        },
+        {
+          "kind": "gate",
+          "label": "机器门证据",
+          "url": null,
+          "missing": "无"
+        },
+        {
+          "kind": "playable",
+          "label": "可试玩／成片",
+          "url": null,
+          "missing": "无"
+        }
+      ],
+      "waiting_kind": "decision",
+      "machine_slot": null,
+      "goal": null,
+      "constraints": [],
+      "current_stage": null,
+      "closed_at": null
+    },
+    {
+      "id": "AI_BOARD",
+      "project": "AI应用",
+      "status_column": "等浩洋",
+      "stage": null,
+      "version": null,
+      "owner": null,
+      "next_step": null,
+      "status_text": "等浩洋拍板",
+      "updated_at": "2026-11-18T17:00:00+08:00",
+      "stale_days": 8,
+      "lock": null,
+      "latest_status": null,
+      "task_md_path": "tasks/AI_BOARD/TASK.md",
+      "needs_haoyang": true,
+      "pending_decisions": [
+        "确认首页的信息优先级"
+      ],
+      "exit_flags": [],
+      "group": "AI应用",
+      "state4": "等你拍板",
+      "version_current": null,
+      "version_chain": [],
+      "run": {
+        "pid": null,
+        "session": null,
+        "host": null,
+        "hop": null,
+        "heartbeat_at": null,
+        "heartbeat_src": null,
+        "age_min": null,
+        "state_raw": null,
+        "state_norm": null,
+        "capacity_retries": null,
+        "lock_file": null
+      },
+      "exit_latest": {
+        "verdict": null,
+        "reason_class": null,
+        "file": null,
+        "at": null
+      },
+      "taskboard_id": null,
+      "decision": {
+        "since": "2026-11-18T17:00:00+08:00",
+        "since_src": "mtime",
+        "one_line": "确认首页的信息优先级",
+        "card_link": "tasks/AI_BOARD/TASK.md",
+        "session_short": null,
+        "feishu_pushed": false
+      },
+      "tb": {
+        "identifier": null,
+        "status": null,
+        "lease_phase": null,
+        "last_event_at": null
+      },
+      "stuck_role": null,
+      "alerts": [
+        {
+          "task_id": "AI_BOARD",
+          "type": "card_stale",
+          "scope": "archive",
+          "level": "info",
+          "text": "最近一次相关活动距今 8 天",
+          "evidence_file": "AI_BOARD/TASK.md",
+          "age_min": 11520,
+          "stuck_role": null
+        }
+      ],
+      "pipeline_step": "等浩洋实拖/拍板",
+      "dwell_min": 11520,
+      "next_actor": "浩洋",
+      "runs": [],
+      "events": [],
+      "artifacts": [
+        {
+          "kind": "draft",
+          "label": "独立稿",
+          "url": null,
+          "missing": "无"
+        },
+        {
+          "kind": "screenshot",
+          "label": "截图",
+          "url": null,
+          "missing": "无"
+        },
+        {
+          "kind": "gate",
+          "label": "机器门证据",
+          "url": null,
+          "missing": "无"
+        },
+        {
+          "kind": "playable",
+          "label": "可试玩／成片",
+          "url": null,
+          "missing": "无"
+        }
+      ],
+      "waiting_kind": "decision",
+      "machine_slot": null,
+      "goal": null,
+      "constraints": [],
+      "current_stage": null,
+      "closed_at": null
+    },
+    {
+      "id": "ECHO_MERGE",
+      "project": "Echo",
+      "status_column": "已交付",
+      "stage": "已交付",
+      "version": null,
+      "owner": null,
+      "next_step": null,
+      "status_text": "已交付",
+      "updated_at": "2026-11-23T17:00:00+08:00",
+      "stale_days": 3,
+      "lock": null,
+      "latest_status": {
+        "file": "ECHO_MERGE/deploy/STATUS_DEPLOY.md",
+        "mtime": "2026-11-20T17:00:00+08:00",
+        "excerpt": "# 结果\n部署完成，自检通过。官方是否 PASS 等独立核收。\n\n旧 FAIL 旗未改。\n"
+      },
+      "task_md_path": "tasks/ECHO_MERGE/TASK.md",
+      "needs_haoyang": false,
+      "pending_decisions": [],
+      "exit_flags": [
+        "ECHO_MERGE/deploy/EXIT_DEPLOY.json"
+      ],
+      "group": "学习",
+      "state4": "已完成",
+      "version_current": null,
+      "version_chain": [],
+      "run": {
+        "pid": null,
+        "session": null,
+        "host": null,
+        "hop": null,
+        "heartbeat_at": null,
+        "heartbeat_src": null,
+        "age_min": null,
+        "state_raw": null,
+        "state_norm": null,
+        "capacity_retries": null,
+        "lock_file": null
+      },
+      "exit_latest": {
+        "verdict": "PASS",
+        "reason_class": "other",
+        "file": "ECHO_MERGE/deploy/EXIT_DEPLOY.json",
+        "at": "2026-11-20T17:00:00+08:00",
+        "summary": "status=PASS",
+        "json_key": "status"
+      },
+      "taskboard_id": null,
+      "decision": {
+        "since": "2026-11-23T17:00:00+08:00",
+        "since_src": "mtime",
+        "one_line": null,
+        "card_link": "tasks/ECHO_MERGE/TASK.md",
+        "session_short": null,
+        "feishu_pushed": false
+      },
+      "tb": {
+        "identifier": null,
+        "status": null,
+        "lease_phase": null,
+        "last_event_at": null
+      },
+      "stuck_role": null,
+      "alerts": [],
+      "pipeline_step": "等浩洋实拖/拍板",
+      "dwell_min": 8640,
+      "next_actor": "浩洋",
+      "runs": [],
+      "events": [
+        {
+          "kind": "status",
+          "at": "2026-11-20T17:00:00+08:00",
+          "label": "STATUS",
+          "detail": "部署完成，自检通过。官方是否 PASS 等独立核收。",
+          "file": "ECHO_MERGE/deploy/STATUS_DEPLOY.md",
+          "verdict": "DONE"
+        },
+        {
+          "kind": "exit",
+          "at": "2026-11-20T17:00:00+08:00",
+          "label": "官方 EXIT",
+          "detail": "status=PASS",
+          "file": "ECHO_MERGE/deploy/EXIT_DEPLOY.json",
+          "verdict": "PASS"
+        }
+      ],
+      "artifacts": [
+        {
+          "kind": "draft",
+          "label": "独立稿",
+          "url": null,
+          "missing": "无"
+        },
+        {
+          "kind": "screenshot",
+          "label": "截图",
+          "url": null,
+          "missing": "无"
+        },
+        {
+          "kind": "gate",
+          "label": "机器门证据",
+          "url": null,
+          "missing": "无"
+        },
+        {
+          "kind": "playable",
+          "label": "可试玩／成片",
+          "url": null,
+          "missing": "无"
+        }
+      ],
+      "waiting_kind": null,
+      "machine_slot": null,
+      "goal": null,
+      "constraints": [],
+      "current_stage": "DEPLOY",
+      "closed_at": "2026-11-23T17:00:00+08:00"
+    },
+    {
+      "id": "INC_B_VID01",
+      "project": "孵化",
+      "status_column": "暂停",
+      "stage": "暂停",
+      "version": null,
+      "owner": null,
+      "next_step": null,
+      "status_text": "已暂停，须浩洋开口再恢复",
+      "updated_at": "2026-11-17T17:00:00+08:00",
+      "stale_days": 9,
+      "lock": null,
+      "latest_status": null,
+      "task_md_path": "tasks/INC_B_VID01/TASK.md",
+      "needs_haoyang": false,
+      "pending_decisions": [],
+      "exit_flags": [],
+      "group": "孵化",
+      "state4": "暂停",
+      "version_current": null,
+      "version_chain": [],
+      "run": {
+        "pid": null,
+        "session": null,
+        "host": null,
+        "hop": null,
+        "heartbeat_at": null,
+        "heartbeat_src": null,
+        "age_min": null,
+        "state_raw": null,
+        "state_norm": null,
+        "capacity_retries": null,
+        "lock_file": null
+      },
+      "exit_latest": {
+        "verdict": null,
+        "reason_class": null,
+        "file": null,
+        "at": null
+      },
+      "taskboard_id": null,
+      "decision": {
+        "since": "2026-11-17T17:00:00+08:00",
+        "since_src": "mtime",
+        "one_line": null,
+        "card_link": "tasks/INC_B_VID01/TASK.md",
+        "session_short": null,
+        "feishu_pushed": false
+      },
+      "tb": {
+        "identifier": null,
+        "status": null,
+        "lease_phase": null,
+        "last_event_at": null
+      },
+      "stuck_role": null,
+      "alerts": [
+        {
+          "task_id": "INC_B_VID01",
+          "type": "card_stale",
+          "scope": "archive",
+          "level": "info",
+          "text": "最近一次相关活动距今 9 天",
+          "evidence_file": "INC_B_VID01/TASK.md",
+          "age_min": 12960,
+          "stuck_role": null
+        }
+      ],
+      "pipeline_step": "未知",
+      "dwell_min": 12960,
+      "next_actor": "未知",
+      "runs": [],
+      "events": [],
+      "artifacts": [
+        {
+          "kind": "draft",
+          "label": "独立稿",
+          "url": null,
+          "missing": "无"
+        },
+        {
+          "kind": "screenshot",
+          "label": "截图",
+          "url": null,
+          "missing": "无"
+        },
+        {
+          "kind": "gate",
+          "label": "机器门证据",
+          "url": null,
+          "missing": "无"
+        },
+        {
+          "kind": "playable",
+          "label": "可试玩／成片",
+          "url": null,
+          "missing": "无"
+        }
+      ],
+      "waiting_kind": null,
+      "machine_slot": null,
+      "goal": null,
+      "constraints": [],
+      "current_stage": null,
+      "closed_at": null
+    },
+    {
+      "id": "K1_CLIP_WINRATE",
+      "project": "K1",
+      "status_column": "等浩洋",
+      "stage": null,
+      "version": null,
+      "owner": null,
+      "next_step": null,
+      "status_text": "等浩洋定下一步",
+      "updated_at": "2026-11-16T17:00:00+08:00",
+      "stale_days": 10,
+      "lock": null,
+      "latest_status": null,
+      "task_md_path": "tasks/K1_CLIP_WINRATE/TASK.md",
+      "needs_haoyang": true,
+      "pending_decisions": [
+        "决定是否进入下一轮采样"
+      ],
+      "exit_flags": [],
+      "group": "K1",
+      "state4": "等你拍板",
+      "version_current": null,
+      "version_chain": [],
+      "run": {
+        "pid": null,
+        "session": null,
+        "host": null,
+        "hop": null,
+        "heartbeat_at": null,
+        "heartbeat_src": null,
+        "age_min": null,
+        "state_raw": null,
+        "state_norm": null,
+        "capacity_retries": null,
+        "lock_file": null
+      },
+      "exit_latest": {
+        "verdict": null,
+        "reason_class": null,
+        "file": null,
+        "at": null
+      },
+      "taskboard_id": null,
+      "decision": {
+        "since": "2026-11-16T17:00:00+08:00",
+        "since_src": "mtime",
+        "one_line": "决定是否进入下一轮采样",
+        "card_link": "tasks/K1_CLIP_WINRATE/TASK.md",
+        "session_short": null,
+        "feishu_pushed": false
+      },
+      "tb": {
+        "identifier": null,
+        "status": null,
+        "lease_phase": null,
+        "last_event_at": null
+      },
+      "stuck_role": null,
+      "alerts": [
+        {
+          "task_id": "K1_CLIP_WINRATE",
+          "type": "card_stale",
+          "scope": "archive",
+          "level": "info",
+          "text": "最近一次相关活动距今 10 天",
+          "evidence_file": "K1_CLIP_WINRATE/TASK.md",
+          "age_min": 14400,
+          "stuck_role": null
+        }
+      ],
+      "pipeline_step": "等浩洋实拖/拍板",
+      "dwell_min": 14400,
+      "next_actor": "浩洋",
+      "runs": [],
+      "events": [],
+      "artifacts": [
+        {
+          "kind": "draft",
+          "label": "独立稿",
+          "url": null,
+          "missing": "无"
+        },
+        {
+          "kind": "screenshot",
+          "label": "截图",
+          "url": null,
+          "missing": "无"
+        },
+        {
+          "kind": "gate",
+          "label": "机器门证据",
+          "url": null,
+          "missing": "无"
+        },
+        {
+          "kind": "playable",
+          "label": "可试玩／成片",
+          "url": null,
+          "missing": "无"
+        }
+      ],
+      "waiting_kind": "decision",
+      "machine_slot": null,
+      "goal": null,
+      "constraints": [],
+      "current_stage": null,
+      "closed_at": null
+    },
+    {
+      "id": "K2_001A01",
+      "project": "K2",
+      "status_column": "暂停",
+      "stage": "暂停",
+      "version": null,
+      "owner": null,
+      "next_step": null,
+      "status_text": "S2 暂停",
+      "updated_at": "2026-11-15T17:00:00+08:00",
+      "stale_days": 11,
+      "lock": null,
+      "latest_status": null,
+      "task_md_path": "tasks/K2_001A01/TASK.md",
+      "needs_haoyang": false,
+      "pending_decisions": [],
+      "exit_flags": [],
+      "group": "K2",
+      "state4": "暂停",
+      "version_current": null,
+      "version_chain": [],
+      "run": {
+        "pid": null,
+        "session": null,
+        "host": null,
+        "hop": null,
+        "heartbeat_at": null,
+        "heartbeat_src": null,
+        "age_min": null,
+        "state_raw": null,
+        "state_norm": null,
+        "capacity_retries": null,
+        "lock_file": null
+      },
+      "exit_latest": {
+        "verdict": null,
+        "reason_class": null,
+        "file": null,
+        "at": null
+      },
+      "taskboard_id": null,
+      "decision": {
+        "since": "2026-11-15T17:00:00+08:00",
+        "since_src": "mtime",
+        "one_line": null,
+        "card_link": "tasks/K2_001A01/TASK.md",
+        "session_short": null,
+        "feishu_pushed": false
+      },
+      "tb": {
+        "identifier": null,
+        "status": null,
+        "lease_phase": null,
+        "last_event_at": null
+      },
+      "stuck_role": null,
+      "alerts": [
+        {
+          "task_id": "K2_001A01",
+          "type": "card_stale",
+          "scope": "archive",
+          "level": "info",
+          "text": "最近一次相关活动距今 11 天",
+          "evidence_file": "K2_001A01/TASK.md",
+          "age_min": 15840,
+          "stuck_role": null
+        }
+      ],
+      "pipeline_step": "未知",
+      "dwell_min": 15840,
+      "next_actor": "未知",
+      "runs": [],
+      "events": [],
+      "artifacts": [
+        {
+          "kind": "draft",
+          "label": "独立稿",
+          "url": null,
+          "missing": "无"
+        },
+        {
+          "kind": "screenshot",
+          "label": "截图",
+          "url": null,
+          "missing": "无"
+        },
+        {
+          "kind": "gate",
+          "label": "机器门证据",
+          "url": null,
+          "missing": "无"
+        },
+        {
+          "kind": "playable",
+          "label": "可试玩／成片",
+          "url": null,
+          "missing": "无"
+        }
+      ],
+      "waiting_kind": null,
+      "machine_slot": null,
+      "goal": null,
+      "constraints": [],
+      "current_stage": null,
+      "closed_at": null
+    },
+    {
+      "id": "K2_002P01",
+      "project": "K2",
+      "status_column": "暂停",
+      "stage": "暂停",
+      "version": null,
+      "owner": null,
+      "next_step": null,
+      "status_text": "已暂停",
+      "updated_at": "2026-11-14T17:00:00+08:00",
+      "stale_days": 12,
+      "lock": {
+        "state": "AWAITING_HAOYANG_PLAYTEST",
+        "session": null,
+        "pid": null,
+        "heartbeat_at": "2026-11-06T17:00:00+08:00",
+        "heartbeat_age_min": 28800,
+        "residual": false
+      },
+      "latest_status": {
+        "file": "K2_002P01/STATUS_v3_7.md",
+        "mtime": "2026-11-02T17:00:00+08:00",
+        "excerpt": "# v3.7\n改包、构建、自测与截图已完成。\n"
+      },
+      "task_md_path": "tasks/K2_002P01/TASK.md",
+      "needs_haoyang": false,
+      "pending_decisions": [],
+      "exit_flags": [
+        "K2_002P01/runner/EXIT_k2002_v37_build.FAIL_20261102_034930.flag"
+      ],
+      "group": "K2",
+      "state4": "暂停",
+      "version_current": null,
+      "version_chain": [],
+      "run": {
+        "lock_file": "RUNNING.lock",
+        "file": "K2_002P01/RUNNING.lock",
+        "fields": {
+          "state": "AWAITING_HAOYANG_PLAYTEST",
+          "heartbeat": "2026-11-06T17:00:00+08:00"
+        },
+        "stage": null,
+        "deadline": null,
+        "machine_slot": null,
+        "state_raw": "AWAITING_HAOYANG_PLAYTEST",
+        "state_norm": "waiting_ask",
+        "phase": null,
+        "pid": null,
+        "session": null,
+        "host": null,
+        "hop": 0,
+        "heartbeat_at": "2026-11-06T17:00:00+08:00",
+        "heartbeat_src": "field",
+        "age_min": 28800,
+        "started_at": null,
+        "capacity_retries": null,
+        "capacity_marker": false,
+        "capacity_first_at": null,
+        "capacity_first_src": null,
+        "capacity_since_min": null,
+        "is_primary": true,
+        "occupies": false
+      },
+      "exit_latest": {
+        "verdict": null,
+        "reason_class": null,
+        "file": null,
+        "at": null
+      },
+      "taskboard_id": null,
+      "decision": {
+        "since": "2026-11-14T17:00:00+08:00",
+        "since_src": "mtime",
+        "one_line": null,
+        "card_link": "tasks/K2_002P01/TASK.md",
+        "session_short": null,
+        "feishu_pushed": false
+      },
+      "tb": {
+        "identifier": null,
+        "status": null,
+        "lease_phase": null,
+        "last_event_at": null
+      },
+      "stuck_role": null,
+      "alerts": [
+        {
+          "task_id": "K2_002P01",
+          "type": "card_stale",
+          "scope": "archive",
+          "level": "info",
+          "text": "最近一次相关活动距今 12 天",
+          "evidence_file": "K2_002P01/TASK.md",
+          "age_min": 17280,
+          "stuck_role": null
+        }
+      ],
+      "pipeline_step": "等浩洋实拖/拍板",
+      "dwell_min": 34560,
+      "next_actor": "浩洋",
+      "runs": [
+        {
+          "lock_file": "RUNNING.lock",
+          "file": "K2_002P01/RUNNING.lock",
+          "fields": {
+            "state": "AWAITING_HAOYANG_PLAYTEST",
+            "heartbeat": "2026-11-06T17:00:00+08:00"
+          },
+          "stage": null,
+          "deadline": null,
+          "machine_slot": null,
+          "state_raw": "AWAITING_HAOYANG_PLAYTEST",
+          "state_norm": "waiting_ask",
+          "phase": null,
+          "pid": null,
+          "session": null,
+          "host": null,
+          "hop": 0,
+          "heartbeat_at": "2026-11-06T17:00:00+08:00",
+          "heartbeat_src": "field",
+          "age_min": 28800,
+          "started_at": null,
+          "capacity_retries": null,
+          "capacity_marker": false,
+          "capacity_first_at": null,
+          "capacity_first_src": null,
+          "capacity_since_min": null,
+          "is_primary": true,
+          "occupies": false
+        }
+      ],
+      "events": [
+        {
+          "kind": "status",
+          "at": "2026-11-02T17:00:00+08:00",
+          "label": "STATUS",
+          "detail": "改包、构建、自测与截图已完成。",
+          "file": "K2_002P01/STATUS_v3_7.md",
+          "verdict": "DONE"
+        }
+      ],
+      "artifacts": [
+        {
+          "kind": "draft",
+          "label": "独立稿",
+          "url": null,
+          "missing": "无"
+        },
+        {
+          "kind": "screenshot",
+          "label": "截图",
+          "url": null,
+          "missing": "无"
+        },
+        {
+          "kind": "gate",
+          "label": "机器门证据",
+          "url": null,
+          "missing": "无"
+        },
+        {
+          "kind": "playable",
+          "label": "可试玩／成片",
+          "url": null,
+          "missing": "无"
+        }
+      ],
+      "waiting_kind": null,
+      "machine_slot": null,
+      "goal": null,
+      "constraints": [],
+      "current_stage": "v3_7",
+      "closed_at": null
+    },
+    {
+      "id": "K2_003P01",
+      "project": "K2",
+      "status_column": "暂停",
+      "stage": "暂停",
+      "version": null,
+      "owner": null,
+      "next_step": null,
+      "status_text": "K2B 已暂停，停止催实拖",
+      "updated_at": "2026-11-13T17:00:00+08:00",
+      "stale_days": 13,
+      "lock": null,
+      "latest_status": null,
+      "task_md_path": "tasks/K2_003P01/TASK.md",
+      "needs_haoyang": false,
+      "pending_decisions": [],
+      "exit_flags": [],
+      "group": "K2",
+      "state4": "暂停",
+      "version_current": null,
+      "version_chain": [],
+      "run": {
+        "pid": null,
+        "session": null,
+        "host": null,
+        "hop": null,
+        "heartbeat_at": null,
+        "heartbeat_src": null,
+        "age_min": null,
+        "state_raw": null,
+        "state_norm": null,
+        "capacity_retries": null,
+        "lock_file": null
+      },
+      "exit_latest": {
+        "verdict": null,
+        "reason_class": null,
+        "file": null,
+        "at": null
+      },
+      "taskboard_id": null,
+      "decision": {
+        "since": "2026-11-13T17:00:00+08:00",
+        "since_src": "mtime",
+        "one_line": null,
+        "card_link": "tasks/K2_003P01/TASK.md",
+        "session_short": null,
+        "feishu_pushed": false
+      },
+      "tb": {
+        "identifier": null,
+        "status": null,
+        "lease_phase": null,
+        "last_event_at": null
+      },
+      "stuck_role": null,
+      "alerts": [
+        {
+          "task_id": "K2_003P01",
+          "type": "card_stale",
+          "scope": "archive",
+          "level": "info",
+          "text": "最近一次相关活动距今 13 天",
+          "evidence_file": "K2_003P01/TASK.md",
+          "age_min": 18720,
+          "stuck_role": null
+        }
+      ],
+      "pipeline_step": "等浩洋实拖/拍板",
+      "dwell_min": 18720,
+      "next_actor": "浩洋",
+      "runs": [],
+      "events": [],
+      "artifacts": [
+        {
+          "kind": "draft",
+          "label": "独立稿",
+          "url": null,
+          "missing": "无"
+        },
+        {
+          "kind": "screenshot",
+          "label": "截图",
+          "url": null,
+          "missing": "无"
+        },
+        {
+          "kind": "gate",
+          "label": "机器门证据",
+          "url": null,
+          "missing": "无"
+        },
+        {
+          "kind": "playable",
+          "label": "可试玩／成片",
+          "url": null,
+          "missing": "无"
+        }
+      ],
+      "waiting_kind": null,
+      "machine_slot": null,
+      "goal": null,
+      "constraints": [],
+      "current_stage": null,
+      "closed_at": null
+    },
+    {
+      "id": "K2_004P01",
+      "project": "K2",
+      "status_column": "暂停",
+      "stage": "暂停",
+      "version": null,
+      "owner": null,
+      "next_step": null,
+      "status_text": "已暂停，浩洋叫停",
+      "updated_at": "2026-11-19T17:00:00+08:00",
+      "stale_days": 7,
+      "lock": null,
+      "latest_status": null,
+      "task_md_path": "tasks/K2_004P01/TASK.md",
+      "needs_haoyang": false,
+      "pending_decisions": [],
+      "exit_flags": [],
+      "group": "K2",
+      "state4": "暂停",
+      "version_current": null,
+      "version_chain": [],
+      "run": {
+        "pid": null,
+        "session": null,
+        "host": null,
+        "hop": null,
+        "heartbeat_at": null,
+        "heartbeat_src": null,
+        "age_min": null,
+        "state_raw": null,
+        "state_norm": null,
+        "capacity_retries": null,
+        "lock_file": null
+      },
+      "exit_latest": {
+        "verdict": null,
+        "reason_class": null,
+        "file": null,
+        "at": null
+      },
+      "taskboard_id": null,
+      "decision": {
+        "since": "2026-11-19T17:00:00+08:00",
+        "since_src": "mtime",
+        "one_line": null,
+        "card_link": "tasks/K2_004P01/TASK.md",
+        "session_short": null,
+        "feishu_pushed": false
+      },
+      "tb": {
+        "identifier": null,
+        "status": null,
+        "lease_phase": null,
+        "last_event_at": null
+      },
+      "stuck_role": null,
+      "alerts": [
+        {
+          "task_id": "K2_004P01",
+          "type": "card_stale",
+          "scope": "archive",
+          "level": "info",
+          "text": "最近一次相关活动距今 7 天",
+          "evidence_file": "K2_004P01/TASK.md",
+          "age_min": 10080,
+          "stuck_role": null
+        }
+      ],
+      "pipeline_step": "未知",
+      "dwell_min": 10080,
+      "next_actor": "未知",
+      "runs": [],
+      "events": [],
+      "artifacts": [
+        {
+          "kind": "draft",
+          "label": "独立稿",
+          "url": null,
+          "missing": "无"
+        },
+        {
+          "kind": "screenshot",
+          "label": "截图",
+          "url": null,
+          "missing": "无"
+        },
+        {
+          "kind": "gate",
+          "label": "机器门证据",
+          "url": null,
+          "missing": "无"
+        },
+        {
+          "kind": "playable",
+          "label": "可试玩／成片",
+          "url": null,
+          "missing": "无"
+        }
+      ],
+      "waiting_kind": null,
+      "machine_slot": null,
+      "goal": null,
+      "constraints": [],
+      "current_stage": null,
+      "closed_at": null
+    },
+    {
+      "id": "K2_005A01",
+      "project": "K2",
+      "status_column": "暂停",
+      "stage": "暂停",
+      "version": null,
+      "owner": null,
+      "next_step": null,
+      "status_text": "已暂停",
+      "updated_at": "2026-11-18T17:00:00+08:00",
+      "stale_days": 8,
+      "lock": null,
+      "latest_status": null,
+      "task_md_path": "tasks/K2_005A01/TASK.md",
+      "needs_haoyang": false,
+      "pending_decisions": [],
+      "exit_flags": [],
+      "group": "K2",
+      "state4": "暂停",
+      "version_current": null,
+      "version_chain": [],
+      "run": {
+        "pid": null,
+        "session": null,
+        "host": null,
+        "hop": null,
+        "heartbeat_at": null,
+        "heartbeat_src": null,
+        "age_min": null,
+        "state_raw": null,
+        "state_norm": null,
+        "capacity_retries": null,
+        "lock_file": null
+      },
+      "exit_latest": {
+        "verdict": null,
+        "reason_class": null,
+        "file": null,
+        "at": null
+      },
+      "taskboard_id": null,
+      "decision": {
+        "since": "2026-11-18T17:00:00+08:00",
+        "since_src": "mtime",
+        "one_line": null,
+        "card_link": "tasks/K2_005A01/TASK.md",
+        "session_short": null,
+        "feishu_pushed": false
+      },
+      "tb": {
+        "identifier": null,
+        "status": null,
+        "lease_phase": null,
+        "last_event_at": null
+      },
+      "stuck_role": null,
+      "alerts": [
+        {
+          "task_id": "K2_005A01",
+          "type": "card_stale",
+          "scope": "archive",
+          "level": "info",
+          "text": "最近一次相关活动距今 8 天",
+          "evidence_file": "K2_005A01/TASK.md",
+          "age_min": 11520,
+          "stuck_role": null
+        }
+      ],
+      "pipeline_step": "未知",
+      "dwell_min": 11520,
+      "next_actor": "未知",
+      "runs": [],
+      "events": [],
+      "artifacts": [
+        {
+          "kind": "draft",
+          "label": "独立稿",
+          "url": null,
+          "missing": "无"
+        },
+        {
+          "kind": "screenshot",
+          "label": "截图",
+          "url": null,
+          "missing": "无"
+        },
+        {
+          "kind": "gate",
+          "label": "机器门证据",
+          "url": null,
+          "missing": "无"
+        },
+        {
+          "kind": "playable",
+          "label": "可试玩／成片",
+          "url": null,
+          "missing": "无"
+        }
+      ],
+      "waiting_kind": null,
+      "machine_slot": null,
+      "goal": null,
+      "constraints": [],
+      "current_stage": null,
+      "closed_at": null
+    },
+    {
+      "id": "K2_007A01",
+      "project": "K2",
+      "status_column": "等浩洋",
+      "stage": null,
+      "version": null,
+      "owner": null,
+      "next_step": null,
+      "status_text": "RG5 已核收通过，等浩洋决定下一步",
+      "updated_at": "2026-11-25T02:00:00+08:00",
+      "stale_days": 1,
+      "lock": {
+        "state": "running",
+        "session": "rg5-run",
+        "pid": null,
+        "heartbeat_at": "2026-11-23T21:02:00+08:00",
+        "heartbeat_age_min": 4078,
+        "residual": true
+      },
+      "latest_status": {
+        "file": "K2_007A01/greybox_rg5/STATUS.md",
+        "mtime": "2026-11-24T18:26:00+08:00",
+        "excerpt": "# RG5\nRG5 制作与 G5 自检通过，failures=0。\nsession=rg5-run\nstage=RG5\n\nS10 失败面板遮挡中央区域。\n"
+      },
+      "task_md_path": "tasks/K2_007A01/TASK.md",
+      "needs_haoyang": true,
+      "pending_decisions": [
+        "环境释放后是否进入 RG6"
+      ],
+      "exit_flags": [
+        "K2_007A01/greybox_rg5/EXIT_RG5.json"
+      ],
+      "group": "未分组",
+      "state4": "等你拍板",
+      "version_current": null,
+      "version_chain": [],
+      "run": {
+        "lock_file": "RUNNING.lock",
+        "file": "K2_007A01/RUNNING.lock",
+        "fields": {
+          "state": "running",
+          "heartbeat": "2026-11-23T21:02:00+08:00",
+          "started_at": "2026-11-23T19:10:00+08:00",
+          "host": "WIN-GBFB1H6D049",
+          "exec_machine": "BJQJPC-0853",
+          "session": "rg5-run",
+          "stage": "RG5"
+        },
+        "stage": "RG5",
+        "deadline": null,
+        "machine_slot": "company-pc",
+        "state_raw": "running",
+        "state_norm": "running",
+        "phase": null,
+        "pid": null,
+        "session": "rg5-run",
+        "host": "WIN-GBFB1H6D049",
+        "hop": 0,
+        "heartbeat_at": "2026-11-23T21:02:00+08:00",
+        "heartbeat_src": "field",
+        "age_min": 4078,
+        "started_at": "2026-11-23T19:10:00+08:00",
+        "capacity_retries": null,
+        "capacity_marker": false,
+        "capacity_first_at": null,
+        "capacity_first_src": null,
+        "capacity_since_min": null,
+        "is_primary": true,
+        "occupies": false
+      },
+      "exit_latest": {
+        "verdict": "PASS",
+        "reason_class": "other",
+        "file": "K2_007A01/greybox_rg5/EXIT_RG5.json",
+        "at": "2026-11-23T21:20:00+08:00",
+        "summary": "result=PASS",
+        "json_key": "result"
+      },
+      "taskboard_id": null,
+      "decision": {
+        "since": "2026-11-25T02:00:00+08:00",
+        "since_src": "mtime",
+        "one_line": "环境释放后是否进入 RG6",
+        "card_link": "tasks/K2_007A01/TASK.md",
+        "session_short": "rg5-run",
+        "feishu_pushed": false
+      },
+      "tb": {
+        "identifier": null,
+        "status": null,
+        "lease_phase": null,
+        "last_event_at": null
+      },
+      "stuck_role": null,
+      "alerts": [
+        {
+          "task_id": "K2_007A01",
+          "type": "heartbeat_timeout",
+          "scope": "hygiene",
+          "level": "yellow",
+          "text": "锁未清理，已有收口或停止记录",
+          "evidence_file": "K2_007A01/RUNNING.lock",
+          "age_min": 4078,
+          "stuck_role": "RG5"
+        }
+      ],
+      "pipeline_step": "等浩洋实拖/拍板",
+      "dwell_min": 2794,
+      "next_actor": "浩洋",
+      "runs": [
+        {
+          "lock_file": "RUNNING.lock",
+          "file": "K2_007A01/RUNNING.lock",
+          "fields": {
+            "state": "running",
+            "heartbeat": "2026-11-23T21:02:00+08:00",
+            "started_at": "2026-11-23T19:10:00+08:00",
+            "host": "WIN-GBFB1H6D049",
+            "exec_machine": "BJQJPC-0853",
+            "session": "rg5-run",
+            "stage": "RG5"
+          },
+          "stage": "RG5",
+          "deadline": null,
+          "machine_slot": "company-pc",
+          "state_raw": "running",
+          "state_norm": "running",
+          "phase": null,
+          "pid": null,
+          "session": "rg5-run",
+          "host": "WIN-GBFB1H6D049",
+          "hop": 0,
+          "heartbeat_at": "2026-11-23T21:02:00+08:00",
+          "heartbeat_src": "field",
+          "age_min": 4078,
+          "started_at": "2026-11-23T19:10:00+08:00",
+          "capacity_retries": null,
+          "capacity_marker": false,
+          "capacity_first_at": null,
+          "capacity_first_src": null,
+          "capacity_since_min": null,
+          "is_primary": true,
+          "occupies": false
+        }
+      ],
+      "events": [
+        {
+          "kind": "start",
+          "at": "2026-11-23T19:10:00+08:00",
+          "label": "锁记录开工",
+          "detail": "RG5",
+          "file": "K2_007A01/RUNNING.lock",
+          "verdict": null
+        },
+        {
+          "kind": "exit",
+          "at": "2026-11-23T21:20:00+08:00",
+          "label": "官方 EXIT",
+          "detail": "result=PASS",
+          "file": "K2_007A01/greybox_rg5/EXIT_RG5.json",
+          "verdict": "PASS"
+        },
+        {
+          "kind": "gate",
+          "at": "2026-11-23T21:21:00+08:00",
+          "label": "机器门校验",
+          "detail": "verdict=PASS",
+          "file": "K2_007A01/greybox_rg5/EXIT_RG5.validation.json",
+          "verdict": "PASS"
+        },
+        {
+          "kind": "status",
+          "at": "2026-11-24T18:26:00+08:00",
+          "label": "STATUS",
+          "detail": "RG5 制作与 G5 自检通过，failures=0。",
+          "file": "K2_007A01/greybox_rg5/STATUS.md",
+          "verdict": "PASS"
+        }
+      ],
+      "artifacts": [
+        {
+          "kind": "gate",
+          "label": "机器门校验",
+          "url": "artifacts/K2_007A01/gate-1.json",
+          "missing": null,
+          "verdict": "PASS",
+          "at": "2026-11-23T21:21:00+08:00"
+        },
+        {
+          "kind": "draft",
+          "label": "独立稿",
+          "url": null,
+          "missing": "无"
+        },
+        {
+          "kind": "screenshot",
+          "label": "截图",
+          "url": null,
+          "missing": "无"
+        },
+        {
+          "kind": "playable",
+          "label": "可试玩／成片",
+          "url": null,
+          "missing": "无"
+        }
+      ],
+      "waiting_kind": "decision",
+      "machine_slot": null,
+      "goal": null,
+      "constraints": [],
+      "current_stage": "RG5",
+      "closed_at": null
+    },
+    {
+      "id": "K2_SCN01",
+      "project": "K2",
+      "status_column": "其他进行中",
+      "stage": null,
+      "version": null,
+      "owner": null,
+      "next_step": null,
+      "status_text": "已批，排队等待环境",
+      "updated_at": "2026-11-17T17:00:00+08:00",
+      "stale_days": 9,
+      "lock": null,
+      "latest_status": null,
+      "task_md_path": "tasks/K2_SCN01/TASK.md",
+      "needs_haoyang": false,
+      "pending_decisions": [],
+      "exit_flags": [],
+      "group": "K2",
+      "state4": "其他进行中",
+      "version_current": null,
+      "version_chain": [],
+      "run": {
+        "pid": null,
+        "session": null,
+        "host": null,
+        "hop": null,
+        "heartbeat_at": null,
+        "heartbeat_src": null,
+        "age_min": null,
+        "state_raw": null,
+        "state_norm": null,
+        "capacity_retries": null,
+        "lock_file": null
+      },
+      "exit_latest": {
+        "verdict": null,
+        "reason_class": null,
+        "file": null,
+        "at": null
+      },
+      "taskboard_id": null,
+      "decision": {
+        "since": "2026-11-17T17:00:00+08:00",
+        "since_src": "mtime",
+        "one_line": null,
+        "card_link": "tasks/K2_SCN01/TASK.md",
+        "session_short": null,
+        "feishu_pushed": false
+      },
+      "tb": {
+        "identifier": null,
+        "status": null,
+        "lease_phase": null,
+        "last_event_at": null
+      },
+      "stuck_role": null,
+      "alerts": [
+        {
+          "task_id": "K2_SCN01",
+          "type": "card_stale",
+          "scope": "archive",
+          "level": "info",
+          "text": "最近一次相关活动距今 9 天",
+          "evidence_file": "K2_SCN01/TASK.md",
+          "age_min": 12960,
+          "stuck_role": null
+        }
+      ],
+      "pipeline_step": "未知",
+      "dwell_min": 12960,
+      "next_actor": "未知",
+      "runs": [],
+      "events": [],
+      "artifacts": [
+        {
+          "kind": "draft",
+          "label": "独立稿",
+          "url": null,
+          "missing": "无"
+        },
+        {
+          "kind": "screenshot",
+          "label": "截图",
+          "url": null,
+          "missing": "无"
+        },
+        {
+          "kind": "gate",
+          "label": "机器门证据",
+          "url": null,
+          "missing": "无"
+        },
+        {
+          "kind": "playable",
+          "label": "可试玩／成片",
+          "url": null,
+          "missing": "无"
+        }
+      ],
+      "waiting_kind": null,
+      "machine_slot": null,
+      "goal": null,
+      "constraints": [],
+      "current_stage": null,
+      "closed_at": null
+    },
+    {
+      "id": "KOA_18149U01",
+      "project": null,
+      "status_column": "其他进行中",
+      "stage": null,
+      "version": null,
+      "owner": null,
+      "next_step": null,
+      "status_text": "已排在前两项之后，尚未派发",
+      "updated_at": "2026-11-16T17:00:00+08:00",
+      "stale_days": 10,
+      "lock": null,
+      "latest_status": null,
+      "task_md_path": "tasks/KOA_18149U01/TASK.md",
+      "needs_haoyang": false,
+      "pending_decisions": [],
+      "exit_flags": [],
+      "group": "K2",
+      "state4": "其他进行中",
+      "version_current": null,
+      "version_chain": [],
+      "run": {
+        "pid": null,
+        "session": null,
+        "host": null,
+        "hop": null,
+        "heartbeat_at": null,
+        "heartbeat_src": null,
+        "age_min": null,
+        "state_raw": null,
+        "state_norm": null,
+        "capacity_retries": null,
+        "lock_file": null
+      },
+      "exit_latest": {
+        "verdict": null,
+        "reason_class": null,
+        "file": null,
+        "at": null
+      },
+      "taskboard_id": null,
+      "decision": {
+        "since": "2026-11-16T17:00:00+08:00",
+        "since_src": "mtime",
+        "one_line": null,
+        "card_link": "tasks/KOA_18149U01/TASK.md",
+        "session_short": null,
+        "feishu_pushed": false
+      },
+      "tb": {
+        "identifier": null,
+        "status": null,
+        "lease_phase": null,
+        "last_event_at": null
+      },
+      "stuck_role": null,
+      "alerts": [
+        {
+          "task_id": "KOA_18149U01",
+          "type": "card_stale",
+          "scope": "archive",
+          "level": "info",
+          "text": "最近一次相关活动距今 10 天",
+          "evidence_file": "KOA_18149U01/TASK.md",
+          "age_min": 14400,
+          "stuck_role": null
+        }
+      ],
+      "pipeline_step": "未知",
+      "dwell_min": 14400,
+      "next_actor": "未知",
+      "runs": [],
+      "events": [],
+      "artifacts": [
+        {
+          "kind": "draft",
+          "label": "独立稿",
+          "url": null,
+          "missing": "无"
+        },
+        {
+          "kind": "screenshot",
+          "label": "截图",
+          "url": null,
+          "missing": "无"
+        },
+        {
+          "kind": "gate",
+          "label": "机器门证据",
+          "url": null,
+          "missing": "无"
+        },
+        {
+          "kind": "playable",
+          "label": "可试玩／成片",
+          "url": null,
+          "missing": "无"
+        }
+      ],
+      "waiting_kind": null,
+      "machine_slot": null,
+      "goal": null,
+      "constraints": [],
+      "current_stage": null,
+      "closed_at": null
+    },
+    {
+      "id": "NETPUB_GATE_COURSE",
+      "project": null,
+      "status_column": "等浩洋",
+      "stage": null,
+      "version": null,
+      "owner": null,
+      "next_step": null,
+      "status_text": "全稿已交，待浩洋审阅",
+      "updated_at": "2026-11-26T09:11:00+08:00",
+      "stale_days": 0,
+      "lock": null,
+      "latest_status": {
+        "file": "NETPUB_GATE_COURSE/preview/STATUS_full.md",
+        "mtime": "2026-11-26T09:10:00+08:00",
+        "excerpt": "# 全稿\n结果：PASS\n"
+      },
+      "task_md_path": "tasks/NETPUB_GATE_COURSE/TASK.md",
+      "needs_haoyang": true,
+      "pending_decisions": [
+        "审阅全稿后确定发布范围"
+      ],
+      "exit_flags": [
+        "NETPUB_GATE_COURSE/preview/EXIT_full.json"
+      ],
+      "group": "未分组",
+      "state4": "等你拍板",
+      "version_current": null,
+      "version_chain": [],
+      "run": {
+        "pid": null,
+        "session": null,
+        "host": null,
+        "hop": null,
+        "heartbeat_at": null,
+        "heartbeat_src": null,
+        "age_min": null,
+        "state_raw": null,
+        "state_norm": null,
+        "capacity_retries": null,
+        "lock_file": null
+      },
+      "exit_latest": {
+        "verdict": "PASS",
+        "reason_class": "other",
+        "file": "NETPUB_GATE_COURSE/preview/EXIT_full.json",
+        "at": "2026-11-26T09:11:00+08:00",
+        "summary": "result=PASS",
+        "json_key": "result"
+      },
+      "taskboard_id": null,
+      "decision": {
+        "since": "2026-11-26T09:11:00+08:00",
+        "since_src": "mtime",
+        "one_line": "审阅全稿后确定发布范围",
+        "card_link": "tasks/NETPUB_GATE_COURSE/TASK.md",
+        "session_short": null,
+        "feishu_pushed": false
+      },
+      "tb": {
+        "identifier": null,
+        "status": null,
+        "lease_phase": null,
+        "last_event_at": null
+      },
+      "stuck_role": null,
+      "alerts": [],
+      "pipeline_step": "等浩洋实拖/拍板",
+      "dwell_min": 469,
+      "next_actor": "浩洋",
+      "runs": [],
+      "events": [
+        {
+          "kind": "status",
+          "at": "2026-11-26T09:10:00+08:00",
+          "label": "STATUS",
+          "detail": "PASS",
+          "file": "NETPUB_GATE_COURSE/preview/STATUS_full.md",
+          "verdict": "PASS"
+        },
+        {
+          "kind": "exit",
+          "at": "2026-11-26T09:11:00+08:00",
+          "label": "官方 EXIT",
+          "detail": "result=PASS",
+          "file": "NETPUB_GATE_COURSE/preview/EXIT_full.json",
+          "verdict": "PASS"
+        }
+      ],
+      "artifacts": [
+        {
+          "kind": "draft",
+          "label": "独立稿",
+          "url": null,
+          "missing": "无"
+        },
+        {
+          "kind": "screenshot",
+          "label": "截图",
+          "url": null,
+          "missing": "无"
+        },
+        {
+          "kind": "gate",
+          "label": "机器门证据",
+          "url": null,
+          "missing": "无"
+        },
+        {
+          "kind": "playable",
+          "label": "可试玩／成片",
+          "url": null,
+          "missing": "无"
+        }
+      ],
+      "waiting_kind": "decision",
+      "machine_slot": null,
+      "goal": null,
+      "constraints": [],
+      "current_stage": "full",
+      "closed_at": null
+    },
+    {
+      "id": "WEB_GAME_AI_RESKIN",
+      "project": null,
+      "status_column": "Codex 运行中",
+      "stage": null,
+      "version": "v0.3",
+      "owner": null,
+      "next_step": null,
+      "status_text": "核验已入队",
+      "updated_at": "2026-11-26T16:58:20+08:00",
+      "stale_days": 0,
+      "lock": {
+        "state": "running",
+        "session": "verify-new",
+        "pid": null,
+        "heartbeat_at": "2026-11-26T16:57:40+08:00",
+        "heartbeat_age_min": 2,
+        "residual": false
+      },
+      "latest_status": {
+        "file": "WEB_GAME_AI_RESKIN/verify/STATUS_VERIFY_MAC_START.md",
+        "mtime": "2026-11-26T16:58:20+08:00",
+        "excerpt": "# VERIFY_MAC 启动收据\n入队，非核验完成。\nsession=verify-new\nstage=VERIFY_MAC\n"
+      },
+      "task_md_path": "tasks/WEB_GAME_AI_RESKIN/TASK.md",
+      "needs_haoyang": false,
+      "pending_decisions": [],
+      "exit_flags": [
+        "WEB_GAME_AI_RESKIN/modify/EXIT_MODIFY_PC.json"
+      ],
+      "group": "未分组",
+      "state4": "运行中",
+      "version_current": "v0.3",
+      "version_chain": [
+        "v0.3"
+      ],
+      "run": {
+        "lock_file": "RUNNING.lock",
+        "file": "WEB_GAME_AI_RESKIN/RUNNING.lock",
+        "fields": {
+          "state": "running",
+          "heartbeat": "2026-11-26T16:57:40+08:00",
+          "started_at": "2026-11-26T16:36:00+08:00",
+          "session": "verify-new",
+          "stage": "VERIFY_MAC",
+          "machine": "haoyang-mac"
+        },
+        "stage": "VERIFY_MAC",
+        "deadline": null,
+        "machine_slot": "mac",
+        "state_raw": "running",
+        "state_norm": "running",
+        "phase": null,
+        "pid": null,
+        "session": "verify-new",
+        "host": "haoyang-mac",
+        "hop": 0,
+        "heartbeat_at": "2026-11-26T16:57:40+08:00",
+        "heartbeat_src": "field",
+        "age_min": 2,
+        "started_at": "2026-11-26T16:36:00+08:00",
+        "capacity_retries": null,
+        "capacity_marker": false,
+        "capacity_first_at": null,
+        "capacity_first_src": null,
+        "capacity_since_min": null,
+        "is_primary": true,
+        "occupies": true
+      },
+      "exit_latest": {
+        "verdict": "FAIL",
+        "reason_class": "other",
+        "file": "WEB_GAME_AI_RESKIN/modify/EXIT_MODIFY_PC.json",
+        "at": "2026-11-25T19:42:00+08:00",
+        "summary": "result=FAIL",
+        "json_key": "result"
+      },
+      "taskboard_id": null,
+      "decision": {
+        "since": "2026-11-26T16:58:20+08:00",
+        "since_src": "mtime",
+        "one_line": null,
+        "card_link": "tasks/WEB_GAME_AI_RESKIN/TASK.md",
+        "session_short": "verify-n",
+        "feishu_pushed": false
+      },
+      "tb": {
+        "identifier": null,
+        "status": null,
+        "lease_phase": null,
+        "last_event_at": null
+      },
+      "stuck_role": null,
+      "alerts": [],
+      "pipeline_step": "Codex制作",
+      "dwell_min": 24,
+      "next_actor": "Codex",
+      "runs": [
+        {
+          "lock_file": "RUNNING.lock",
+          "file": "WEB_GAME_AI_RESKIN/RUNNING.lock",
+          "fields": {
+            "state": "running",
+            "heartbeat": "2026-11-26T16:57:40+08:00",
+            "started_at": "2026-11-26T16:36:00+08:00",
+            "session": "verify-new",
+            "stage": "VERIFY_MAC",
+            "machine": "haoyang-mac"
+          },
+          "stage": "VERIFY_MAC",
+          "deadline": null,
+          "machine_slot": "mac",
+          "state_raw": "running",
+          "state_norm": "running",
+          "phase": null,
+          "pid": null,
+          "session": "verify-new",
+          "host": "haoyang-mac",
+          "hop": 0,
+          "heartbeat_at": "2026-11-26T16:57:40+08:00",
+          "heartbeat_src": "field",
+          "age_min": 2,
+          "started_at": "2026-11-26T16:36:00+08:00",
+          "capacity_retries": null,
+          "capacity_marker": false,
+          "capacity_first_at": null,
+          "capacity_first_src": null,
+          "capacity_since_min": null,
+          "is_primary": true,
+          "occupies": true
+        }
+      ],
+      "events": [
+        {
+          "kind": "start",
+          "at": "2026-11-26T16:36:00+08:00",
+          "label": "锁记录开工",
+          "detail": "VERIFY_MAC",
+          "file": "WEB_GAME_AI_RESKIN/RUNNING.lock",
+          "verdict": null
+        },
+        {
+          "kind": "status",
+          "at": "2026-11-26T16:58:20+08:00",
+          "label": "STATUS",
+          "detail": "启动收据",
+          "file": "WEB_GAME_AI_RESKIN/verify/STATUS_VERIFY_MAC_START.md",
+          "verdict": null
+        }
+      ],
+      "artifacts": [
+        {
+          "kind": "draft",
+          "label": "独立稿",
+          "url": null,
+          "missing": "无"
+        },
+        {
+          "kind": "screenshot",
+          "label": "截图",
+          "url": null,
+          "missing": "无"
+        },
+        {
+          "kind": "gate",
+          "label": "机器门证据",
+          "url": null,
+          "missing": "无"
+        },
+        {
+          "kind": "playable",
+          "label": "可试玩／成片",
+          "url": null,
+          "missing": "无"
+        }
+      ],
+      "waiting_kind": null,
+      "machine_slot": "mac",
+      "goal": "核对本趟换皮预览的交付证据。",
+      "constraints": [],
+      "current_stage": "VERIFY_MAC",
+      "closed_at": null
+    },
+    {
+      "id": "WWW_OVERSEAS_CREATIVE",
+      "project": null,
+      "status_column": "等浩洋",
+      "stage": null,
+      "version": "S0",
+      "owner": null,
+      "next_step": "由浩洋核对样稿与机器门证据。",
+      "status_text": "S0 待验收，本卡不预称完成",
+      "updated_at": "2026-11-18T17:02:00+08:00",
+      "stale_days": 7,
+      "lock": null,
+      "latest_status": {
+        "file": "WWW_OVERSEAS_CREATIVE/S0/STATUS_S0.md",
+        "mtime": "2026-11-18T17:00:00+08:00",
+        "excerpt": "# 样稿审阅\n结果：自检通过\nstage=S0\n独立稿：[试读稿](独立稿.txt)\n"
+      },
+      "task_md_path": "tasks/WWW_OVERSEAS_CREATIVE/TASK.md",
+      "needs_haoyang": true,
+      "pending_decisions": [],
+      "exit_flags": [
+        "WWW_OVERSEAS_CREATIVE/S0/EXIT_S0.json"
+      ],
+      "group": "未分组",
+      "state4": "等你拍板",
+      "version_current": "S0",
+      "version_chain": [
+        "S0"
+      ],
+      "run": {
+        "pid": null,
+        "session": null,
+        "host": null,
+        "hop": null,
+        "heartbeat_at": null,
+        "heartbeat_src": null,
+        "age_min": null,
+        "state_raw": null,
+        "state_norm": null,
+        "capacity_retries": null,
+        "lock_file": null
+      },
+      "exit_latest": {
+        "verdict": "PASS",
+        "reason_class": "other",
+        "file": "WWW_OVERSEAS_CREATIVE/S0/EXIT_S0.json",
+        "at": "2026-11-18T17:01:00+08:00",
+        "summary": "result=PASS",
+        "json_key": "result"
+      },
+      "taskboard_id": null,
+      "decision": {
+        "since": "2026-11-18T17:01:00+08:00",
+        "since_src": "mtime",
+        "one_line": null,
+        "card_link": "tasks/WWW_OVERSEAS_CREATIVE/TASK.md",
+        "session_short": null,
+        "feishu_pushed": false
+      },
+      "tb": {
+        "identifier": null,
+        "status": null,
+        "lease_phase": null,
+        "last_event_at": null
+      },
+      "stuck_role": null,
+      "alerts": [
+        {
+          "task_id": "WWW_OVERSEAS_CREATIVE",
+          "type": "card_stale",
+          "scope": "archive",
+          "level": "info",
+          "text": "最近一次相关活动距今 7 天",
+          "evidence_file": "WWW_OVERSEAS_CREATIVE/S0/EXIT_S0.validation.json",
+          "age_min": 11518,
+          "stuck_role": null
+        }
+      ],
+      "pipeline_step": "等浩洋实拖/拍板",
+      "dwell_min": 11519,
+      "next_actor": "浩洋",
+      "runs": [],
+      "events": [
+        {
+          "kind": "status",
+          "at": "2026-11-18T17:00:00+08:00",
+          "label": "STATUS",
+          "detail": "自检通过",
+          "file": "WWW_OVERSEAS_CREATIVE/S0/STATUS_S0.md",
+          "verdict": "PASS"
+        },
+        {
+          "kind": "exit",
+          "at": "2026-11-18T17:01:00+08:00",
+          "label": "官方 EXIT",
+          "detail": "result=PASS",
+          "file": "WWW_OVERSEAS_CREATIVE/S0/EXIT_S0.json",
+          "verdict": "PASS"
+        },
+        {
+          "kind": "gate",
+          "at": "2026-11-18T17:02:00+08:00",
+          "label": "机器门校验",
+          "detail": "verdict=PASS",
+          "file": "WWW_OVERSEAS_CREATIVE/S0/EXIT_S0.validation.json",
+          "verdict": "PASS"
+        }
+      ],
+      "artifacts": [
+        {
+          "kind": "gate",
+          "label": "机器门校验",
+          "url": "artifacts/WWW_OVERSEAS_CREATIVE/gate-1.json",
+          "missing": null,
+          "verdict": "PASS",
+          "at": "2026-11-18T17:02:00+08:00"
+        },
+        {
+          "kind": "draft",
+          "label": "独立稿",
+          "url": "artifacts/WWW_OVERSEAS_CREATIVE/draft-1.txt",
+          "missing": null,
+          "excerpt": "海外创意试读稿\n开场先展示同一场景中的选择，再交代选择带来的结果。\n审阅重点为场景是否清楚、结果是否能被读懂。"
+        },
+        {
+          "kind": "screenshot",
+          "label": "截图",
+          "url": null,
+          "missing": "无"
+        },
+        {
+          "kind": "playable",
+          "label": "可试玩／成片",
+          "url": null,
+          "missing": "无"
+        }
+      ],
+      "waiting_kind": "review",
+      "machine_slot": null,
+      "goal": "审阅海外创意样稿，确认首轮试读范围。",
+      "constraints": [
+        "本轮只审阅样稿。"
+      ],
+      "current_stage": "S0",
+      "closed_at": null
+    }
+  ],
+  "alerts": [
+    {
+      "task_id": "AI_APP_LANDSCAPE",
+      "type": "card_stale",
+      "scope": "archive",
+      "level": "info",
+      "text": "最近一次相关活动距今 7 天",
+      "evidence_file": "AI_APP_LANDSCAPE/TASK.md",
+      "age_min": 10080,
+      "stuck_role": null
+    },
+    {
+      "task_id": "AI_BOARD",
+      "type": "card_stale",
+      "scope": "archive",
+      "level": "info",
+      "text": "最近一次相关活动距今 8 天",
+      "evidence_file": "AI_BOARD/TASK.md",
+      "age_min": 11520,
+      "stuck_role": null
+    },
+    {
+      "task_id": "INC_B_VID01",
+      "type": "card_stale",
+      "scope": "archive",
+      "level": "info",
+      "text": "最近一次相关活动距今 9 天",
+      "evidence_file": "INC_B_VID01/TASK.md",
+      "age_min": 12960,
+      "stuck_role": null
+    },
+    {
+      "task_id": "K1_CLIP_WINRATE",
+      "type": "card_stale",
+      "scope": "archive",
+      "level": "info",
+      "text": "最近一次相关活动距今 10 天",
+      "evidence_file": "K1_CLIP_WINRATE/TASK.md",
+      "age_min": 14400,
+      "stuck_role": null
+    },
+    {
+      "task_id": "K2_001A01",
+      "type": "card_stale",
+      "scope": "archive",
+      "level": "info",
+      "text": "最近一次相关活动距今 11 天",
+      "evidence_file": "K2_001A01/TASK.md",
+      "age_min": 15840,
+      "stuck_role": null
+    },
+    {
+      "task_id": "K2_002P01",
+      "type": "card_stale",
+      "scope": "archive",
+      "level": "info",
+      "text": "最近一次相关活动距今 12 天",
+      "evidence_file": "K2_002P01/TASK.md",
+      "age_min": 17280,
+      "stuck_role": null
+    },
+    {
+      "task_id": "K2_003P01",
+      "type": "card_stale",
+      "scope": "archive",
+      "level": "info",
+      "text": "最近一次相关活动距今 13 天",
+      "evidence_file": "K2_003P01/TASK.md",
+      "age_min": 18720,
+      "stuck_role": null
+    },
+    {
+      "task_id": "K2_004P01",
+      "type": "card_stale",
+      "scope": "archive",
+      "level": "info",
+      "text": "最近一次相关活动距今 7 天",
+      "evidence_file": "K2_004P01/TASK.md",
+      "age_min": 10080,
+      "stuck_role": null
+    },
+    {
+      "task_id": "K2_005A01",
+      "type": "card_stale",
+      "scope": "archive",
+      "level": "info",
+      "text": "最近一次相关活动距今 8 天",
+      "evidence_file": "K2_005A01/TASK.md",
+      "age_min": 11520,
+      "stuck_role": null
+    },
+    {
+      "task_id": "K2_007A01",
+      "type": "heartbeat_timeout",
+      "scope": "hygiene",
+      "level": "yellow",
+      "text": "锁未清理，已有收口或停止记录",
+      "evidence_file": "K2_007A01/RUNNING.lock",
+      "age_min": 4078,
+      "stuck_role": "RG5"
+    },
+    {
+      "task_id": "K2_SCN01",
+      "type": "card_stale",
+      "scope": "archive",
+      "level": "info",
+      "text": "最近一次相关活动距今 9 天",
+      "evidence_file": "K2_SCN01/TASK.md",
+      "age_min": 12960,
+      "stuck_role": null
+    },
+    {
+      "task_id": "KOA_18149U01",
+      "type": "card_stale",
+      "scope": "archive",
+      "level": "info",
+      "text": "最近一次相关活动距今 10 天",
+      "evidence_file": "KOA_18149U01/TASK.md",
+      "age_min": 14400,
+      "stuck_role": null
+    },
+    {
+      "task_id": "WWW_OVERSEAS_CREATIVE",
+      "type": "card_stale",
+      "scope": "archive",
+      "level": "info",
+      "text": "最近一次相关活动距今 7 天",
+      "evidence_file": "WWW_OVERSEAS_CREATIVE/S0/EXIT_S0.validation.json",
+      "age_min": 11518,
+      "stuck_role": null
+    }
+  ],
+  "machines": [
+    {
+      "id": "company-pc",
+      "display_name": "公司 PC BJQJPC-0853",
+      "occupancy": null,
+      "extras": []
+    },
+    {
+      "id": "home-pc",
+      "display_name": "家里电脑 Haoyang",
+      "occupancy": null,
+      "extras": []
+    },
+    {
+      "id": "mac",
+      "display_name": "Mac",
+      "occupancy": {
+        "task_id": "WEB_GAME_AI_RESKIN",
+        "host": "haoyang-mac",
+        "stage": "VERIFY_MAC",
+        "started_at": "2026-11-26T16:36:00+08:00",
+        "heartbeat_at": "2026-11-26T16:57:40+08:00",
+        "heartbeat_age_min": 2,
+        "deadline": null,
+        "capacity_retries": null,
+        "capacity_marker": false
+      },
+      "extras": []
+    }
+  ],
+  "unmapped_runs": [],
+  "home_alerts": [],
+  "hygiene_alerts": [
+    {
+      "task_id": "K2_007A01",
+      "type": "heartbeat_timeout",
+      "scope": "hygiene",
+      "level": "yellow",
+      "text": "锁未清理，已有收口或停止记录",
+      "evidence_file": "K2_007A01/RUNNING.lock",
+      "age_min": 4078,
+      "stuck_role": "RG5"
+    }
+  ],
+  "recent_closed": []
+}

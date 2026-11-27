@@ -1,0 +1,55 @@
+{
+  "session": "01a1e8e5-aa44-7650-b61f-6355d81e7619",
+  "recorded_at": "2026-11-17T17:55:13.283665+08:00",
+  "entries": [
+    {
+      "operation": "Read current instructions",
+      "command": "Get-Content -Encoding UTF8 -Raw for BRIEF.md, K2.md, PLAN and the two supplied skills; extract AGENTS section 6 only"
+    },
+    {
+      "operation": "Current session header",
+      "command": "Get-Content logs/codex_CACHE_DYNAMIC_r1_try.log -TotalCount 24; Get-Content logs/HEADER_CACHE_DYNAMIC_r1.txt",
+      "scope": "Current session only"
+    },
+    {
+      "operation": "One process ownership snapshot",
+      "command": "Get-CimInstance Win32_Process then filter requested PIDs, current W command lines and blender names",
+      "snapshot_time": "2026-11-17T17:46:15+08:00",
+      "repeat_count": 0
+    },
+    {
+      "operation": "Existing launch and ACL review",
+      "command": "Static file reads, Get-Acl, Get-Item, WindowsIdentity.GetCurrent, WindowsPrincipal.IsInRole",
+      "evidence": "qa/isolation_review.json"
+    },
+    {
+      "operation": "Text search fallback",
+      "command": "rg was unavailable; Select-String -LiteralPath current runner -Pattern ask/validation/speed/HEADER fields -Context 3,4"
+    },
+    {
+      "operation": "Environment",
+      "command": "Environment.GetEnvironmentVariable for TEMP, TMP, APPDATA, LOCALAPPDATA, USERPROFILE, selected BLENDER_USER/SYSTEM variables",
+      "evidence": "qa/environment_paths.json"
+    },
+    {
+      "operation": "Reviewed A static copy",
+      "command": "C:/Users/Administrator/AppData/Local/Programs/Python/Python312/python.exe -B qa/static_copy_preflight.py",
+      "review": "qa/script_review.json",
+      "exit_code": 0,
+      "completed_at": "2026-11-17T17:51:24.944195+08:00"
+    },
+    {
+      "operation": "Reviewed closeout",
+      "command": "C:/Users/Administrator/AppData/Local/Programs/Python/Python312/python.exe -B qa/closeout.py",
+      "review": "qa/closeout_review.json"
+    },
+    {
+      "operation": "Blender dynamic command",
+      "status": "not_run",
+      "reason": "A_ISOLATION_UNPROVEN_SOURCE_WRITABLE"
+    }
+  ],
+  "writes": "New products under W only",
+  "python_encoding": "PYTHONIOENCODING=utf-8 for the script process output",
+  "blender_environment_adjustments": []
+}

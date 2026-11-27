@@ -1,0 +1,1080 @@
+{
+  "stage": "G1_FLAIL_r3",
+  "performed": true,
+  "complete": true,
+  "frames_requested": [
+    1,
+    270
+  ],
+  "frames_evaluated": 270,
+  "fps": 30.0,
+  "hits": 0,
+  "hit_definition": "actor-static-solid-frame pairs with clearance < -1e-8 m",
+  "min_clearance": {
+    "clearance_m": 0.005991217122000958,
+    "actor": "K2G1_Skeleton_06",
+    "obstacle": "DESK_WORK.002",
+    "frame": 1,
+    "time_sec": 0.0
+  },
+  "actors": {
+    "K2G1_Hero": {
+      "role": "hero",
+      "radius_min_m": 0.14,
+      "radius_max_m": 0.14,
+      "first_measurement": {
+        "radius_m": 0.14,
+        "mesh_height_m": 1.5599998831748962,
+        "axis_z_min_m": 0.18000002145767213,
+        "axis_z_max_m": 1.4599999046325682,
+        "radius_source": "collision_radius_m",
+        "mesh_sources": [
+          "K2G1_Hero"
+        ]
+      }
+    },
+    "K2G1_Skeleton_01": {
+      "role": "skeleton",
+      "radius_min_m": 0.18000030517578125,
+      "radius_max_m": 0.18000030517578125,
+      "first_measurement": {
+        "radius_m": 0.18000030517578125,
+        "mesh_height_m": 0.8919999599456787,
+        "axis_z_min_m": 0.18000030517578125,
+        "axis_z_max_m": 0.7119996547698975,
+        "radius_source": "actual evaluated Body maximum horizontal half extent",
+        "mesh_sources": [
+          "K2G1_Skeleton_01_Body",
+          "K2G1_Skeleton_01_Head"
+        ]
+      }
+    },
+    "K2G1_Skeleton_02": {
+      "role": "skeleton",
+      "radius_min_m": 0.18000030517578125,
+      "radius_max_m": 0.18000030517578125,
+      "first_measurement": {
+        "radius_m": 0.18000030517578125,
+        "mesh_height_m": 0.8919999599456787,
+        "axis_z_min_m": 0.18000030517578125,
+        "axis_z_max_m": 0.7119996547698975,
+        "radius_source": "actual evaluated Body maximum horizontal half extent",
+        "mesh_sources": [
+          "K2G1_Skeleton_02_Body",
+          "K2G1_Skeleton_02_Head"
+        ]
+      }
+    },
+    "K2G1_Skeleton_03": {
+      "role": "skeleton",
+      "radius_min_m": 0.18000030517578125,
+      "radius_max_m": 0.18000030517578125,
+      "first_measurement": {
+        "radius_m": 0.18000030517578125,
+        "mesh_height_m": 0.8919999599456787,
+        "axis_z_min_m": 0.18000030517578125,
+        "axis_z_max_m": 0.7119996547698975,
+        "radius_source": "actual evaluated Body maximum horizontal half extent",
+        "mesh_sources": [
+          "K2G1_Skeleton_03_Body",
+          "K2G1_Skeleton_03_Head"
+        ]
+      }
+    },
+    "K2G1_Skeleton_04": {
+      "role": "skeleton",
+      "radius_min_m": 0.18000030517578125,
+      "radius_max_m": 0.18000030517578125,
+      "first_measurement": {
+        "radius_m": 0.18000030517578125,
+        "mesh_height_m": 0.8919999599456787,
+        "axis_z_min_m": 0.18000030517578125,
+        "axis_z_max_m": 0.7119996547698975,
+        "radius_source": "actual evaluated Body maximum horizontal half extent",
+        "mesh_sources": [
+          "K2G1_Skeleton_04_Body",
+          "K2G1_Skeleton_04_Head"
+        ]
+      }
+    },
+    "K2G1_Skeleton_05": {
+      "role": "skeleton",
+      "radius_min_m": 0.18000030517578125,
+      "radius_max_m": 0.18000030517578125,
+      "first_measurement": {
+        "radius_m": 0.18000030517578125,
+        "mesh_height_m": 0.8919999599456787,
+        "axis_z_min_m": 0.18000030517578125,
+        "axis_z_max_m": 0.7119996547698975,
+        "radius_source": "actual evaluated Body maximum horizontal half extent",
+        "mesh_sources": [
+          "K2G1_Skeleton_05_Body",
+          "K2G1_Skeleton_05_Head"
+        ]
+      }
+    },
+    "K2G1_Skeleton_06": {
+      "role": "skeleton",
+      "radius_min_m": 0.17999982833862305,
+      "radius_max_m": 0.17999982833862305,
+      "first_measurement": {
+        "radius_m": 0.17999982833862305,
+        "mesh_height_m": 0.8919999599456787,
+        "axis_z_min_m": 0.17999982833862305,
+        "axis_z_max_m": 0.7120001316070557,
+        "radius_source": "actual evaluated Body maximum horizontal half extent",
+        "mesh_sources": [
+          "K2G1_Skeleton_06_Body",
+          "K2G1_Skeleton_06_Head"
+        ]
+      }
+    },
+    "K2G1_Survivor_01": {
+      "role": "survivor",
+      "radius_min_m": 0.18000030517578125,
+      "radius_max_m": 0.18000030517578125,
+      "first_measurement": {
+        "radius_m": 0.18000030517578125,
+        "mesh_height_m": 0.8899999856948853,
+        "axis_z_min_m": 0.18000030517578125,
+        "axis_z_max_m": 0.709999680519104,
+        "radius_source": "actual evaluated Body maximum horizontal half extent",
+        "mesh_sources": [
+          "K2G1_Survivor_01_Body",
+          "K2G1_Survivor_01_Head"
+        ]
+      }
+    },
+    "K2G1_Survivor_02": {
+      "role": "survivor",
+      "radius_min_m": 0.18000030517578125,
+      "radius_max_m": 0.18000030517578125,
+      "first_measurement": {
+        "radius_m": 0.18000030517578125,
+        "mesh_height_m": 0.8899999856948853,
+        "axis_z_min_m": 0.18000030517578125,
+        "axis_z_max_m": 0.709999680519104,
+        "radius_source": "actual evaluated Body maximum horizontal half extent",
+        "mesh_sources": [
+          "K2G1_Survivor_02_Body",
+          "K2G1_Survivor_02_Head"
+        ]
+      }
+    },
+    "K2G1_Survivor_03": {
+      "role": "survivor",
+      "radius_min_m": 0.18000030517578125,
+      "radius_max_m": 0.18000030517578125,
+      "first_measurement": {
+        "radius_m": 0.18000030517578125,
+        "mesh_height_m": 0.8899999856948853,
+        "axis_z_min_m": 0.18000030517578125,
+        "axis_z_max_m": 0.709999680519104,
+        "radius_source": "actual evaluated Body maximum horizontal half extent",
+        "mesh_sources": [
+          "K2G1_Survivor_03_Body",
+          "K2G1_Survivor_03_Head"
+        ]
+      }
+    },
+    "K2G1_Survivor_04": {
+      "role": "survivor",
+      "radius_min_m": 0.18000030517578125,
+      "radius_max_m": 0.18000030517578125,
+      "first_measurement": {
+        "radius_m": 0.18000030517578125,
+        "mesh_height_m": 0.8899999856948853,
+        "axis_z_min_m": 0.18000030517578125,
+        "axis_z_max_m": 0.709999680519104,
+        "radius_source": "actual evaluated Body maximum horizontal half extent",
+        "mesh_sources": [
+          "K2G1_Survivor_04_Body",
+          "K2G1_Survivor_04_Head"
+        ]
+      }
+    }
+  },
+  "static_candidates": [
+    "DESK_EXEC.001",
+    "CHAIR_OFFICE.001",
+    "MONITOR_DESK.001",
+    "DESK_WORK.001",
+    "CHAIR_OFFICE.002",
+    "MONITOR_DESK.002",
+    "DESK_WORK.002",
+    "CHAIR_OFFICE.003",
+    "CABINET_FILE.001",
+    "WATER_COOLER.001",
+    "LOOT_CRATE_M.001",
+    "SOFA_3S.001",
+    "TABLE_COFFEE.001",
+    "SHELF_TALL.001",
+    "DESK_EXEC.002",
+    "CHAIR_OFFICE.004",
+    "SAFE_OPEN.001",
+    "LOOT_CRATE_L.001",
+    "DESK_EXEC.003",
+    "CHAIR_OFFICE.005",
+    "MONITOR_DESK.003",
+    "CABINET_FILE.002",
+    "DESK_WORK.003",
+    "CHAIR_OFFICE.006",
+    "MONITOR_DESK.004",
+    "DESK_WORK.004",
+    "CHAIR_OFFICE.007",
+    "MONITOR_DESK.005",
+    "TABLE_COFFEE.002",
+    "CHAIR_OFFICE.008",
+    "CHAIR_OFFICE.009",
+    "SHELF_TALL.002",
+    "CABINET_FILE.003",
+    "SAFE_OPEN.002",
+    "LOOT_CRATE_H.001",
+    "WATER_COOLER.002",
+    "SOFA_3S.002",
+    "TABLE_COFFEE.003",
+    "DESK_WORK.006",
+    "CHAIR_OFFICE.011",
+    "MONITOR_DESK.006",
+    "CABINET_FILE.004",
+    "SHELF_TALL.010",
+    "LOOT_CRATE_M.004",
+    "WALL_STR_2M_INST_000",
+    "WALL_WIN_2M_INST_000",
+    "WALL_DOOR_2M_INST_000",
+    "WALL_DOOR_2M_INST_001",
+    "WALL_WIN_2M_INST_001",
+    "WALL_STR_2M_INST_001",
+    "WALL_STR_2M_INST_002",
+    "WALL_STR_2M_INST_003",
+    "WALL_STR_2M_INST_004",
+    "WALL_STR_2M_INST_005",
+    "WALL_STR_2M_INST_006",
+    "WALL_STR_2M_INST_007",
+    "WALL_STR_2M_INST_008",
+    "WALL_STR_2M_INST_009",
+    "WALL_STR_2M_INST_010",
+    "WALL_STR_2M_INST_011",
+    "WALL_STR_2M_INST_012",
+    "WALL_STR_2M_INST_013",
+    "WALL_WIN_2M_INST_002",
+    "WALL_STR_2M_INST_014",
+    "WALL_STR_2M_INST_015",
+    "WALL_STR_2M_INST_016",
+    "WALL_WIN_2M_INST_003",
+    "WALL_STR_2M_INST_017",
+    "WALL_STR_2M_INST_018",
+    "WALL_STR_1M_INST_000",
+    "WALL_BREACH_3M_INST_000",
+    "WALL_STR_2M_INST_019",
+    "WALL_STR_2M_INST_020",
+    "BREACH_FRAME_INST_000",
+    "WALL_BREACH_DEBRIS_INST_000",
+    "WALL_STR_2M_INST_021",
+    "WALL_STR_1M_INST_001",
+    "WALL_STR_2M_INST_022",
+    "WALL_STR_1M_INST_002",
+    "WALL_STR_2M_INST_023",
+    "WALL_STR_2M_INST_024",
+    "DOOR_SINGLE_INST_000",
+    "DOOR_DOUBLE_INST_000",
+    "WINDOW_SASH_INST_000",
+    "WINDOW_SASH_INST_001",
+    "WINDOW_SASH_INST_002",
+    "WINDOW_SASH_INST_003",
+    "WALL_STR_2M_INST_025",
+    "WALL_STR_2M_INST_026",
+    "WALL_STR_2M_INST_027",
+    "WALL_STR_2M_INST_028",
+    "WALL_STR_2M_INST_029",
+    "WALL_STR_2M_INST_030",
+    "WALL_STR_2M_INST_031",
+    "WALL_STR_2M_INST_032",
+    "WALL_STR_2M_INST_033",
+    "WALL_STR_2M_INST_034",
+    "WALL_STR_2M_INST_035",
+    "WALL_STR_2M_INST_036",
+    "WALL_STR_2M_INST_037",
+    "WALL_STR_2M_INST_038",
+    "WALL_STR_2M_INST_039",
+    "WALL_STR_2M_INST_040",
+    "WALL_STR_2M_INST_041",
+    "WALL_STR_2M_INST_042",
+    "WALL_STR_2M_INST_043",
+    "WALL_STR_2M_INST_044",
+    "WALL_STR_2M_INST_045",
+    "WALL_STR_2M_INST_046",
+    "WALL_STR_2M_INST_047",
+    "WALL_STR_2M_INST_048",
+    "WALL_STR_2M_INST_049",
+    "WALL_STR_2M_INST_050",
+    "WALL_STR_2M_INST_051",
+    "WALL_STR_2M_INST_052",
+    "WALL_STR_2M_INST_053",
+    "WALL_STR_2M_INST_054",
+    "WALL_STR_2M_INST_055",
+    "WALL_STR_2M_INST_056",
+    "WALL_STR_2M_INST_057",
+    "WALL_STR_2M_INST_058",
+    "WALL_STR_2M_INST_059",
+    "WALL_STR_2M_INST_060",
+    "WALL_STR_2M_INST_061",
+    "WALL_STR_2M_INST_062",
+    "WALL_STR_2M_INST_063",
+    "WALL_STR_2M_INST_064",
+    "WALL_STR_2M_INST_065",
+    "WALL_STR_2M_INST_066",
+    "WALL_STR_2M_INST_067",
+    "WALL_STR_2M_INST_068",
+    "DOOR_SINGLE_INST_001",
+    "DOOR_SINGLE_INST_002",
+    "DOOR_SINGLE_INST_003",
+    "WALL_STR_2M_INST_069",
+    "WALL_STR_2M_INST_070",
+    "WALL_STR_2M_INST_071",
+    "WALL_STR_2M_INST_072",
+    "WALL_STR_2M_INST_073",
+    "WALL_STR_2M_INST_074",
+    "WALL_STR_2M_INST_075",
+    "WALL_STR_2M_INST_076",
+    "WALL_STR_2M_INST_077",
+    "WALL_STR_2M_INST_078",
+    "WALL_STR_2M_INST_079",
+    "WALL_STR_2M_INST_080",
+    "WALL_STR_2M_INST_081",
+    "WALL_STR_2M_INST_082",
+    "WALL_STR_2M_INST_083",
+    "WALL_STR_2M_INST_084",
+    "WALL_STR_2M_INST_085",
+    "WALL_STR_2M_INST_086",
+    "WALL_STR_2M_INST_087",
+    "WALL_STR_2M_INST_088",
+    "WALL_STR_2M_INST_089",
+    "WALL_STR_2M_INST_090",
+    "WALL_STR_2M_INST_091",
+    "WALL_STR_2M_INST_092",
+    "WALL_STR_2M_INST_093",
+    "WALL_STR_2M_INST_094",
+    "WALL_STR_2M_INST_102",
+    "DOOR_SINGLE_INST_006",
+    "WALL_STR_2M_INST_103",
+    "WALL_STR_2M_INST_104",
+    "WALL_STR_2M_INST_105",
+    "WALL_STR_2M_INST_106",
+    "WALL_STR_2M_INST_107",
+    "WALL_STR_2M_INST_108",
+    "WALL_STR_2M_INST_109",
+    "WALL_STR_2M_INST_110",
+    "WALL_STR_2M_INST_111",
+    "WALL_STR_2M_INST_112",
+    "WALL_STR_2M_INST_113",
+    "WALL_STR_2M_INST_114",
+    "WALL_STR_2M_INST_115",
+    "WALL_STR_2M_INST_116",
+    "WALL_STR_2M_INST_117",
+    "WALL_STR_2M_INST_118",
+    "WALL_STR_2M_INST_119",
+    "WALL_STR_2M_INST_120",
+    "WALL_STR_2M_INST_121",
+    "WALL_STR_2M_INST_122",
+    "WALL_STR_2M_INST_123",
+    "WALL_STR_2M_INST_124",
+    "WALL_STR_2M_INST_125",
+    "WALL_STR_2M_INST_126",
+    "WALL_STR_2M_INST_127",
+    "DOOR_SINGLE_INST_007",
+    "DOOR_SINGLE_INST_008",
+    "DOOR_SINGLE_INST_009",
+    "LOOT_CRATE_L_INST_002"
+  ],
+  "ignored_hidden_solids": {
+    "DESK_EXEC.003": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "CHAIR_OFFICE.005": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "MONITOR_DESK.003": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "CABINET_FILE.002": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "DESK_WORK.003": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "CHAIR_OFFICE.006": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "MONITOR_DESK.004": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "DESK_WORK.004": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "CHAIR_OFFICE.007": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "MONITOR_DESK.005": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "TABLE_COFFEE.002": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "CHAIR_OFFICE.008": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "CHAIR_OFFICE.009": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "SHELF_TALL.002": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "CABINET_FILE.003": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "SAFE_OPEN.002": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "LOOT_CRATE_H.001": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WATER_COOLER.002": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "SOFA_3S.002": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "TABLE_COFFEE.003": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "DESK_WORK.006": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "CHAIR_OFFICE.011": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "MONITOR_DESK.006": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "CABINET_FILE.004": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "SHELF_TALL.010": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "LOOT_CRATE_M.004": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_025": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_026": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_027": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_028": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_029": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_030": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_031": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_032": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_033": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_034": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_035": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_036": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_037": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_038": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_039": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_040": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_041": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_042": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_043": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_044": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_045": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_046": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_047": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_048": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_049": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_050": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_051": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_052": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_053": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_054": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_055": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_056": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_057": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_058": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_059": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_060": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_061": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_062": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_063": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_064": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_065": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_066": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_067": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_068": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "DOOR_SINGLE_INST_001": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "DOOR_SINGLE_INST_002": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "DOOR_SINGLE_INST_003": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_069": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_070": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_071": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_072": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_073": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_074": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_075": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_076": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_077": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_078": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_079": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_080": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_081": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_082": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_083": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_084": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_085": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_086": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_087": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_088": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_089": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_090": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_091": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_092": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_093": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_094": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_102": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "DOOR_SINGLE_INST_006": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_103": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_104": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_105": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_106": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_107": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_108": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_109": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_110": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_111": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_112": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_113": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_114": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_115": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_116": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_117": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_118": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_119": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_120": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_121": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_122": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_123": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_124": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_125": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_126": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "WALL_STR_2M_INST_127": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "DOOR_SINGLE_INST_007": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "DOOR_SINGLE_INST_008": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "DOOR_SINGLE_INST_009": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    },
+    "LOOT_CRATE_L_INST_002": {
+      "first_frame": 1,
+      "last_frame": 270,
+      "frame_count": 270
+    }
+  },
+  "released_from_static_at_frame": {
+    "DESK_WORK.002": 21,
+    "DESK_WORK.001": 32,
+    "CHAIR_OFFICE.003": 48,
+    "DESK_EXEC.001": 70,
+    "CHAIR_OFFICE.002": 79,
+    "WALL_BREACH_3M_INST_000": 106,
+    "BREACH_FRAME_INST_000": 106,
+    "WALL_BREACH_DEBRIS_INST_000": 106,
+    "CHAIR_OFFICE.004": 241,
+    "TABLE_COFFEE.001": 258
+  },
+  "non_watertight_meshes": [
+    "CABINET_FILE.001",
+    "DOOR_DOUBLE_INST_000",
+    "SHELF_TALL.001",
+    "TABLE_COFFEE.001",
+    "WATER_COOLER.001",
+    "WINDOW_SASH_INST_000",
+    "WINDOW_SASH_INST_001",
+    "WINDOW_SASH_INST_002",
+    "WINDOW_SASH_INST_003"
+  ],
+  "excluded_dynamic_prefixes": [
+    "GP_Shard_",
+    "R3_Shard_",
+    "R2_Flail"
+  ],
+  "hit_details": [],
+  "elapsed_sec": 4.432662099949084,
+  "method": "World-space vertical capsule; BVH broad phase followed by exact segment-triangle distances; closed-mesh parity tests for full containment.",
+  "limitations": [
+    "Frame samples 1..270; this report does not test subframe tunnelling.",
+    "Actor capsules are conservative Body/Head proxies; the hero uses the declared 0.14 m collision radius even while its proxy mesh is hidden.",
+    "Non-watertight solids are tested as surfaces; a fully enclosed interior cannot be inferred for an open mesh.",
+    "Closed-mesh containment uses ray parity; overlapping disconnected shells within one mesh can make interior parity ambiguous.",
+    "Dynamic debris and flail bodies are excluded by contract; this report does not validate their Bullet collisions or visual quality."
+  ]
+}

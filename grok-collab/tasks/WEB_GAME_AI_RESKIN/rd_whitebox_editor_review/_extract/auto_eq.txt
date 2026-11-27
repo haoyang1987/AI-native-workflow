@@ -1,0 +1,16 @@
+# '.auto=' total=5
+
+----- L8965 -----
+pen=!1,i.order=null,i.trail=[],i.destination=null,i.replan=0;let e=Ut(i);if(i.history.push({action:e||"won",time:i.time,hp:i.hero.hp,army:Ea(i.allies).length}),!e){i.status="won",i.auto=!1,Ri(i,"晨湾远征胜利");return}if(e==="withdraw"&&(i.enemyTime=0,oi(i,"alert",i.role.red),Ri(i,"猩红蒸汽堡正在追击！")),e==="deposit"&&(i.depositTotal=i.gold,i.depositMoved=0,i.dawnAt=i.time,Ri(i,
+
+----- L8965 -----
+3.7,2.7):ln(i,r,s,e,3.7,2.7);let l=Mi(r,s);l.gap<.35&&i.time>i.enemyTime&&(s.hp=Math.max(30,s.hp-35),DD(i,3),oi(i,"drill",l),i.enemyTime=i.time+.75)}}if(s.hp<=0&&(i.status="lost",i.auto=!1,Ri(i,"堡体失去动力")),i.doc.marchRevision>=4)for(let[l,o]of[...i.bodies.values()].filter(c=>c.marchRole==="small"&&c.active).entries()){if(Mi(o,s).gap<.38){o.moving=0;continue}let c=i
+
+----- L8967 -----
+="晨湾远征_完整脚本实机.webm",e.querySelector("footer").append(n);let r=_t("marchStage"),s=_t("mChoices"),a=_t("mShop"),l=_t("mResult"),o,c,h,f=0,u=0,d="",m=null,p=null,g=null;function D(){o.auto=!1}function R(Z){D(),Yo(o,Z,Z.id),J()}function J(){if(!o)return;let Z=o,S=Ut(Z),E=Z.hero,Q=su(Z),w=_n(Z),V=tu(Z),T=Z.status==="won",$=[Z.index,Z.status,Z.order,w.map(b=>b.id).join(
+
+----- L8967 -----
+.onpointerup=S=>{if(S.button!==0)return;let E=c.pick(S.clientX,S.clientY);E&&(D(),Yo(o,E,E.id),J())},J(),c.render(),f=requestAnimationFrame(j)}return _t("mDemo").onclick=()=>{o&&(o.auto=!o.auto,o.auto||(o.order=null,o.trail=[],o.destination=null),J())},t.onclick=()=>{if(p){p.stop(),p=null;return}if(m){B(m),o.auto=!0,J(),n.hidden=!0;try{p=VZ(h,()=>o,Z=>{p=null,t.te
+
+----- L8967 -----
+ationFrame(j)}return _t("mDemo").onclick=()=>{o&&(o.auto=!o.auto,o.auto||(o.order=null,o.trail=[],o.destination=null),J())},t.onclick=()=>{if(p){p.stop(),p=null;return}if(m){B(m),o.auto=!0,J(),n.hidden=!0;try{p=VZ(h,()=>o,Z=>{p=null,t.textContent="录制演示",g&&URL.revokeObjectURL(g),g=URL.createObjectURL(Z),n.href=g,n.hidden=!1}),t.textContent="停止录制"}catch{t.textConte

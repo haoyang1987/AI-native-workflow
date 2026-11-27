@@ -1,0 +1,47 @@
+{
+  "result": "ASK",
+  "session": "01a20dbb-60c0-76a1-bc94-b785b648408c",
+  "stage": "G1_FLAIL_r17",
+  "working_blend_sha256": "9e2391245935758d68f8e1358a8b073db6a9709b62578b946df0ce85d26d9f20",
+  "measured_checks": {
+    "locked_source_and_cache": true,
+    "chair_first_contact_and_release": true,
+    "corrected_four_grounded": true,
+    "floor_bounds_all_54": true,
+    "four_other_release_sequences": true,
+    "frozen_matrices": true,
+    "scope_matches_names": true,
+    "only_authorized_serialized_channel_changes": true,
+    "no_resimulation_or_manual_keys": true,
+    "wall_sequence": true,
+    "wall_fragment_fit": true,
+    "capsules": true,
+    "hero_mesh": true,
+    "skeleton06": true,
+    "setup": true,
+    "chain_and_ball_matrices": true
+  },
+  "measured_gate_failures": [
+    "全片家具碎块实际落地"
+  ],
+  "failure_count": 1,
+  "rendered": false,
+  "g5_performed": false,
+  "whole_film_visual_approval": false,
+  "original_r16_floor_eligible_airborne": [
+    "R6_Shard_CHAIR_OFFICE.004_000",
+    "R6_Shard_CHAIR_OFFICE.004_001",
+    "R6_Shard_CHAIR_OFFICE.004_100",
+    "R6_Shard_CHAIR_OFFICE.004_101",
+    "R6_Shard_CHAIR_OFFICE.004_111",
+    "R6_Shard_CHAIR_OFFICE.004_200",
+    "R6_Shard_CHAIR_OFFICE.004_201"
+  ],
+  "authorized_shard_pre_release_max_errors": {
+    "R6_Shard_DESK_WORK.001_201": 4.126935948534083e-08,
+    "R6_Shard_DESK_EXEC.001_001": 0.0,
+    "R6_Shard_CHAIR_OFFICE.004_011": 4.126935948534083e-08,
+    "R6_Shard_CHAIR_OFFICE.004_211": 4.126935948534083e-08
+  },
+  "blocking_scope": "§3.3 冻结其余已在地面范围内的家具碎块；§4.7 同时要求全部实际落地。七块源版本已有的空中碎块通过地板范围，释放帧亦未改变。"
+}

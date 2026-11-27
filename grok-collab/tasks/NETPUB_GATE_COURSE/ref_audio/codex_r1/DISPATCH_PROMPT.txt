@@ -1,0 +1,11 @@
+任务标题：内容把关课程｜参考音频重新转写对比 R1
+
+请只读本目录 BRIEF_AUDIO_R1.md，以及中央规则
+/Users/zhaohaoyang/Documents/ChatGPT/AI 工作台/research/_company_rules/
+中的 AGENTS.md §6、START.md 与会话接续规则。不要读 TASK 全部历史，不要改根目录 TASK.md、BRIEF_S0.md、BRIEF_S1_FULL.md。本课题无单独项目规则。hop=1。
+
+浩洋 2026-11-20 02:00 Asia/Shanghai t1171u 授权后台 exec，本轮按 BRIEF 直接执行，不必等待桌面可见会话。如实作为后台会话执行，不冒称手机或桌面可见。
+
+必须从 ref_audio/raw/ 中的两份原始 m4a 实际调用可用转写工具生成新版，而不是只润色旧稿。旧稿仅作对照，输入只读保留。产物与本阶段锁只写到 ref_audio/codex_r1/。不要改工程根 S0 锁，不要改 S0/、BRIEF_S0、源 PPT、中央规则、S1_FULL/。不要打断会话 01a1f464-7ec1-7031-90d5-6408dd18dd13，不要杀相关进程，不要重启 app-server，不要改 sqlite。不要读取或改动 /Users/zhaohaoyang/Documents/Codex/2026-11-19/slg-ai-slg，也不要介入市场会话 01a07190-b4f6-77d1-8dae-fec4f1f4e7c0 或其他在跑会话。
+
+开工后先在 ref_audio/codex_r1/STATUS.md 写会话头：实际模型标识、推理档、速度档、会话 ID、开始时间（Asia/Shanghai）。然后按 BRIEF 从原音生成 A/B 新版带时间戳底稿、A/B 易读文本，以及一份离线可读中文 HTML 对比。HEADER_OK 后 90 分钟收口，写出 EXIT_AUDIO_R1.json（含 result/session/stage/evidence 路径+全SHA）。不铺开 PPT，不开配音/字幕/成片，不对外发送发布。

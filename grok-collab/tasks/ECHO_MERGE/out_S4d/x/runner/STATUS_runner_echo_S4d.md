@@ -1,0 +1,13 @@
+# STATUS（runner）echo_S4d
+- 开始：2026-11-05T13:32:22+08:00（Asia/Shanghai）｜模型 gpt-6-astra｜推理 max｜service_tier=default（未开 priority/fast）｜新会话不 resume｜--disable memories --disable hooks｜hop=1
+- runner：/c/Users/Admin/Documents/Codex/_runner_exec/echo_S4d/run_seg_home_s4d.sh（执行副本，PID 8022，Windows PID 27876）｜段目录 /c/Users/Admin/Documents/Codex/echo_merge｜锁 RUNNING_S4d.lock｜机=家里PC Haoyang
+- preflight：EXPECTED/冻结件/资料 SHA 一致；门禁自检 PASS；模型 gpt-6-astra 在 models_cache
+- HEADER r1：model=gpt-6-astra reasoning_effort=max session=01a1aa31-b081-7c41-8404-1f2f2a4cc873
+- 满载 #1/36（2026-11-05T13:59:31+08:00），同档 600s 后重试
+- HEADER r2：model=gpt-6-astra reasoning_effort=max session=01a1aa53-acf3-7530-bbb8-2c6d14c32acd
+- 满载 #2/36（2026-11-05T15:25:48+08:00），同档 600s 后重试
+- HEADER r3：model=gpt-6-astra reasoning_effort=max session=01a1aaa2-aceb-7651-a73c-a1cc035dbc5c
+- 满载 #3/36（2026-11-05T16:32:16+08:00），同档 600s 后重试
+- HEADER r4：model=gpt-6-astra reasoning_effort=max session=01a1aadf-8751-7402-be75-7069954ba124
+- 门禁（utf-8-sig+strip BOM，runner 重算 SHA）：GATE_RESULT=PASS｜node_test rc=0｜why=none
+- 结束：2026-11-05T17:29:47+08:00 结论 **PASS**（codex_exit=0 gate_ok）；证据 /c/Users/Admin/Documents/Codex/echo_merge/EXIT_ECHO_MERGE_S4d.flag /c/Users/Admin/Documents/Codex/echo_merge/STATUS_ECHO_MERGE_S4d.md /c/Users/Admin/Documents/Codex/echo_merge/runner/logs/gate_full_echo_S4d.log /c/Users/Admin/Documents/Codex/echo_merge/runner/logs/node_test_after_echo_S4d.txt

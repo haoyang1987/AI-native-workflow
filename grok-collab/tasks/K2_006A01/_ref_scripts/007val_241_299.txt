@@ -1,0 +1,59 @@
+ 241|  }
+ 242|}
+ 243|Find-NewWrites $G1 'G1'
+ 244|Find-NewWrites $G2 'G2'
+ 245|Find-NewWrites $L2 'L2'
+ 246|Find-NewWrites $L3 'L3'
+ 247|Find-NewWrites $RG1 'RG1'
+ 248|Find-NewWrites $RG2 'RG2'
+ 249|
+ 250|$g2b = Join-Path $G2 'work\K2_007A01_greybox_g2.blend'
+ 251|$g2f = Join-Path $G2 'out\K2_007A01_g2_S05-S06.mp4'
+ 252|$g1f = Join-Path $G1 'out\K2_007A01_g1_S01-S04.mp4'
+ 253|$g1b = Join-Path $G1 'work\K2_007A01_greybox_g1.blend'
+ 254|$l3b = Join-Path $L3 'work\K2_007A01_layout_l3.blend'
+ 255|$l3e = Join-Path $L3 'EXIT_L3.json'
+ 256|$l3c = Join-Path $L3 'qa\camera_plan.json'
+ 257|$l3s = Join-Path $L3 'qa\squad_timeline.json'
+ 258|$l3h = Join-Path $L3 'qa\horde_plan.json'
+ 259|$rg1b = Join-Path $RG1 'work\K2_007A01_rerender_rg1.blend'
+ 260|$rg1f = Join-Path $RG1 'out\K2_007A01_rg1_S01-S04.mp4'
+ 261|$rg1e = Join-Path $RG1 'EXIT_RG1.json'
+ 262|$rg1c = Join-Path $RG1 'qa\camera_end_16s.json'
+ 263|$rg2b = Join-Path $RG2 'work\K2_007A01_rerender_rg2.blend'
+ 264|$rg2f = Join-Path $RG2 'out\K2_007A01_rg2_S05-S06.mp4'
+ 265|$rg2e = Join-Path $RG2 'EXIT_RG2.json'
+ 266|$wrg1 = Join-Path $Root 'ref\K2_007A01_rg1_S01-S04.mp4'
+ 267|$wrg2 = Join-Path $Root 'ref\K2_007A01_rg2_S05-S06.mp4'
+ 268|if (Test-Path $g2b) { $s=Get-Sha256 $g2b; if ($s -ne $expG2) { [void]$fails.Add("G2 work blend mutated: $s") } } else { [void]$fails.Add('G2 work blend missing') }
+ 269|if (Test-Path $g2f) { $s=Get-Sha256 $g2f; if ($s -ne $expG2film) { [void]$fails.Add("G2 film mutated: $s") } } else { [void]$fails.Add('G2 film missing') }
+ 270|if (Test-Path $g1f) { $s=Get-Sha256 $g1f; if ($s -ne $expG1film) { [void]$fails.Add("G1 film mutated: $s") } } else { [void]$fails.Add('G1 film missing') }
+ 271|if (Test-Path $g1b) { $s=Get-Sha256 $g1b; if ($s -ne $expG1) { [void]$fails.Add("G1 work blend mutated: $s") } }
+ 272|if (Test-Path $l3b) { $s=Get-Sha256 $l3b; if ($s -ne $expL3) { [void]$fails.Add("L3 work blend mutated: $s") } } else { [void]$fails.Add('L3 work blend missing') }
+ 273|if (Test-Path $l3e) { $s=Get-Sha256 $l3e; if ($s -ne $expExitL3) { [void]$fails.Add("L3 EXIT mutated: $s") } } else { [void]$fails.Add('L3 EXIT missing') }
+ 274|if (Test-Path $l3c) { $s=Get-Sha256 $l3c; if ($s -ne $expCam) { [void]$fails.Add("L3 camera_plan mutated: $s") } }
+ 275|if (Test-Path $l3s) { $s=Get-Sha256 $l3s; if ($s -ne $expSquad) { [void]$fails.Add("L3 squad_timeline mutated: $s") } }
+ 276|if (Test-Path $l3h) { $s=Get-Sha256 $l3h; if ($s -ne $expHorde) { [void]$fails.Add("L3 horde_plan mutated: $s") } }
+ 277|if (Test-Path $rg1b) { $s=Get-Sha256 $rg1b; if ($s -ne $expRg1work) { [void]$fails.Add("RG1 work blend mutated: $s") } } else { [void]$fails.Add('RG1 work blend missing') }
+ 278|if (Test-Path $rg1f) { $s=Get-Sha256 $rg1f; if ($s -ne $expRg1film) { [void]$fails.Add("RG1 film mutated: $s") } } else { [void]$fails.Add('RG1 film missing') }
+ 279|if (Test-Path $rg1e) { $s=Get-Sha256 $rg1e; if ($s -ne $expExitRg1) { [void]$fails.Add("RG1 EXIT mutated: $s") } } else { [void]$fails.Add('RG1 EXIT missing') }
+ 280|if (Test-Path $rg1c) { $s=Get-Sha256 $rg1c; if ($s -ne $expCamEnd) { [void]$fails.Add("RG1 camera_end_16s mutated: $s") } } else { [void]$fails.Add('RG1 camera_end_16s missing') }
+ 281|if (Test-Path $rg2b) { $s=Get-Sha256 $rg2b; if ($s -ne $expRg2work) { [void]$fails.Add("RG2 work blend mutated: $s") } } else { [void]$fails.Add('RG2 work blend missing') }
+ 282|if (Test-Path $rg2f) { $s=Get-Sha256 $rg2f; if ($s -ne $expRg2film) { [void]$fails.Add("RG2 film mutated: $s") } } else { [void]$fails.Add('RG2 film missing') }
+ 283|if (Test-Path $rg2e) { $s=Get-Sha256 $rg2e; if ($s -ne $expExitRg2) { [void]$fails.Add("RG2 EXIT mutated: $s") } } else { [void]$fails.Add('RG2 EXIT missing') }
+ 284|if (Test-Path $wrg1) { $s=Get-Sha256 $wrg1; if ($s -ne $expRg1film) { [void]$fails.Add("W ref RG1 film mutated: $s") } } else { [void]$fails.Add('W ref RG1 film missing') }
+ 285|if (Test-Path $wrg2) { $s=Get-Sha256 $wrg2; if ($s -ne $expRg2film) { [void]$fails.Add("W ref RG2 film mutated: $s") } } else { [void]$fails.Add('W ref RG2 film missing') }
+ 286|
+ 287|$res = [ordered]@{ validated_at=(Get-Date).ToString('yyyy-MM-ddTHH:mm:sszzz'); session_start=$SessionStart; mother_assembled=$ma; mother_modules=$mm; rg1_film=$(if(Test-Path $rg1f){Get-Sha256 $rg1f}else{'MISSING'}); rg2_film=$(if(Test-Path $rg2f){Get-Sha256 $rg2f}else{'MISSING'}); checked=$checked; fails=$fails; verdict=$(if($fails.Count -eq 0){'PASS'}else{'FAIL'}) }
+ 288|[IO.File]::WriteAllText((Join-Path $Root ("EXIT_{0}.validation.json" -f $Phase)), ($res | ConvertTo-Json -Depth 5), (New-Object Text.UTF8Encoding $false))
+ 289|if ($fails.Count -gt 0) {
+ 290|  if (Test-Path $ex) {
+ 291|    $bak = $ex + '.bak_' + (Get-Date -Format 'yyyyMMdd_HHmmss')
+ 292|    Copy-Item -LiteralPath $ex -Destination $bak -Force
+ 293|    Write-Output ("BACKED_UP_EXIT $bak")
+ 294|  }
+ 295|  if ($j) { $j.result = 'FAIL'; $j | Add-Member -NotePropertyName runner_fail_reasons -NotePropertyValue @($fails) -Force; $out = $j }
+ 296|  else { $out = [ordered]@{ result='FAIL'; stage=$Phase; runner_fail_reasons=@($fails) } }
+ 297|  [IO.File]::WriteAllText($ex, ($out | ConvertTo-Json -Depth 6), (New-Object Text.UTF8Encoding $false))
+ 298|  Write-Output ("VALIDATION FAIL: " + ($fails -join ' | '))
+ 299|} else { Write-Output 'VALIDATION PASS' }

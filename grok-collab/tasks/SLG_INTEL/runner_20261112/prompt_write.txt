@@ -1,0 +1,12 @@
+你是公司 PC 上的 Codex，执行 SLG_INTEL P0 日报 2026-11-12 的【阶段 B：筛选与成稿】。全部用简体中文。RD = 当前工作目录 C:\Users\Administrator\slg_intel\run_20261112。hop=1，不转派，不联网补抓（只用 RD\work\raw 已抓数据；为核对某条链接可做 ≤10 次轻量访问）。
+只读：RD\BRIEF.md、RD\inputs\FORMAT_v2.md（正文与附录版式，必须遵守）、RD\inputs\plan_v2_s2_s4.md（只用 §3 筛选，不要再写七节正文）、RD\inputs\filter_rules.yaml、RD\inputs\sources.yaml、RD\inputs\UX_theory_checklist.md、RD\inputs\competitor_watchlist_v1.csv、RD\work\fetch_summary.md、RD\work\raw\**。
+
+要做：
+1. 按 filter_rules.yaml 硬筛（topics）、五维打分（D1–D5 各 0–2）、分级 S/A/B/C、actionable_gate（写不出具体下一步就降 C）、reject 规则、同对象聚簇、topn 上限（筛选过程仍遵守；正文不再按七节展开，只留 3～5 张卡或「今日无重点」）。竞品变化只写与昨日商店快照相比 changed=true 的条目（What's new / 版本 / 更新日期变化），不要把 11-11 已报过、今日无新变化的机制再写进正文（例如不要重复 Top Lords 到站马车、Call of Dragons 灵魂蜡烛、Top Force 自动审批，除非今日文案或版本又变了）。Tiles Survive! 作对照组，变化可进附录或作一张卡，但不占竞品名额。收入、榜单、在投素材不写数字，需要时写「见飞书周报」。停用源（github、TapTap 预约榜、Apk Gaming、Deconstructor of Fun）不得出现在正文或附录条目里，只在「未采到的源」注明停用不抓。
+2. 按 FORMAT_v2.md 写两份文件：
+   - RD\reports\slg_intel_20261112.md：开头一句，然后 3～5 张卡，每卡恰好 4 行（发生了什么 / 和我们有什么关系 / 建议动作 / 要不要浩洋拍板）。不够 3 张合格卡就只写「今日无重点」。选题若有，作为其中一张卡并带 SEL-20261112-NN。链接可点击；无链接写「未核实」。
+   - RD\reports\slg_intel_20261112_appendix.md：六节齐全（五维分数与分级、抓取统计、未采到的源、用到的 UX 理论清单条目、原文摘录、配置版本），SHA 用 Python 对 inputs 两 yaml 重算后全长写出。
+   0 编造：所有数字只抄原文；【事实】/【假设】/【待验证】在附录里分开；不评价没抓到的东西。
+3. 自检并写 RD\reports\selfcheck_20261112.txt：正文是「今日无重点」或 3～5 卡且每卡 4 行齐、无裸 URL、停用源未出现在条目、附录六节齐全、两 yaml SHA 与 BRIEF 一致、UTF-8。任一项不符则先修文件再写自检。
+4. 写 RD\EXIT_write.json（UTF-8 无 BOM）：result PASS/FAIL，session "slg20261112_write"，stage "write"，evidence 至少含正文、附录、selfcheck 三份文件，sha256 全长小写。
+禁止：登录、发消息、上传、改 inputs 与 raw、编造。不要 sleep 等待。

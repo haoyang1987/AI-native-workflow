@@ -1,0 +1,244 @@
+{
+  "used": {
+    "label": "headless_default",
+    "flags": [
+      "--headless=new",
+      "--no-sandbox"
+    ]
+  },
+  "success": true,
+  "error": null,
+  "shots": [
+    {
+      "file": "01_home_full.png",
+      "bytes": 326306,
+      "url": "http://127.0.0.1:46753/index.html#/"
+    },
+    {
+      "file": "02_home_machines.png",
+      "bytes": 88918,
+      "selector": "#executors",
+      "url": "http://127.0.0.1:46753/index.html#/"
+    },
+    {
+      "file": "03_home_running_mac.png",
+      "bytes": 35293,
+      "selector": "article.machine[data-slot=\"mac\"]",
+      "url": "http://127.0.0.1:46753/index.html#/"
+    },
+    {
+      "file": "04_home_alerts.png",
+      "bytes": 21812,
+      "selector": "#home-alerts",
+      "url": "http://127.0.0.1:46753/index.html#/"
+    },
+    {
+      "file": "05_home_waiting.png",
+      "bytes": 85946,
+      "selector": "#waiting",
+      "url": "http://127.0.0.1:46753/index.html#/"
+    },
+    {
+      "file": "06_home_viewport_top.png",
+      "bytes": 326306,
+      "url": "http://127.0.0.1:46753/index.html#/",
+      "kind": "viewport"
+    },
+    {
+      "file": "07_l2_WEB_GAME_AI_RESKIN.png",
+      "bytes": 254329,
+      "url": "http://127.0.0.1:46753/index.html#/t/WEB_GAME_AI_RESKIN"
+    },
+    {
+      "file": "08_l2_K2_007A01.png",
+      "bytes": 269895,
+      "url": "http://127.0.0.1:46753/index.html#/t/K2_007A01"
+    },
+    {
+      "file": "09_l2_WWW_OVERSEAS_CREATIVE.png",
+      "bytes": 269607,
+      "url": "http://127.0.0.1:46753/index.html#/t/WWW_OVERSEAS_CREATIVE"
+    }
+  ],
+  "probe": {
+    "home": {
+      "title": "执行指挥台 · AI BOARD",
+      "href": "http://127.0.0.1:46753/index.html#/",
+      "hero": "执行指挥台\n数据截至 · Asia/Shanghai\n2026-11-26 17:00:00",
+      "stamp": "数据截至 · Asia/Shanghai\n2026-11-26 17:00:00",
+      "executorsHead": "执行机槽位\n1 / 3 台在跑",
+      "machines": [
+        {
+          "slot": "company-pc",
+          "task": null,
+          "className": "machine",
+          "text": "公司 PC BJQJPC-0853\n空闲"
+        },
+        {
+          "slot": "home-pc",
+          "task": null,
+          "className": "machine",
+          "text": "家里电脑 Haoyang\n空闲"
+        },
+        {
+          "slot": "mac",
+          "task": "WEB_GAME_AI_RESKIN",
+          "className": "machine active",
+          "text": "Mac\n运行中\nWEB_GAME_AI_RESKIN\n阶段 VERIFY_MAC\n已跑 18 小时\n心跳 18 小时前"
+        }
+      ],
+      "alertsText": "严格真异常 0\n\n当前没有需要立刻处理的异常",
+      "alertCount": "0",
+      "alertItems": [],
+      "incident": false,
+      "alertsHasK2": false,
+      "alertsHasReskin": false,
+      "bodyHasK2": true,
+      "waiting": [
+        {
+          "kind": "decision",
+          "title": "待拍板",
+          "count": "5",
+          "ids": [
+            "AI_APP_LANDSCAPE",
+            "AI_BOARD",
+            "K1_CLIP_WINRATE",
+            "K2_007A01",
+            "NETPUB_GATE_COURSE"
+          ]
+        },
+        {
+          "kind": "review",
+          "title": "待验收",
+          "count": "1",
+          "ids": [
+            "WWW_OVERSEAS_CREATIVE"
+          ]
+        }
+      ],
+      "clocks": [
+        {
+          "kind": "elapsed",
+          "time": "2026-11-26T16:36:00+08:00",
+          "text": "已跑 18 小时",
+          "title": "2026-11-26 16:36:00 Asia/Shanghai"
+        },
+        {
+          "kind": "heartbeat",
+          "time": "2026-11-26T16:57:40+08:00",
+          "text": "心跳 18 小时前",
+          "title": "2026-11-26 16:57:40 Asia/Shanghai"
+        }
+      ],
+      "error": null,
+      "generatedVisible": "2026-11-26 17:00:00"
+    },
+    "l2_reskin": {
+      "title": "WEB_GAME_AI_RESKIN · AI BOARD",
+      "href": "http://127.0.0.1:46753/index.html#/t/WEB_GAME_AI_RESKIN",
+      "hash": "#/t/WEB_GAME_AI_RESKIN",
+      "hero": "← 执行指挥台\nWEB_GAME_AI_RESKIN\n运行中\n数据截至 · Asia/Shanghai\n2026-11-26 17:00:00",
+      "h1": "WEB_GAME_AI_RESKIN",
+      "pills": [
+        {
+          "className": "pill run",
+          "text": "运行中"
+        }
+      ],
+      "brief": "核对本趟换皮预览的交付证据。v0.3",
+      "timeline": "本趟事件轨迹\n2 条\n11-26 16:36\n锁记录开工\n\nVERIFY_MAC\n\nRUNNING.lock\n11-26 16:58\nSTATUS\n\n启动收据\n\nSTATUS_VERIFY_MAC_START.md",
+      "artifacts": "产物审视\n独立稿\n无\n机器门证据\n无\n截图\n无\n可试玩／成片\n无",
+      "notes": null,
+      "appText": "← 执行指挥台\nWEB_GAME_AI_RESKIN\n运行中\n数据截至 · Asia/Shanghai\n2026-11-26 17:00:00\n核对本趟换皮预览的交付证据。v0.3\n本趟事件轨迹\n2 条\n11-26 16:36\n锁记录开工\n\nVERIFY_MAC\n\nRUNNING.lock\n11-26 16:58\nSTATUS\n\n启动收据\n\nSTATUS_VERIFY_MAC_START.md\n产物审视\n独立稿\n无\n机器门证据\n无\n截图\n无\n可试玩／成片\n无",
+      "error": null
+    },
+    "l2_k2": {
+      "title": "K2_007A01 · AI BOARD",
+      "href": "http://127.0.0.1:46753/index.html#/t/K2_007A01",
+      "hash": "#/t/K2_007A01",
+      "hero": "← 执行指挥台\nK2_007A01\n待拍板\n数据截至 · Asia/Shanghai\n2026-11-26 17:00:00",
+      "h1": "K2_007A01",
+      "pills": [
+        {
+          "className": "pill wait",
+          "text": "待拍板"
+        },
+        {
+          "className": "pill review",
+          "text": "待验收"
+        },
+        {
+          "className": "pill review",
+          "text": "待验收"
+        },
+        {
+          "className": "pill review",
+          "text": "待验收"
+        },
+        {
+          "className": "pill review",
+          "text": "待验收"
+        }
+      ],
+      "brief": "目标未写版本未写",
+      "timeline": "本趟事件轨迹\n4 条\n11-23 19:10\n锁记录开工\n\nRG5\n\nRUNNING.lock\n11-23 21:20\n官方 EXIT\n待验收\n\nresult=PASS\n\nEXIT_RG5.json\n11-23 21:21\n机器门校验\n待验收\n\nverdict=PASS\n\nEXIT_RG5.validation.json\n11-24 18:26\nSTATUS\n待验收\n\nRG5 制作与 G5 自检通过，failures=0。\n\nSTATUS.md",
+      "artifacts": "产物审视\n独立稿\n无\n机器门证据\n待验收\n11-23 21:21\n查看副本 ↗\n截图\n无\n可试玩／成片\n无",
+      "notes": "课题提示 · 1",
+      "appText": "← 执行指挥台\nK2_007A01\n待拍板\n数据截至 · Asia/Shanghai\n2026-11-26 17:00:00\n目标未写版本未写\n本趟事件轨迹\n4 条\n11-23 19:10\n锁记录开工\n\nRG5\n\nRUNNING.lock\n11-23 21:20\n官方 EXIT\n待验收\n\nresult=PASS\n\nEXIT_RG5.json\n11-23 21:21\n机器门校验\n待验收\n\nverdict=PASS\n\nEXIT_RG5.validation.json\n11-24 18:26\nSTATUS\n待验收\n\nRG5 制作与 G5 自检通过，failures=0。\n\nSTATUS.md\n产物审视\n独立稿\n无\n机器门证据\n待验收\n11-23 21:21\n查看副本 ↗\n截图\n无\n可试玩／成片\n无\n课题提示 · 1",
+      "error": null
+    },
+    "l2_www": {
+      "title": "WWW_OVERSEAS_CREATIVE · AI BOARD",
+      "href": "http://127.0.0.1:46753/index.html#/t/WWW_OVERSEAS_CREATIVE",
+      "hash": "#/t/WWW_OVERSEAS_CREATIVE",
+      "hero": "← 执行指挥台\nWWW_OVERSEAS_CREATIVE\n待验收\n数据截至 · Asia/Shanghai\n2026-11-26 17:00:00",
+      "h1": "WWW_OVERSEAS_CREATIVE",
+      "pills": [
+        {
+          "className": "pill review",
+          "text": "待验收"
+        },
+        {
+          "className": "pill review",
+          "text": "待验收"
+        },
+        {
+          "className": "pill review",
+          "text": "待验收"
+        },
+        {
+          "className": "pill review",
+          "text": "待验收"
+        },
+        {
+          "className": "pill review",
+          "text": "待验收"
+        }
+      ],
+      "brief": "审阅海外创意样稿，确认首轮试读范围。S0",
+      "timeline": "本趟事件轨迹\n3 条\n11-18 17:00\nSTATUS\n待验收\n\n自检通过\n\nSTATUS_S0.md\n11-18 17:01\n官方 EXIT\n待验收\n\nresult=PASS\n\nEXIT_S0.json\n11-18 17:02\n机器门校验\n待验收\n\nverdict=PASS\n\nEXIT_S0.validation.json",
+      "artifacts": "产物审视\n独立稿\n海外创意试读稿\n开场先展示同一场景中的选择，再交代选择带来的结果。\n审阅重点为场景是否清楚、结果是否能被读懂。\n查看副本 ↗\n机器门证据\n待验收\n11-18 17:02\n查看副本 ↗\n截图\n无\n可试玩／成片\n无",
+      "notes": "课题提示 · 1",
+      "appText": "← 执行指挥台\nWWW_OVERSEAS_CREATIVE\n待验收\n数据截至 · Asia/Shanghai\n2026-11-26 17:00:00\n审阅海外创意样稿，确认首轮试读范围。S0\n本趟事件轨迹\n3 条\n11-18 17:00\nSTATUS\n待验收\n\n自检通过\n\nSTATUS_S0.md\n11-18 17:01\n官方 EXIT\n待验收\n\nresult=PASS\n\nEXIT_S0.json\n11-18 17:02\n机器门校验\n待验收\n\nverdict=PASS\n\nEXIT_S0.validation.json\n产物审视\n独立稿\n海外创意试读稿\n开场先展示同一场景中的选择，再交代选择带来的结果。\n审阅重点为场景是否清楚、结果是否能被读懂。\n查看副本 ↗\n机器门证据\n待验收\n11-18 17:02\n查看副本 ↗\n截图\n无\n可试玩／成片\n无\n课题提示 · 1",
+      "error": null
+    }
+  },
+  "log": [
+    "==== ATTEMPT headless_default flags=['--headless=new', '--no-sandbox'] ====",
+    "LAUNCH headless_default: /usr/bin/google-chrome --remote-debugging-port=35693 --remote-debugging-address=127.0.0.1 --user-data-dir=/tmp/board_next_preview_chrome/headless_default --no-first-run --no-default-browser-check --disable-dev-shm-usage --disable-extensions --disable-background-networking --disable-sync --disable-translate --metrics-recording-only --no-default-browser-check --safebrowsing-disable-auto-update --window-size=1440,1100 --headless=new --no-sandbox about:blank",
+    "DEBUG_OK headless_default: {\"Browser\": \"Chrome/156.0.8078.47\", \"File-Path-Style\": \"posix\", \"Protocol-Version\": \"1.3\", \"User-Agent\": \"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36\", \"V8-Version\": \"15.6.75.19\", \"WebKit-Version\": \"537.36 (@1d17a2e2ee147bb7d6ae2ab6abdb3a2510c17775)\", \"webSocketDebuggerUrl\": \"ws://127.0.0.1:35693/devtools/browser/be63e3d4-6f76-4b6c-bbcb-f2c8922cc540\"}",
+    "HOME_READY title=执行指挥台 · AI BOARD hash=#/",
+    "l2_reskin_READY title=WEB_GAME_AI_RESKIN · AI BOARD hash=#/t/WEB_GAME_AI_RESKIN",
+    "l2_k2_READY title=K2_007A01 · AI BOARD hash=#/t/K2_007A01",
+    "l2_www_READY title=WWW_OVERSEAS_CREATIVE · AI BOARD hash=#/t/WWW_OVERSEAS_CREATIVE",
+    "CHROME_EXIT headless_default rc=0 stderr=/workspace/tasks/WORKBENCH_VIZ/out_board_next/review_pack_20261127/chrome_stderr_headless_default.log",
+    "STDERR_TAIL headless_default:\n[2803069:2803093:1127/113041.131566:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[2803069:2803093:1127/113044.140160:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[2803069:2803093:1127/113044.140326:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[2803069:2803093:1127/113044.140418:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n\nDevTools listening on ws://127.0.0.1:35693/devtools/browser/be63e3d4-6f76-4b6c-bbcb-f2c8922cc540\n[2803069:2803093:1127/113044.612608:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[2803069:2803093:1127/113044.612639:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[2803069:2803069:1127/113044.646121:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.Properties.GetAll: object_path= /org/freedesktop/UPower/devices/DisplayDevice: unknown error type: ",
+    "SUCCESS headless_default"
+  ],
+  "chrome_path": "/usr/bin/google-chrome",
+  "base": "http://127.0.0.1:46753/",
+  "viewport": {
+    "width": 1440,
+    "height": 1100
+  }
+}

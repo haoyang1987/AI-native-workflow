@@ -1,0 +1,20 @@
+SLG_INTEL 2026-11-18 阶段 B 自检
+结果：PASS（UX 在 box 成稿；非 Codex astra max EXIT_write）
+执行时机器时间：2026-11-18T07:38:50+08:00
+说明：公司 PC Codex 终端通道两次失败后，阶段 A 已用管理员 Python 跑完（EXIT_fetch PASS）；阶段 B 由 UX 按 FORMAT_v3 成稿。
+
+PASS | 日报条数 | 8 条，目标 6–8 条
+PASS | 视频原型数 | 8 条；每条观看页 YouTube oEmbed HTTP 200
+PASS | 正文 1–8 四行齐 | 看到了什么 / 和我们有什么关系 / 我们能怎么用 / 要不要浩洋拍板
+PASS | 有无禁用表述 | 正文无「今日无重点」
+PASS | 开头与缺口说明 | 开头为今日结论；数量达标，源级缺口在附录
+PASS | 去重 | 未使用 11-16 已入报 8 条链接；11-17 未推送条目允许再用，正文 6–8 已标明
+PASS | 附录六节 | 固定六节齐全，另增成稿说明
+PASS | 配置 SHA | filter 9280490b…、sources v0.4 a11456c2…、video_sources 90ca4279…、scan_rules d27dc1f8…、FORMAT 65d05f33… 与 BRIEF 一致
+PASS | UTF-8 无 BOM | 正文与附录均为 UTF-8 无 BOM
+PASS | 未误写周报 | 未生成 slg_weekly_20261118
+PASS | 停用源 | 停用源只在附录未采到的源出现
+PASS | 商店变更 | GP 10 款字段变化只进附录，未进正文
+
+日报 sha256 bcd27d90dd07b9a9e6a58c5fc7294b2828a66c881496c30179e9aa06aab2e01c
+附录 sha256 05dc5fbe007f88f054944c279f5667919f4be255214cb6d936d23f3ecde97081

@@ -1,0 +1,44 @@
+{
+  "maxParallelPerMachine": 3,
+  "autoAdvance": [
+    "补件",
+    "Fin复核",
+    "同BRIEF重渲",
+    "自检"
+  ],
+  "askFirst": [
+    "部署",
+    "解冻CONFIG/改数值",
+    "开新阶段",
+    "真实上传/提交/发布",
+    "删除",
+    "花钱",
+    "对外发消息"
+  ],
+  "gateSelfFix": {
+    "allow": "key_or_format_only",
+    "forbid": "numeric_threshold",
+    "log": "daily_report"
+  },
+  "channels": {
+    "feishu": {
+      "script": "/home/haoyang/dispatcher/feishu/send_dm.py",
+      "chat": "oc_760b3871f16e21e7dd67592a5ebfa99c",
+      "adapterDefault": "live",
+      "network": true
+    }
+  },
+  "intake_mode": "ws",
+  "rules": [
+    {
+      "id": "K2_002P01",
+      "enabled": true,
+      "autoAdvance": [
+        "补件",
+        "Fin复核",
+        "同BRIEF重渲",
+        "自检"
+      ]
+    }
+  ]
+}

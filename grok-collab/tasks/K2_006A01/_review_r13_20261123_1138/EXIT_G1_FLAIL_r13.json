@@ -1,0 +1,170 @@
+{
+    "result":  "ASK",
+    "session":  "01a20628-2a1d-78d0-8be6-4922355980db",
+    "stage":  "G1_FLAIL_r13",
+    "failures":  1,
+    "failed_gate":  "wall_contact_then_break",
+    "base_sha_before":  {
+                            "assembled":  "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297",
+                            "modules":  "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399",
+                            "reference":  "42b4b556de141650619f554216766f2009a2b0a81eb9759b12ba24e71797f671"
+                        },
+    "base_sha_after":  {
+                           "assembled":  "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297",
+                           "modules":  "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399",
+                           "reference":  "42b4b556de141650619f554216766f2009a2b0a81eb9759b12ba24e71797f671"
+                       },
+    "work_sha256":  "86ac8612dd276e859da6eca91cb12b2e29bdb5de4408bec1645515c72a03b3cb",
+    "ask_path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\ASK_G1_FLAIL_r13.json",
+    "work_revision":  "isolated unmodified r12 input",
+    "corrected_revision_created":  false,
+    "rendered":  false,
+    "g5_performed":  false,
+    "evidence":  [
+                     {
+                         "check":  "冻结源、脚本与派活输入",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\qa\\input_verification.json",
+                         "sha256":  "07e5c9b2dbb41a6502e5c322d5086802674f53511f87ea7e84563ff90149c091"
+                     },
+                     {
+                         "check":  "源与副本逐文件校验",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\qa\\work_copy_verification.json",
+                         "sha256":  "ffffe7713b0dd328856a1eebf91e35bca043464efb04868ffd1c5ba24068f7ef"
+                     },
+                     {
+                         "check":  "母版与参考片开工前",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\qa\\base_sha_before.json",
+                         "sha256":  "1fe93370ecbe45660809e3585a49b35de8c489f2f30cfabe6b3c0eabed75c71f"
+                     },
+                     {
+                         "check":  "母版与参考片收口后",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\qa\\base_sha_after.json",
+                         "sha256":  "1fe93370ecbe45660809e3585a49b35de8c489f2f30cfabe6b3c0eabed75c71f"
+                     },
+                     {
+                         "check":  "冻结输入与缓存收口",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\qa\\frozen_inputs_after.json",
+                         "sha256":  "6873ffe8908ae7d5e3ff5a5dc4fc5892fb3f72e6058f390e97abecc31548e10c"
+                     },
+                     {
+                         "check":  "Blender CLI 与 bpy",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\qa\\blender_version.json",
+                         "sha256":  "5f301aadf8f5538298dd500ff2e946aef5526e2cdfde508f4d59a9bbdf51bf4b"
+                     },
+                     {
+                         "check":  "回环监听归属",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\qa\\mcp_listen_check.json",
+                         "sha256":  "7cd3ac1b03f22b84470758b3398e7e01cde1d56bde0085732b303876e3b8316c"
+                     },
+                     {
+                         "check":  "转换前原字节来源",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\qa\\pre_input_reuse.json",
+                         "sha256":  "0e9c0adb7bdaf45b1d73e1ccbcb02630247b7445a9cf80aaff68594db5d33a19"
+                     },
+                     {
+                         "check":  "pre 原始矩阵",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\qa\\pre_keyframe_matrices\\world_matrices.npy",
+                         "sha256":  "9e157bfa02d7c6dca4af9aebebffabd415d46ffcaedb97c2ee22ef8bc75b7ea0"
+                     },
+                     {
+                         "check":  "本轮 post 实采",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\qa\\post_keyframe_matrices.npy",
+                         "sha256":  "fe42b2245eafb1b54e5fd447cb9579e9d2e956e0f4427c33553c939ff7bc02c3"
+                     },
+                     {
+                         "check":  "逐元素原门",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\qa\\runner_matrix_validation.json",
+                         "sha256":  "b5a6911fbbbecef77e8423b3a0a11d33e29a17bbc0421c60fdc5b3257d2a5036"
+                     },
+                     {
+                         "check":  "轨迹及覆盖",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\qa\\keyframe_bake.json",
+                         "sha256":  "2b69f2bf168dce84f52207416eab0035e0f9589bf90592a5843141e7d283601f"
+                     },
+                     {
+                         "check":  "胶囊原算法等价性",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\qa\\collision_algorithm_equivalence.json",
+                         "sha256":  "ce4c2463819882ce7353229e74b75e597fed13bdce7046ccd7696af975a11f69"
+                     },
+                     {
+                         "check":  "胶囊定义",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\qa\\capsule_definition_provenance.json",
+                         "sha256":  "f1044479cc87cb49de4fb2bcd181ba0606f7fec83f8ad196edbb69cd3203489e"
+                     },
+                     {
+                         "check":  "原胶囊摘要",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\qa\\K2_006A01_g1_flail_collision_summary.json",
+                         "sha256":  "bc28eda6463ddd4446e21b9ea37f6a8fb97152109026c3f440446fa1e7388684"
+                     },
+                     {
+                         "check":  "原胶囊逐帧",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\qa\\K2_006A01_g1_flail_collision_frames.csv",
+                         "sha256":  "e7b8d386dd0b3511a37d5528a6580925e3a1305d702c02030256e43eb7d2a8bf"
+                     },
+                     {
+                         "check":  "英雄与完整墙网格",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\qa\\hero_wall_mesh_overlap.json",
+                         "sha256":  "dc3227a26bd9badf117bb770f0de44212424d097e418106fe63a4f2fe929e8a8"
+                     },
+                     {
+                         "check":  "骷髅06坐标",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\qa\\skeleton06_offset.json",
+                         "sha256":  "a09e3633e9f0fb72ae24ada335f9e07de7e8038fcd6da4da764224317d603577"
+                     },
+                     {
+                         "check":  "墙击门",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\qa\\wall_impact.json",
+                         "sha256":  "fcdfa48627b7e92aa593a100deedf403336d6ac2d1db9bd4228b2285c4442016"
+                     },
+                     {
+                         "check":  "球墙逐帧检测",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\qa\\wall_contact_frames.json",
+                         "sha256":  "a29e78636c9f7655390d28eb43ce781e865fa845fd4d68e5a6f7fa32042e45e5"
+                     },
+                     {
+                         "check":  "固定释放与离线单面测算",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\qa\\wall_cause.json",
+                         "sha256":  "efec1ffc701f8ea5ac0bfd95e1b99bc38ad08d0e5cfc8ea18bb2867f3c681eb0"
+                     },
+                     {
+                         "check":  "家具相邻帧采样",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\qa\\furniture_contact_samples.json",
+                         "sha256":  "328cb58a4f8c18521d8613f3091225b5e467cad4f1eb7c4b1573cbd19b8f755b"
+                     },
+                     {
+                         "check":  "隔离工程",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\work\\K2_006A01_greybox_g1_flail.blend",
+                         "sha256":  "86ac8612dd276e859da6eca91cb12b2e29bdb5de4408bec1645515c72a03b3cb"
+                     },
+                     {
+                         "check":  "单次测量批次",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\logs\\measurement_r13.json",
+                         "sha256":  "1f574a3a82fe8bc4c98b4b7a8ac6db6307c7d81036f2333b5589eaa8b720d352"
+                     },
+                     {
+                         "check":  "待批改动",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\ASK_G1_FLAIL_r13.json",
+                         "sha256":  "f904af5a050977c5dc9c17e3c92f0424806b6e44e37f112f51886547ab3f8664"
+                     },
+                     {
+                         "check":  "宿主身份与客户端归属",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\qa\\host_stop_request_r13.json",
+                         "sha256":  "b62e91603627c69bc7741e250772ace7fe124fc50c3d06f1a48eb4b29f29b17d"
+                     },
+                     {
+                         "check":  "宿主正常退出与端口核对",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\qa\\host_cleanup_r13.json",
+                         "sha256":  "a0a18833f9bbb0205e464ae779be6a7f8dbbf2ddc03522a6c45156a05b917375"
+                     },
+                     {
+                         "check":  "本轮交接三栏",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\BRIEF.md",
+                         "sha256":  "d6ce7c9151b29e7491b5a2847ee9cb0608a9d17806e07ca65148188a4f40b992"
+                     },
+                     {
+                         "check":  "本轮中文状态",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\STATUS.md",
+                         "sha256":  "c2ec3cb42db3606221ec83ae5447ef78310f9b03bb5bc21d18b7b1ee8ee47e11"
+                     }
+                 ]
+}

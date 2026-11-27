@@ -1,0 +1,38 @@
+{
+  "result": "PASS",
+  "session": "slg20261116_fetch",
+  "stage": "fetch",
+  "evidence": [
+    {
+      "check": "采集汇总",
+      "path": "C:\\Users\\Administrator\\slg_intel\\run_20261116\\work\\fetch_summary.md",
+      "sha256": "49678deecb9e4ae12398642678ed10acd254d9d31569638638713bf8d0b376a0"
+    },
+    {
+      "check": "主视频源采集结果",
+      "path": "C:\\Users\\Administrator\\slg_intel\\run_20261116\\work\\raw\\video_prototype\\20261116.jsonl",
+      "sha256": "eaafbd216cca623104f022e69cdeba7d38fa6f39948a5c630b3873fae7835c57"
+    },
+    {
+      "check": "商店公开页采集结果",
+      "path": "C:\\Users\\Administrator\\slg_intel\\run_20261116\\work\\raw\\store_public\\20261116.jsonl",
+      "sha256": "8431e81b43c3efed42749b6f6528e195c6f152691c3e12274d4ff7e0ffc7ae57"
+    },
+    {
+      "check": "本地自检",
+      "path": "C:\\Users\\Administrator\\slg_intel\\run_20261116\\work\\fetch_validation.json",
+      "sha256": "36290a111bcf69c99284e04fe722c4edd6aadb8a13cebdf0608ddafe4e94e335"
+    },
+    {
+      "check": "输入完整性",
+      "path": "C:\\Users\\Administrator\\slg_intel\\run_20261116\\work\\input_integrity.json",
+      "sha256": "25a9133a939ae8cbea7d8f613dbbba0166b7c075e81587c61f6090d52641ea23"
+    },
+    {
+      "check": "主扫频道台账",
+      "path": "C:\\Users\\Administrator\\slg_intel\\run_20261116\\work\\raw\\video_prototype\\20261116\\scan_ledger.json",
+      "sha256": "951662692a11acfdb0ac46c3fb6776343fce0b9ada108bad2847d4e599eb976e"
+    }
+  ],
+  "notes": "2026-11-16T06:19:24+08:00；阶段 A 已完成；全部源已按规则处理。PASS 仅表示抓取规则和交付校验通过；公开缺口见 fetch_summary.md。"
+}

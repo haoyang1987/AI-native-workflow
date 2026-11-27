@@ -1,0 +1,31 @@
+{
+  "hits": 0,
+  "frames_checked": 300,
+  "time_range_s": [
+    16,
+    26
+  ],
+  "character_frame_checks": 38584,
+  "solid_count": 295,
+  "ground_count": 50,
+  "min_clearance_m": 0.05001562568876476,
+  "method": "逐帧世界坐标胶囊轴 BVH 最近距离，轴采样间距不超过0.04m并扣除半步长保守界；封闭网格补充射线奇偶内外检测；脚底向下射线验证地面。",
+  "capsules": {
+    "squad": {
+      "radius_m": 0.5,
+      "height_m": 1.8
+    },
+    "horde": {
+      "radius_m": 0.4,
+      "height_m": 1.5
+    }
+  },
+  "dynamic_horde_excluded_from_solids": true,
+  "ui_anchors_excluded_from_solids": true,
+  "ground_tolerance_m": 0.025,
+  "ground_violations": [],
+  "static_geometry_changes": [],
+  "violations": [],
+  "csv": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_greybox_g2\\qa\\K2_007A01_g2_collision_per_frame.csv",
+  "note": "所有母版墙、门、家具与街道障碍纳入；动态角色不互作实体障碍。胶囊近似不替代后续正式动作网格验收。"
+}

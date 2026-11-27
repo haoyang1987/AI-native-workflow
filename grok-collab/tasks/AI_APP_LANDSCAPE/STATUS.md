@@ -16,3 +16,8 @@ gaps_noted: 海外UA完整SOP待验证；小红书浏览流原文未查到；副
 备注_交付: 2026-11-04 09:12 Asia/Shanghai · 例程「AI应用实践报告上午交付」公司 PC adclaw-cli report upload 成功
 handoff: /workspace/tasks/AI_APP_LANDSCAPE/HANDOFF_MORNING.md
 html_size: 26251
+
+adclaw_cli_check: PASS 2026-11-05T01:29+08 session=01a1a77e… sol max r16
+jarvis_receipt: 2026-11-05 01:48 Asia/Shanghai · P4 首选 adclaw-cli 已确认；sensortower①/agg 例程等浩洋拍
+
+dispatch_local_impl: FAIL 2026-11-06T12:47+08 session=01a1af08… astra max；WSL E_ACCESSDENIED（CodexSandboxOnline）；离线实现 PASS；证据 `evidence/dispatch_local_impl`；已报 Jarvis；看守已删

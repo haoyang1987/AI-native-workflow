@@ -1,0 +1,204 @@
+{
+  "result": "ASK",
+  "session": "01a206e8-6d91-7af3-acb5-dcfc974486e0",
+  "stage": "G1_FLAIL_r14",
+  "reason": "碎块贴合失门，进一步修改超出单面几何授权。",
+  "failures": 1,
+  "base_sha_before": {
+    "assembled": "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297",
+    "modules": "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399",
+    "reference": "42b4b556de141650619f554216766f2009a2b0a81eb9759b12ba24e71797f671"
+  },
+  "base_sha_after": {
+    "assembled": "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297",
+    "modules": "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399",
+    "reference": "42b4b556de141650619f554216766f2009a2b0a81eb9759b12ba24e71797f671"
+  },
+  "evidence": [
+    {
+      "check": "审批问题",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r14\\ASK_G1_FLAIL_r14.json",
+      "sha256": "7e057e6c38bb278f413bf5aac079d09616aff737c018db6050a6d2f65d9d00b0"
+    },
+    {
+      "check": "工作复制件",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r14\\work\\K2_006A01_greybox_g1_flail.blend",
+      "sha256": "2ca173ffe1cb24d26491506b4c0a71f3f46f1140547fbd8991d300c5ba0c01dc"
+    },
+    {
+      "check": "输入锁现场复核",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r14\\qa\\input_verification.json",
+      "sha256": "7a589a89c6ce74e159e348d73362b805177a67991a964d2650fa614c52d471ff"
+    },
+    {
+      "check": "隔离工作树及缓存",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r14\\qa\\work_copy_verification.json",
+      "sha256": "d1619f5a335fd19652eb982f97c20fae79ed42e87707d088c19479d145c4ec53"
+    },
+    {
+      "check": "母文件开工前 SHA",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r14\\qa\\base_sha_before.json",
+      "sha256": "1fe93370ecbe45660809e3585a49b35de8c489f2f30cfabe6b3c0eabed75c71f"
+    },
+    {
+      "check": "母文件收尾后 SHA",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r14\\qa\\base_sha_after.json",
+      "sha256": "1fe93370ecbe45660809e3585a49b35de8c489f2f30cfabe6b3c0eabed75c71f"
+    },
+    {
+      "check": "历史文件收尾复核",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r14\\qa\\frozen_inputs_after.json",
+      "sha256": "54ac6069413042d155aac9ba7c521a70bd16f29b847d3c0a0073207c6eec9ab2"
+    },
+    {
+      "check": "宿主归属",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r14\\qa\\host_owned_before_edit.json",
+      "sha256": "0f55da326f37ffd8595a3d09df37480c97f00204ecf2b55403426c301c13f56d"
+    },
+    {
+      "check": "Blender 版本",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r14\\qa\\blender_version.json",
+      "sha256": "5d8073ea5a9d96db2a4ebe025c493a33e4c9f879c4a51b1904af27fd69d2272c"
+    },
+    {
+      "check": "迎球面保存重开实测",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r14\\qa\\wall_geometry_r14.json",
+      "sha256": "7452e25143c766cb85232baa3b6fa2bbea2a458709b1d4304732bcc373951a83"
+    },
+    {
+      "check": "原矩阵来源",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r14\\qa\\pre_input_reuse.json",
+      "sha256": "1a75c87d3773c72d5691eb00273fb8de7ecf663cbbc1dfd09b98bf2d52bc303d"
+    },
+    {
+      "check": "原矩阵字节",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r14\\qa\\pre_keyframe_matrices\\world_matrices.npy",
+      "sha256": "9e157bfa02d7c6dca4af9aebebffabd415d46ffcaedb97c2ee22ef8bc75b7ea0"
+    },
+    {
+      "check": "修复版矩阵",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r14\\qa\\post_keyframe_matrices.npy",
+      "sha256": "fe42b2245eafb1b54e5fd447cb9579e9d2e956e0f4427c33553c939ff7bc02c3"
+    },
+    {
+      "check": "矩阵数值验证",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r14\\qa\\runner_matrix_validation.json",
+      "sha256": "b5a6911fbbbecef77e8423b3a0a11d33e29a17bbc0421c60fdc5b3257d2a5036"
+    },
+    {
+      "check": "keyframe_bake",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r14\\qa\\keyframe_bake.json",
+      "sha256": "31e6211f6efe341c7bc8a52afded05c78eb37c44fd4946c8d333ffb9348ee5c0"
+    },
+    {
+      "check": "wall_impact",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r14\\qa\\wall_impact.json",
+      "sha256": "fb272e6261a6b50c1a94a364c3614fb2602e7b6f28a49efa792d618a1a610e29"
+    },
+    {
+      "check": "逐帧墙击",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r14\\qa\\wall_contact_frames.json",
+      "sha256": "ea3d5a2311a5d9ef9eb4338dd8eab516e7c4e8d8f955307ce65a7aa21d246bc9"
+    },
+    {
+      "check": "碎块贴合",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r14\\qa\\wall_fragment_fit.json",
+      "sha256": "14c87e5b5d16657894567c14c55da8c6abfac473a390e4a91d8db78a697dd67d"
+    },
+    {
+      "check": "原可见性通道",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r14\\qa\\wall_visibility_channels.json",
+      "sha256": "b09dadc93c29c5f4afe77529647b99b4ab5839da9b66bae389fc5f73ba49d81f"
+    },
+    {
+      "check": "穿插摘要",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r14\\qa\\K2_006A01_g1_flail_collision_summary.json",
+      "sha256": "16220bbeecbdd067f7d901b0cd3512134894715d39a5bcee56afef5f71d4628f"
+    },
+    {
+      "check": "穿插逐帧",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r14\\qa\\K2_006A01_g1_flail_collision_frames.csv",
+      "sha256": "773437eb78ebaa97a1499fda4b0a0979922ed5a2acdfb609b76625948e69e5f9"
+    },
+    {
+      "check": "hero_wall_mesh_overlap",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r14\\qa\\hero_wall_mesh_overlap.json",
+      "sha256": "b3e335bcb21489303205906470cb772dbfd210e16538f7845395aeed916afa95"
+    },
+    {
+      "check": "skeleton06_offset",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r14\\qa\\skeleton06_offset.json",
+      "sha256": "a09e3633e9f0fb72ae24ada335f9e07de7e8038fcd6da4da764224317d603577"
+    },
+    {
+      "check": "collision_validator_manifest",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r14\\qa\\collision_validator_manifest.json",
+      "sha256": "5e25d2d1b820007b11472c43aee51dcafd05a637f24cfbce17a4981c29dc07ab"
+    },
+    {
+      "check": "capsule_definition_provenance",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r14\\qa\\capsule_definition_provenance.json",
+      "sha256": "ad69096323597f58f9b63c0ab1cd64321ef5677029a7eead969ca6ff2cf1fe2f"
+    },
+    {
+      "check": "胶囊算法等价性",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r14\\qa\\collision_algorithm_equivalence.json",
+      "sha256": "5e85f56bd1ddd3c1eb95bf2a2584ff1bf4a84a6766ca0f0d7b3b37d216da9795"
+    },
+    {
+      "check": "测量脚本来源",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r14\\qa\\measurement_scripts_r14.json",
+      "sha256": "c1021d4397b85d4df60bcdcb01593ed7a95972e524ddf1b076c9c5352de63142"
+    },
+    {
+      "check": "flail_setup",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r14\\qa\\flail_setup.json",
+      "sha256": "6a3ac74a6c1f4642a875fb1dd5897e03c9cd459ebfe56d45e0d5e92d32fcdcb9"
+    },
+    {
+      "check": "flail_bake",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r14\\qa\\flail_bake.json",
+      "sha256": "328ca75950472fed8c5efcb6f33d4745b27d9792b9e5125184d85fb302fd5c5d"
+    },
+    {
+      "check": "链球逐帧采样",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r14\\qa\\flail_motion_samples.json",
+      "sha256": "cfb5e2925f114d284dd52f82f5ced1054d43d8438f51829dea4de501ae93e0ab"
+    },
+    {
+      "check": "furniture_break",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r14\\qa\\furniture_break.json",
+      "sha256": "ffbed0e159c7d299df4b5e0c180d33ae8286aec034b251c4b722174eb3b0b76d"
+    },
+    {
+      "check": "家具接触采样",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r14\\qa\\furniture_contact_samples.json",
+      "sha256": "2024a389df70543bbd62ec73acdc38fa10acfd5cc78b8c6db5aac0fe89d5e94d"
+    },
+    {
+      "check": "前置门结论",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r14\\qa\\prerequisite_verdict_r14.json",
+      "sha256": "7dcf9ce487e30cb96983ff589dec2c3e3d3e4da100fc3fe0ddb7ba8f61a930a8"
+    },
+    {
+      "check": "宿主停止请求",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r14\\qa\\host_stop_request_r14.json",
+      "sha256": "f9d7cd8cc71653db24299457b7f13f95acd0bd6b18b4374d22b2f4052cebe09e"
+    },
+    {
+      "check": "宿主退出",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r14\\_mcp\\state\\host_exit.json",
+      "sha256": "04098ae56c751c249a3edbf9d0a9defbdaacd5abc8faa372788189639520e929"
+    },
+    {
+      "check": "退出及端口实测",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r14\\qa\\host_cleanup_r14.json",
+      "sha256": "a4834c7ba93ee89ee605b51f2e91deef7fc9ae5f92315952037b30e669113f8b"
+    },
+    {
+      "check": "阶段状态",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r14\\STATUS.md",
+      "sha256": "7489f1d35c3d4f614ee07314245db34c6fed72fedc1b58377c1002a32e88eb53"
+    }
+  ]
+}

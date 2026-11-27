@@ -39,7 +39,7 @@ flowchart LR
 | P1 | 小红书需浩洋在 Jarvis 私聊登录后才能搜 | `xiaohongshu` | P0 不接；日报写一行「小红书：未登录，未采」 |
 | P2 | UX Insights 在 PC Chrome 的单点登录已过期，站内数据拉不到 | 站内竞品读数（并入 `store_public` 的补充字段） | 只用公开商店页；站内字段写「需登录态·未取」 |
 | P3 | 浩洋 AdClaw 账号无 KOA 投放数据权限（403） | 竞品素材读数 | 只用 AGG 和公开页；KOA 字段写「无权限（403）·待补」，不推测投放量 |
-| P4 | Sensor Tower 走哪条路未定（adclaw-cli 公司 PC 核验 11-04 17:33 因 Codex 满载 36 轮未跑成，仍【待验证】，见 `adclaw_cli_check.md`）：浩洋 Mac 上的 adclaw-cli 自带 Sensor Tower 查询（工作账号 haoyang.zhao，同处可查竞品素材库、aggclaw）；Mac 当前离线 | `sensortower` | 公司 PC 有可用的 adclaw-cli 前，先用公开页档（见 §2 源表） |
+| P4 | Sensor Tower 走哪条路：公司 PC 第二轮核验 **PASS**（2026-11-05 01:29，见 `adclaw_cli_check.md`）——已装 adclaw-cli 0.3.17，身份 `haoyang.zhao`，版本更新/商店页变化/下载收入明细均可经 `sensortower call` 查到；公开页档保留为降级。Mac 仍可作备份入口 | `sensortower` | 首选 adclaw-cli；异常时降公开页档（见 §2 源表） |
 
 ## 2. 源怎么接
 **统一条目格式**（每源插件都输出这一种，一行一条 JSONL；对齐卡兹克的「来源/类型/对象/摘要/回链」）：
@@ -65,7 +65,7 @@ flowchart LR
 | 源（插件名） | 内容 | 需登录 | 机器 | 频率（Asia/Shanghai） | 卡点 / 降级 | 期 |
 |---|---|---|---|---|---|---|
 | `store_public` | GP + App Store 手机 SLG 公开页（iOS ID 补齐前只盯 GP，Jarvis 11-04 定；P0 先用 UX 监测清单 v1.1 前 15 款，上限 30 款/28 款确定 SLG，见 `competitor_watchlist_v1.md`）：版本、更新说明、截图/视频区、评分 | 否 | 公司 PC Codex | 每日 06:30 抓，有变化才进日报 | 清单待定（最多 30 款，UX 出、浩洋定；K1 Steam/PC 不进；Tiles Survive! 建议作对照组待定） | P0 |
-| `sensortower` ① 经 adclaw-cli（首选） | 下载/收入/榜单；版本与商店页变化明细能否查到【待验证：11-04 核验因 Codex 满载未跑成，见 `/workspace/tasks/AI_APP_LANDSCAPE/adclaw_cli_check.md`】 | 是（浩洋工作账号） | 要看公司 PC 有没有可用的 adclaw-cli【待验证，同上文件】；Mac 离线时不能每日自动跑 | 每日 06:30 | 见 P4 | P1 |
+| `sensortower` ① 经 adclaw-cli（首选） | 下载/收入/榜单；**版本与商店页变化明细【事实：能】**（第二轮 PASS，见 `/workspace/tasks/AI_APP_LANDSCAPE/adclaw_cli_check.md`）；`r`/`u` 单位【待验证】 | 是（浩洋工作账号 haoyang.zhao） | 公司 PC 已可用（BJQJPC-0853，adclaw-cli 0.3.17）；Mac 可作备份 | 每日 06:30 | 见 P4；异常降公开页 | P1 |
 | `sensortower` ② 自有账号/API | 见下方核实结果 | 是（API token） | 公司 PC | 每日 | 账号未确认 | P1 备选 |
 | `sensortower` ③ 公开页降级 | 官方公开博客、公开报告/榜单文章 | 否 | 公司 PC Codex | 每周一 | 只有趋势，没有逐款明细 | P0 |
 | `creator_play` | 各平台游戏频道/博主今天在玩什么（标题、简介、发布时间） | 多数否；部分平台【待验证】 | 公司 PC Codex | 每日 06:30 | 频道/博主名单：UX `creator_sources_v1.md`（42 个，P0 候选 15 个，含采集方式列）；只读标题和简介，不下载、不搬运 | 免登录档（YouTube RSS、X、TapTap 榜单）P0（Jarvis 11-04 定）；Twitch（需注册开发者）、Reddit（需换出口）、B站（风控）、TikTok/抖音/小红书 留 P2 |
@@ -75,8 +75,8 @@ flowchart LR
 | `feishu_internal` | 飞书已有定期材料（只读）：KOA 竞品周报（双周）、宋嫣 SLG 新品监控（带评级）、休闲周盘点、UX 新游榜 | 飞书现有权限 | Jarvis 飞书情报链路 | 跟各自原周期 | 已经过一轮人工判断，噪音低（Jarvis 11-04 定） | P0 |
 | `datalens_creative` | Datalens 竞品创意精选（每周一期，如 10-21～27 期 17 款原型、201 条视频【事实，UX 报】） | 现有权限 | 公司 PC / Jarvis | 每周 | 直接接「今日素材选题候选」（Jarvis 11-04 定） | P0 |
 | `ad_library_public` | Meta Ad Library、TikTok Creative Center 公开网页：竞品在投素材 | 否【待验证：批量抓是否限频】 | 公司 PC Codex | 每日 | 抓不了改手动看 | P0 试一次（浩洋 11-04 11:38 同意） |
-| `agg` | AGG（AppGrowing，经 adclaw-cli）竞品在投素材；查询只放公开产品名，不放内部信息 | 是 | 公司 PC（待 adclaw-cli 核验） | 每日 | 挂起，等 `adclaw_cli_check.md` | 挂起 |
-| `own_perf` | 自家素材投放达标回流（经 adclaw-cli/AGG），日报中与竞品同类动作对照 | 是 | 公司 PC（同上） | 每日 | 挂起，同上 | 挂起 |
+| `agg` | AGG（AppGrowing，经 adclaw-cli）竞品在投素材；查询只放公开产品名，不放内部信息 | 是 | 公司 PC（adclaw-cli 已核通，见 `adclaw_cli_check.md`） | 每日 | 可解挂试跑；只查公开产品名 | P1 |
+| `own_perf` | 自家素材投放达标回流（经 adclaw-cli/AGG），日报中与竞品同类动作对照 | 是 | 公司 PC（同上） | 每日 | 可随 `agg` 解挂试跑 | P1 |
 | `steam_charts` | Steam 新品与热销榜公开数据 | 否 | 公司 PC Codex | 每周 | **单独一条线给孵化**，筛选配置与 SLG 日报分开，不混入 | P1 |
 | `xiaohongshu` | 素材形态/钩子灵感、低粉爆文 | 是 | 跟 P1 登录在哪走【待验证】 | 每日 | P1：未登录就不接 | P1 |
 | `ux_insights` / `agg` | 站内竞品、AGG 素材读数 | 是 | 公司 PC Chrome | 每周 | P2/P3，见上 | P1 |
@@ -86,7 +86,8 @@ flowchart LR
 - 【事实】官方 MCP Server：2026-07 上线，给有 Sensor Tower **API 订阅**的客户用，凭现有凭据接到 ChatGPT/Claude 等工具：https://sensortower.com/blog/introducing-the-sensor-tower-mcp-server ，https://sensortower.com/mcp-server-demo
 - 【事实，第三方】API 文档要登录才能看（`app.sensortower.com/api/docs` 会跳转到登录页），用 token 鉴权：https://trysonar.app/blog/sensor-tower-api 。社区封装列出的端点里有下载/收入估算 `sales_report_estimates`、品类排名、广告素材 `ad_intel/creatives`、**版本/更新历史** `app_update/get_app_update_history`、`apps/version_history`：https://github.com/wfansh/openclaw-skills/blob/main/sensor-tower/SKILL.md ，https://rdrr.io/cran/sensortowerR/src/R/st_sales_report.R
 - 【待验证】我们的权限包不包含 API；包含的话，上面这些端点是否都开通（社区资料不代表官方保证）。
-- 【待验证】box 上没装 adclaw-cli（`which adclaw-cli` 查不到，11-04 10:55），子命令和参数这次无法确认。另有人在核，结果写到 `/workspace/tasks/AI_APP_LANDSCAPE/adclaw_cli_check.md`，以该文件为准。两件事要在公司 PC 上核：它的 Sensor Tower 查询能不能看到版本更新/商店页变化明细，还是只有下载和收入；公司 PC 有没有装、能不能用。
+- 【事实，公司 PC 核验 2026-11-05】公司 PC 已装 adclaw-cli 0.3.17，身份 `haoyang.zhao`；Sensor Tower 经 adclaw-cli 可查版本更新、商店页变化与下载/收入明细（样例 Whiteout Survival）。详见 `/workspace/tasks/AI_APP_LANDSCAPE/adclaw_cli_check.md`。
+- 【待验证】box 上仍没装 adclaw-cli（11-04 10:55）；`get_sales_report_estimates` 返回字段 `r`/`u` 的单位与币种未在原始响应中标注。
 
 ## 3. 筛选配置怎么放
 - 建议路径：`/workspace/tasks/SLG_INTEL/config/filter_rules.yaml`（主本在 box，跟规则层一样走 git 并同步 GitHub；公司 PC 跑之前拉最新版，并在日报尾部记它的 SHA）。源的启停写在同目录 `sources.yaml`。新目录和任务卡由 Jarvis 建。
@@ -166,7 +167,7 @@ cluster: {window_days: 7, same_object_merge: true}
 - 新建模块 skill、建 `SLG_INTEL` 任务卡、开例程、改 `phaser-playable-release`：浩洋拍板，Jarvis 落笔。两阶段审查只用在门脚本这类高风险多文件改动上。
 
 ## 【需浩洋决定】
-1. **公司 PC 是否装 adclaw-cli 并登录**（工作账号 haoyang.zhao）？装了，Sensor Tower 才能每天自动跑；不装就先用公开页档，Mac 在线时手动补。
+1. ~~**公司 PC 是否装 adclaw-cli 并登录**~~ → 【已核实 2026-11-05】已装 0.3.17 且 `haoyang.zhao` 可用；Sensor Tower 首选档可接（见 `adclaw_cli_check.md`）。是否立刻把 `sensortower`① / `agg` 推进程，仍请拍板。
 2. **日报推送时间**：建议每天 09:00 推飞书私聊，跟课题汇总分开发？
 3. 模块方案：只建一个 `slg-intel-daily`，原四个按 §6 归位，P0 本周只接不登录的源、手动跑 3 天。同意否？
 4. 每周监测清单（最多 30 款手机 SLG，UX 从 `competitor_list_draft.md` 出）由你定稿；Tiles Survive! 作对照组要不要（它是自家包 `com.funplus.ts.global`）？

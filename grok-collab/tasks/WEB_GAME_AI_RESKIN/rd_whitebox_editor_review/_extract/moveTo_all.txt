@@ -1,0 +1,50 @@
+# 'moveTo(' total=29
+
+----- L172 -----
+omJSON(r))}return this.cacheLengths=null,this}},ah=class extends vf{constructor(e){super(),this.type="Path",this.currentPoint=new ve,e&&this.setFromPoints(e)}setFromPoints(e){this.moveTo(e[0].x,e[0].y);for(let t=1,n=e.length;t<n;t++)this.lineTo(e[t].x,e[t].y);return this}moveTo(e,t){return this.currentPoint.set(e,t),this}lineTo(e,t){let n=new ih(this.currentPoint.c
+
+----- L172 -----
+his.type="Path",this.currentPoint=new ve,e&&this.setFromPoints(e)}setFromPoints(e){this.moveTo(e[0].x,e[0].y);for(let t=1,n=e.length;t<n;t++)this.lineTo(e[t].x,e[t].y);return this}moveTo(e,t){return this.currentPoint.set(e,t),this}lineTo(e,t){let n=new ih(this.currentPoint.clone(),new ve(e,t));return this.curves.push(n),this.currentPoint.set(e,t),this}quadraticCurv
+
+----- L4576 -----
+:i.gate.z-.6,color:"#f1867b"}])]}function sD(i=xt){Dt.fillStyle="#16282b",Dt.fillRect(0,0,560,500),Dt.lineWidth=1,Dt.strokeStyle="#263a3d";for(let t=-8;t<=8;t+=2)Dt.beginPath(),Dt.moveTo(Ma(t,-14).x,0),Dt.lineTo(Ma(t,10).x,500),Dt.stroke();for(let t=-14;t<=10;t+=2)Dt.beginPath(),Dt.moveTo(0,Ma(0,t).y),Dt.lineTo(560,Ma(0,t).y),Dt.stroke();let e=Ma(0,i.gate.z).y;Dt.f
+
+----- L4576 -----
+ineWidth=1,Dt.strokeStyle="#263a3d";for(let t=-8;t<=8;t+=2)Dt.beginPath(),Dt.moveTo(Ma(t,-14).x,0),Dt.lineTo(Ma(t,10).x,500),Dt.stroke();for(let t=-14;t<=10;t+=2)Dt.beginPath(),Dt.moveTo(0,Ma(0,t).y),Dt.lineTo(560,Ma(0,t).y),Dt.stroke();let e=Ma(0,i.gate.z).y;Dt.fillStyle="#7d9a9a",Dt.fillRect(15,e,530,10),Dt.fillStyle="#b8cece",Dt.font="22px sans-serif",Dt.fillTex
+
+----- L4576 -----
+illText("城墙线",15,e-8),i.waves.forEach(t=>{let n=Ma(t.entry.x,t.entry.z),r=Ma(t.targetX,i.gate.z-.6);Dt.strokeStyle="#b87467",Dt.setLineDash([8,7]),Dt.lineWidth=2,Dt.beginPath(),Dt.moveTo(n.x,n.y),Dt.lineTo(r.x,r.y),Dt.stroke(),Dt.setLineDash([])});for(let t of pM(i)){let n=Ma(t.x,t.z);Dt.fillStyle=t.color,Dt.strokeStyle=t.color,Dt.lineWidth=2,(t.key==="gun"||t.key.
+
+----- L4586 -----
+turn this.chapter.spawn;for(let h=1;h<c.length;h++)if(o<=c[h].t){let f=c[h-1],u=c[h],d=n((o-f.t)/(u.t-f.t||1),0,1);return{x:f.x+(u.x-f.x)*d,z:f.z+(u.z-f.z)*d}}return c[c.length-1]}moveTo(o){this.target={x:o.x,z:o.z},this.input={x:0,z:0}}setMove(o,c){let h=Math.max(1,Math.hypot(o,c));this.input={x:o/h,z:c/h},this.target=null}playerRadius(){return(this.loadout.mace||
+
+----- L4586 -----
+1.65),this.configure("crew",this.local>1?"heavy":"archer"),this.configure("top",this.local<1.4?"archer":this.local<2.35?"flame":"cannon")),!["loadout","module"].includes(c))){this.moveTo(this.pathPosition(this.local+.12));for(let R=0;R<this.chapter.skills.length;R++)this.local>=this.chapter.skills[R]&&!this.firedSkills.has(R)&&(this.pulse()?this.firedSkills.add(R):
+
+----- L4673 -----
+t i=1;i<path.length;i++)if(t<=path[i].t){const a=path[i-1],b=path[i],k=clamp((t-a.t)/(b.t-a.t||1),0,1);return{x:a.x+(b.x-a.x)*k,z:a.z+(b.z-a.z)*k};}return path[path.length-1];}\r
+ moveTo(p){this.target={x:p.x,z:p.z};this.input={x:0,z:0};}\r
+ setMove(x,z){const m=Math.max(1,Math.hypot(x,z));this.input={x:x/m,z:z/m};this.target=null;}\r
+ playerRadius(){return ((this.
+
+----- L4694 -----
+onfigure('crew',this.local>1?'heavy':'archer');this.configure('top',this.local<1.4?'archer':this.local<2.35?'flame':'cannon');}\r
+   if(!['loadout','module'].includes(scene)){this.moveTo(this.pathPosition(this.local+.12));for(let i=0;i<this.chapter.skills.length;i++)if(this.local>=this.chapter.skills[i]&&!this.firedSkills.has(i)){if(this.pulse())this.firedSkills.ad
+
+----- L4730 -----
+omJSON(s))}return this.cacheLengths=null,this}},tr=class extends Ua{constructor(t){super(),this.type="Path",this.currentPoint=new _t,t&&this.setFromPoints(t)}setFromPoints(t){this.moveTo(t[0].x,t[0].y);for(let e=1,n=t.length;e<n;e++)this.lineTo(t[e].x,t[e].y);return this}moveTo(t,e){return this.currentPoint.set(t,e),this}lineTo(t,e){let n=new Ks(this.currentPoint.c
+
+----- L4730 -----
+his.type="Path",this.currentPoint=new _t,t&&this.setFromPoints(t)}setFromPoints(t){this.moveTo(t[0].x,t[0].y);for(let e=1,n=t.length;e<n;e++)this.lineTo(t[e].x,t[e].y);return this}moveTo(t,e){return this.currentPoint.set(t,e),this}lineTo(t,e){let n=new Ks(this.currentPoint.clone(),new _t(t,e));return this.curves.push(n),this.currentPoint.set(t,e),this}quadraticCurv
+
+----- L8954 -----
+1752,a=.75){let o=new pe(this.geo.ring,this.mat(r,!0,a));return o.rotation.x=-Math.PI/2,o.position.set(e,.065,n),o.scale.setScalar(s),t.add(o),o}arch(t,e,n,s,r,a,o){let l=new cs;l.moveTo(-r/2,0),l.lineTo(r/2,0),l.lineTo(r/2,a-r/2),l.absarc(0,a-r/2,r/2,0,Math.PI,!1),l.lineTo(-r/2,0);let c=new pe(new or(l,12),this.mat(o));return c.position.set(e,n,s),t.add(c),c}soldi
+
+----- L8954 -----
+!1;function rd(i){if(["module","loadout","freeze"].includes(et.chapter.scene)||((et.mode==="demo"||et.state==="ready")&&un(),me))return;let t=hn.pointer(i.clientX,i.clientY);t&&et.moveTo(t)}tt("world").onpointerdown=i=>{Jo=!0,tt("world").setPointerCapture(i.pointerId),rd(i)};tt("world").onpointermove=i=>{Jo&&rd(i)};tt("world").onpointerup=()=>Jo=!1;tt("world").onpo
+
+----- L8965 -----
+ct;h.setAttribute("position",new $e(c.map(u=>u*o),3)),h.computeVertexNormals();let f=new at(h,t);return f.material.side=Ct,l.add(f),f}function zs(i,e,t,n,r,s,a,l,o){let c=new Si;c.moveTo(-a*.51,-o*.5),c.lineTo(a*.51,-o*.5),c.lineTo(a*.55,o*.21),c.lineTo(a*.32,o*.42),c.lineTo(0,o*.55),c.lineTo(-a*.32,o*.42),c.lineTo(-a*.55,o*.21),c.closePath();let h=Em("hull:"+a+":"
+
+----- L8965 -----
+nd",a.lineCap="round";for(let[A,j]of[[1.4,e?"#aabbbc47":"#92926936"],[1.14,e?"#e8e8d270":"#dac198a6"],[.85,e?"#dce3da":"#d4c395"]]){a.strokeStyle=j,a.lineWidth=A*n,a.beginPath(),a.moveTo(l(J[0].x),o(J[0].z));for(let M=1;M<J.length;M++)a.lineTo(l(J[M].x),o(J[M].z));a.stroke()}}}if(i.marchRoads)for(let J of i.marchRoads)g(J.map(f));else g([u,d,m,p]),g([m,f("small_a")

@@ -1,0 +1,54 @@
+{
+  "stage": "RG3",
+  "result": "PASS",
+  "film_sha256": "6b82433e9657af6ef0b179dca0fe8d8c8447026b428706000cc4688d439f1cca",
+  "silent_playback": {
+    "result": "PASS",
+    "observation": "可见 ffplay 窗口以默认 1.0 倍速播放，关闭音频和丢帧，顺序 0–744。进程墙钟 29.283 秒，正常退出。战场、失败面板、宣传棚的窗口截图依次可辨。",
+    "evidence": [
+      "qa/g5_playback.json",
+      "logs/ffplay.log",
+      "qa/playback_contact.png"
+    ]
+  },
+  "small_screen": {
+    "result": "PASS",
+    "observation": "360×450 的实播窗口中，能辨认队形展开、五人减至两人、螺带包裹、最后落点、失败面板和摩托。敌群远景密集，头顶数字和商店小字偏淡。",
+    "evidence": [
+      "qa\\playback\\ffplay_010.png",
+      "qa\\playback\\ffplay_140.png",
+      "qa\\playback\\ffplay_300.png",
+      "qa\\playback\\ffplay_401.png",
+      "qa\\playback\\ffplay_511.png",
+      "qa\\playback\\ffplay_650.png",
+      "qa\\playback\\ffplay_700.png",
+      "qa\\playback\\ffplay_742.png"
+    ]
+  },
+  "keyframe_contact": {
+    "result": "PASS",
+    "observation": "14 张灰模关键帧覆盖衔接、横扫、点地、三组倒地、回血、失败、1454/1455 硬切和末样本。四镜并排图保留了横道位置、扫带宽度、旋涡遮挡和宣传首帧动感的可见差异。",
+    "frames": [
+      781,
+      931,
+      1051,
+      1089,
+      1143,
+      1181,
+      1291,
+      1390,
+      1401,
+      1427,
+      1454,
+      1455,
+      1519,
+      1525
+    ],
+    "evidence": [
+      "qa/keyframe_contact.png",
+      "qa/compare_contact.png",
+      "qa/camera_comparison.json"
+    ]
+  },
+  "scope": "观看依据为完整可见播放的进程、PTS 记录以及实播窗口截取和逐镜图像审阅。"
+}

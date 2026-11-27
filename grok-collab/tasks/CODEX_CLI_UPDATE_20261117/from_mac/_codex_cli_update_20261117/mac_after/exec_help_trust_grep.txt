@@ -1,0 +1,12 @@
+24:          Examples: - `-c model="o3"` - `-c 'sandbox_permissions=["disk-full-read-access"]'` - `-c
+53:  -s, --sandbox <SANDBOX_MODE>
+54:          Select the sandbox policy to use when executing model-generated shell commands
+59:          Route approval requests through automatic review using the workspace-write sandbox
+61:      --dangerously-bypass-approvals-and-sandbox
+62:          Skip all confirmation prompts and execute commands without sandboxing. EXTREMELY
+63:          DANGEROUS. Intended solely for running in environments that are externally sandboxed
+65:      --dangerously-bypass-hook-trust
+66:          Run enabled hooks without requiring persisted hook trust for this invocation. DANGEROUS.
+90:      --trust
+91:          Save trust for this project and future chats, including MCP commands outside the sandbox.
+92:          Persists even with --ephemeral. Does not override an explicitly untrusted project

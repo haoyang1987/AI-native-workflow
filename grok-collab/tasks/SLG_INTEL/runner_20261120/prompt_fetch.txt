@@ -1,0 +1,38 @@
+你是公司 PC 上的 Codex，执行 SLG_INTEL 2026-11-20 的【阶段 A：抓取】。全部说明文字用简体中文。
+只读：RD\BRIEF.md、RD\inputs\RULES_AGENTS_S6.md、RD\inputs\plan_v2_s2_s4.md（只用 §2 统一条目格式）、RD\inputs\sources.yaml、RD\inputs\video_sources_v1.md、RD\inputs\video_sources_scan_rules_v1.md、RD\inputs\FORMAT_v3.md、两份 csv。RD = C:\Users\Administrator\slg_intel\run_20261120（当前工作目录）。上次成功基线只读：C:\Users\Administrator\slg_intel\run_20261119\work\raw\。不读其他任务历史。hop=1，不再转派。
+
+要做：
+1. 在 RD\work\sources\<源名>\ 写 fetch.py（Python 3.12 已装；只用标准库或已装库，必要时 pip install --user requests feedparser）。每源输出 RD\work\raw\<源名>\20261120.jsonl，一行一条，字段严格按 plan §2（id/source/type/object/title/summary/url/fetched_at(+08:00)/published_at/login_required/login_used/metrics/raw_ref/lang/region）。失败写 RD\work\raw\<源名>\20261120.error（写原因）并跳过，不拖垮其他源。每源 README.md ≤30 行。可在 metrics 增补：is_video_proto（是否为能点开的视频/试玩）、link_checked（true/false）、link_check_method（如 youtube_oembed / http）、active_source（是否近 90 天有更新）等，不要删标准字段。
+2. 源与范围（总时长控制在 45 分钟内，单请求超时 20s，礼貌限频）。sources.yaml 里 enabled:false 的源和 creators_disabled 列出的博主/榜单一律不抓，只写 .error「停用不抓」。今日窗口：视频/博主条目只收 published_at 晚于 2026-11-19T07:21:00+08:00 的新内容（上一次已推送日报交件之后）。不要下载视频文件。和 prior_reports 及 already_listed_prototypes.txt 中已用过的视频链接去重，不要把 11-16、11-17、11-18、11-19 已入报的同一条再写入充数（含 11-18 补入的 Topdeck Automat、Bannerlings、Clicky Islands，以及 11-19 的 Graveyard Orbit、Adapt、AlcheMice、Burdenfall、Dig! Dig! Dino!、Crusader Kings III: Silk and Silver）。
+
+   主源 video_prototype（日报主扫 video_sources_v1.md，严格执行 video_sources_scan_rules_v1.md）：
+   - 先对清单里每个 YouTube 源拉 RSS，核「最近一条」时间；只把近 90 天有更新的源（最近一条 published_at >= 2026-08-22）当日常扫描，写入其新视频条目。
+   - 以下只保留防重复误核、不指望供新片，即使 RSS 偶有旧条也不写入 jsonl 充数：TouchArcade、Homa、Voodoo、Lilith 公司频道、Kwalee、FunPlus 公司频道、Supersonic、Whiteout Survival 官方。在 fetch_summary 注明「防重复、非日更」。
+   - Steam / IGN / GameTrailers / GameSpot / PC Gamer / Google Play 必须再按「放置、经营、策略、生存、试玩广告」筛，并核单条链接能打开（YouTube 用 oEmbed 或等价公开接口；非 YouTube 用 HTTP 状态+标题）。与课题无关的大作预告（如只谈 GTA 6 且无放置/经营/策略/生存/试玩广告点）不要写入 jsonl。
+   - Last War、Age of Apes、Puzzles & Survival 可收视频，但 object/title/summary 不要写成「官方」。
+   - Deconstructor of Fun 仍在 creators_disabled：即使出现在 video_sources_v1.md 也不得请求、不得写入 jsonl，只写 .error 或 summary「停用不抓」。PocketGamerbiz 只作背景：可记入 raw 备查，但必须标 background_only=true，不得当作视频原型候选。
+   - Steam Next Fest 写 .error「开展前不当日常源（仅有 2027-02 预告页）」，不要当日常源扫。
+   - Kingshot 官方 feed 若仍为空，标缺口，不编条目。
+   - 每条拟保留的视频链接必须先核验能打开，打不开就不要写入 jsonl（在 summary 记失败链接，不编）。
+   - 新频道必须先核真实存在（RSS 或频道页能打开且是该名称），不编频道、不编链接。
+
+   creator_play：creator_sources_v1.csv 中优先级=P0 且免登录的 YouTube 走 RSS，同样只收 11-19T07:21+08:00 之后的视频；与 video_prototype 已出现的 url 去重。必须跳过 creators_disabled：TapTap 安卓预约榜、Apk Gaming（YouTube UCkeDo2NpXfi-PW3Kw2O745w）、Deconstructor of Fun（YouTube UCbJdp9rI3sDhVzKKZkWDZuw）。X 公开页能免登录抓就抓，不能就写失败原因。可用 11-19 creator_play jsonl 去重。
+
+   store_public：watchlist 分区=监测清单的 30 款 + 自家对照组 Tiles Survive!，GP 公开页（hl=en&gl=US）：版本号、最近更新日期、What's new、评分、评分数、安装量档；若商店页挂了预告片/官方视频，把视频 URL 另写一条（type 可用 creative 或在 metrics 标 store_trailer=true），并核验能打开。快照 HTML 存 RD\work\snap\store\。以 11-19 jsonl 为基线逐款比对，metrics 写 baseline_ref=20261119、changed=true/false（版本号、What's new、更新日期任一不同即为变化）。jsonl 仍写全部成功抓到的款，供下周周报归类。有 iOS 链接的可顺带抓，失败不影响。基线缺失则标 baseline_missing=true，退回「更新日期为 2026-11-19 至 2026-11-20」。纯版本变更不是日报正文材料，但必须抓全供周报。
+
+   steam_public：公开页预告与实玩，聚焦放置/经营/策略/可迁到孵化或 K2 的玩法；读不到就写 .error 标缺口，不编。不要把 Steam Next Fest 预告页当 Demo 列表。
+
+   sensortower_public：今天周五，不是周报日。若公开博客/文中有可看的素材或试玩案例且链接能打开，可单条进 jsonl 供日报候选；榜单结论留给周一周报，不要为日报去凑榜单数字。失败写 .error。不要登录。
+
+   ad_library_public：优先试 Google Ads Transparency 落地页 https://adstransparency.google.com/ 。若未登录就能检索到带视频的游戏/试玩广告，核验链接后写入；若只能打开落地页、无法完成检索，写 .error「落地页可开、检索未完成，标缺口」，不要写成已经能抓广告。Meta Ad Library、TikTok 广告库检索维持缺口，写 .error「维持缺口，不写成已能抓」，不要声称已检索。
+
+   x_public：没有账号清单，写 .error「账号清单待补」（不编账号）。不要用 X 上 Pocket Gamer 之类文字通稿凑日报条数。
+   industry_news：写 .error「RSS 列表待补」，不要自建清单。
+   github：enabled:false，写 .error「停用不抓」。
+   feishu_internal：本轮不拉群、不重抓；写 .error「不重抓；inbox\\jarvis_fyi_20261116.md 可供筛选补充，不改写飞书结论；飞书群未接入」。
+   datalens_creative 及所有 P1 登录源（adclaw Sensor Tower、小红书、AGG、UX Insights、own_perf）：不接，写 .error「登录态源未采」。
+
+3. 写 RD\work\fetch_summary.md（中文 UTF-8）：每源 采集数/状态/失败原因、视频原型候选数（能打开的视频或试玩链接条数）、商店相对 11-19 变化的款数、近 90 天日常扫描源名单、防重复非日更源名单、缺口源。
+4. 最后写 RD\EXIT_fetch.json（UTF-8 无 BOM）。result PASS 条件：已按规则处理全部应处理的源（成功 jsonl 或 .error 原因）；video_prototype 已按扫描规则跑完日常源（允许 0 条新视频，但须在 summary 写明扫描了哪些源、缺口在哪）；evidence 至少列 fetch_summary.md、video_prototype 的 jsonl 或 .error、store_public 的 jsonl 或 .error，每项 sha256 全长小写（Python hashlib）。session 填 "slg20261120_fetch"，stage 填 "fetch"。notes 用机器时间（执行时本地时间，不要手写一个未来时间）。
+
+禁止：登录任何账号、下载视频、发帖/上传/发消息、改 inputs、改既有 run（含 11-16、11-17、11-18）、编造任何数据或链接、抓取停用源、把 Meta/TikTok/Steam Next Fest/停用源写成已能抓。不要 sleep 等待。

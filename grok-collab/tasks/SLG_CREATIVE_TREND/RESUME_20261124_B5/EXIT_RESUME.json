@@ -1,0 +1,402 @@
+{
+  "session": "01a07190-b4f6-77d1-8dae-fec4f1f4e7c0",
+  "turn_id": "01a20f02-0e33-71f2-a3c1-42b7c5d9e23d",
+  "pid": 15169,
+  "requested": {
+    "model": "gpt-6.2-astra",
+    "effort": "ultra",
+    "service_tier": "default"
+  },
+  "actual": {
+    "model": "gpt-6.2-astra",
+    "effort": "max",
+    "service_tier": null
+  },
+  "speed_evidence": "本轮 turn_context 未披露速度",
+  "started_at": "2026-11-25T03:22:56+08:00",
+  "deadline": "2026-11-25T04:52:56+08:00",
+  "queue_excluded": true,
+  "hop": 1,
+  "stage": "B5",
+  "result": "PARTIAL",
+  "required_content_goal": "COMPLETE",
+  "mandatory_completed": 1,
+  "mandatory_requested": 1,
+  "mandatory_rank_slots_completed": 3,
+  "mandatory_files": [
+    {
+      "编号": "E01",
+      "素材ID": "cc70875bd1cb9e7a27f64e4b7e71c97b-202",
+      "产品": "Viking Rise",
+      "商店ID": "6443577184",
+      "冻结位置": "2026-08#7 / 2026-09#7 / 2026-10#7",
+      "覆盖席位": "3",
+      "主形式": "G",
+      "主形式中文": "直接玩法",
+      "直接玩法子类": "资源经营／基地建造",
+      "后段玩法子类": "资源经营／基地建造",
+      "严格同场": "排除或不适用",
+      "预测": "待判",
+      "同局重置": "画面未见",
+      "结果复盘": "待判",
+      "瓶颈解除": "待判",
+      "镜头观察": "0–3秒大锤砸开岩口，水与鱼群落入河道。4–13秒人物离岸，拖出围栏并放置建筑。14–16秒有野兽在墙外。22–28秒圈入金色资源点，设施出现。35–39秒绿影覆盖河道，木桥成形，人员到达对岸。开头未建立独立人物困境。",
+      "镜头族观察": "瀑布放鱼转围栏、资源点与桥",
+      "时长秒": "47.74",
+      "逐秒帧数": "48",
+      "本地原片": "raw/原片/cc70875bd1cb9e7a27f64e4b7e71c97b-202.mp4",
+      "原片SHA256": "1cc5fb4d3cbe4efe8fa4d4dc7322470fba1f8ef123b7c97ad4be63dfb078b413",
+      "MD5": "cc70875bd1cb9e7a27f64e4b7e71c97b",
+      "逐秒图": "evidence/逐秒总览/E01.jpg",
+      "全长分镜": "evidence/全长分镜/E01_01.jpg",
+      "AGG素材页": "https://appgrowing-global.youcloud.com/material/cc70875bd1cb9e7a27f64e4b7e71c97b-202"
+    }
+  ],
+  "optional_after_mandatory": {
+    "requested_slots": 71,
+    "requested_ids": 33,
+    "classified_slots": 48,
+    "classified_ids": 19,
+    "remaining_slots": 23,
+    "remaining_ids": 14
+  },
+  "prior_remaining_74": {
+    "requested_slots": 74,
+    "requested_ids": 34,
+    "classified_slots": 51,
+    "classified_ids": 20,
+    "remaining_slots": 23,
+    "remaining_ids": 14
+  },
+  "prior_unknown_historical_91": {
+    "requested_slots": 91,
+    "requested_ids": 44,
+    "classified_slots": 68,
+    "classified_ids": 30,
+    "remaining_slots": 23,
+    "remaining_ids": 14
+  },
+  "rank_goal": "沿用冻结的 48 格，新增月榜为 0",
+  "completion_reason": "必做和额度内余量已补判。完整原片已达 20 份上限，剩余 23 席，待独立验收。",
+  "finished_at": "2026-11-25T03:41:40+08:00",
+  "elapsed_seconds": 1124,
+  "root": "/Users/zhaohaoyang/Documents/Codex/2026-11-19/slg-ai-slg/RESUME_20261124_B5",
+  "usage": {
+    "research_queries": 7,
+    "query_limit": 12,
+    "cli_calls": 5,
+    "new_full_films": 20,
+    "film_limit": 20,
+    "added_paid_queries": 0,
+    "unique_finished_sha256": 20,
+    "one_second_frames": 841,
+    "additional_paid_queries": 0,
+    "new_monthly_rank_queries": 0
+  },
+  "coverage": {
+    "products": 8,
+    "cells": 48,
+    "slots": 927,
+    "new_rank_slots": 0,
+    "new_rank_queries": 0,
+    "cells_at_20": 45,
+    "natural_small_pools": [
+      15,
+      6,
+      6
+    ],
+    "cells_with_new_classifications": 6,
+    "rank_slots": 927,
+    "panel": {
+      "combined": {
+        "slots": 927,
+        "videos": 645,
+        "B4_classified": 499,
+        "B5_classified": 550,
+        "unknown_video_slots": 95,
+        "video_forms": {
+          "G": 355,
+          "Z": 90,
+          "U": 38,
+          "D": 120,
+          "X": 37,
+          "Q": 5
+        },
+        "containers": {
+          "video": 645,
+          "playable": 147,
+          "full_screen": 73,
+          "image": 2,
+          "banner": 60
+        }
+      },
+      "Facebook": {
+        "slots": 480,
+        "videos": 478,
+        "B4_classified": 386,
+        "B5_classified": 437,
+        "unknown_video_slots": 41,
+        "video_forms": {
+          "G": 275,
+          "Z": 41,
+          "D": 112,
+          "U": 17,
+          "X": 33
+        },
+        "containers": {
+          "video": 478,
+          "image": 2
+        }
+      },
+      "AppLovin": {
+        "slots": 447,
+        "videos": 167,
+        "B4_classified": 113,
+        "B5_classified": 113,
+        "unknown_video_slots": 54,
+        "video_forms": {
+          "G": 80,
+          "U": 21,
+          "D": 8,
+          "Z": 49,
+          "X": 4,
+          "Q": 5
+        },
+        "containers": {
+          "playable": 147,
+          "video": 167,
+          "full_screen": 73,
+          "banner": 60
+        }
+      }
+    }
+  },
+  "prior_result": {
+    "B1": "PARTIAL",
+    "B2": "PARTIAL",
+    "B3": "PARTIAL",
+    "B4": "PARTIAL"
+  },
+  "frozen_inputs_before_after_match": true,
+  "validation": {
+    "independent_runner": false,
+    "status": "作者本地核对完成，待独立验收",
+    "author_check": {
+      "path": "evidence/LOCAL_CHECK.json",
+      "sha256": "7b7db85c48da9425a0a6c273bd78e64df958029a5555bfcd9de594a213c28a9b",
+      "bytes": 4146
+    },
+    "layout_check": {
+      "path": "evidence/版式自检.json",
+      "sha256": "2a9bf3ef4c474fcc89666e4612d736199185a3fd964b56fae9d89cedbf3852a6",
+      "bytes": 536
+    },
+    "report_links_checked_at_seal": 44
+  },
+  "remaining": {
+    "cohort": "B4 交回的 74 席",
+    "ranked_slots": 23,
+    "unique_ids": 14,
+    "Viking Rise": {
+      "slots": 12,
+      "ids": 4
+    },
+    "X-Clash: Survival Challenge": {
+      "slots": 11,
+      "ids": 10
+    },
+    "all_panel_unknown_videos": 95,
+    "tracking": {
+      "path": "evidence/B4原74席追踪.csv",
+      "sha256": "bbe17e5db360824ef2e1c99c9caf7fc3ce72d96997a4704cf636492592243156",
+      "bytes": 26299
+    }
+  },
+  "next_minimum_if_authorized": {
+    "product": "X-Clash: Survival Challenge",
+    "representative_ios": "6744812012",
+    "source": "evidence/B4原74席追踪.csv",
+    "material_id": "034c34a7a9720460c6ce0a4c150144f7-202",
+    "channel": "Facebook",
+    "market": "美国 iOS",
+    "frozen_positions": [
+      "2026-08#15",
+      "2026-09#18"
+    ],
+    "why": "剩余目标中最高冻结顺位，同位优先覆盖月份较多的原片。",
+    "id": "034c34a7a9720460c6ce0a4c150144f7-202",
+    "positions": 2,
+    "evidence": "evidence/B4原74席追踪.csv"
+  },
+  "source_inventory": {
+    "index": {
+      "path": "evidence/证据文件SHA256.csv",
+      "sha256": "122e7ed262319f2ec2fa6ffd46098c3d8d080fbcc536f0017f50cc72f9c100b1",
+      "bytes": 15405
+    },
+    "number_of_raw_or_evidence_files_indexed": 144,
+    "prior_inputs": {
+      "path": "evidence/前期引用与SHA256.csv",
+      "sha256": "243c3ed53af5f6eb0c1bfbbdfb90f970b428236037cc73357f06bd22964ad673",
+      "bytes": 8180
+    },
+    "prior_reference_files": 68
+  },
+  "findings": [
+    "Viking Rise 三份冻结榜的前 20 个素材 ID 和次序一致，每月已确认 13 席资源经营与基地建造。",
+    "X-Clash 新判 12 份视频均出现同题重试。三个月前 20 中，已确认单题解谜依次为 16、16、15 席。",
+    "估算曝光为跨月累计值。当前证据只支持素材持续上榜，月度消耗变化、转化与回本缺少依据。"
+  ],
+  "files": [
+    {
+      "path": "HEADER.json",
+      "sha256": "d000a05d508c110a68d5f40fef1b1bf8bd0c01a07583d22a998a2292695a69e3",
+      "bytes": 7004
+    },
+    {
+      "path": "STATUS.md",
+      "sha256": "6dad1b83224ca52bfb1366d2a15c687621b150356f258903bba75bb14d918b42",
+      "bytes": 1670
+    },
+    {
+      "path": "RESUME_FINDINGS.html",
+      "sha256": "a52c7440b2a0745b2912decff0cfebc8afea0b0aad6499620eb821ddacd21bf1",
+      "bytes": 30771
+    },
+    {
+      "path": "REUSE_GAPS.csv",
+      "sha256": "89248fc853c267ffa47b6dba47db0ef3ba19b6564766f71b7b399ce869aabd2e",
+      "bytes": 20952
+    },
+    {
+      "path": "REUSE_GAPS.json",
+      "sha256": "1d0dd9ce1817e31e2d16aab7b0a79bc354ca914394eab327c2ab1449567962ea",
+      "bytes": 103282
+    },
+    {
+      "path": "BRIEF_RESUME_B5_20261124.md",
+      "sha256": "9e6150535a77a26adfab51a964ab252adfc027a5569ac0ae0e375e9ee8c05bfb",
+      "bytes": 14378
+    },
+    {
+      "path": "查询台账.jsonl",
+      "sha256": "7b7999b6d556fc9df2958ad4a88ceec4273687fff255f7cf842fecda53601643",
+      "bytes": 682
+    },
+    {
+      "path": "原片台账.jsonl",
+      "sha256": "f415ad98acd5ae448aa1a95ca4624d21f34c9e5201d0fa3a271975d6ba3b4165",
+      "bytes": 3560
+    },
+    {
+      "path": "evidence/B2原91席追踪.csv",
+      "sha256": "278958ccdbad21227f6655851df91ca271bdb61ebeb94d4fdaf6e96f70c822a8",
+      "bytes": 32162
+    },
+    {
+      "path": "evidence/B4原74席追踪.csv",
+      "sha256": "bbe17e5db360824ef2e1c99c9caf7fc3ce72d96997a4704cf636492592243156",
+      "bytes": 26299
+    },
+    {
+      "path": "evidence/LOCAL_CHECK.json",
+      "sha256": "7b7db85c48da9425a0a6c273bd78e64df958029a5555bfcd9de594a213c28a9b",
+      "bytes": 4146
+    },
+    {
+      "path": "evidence/全部可复核榜位.csv",
+      "sha256": "0302be2797084e4c70e33eb680d997d458c0fbe3c7337d204f1bf15b160ce391",
+      "bytes": 823676
+    },
+    {
+      "path": "evidence/前期引用与SHA256.csv",
+      "sha256": "243c3ed53af5f6eb0c1bfbbdfb90f970b428236037cc73357f06bd22964ad673",
+      "bytes": 8180
+    },
+    {
+      "path": "evidence/原片复核台账.csv",
+      "sha256": "0395ad1521d2a1bcd24de8dc436c4440772e12b06279fbfe89956d82696fe170",
+      "bytes": 17063
+    },
+    {
+      "path": "evidence/原片解码回执.csv",
+      "sha256": "16ec628301a7e2a6bda25e21debdfe33b136c3f7edb86f7be19e35f9909d2ff4",
+      "bytes": 6105
+    },
+    {
+      "path": "evidence/去重后待判素材清单.csv",
+      "sha256": "fb092d04bbb9227614a4d5658a9e6e6954637c511e2a0b5044aadb0ecb105c95",
+      "bytes": 6712
+    },
+    {
+      "path": "evidence/各格七类直接玩法.csv",
+      "sha256": "1a2436d3de04de373f9c513c72e59c6dfec04fd1da513c075def4cf82eb4c9f1",
+      "bytes": 4063
+    },
+    {
+      "path": "evidence/各格严格同场.csv",
+      "sha256": "e41b760c84b4f973ab23f290baf20a6052acc9081221d017999775a53455e9ca",
+      "bytes": 3391
+    },
+    {
+      "path": "evidence/各格前三与深位.csv",
+      "sha256": "13230ee8b5601b315a07fe17068ac69b7a7e4cfd44574450bc097c7894c4cb5c",
+      "bytes": 7961
+    },
+    {
+      "path": "evidence/各格四种结构.csv",
+      "sha256": "19b0d743a885ad692ccdeade7d724ccac7d690a445ee8d890e432f7496ed1af8",
+      "bytes": 14201
+    },
+    {
+      "path": "evidence/各格视频时长.csv",
+      "sha256": "0384ed318f6d6fbc6926ea658c0bb64ce53103cabb1309d50efa834b26eb6243",
+      "bytes": 3708
+    },
+    {
+      "path": "evidence/新增取片顺序.csv",
+      "sha256": "1753cded0be6728a836cee4c6a86109a2b806cbaf66a29f21c27cc012fcb3ba8",
+      "bytes": 1636
+    },
+    {
+      "path": "evidence/新片人工判读.tsv",
+      "sha256": "4fb81cdeb0f9b4aa6c04d2139a85e5e450d54f8d786cedefe3062c70ced7fce5",
+      "bytes": 6812
+    },
+    {
+      "path": "evidence/本地完整文件盘点.json",
+      "sha256": "b440986e98691a7cb58ba34d6f517af7b0b1c8640af47f718c61e208cc007e2d",
+      "bytes": 213
+    },
+    {
+      "path": "evidence/查询逐项回执.csv",
+      "sha256": "1a153ddd62cd373d0d7a3dd2635bc6b2f474f7846dfc44dfd8b409e45708b288",
+      "bytes": 2070
+    },
+    {
+      "path": "evidence/正文截图时码.csv",
+      "sha256": "dc6e08189af274457b615669e25f830a20a2c606fcc34b20b361b9219e17be8f",
+      "bytes": 1991
+    },
+    {
+      "path": "evidence/版式自检.json",
+      "sha256": "2a9bf3ef4c474fcc89666e4612d736199185a3fd964b56fae9d89cedbf3852a6",
+      "bytes": 536
+    },
+    {
+      "path": "evidence/补判汇总.json",
+      "sha256": "9e7303f1d92a86a78d160ecadf6100908d0a83e73b23211fdf597cf10bc41115",
+      "bytes": 17690
+    },
+    {
+      "path": "evidence/证据文件SHA256.csv",
+      "sha256": "122e7ed262319f2ec2fa6ffd46098c3d8d080fbcc536f0017f50cc72f9c100b1",
+      "bytes": 15405
+    },
+    {
+      "path": "evidence/近似镜头对照.csv",
+      "sha256": "710ed35e7d2ea2cdc281e661470042d1723acd748739c0b636625e806aef1acd",
+      "bytes": 3148
+    }
+  ]
+}

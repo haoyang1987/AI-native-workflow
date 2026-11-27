@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang='zh-CN'>
+<head>
+  <meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1,viewport-fit=cover'><meta name='theme-color' content='#1a2828'><title>裂巷救援 · Rift Alley Rescue</title>
+  <script type="module" crossorigin src="./assets/index-qzboDPQl.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BAYmX70q.css">
+</head>
+<body>
+<main>
+  <section id='stage' aria-label='裂巷救援游戏画面'>
+    <canvas id='world' width='540' height='960'></canvas>
+    <header id='hud'><b id='area'>营地 · 安全区</b><div><span id='coins'>金币 0</span><span id='bricks'>砖块 0/8</span><span id='people'>获救 0/3</span></div><small id='levels'>铁球 小　棚屋 Lv.0　破墙 0/12</small></header>
+    <aside id='pad-preview' hidden><strong id='facility'></strong><span id='offer'></span><small id='condition'></small><button id='buy'>确认升级</button></aside>
+    <div id='toast' role='status'></div>
+    <div id='joystick' aria-label='移动摇杆'><i></i></div><button id='action' aria-label='挥击或确认'>挥击</button>
+    <div id='victory' hidden><section><h2>全员获救</h2><p>3 位居民已抵达安全区</p><button id='v-replay'>重播本局</button><button id='v-restart'>重新开始</button></section></div>
+  </section>
+  <nav aria-label='游戏控制'><h1>裂巷救援</h1><p>WASD / 方向键移动<br>E / 空格挥击或确认</p><button id='mode'>模式 · 手动</button><button id='replay'>重播本局</button><button id='record'>开始 9:16 录屏</button><button id='export'>导出操作日志</button><button id='restart'>重新开始</button></nav>
+</main>
+</body>
+</html>

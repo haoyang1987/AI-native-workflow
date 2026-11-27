@@ -1,0 +1,227 @@
+{
+  "result": "ASK",
+  "session": "01a20dbb-60c0-76a1-bc94-b785b648408c",
+  "stage": "G1_FLAIL_r17",
+  "base_sha_before": {
+    "assembled": "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297",
+    "modules": "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399",
+    "reference": "42b4b556de141650619f554216766f2009a2b0a81eb9759b12ba24e71797f671"
+  },
+  "base_sha_after": {
+    "assembled": "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297",
+    "modules": "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399",
+    "reference": "42b4b556de141650619f554216766f2009a2b0a81eb9759b12ba24e71797f671"
+  },
+  "work_sha_before": "d43e611edfe26617cb717e63e413328b7eb1314b901d76257b810c9e046c6ac7",
+  "work_sha_after": "9e2391245935758d68f8e1358a8b073db6a9709b62578b946df0ce85d26d9f20",
+  "failures": [
+    "全片家具碎块实际落地"
+  ],
+  "failure_count": 1,
+  "ask_id": "006-G1_FLAIL-r17-01",
+  "ask_path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r17\\ASK_G1_FLAIL_r17.json",
+  "rendered": false,
+  "g5_performed": false,
+  "evidence": [
+    {
+      "check": "母文件收尾后 SHA",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r17\\qa\\base_sha_after.json",
+      "sha256": "1fe93370ecbe45660809e3585a49b35de8c489f2f30cfabe6b3c0eabed75c71f"
+    },
+    {
+      "check": "母文件开工前 SHA",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r17\\qa\\base_sha_before.json",
+      "sha256": "1fe93370ecbe45660809e3585a49b35de8c489f2f30cfabe6b3c0eabed75c71f"
+    },
+    {
+      "check": "blender_version",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r17\\qa\\blender_version.json",
+      "sha256": "27a5a9772ba5cb5a46bc334d57b732c1c3b79c73c23f53275bf07f93bd8be292"
+    },
+    {
+      "check": "chair_pose_r17",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r17\\qa\\chair_pose_r17.json",
+      "sha256": "e83c49b55356756bdd10e0388e3111f7865d4ecbdc6725bd9400d17a3dd8db2a"
+    },
+    {
+      "check": "chair_release_r17",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r17\\qa\\chair_release_r17.json",
+      "sha256": "4bc19453bc4e10164a1267962291ee0d8a69e48d24b8054c835d7898209304f4"
+    },
+    {
+      "check": "collision_r6_raw_output",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r17\\qa\\collision_r6_raw_output.json",
+      "sha256": "25e0ddec779d6c42f10987cb014983265c56cf31a2eff03c9731364c5c1c10a7"
+    },
+    {
+      "check": "edit_manifest_r17",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r17\\qa\\edit_manifest_r17.json",
+      "sha256": "ce74b3e8594fd25acf2299fcacf1a5f77028bdcd404ed103d3943d1044dc2a61"
+    },
+    {
+      "check": "end_support_r17",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r17\\qa\\end_support_r17.json",
+      "sha256": "898d9cf3b7a2bed0ef198cc7435da7fe8995178ba9d35c5b92a9ce47e4d73c60"
+    },
+    {
+      "check": "flail_bake",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r17\\qa\\flail_bake.json",
+      "sha256": "496712ecc0d5cbf4e24621fdda5964f7f5d50f8a3e8dce99e9b478568a16d77d"
+    },
+    {
+      "check": "flail_setup",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r17\\qa\\flail_setup.json",
+      "sha256": "653e2283203dc60e10850b39a9509383464c3fe7ff8418439c1d49e795dd0e26"
+    },
+    {
+      "check": "frozen_inputs_after",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r17\\qa\\frozen_inputs_after.json",
+      "sha256": "53225e4b708d9c3cb9e7f5724f61928cade6d8f5071208387df474249f6a05e3"
+    },
+    {
+      "check": "furniture_break",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r17\\qa\\furniture_break.json",
+      "sha256": "18a6dd7bca9f803a5376b52632e672d1ebcbeb45d50770ba87bb1a4057213348"
+    },
+    {
+      "check": "furniture_landing_r17",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r17\\qa\\furniture_landing_r17.json",
+      "sha256": "9a87653eded59ec023ca3152984e2738cc29e4c5c23cece856251ffd77c800ba"
+    },
+    {
+      "check": "hero_wall_mesh_overlap",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r17\\qa\\hero_wall_mesh_overlap.json",
+      "sha256": "8f056b5ce2af03721a43de02c189b3e14f2602f55d913a687b1d819350e1c8da"
+    },
+    {
+      "check": "host_owned_before_edit",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r17\\qa\\host_owned_before_edit.json",
+      "sha256": "b3df702db58bf4af62acd503fed45154c960838bbc19f2b82b6b338d80cdca18"
+    },
+    {
+      "check": "input_verification",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r17\\qa\\input_verification.json",
+      "sha256": "078ab2860bb302e24469dff97ad0fc4f03b6d8d823a105488ac4a97e967744a2"
+    },
+    {
+      "check": "穿插逐帧",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r17\\qa\\K2_006A01_g1_flail_collision_frames.csv",
+      "sha256": "172c6644837bc44e9a32ed1d677b9c223142bcf678b676339a15f58f098d58f1"
+    },
+    {
+      "check": "穿插摘要",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r17\\qa\\K2_006A01_g1_flail_collision_summary.json",
+      "sha256": "ee0bcf6b360c66fc9d75709776724d6ac54027fdb431be437995d170cc30a95c"
+    },
+    {
+      "check": "keyframe_bake",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r17\\qa\\keyframe_bake.json",
+      "sha256": "8f422a0eae6fa374057e9e7e77547414eeee8d0d9c1c671db15468136cc187d2"
+    },
+    {
+      "check": "matrix_scope_r17",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r17\\qa\\matrix_scope_r17.json",
+      "sha256": "f413e827e1edc9ee3e4d31db319435826e020add926551e7293e0a4c5a32305c"
+    },
+    {
+      "check": "mcp_listen_check",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r17\\qa\\mcp_listen_check.json",
+      "sha256": "3fc6d83eaee89e0b96e5f0940ec4813f3227bcb12252920dcdae77b663bb5336"
+    },
+    {
+      "check": "post_keyframe_matrices",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r17\\qa\\post_keyframe_matrices.npy",
+      "sha256": "e2fcfa4a47a9d41951c5562851854e775e2197de6dec401ce70e9d4557a09f17"
+    },
+    {
+      "check": "prerequisite_verdict_r17",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r17\\qa\\prerequisite_verdict_r17.json",
+      "sha256": "6d112f670bae0c1d961c7bf8afc3930f4b3536a1c3e507f5e5293c5d931fd7e9"
+    },
+    {
+      "check": "runner_matrix_validation",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r17\\qa\\runner_matrix_validation.json",
+      "sha256": "9364dc809bdefe60b0f301187586e6c28a3f187de18340ebe32a9c2124883bd3"
+    },
+    {
+      "check": "saved_channel_audit_r17",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r17\\qa\\saved_channel_audit_r17.json",
+      "sha256": "5247e72dd779b9fb26fca6eccc721ad41a81f117d94efd87f93f5e75dedef153"
+    },
+    {
+      "check": "skeleton06_offset",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r17\\qa\\skeleton06_offset.json",
+      "sha256": "6d1823c7154ecae8a3c565fe0f9b9004c725d8bae2da73271c47f6e15cbb0c4f"
+    },
+    {
+      "check": "wall_contact_frames",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r17\\qa\\wall_contact_frames.json",
+      "sha256": "c99d02f20501cfd0c1051468a61708914090b002ab7e5d8182fd5d9a7087a14a"
+    },
+    {
+      "check": "wall_fit_before_edit",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r17\\qa\\wall_fit_before_edit.json",
+      "sha256": "154f4fe34393beec53866f746b4aef0d6356849536ef548c18a449c679444c5c"
+    },
+    {
+      "check": "wall_fragment_fit",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r17\\qa\\wall_fragment_fit.json",
+      "sha256": "154f4fe34393beec53866f746b4aef0d6356849536ef548c18a449c679444c5c"
+    },
+    {
+      "check": "wall_impact",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r17\\qa\\wall_impact.json",
+      "sha256": "07f4dfe9e9761ffee9e04993041c9786c5a6f02e221a4be7c4cc2b5bfb2f5058"
+    },
+    {
+      "check": "work_copy_verification",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r17\\qa\\work_copy_verification.json",
+      "sha256": "946a2bcf5d45a77237fcf86d43e479c6690aab423696a64e1121d8bf99f9af04"
+    },
+    {
+      "check": "world_matrices",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r17\\qa\\pre_keyframe_matrices\\world_matrices.npy",
+      "sha256": "9e157bfa02d7c6dca4af9aebebffabd415d46ffcaedb97c2ee22ef8bc75b7ea0"
+    },
+    {
+      "check": "sampling",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r17\\qa\\pre_keyframe_matrices\\sampling.json",
+      "sha256": "2ebe25979676567efd361171fbe0b557024f9e4c54b3f6ae4803b61973e61d97"
+    },
+    {
+      "check": "regression_r17_reply",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r17\\logs\\regression_r17_reply.json",
+      "sha256": "1fcf3214bc1dc14cedbe56b6dd1d5b6743fc3173803b1ff4795c5b7d14dbecb8"
+    },
+    {
+      "check": "reopen_audit_reply",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r17\\logs\\reopen_audit_reply.json",
+      "sha256": "29e886ae00968c35a607fbe4596132f680d0c957a88a0da6184fb49f1aaf544c"
+    },
+    {
+      "check": "repair_r17_reply",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r17\\logs\\repair_r17_reply.json",
+      "sha256": "8f2b636af554176fdd29734796fb9a64116a6e7c0a2770597f8ecd23c33de5e9"
+    },
+    {
+      "check": "supplement_reply",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r17\\logs\\supplement_reply.json",
+      "sha256": "eb5c880523a1a06e7489ec3d6d736af7b20832161e07a63edc6f0aa815619faf"
+    },
+    {
+      "check": "工作复制件",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r17\\work\\K2_006A01_greybox_g1_flail.blend",
+      "sha256": "9e2391245935758d68f8e1358a8b073db6a9709b62578b946df0ce85d26d9f20"
+    },
+    {
+      "check": "本轮 ASK",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r17\\ASK_G1_FLAIL_r17.json",
+      "sha256": "10e9648dd94a1e722cd34aba8666298b2fbeb7dddde2c9f14d60cb6231975629"
+    },
+    {
+      "check": "阶段状态",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r17\\STATUS.md",
+      "sha256": "654b3c259b747bf2f7867a363966e5877e2b94424261dd2cd2393481f7d14e39"
+    }
+  ]
+}

@@ -1,0 +1,2045 @@
+{
+  "env": {
+    "python": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+    "torch": "2.15.0+cpu",
+    "cuda_available": false,
+    "device_arg": "cpu",
+    "audio_id": "A",
+    "wav": "/workspace/tasks/NETPUB_GATE_COURSE/ref_audio/funasr_sensevoice_r1/work/ref_audio_A_16k.wav",
+    "wav_sha256": "69459e47a0c7802892b0cb11be1fe306c8ea07bb350685cf7533e1bd2cd7e758",
+    "sr": 16000,
+    "duration_ms": 1030379,
+    "n_hotwords": 209,
+    "started": "2026-11-23 21:59:40 Asia/Shanghai",
+    "smoke_seconds": 0.0,
+    "funasr": "1.4.29",
+    "modelscope": "1.40.3",
+    "onnxruntime": "1.32.0",
+    "torchaudio": "2.11.1+cpu"
+  },
+  "finished": "2026-11-23 22:00:22 Asia/Shanghai",
+  "n_segments": 80,
+  "segments": [
+    {
+      "i": 0,
+      "start_ms": 390,
+      "end_ms": 4370,
+      "start": "00:00",
+      "end": "00:04",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>这个是不对人的事啊，做大家。",
+      "asr_text": "这个是不对人的事啊，做大家。",
+      "confidence": null,
+      "elapsed_s": 0.148,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0000",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>这个是不对人的事啊，做大家。"
+      },
+      "text_before_lexicon": "这个是不对人的事啊，做大家。",
+      "text": "这个是不对人的事啊，做大家。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 1,
+      "start_ms": 5850,
+      "end_ms": 19320,
+      "start": "00:05",
+      "end": "00:19",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>那为什么啊这么多厂商朋友在场还特别要讲这个，因为这个问题不管不好判断，有些厂商呢也是想心办法到我。",
+      "asr_text": "那为什么啊这么多厂商朋友在场还特别要讲这个，因为这个问题不管不好判断，有些厂商呢也是想心办法到我。",
+      "confidence": null,
+      "elapsed_s": 0.299,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0001",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>那为什么啊这么多厂商朋友在场还特别要讲这个，因为这个问题不管不好判断，有些厂商呢也是想心办法到我。"
+      },
+      "text_before_lexicon": "那为什么啊这么多厂商朋友在场还特别要讲这个，因为这个问题不管不好判断，有些厂商呢也是想心办法到我。",
+      "text": "那为什么啊这么多厂商朋友在场还特别要讲这个，因为这个问题不管不好判断，有些厂商呢也是想心办法到我。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 2,
+      "start_ms": 20500,
+      "end_ms": 33930,
+      "start": "00:20",
+      "end": "00:33",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>或者呢通过变相的形式来实现这个服。现在呢各种免费的网络游戏中啊，通过从事多样的抽奖天呢诱导人家消费是种。",
+      "asr_text": "或者呢通过变相的形式来实现这个服。现在呢各种免费的网络游戏中啊，通过从事多样的抽奖天呢诱导人家消费是种。",
+      "confidence": null,
+      "elapsed_s": 0.306,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0002",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>或者呢通过变相的形式来实现这个服。现在呢各种免费的网络游戏中啊，通过从事多样的抽奖天呢诱导人家消费是种。"
+      },
+      "text_before_lexicon": "或者呢通过变相的形式来实现这个服。现在呢各种免费的网络游戏中啊，通过从事多样的抽奖天呢诱导人家消费是种。",
+      "text": "或者呢通过变相的形式来实现这个服。现在呢各种免费的网络游戏中啊，通过从事多样的抽奖天呢诱导人家消费是种。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 3,
+      "start_ms": 34510,
+      "end_ms": 43780,
+      "start": "00:34",
+      "end": "00:43",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>非常普遍的营销模式，你好好听听。而游戏审查政策呢，关于随机抽取奖励的情况呢是有明确规定的。",
+      "asr_text": "非常普遍的营销模式，你好好听听。而游戏审查政策呢，关于随机抽取奖励的情况呢是有明确规定的。",
+      "confidence": null,
+      "elapsed_s": 0.241,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0003",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>非常普遍的营销模式，你好好听听。而游戏审查政策呢，关于随机抽取奖励的情况呢是有明确规定的。"
+      },
+      "text_before_lexicon": "非常普遍的营销模式，你好好听听。而游戏审查政策呢，关于随机抽取奖励的情况呢是有明确规定的。",
+      "text": "非常普遍的营销模式，你好好听听。而游戏审查政策呢，关于随机抽取奖励的情况呢是有明确规定的。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 4,
+      "start_ms": 44430,
+      "end_ms": 57490,
+      "start": "00:44",
+      "end": "00:57",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>移动游戏能规反第十条啊，为民事拘规得而以随机抽取等投人方式诱导用户直接或者间接投入法定货币获取游戏产品。",
+      "asr_text": "移动游戏能规反第十条啊，为民事拘规得而以随机抽取等投人方式诱导用户直接或者间接投入法定货币获取游戏产品。",
+      "confidence": null,
+      "elapsed_s": 0.31,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0004",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>移动游戏能规反第十条啊，为民事拘规得而以随机抽取等投人方式诱导用户直接或者间接投入法定货币获取游戏产品。"
+      },
+      "text_before_lexicon": "移动游戏能规反第十条啊，为民事拘规得而以随机抽取等投人方式诱导用户直接或者间接投入法定货币获取游戏产品。",
+      "text": "移动游戏能规反第十条啊，为民事拘规得而以随机抽取等投人方式诱导用户直接或者间接投入法定货币获取游戏产品。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 5,
+      "start_ms": 58260,
+      "end_ms": 70410,
+      "start": "00:58",
+      "end": "01:10",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>规定啊显示器规定了，就意味着呢在网络游戏中任何具有收费抽奖性质的功能呢都是违规的。",
+      "asr_text": "规定啊显示器规定了，就意味着呢在网络游戏中任何具有收费抽奖性质的功能呢都是违规的。",
+      "confidence": null,
+      "elapsed_s": 0.342,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0005",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>规定啊显示器规定了，就意味着呢在网络游戏中任何具有收费抽奖性质的功能呢都是违规的。"
+      },
+      "text_before_lexicon": "规定啊显示器规定了，就意味着呢在网络游戏中任何具有收费抽奖性质的功能呢都是违规的。",
+      "text": "规定啊显示器规定了，就意味着呢在网络游戏中任何具有收费抽奖性质的功能呢都是违规的。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 6,
+      "start_ms": 76610,
+      "end_ms": 86250,
+      "start": "01:16",
+      "end": "01:26",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>呃，首先啊呃为什么要请讲棋牌类呢？是因为啊我们对于赌博的定义，什么棋牌类。",
+      "asr_text": "呃，首先啊呃为什么要请讲棋牌类呢？是因为啊我们对于赌博的定义，什么棋牌类。",
+      "confidence": null,
+      "elapsed_s": 0.243,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0006",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>呃，首先啊呃为什么要请讲棋牌类呢？是因为啊我们对于赌博的定义，什么棋牌类。"
+      },
+      "text_before_lexicon": "呃，首先啊呃为什么要请讲棋牌类呢？是因为啊我们对于赌博的定义，什么棋牌类。",
+      "text": "呃，首先啊呃为什么要请讲棋牌类呢？是因为啊我们对于赌博的定义，什么棋牌类。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 7,
+      "start_ms": 88060,
+      "end_ms": 106970,
+      "start": "01:28",
+      "end": "01:46",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>呃，那么什么是赌博呢？这个定义呢，买辖权啊是在公安。那么公安部信息产业部文化部原新闻处管政组2007年1月发出的关于规范网络游戏经营秩序查禁费用网络游戏赌博的。",
+      "asr_text": "呃，那么什么是赌博呢？这个定义呢，买辖权啊是在公安。那么公安部信息产业部文化部原新闻处管政组2007年1月发出的关于规范网络游戏经营秩序查禁费用网络游戏赌博的。",
+      "confidence": null,
+      "elapsed_s": 0.578,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0007",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>呃，那么什么是赌博呢？这个定义呢，买辖权啊是在公安。那么公安部信息产业部文化部原新闻处管政组2007年1月发出的关于规范网络游戏经营秩序查禁费用网络游戏赌博的。"
+      },
+      "text_before_lexicon": "呃，那么什么是赌博呢？这个定义呢，买辖权啊是在公安。那么公安部信息产业部文化部原新闻处管政组2007年1月发出的关于规范网络游戏经营秩序查禁费用网络游戏赌博的。",
+      "text": "呃，那么什么是赌博呢？这个定义呢，买辖权啊是在公安。那么公安部信息产业部文化部原新闻处管政组2007年1月发出的关于规范网络游戏经营秩序查禁费用网络游戏赌博的。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 8,
+      "start_ms": 107570,
+      "end_ms": 128820,
+      "start": "01:47",
+      "end": "02:08",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>这个海是公安的公公字2007第3号发的。那么这里啊就明确规定了呃，就是明确规定了赌国的一个基本判决标准。第一呢就是不能有回流。第二呢就是不能抽血，不能成熟。",
+      "asr_text": "这个海是公安的公公字2007第3号发的。那么这里啊就明确规定了呃，就是明确规定了赌国的一个基本判决标准。第一呢就是不能有回流。第二呢就是不能抽血，不能成熟。",
+      "confidence": null,
+      "elapsed_s": 0.536,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0008",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>这个海是公安的公公字2007第3号发的。那么这里啊就明确规定了呃，就是明确规定了赌国的一个基本判决标准。第一呢就是不能有回流。第二呢就是不能抽血，不能成熟。"
+      },
+      "text_before_lexicon": "这个海是公安的公公字2007第3号发的。那么这里啊就明确规定了呃，就是明确规定了赌国的一个基本判决标准。第一呢就是不能有回流。第二呢就是不能抽血，不能成熟。",
+      "text": "这个海是公安的公公字2007第3号发的。那么这里啊就明确规定了呃，就是明确规定了赌国的一个基本判决标准。第一呢就是不能有回流。第二呢就是不能抽血，不能成熟。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 9,
+      "start_ms": 129380,
+      "end_ms": 142150,
+      "start": "02:09",
+      "end": "02:22",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>第三呢就是必须有上限。所以啊棋才类游戏啊，首先不能违反有关赌国的法规，然后还要遵守啊国际律的规定。",
+      "asr_text": "第三呢就是必须有上限。所以啊棋才类游戏啊，首先不能违反有关赌国的法规，然后还要遵守啊国际律的规定。",
+      "confidence": null,
+      "elapsed_s": 0.35,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0009",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>第三呢就是必须有上限。所以啊棋才类游戏啊，首先不能违反有关赌国的法规，然后还要遵守啊国际律的规定。"
+      },
+      "text_before_lexicon": "第三呢就是必须有上限。所以啊棋才类游戏啊，首先不能违反有关赌国的法规，然后还要遵守啊国际律的规定。",
+      "text": "第三呢就是必须有上限。所以啊棋才类游戏啊，首先不能违反有关赌国的法规，然后还要遵守啊博几率的规定。",
+      "lexicon_changes": [
+        {
+          "pattern": "国际律",
+          "from": "国际律",
+          "to": "博几率",
+          "span": [
+            42,
+            45
+          ]
+        }
+      ],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 10,
+      "start_ms": 142910,
+      "end_ms": 148480,
+      "start": "02:22",
+      "end": "02:28",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>呃，所谓啊啊唯有虚拟资产不能转移。",
+      "asr_text": "呃，所谓啊啊唯有虚拟资产不能转移。",
+      "confidence": null,
+      "elapsed_s": 0.204,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0010",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>呃，所谓啊啊唯有虚拟资产不能转移。"
+      },
+      "text_before_lexicon": "呃，所谓啊啊唯有虚拟资产不能转移。",
+      "text": "呃，所谓啊啊唯有虚拟资产不能转移。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 11,
+      "start_ms": 150810,
+      "end_ms": 156340,
+      "start": "02:30",
+      "end": "02:36",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>也就是说啊呃你投入人民币是可以的，只能进不能出。",
+      "asr_text": "也就是说啊呃你投入人民币是可以的，只能进不能出。",
+      "confidence": null,
+      "elapsed_s": 0.173,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0011",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>也就是说啊呃你投入人民币是可以的，只能进不能出。"
+      },
+      "text_before_lexicon": "也就是说啊呃你投入人民币是可以的，只能进不能出。",
+      "text": "也就是说啊呃你投入人民币是可以的，只能进不能出。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 12,
+      "start_ms": 157980,
+      "end_ms": 167250,
+      "start": "02:37",
+      "end": "02:47",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>不能支付的概念呢是第一，不能以任何人民币的方式返回15或者返回有下证券。",
+      "asr_text": "不能支付的概念呢是第一，不能以任何人民币的方式返回15或者返回有下证券。",
+      "confidence": null,
+      "elapsed_s": 0.224,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0012",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>不能支付的概念呢是第一，不能以任何人民币的方式返回15或者返回有下证券。"
+      },
+      "text_before_lexicon": "不能支付的概念呢是第一，不能以任何人民币的方式返回15或者返回有下证券。",
+      "text": "不能支付的概念呢是第一，不能以任何人民币的方式返回15或者返回有下证券。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 13,
+      "start_ms": 168240,
+      "end_ms": 177550,
+      "start": "02:48",
+      "end": "02:57",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>任何方法不能把途径去的货币返回。也就是说你投径的只能是一个娱乐的消费。",
+      "asr_text": "任何方法不能把途径去的货币返回。也就是说你投径的只能是一个娱乐的消费。",
+      "confidence": null,
+      "elapsed_s": 0.277,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0013",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>任何方法不能把途径去的货币返回。也就是说你投径的只能是一个娱乐的消费。"
+      },
+      "text_before_lexicon": "任何方法不能把途径去的货币返回。也就是说你投径的只能是一个娱乐的消费。",
+      "text": "任何方法不能把途径去的货币返回。也就是说你投径的只能是一个娱乐的消费。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 14,
+      "start_ms": 178160,
+      "end_ms": 189090,
+      "start": "02:58",
+      "end": "03:09",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>不能兑换不能成为这兑换回来的钱。那么这里头呢，比如通过搞活动提供的实物，这个也是不允许的。",
+      "asr_text": "不能兑换不能成为这兑换回来的钱。那么这里头呢，比如通过搞活动提供的实物，这个也是不允许的。",
+      "confidence": null,
+      "elapsed_s": 0.307,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0014",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>不能兑换不能成为这兑换回来的钱。那么这里头呢，比如通过搞活动提供的实物，这个也是不允许的。"
+      },
+      "text_before_lexicon": "不能兑换不能成为这兑换回来的钱。那么这里头呢，比如通过搞活动提供的实物，这个也是不允许的。",
+      "text": "不能兑换不能成为这兑换回来的钱。那么这里头呢，比如通过搞活动提供的实物，这个也是不允许的。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 15,
+      "start_ms": 190620,
+      "end_ms": 202880,
+      "start": "03:10",
+      "end": "03:22",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>第二个呢呃在咱们以前啊实际查处像严重他们啊，往往啊是因为什么是呃往往是因为啊是这个游戏公司啊。",
+      "asr_text": "第二个呢呃在咱们以前啊实际查处像严重他们啊，往往啊是因为什么是呃往往是因为啊是这个游戏公司啊。",
+      "confidence": null,
+      "elapsed_s": 0.298,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0015",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>第二个呢呃在咱们以前啊实际查处像严重他们啊，往往啊是因为什么是呃往往是因为啊是这个游戏公司啊。"
+      },
+      "text_before_lexicon": "第二个呢呃在咱们以前啊实际查处像严重他们啊，往往啊是因为什么是呃往往是因为啊是这个游戏公司啊。",
+      "text": "第二个呢呃在咱们以前啊实际查处像严重他们啊，往往啊是因为什么是呃往往是因为啊是这个游戏公司啊。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 16,
+      "start_ms": 203520,
+      "end_ms": 211360,
+      "start": "03:23",
+      "end": "03:31",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>多安排第三方，有时候呢也是发现自己啊，这个游戏大争里头，通过第三方的方式。",
+      "asr_text": "多安排第三方，有时候呢也是发现自己啊，这个游戏大争里头，通过第三方的方式。",
+      "confidence": null,
+      "elapsed_s": 0.247,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0016",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>多安排第三方，有时候呢也是发现自己啊，这个游戏大争里头，通过第三方的方式。"
+      },
+      "text_before_lexicon": "多安排第三方，有时候呢也是发现自己啊，这个游戏大争里头，通过第三方的方式。",
+      "text": "多安排第三方，有时候呢也是发现自己啊，这个游戏大争里头，通过第三方的方式。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 17,
+      "start_ms": 213060,
+      "end_ms": 216550,
+      "start": "03:33",
+      "end": "03:36",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>呃，他不是在游戏里设置的东西吧，而是通过。",
+      "asr_text": "呃，他不是在游戏里设置的东西吧，而是通过。",
+      "confidence": null,
+      "elapsed_s": 0.163,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0017",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>呃，他不是在游戏里设置的东西吧，而是通过。"
+      },
+      "text_before_lexicon": "呃，他不是在游戏里设置的东西吧，而是通过。",
+      "text": "呃，他不是在游戏里设置的东西吧，而是通过。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 18,
+      "start_ms": 218450,
+      "end_ms": 228620,
+      "start": "03:38",
+      "end": "03:48",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>呃，但是这里方啊游戏厂上他是有责任的，就是你必须要管理好你的游戏，呃，不能让他们通过第三方去。",
+      "asr_text": "呃，但是这里方啊游戏厂上他是有责任的，就是你必须要管理好你的游戏，呃，不能让他们通过第三方去。",
+      "confidence": null,
+      "elapsed_s": 0.256,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0018",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>呃，但是这里方啊游戏厂上他是有责任的，就是你必须要管理好你的游戏，呃，不能让他们通过第三方去。"
+      },
+      "text_before_lexicon": "呃，但是这里方啊游戏厂上他是有责任的，就是你必须要管理好你的游戏，呃，不能让他们通过第三方去。",
+      "text": "呃，但是这里方啊游戏厂上他是有责任的，就是你必须要管理好你的游戏，呃，不能让他们通过第三方去。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 19,
+      "start_ms": 229100,
+      "end_ms": 235060,
+      "start": "03:49",
+      "end": "03:55",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>如果通过第三方呢，其实其实也有责任，这个就叫不回流。",
+      "asr_text": "如果通过第三方呢，其实其实也有责任，这个就叫不回流。",
+      "confidence": null,
+      "elapsed_s": 0.188,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0019",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>如果通过第三方呢，其实其实也有责任，这个就叫不回流。"
+      },
+      "text_before_lexicon": "如果通过第三方呢，其实其实也有责任，这个就叫不回流。",
+      "text": "如果通过第三方呢，其实其实也有责任，这个就叫不回流。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 20,
+      "start_ms": 240830,
+      "end_ms": 247920,
+      "start": "04:00",
+      "end": "04:07",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>呃，系统抽水。首先啊其他游戏呢呃可以收取服务费。",
+      "asr_text": "呃，系统抽水。首先啊其他游戏呢呃可以收取服务费。",
+      "confidence": null,
+      "elapsed_s": 0.225,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0020",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>呃，系统抽水。首先啊其他游戏呢呃可以收取服务费。"
+      },
+      "text_before_lexicon": "呃，系统抽水。首先啊其他游戏呢呃可以收取服务费。",
+      "text": "呃，系统抽水。首先啊其他游戏呢呃可以收取服务费。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 21,
+      "start_ms": 249610,
+      "end_ms": 260580,
+      "start": "04:09",
+      "end": "04:20",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>比如啊咱们四个人啊组了一个房间打麻将，那怎么收服务费呢？比如说这个谁进房间都交1001B可以。",
+      "asr_text": "比如啊咱们四个人啊组了一个房间打麻将，那怎么收服务费呢？比如说这个谁进房间都交1001B可以。",
+      "confidence": null,
+      "elapsed_s": 0.328,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0021",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>比如啊咱们四个人啊组了一个房间打麻将，那怎么收服务费呢？比如说这个谁进房间都交1001B可以。"
+      },
+      "text_before_lexicon": "比如啊咱们四个人啊组了一个房间打麻将，那怎么收服务费呢？比如说这个谁进房间都交1001B可以。",
+      "text": "比如啊咱们四个人啊组了一个房间打麻将，那怎么收服务费呢？比如说这个谁进房间都交1001B可以。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 22,
+      "start_ms": 261370,
+      "end_ms": 270880,
+      "start": "04:21",
+      "end": "04:30",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>呃，开房间的人交400金币啊，其他人不用交啊，也可以收1万金币也可以。但是必须啊是固定值。",
+      "asr_text": "呃，开房间的人交400金币啊，其他人不用交啊，也可以收1万金币也可以。但是必须啊是固定值。",
+      "confidence": null,
+      "elapsed_s": 0.276,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0022",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>呃，开房间的人交400金币啊，其他人不用交啊，也可以收1万金币也可以。但是必须啊是固定值。"
+      },
+      "text_before_lexicon": "呃，开房间的人交400金币啊，其他人不用交啊，也可以收1万金币也可以。但是必须啊是固定值。",
+      "text": "呃，开房间的人交400金币啊，其他人不用交啊，也可以收1万金币也可以。但是必须啊是固定值。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 23,
+      "start_ms": 271360,
+      "end_ms": 280630,
+      "start": "04:31",
+      "end": "04:40",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>不能说啊根据我们打麻将目的输赢，有一局啊，谁也没收收这个赢钱的人一定不这个服务费，那么合理。",
+      "asr_text": "不能说啊根据我们打麻将目的输赢，有一局啊，谁也没收收这个赢钱的人一定不这个服务费，那么合理。",
+      "confidence": null,
+      "elapsed_s": 0.242,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0023",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>不能说啊根据我们打麻将目的输赢，有一局啊，谁也没收收这个赢钱的人一定不这个服务费，那么合理。"
+      },
+      "text_before_lexicon": "不能说啊根据我们打麻将目的输赢，有一局啊，谁也没收收这个赢钱的人一定不这个服务费，那么合理。",
+      "text": "不能说啊根据我们打麻将目的输赢，有一局啊，谁也没收收这个赢钱的人一定不这个服务费，那么合理。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 24,
+      "start_ms": 281540,
+      "end_ms": 290810,
+      "start": "04:41",
+      "end": "04:50",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>或者呢进房间的人呢交的服务费是根据每人持有资产数量的一定比例来收，也不赚点。",
+      "asr_text": "或者呢进房间的人呢交的服务费是根据每人持有资产数量的一定比例来收，也不赚点。",
+      "confidence": null,
+      "elapsed_s": 0.274,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0024",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>或者呢进房间的人呢交的服务费是根据每人持有资产数量的一定比例来收，也不赚点。"
+      },
+      "text_before_lexicon": "或者呢进房间的人呢交的服务费是根据每人持有资产数量的一定比例来收，也不赚点。",
+      "text": "或者呢进房间的人呢交的服务费是根据每人持有资产数量的一定比例来收，也不赚点。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 25,
+      "start_ms": 292280,
+      "end_ms": 311500,
+      "start": "04:52",
+      "end": "05:11",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>这两种情况呢，一个叫抽水，一个叫出头都不可以啊，只能收取固定服务费。其实啊这个跟社会上线下的这个棋牌室要求是一样的。比如你去棋牌室打麻将啊，这个锅子每小时收100块钱，还收200。",
+      "asr_text": "这两种情况呢，一个叫抽水，一个叫出头都不可以啊，只能收取固定服务费。其实啊这个跟社会上线下的这个棋牌室要求是一样的。比如你去棋牌室打麻将啊，这个锅子每小时收100块钱，还收200。",
+      "confidence": null,
+      "elapsed_s": 0.465,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0025",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>这两种情况呢，一个叫抽水，一个叫出头都不可以啊，只能收取固定服务费。其实啊这个跟社会上线下的这个棋牌室要求是一样的。比如你去棋牌室打麻将啊，这个锅子每小时收100块钱，还收200。"
+      },
+      "text_before_lexicon": "这两种情况呢，一个叫抽水，一个叫出头都不可以啊，只能收取固定服务费。其实啊这个跟社会上线下的这个棋牌室要求是一样的。比如你去棋牌室打麻将啊，这个锅子每小时收100块钱，还收200。",
+      "text": "这两种情况呢，一个叫抽水，一个叫出头都不可以啊，只能收取固定服务费。其实啊这个跟社会上线下的这个棋牌室要求是一样的。比如你去棋牌室打麻将啊，这个锅子每小时收100块钱，还收200。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 26,
+      "start_ms": 312360,
+      "end_ms": 320380,
+      "start": "05:12",
+      "end": "05:20",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>有固定的租金，但是他不能啊根去玩牌这些人的输赢收服务费这个。",
+      "asr_text": "有固定的租金，但是他不能啊根去玩牌这些人的输赢收服务费这个。",
+      "confidence": null,
+      "elapsed_s": 0.254,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0026",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>有固定的租金，但是他不能啊根去玩牌这些人的输赢收服务费这个。"
+      },
+      "text_before_lexicon": "有固定的租金，但是他不能啊根去玩牌这些人的输赢收服务费这个。",
+      "text": "有固定的租金，但是他不能啊根去玩牌这些人的输赢收服务费这个。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 27,
+      "start_ms": 322740,
+      "end_ms": 335620,
+      "start": "05:22",
+      "end": "05:35",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>比如屏幕上这个地方啊，上面这个呢就是收取固定服务费呃，可以。那下面这个呢就是系统抽水款，他是按照出生比例收费的。",
+      "asr_text": "比如屏幕上这个地方啊，上面这个呢就是收取固定服务费呃，可以。那下面这个呢就是系统抽水款，他是按照出生比例收费的。",
+      "confidence": null,
+      "elapsed_s": 0.305,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0027",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>比如屏幕上这个地方啊，上面这个呢就是收取固定服务费呃，可以。那下面这个呢就是系统抽水款，他是按照出生比例收费的。"
+      },
+      "text_before_lexicon": "比如屏幕上这个地方啊，上面这个呢就是收取固定服务费呃，可以。那下面这个呢就是系统抽水款，他是按照出生比例收费的。",
+      "text": "比如屏幕上这个地方啊，上面这个呢就是收取固定服务费呃，可以。那下面这个呢就是系统抽水款，他是按照出生比例收费的。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 28,
+      "start_ms": 342140,
+      "end_ms": 343380,
+      "start": "05:42",
+      "end": "05:43",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>投入上线。",
+      "asr_text": "投入上线。",
+      "confidence": null,
+      "elapsed_s": 0.106,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0028",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>投入上线。"
+      },
+      "text_before_lexicon": "投入上线。",
+      "text": "投入上限。",
+      "lexicon_changes": [
+        {
+          "pattern": "投入上线",
+          "from": "投入上线",
+          "to": "投入上限",
+          "span": [
+            0,
+            4
+          ]
+        }
+      ],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 29,
+      "start_ms": 345200,
+      "end_ms": 356390,
+      "start": "05:45",
+      "end": "05:56",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>那么跟其他游戏很相关的一个规定呢，就是有封顶，有路上限。呃，就是你每局啊，不管打什么牌，必须有一个上限。",
+      "asr_text": "那么跟其他游戏很相关的一个规定呢，就是有封顶，有路上限。呃，就是你每局啊，不管打什么牌，必须有一个上限。",
+      "confidence": null,
+      "elapsed_s": 0.288,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0029",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>那么跟其他游戏很相关的一个规定呢，就是有封顶，有路上限。呃，就是你每局啊，不管打什么牌，必须有一个上限。"
+      },
+      "text_before_lexicon": "那么跟其他游戏很相关的一个规定呢，就是有封顶，有路上限。呃，就是你每局啊，不管打什么牌，必须有一个上限。",
+      "text": "那么跟其他游戏很相关的一个规定呢，就是有封顶，有路上限。呃，就是你每局啊，不管打什么牌，必须有一个上限。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 30,
+      "start_ms": 357610,
+      "end_ms": 373210,
+      "start": "05:57",
+      "end": "06:13",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>包括像炸金花什么的，你上线啊多少都可以，但是必须得有一个可以算得出来的上限。或者说你每一注有上限，或者说呢这个总步额啊，这一盘有上限。",
+      "asr_text": "包括像炸金花什么的，你上线啊多少都可以，但是必须得有一个可以算得出来的上限。或者说你每一注有上限，或者说呢这个总步额啊，这一盘有上限。",
+      "confidence": null,
+      "elapsed_s": 0.376,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0030",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>包括像炸金花什么的，你上线啊多少都可以，但是必须得有一个可以算得出来的上限。或者说你每一注有上限，或者说呢这个总步额啊，这一盘有上限。"
+      },
+      "text_before_lexicon": "包括像炸金花什么的，你上线啊多少都可以，但是必须得有一个可以算得出来的上限。或者说你每一注有上限，或者说呢这个总步额啊，这一盘有上限。",
+      "text": "包括像炸金花什么的，你上线啊多少都可以，但是必须得有一个可以算得出来的上限。或者说你每一注有上限，或者说呢这个总步额啊，这一盘有上限。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 31,
+      "start_ms": 373690,
+      "end_ms": 383590,
+      "start": "06:13",
+      "end": "06:23",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>如果没有上限，那，这就是我后来游戏啊国击日限下至次的原因。呃，至于为什么是50次呢？",
+      "asr_text": "如果没有上限，那，这就是我后来游戏啊国击日限下至次的原因。呃，至于为什么是50次呢？",
+      "confidence": null,
+      "elapsed_s": 0.26,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0031",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>如果没有上限，那，这就是我后来游戏啊国击日限下至次的原因。呃，至于为什么是50次呢？"
+      },
+      "text_before_lexicon": "如果没有上限，那，这就是我后来游戏啊国击日限下至次的原因。呃，至于为什么是50次呢？",
+      "text": "如果没有上限，那，这就是我后来游戏啊国击日限下至次的原因。呃，至于为什么是50次呢？",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 32,
+      "start_ms": 384260,
+      "end_ms": 402630,
+      "start": "06:24",
+      "end": "06:42",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>最早评股是次的比较低。但是后来呢根据厂商反映，就根据市场的反馈，觉得这股次啊基本能达到一个既限制国库消费和不续消费，又能保证一个基本的乐和厂商基本收益。所以最后决定的。",
+      "asr_text": "最早评股是次的比较低。但是后来呢根据厂商反映，就根据市场的反馈，觉得这股次啊基本能达到一个既限制国库消费和不续消费，又能保证一个基本的乐和厂商基本收益。所以最后决定的。",
+      "confidence": null,
+      "elapsed_s": 0.459,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0032",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>最早评股是次的比较低。但是后来呢根据厂商反映，就根据市场的反馈，觉得这股次啊基本能达到一个既限制国库消费和不续消费，又能保证一个基本的乐和厂商基本收益。所以最后决定的。"
+      },
+      "text_before_lexicon": "最早评股是次的比较低。但是后来呢根据厂商反映，就根据市场的反馈，觉得这股次啊基本能达到一个既限制国库消费和不续消费，又能保证一个基本的乐和厂商基本收益。所以最后决定的。",
+      "text": "最早评股是次的比较低。但是后来呢根据厂商反映，就根据市场的反馈，觉得这股次啊基本能达到一个既限制国库消费和不续消费，又能保证一个基本的乐和厂商基本收益。所以最后决定的。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 33,
+      "start_ms": 404640,
+      "end_ms": 416570,
+      "start": "06:44",
+      "end": "06:56",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>屏幕这个图呢就是以斗图为例，他呢就是对每局游戏对玩家的下注次数，以及每次下注额做出了明确的数量限制。",
+      "asr_text": "屏幕这个图呢就是以斗图为例，他呢就是对每局游戏对玩家的下注次数，以及每次下注额做出了明确的数量限制。",
+      "confidence": null,
+      "elapsed_s": 0.325,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0033",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>屏幕这个图呢就是以斗图为例，他呢就是对每局游戏对玩家的下注次数，以及每次下注额做出了明确的数量限制。"
+      },
+      "text_before_lexicon": "屏幕这个图呢就是以斗图为例，他呢就是对每局游戏对玩家的下注次数，以及每次下注额做出了明确的数量限制。",
+      "text": "屏幕这个图呢就是以斗图为例，他呢就是对每局游戏对玩家的下注次数，以及每次下注额做出了明确的数量限制。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 34,
+      "start_ms": 417200,
+      "end_ms": 425220,
+      "start": "06:57",
+      "end": "07:05",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>所以啊每想游戏带入的这个金济数总的出商额度都有上限，这个就符合规定。",
+      "asr_text": "所以啊每想游戏带入的这个金济数总的出商额度都有上限，这个就符合规定。",
+      "confidence": null,
+      "elapsed_s": 0.244,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0034",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>所以啊每想游戏带入的这个金济数总的出商额度都有上限，这个就符合规定。"
+      },
+      "text_before_lexicon": "所以啊每想游戏带入的这个金济数总的出商额度都有上限，这个就符合规定。",
+      "text": "所以啊每想游戏带入的这个金济数总的出商额度都有上限，这个就符合规定。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 35,
+      "start_ms": 430590,
+      "end_ms": 443860,
+      "start": "07:10",
+      "end": "07:23",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>好，下面呢我们就开始具体分析国击律的法定要点。我把搏击律分为了几个不同类型。每个类型的本案都分析几个案例。",
+      "asr_text": "好，下面呢我们就开始具体分析国击律的法定要点。我把搏击律分为了几个不同类型。每个类型的本案都分析几个案例。",
+      "confidence": null,
+      "elapsed_s": 0.323,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0035",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>好，下面呢我们就开始具体分析国击律的法定要点。我把搏击律分为了几个不同类型。每个类型的本案都分析几个案例。"
+      },
+      "text_before_lexicon": "好，下面呢我们就开始具体分析国击律的法定要点。我把搏击律分为了几个不同类型。每个类型的本案都分析几个案例。",
+      "text": "好，下面呢我们就开始具体分析国击律的法定要点。我把搏击律分为了几个不同类型。每个类型的本案都分析几个案例。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 36,
+      "start_ms": 444340,
+      "end_ms": 457680,
+      "start": "07:24",
+      "end": "07:37",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>那么在讲之前呢，我们要重申一下审批标准。那就是合积率的判断，一定是基于使用一级货币购买才行。",
+      "asr_text": "那么在讲之前呢，我们要重申一下审批标准。那就是合积率的判断，一定是基于使用一级货币购买才行。",
+      "confidence": null,
+      "elapsed_s": 0.322,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0036",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>那么在讲之前呢，我们要重申一下审批标准。那就是合积率的判断，一定是基于使用一级货币购买才行。"
+      },
+      "text_before_lexicon": "那么在讲之前呢，我们要重申一下审批标准。那就是合积率的判断，一定是基于使用一级货币购买才行。",
+      "text": "那么在讲之前呢，我们要重申一下审批标准。那就是合积率的判断，一定是基于使用一级货币购买才行。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 37,
+      "start_ms": 458830,
+      "end_ms": 469510,
+      "start": "07:38",
+      "end": "07:49",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>什么是一级货币啊？就是人民币购买兑换的。不管是通值以后啊，在游戏中兑换代币还是直接购买代币。",
+      "asr_text": "什么是一级货币啊？就是人民币购买兑换的。不管是通值以后啊，在游戏中兑换代币还是直接购买代币。",
+      "confidence": null,
+      "elapsed_s": 0.266,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0037",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>什么是一级货币啊？就是人民币购买兑换的。不管是通值以后啊，在游戏中兑换代币还是直接购买代币。"
+      },
+      "text_before_lexicon": "什么是一级货币啊？就是人民币购买兑换的。不管是通值以后啊，在游戏中兑换代币还是直接购买代币。",
+      "text": "什么是一级货币啊？就是人民币购买兑换的。不管是通值以后啊，在游戏中兑换代币还是直接购买代币。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 38,
+      "start_ms": 469990,
+      "end_ms": 482230,
+      "start": "07:49",
+      "end": "08:02",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>或者进而衍生的其他游戏类的交易单位呃，比如啊钻石啊、元宝啊，我们都把它叫有一级货币。下面我简称货币了啊。",
+      "asr_text": "或者进而衍生的其他游戏类的交易单位呃，比如啊钻石啊、元宝啊，我们都把它叫有一级货币。下面我简称货币了啊。",
+      "confidence": null,
+      "elapsed_s": 0.292,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0038",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>或者进而衍生的其他游戏类的交易单位呃，比如啊钻石啊、元宝啊，我们都把它叫有一级货币。下面我简称货币了啊。"
+      },
+      "text_before_lexicon": "或者进而衍生的其他游戏类的交易单位呃，比如啊钻石啊、元宝啊，我们都把它叫有一级货币。下面我简称货币了啊。",
+      "text": "或者进而衍生的其他游戏类的交易单位呃，比如啊钻石啊、元宝啊，我们都把它叫有一级货币。下面我简称货币了啊。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 39,
+      "start_ms": 483870,
+      "end_ms": 498150,
+      "start": "08:03",
+      "end": "08:18",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>怎么样？现在这游戏啊多数啊都是双轨制破明器，就是由戏内产生的啊，比如叫金币，人民币购买人呢，比如叫钻石啊，那这个钻石呢就说定。",
+      "asr_text": "怎么样？现在这游戏啊多数啊都是双轨制破明器，就是由戏内产生的啊，比如叫金币，人民币购买人呢，比如叫钻石啊，那这个钻石呢就说定。",
+      "confidence": null,
+      "elapsed_s": 0.336,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0039",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>怎么样？现在这游戏啊多数啊都是双轨制破明器，就是由戏内产生的啊，比如叫金币，人民币购买人呢，比如叫钻石啊，那这个钻石呢就说定。"
+      },
+      "text_before_lexicon": "怎么样？现在这游戏啊多数啊都是双轨制破明器，就是由戏内产生的啊，比如叫金币，人民币购买人呢，比如叫钻石啊，那这个钻石呢就说定。",
+      "text": "怎么样？现在这游戏啊多数啊都是双轨制破明器，就是由戏内产生的啊，比如叫金币，人民币购买人呢，比如叫钻石啊，那这个钻石呢就说定。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 40,
+      "start_ms": 498850,
+      "end_ms": 509700,
+      "start": "08:18",
+      "end": "08:29",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>使用货币购买进行随机性获得流性的物品的玩法。我们就称为国际币玩法，每天每项限制40次。",
+      "asr_text": "使用货币购买进行随机性获得流性的物品的玩法。我们就称为国际币玩法，每天每项限制40次。",
+      "confidence": null,
+      "elapsed_s": 0.286,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0040",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>使用货币购买进行随机性获得流性的物品的玩法。我们就称为国际币玩法，每天每项限制40次。"
+      },
+      "text_before_lexicon": "使用货币购买进行随机性获得流性的物品的玩法。我们就称为国际币玩法，每天每项限制40次。",
+      "text": "使用货币购买进行随机性获得流性的物品的玩法。我们就称为国际币玩法，每天每项限制40次。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 41,
+      "start_ms": 511030,
+      "end_ms": 522980,
+      "start": "08:31",
+      "end": "08:42",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>那么还有一些游戏呢，你少上，就是这个货币呢可以在游戏里面兑换金币啊，当然也不是直接换了，可能有各种条件。",
+      "asr_text": "那么还有一些游戏呢，你少上，就是这个货币呢可以在游戏里面兑换金币啊，当然也不是直接换了，可能有各种条件。",
+      "confidence": null,
+      "elapsed_s": 0.295,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0041",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>那么还有一些游戏呢，你少上，就是这个货币呢可以在游戏里面兑换金币啊，当然也不是直接换了，可能有各种条件。"
+      },
+      "text_before_lexicon": "那么还有一些游戏呢，你少上，就是这个货币呢可以在游戏里面兑换金币啊，当然也不是直接换了，可能有各种条件。",
+      "text": "那么还有一些游戏呢，你少上，就是这个货币呢可以在游戏里面兑换金币啊，当然也不是直接换了，可能有各种条件。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 42,
+      "start_ms": 523460,
+      "end_ms": 537590,
+      "start": "08:43",
+      "end": "08:57",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>但因为啊这种设计啊非常容易导致游戏内的这个经济崩溃。而且啊由于很久的这种兑换，游戏内的金币呢就已具备了货币的性质。那么金币就也得看。",
+      "asr_text": "但因为啊这种设计啊非常容易导致游戏内的这个经济崩溃。而且啊由于很久的这种兑换，游戏内的金币呢就已具备了货币的性质。那么金币就也得看。",
+      "confidence": null,
+      "elapsed_s": 0.336,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0042",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>但因为啊这种设计啊非常容易导致游戏内的这个经济崩溃。而且啊由于很久的这种兑换，游戏内的金币呢就已具备了货币的性质。那么金币就也得看。"
+      },
+      "text_before_lexicon": "但因为啊这种设计啊非常容易导致游戏内的这个经济崩溃。而且啊由于很久的这种兑换，游戏内的金币呢就已具备了货币的性质。那么金币就也得看。",
+      "text": "但因为啊这种设计啊非常容易导致游戏内的这个经济崩溃。而且啊由于很久的这种兑换，游戏内的金币呢就已具备了货币的性质。那么金币就也得看。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 43,
+      "start_ms": 538110,
+      "end_ms": 539260,
+      "start": "08:58",
+      "end": "08:59",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>国经理的。",
+      "asr_text": "国经理的。",
+      "confidence": null,
+      "elapsed_s": 0.118,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0043",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>国经理的。"
+      },
+      "text_before_lexicon": "国经理的。",
+      "text": "国经理的。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 44,
+      "start_ms": 542740,
+      "end_ms": 545650,
+      "start": "09:02",
+      "end": "09:05",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>呃，下面我们首先说这个开宝箱玩法。",
+      "asr_text": "呃，下面我们首先说这个开宝箱玩法。",
+      "confidence": null,
+      "elapsed_s": 0.142,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0044",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>呃，下面我们首先说这个开宝箱玩法。"
+      },
+      "text_before_lexicon": "呃，下面我们首先说这个开宝箱玩法。",
+      "text": "呃，下面我们首先说这个开宝箱玩法。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 45,
+      "start_ms": 547770,
+      "end_ms": 566000,
+      "start": "09:07",
+      "end": "09:26",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>这个常见的三宝箱的道具啊，比如说这个福袋、礼包、卡包、礼盒、隐囊盲盒储袋等等，教法都一样，呃，玩法都一样。所像涂上这种啊就是最简单的这个简单粗暴花钱开箱子。",
+      "asr_text": "这个常见的三宝箱的道具啊，比如说这个福袋、礼包、卡包、礼盒、隐囊盲盒储袋等等，教法都一样，呃，玩法都一样。所像涂上这种啊就是最简单的这个简单粗暴花钱开箱子。",
+      "confidence": null,
+      "elapsed_s": 0.411,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0045",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>这个常见的三宝箱的道具啊，比如说这个福袋、礼包、卡包、礼盒、隐囊盲盒储袋等等，教法都一样，呃，玩法都一样。所像涂上这种啊就是最简单的这个简单粗暴花钱开箱子。"
+      },
+      "text_before_lexicon": "这个常见的三宝箱的道具啊，比如说这个福袋、礼包、卡包、礼盒、隐囊盲盒储袋等等，教法都一样，呃，玩法都一样。所像涂上这种啊就是最简单的这个简单粗暴花钱开箱子。",
+      "text": "这个常见的三宝箱的道具啊，比如说这个福袋、礼包、卡包、礼盒、隐囊盲盒储袋等等，教法都一样，呃，玩法都一样。所像涂上这种啊就是最简单的这个简单粗暴花钱开箱子。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 46,
+      "start_ms": 566730,
+      "end_ms": 576660,
+      "start": "09:26",
+      "end": "09:36",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>呃，上面呢这个介绍了一些可能获得的对。下面的这个就是以名称区别性质呢是一样的。",
+      "asr_text": "呃，上面呢这个介绍了一些可能获得的对。下面的这个就是以名称区别性质呢是一样的。",
+      "confidence": null,
+      "elapsed_s": 0.266,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0046",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>呃，上面呢这个介绍了一些可能获得的对。下面的这个就是以名称区别性质呢是一样的。"
+      },
+      "text_before_lexicon": "呃，上面呢这个介绍了一些可能获得的对。下面的这个就是以名称区别性质呢是一样的。",
+      "text": "呃，上面呢这个介绍了一些可能获得的对。下面的这个就是以名称区别性质呢是一样的。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 47,
+      "start_ms": 582260,
+      "end_ms": 599160,
+      "start": "09:42",
+      "end": "09:59",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>呃，进阶的就宝箱玩法，宝箱加药匙。呃，那么宝箱隐费呢呃或者是药管也是费。呃，就是可能啊宝箱是游戏中掉落的。当初的时候啊，厂商就用这种方法逃避使。",
+      "asr_text": "呃，进阶的就宝箱玩法，宝箱加药匙。呃，那么宝箱隐费呢呃或者是药管也是费。呃，就是可能啊宝箱是游戏中掉落的。当初的时候啊，厂商就用这种方法逃避使。",
+      "confidence": null,
+      "elapsed_s": 0.415,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0047",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>呃，进阶的就宝箱玩法，宝箱加药匙。呃，那么宝箱隐费呢呃或者是药管也是费。呃，就是可能啊宝箱是游戏中掉落的。当初的时候啊，厂商就用这种方法逃避使。"
+      },
+      "text_before_lexicon": "呃，进阶的就宝箱玩法，宝箱加药匙。呃，那么宝箱隐费呢呃或者是药管也是费。呃，就是可能啊宝箱是游戏中掉落的。当初的时候啊，厂商就用这种方法逃避使。",
+      "text": "呃，进阶的就宝箱玩法，宝箱加药匙。呃，那么宝箱隐费呢呃或者是药管也是费。呃，就是可能啊宝箱是游戏中掉落的。当初的时候啊，厂商就用这种方法逃避使。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 48,
+      "start_ms": 601050,
+      "end_ms": 614430,
+      "start": "10:01",
+      "end": "10:14",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>你说你看我们烤箱是游戏掉落的，，但是这个钥匙是啥是需要花钱买的，一个钥匙多少钱，开一个烤箱啊，比有反过来的，很多钥匙是掉落的，但是烤箱是。",
+      "asr_text": "你说你看我们烤箱是游戏掉落的，，但是这个钥匙是啥是需要花钱买的，一个钥匙多少钱，开一个烤箱啊，比有反过来的，很多钥匙是掉落的，但是烤箱是。",
+      "confidence": null,
+      "elapsed_s": 0.352,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0048",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>你说你看我们烤箱是游戏掉落的，，但是这个钥匙是啥是需要花钱买的，一个钥匙多少钱，开一个烤箱啊，比有反过来的，很多钥匙是掉落的，但是烤箱是。"
+      },
+      "text_before_lexicon": "你说你看我们烤箱是游戏掉落的，，但是这个钥匙是啥是需要花钱买的，一个钥匙多少钱，开一个烤箱啊，比有反过来的，很多钥匙是掉落的，但是烤箱是。",
+      "text": "你说你看我们烤箱是游戏掉落的，，但是这个钥匙是啥是需要花钱买的，一个钥匙多少钱，开一个烤箱啊，比有反过来的，很多钥匙是掉落的，但是烤箱是。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 49,
+      "start_ms": 615220,
+      "end_ms": 626060,
+      "start": "10:15",
+      "end": "10:26",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>这个过问每种呢都构成过期率呃，类似的呢还有许多图片砸金蛋这种啊，比如网和成品免费砸金站别名啊。",
+      "asr_text": "这个过问每种呢都构成过期率呃，类似的呢还有许多图片砸金蛋这种啊，比如网和成品免费砸金站别名啊。",
+      "confidence": null,
+      "elapsed_s": 0.296,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0049",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>这个过问每种呢都构成过期率呃，类似的呢还有许多图片砸金蛋这种啊，比如网和成品免费砸金站别名啊。"
+      },
+      "text_before_lexicon": "这个过问每种呢都构成过期率呃，类似的呢还有许多图片砸金蛋这种啊，比如网和成品免费砸金站别名啊。",
+      "text": "这个过问每种呢都构成过期率呃，类似的呢还有许多图片砸金蛋这种啊，比如网和成品免费砸金站别名啊。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 50,
+      "start_ms": 627860,
+      "end_ms": 637650,
+      "start": "10:27",
+      "end": "10:37",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>人家想砸的时候，你发现蛋蛋虽然是免费的。但散蛋的锤子呢，除了系统每天送的一两个以外啊，更多的锤子还是要把。",
+      "asr_text": "人家想砸的时候，你发现蛋蛋虽然是免费的。但散蛋的锤子呢，除了系统每天送的一两个以外啊，更多的锤子还是要把。",
+      "confidence": null,
+      "elapsed_s": 0.264,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0050",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>人家想砸的时候，你发现蛋蛋虽然是免费的。但散蛋的锤子呢，除了系统每天送的一两个以外啊，更多的锤子还是要把。"
+      },
+      "text_before_lexicon": "人家想砸的时候，你发现蛋蛋虽然是免费的。但散蛋的锤子呢，除了系统每天送的一两个以外啊，更多的锤子还是要把。",
+      "text": "人家想砸的时候，你发现蛋蛋虽然是免费的。但散蛋的锤子呢，除了系统每天送的一两个以外啊，更多的锤子还是要把。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 51,
+      "start_ms": 638470,
+      "end_ms": 642680,
+      "start": "10:38",
+      "end": "10:42",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>他也这准费了啊，但其中有个项目是需要花钱。",
+      "asr_text": "他也这准费了啊，但其中有个项目是需要花钱。",
+      "confidence": null,
+      "elapsed_s": 0.168,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0051",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>他也这准费了啊，但其中有个项目是需要花钱。"
+      },
+      "text_before_lexicon": "他也这准费了啊，但其中有个项目是需要花钱。",
+      "text": "他也这准费了啊，但其中有个项目是需要花钱。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 52,
+      "start_ms": 648890,
+      "end_ms": 654930,
+      "start": "10:48",
+      "end": "10:54",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>抽奖现场抽奖设了一盘捣谷机也是较为常见的这个抽奖方式。",
+      "asr_text": "抽奖现场抽奖设了一盘捣谷机也是较为常见的这个抽奖方式。",
+      "confidence": null,
+      "elapsed_s": 0.236,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0052",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>抽奖现场抽奖设了一盘捣谷机也是较为常见的这个抽奖方式。"
+      },
+      "text_before_lexicon": "抽奖现场抽奖设了一盘捣谷机也是较为常见的这个抽奖方式。",
+      "text": "抽奖现场抽奖设了一盘捣谷机也是较为常见的这个抽奖方式。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 53,
+      "start_ms": 656750,
+      "end_ms": 670320,
+      "start": "10:56",
+      "end": "11:10",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>啊通常们这个系统啊每天提取玩家啊免费赚几次这个转盘中的大奖呢会被明显的标示出来。在玩家免费转盘时啊，中奖位置往往没大家就是一两盒的。",
+      "asr_text": "啊通常们这个系统啊每天提取玩家啊免费赚几次这个转盘中的大奖呢会被明显的标示出来。在玩家免费转盘时啊，中奖位置往往没大家就是一两盒的。",
+      "confidence": null,
+      "elapsed_s": 0.37,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0053",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>啊通常们这个系统啊每天提取玩家啊免费赚几次这个转盘中的大奖呢会被明显的标示出来。在玩家免费转盘时啊，中奖位置往往没大家就是一两盒的。"
+      },
+      "text_before_lexicon": "啊通常们这个系统啊每天提取玩家啊免费赚几次这个转盘中的大奖呢会被明显的标示出来。在玩家免费转盘时啊，中奖位置往往没大家就是一两盒的。",
+      "text": "啊通常们这个系统啊每天提取玩家啊免费赚几次这个转盘中的大奖呢会被明显的标示出来。在玩家免费转盘时啊，中奖位置往往没大家就是一两盒的。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 54,
+      "start_ms": 670800,
+      "end_ms": 682510,
+      "start": "11:10",
+      "end": "11:22",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>本人觉得然后再多断检测啊，大强避供。这这个啊我妈1个80岁的这个才迷老太，对此就是深信如疑。",
+      "asr_text": "本人觉得然后再多断检测啊，大强避供。这这个啊我妈1个80岁的这个才迷老太，对此就是深信如疑。",
+      "confidence": null,
+      "elapsed_s": 0.32,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0054",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>本人觉得然后再多断检测啊，大强避供。这这个啊我妈1个80岁的这个才迷老太，对此就是深信如疑。"
+      },
+      "text_before_lexicon": "本人觉得然后再多断检测啊，大强避供。这这个啊我妈1个80岁的这个才迷老太，对此就是深信如疑。",
+      "text": "本人觉得然后再多断检测啊，大强避供。这这个啊我妈1个80岁的这个才迷老太，对此就是深信如疑。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 55,
+      "start_ms": 683000,
+      "end_ms": 692810,
+      "start": "11:23",
+      "end": "11:32",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>只要就是有抽奖啊，他必定得把他那个小游戏可是金币钱霍往买掉。我怎么跟他说也没有用啊，从来也没弄么过奖啊。",
+      "asr_text": "只要就是有抽奖啊，他必定得把他那个小游戏可是金币钱霍往买掉。我怎么跟他说也没有用啊，从来也没弄么过奖啊。",
+      "confidence": null,
+      "elapsed_s": 0.265,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0055",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>只要就是有抽奖啊，他必定得把他那个小游戏可是金币钱霍往买掉。我怎么跟他说也没有用啊，从来也没弄么过奖啊。"
+      },
+      "text_before_lexicon": "只要就是有抽奖啊，他必定得把他那个小游戏可是金币钱霍往买掉。我怎么跟他说也没有用啊，从来也没弄么过奖啊。",
+      "text": "只要就是有抽奖啊，他必定得把他那个小游戏可是金币钱霍往买掉。我怎么跟他说也没有用啊，从来也没弄么过奖啊。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 56,
+      "start_ms": 693430,
+      "end_ms": 699960,
+      "start": "11:33",
+      "end": "11:39",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>所以呢这个我们也不能说这种冷套的抽奖多大危害，总是有人会信。",
+      "asr_text": "所以呢这个我们也不能说这种冷套的抽奖多大危害，总是有人会信。",
+      "confidence": null,
+      "elapsed_s": 0.199,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0056",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>所以呢这个我们也不能说这种冷套的抽奖多大危害，总是有人会信。"
+      },
+      "text_before_lexicon": "所以呢这个我们也不能说这种冷套的抽奖多大危害，总是有人会信。",
+      "text": "所以呢这个我们也不能说这种冷套的抽奖多大危害，总是有人会信。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 57,
+      "start_ms": 704630,
+      "end_ms": 726730,
+      "start": "11:44",
+      "end": "12:06",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>呃，类似轮盘的方式呢，还有这种奖池模式啊，奖池系统啊会给玩家几次免费抽奖的机会，但几乎啊可获得大小。如果玩家想要继续抽奖呢，就需要付费。如果玩家想要重功刷新奖池呢，也需要付费。那这种啊展时模式。",
+      "asr_text": "呃，类似轮盘的方式呢，还有这种奖池模式啊，奖池系统啊会给玩家几次免费抽奖的机会，但几乎啊可获得大小。如果玩家想要继续抽奖呢，就需要付费。如果玩家想要重功刷新奖池呢，也需要付费。那这种啊展时模式。",
+      "confidence": null,
+      "elapsed_s": 0.522,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0057",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>呃，类似轮盘的方式呢，还有这种奖池模式啊，奖池系统啊会给玩家几次免费抽奖的机会，但几乎啊可获得大小。如果玩家想要继续抽奖呢，就需要付费。如果玩家想要重功刷新奖池呢，也需要付费。那这种啊展时模式。"
+      },
+      "text_before_lexicon": "呃，类似轮盘的方式呢，还有这种奖池模式啊，奖池系统啊会给玩家几次免费抽奖的机会，但几乎啊可获得大小。如果玩家想要继续抽奖呢，就需要付费。如果玩家想要重功刷新奖池呢，也需要付费。那这种啊展时模式。",
+      "text": "呃，类似轮盘的方式呢，还有这种奖池模式啊，奖池系统啊会给玩家几次免费抽奖的机会，但几乎啊可获得大小。如果玩家想要继续抽奖呢，就需要付费。如果玩家想要重功刷新奖池呢，也需要付费。那这种啊展时模式。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 58,
+      "start_ms": 727230,
+      "end_ms": 748900,
+      "start": "12:07",
+      "end": "12:28",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>呃，虽然呃明示了奖品，假设啊就是他每次必中的一个奖品，那这图呢就是24盒啊，也就是花24次钱能全部得到。但呢刷新奖石呢就和国击率，刷出来的内容啊不固定。所以啊这仍然。",
+      "asr_text": "呃，虽然呃明示了奖品，假设啊就是他每次必中的一个奖品，那这图呢就是24盒啊，也就是花24次钱能全部得到。但呢刷新奖石呢就和国击率，刷出来的内容啊不固定。所以啊这仍然。",
+      "confidence": null,
+      "elapsed_s": 0.531,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0058",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>呃，虽然呃明示了奖品，假设啊就是他每次必中的一个奖品，那这图呢就是24盒啊，也就是花24次钱能全部得到。但呢刷新奖石呢就和国击率，刷出来的内容啊不固定。所以啊这仍然。"
+      },
+      "text_before_lexicon": "呃，虽然呃明示了奖品，假设啊就是他每次必中的一个奖品，那这图呢就是24盒啊，也就是花24次钱能全部得到。但呢刷新奖石呢就和国击率，刷出来的内容啊不固定。所以啊这仍然。",
+      "text": "呃，虽然呃明示了奖品，假设啊就是他每次必中的一个奖品，那这图呢就是24盒啊，也就是花24次钱能全部得到。但呢刷新奖石呢就和国击率，刷出来的内容啊不固定。所以啊这仍然。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 59,
+      "start_ms": 750470,
+      "end_ms": 753710,
+      "start": "12:30",
+      "end": "12:33",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>并且呢要按照抽奖次数签定。",
+      "asr_text": "并且呢要按照抽奖次数签定。",
+      "confidence": null,
+      "elapsed_s": 0.161,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0059",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>并且呢要按照抽奖次数签定。"
+      },
+      "text_before_lexicon": "并且呢要按照抽奖次数签定。",
+      "text": "并且呢要按照抽奖次数签定。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 60,
+      "start_ms": 760040,
+      "end_ms": 770600,
+      "start": "12:40",
+      "end": "12:50",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>这个依然是出奖位，只是呢形式呢好像不再是直接的出场。那么玩家呢不认为呢是副本掉落的奖品。",
+      "asr_text": "这个依然是出奖位，只是呢形式呢好像不再是直接的出场。那么玩家呢不认为呢是副本掉落的奖品。",
+      "confidence": null,
+      "elapsed_s": 0.284,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0060",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>这个依然是出奖位，只是呢形式呢好像不再是直接的出场。那么玩家呢不认为呢是副本掉落的奖品。"
+      },
+      "text_before_lexicon": "这个依然是出奖位，只是呢形式呢好像不再是直接的出场。那么玩家呢不认为呢是副本掉落的奖品。",
+      "text": "这个依然是出奖位，只是呢形式呢好像不再是直接的出场。那么玩家呢不认为呢是副本掉落的奖品。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 61,
+      "start_ms": 771110,
+      "end_ms": 786660,
+      "start": "12:51",
+      "end": "13:06",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>所以呢探堡、屠龙等抽奖方式啊，在一些保留中啊不变采的东西。但玩家呢实际上呢并不需要打快通关，只需要这个点一下界面类的按钮啊，就可以随机获得降机。",
+      "asr_text": "所以呢探堡、屠龙等抽奖方式啊，在一些保留中啊不变采的东西。但玩家呢实际上呢并不需要打快通关，只需要这个点一下界面类的按钮啊，就可以随机获得降机。",
+      "confidence": null,
+      "elapsed_s": 0.422,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0061",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>所以呢探堡、屠龙等抽奖方式啊，在一些保留中啊不变采的东西。但玩家呢实际上呢并不需要打快通关，只需要这个点一下界面类的按钮啊，就可以随机获得降机。"
+      },
+      "text_before_lexicon": "所以呢探堡、屠龙等抽奖方式啊，在一些保留中啊不变采的东西。但玩家呢实际上呢并不需要打快通关，只需要这个点一下界面类的按钮啊，就可以随机获得降机。",
+      "text": "所以呢探堡、屠龙等抽奖方式啊，在一些保留中啊不变采的东西。但玩家呢实际上呢并不需要打快通关，只需要这个点一下界面类的按钮啊，就可以随机获得降机。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 62,
+      "start_ms": 787290,
+      "end_ms": 796810,
+      "start": "13:07",
+      "end": "13:16",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>此类功能啊往往呢还很贴心的设计了这个一键31次和一键那5止次的这个功能，方便玩加快。",
+      "asr_text": "此类功能啊往往呢还很贴心的设计了这个一键31次和一键那5止次的这个功能，方便玩加快。",
+      "confidence": null,
+      "elapsed_s": 0.263,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0062",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>此类功能啊往往呢还很贴心的设计了这个一键31次和一键那5止次的这个功能，方便玩加快。"
+      },
+      "text_before_lexicon": "此类功能啊往往呢还很贴心的设计了这个一键31次和一键那5止次的这个功能，方便玩加快。",
+      "text": "此类功能啊往往呢还很贴心的设计了这个一键31次和一键那5止次的这个功能，方便玩加快。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 63,
+      "start_ms": 797740,
+      "end_ms": 813260,
+      "start": "13:17",
+      "end": "13:33",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>当然了，费用是要按抽奖次数来计算的那点击一件50次呢，就得付给商家50次的钱。哎，如果审呢得到极品呢，就得多投入，至际具体投入多少啊，主要看运气好坏。",
+      "asr_text": "当然了，费用是要按抽奖次数来计算的那点击一件50次呢，就得付给商家50次的钱。哎，如果审呢得到极品呢，就得多投入，至际具体投入多少啊，主要看运气好坏。",
+      "confidence": null,
+      "elapsed_s": 0.377,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0063",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>当然了，费用是要按抽奖次数来计算的那点击一件50次呢，就得付给商家50次的钱。哎，如果审呢得到极品呢，就得多投入，至际具体投入多少啊，主要看运气好坏。"
+      },
+      "text_before_lexicon": "当然了，费用是要按抽奖次数来计算的那点击一件50次呢，就得付给商家50次的钱。哎，如果审呢得到极品呢，就得多投入，至际具体投入多少啊，主要看运气好坏。",
+      "text": "当然了，费用是要按抽奖次数来计算的那点击一件50次呢，就得付给商家50次的钱。哎，如果审呢得到极品呢，就得多投入，至际具体投入多少啊，主要看运气好坏。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 64,
+      "start_ms": 814040,
+      "end_ms": 828530,
+      "start": "13:34",
+      "end": "13:48",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>在这里呢我们审查是按一次算一次计算的。比如这个图上还有一个看图5次的50次的选项啊，那你点这个就相当于50次了，每天50次就用完了。",
+      "asr_text": "在这里呢我们审查是按一次算一次计算的。比如这个图上还有一个看图5次的50次的选项啊，那你点这个就相当于50次了，每天50次就用完了。",
+      "confidence": null,
+      "elapsed_s": 0.335,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0064",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>在这里呢我们审查是按一次算一次计算的。比如这个图上还有一个看图5次的50次的选项啊，那你点这个就相当于50次了，每天50次就用完了。"
+      },
+      "text_before_lexicon": "在这里呢我们审查是按一次算一次计算的。比如这个图上还有一个看图5次的50次的选项啊，那你点这个就相当于50次了，每天50次就用完了。",
+      "text": "在这里呢我们审查是按一次算一次计算的。比如这个图上还有一个看图5次的50次的选项啊，那你点这个就相当于50次了，每天50次就用完了。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 65,
+      "start_ms": 829010,
+      "end_ms": 833150,
+      "start": "13:49",
+      "end": "13:53",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>这个文字游戏啊我们审评呢比较严格。",
+      "asr_text": "这个文字游戏啊我们审评呢比较严格。",
+      "confidence": null,
+      "elapsed_s": 0.158,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0065",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>这个文字游戏啊我们审评呢比较严格。"
+      },
+      "text_before_lexicon": "这个文字游戏啊我们审评呢比较严格。",
+      "text": "这个文字游戏啊我们审评呢比较严格。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 66,
+      "start_ms": 834710,
+      "end_ms": 867340,
+      "start": "13:54",
+      "end": "14:27",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>有的游戏啊这个为了规避审查啊，他将花钱参讨改为消耗道具或者积分。这种方式啊一般啊是将这个游戏中付费获得的这个游戏币或者道具啊，与不付费获得的这是掉落的道具或者金币啊，相互进行了一个价值关联。游戏中呢可以获得这种少量的域道具或者积分。但是玩家呢如果想要多次参保的，仍然就要投入真值白银。",
+      "asr_text": "有的游戏啊这个为了规避审查啊，他将花钱参讨改为消耗道具或者积分。这种方式啊一般啊是将这个游戏中付费获得的这个游戏币或者道具啊，与不付费获得的这是掉落的道具或者金币啊，相互进行了一个价值关联。游戏中呢可以获得这种少量的域道具或者积分。但是玩家呢如果想要多次参保的，仍然就要投入真值白银。",
+      "confidence": null,
+      "elapsed_s": 0.826,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0066",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>有的游戏啊这个为了规避审查啊，他将花钱参讨改为消耗道具或者积分。这种方式啊一般啊是将这个游戏中付费获得的这个游戏币或者道具啊，与不付费获得的这是掉落的道具或者金币啊，相互进行了一个价值关联。游戏中呢可以获得这种少量的域道具或者积分。但是玩家呢如果想要多次参保的，仍然就要投入真值白银。"
+      },
+      "text_before_lexicon": "有的游戏啊这个为了规避审查啊，他将花钱参讨改为消耗道具或者积分。这种方式啊一般啊是将这个游戏中付费获得的这个游戏币或者道具啊，与不付费获得的这是掉落的道具或者金币啊，相互进行了一个价值关联。游戏中呢可以获得这种少量的域道具或者积分。但是玩家呢如果想要多次参保的，仍然就要投入真值白银。",
+      "text": "有的游戏啊这个为了规避审查啊，他将花钱参讨改为消耗道具或者积分。这种方式啊一般啊是将这个游戏中付费获得的这个游戏币或者道具啊，与不付费获得的这是掉落的道具或者金币啊，相互进行了一个价值关联。游戏中呢可以获得这种少量的域道具或者积分。但是玩家呢如果想要多次参保的，仍然就要投入真值白银。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 67,
+      "start_ms": 868370,
+      "end_ms": 878490,
+      "start": "14:28",
+      "end": "14:38",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>我们呢只需要遵循一个原则，就是只要由于人民币挂钩的偶然所得的话，就要遵循合辑率的原则。",
+      "asr_text": "我们呢只需要遵循一个原则，就是只要由于人民币挂钩的偶然所得的话，就要遵循合辑率的原则。",
+      "confidence": null,
+      "elapsed_s": 0.258,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0067",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>我们呢只需要遵循一个原则，就是只要由于人民币挂钩的偶然所得的话，就要遵循合辑率的原则。"
+      },
+      "text_before_lexicon": "我们呢只需要遵循一个原则，就是只要由于人民币挂钩的偶然所得的话，就要遵循合辑率的原则。",
+      "text": "我们呢只需要遵循一个原则，就是只要由于人民币挂钩的偶然所得的话，就要遵循合辑率的原则。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 68,
+      "start_ms": 879260,
+      "end_ms": 903150,
+      "start": "14:39",
+      "end": "15:03",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>前面我们讲过啊，这个5次呢也是经过反复论证决定的，已经比之前啊宽松了许多了。所以呢朋友们应该呢办法在我们法规允许的前提下设计更加吸引人更加有趣的游序环节，而不是呢把精力用在这样规避。",
+      "asr_text": "前面我们讲过啊，这个5次呢也是经过反复论证决定的，已经比之前啊宽松了许多了。所以呢朋友们应该呢办法在我们法规允许的前提下设计更加吸引人更加有趣的游序环节，而不是呢把精力用在这样规避。",
+      "confidence": null,
+      "elapsed_s": 0.609,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0068",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>前面我们讲过啊，这个5次呢也是经过反复论证决定的，已经比之前啊宽松了许多了。所以呢朋友们应该呢办法在我们法规允许的前提下设计更加吸引人更加有趣的游序环节，而不是呢把精力用在这样规避。"
+      },
+      "text_before_lexicon": "前面我们讲过啊，这个5次呢也是经过反复论证决定的，已经比之前啊宽松了许多了。所以呢朋友们应该呢办法在我们法规允许的前提下设计更加吸引人更加有趣的游序环节，而不是呢把精力用在这样规避。",
+      "text": "前面我们讲过啊，这个5次呢也是经过反复论证决定的，已经比之前啊宽松了许多了。所以呢朋友们应该呢办法在我们法规允许的前提下设计更加吸引人更加有趣的游序环节，而不是呢把精力用在这样规避。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 69,
+      "start_ms": 909220,
+      "end_ms": 919220,
+      "start": "15:09",
+      "end": "15:19",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>出洲抽奖呃，在一些本子上呢也可以见到，玩家呢可以花钱抽取出洲兑券。",
+      "asr_text": "出洲抽奖呃，在一些本子上呢也可以见到，玩家呢可以花钱抽取出洲兑券。",
+      "confidence": null,
+      "elapsed_s": 0.257,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0069",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>出洲抽奖呃，在一些本子上呢也可以见到，玩家呢可以花钱抽取出洲兑券。"
+      },
+      "text_before_lexicon": "出洲抽奖呃，在一些本子上呢也可以见到，玩家呢可以花钱抽取出洲兑券。",
+      "text": "出洲抽奖呃，在一些本子上呢也可以见到，玩家呢可以花钱抽取出洲兑券。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 70,
+      "start_ms": 919700,
+      "end_ms": 948210,
+      "start": "15:19",
+      "end": "15:48",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>其中啊一部分碎片的这个获奖获得几率啊低。当玩家呢将所有碎片机齐后呢，就可以拼出一幅完整的幅画，并可以随机兑换到一些奖励。由于这种方式确实具备了一定的这个娱乐性。且过程呢较为复杂，形式特别多样，流程也的比较长。这个作为管理部门来说呢，通常不易发现。",
+      "asr_text": "其中啊一部分碎片的这个获奖获得几率啊低。当玩家呢将所有碎片机齐后呢，就可以拼出一幅完整的幅画，并可以随机兑换到一些奖励。由于这种方式确实具备了一定的这个娱乐性。且过程呢较为复杂，形式特别多样，流程也的比较长。这个作为管理部门来说呢，通常不易发现。",
+      "confidence": null,
+      "elapsed_s": 0.788,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0070",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>其中啊一部分碎片的这个获奖获得几率啊低。当玩家呢将所有碎片机齐后呢，就可以拼出一幅完整的幅画，并可以随机兑换到一些奖励。由于这种方式确实具备了一定的这个娱乐性。且过程呢较为复杂，形式特别多样，流程也的比较长。这个作为管理部门来说呢，通常不易发现。"
+      },
+      "text_before_lexicon": "其中啊一部分碎片的这个获奖获得几率啊低。当玩家呢将所有碎片机齐后呢，就可以拼出一幅完整的幅画，并可以随机兑换到一些奖励。由于这种方式确实具备了一定的这个娱乐性。且过程呢较为复杂，形式特别多样，流程也的比较长。这个作为管理部门来说呢，通常不易发现。",
+      "text": "其中啊一部分碎片的这个获奖获得几率啊低。当玩家呢将所有碎片机齐后呢，就可以拼出一幅完整的幅画，并可以随机兑换到一些奖励。由于这种方式确实具备了一定的这个娱乐性。且过程呢较为复杂，形式特别多样，流程也的比较长。这个作为管理部门来说呢，通常不易发现。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 71,
+      "start_ms": 948720,
+      "end_ms": 959630,
+      "start": "15:48",
+      "end": "15:59",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>违规问题。这类游戏呢我们还是要审查什么情况要花钱。第一呢，碎片的过过程就要花钱。",
+      "asr_text": "违规问题。这类游戏呢我们还是要审查什么情况要花钱。第一呢，碎片的过过程就要花钱。",
+      "confidence": null,
+      "elapsed_s": 0.278,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0071",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>违规问题。这类游戏呢我们还是要审查什么情况要花钱。第一呢，碎片的过过程就要花钱。"
+      },
+      "text_before_lexicon": "违规问题。这类游戏呢我们还是要审查什么情况要花钱。第一呢，碎片的过过程就要花钱。",
+      "text": "违规问题。这类游戏呢我们还是要审查什么情况要花钱。第一呢，碎片的过过程就要花钱。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 72,
+      "start_ms": 960120,
+      "end_ms": 969390,
+      "start": "16:00",
+      "end": "16:09",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>哎，那就是现在获取过程每天50次。那第二种呢，碎片的获取过程不发现，但是他在兑换的时时候发。",
+      "asr_text": "哎，那就是现在获取过程每天50次。那第二种呢，碎片的获取过程不发现，但是他在兑换的时时候发。",
+      "confidence": null,
+      "elapsed_s": 0.248,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0072",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>哎，那就是现在获取过程每天50次。那第二种呢，碎片的获取过程不发现，但是他在兑换的时时候发。"
+      },
+      "text_before_lexicon": "哎，那就是现在获取过程每天50次。那第二种呢，碎片的获取过程不发现，但是他在兑换的时时候发。",
+      "text": "哎，那就是现在获取过程每天50次。那第二种呢，碎片的获取过程不发现，但是他在兑换的时时候发。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 73,
+      "start_ms": 969870,
+      "end_ms": 981570,
+      "start": "16:09",
+      "end": "16:21",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>比如我攒齐的所有碎片吧，我兑换一个，比如说这个紫色异寿啊什么的，这个时机要换起来，那可能呢就会让你轻松的获得大量的碎片。",
+      "asr_text": "比如我攒齐的所有碎片吧，我兑换一个，比如说这个紫色异寿啊什么的，这个时机要换起来，那可能呢就会让你轻松的获得大量的碎片。",
+      "confidence": null,
+      "elapsed_s": 0.28,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0073",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>比如我攒齐的所有碎片吧，我兑换一个，比如说这个紫色异寿啊什么的，这个时机要换起来，那可能呢就会让你轻松的获得大量的碎片。"
+      },
+      "text_before_lexicon": "比如我攒齐的所有碎片吧，我兑换一个，比如说这个紫色异寿啊什么的，这个时机要换起来，那可能呢就会让你轻松的获得大量的碎片。",
+      "text": "比如我攒齐的所有碎片吧，我兑换一个，比如说这个紫色异寿啊什么的，这个时机要换起来，那可能呢就会让你轻松的获得大量的碎片。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 74,
+      "start_ms": 982210,
+      "end_ms": 985110,
+      "start": "16:22",
+      "end": "16:25",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>这个时候呢我们就是要设着兑换。",
+      "asr_text": "这个时候呢我们就是要设着兑换。",
+      "confidence": null,
+      "elapsed_s": 0.136,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0074",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>这个时候呢我们就是要设着兑换。"
+      },
+      "text_before_lexicon": "这个时候呢我们就是要设着兑换。",
+      "text": "这个时候呢我们就是要设着兑换。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 75,
+      "start_ms": 986590,
+      "end_ms": 1001770,
+      "start": "16:26",
+      "end": "16:41",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>像这个图上啊，就是我们不管是努力召唤啊，还是见议归啊，是一个副本的形式也好呢，还是直接得到的也好。只要这个得到的过程啊，会发现得到的东西具有随机性。",
+      "asr_text": "像这个图上啊，就是我们不管是努力召唤啊，还是见议归啊，是一个副本的形式也好呢，还是直接得到的也好。只要这个得到的过程啊，会发现得到的东西具有随机性。",
+      "confidence": null,
+      "elapsed_s": 0.352,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0075",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>像这个图上啊，就是我们不管是努力召唤啊，还是见议归啊，是一个副本的形式也好呢，还是直接得到的也好。只要这个得到的过程啊，会发现得到的东西具有随机性。"
+      },
+      "text_before_lexicon": "像这个图上啊，就是我们不管是努力召唤啊，还是见议归啊，是一个副本的形式也好呢，还是直接得到的也好。只要这个得到的过程啊，会发现得到的东西具有随机性。",
+      "text": "像这个图上啊，就是我们不管是努力召唤啊，还是见议归啊，是一个副本的形式也好呢，还是直接得到的也好。只要这个得到的过程啊，会发现得到的东西具有随机性。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 76,
+      "start_ms": 1002510,
+      "end_ms": 1004200,
+      "start": "16:42",
+      "end": "16:44",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>那就是一片限制。",
+      "asr_text": "那就是一片限制。",
+      "confidence": null,
+      "elapsed_s": 0.104,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0076",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>那就是一片限制。"
+      },
+      "text_before_lexicon": "那就是一片限制。",
+      "text": "那就是一片限制。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 77,
+      "start_ms": 1006060,
+      "end_ms": 1019910,
+      "start": "16:46",
+      "end": "16:59",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>这个随机性啊99%啊，这也是随机。因为你可以抽100次1%啊，这都是有可能去满。所以啊只要不是必定获得就是有随机性。",
+      "asr_text": "这个随机性啊99%啊，这也是随机。因为你可以抽100次1%啊，这都是有可能去满。所以啊只要不是必定获得就是有随机性。",
+      "confidence": null,
+      "elapsed_s": 0.311,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0077",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>这个随机性啊99%啊，这也是随机。因为你可以抽100次1%啊，这都是有可能去满。所以啊只要不是必定获得就是有随机性。"
+      },
+      "text_before_lexicon": "这个随机性啊99%啊，这也是随机。因为你可以抽100次1%啊，这都是有可能去满。所以啊只要不是必定获得就是有随机性。",
+      "text": "这个随机性啊99%啊，这也是随机。因为你可以抽100次1%啊，这都是有可能去满。所以啊只要不是必定获得就是有随机性。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 78,
+      "start_ms": 1025290,
+      "end_ms": 1028080,
+      "start": "17:05",
+      "end": "17:08",
+      "asr_raw_text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>呃，道具强化升级。",
+      "asr_text": "呃，道具强化升级。",
+      "confidence": null,
+      "elapsed_s": 0.138,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0078",
+        "text": "<|zh|><|NEUTRAL|><|Speech|><|withitn|>呃，道具强化升级。"
+      },
+      "text_before_lexicon": "呃，道具强化升级。",
+      "text": "呃，道具强化升级。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    },
+    {
+      "i": 79,
+      "start_ms": 1029560,
+      "end_ms": 1030360,
+      "start": "17:09",
+      "end": "17:10",
+      "asr_raw_text": "<|zh|><|EMO_UNKNOWN|><|Speech|><|withitn|>这个呢。",
+      "asr_text": "这个呢。",
+      "confidence": null,
+      "elapsed_s": 0.093,
+      "raw_item_keys": [
+        "key",
+        "text"
+      ],
+      "raw_compact": {
+        "key": "_clip_A_0079",
+        "text": "<|zh|><|EMO_UNKNOWN|><|Speech|><|withitn|>这个呢。"
+      },
+      "text_before_lexicon": "这个呢。",
+      "text": "这个呢。",
+      "lexicon_changes": [],
+      "uncertain_spans": [],
+      "low_confidence": false,
+      "low_reason": []
+    }
+  ],
+  "n_corrections": 2
+}

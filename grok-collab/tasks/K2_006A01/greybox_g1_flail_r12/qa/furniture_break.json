@@ -1,0 +1,63 @@
+{
+  "stage": "G1_FLAIL_r12",
+  "session": "01a1f218-2d73-7ba1-b3b0-a4b07f61e3b0",
+  "scope": "five prescribed contact frames and the preceding/following frame; no full-film review",
+  "hits": 1,
+  "hits_definition": "objects with intersecting evaluated ball and intact furniture triangles on the five prescribed contact frames only",
+  "objects": [
+    {
+      "frame": 23,
+      "object": "DESK_WORK.002",
+      "intact_visible": true,
+      "fragment_count": 10,
+      "visible_fragments": 0,
+      "triangle_overlap_pairs": 0
+    },
+    {
+      "frame": 32,
+      "object": "DESK_WORK.001",
+      "intact_visible": true,
+      "fragment_count": 10,
+      "visible_fragments": 0,
+      "triangle_overlap_pairs": 0
+    },
+    {
+      "frame": 47,
+      "object": "CHAIR_OFFICE.003",
+      "intact_visible": true,
+      "fragment_count": 12,
+      "visible_fragments": 0,
+      "triangle_overlap_pairs": 12
+    },
+    {
+      "frame": 67,
+      "object": "DESK_EXEC.001",
+      "intact_visible": true,
+      "fragment_count": 10,
+      "visible_fragments": 0,
+      "triangle_overlap_pairs": 0
+    },
+    {
+      "frame": 238,
+      "object": "CHAIR_OFFICE.004",
+      "intact_visible": true,
+      "fragment_count": 12,
+      "visible_fragments": 0,
+      "triangle_overlap_pairs": 0
+    }
+  ],
+  "expected_contact_frames": {
+    "DESK_WORK.002": 23,
+    "DESK_WORK.001": 32,
+    "CHAIR_OFFICE.003": 47,
+    "DESK_EXEC.001": 67,
+    "CHAIR_OFFICE.004": 238
+  },
+  "verified_baseline_contacts": [
+    "CHAIR_OFFICE.003"
+  ],
+  "source": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r12\\qa\\furniture_contact_samples.json",
+  "visual_verification_completed": false,
+  "all_fragments_landed_verified": false,
+  "reason": "墙击门停止；尚无全片视觉与落地证据。"
+}

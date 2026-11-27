@@ -1,0 +1,44 @@
+{
+  "cases": [
+    {
+      "id": 1,
+      "name": "缺EXIT",
+      "expect": "pipeline 不为假装已过的 EXIT自测 或标未知"
+    },
+    {
+      "id": 2,
+      "name": "锁残留>90min",
+      "expect": "异常/残留"
+    },
+    {
+      "id": 3,
+      "name": "waiting_ask",
+      "expect": "等回答，非残留"
+    },
+    {
+      "id": 4,
+      "name": "capacity_retry",
+      "expect": "标满载重试"
+    },
+    {
+      "id": 5,
+      "name": "STATUS与EXIT冲突",
+      "expect": "标冲突"
+    },
+    {
+      "id": 6,
+      "name": "无法推断",
+      "expect": "未知"
+    },
+    {
+      "id": 7,
+      "name": "多RUNNING_*.lock",
+      "expect": "runs全保留"
+    },
+    {
+      "id": 8,
+      "name": "无taskboard键",
+      "expect": "data无taskboard"
+    }
+  ]
+}

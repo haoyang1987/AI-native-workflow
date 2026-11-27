@@ -1,0 +1,178 @@
+{
+  "result": "PASS",
+  "session": "01a21562-8341-7cf0-8304-65d9a8044f99",
+  "stage": "s1_readonly_pull",
+  "reason": "codex_exit_0",
+  "runner_pid": 84347,
+  "finished": "2026-11-26T10:37:40+08:00",
+  "validation_errors": [],
+  "evidence": [
+    {
+      "check": "阶段结论与限制",
+      "path": "STATUS.md",
+      "sha256": "2ac3a86876ddd9c8ee17f93cd09466a77aa003c5836e21070e7eff62eab12629"
+    },
+    {
+      "check": "冻结、截止日与路由",
+      "path": "SCOPE.md",
+      "sha256": "9c6a179edb18d3e61f4f900a8d2f76f01d18bf86d7353520acd09dab052b657d"
+    },
+    {
+      "check": "输入、数据源及逐表校对",
+      "path": "交叉校对日志.md",
+      "sha256": "2f14aac8ba389d613165cdc374759726b5cade2e8fbed9e8e38e00e4d16ff458"
+    },
+    {
+      "check": "启动模型、推理档位、服务层、实际 HEADER_OK 门禁",
+      "path": "raw/base/启动校验.json",
+      "sha256": "8ef9ec7391ec97be585ca29e2cffe5df23631f70b0818d373bb5b08312c94aca"
+    },
+    {
+      "check": "本轮运行参数与 CLI 版本",
+      "path": "raw/base/runtime.txt",
+      "sha256": "cf1258fd6cda69a4557d9460799bcdaffcb52ca3a4ffe65c045b0d923c3cde3c"
+    },
+    {
+      "check": "项目包及 PC 清单",
+      "path": "operations/包路由清单.csv",
+      "sha256": "1cfd824bd8cc94e54df55af08054f1921723304211c3df496e8c1deacc47a5fd"
+    },
+    {
+      "check": "经营与渠道结构",
+      "path": "operations/经营与结构.md",
+      "sha256": "25c625438f27861787e3b1d4cc551d3195065730e509af2afed70d3c41c87e9c"
+    },
+    {
+      "check": "成熟度与各桶分子分母",
+      "path": "operations/窗口经营.csv",
+      "sha256": "b165669e456c0757357c8f4c240f7b0788e98879296bb047a0929a778688aba3"
+    },
+    {
+      "check": "计划、玩法与测试节奏",
+      "path": "campaigns/说明.md",
+      "sha256": "7b332efb6b5647438085bb77fe3f8edd97799b629096ce929f076548d1034825"
+    },
+    {
+      "check": "计划窗内首末正花费",
+      "path": "campaigns/计划窗内正花费.csv",
+      "sha256": "6e6eb83807b8d3296291b3b835e1d8ab884bf5615a2109160a62a8adf7fdfe3e"
+    },
+    {
+      "check": "后缀与渠道玩法的前后差额",
+      "path": "campaigns/严格末词渠道玩法前后变化.csv",
+      "sha256": "9f4c58a9efaeb9a2a1cfac682c8cbdfc54dde23b691a771a3dbbe277f41f276f"
+    },
+    {
+      "check": "平台设置、变更史与覆盖缺口",
+      "path": "platform/README.md",
+      "sha256": "cf205f90e2e014f8470eb7a104ec3dd202f330c121a7458c4ea57570cd1ecef4"
+    },
+    {
+      "check": "平台逐表来源",
+      "path": "platform/crosscheck.csv",
+      "sha256": "f7ab9aecd95ca94804285f45b4b8bc08f79e863c4ef8b04783a299a0cbfab9da"
+    },
+    {
+      "check": "分桶直接倍率及回本展望",
+      "path": "forecast/回本展望.md",
+      "sha256": "1ee6e8ff3994445f190078b9a47a9ebb3019eb69d75dc63ad5b57555dd870d8d"
+    },
+    {
+      "check": "基础金额跨表核对",
+      "path": "raw/operations/跨表金额核对.csv",
+      "sha256": "cc8056f2f968ec70ab4acbaf9725301d625085979072524ac26c47eb3ac53517"
+    },
+    {
+      "check": "全部原始回执、命令和交付文件 SHA256",
+      "path": "本轮文件.sha256",
+      "sha256": "7c251f41c0e79026001faff75ee0d873c355a72c5014958b93b0f47214451429"
+    }
+  ],
+  "codex_exit": {
+    "result": "PASS",
+    "session": "01a21562-8341-7cf0-8304-65d9a8044f99",
+    "stage": "s1_readonly_pull",
+    "evidence": [
+      {
+        "check": "阶段结论与限制",
+        "path": "STATUS.md",
+        "sha256": "2ac3a86876ddd9c8ee17f93cd09466a77aa003c5836e21070e7eff62eab12629"
+      },
+      {
+        "check": "冻结、截止日与路由",
+        "path": "SCOPE.md",
+        "sha256": "9c6a179edb18d3e61f4f900a8d2f76f01d18bf86d7353520acd09dab052b657d"
+      },
+      {
+        "check": "输入、数据源及逐表校对",
+        "path": "交叉校对日志.md",
+        "sha256": "2f14aac8ba389d613165cdc374759726b5cade2e8fbed9e8e38e00e4d16ff458"
+      },
+      {
+        "check": "启动模型、推理档位、服务层、实际 HEADER_OK 门禁",
+        "path": "raw/base/启动校验.json",
+        "sha256": "8ef9ec7391ec97be585ca29e2cffe5df23631f70b0818d373bb5b08312c94aca"
+      },
+      {
+        "check": "本轮运行参数与 CLI 版本",
+        "path": "raw/base/runtime.txt",
+        "sha256": "cf1258fd6cda69a4557d9460799bcdaffcb52ca3a4ffe65c045b0d923c3cde3c"
+      },
+      {
+        "check": "项目包及 PC 清单",
+        "path": "operations/包路由清单.csv",
+        "sha256": "1cfd824bd8cc94e54df55af08054f1921723304211c3df496e8c1deacc47a5fd"
+      },
+      {
+        "check": "经营与渠道结构",
+        "path": "operations/经营与结构.md",
+        "sha256": "25c625438f27861787e3b1d4cc551d3195065730e509af2afed70d3c41c87e9c"
+      },
+      {
+        "check": "成熟度与各桶分子分母",
+        "path": "operations/窗口经营.csv",
+        "sha256": "b165669e456c0757357c8f4c240f7b0788e98879296bb047a0929a778688aba3"
+      },
+      {
+        "check": "计划、玩法与测试节奏",
+        "path": "campaigns/说明.md",
+        "sha256": "7b332efb6b5647438085bb77fe3f8edd97799b629096ce929f076548d1034825"
+      },
+      {
+        "check": "计划窗内首末正花费",
+        "path": "campaigns/计划窗内正花费.csv",
+        "sha256": "6e6eb83807b8d3296291b3b835e1d8ab884bf5615a2109160a62a8adf7fdfe3e"
+      },
+      {
+        "check": "后缀与渠道玩法的前后差额",
+        "path": "campaigns/严格末词渠道玩法前后变化.csv",
+        "sha256": "9f4c58a9efaeb9a2a1cfac682c8cbdfc54dde23b691a771a3dbbe277f41f276f"
+      },
+      {
+        "check": "平台设置、变更史与覆盖缺口",
+        "path": "platform/README.md",
+        "sha256": "cf205f90e2e014f8470eb7a104ec3dd202f330c121a7458c4ea57570cd1ecef4"
+      },
+      {
+        "check": "平台逐表来源",
+        "path": "platform/crosscheck.csv",
+        "sha256": "f7ab9aecd95ca94804285f45b4b8bc08f79e863c4ef8b04783a299a0cbfab9da"
+      },
+      {
+        "check": "分桶直接倍率及回本展望",
+        "path": "forecast/回本展望.md",
+        "sha256": "1ee6e8ff3994445f190078b9a47a9ebb3019eb69d75dc63ad5b57555dd870d8d"
+      },
+      {
+        "check": "基础金额跨表核对",
+        "path": "raw/operations/跨表金额核对.csv",
+        "sha256": "cc8056f2f968ec70ab4acbaf9725301d625085979072524ac26c47eb3ac53517"
+      },
+      {
+        "check": "全部原始回执、命令和交付文件 SHA256",
+        "path": "本轮文件.sha256",
+        "sha256": "7c251f41c0e79026001faff75ee0d873c355a72c5014958b93b0f47214451429"
+      }
+    ]
+  }
+}

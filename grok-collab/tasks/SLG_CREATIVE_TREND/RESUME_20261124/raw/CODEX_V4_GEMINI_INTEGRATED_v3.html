@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>海外 4X SLG 买量市场趋势与新方向研判｜Codex × Gemini 整合版</title>
+<style>
+:root {
+  --bg: #f4f5f7;
+  --paper: #ffffff;
+  --ink: #111827;
+  --ink-2: #374151;
+  --muted: #6b7280;
+  --line: #e2e6ec;
+  --line-strong: #cbd2dc;
+  --accent: #0f5c6e;
+  --accent-soft: #eef6f8;
+  --accent-dark: #0b4250;
+  --good: #166534; --good-bg: #f0fdf4;
+  --warn: #9a3412; --warn-bg: #fff7ed;
+  --bad: #991b1b; --bad-bg: #fef2f2;
+}
+* { box-sizing: border-box; }
+html { font-size: 14px; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  line-height: 1.65; -webkit-font-smoothing: antialiased;
+}
+.page-shell { max-width: 1120px; margin: 0 auto; padding: 28px 32px 64px; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding-bottom: 12px; margin-bottom: 22px; border-bottom: 2px solid var(--ink);
+  font-size: 12px; color: var(--muted); flex-wrap: wrap;
+}
+.topbar .doc-type { font-weight: 700; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; }
+.topbar .nav-links { display: flex; gap: 16px; flex-wrap: wrap; }
+.topbar .nav-links a { color: var(--ink-2); text-decoration: none; font-weight: 500; }
+.topbar .nav-links a:hover { color: var(--accent); }
+
+.masthead {
+  background: var(--paper); border: 1px solid var(--line); padding: 28px 32px; margin-bottom: 20px;
+}
+.masthead .kicker { font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: .05em; margin-bottom: 8px; }
+.masthead h1 { margin: 0 0 10px; font-size: 27px; line-height: 1.25; font-weight: 700; color: var(--ink); letter-spacing: -.01em; }
+.masthead .dek { margin: 0 0 18px; font-size: 14.5px; color: var(--ink-2); max-width: 880px; }
+.verdict-band {
+  background: var(--accent-soft); border-top: 2px solid var(--accent); padding: 16px 20px;
+  display: grid; grid-template-columns: 180px 1fr; gap: 18px; align-items: start;
+}
+.verdict-band .v-label { font-size: 12px; color: var(--accent-dark); font-weight: 700; }
+.verdict-band .v-big { font-size: 20px; font-weight: 800; color: var(--accent-dark); margin-top: 2px; }
+.verdict-band .v-text { font-size: 13.5px; color: var(--ink); }
+
+.kpi-strip {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px;
+}
+.kpi-cell {
+  background: var(--paper); border: 1px solid var(--line); padding: 14px 16px;
+}
+.kpi-cell .k-t { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+.kpi-cell .k-v { font-size: 22px; font-weight: 800; color: var(--ink); margin: 4px 0 3px; font-variant-numeric: tabular-nums; }
+.kpi-cell .k-s { font-size: 12px; color: var(--ink-2); line-height: 1.45; }
+
+.block {
+  background: var(--paper); border: 1px solid var(--line); padding: 24px 28px; margin-bottom: 20px;
+}
+.sec-head {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+  border-bottom: 1px solid var(--line-strong); padding-bottom: 10px; margin-bottom: 16px;
+}
+.sec-head h2 { margin: 0; font-size: 18px; font-weight: 700; color: var(--ink); }
+.sec-head .sec-note { font-size: 12px; color: var(--muted); }
+h3 { margin: 18px 0 10px; font-size: 14.5px; font-weight: 700; color: var(--ink); }
+
+.split-asym { display: grid; grid-template-columns: 1.55fr 1fr; gap: 22px; align-items: start; }
+.split-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+.split-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
+
+.panel {
+  background: #f9fafb; border: 1px solid var(--line); padding: 16px 18px;
+}
+.panel h4 { margin: 0 0 8px; font-size: 14px; font-weight: 700; color: var(--accent-dark); }
+.panel ul { margin: 0; padding-left: 18px; }
+.panel li { margin-bottom: 6px; font-size: 13px; color: var(--ink-2); }
+
+.pill {
+  display: inline-block; padding: 2px 8px; font-size: 11px; font-weight: 700;
+  border: 1px solid transparent; letter-spacing: .02em;
+}
+.pill-accent { background: var(--accent-soft); color: var(--accent-dark); border-color: #cbd5e1; }
+.pill-good { background: var(--good-bg); color: var(--good); border-color: #bbf7d0; }
+.pill-warn { background: var(--warn-bg); color: var(--warn); border-color: #fed7aa; }
+.pill-bad { background: var(--bad-bg); color: var(--bad); border-color: #fecaca; }
+
+.table-wrap { overflow-x: auto; margin: 10px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+th, td { border-bottom: 1px solid var(--line); padding: 7px 9px; text-align: left; vertical-align: top; }
+th { background: #f3f5f8; font-weight: 700; color: var(--ink-2); border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); white-space: nowrap; }
+tbody tr:nth-child(even) td { background: #fafbfc; }
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.small { font-size: 11.5px; color: var(--muted); }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; background: #f1f5f9; padding: 1px 4px; color: #0f172a; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.story-box { border: 1px solid var(--line-strong); margin-bottom: 16px; background: #fff; break-inside: avoid; }
+.story-top {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  background: #f8fafc; padding: 12px 16px; border-bottom: 1px solid var(--line);
+}
+.story-top h4 { margin: 0; font-size: 15px; font-weight: 700; color: var(--ink); }
+.story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+.story-cell { padding: 11px 16px; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); font-size: 12.8px; }
+.story-cell:nth-child(2n) { border-right: none; }
+.story-cell .lbl { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 3px; }
+.story-foot { padding: 10px 16px; background: #fafbfc; font-size: 12.5px; color: var(--ink-2); }
+
+.decision-row {
+  border-top: 2px solid var(--ink); background: #fffbeb; border-bottom: 1px solid #fde68a;
+  padding: 16px 18px; margin-bottom: 14px; break-inside: avoid;
+}
+.decision-row h4 { margin: 0 0 8px; font-size: 14.5px; color: var(--warn); }
+
+@page { size: A4; margin: 14mm 12mm 16mm 12mm; }
+@media print {
+  body { background: #fff; font-size: 11.5px; }
+  .page-shell { max-width: none; padding: 0; }
+  .topbar .nav-links { display: none; }
+  .block, .masthead, .kpi-cell, .panel { border-color: #d1d5db; }
+  .block { padding: 16px 18px; margin-bottom: 14px; }
+  .kpi-strip, .split-3, .verdict-band, .story-box, .decision-row, tr { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .page-break { page-break-before: always; }
+}
+.case-card { border: 1px solid var(--line-strong); background: #fff; margin-bottom: 14px; break-inside: avoid; }
+.case-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; background: #f8fafc; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.case-head h4 { margin: 0; font-size: 14px; font-weight: 700; color: var(--ink); }
+.case-body { padding: 12px 14px; font-size: 12.8px; color: var(--ink-2); }
+.case-body p { margin: 0 0 8px; }
+.case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+.ex-box { background: #f9fafb; border: 1px solid var(--line); border-left: 3px solid var(--accent); padding: 9px 12px; font-size: 12.3px; }
+.ex-box.counter { border-left-color: var(--warn); background: #fffbf5; }
+.ex-meta { font-size: 11.5px; color: var(--muted); margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+.ex-box strong { color: var(--ink); }
+.future-group-title { font-size: 13.5px; font-weight: 700; color: var(--accent-dark); background: var(--accent-soft); border-left: 3px solid var(--accent); padding: 6px 12px; margin: 16px 0 10px; }
+.future-card { border: 1px solid var(--line-strong); background: #fff; margin-bottom: 12px; break-inside: avoid; }
+.future-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; background: #f8fafc; padding: 9px 14px; border-bottom: 1px solid var(--line); }
+.future-head h4 { margin: 0; font-size: 13.8px; font-weight: 700; color: var(--ink); }
+.future-grid { display: grid; grid-template-columns: 1.1fr 1.2fr 1fr; }
+.future-cell { padding: 10px 13px; border-right: 1px solid var(--line); font-size: 12.4px; color: var(--ink-2); }
+.future-cell:last-child { border-right: none; }
+.future-cell .lbl { font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 4px; letter-spacing: .02em; }
+.sub-note { background: #f8fafc; border: 1px solid var(--line); padding: 12px 14px; margin-top: 12px; font-size: 12.5px; color: var(--ink-2); }
+html { scroll-behavior: smooth; scroll-padding-top: 56px; }
+.topbar { position: sticky; top: 0; z-index: 10; background: rgba(244,245,247,.96); backdrop-filter: blur(6px); padding: 10px 4px 12px; margin-bottom: 18px; }
+.masthead { background: #17373c; color: #f8fbf5; border: none; padding: 28px 32px 24px; margin-bottom: 20px; }
+.masthead .kicker { color: #8ed2b7; }
+.masthead h1 { color: #ffffff; font-size: 28px; }
+.masthead .dek { color: #d5e5e0; }
+.cover-top { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: center; margin-bottom: 18px; }
+.cover-snap { border-left: 1px solid rgba(255,255,255,.22); padding-left: 20px; }
+.cover-snap-title { font-size: 12px; font-weight: 700; color: #f8fbf5; margin-bottom: 10px; }
+.snap-row { display: grid; grid-template-columns: 64px 1fr 48px; gap: 8px; align-items: center; font-size: 12px; color: #d5e5e0; margin-bottom: 7px; }
+.snap-track { background: rgba(255,255,255,.16); height: 7px; }
+.snap-track i { display: block; height: 100%; background: #8ed2b7; }
+.snap-track i.warn { background: #f1b58a; }
+.snap-row b { color: #fff; text-align: right; font-variant-numeric: tabular-nums; }
+.cover-snap-note { font-size: 11px; color: #b8cfc9; margin-top: 8px; line-height: 1.5; }
+.masthead .verdict-band { background: rgba(255,255,255,.08); border-top: 2px solid #8ed2b7; }
+.masthead .verdict-band .v-label { color: #8ed2b7; }
+.masthead .verdict-band .v-big { color: #ffffff; }
+.masthead .verdict-band .v-text { color: #eef6f4; }
+.masthead .verdict-band strong { color: #ffffff; }
+details { margin: 12px 0 4px; border: 1px solid var(--line); background: #fafbfc; }
+details summary { cursor: pointer; font-weight: 700; font-size: 13px; color: var(--accent-dark); padding: 9px 14px; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+details summary::-webkit-details-marker { display: none; }
+details summary::after { content: "展开 ▾"; font-size: 11.5px; color: var(--muted); font-weight: 600; }
+details[open] summary::after { content: "收起 ▴"; }
+details[open] summary { border-bottom: 1px solid var(--line); background: #f3f6f8; }
+details .det-body { padding: 10px 14px 14px; }
+@media print {
+  .topbar { position: static; background: #fff; }
+  .masthead { background: #fff; color: var(--ink); border: 1px solid #d1d5db; }
+  .masthead *, .masthead .verdict-band * { color: var(--ink) !important; }
+  .cover-snap { display: none; }
+  .case-card, .future-card, .sub-note { break-inside: avoid; }
+}
+@media (max-width: 860px) {
+  .cover-top, .kpi-strip, .split-asym, .split-2, .split-3, .story-grid, .verdict-band, .case-grid, .future-grid { grid-template-columns: 1fr; }
+  .cover-snap { border-left: none; border-top: 1px solid rgba(255,255,255,.22); padding-left: 0; padding-top: 14px; }
+  .future-cell { border-right: none; border-bottom: 1px solid var(--line); }
+  .future-cell:last-child { border-bottom: none; }
+  .page-shell { padding: 16px; }
+}
+</style>
+</head>
+<body>
+<div class="page-shell">
+  <div class="topbar">
+    <span class="doc-type">报告一 · 市场格局与趋势研判（Codex V4 × Gemini 整合 v3 终版）</span>
+    <div class="nav-links">
+      <a href="#s1">市场在做什么</a>
+      <a href="#s2">跨厂验证与逐秒实例</a>
+      <a href="#s3">年度曲线与口径</a>
+      <a href="#s4">平台机制</a>
+      <a href="#s5">后续 9 项新方向</a>
+      <a href="#s6">Top30 原表</a>
+    </div>
+    <span>研究截止：2026-11-24</span>
+  </div>
+
+  <header class="masthead">
+    <div class="cover-top">
+      <div>
+        <div class="kicker">OVERSEAS 4X SLG USER ACQUISITION INTELLIGENCE · 2025.11 – 2026.11</div>
+        <h1>海外 4X SLG 买量市场趋势与新方向研判</h1>
+        <p class="dek">本报告融合 Codex V4 逐帧严审（216 原片）与 Gemini 全盘商业分析，系统回答：① 头部厂商与 2026 新品都在做什么、同厂不同品如何分化；② 哪些玩法表达被跨厂验证、哪些只是单厂特例与伪结构；③ 平台分发机制推手；④ 未来 6–12 个月在<strong>玩法、题材、素材形式</strong>上的 9 项新方向。</p>
+      </div>
+      <div class="cover-snap">
+        <div class="cover-snap-title">年度 216 原片 · 四类玩法决策结构明确命中（V4 逐帧复核）</div>
+        <div class="snap-row"><span>同局重置</span><div class="snap-track"><i class="warn" style="width:91.7%"></i></div><b>11 条</b></div>
+        <div class="snap-row"><span>战前预测</span><div class="snap-track"><i style="width:58.3%"></i></div><b>7 条</b></div>
+        <div class="snap-row"><span>结果复盘</span><div class="snap-track"><i style="width:41.7%"></i></div><b>5 条</b></div>
+        <div class="snap-row"><span>瓶颈解除</span><div class="snap-track"><i style="width:33.3%"></i></div><b>4 条</b></div>
+        <div class="cover-snap-note">注：同局重置 10/11 集中在 X-Clash；战前预测 5/7 为出镜讲解；各标签另有 8–51 条待判。</div>
+      </div>
+    </div>
+    <div class="verdict-band">
+      <div>
+        <div class="v-label">核心假设独立判定</div>
+        <div class="v-big">部分支持（强分化）</div>
+      </div>
+      <div class="v-text">
+        <strong>「头部 SLG 普遍转向 AI 短剧、玩法创新表达变弱」并不成立。</strong>交叉核实显示：最确定、跨厂商一致的变化是<strong>中长视频化（Meta ≥60s 占比翻倍至 20.7%，全库均长 52.2s→63.2s）与渠道资产分层</strong>。直接玩法/规则仍是第一主类（年度 100/216，近期高 SOV 36.1%）；人物困境+同场变化在 10 月美区 FB 严审中仅占 <strong>9/90（10.0%）</strong>且高度集中于少数产品；同时同一厂商旗下不同产品也在用截然不同的开头策略。
+      </div>
+    </div>
+  </header>
+
+  <div class="kpi-strip">
+    <div class="kpi-cell"><div class="k-t">商业 Top30 新品占比（≤12月）</div><div class="k-v">9 / 30 (30%)</div><div class="k-s">老品(&gt;24月) 15 款；<em>Wild Water World</em> 6月出海已冲至全球下载 #5</div></div>
+    <div class="kpi-cell"><div class="k-t">Meta 固定 18 款 ≥60s 视频</div><div class="k-v">11.3% → 20.7%</div><div class="k-s">≤30s 由 23.3% 降至 10.6%（Codex 1,080 格 / 70,143 榜位）</div></div>
+    <div class="kpi-cell"><div class="k-t">FB 与 IG 同素材重合度</div><div class="k-v">95.7% ~ 100%</div><div class="k-s">Codex 跨月文件重合 95.7%；Gemini AGG 标杆 100% 重合</div></div>
+    <div class="kpi-cell"><div class="k-t">AppLovin 独立试玩末季回升</div><div class="k-v">17.6% → 30.5%</div><div class="k-s">55–65s 视频升至 58.1%，末季新广告单元中试玩回升至 28.0%</div></div>
+  </div>
+
+  <section class="block" id="s1">
+    <div class="sec-head">
+      <h2>一、市场上大家都在做什么、重注赌什么方向？（分阵营 + 实证原片）</h2>
+      <span class="sec-note">口径：ST 2026-10 全球下载 Top50 → 美区 13 渠道广告单元 Top30（老品 15 款 / 中生代 6 款 / ≤12月新品 9 款）</span>
+    </div>
+    <p style="margin:0 0 14px;font-size:13.2px;color:var(--ink-2);">2026 年海外 4X SLG 买量并非“所有人一窝蜂去拍 AI 短剧”，而是分化为<strong>四大阵营、各自押注不同获客模型</strong>。老牌现金牛用 60–180 秒连续玩法长片守高付费，副玩法厂商用极高频短打+同局重置冲榜，2026 新品黑马则靠“强视觉新载具/新场景 + 开头人物困境同场建造”撕开存量缺口。</p>
+
+    <div class="case-card">
+      <div class="case-head">
+        <h4>阵营 1｜点点互动（Century Games）：老品长片深耕 + 新品矩阵高频试水</h4>
+        <span class="pill pill-accent">Top30 占 4 款 · 月流水合计 &gt;$164M</span>
+      </div>
+      <div class="case-body">
+        <p><strong>押注逻辑：</strong>旗舰老品 <em>Whiteout Survival</em>（#7，月下载 456 万 / 收入 $81.73M）与 <em>Kingshot</em>（#3，月下载 438 万 / 收入 $66.61M）把素材做长做深，Meta ≥60s 占比分别冲至 <strong>56.9%</strong> 与高均长 <strong>105.5s</strong>；同时用 2026-05 上线的 <em>Lordrush</em>（#5，4,277 单元）和 <em>Top Force: Commander</em>（#30）高频测试轻度入口与新题材。</p>
+        <div class="case-grid">
+          <div class="ex-box">
+            <div class="ex-meta">实例 1-A · Whiteout Survival · YouTube #2 · 81.5s · SOV 0.237</div>
+            <strong>「价格阶梯资源滚雪球」长片：</strong>全程不演剧情，直接从 <code>$100 / $50 → $150 → $500 → $600</code> 展示冰原基地连续扩张与升级爽感，靠完整正反馈留住中重度玩家（编号 <a href="https://funpub-material.oss-cn-beijing.aliyuncs.com/creativeplus/sensortower/28/280B60F72E77BC9C35E57B88D96CB175/source.mp4" target="_blank">查看原片(280B60)</a>）。
+          </div>
+          <div class="ex-box">
+            <div class="ex-meta">实例 1-B · Kingshot · YouTube #1（180s / 9周）&amp; #2（69.9s / 12周）</div>
+            <strong>「超长兵力演进 + 轻剧情切入」双轨：</strong>#1 用 180 秒完整演完兵力从 5 扩充到 1,500 的攻防闭环（<a href="https://funpub-material.oss-cn-beijing.aliyuncs.com/creativeplus/sensortower/68/6868EB296C8F1E29FE0FF2319DCF9AD6/source.mp4" target="_blank">查看原片(6868EB)</a>）；#2 用“吸引沉迷游戏的女友注意”引出弩车塔防实机，连续活跃 12 周（<a href="https://funpub-material.oss-cn-beijing.aliyuncs.com/creativeplus/sensortower/A0/A0954D4AA137CBD70A507BD635655A32/source.mp4" target="_blank">查看原片(A0954D)</a>）。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card">
+      <div class="case-head">
+        <h4>阵营 2｜益世界（IYAGAME）与 2026 黑马新品：新载具视觉奇观 + 困境同场建造</h4>
+        <span class="pill pill-warn">≤12 月新品占 9/30 · 增速最快阵营</span>
+      </div>
+      <div class="case-body">
+        <p><strong>押注逻辑：</strong>以 <em>Wild Water World</em>（2026-06-03 海外 GP 首发，4 个月冲到全球 4X 下载 #5、月下载 275 万 / 收入 $9.81M）为代表，放弃灰暗丧尸主城，改用<strong>海上木筏/废弃列车/公路载具</strong>做单一成长容器，前 5 秒用人物受困拉情绪，紧接着在同一画面里造滤水器、激光塔或扩建浮岛。</p>
+        <div class="case-grid">
+          <div class="ex-box">
+            <div class="ex-meta">实例 2-A · Wild Water World · FAN #1 · 59.0s · SOV 0.605 · 活跃 6 周</div>
+            <strong>「海上末日生存 30 天」破木筏二选一：</strong>开局人物困在漏水木筏上做材料取舍，同一木筏肉眼可见地从木板扩建为海上要塞，无割裂转场（<a href="https://funpub-material.oss-cn-beijing.aliyuncs.com/creativeplus/sensortower/6E/6E8A09E7BA385C0A4CB6F3F659638A2D/source.mp4" target="_blank">查看原片(6E8A09)</a>）。
+          </div>
+          <div class="ex-box">
+            <div class="ex-meta">实例 2-B · Wild Water World · AdMob #1（58s / 3.9M）&amp; Meta #5（52s）</div>
+            <strong>「码头奇观 + 废弃列车疏通」跨渠道复用：</strong>AdMob 爆款用码头龙虾甲战士赠礼开场（<a href="https://appgrowing-global.youcloud.com/material/c37240c4b16435283853c1ada42803eb-202" target="_blank">AGG详情(c3724)</a>）；废弃列车营救→造滤水器/激光塔同时在 Meta 与 AppLovin 跑出高曝光（<a href="https://appgrowing-global.youcloud.com/material/bb68d2fb29d4d14acd34387265e2e3cc-202" target="_blank">AGG详情(bb68d)</a>）。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card">
+      <div class="case-head">
+        <h4>阵营 3｜冰川系（Glaciers）与 Scorewarrior：副玩法短打冲榜 vs 纯数值常青长跑</h4>
+        <span class="pill pill-accent">广告单元 #1（X-Clash 5,548）· 长跑标杆 Total Battle</span>
+      </div>
+      <div class="case-body">
+        <p><strong>押注逻辑：</strong>这两类厂商证明<strong>“不靠短剧也能吃透程序化与信息流大盘”</strong>。冰川系用 <em>X-Clash</em>（#1）与新品 <em>Last Echo</em>（#12）押注高挫败感副玩法+同局重置；Scorewarrior 的 9 年老品 <em>Total Battle</em>（#15，月收入 $20.81M）则坚持最纯粹的兵力数值算术门，单条素材能跑满 22 周。</p>
+        <div class="case-grid">
+          <div class="ex-box">
+            <div class="ex-meta">实例 3-A · X-Clash · IG #1（53.1s / SOV 0.486 / 6周）&amp; #2（38.8s）</div>
+            <strong>「画线救狗 + 极高挫败感重来」：</strong>#1 直接打“Draw lines to stop the bees!”强交互提示（<a href="https://funpub-material.oss-cn-beijing.aliyuncs.com/creativeplus/sensortower/86/86ADCED947C7C18189D4C31E1102FCB2/source.mp4" target="_blank">查看原片(86ADCE)</a>）；#2 连续三次故意失败并打满屏“IT'S SOOOOO HARD! X X X”挑衅手痒（<a href="https://funpub-material.oss-cn-beijing.aliyuncs.com/creativeplus/sensortower/7D/7D55CF9034E1C8712AE887DE4231AE49/source.mp4" target="_blank">查看原片(7D55CF)</a>）。
+          </div>
+          <div class="ex-box">
+            <div class="ex-meta">实例 3-B · Total Battle · FB #2 · 59.7s · SOV 0.198 · 活跃 22 周</div>
+            <strong>「55→500 纯兵力算术通关」：</strong>零剧情、零真人、零情绪渲染，靠极清晰的兵力倍数加减和城堡攻克长跑半年，是 SLG 最稳的“长寿常青树”（<a href="https://funpub-material.oss-cn-beijing.aliyuncs.com/creativeplus/sensortower/6F/6FD487D5D27BC561043392E8C1D4BE9F/source.mp4" target="_blank">查看原片(6FD487)</a>）。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card">
+      <div class="case-head">
+        <h4>阵营 4｜IGG / 莉莉丝 / 友塔老牌矩阵 + FunPlus 自家对照</h4>
+        <span class="pill pill-good">多变体长跑 · IP 联动 · 细分差异化切口</span>
+      </div>
+      <div class="case-body">
+        <p><strong>押注逻辑：</strong>IGG（<em>Doomsday</em> #10 / <em>Lords Online</em> #22 / <em>Viking Rise</em> #27）、莉莉丝（<em>万国觉醒</em> #2 / <em>Call of Dragons</em> #20）与友塔（<em>The Grand Mafia</em> #13 / <em>Savage Survival</em> #16 / <em>Mafia City</em> #24）主要靠海量微调变体与 IP 联动（如 <em>Doomsday × Dune: Part 3</em>）维持稳态。自家两款对照品则已经跑出了截然不同的差异化切口：</p>
+        <div class="case-grid">
+          <div class="ex-box">
+            <div class="ex-meta">实例 4-A · Tiles Survive!（#6）· AppLovin 47s（468天）&amp; TikTok 54s（190广告）</div>
+            <strong>「流水线疏通 + NO ADS 解压」：</strong>农场传送带流水线素材关联 221 条广告长跑 468 天（<a href="https://appgrowing-global.youcloud.com/material/47786170407cab0f1cdb0f059be6fefe-202" target="_blank">AGG详情(47786)</a>）；TikTok 主打电锯切割美元符号 + <code>NO ADS</code> 承诺（<a href="https://appgrowing-global.youcloud.com/material/eb87fb916517836b4ee6b52e32b51248-202" target="_blank">AGG详情(eb87f)</a>）。
+          </div>
+          <div class="ex-box">
+            <div class="ex-meta">实例 4-B · Foundation（#8）· TikTok 主播画中画 45s &amp; 第一人称维修台 44s</div>
+            <strong>「主播切片 + 微观职业柜台」：</strong>TikTok 仅投 73 条但靠主播画中画单条复用 342 条广告（<a href="https://appgrowing-global.youcloud.com/material/b0c9dbe4a9da459da327268a6d5b6df3-202" target="_blank">AGG详情(b0c9d)</a>）；第一人称保险箱维修与失物二选一复用 300 条广告（<a href="https://appgrowing-global.youcloud.com/material/eb01808aae3c5ecb589b8e1b825a2cd7-202" target="_blank">AGG详情(eb018)</a>）。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-note">
+      <strong>2026 年 9 款新入榜黑马（上线 ≤12 个月）的共同打法：</strong>包括 <em>Lordrush</em> (#5)、<em>Last Shelter: War Z</em> (#9)、<em>Last Echo</em> (#12)、<em>Titan Rush</em> (#14)、<em>Z Route: Redemption</em> (#17，月下载 272 万)、<em>Last Beacon</em> (#18)、<em>Salvage Empire</em> (#19)、<em>Wild Water World</em> (#21，月下载 275 万)、<em>Top Lords</em> (#25，月下载 372 万 / 收入 $12.94M)。复盘可见新品起量几乎都踩中了两条共性：① <strong>题材或视觉载体错位</strong>（海上木筏、公路末日、废土拆解、诙谐领主），避开与点点/元趣正面拼传统雪地丧尸；② <strong>渠道资产彻底分层</strong>——Meta（FB/IG 重合 95.7%–100%）只做短平快测钩子，真正吃大曝光和回本全部押在 AppLovin（55–65s 占 58.1%，试玩回升至 30.5%）、AdMob 与 YouTube 长视频池。
+    </div>
+
+    <details>
+      <summary>补充校准（来自 Codex V4）：同厂商不同产品策略分化 &amp; 新品测试线索</summary>
+      <div class="det-body">
+        <p style="margin:0 0 8px;font-size:12.6px;color:var(--ink-2);"><strong>关键修正：不能把“单款产品的素材偏好”外推为“整家公司的押注方向”，也不能把“新品=玩法、老品=短剧”一刀切。</strong>10 月美区 iOS FB 前三严审显示，老品直接玩法占 21/36，新品占 13/33；同一发行商旗下三款产品也会完全分流：</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>UX 归属厂商</th><th>产品</th><th>美国代表包阶段</th><th class="num">直接玩法 / 3</th><th class="num">人物开头 / 3</th><th class="num">严格同场 / 3</th></tr></thead>
+          <tbody>
+            <tr><td><strong>点点互动</strong></td><td>Whiteout Survival</td><td>&gt;24 个月</td><td class="num">3</td><td class="num">0</td><td class="num">0</td></tr>
+            <tr><td><strong>点点互动</strong></td><td>Kingshot</td><td>&gt;12–24 个月</td><td class="num">2</td><td class="num">1</td><td class="num">0</td></tr>
+            <tr><td><strong>点点互动</strong></td><td>Lordrush</td><td>≤12 个月</td><td class="num">1</td><td class="num">2</td><td class="num">1</td></tr>
+            <tr><td><strong>三七互娱</strong></td><td>Last Asylum: Plague</td><td>≤12 个月</td><td class="num">1</td><td class="num">1</td><td class="num">1（待判 1）</td></tr>
+            <tr><td><strong>三七互娱</strong></td><td>Z Route: Redemption</td><td>≤12 个月</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+            <tr><td><strong>腾讯系</strong></td><td>Age of Empires Mobile</td><td>&gt;24 个月</td><td class="num">1</td><td class="num">0</td><td class="num">0</td></tr>
+          </tbody>
+        </table></div>
+        <p class="small" style="margin:8px 0 0;"><strong>在测新品与软启线索（待持续追踪认领）：</strong>历史监测已记录 13 条新品探索线索，包括江娱 <em>Frontier War</em>（9 月测试）、<em>Last Human</em>（10 月软启）以及 Tap4fun <em>Sheriff Wars</em>（警务题材尝试）。当前是否持续买量及测试马甲归属仍需结合飞书 UX 主表授权后核实。</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="block" id="s2">
+    <div class="sec-head">
+      <h2>二、哪些方式已被多个厂商验证过，哪些只是单厂特例？（正反实例拆解）</h2>
+      <span class="sec-note">合并 Codex 90 条 10 月 FB 严审 + 216 原片逐帧复核 + Gemini 72 条高 SOV 原片</span>
+    </div>
+    <p style="margin:0 0 14px;font-size:13.2px;color:var(--ink-2);">判断一条素材结构能不能学，不能只看单条爆款，必须同时看<strong>跨公司命中率</strong>与<strong>剔除最大贡献厂后的真实底盘</strong>。以下按证据强弱拆解 5 类主流结构，并给出成败对照原片。</p>
+
+    <div class="case-card">
+      <div class="case-head">
+        <h4>结构 1｜55–65s+ 连续玩法演进长片</h4>
+        <span class="pill pill-good">跨厂强验证 · 最确定大盘趋势</span>
+      </div>
+      <div class="case-body">
+        <p><strong>跨厂证据：</strong>Meta 18 款固定产品中 9 款 ≥60s 占比显著上升（均值 11.3%→20.7%，<em>Whiteout</em> 27.5%→56.9%、<em>Top War</em> 4.1%→31.3%）；AppLovin 13 款中 10 款向 55–65s 集中（42.1%→58.1%）；全竞品库视频均长从 52.2s 单调涨至 63.2s（+21.1%）。</p>
+        <div class="case-grid">
+          <div class="ex-box">
+            <div class="ex-meta">正例 · Whiteout Survival YouTube #2（81.5s）&amp; Kingshot YouTube #1（180s）</div>
+            <strong>完整正反馈链：</strong>用 60–180 秒讲完“初始贫弱→资源/兵力滚雪球→建筑与战力跃迁→压制敌军”四段式节奏，完播用户天然偏向中重度付费核心人群（<a href="https://funpub-material.oss-cn-beijing.aliyuncs.com/creativeplus/sensortower/28/280B60F72E77BC9C35E57B88D96CB175/source.mp4" target="_blank">查看原片(280B60)</a> · <a href="https://funpub-material.oss-cn-beijing.aliyuncs.com/creativeplus/sensortower/68/6868EB296C8F1E29FE0FF2319DCF9AD6/source.mp4" target="_blank">查看原片(6868EB)</a>）。
+          </div>
+          <div class="ex-box counter">
+            <div class="ex-meta">边界提醒 · 并非越长越好（Viking Rise 逆势由 13.3% 降至 5.5%）</div>
+            <strong>反例边界：</strong>如果只是把 20 秒素材慢放或重复循环拉成 60 秒，中段缺乏新的升级节点与地形变化，前 10 秒就会大量流失；长片有效的前提是每 12–15 秒给一次新视觉回报。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card">
+      <div class="case-head">
+        <h4>结构 2｜人物困境 → 同场物件变化（非“纯 AI 短剧”）</h4>
+        <span class="pill pill-good">跨 7 厂验证 · 中频高爆发（10.0%）</span>
+      </div>
+      <div class="case-body">
+        <p><strong>跨厂证据：</strong>10 月美区 FB 严审 <strong>9/90（10.0%）</strong>覆盖 7 款（水世界、Foundation、Last Asylum、War Z、Lordrush、Dark War、Lands of Jail）；Gemini 72 条中 18 条困境开头有 17 条在同一画面给出直接后果，但去掉 <em>Dark War</em>（5/6）与水世界（4/6）后，其余 10 款仅占 15.0%（9/60）。</p>
+        <div class="case-grid">
+          <div class="ex-box">
+            <div class="ex-meta">正例 · Lands of Jail AppLovin #1（59s / 12周）&amp; Dark War FB #2（43.2s）</div>
+            <strong>同一空间前后对比：</strong><em>Lands of Jail</em> 在闷热牢房里直接对比“破风扇 -100 vs 好空调 -5000”，室温与犯人状态当场反转（<a href="https://funpub-material.oss-cn-beijing.aliyuncs.com/creativeplus/sensortower/22/22353DACB8DD66F410938ED4D671D37B/source.mp4" target="_blank">查看原片(22353D)</a>）；<em>Dark War</em> 用“my shelter's level 6”展示庇护所挡住尸潮（<a href="https://funpub-material.oss-cn-beijing.aliyuncs.com/creativeplus/sensortower/BE/BE61EE8203411F59E0949C5B8D178E2B/source.mp4" target="_blank">查看原片(BE61EE)</a>）。
+          </div>
+          <div class="ex-box counter">
+            <div class="ex-meta">常见失误 · 严审 9 条中 8 条只在开头兑现</div>
+            <strong>前后割裂陷阱：</strong>多数团队前 5 秒拍得很苦情，第 6 秒硬切到毫不相干的割草或主城 UI，导致吸进来的泛剧情流量次留崩盘。真正有效的是<strong>同一件物件（木筏/牢房/舱门）持续演进</strong>。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card">
+      <div class="case-head">
+        <h4>结构 3｜瓶颈解除（疏通 / 供水 / 通电 / 流水线恢复）</h4>
+        <span class="pill pill-good">跨多厂验证 · 高留存长寿结构</span>
+      </div>
+      <div class="case-body">
+        <p><strong>跨厂证据：</strong>Codex V4 216 原片严审区间 1.85%–25.46%（<em>Viking Rise</em> ×2、<em>Doomsday</em> ×1、<em>ROK</em> ×1）；AGG 标杆中 <em>Tiles Survive!</em>（传送带 468 天 / 接电线 1.2M 曝光）与 <em>Wild Water World</em>（废弃列车建滤水器）均靠该结构跑出长寿爆款。</p>
+        <div class="case-grid">
+          <div class="ex-box">
+            <div class="ex-meta">逐秒正例 · Viking Rise #210（9–48s）&amp; ROK #183（29.6–35.5s）</div>
+            <strong>因果在地形上肉眼可见：</strong><em>Viking Rise</em> #210 在 9s 出现干田缺水图标、17.2s 崖壁阻水、18.8–22.3s 劈开后水流入低地、42.8–48s 灌田（<a href="https://x-ad-assets.s3.amazonaws.com/media_asset/122662f8b0dabd0d/media" target="_blank">来源视频(#210)</a>）；<em>ROK</em> #183 在 29.6s 河水紫污、33.6–35.5s 同河岸装净水设施后出水变清（<a href="https://x-ad-assets.s3.amazonaws.com/media_asset/0a2c56bdc38e73b3/media" target="_blank">来源视频(#183)</a>）。
+          </div>
+          <div class="ex-box counter">
+            <div class="ex-meta">伪瓶颈解除排雷 · Tiles #168 &amp; Foundation #152</div>
+            <strong>升级≠解除瓶颈：</strong>这两条片里铁料/木料 16–23s 堆积、29s 亮红警，36–41s 升级出口后 <strong>43s 依然积压并在 53–54s 失败</strong>（<a href="https://x-ad-assets.s3.amazonaws.com/media_asset/2b2194b3eacc0c6e/media" target="_blank">来源视频(#168)</a> · <a href="https://x-ad-assets.s3.amazonaws.com/media_asset/0ef09ef1f8de0b78/media" target="_blank">来源视频(#152)</a>）。它们只算“同场互动”，观众没拿到疏通爽感。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card">
+      <div class="case-head">
+        <h4>结构 4｜同局重置（失败后回到同一关重来）</h4>
+        <span class="pill pill-warn">单厂高度集中 · 切忌误判为全行业普适</span>
+      </div>
+      <div class="case-body">
+        <p><strong>跨厂证据：</strong>Codex V4 216 原片逐帧严审共 11/216（5.09%–8.80%），但 <strong>10/11 来自冰川系 X-Clash</strong>；剔除 <em>X-Clash</em> 后，其余 17 款产品全年合计仅 <strong>1/204（0.49%–4.41%）</strong>。</p>
+        <div class="case-grid">
+          <div class="ex-box">
+            <div class="ex-meta">逐秒实例 · X-Clash #163（5/11/18s 重画）&amp; 唯一外厂确证 ROK #201</div>
+            <strong>同一初始局面换解法：</strong><em>X-Clash</em> #163 在 5/11/18s 连续画错、6/12/19s 原地恢复同一双圆地形重画，26s 出现绿勾（<a href="https://x-ad-assets.s3.amazonaws.com/media_asset/04b754dea80638c8/media" target="_blank">来源视频(#163)</a>）；<em>ROK</em> #201 在 0–7s 黑球落 Rome 判错，8–11s 回同一发球口换粗糙球再试（<a href="https://x-ad-assets.s3.amazonaws.com/media_asset/0f96a534318d89e7/media" target="_blank">来源视频(#201)</a>）。
+          </div>
+          <div class="ex-box counter">
+            <div class="ex-meta">误用反例 · Foundation #98（只出按钮不算重置）</div>
+            <strong>边界判断：</strong><em>Foundation</em> #98 在 26–27s 出现 <code>TASK FAILED / TRY AGAIN</code> 按钮但片内未回到起点再操作（<a href="https://x-ad-assets.s3.amazonaws.com/media_asset/65c0917368426222/media" target="_blank">来源视频(#98)</a>）；传统重度 SLG 若没有 5–10 秒结算的轻单关，强插重来只会拉低完播。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card">
+      <div class="case-head">
+        <h4>结构 5｜战前预测 + 失败结果复盘（核心发现：5/7 预测是出镜讲解）</h4>
+        <span class="pill pill-accent">极稀缺蓝海（2–3 厂试水）· 高策略筛选潜力</span>
+      </div>
+      <div class="case-body">
+        <p><strong>跨厂证据：</strong>Codex V4 216 原片中，战前预测仅 <strong>7/216（3.24%–17.13%）</strong>（<em>Kingshot</em> ×3、<em>ROK</em> ×2、<em>Top War</em> ×2），其中 <strong>5/7 采用出镜讲解</strong>；结果复盘仅 <strong>5/216（2.31%–13.89%）</strong>（<em>Lands of Jail</em> ×3、<em>Kingshot</em> ×2）。全库仅 #164 同时命中预测+复盘。</p>
+        <div class="case-grid">
+          <div class="ex-box">
+            <div class="ex-meta">逐秒标杆 · Kingshot #164（预测+复盘双命中）&amp; #182（9.8–23s）</div>
+            <strong>让镜头当场“打脸”或证实讲解者：</strong><em>Kingshot</em> #164 在 2–4s 讲解者猜滚桶装炸药，4.8–7s 涌出红兵，6–12s 当场改判为藏兵木马，33–37s 再押下一波（<a href="https://x-ad-assets.s3.amazonaws.com/media_asset/372d596c080bbed5/media" target="_blank">来源视频(#164)</a>）；#182 在 9.8–14s 预告升级弩塔可贯穿整队，15–23s 同路段验证（<a href="https://x-ad-assets.s3.amazonaws.com/media_asset/061bd87d4ef0c986/media" target="_blank">来源视频(#182)</a>）。
+          </div>
+          <div class="ex-box counter">
+            <div class="ex-meta">复盘对照 · Lands of Jail #144（40–55s）vs Top War #124（有预测无复盘）</div>
+            <strong>复盘必须回指具体错误决定：</strong><em>Lands of Jail</em> #144 在 40–50s 把奖励给办公室不给工人，51–55s 字幕直指暴动丢职位源于此决策（<a href="https://x-ad-assets.s3.amazonaws.com/media_asset/cdfe5c506242dc68/media" target="_blank">来源视频(#144)</a>）；而 <em>Top War</em> #124 在 20–23s 押注稳胜却在 37s <code>DEFEAT</code> 后直接切品牌，缺事后解释导致策略爽感断档（<a href="https://x-ad-assets.s3.amazonaws.com/media_asset/1dfac3d127786dff/media" target="_blank">来源视频(#124)</a>）。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <details>
+      <summary>展开查看：四种玩法决策结构的严审入选标准与容易误收的反例（Codex V4 口径）</summary>
+      <div class="det-body">
+        <div class="table-wrap"><table>
+          <thead><tr><th>结构标签</th><th>看到什么才计入（严格标准）</th><th>容易误收的伪画面（排雷）</th></tr></thead>
+          <tbody>
+            <tr><td><strong>战前预测</strong></td><td>结果揭晓前，先对这一次具体操作或事件给出可核对的结果预期。</td><td>泛泛的“选对路线”、操作指令、纯惊叹词。</td></tr>
+            <tr><td><strong>同局重置</strong></td><td>先出现失败或重开，再看到同一关、同一初始问题重新尝试。</td><td>只显示 Try Again 按钮（#98）、进入下一波、换了另一个关卡。</td></tr>
+            <tr><td><strong>结果复盘</strong></td><td>结果发生后，用字幕、口播或回放明确回指刚才的选择、原因或错误判断。</td><td>单独的红叉、失败画面、泛泛评价或结尾品牌口号。</td></tr>
+            <tr><td><strong>瓶颈解除</strong></td><td>看到具体阻碍、针对它的行动，以及同一地点或工序恢复通行、生产或供给。</td><td>库存变多、孤立升级、升级后仍堵塞（#168/#152）或省略恢复过程。</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </details>
+  </section>
+
+  <section class="block" id="s3">
+    <div class="sec-head">
+      <h2>三、过去一年真实变化曲线与方法论校准</h2>
+      <span class="sec-note">数据来源：Databricks 60+ 竞品 12 个月切片 + Codex 1,080 格固定面板</span>
+    </div>
+    <div class="split-asym">
+      <div>
+        <svg viewBox="0 0 620 210" style="width:100%;height:auto;display:block;">
+      <line x1="42" y1="171.5" x2="602" y2="171.5" stroke="#e5e7eb" stroke-dasharray="3,3"/><text x="36" y="174.5" text-anchor="end" font-size="10" fill="#6b7280">45s</text><line x1="42" y1="139.0" x2="602" y2="139.0" stroke="#e5e7eb" stroke-dasharray="3,3"/><text x="36" y="142.0" text-anchor="end" font-size="10" fill="#6b7280">50s</text><line x1="42" y1="106.5" x2="602" y2="106.5" stroke="#e5e7eb" stroke-dasharray="3,3"/><text x="36" y="109.5" text-anchor="end" font-size="10" fill="#6b7280">55s</text><line x1="42" y1="74.0" x2="602" y2="74.0" stroke="#e5e7eb" stroke-dasharray="3,3"/><text x="36" y="77.0" text-anchor="end" font-size="10" fill="#6b7280">60s</text><line x1="42" y1="41.5" x2="602" y2="41.5" stroke="#e5e7eb" stroke-dasharray="3,3"/><text x="36" y="44.5" text-anchor="end" font-size="10" fill="#6b7280">65s</text>
+      <polyline fill="none" stroke="#0f5c6e" stroke-width="2.4" points="42.0,124.7 92.9,127.9 143.8,123.4 194.7,109.8 245.6,103.2 296.5,106.5 347.5,104.6 398.4,88.3 449.3,92.8 500.2,74.7 551.1,67.5 602.0,53.2"/>
+      <polyline fill="none" stroke="#9a3412" stroke-width="1.8" stroke-dasharray="4,3" points="42.0,144.2 92.9,142.9 143.8,135.1 194.7,123.4 245.6,125.3 296.5,123.4 347.5,120.8 398.4,111.7 449.3,113.0 500.2,106.5 551.1,98.7 602.0,94.2"/>
+      <circle cx="42.0" cy="124.7" r="3.2" fill="#0f5c6e"/><text x="42.0" y="117.7" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f5c6e">52.2</text><circle cx="42.0" cy="144.2" r="2.6" fill="#9a3412"/><text x="42.0" y="200" text-anchor="middle" font-size="9.5" fill="#4b5563">25-12</text><circle cx="92.9" cy="127.9" r="3.2" fill="#0f5c6e"/><circle cx="92.9" cy="142.9" r="2.6" fill="#9a3412"/><text x="92.9" y="200" text-anchor="middle" font-size="9.5" fill="#4b5563">26-01</text><circle cx="143.8" cy="123.4" r="3.2" fill="#0f5c6e"/><circle cx="143.8" cy="135.1" r="2.6" fill="#9a3412"/><text x="143.8" y="200" text-anchor="middle" font-size="9.5" fill="#4b5563">26-02</text><circle cx="194.7" cy="109.8" r="3.2" fill="#0f5c6e"/><text x="194.7" y="102.8" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f5c6e">54.5</text><circle cx="194.7" cy="123.4" r="2.6" fill="#9a3412"/><text x="194.7" y="200" text-anchor="middle" font-size="9.5" fill="#4b5563">26-03</text><circle cx="245.6" cy="103.2" r="3.2" fill="#0f5c6e"/><circle cx="245.6" cy="125.3" r="2.6" fill="#9a3412"/><text x="245.6" y="200" text-anchor="middle" font-size="9.5" fill="#4b5563">26-04</text><circle cx="296.5" cy="106.5" r="3.2" fill="#0f5c6e"/><circle cx="296.5" cy="123.4" r="2.6" fill="#9a3412"/><text x="296.5" y="200" text-anchor="middle" font-size="9.5" fill="#4b5563">26-05</text><circle cx="347.5" cy="104.6" r="3.2" fill="#0f5c6e"/><text x="347.5" y="97.6" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f5c6e">55.3</text><circle cx="347.5" cy="120.8" r="2.6" fill="#9a3412"/><text x="347.5" y="200" text-anchor="middle" font-size="9.5" fill="#4b5563">26-06</text><circle cx="398.4" cy="88.3" r="3.2" fill="#0f5c6e"/><circle cx="398.4" cy="111.7" r="2.6" fill="#9a3412"/><text x="398.4" y="200" text-anchor="middle" font-size="9.5" fill="#4b5563">26-07</text><circle cx="449.3" cy="92.8" r="3.2" fill="#0f5c6e"/><circle cx="449.3" cy="113.0" r="2.6" fill="#9a3412"/><text x="449.3" y="200" text-anchor="middle" font-size="9.5" fill="#4b5563">26-08</text><circle cx="500.2" cy="74.7" r="3.2" fill="#0f5c6e"/><text x="500.2" y="67.7" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f5c6e">59.9</text><circle cx="500.2" cy="106.5" r="2.6" fill="#9a3412"/><text x="500.2" y="200" text-anchor="middle" font-size="9.5" fill="#4b5563">26-09</text><circle cx="551.1" cy="67.5" r="3.2" fill="#0f5c6e"/><text x="551.1" y="60.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f5c6e">61.0</text><circle cx="551.1" cy="98.7" r="2.6" fill="#9a3412"/><text x="551.1" y="200" text-anchor="middle" font-size="9.5" fill="#4b5563">26-10</text><circle cx="602.0" cy="53.2" r="3.2" fill="#0f5c6e"/><text x="602.0" y="46.2" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f5c6e">63.2</text><circle cx="602.0" cy="94.2" r="2.6" fill="#9a3412"/><text x="602.0" y="200" text-anchor="middle" font-size="9.5" fill="#4b5563">26-11</text>
+      <rect x="430" y="4" width="9" height="9" fill="#0f5c6e"/><text x="443" y="12" font-size="10" fill="#374151">平均时长 (s)</text>
+      <rect x="522" y="4" width="9" height="9" fill="#9a3412"/><text x="535" y="12" font-size="10" fill="#374151">中位时长 (s)</text>
+    </svg>
+        <p class="small">注：Databricks 竞品库自 2026-04 起仅入库视频容器（前 4 个月含试玩），视频时长口径在 2025-12 至 2026-11 全程连续一致，均长由 52.2s 单调升至 63.2s（+21.1%）。</p>
+      </div>
+      <div class="panel">
+        <h4>三条必须警惕的行业口径误区</h4>
+        <ul>
+          <li><strong>误区 1：把 AGG 的 AI 解读当成 AI 生成</strong>。AGG <code>sellPoint</code> 是平台用 AI 对视频做分片理解（样本覆盖率 87%），<strong>不是“该片由 AI 制作”</strong>；工艺归因必须看制作管线或披露证据。</li>
+          <li><strong>误区 2：把 FB 和 IG 当独立渠道做预算拆分</strong>。两端同素材重合率 95.7%–100%，分开统计会直接虚增 1 倍素材量假象。</li>
+          <li><strong>误区 3：用“单月高曝光”外推全行业趋势</strong>。如 <em>X-Clash</em> 垄断 10/11 的同局重置、<em>Dark War</em> 贡献了 5/6 的困境开头，去掉贡献最大 1–2 款后市场均值会大幅回落。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="s4">
+    <div class="sec-head">
+      <h2>四、为什么会这样演进：Meta / Google / TikTok 2026 官方分发机制</h2>
+      <span class="sec-note">严格区分平台官方文档（实证）与行业经验</span>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>平台与官方来源</th><th>自动化受众机制（官方实证）</th><th>创意如何代替定向“找人”</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Meta</strong><br/><a href="https://developers.facebook.com/documentation/app-ads/advantage-app-campaigns" target="_blank">Advantage+ App Campaigns</a></td><td>AAC 仅保留国家（<code>geo_locations</code>）与语言（<code>locales</code>），取消手工兴趣与 OS 细分，跨 FB/IG/FAN 自动通投。</td><td>单系列最多 50 组创意组合，平台靠不同创意的点击/互动人群特征 + <code>OFFSITE_CONVERSIONS</code> / <code>VALUE</code> 回传自动匹配受众。</td></tr>
+        <tr><td><strong>Google</strong><br/><a href="https://support.google.com/google-ads/answer/14104492?hl=en" target="_blank">App Campaigns 最佳实践</a> / <a href="https://support.google.com/google-ads/answer/6167158?hl=en" target="_blank">创意资产指南</a></td><td>以<strong>广告组主题</strong>作为受众桶，跨 YouTube/AdMob/Play/搜索自动分发；前 100 次转化学习期避免改动。</td><td>官方实证成功视频前 2–3s 抓人、前 5s 至少 2 次切镜，强调“尽快进入应用体验而非纯讲故事”；EU/加州/韩国要求 AI 素材打标。</td></tr>
+        <tr><td><strong>TikTok</strong><br/><a href="https://ads.tiktok.com/resources/help/article/about-smart-plus-app-campaigns" target="_blank">Smart+ App Campaigns</a></td><td>全自动定向、出价与版位（不支持手动选版位），提供 Autopull 自动拉取历史胜出视频。</td><td>高度依赖前 3s 原生强反差、口播福利或解压破坏；MAI/AEO/VBO（Android）决定预算向吸量还是付费倾斜。</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small"><strong>结论：</strong>平台并未“定向变差”，而是从“人工选标签找人”全面转向“<strong>素材内容自筛选 + 付费事件回传找人</strong>”。因此，只靠廉价短剧钩子却不展示规则后果，会把模型带偏到低付费泛娱乐人群。</p>
+  </section>
+
+  <section class="block page-break" id="s5">
+    <div class="sec-head">
+      <h2>五、顺着趋势往下走：未来 6–12 个月 9 项新方向预判（含萌芽实例与证伪条件）</h2>
+      <span class="sec-note">拆分为「玩法表达」「题材包装」「素材形式」三大类，每项给出真实萌芽样本与放量/证伪信号</span>
+    </div>
+
+    <div class="future-group-title">A. 玩法表达新方向（解决“泛流量拉低付费”与“纯割草同质化”）</div>
+
+    <div class="future-card">
+      <div class="future-head"><h4>A1｜移动载具 / 单一庇护所全周期成长 + 瓶颈疏通</h4><span class="pill pill-good">高确定性外扩</span></div>
+      <div class="future-grid">
+        <div class="future-cell"><div class="lbl">演进逻辑</div>传统 4X 静态大主城在 15 秒内很难让路人看懂升级价值；把主城浓缩为<strong>可移动/可扩建的单一载体</strong>（木筏、装甲列车、改装房车、太空飞船），再叠加“漏水/断电/堵车→一键疏通”的即时爽感，理解成本骤降。</div>
+        <div class="future-cell"><div class="lbl">已出现的萌芽实例</div><em>Wild Water World</em> 破木筏 30 天扩建（<a href="https://funpub-material.oss-cn-beijing.aliyuncs.com/creativeplus/sensortower/6E/6E8A09E7BA385C0A4CB6F3F659638A2D/source.mp4" target="_blank">查看原片(6E8A09)</a>）与废弃列车建滤水器（<a href="https://appgrowing-global.youcloud.com/material/bb68d2fb29d4d14acd34387265e2e3cc-202" target="_blank">AGG详情(bb68d)</a>）；<em>Z Route: Redemption</em>（2025-11 上线，月下载 272 万）公路载具生存；<em>Tiles Survive!</em> 农场传送带疏通长跑 468 天（<a href="https://appgrowing-global.youcloud.com/material/47786170407cab0f1cdb0f059be6fefe-202" target="_blank">AGG详情(47786)</a>）。</div>
+        <div class="future-cell"><div class="lbl">放量 / 证伪信号</div><strong>放量信号：</strong>新品中非静态主城载具占比持续高于 30%。<br/><strong>证伪信号：</strong>若载体成长与局内核心养成脱节，D7 留存低于常规建造线 15% 以上。</div>
+      </div>
+    </div>
+
+    <div class="future-card">
+      <div class="future-head"><h4>A2｜「出镜讲解押注 + 同机位复盘」策略直演</h4><span class="pill pill-accent">蓝海差异化切口 · V4 实证首选</span></div>
+      <div class="future-grid">
+        <div class="future-cell"><div class="lbl">演进逻辑</div>V4 严审发现 <strong>7 条明确预测中 5 条靠出镜讲解成立</strong>。纯哑剧画面很难 3 秒讲清“为什么这样布阵会输”；用真人口播/画中画先押注、再让同一机位画面当场打脸或证实，能把 SLG 策略博弈翻译成极低门槛的参与感，直接筛高付费策略人群。</div>
+        <div class="future-cell"><div class="lbl">已出现的萌芽实例</div><em>Kingshot</em> #164 讲解者 2–4s 猜木桶装炸药、4.8–7s 涌出红兵后当场改口木马（<a href="https://x-ad-assets.s3.amazonaws.com/media_asset/372d596c080bbed5/media" target="_blank">来源视频(#164)</a>）；<em>Kingshot</em> #182 预告弩塔贯穿敌队并当场兑现（<a href="https://x-ad-assets.s3.amazonaws.com/media_asset/061bd87d4ef0c986/media" target="_blank">来源视频(#182)</a>）；<em>Lands of Jail</em> #144 暴动后复盘错误奖励决策（<a href="https://x-ad-assets.s3.amazonaws.com/media_asset/cdfe5c506242dc68/media" target="_blank">来源视频(#144)</a>）。</div>
+        <div class="future-cell"><div class="lbl">放量 / 证伪信号</div><strong>放量信号：</strong>同批竞品连续两季增加可核对预测/复盘，且项目实测千次曝光关键行为与 D7 ROAS 高出 20%+。<br/><strong>证伪信号：</strong>若观众只记住了讲解者表情却没看懂布防规则，或 3 秒完播率低于 25%。</div>
+      </div>
+    </div>
+
+    <div class="future-card">
+      <div class="future-head"><h4>A3｜「30 秒困境铺垫 + 无缝同场景可玩试玩」中长链路</h4><span class="pill pill-good">程序化渠道回潮</span></div>
+      <div class="future-grid">
+        <div class="future-cell"><div class="lbl">演进逻辑</div>AppLovin 独立试玩占比在末季从 17.6% 反弹至 <strong>30.5%</strong>（新单元 28.0%）。过去视频和试玩各做各的，下一阶段机会是前半段视频制造“马上要守不住/要断水”的紧迫感，结尾直接把同一画面交到玩家手里操作 10 秒。</div>
+        <div class="future-cell"><div class="lbl">已出现的萌芽实例</div><em>X-Clash</em> 画线防守直接衔接可交互画线试玩（<a href="https://funpub-material.oss-cn-beijing.aliyuncs.com/creativeplus/sensortower/86/86ADCED947C7C18189D4C31E1102FCB2/source.mp4" target="_blank">查看原片(86ADCE)</a>）；<em>Tiles Survive!</em> 接电线点亮能量塔（<a href="https://appgrowing-global.youcloud.com/material/7e83365933a33164065c0f9b8c9e16f8-202" target="_blank">AGG详情(7e833)</a>）与 <em>Whiteout</em> 冰原救援均在 AppLovin 持续加大“视频+试玩”打包投放。</div>
+        <div class="future-cell"><div class="lbl">放量 / 证伪信号</div><strong>放量信号：</strong>AppLovin/Unity 渠道试玩+视频组合 IPM 明显优于纯视频。<br/><strong>证伪信号：</strong>若试玩首屏加载慢或操作规则超过 1 步，交互率掉至 15% 以下。</div>
+      </div>
+    </div>
+
+    <div class="future-group-title">B. 题材与情绪包装新方向（打破灰暗丧尸审美疲劳）</div>
+
+    <div class="future-card">
+      <div class="future-head"><h4>B1｜明亮 / 奇观轻末日（水上、荒诞监牢、废土拆解）</h4><span class="pill pill-warn">2026 新品主突围口</span></div>
+      <div class="future-grid">
+        <div class="future-cell"><div class="lbl">演进逻辑</div>暗黑废土+丧尸已连打 5 年，美区用户对灰暗血腥画面严重免疫。高饱和蓝海、反差感强的喜剧/荒诞日常、以及“废品变豪宅”的奇观改造，能在信息流里一秒跳脱出同质化红海。</div>
+        <div class="future-cell"><div class="lbl">已出现的萌芽实例</div><em>Wild Water World</em> 碧海木筏+龙虾甲奇观（<a href="https://appgrowing-global.youcloud.com/material/c37240c4b16435283853c1ada42803eb-202" target="_blank">AGG详情(c3724)</a>，单月 275 万下载）；<em>Lands of Jail</em> 监狱空调改造（<a href="https://funpub-material.oss-cn-beijing.aliyuncs.com/creativeplus/sensortower/22/22353DACB8DD66F410938ED4D671D37B/source.mp4" target="_blank">查看原片(22353D)</a>）；2026 新品 <em>Salvage Empire</em>（废品回收帝国）与 <em>Top Lords</em>（月下载 372 万）。</div>
+        <div class="future-cell"><div class="lbl">放量 / 证伪信号</div><strong>放量信号：</strong>明亮色系/轻奇观素材的 IPM 与千次曝光成本显著优于传统暗黑系。<br/><strong>证伪信号：</strong>若题材过于低幼导致大 R 付费深度不足，LTV 曲线在 D30 后明显疲软。</div>
+      </div>
+    </div>
+
+    <div class="future-card">
+      <div class="future-head"><h4>B2｜第一人称微观职业柜台（当铺 / 维修台 / 检疫站）</h4><span class="pill pill-accent">高代入强互动切口</span></div>
+      <div class="future-grid">
+        <div class="future-cell"><div class="lbl">演进逻辑</div>把宏大难懂的世界观降维成一个<strong>第一人称工作台</strong>：面前不断来人，你只需 3 秒做判断（修不修、放不放行、收不收当）。这种“微观岗位职责”天然自带因果与悬念，且极易批量换皮产出系列剧。</div>
+        <div class="future-cell"><div class="lbl">已出现的萌芽实例</div><em>Foundation</em> 在 TikTok 跑出 300 条复用广告的“第一人称保险箱维修 + 失物归还二选一”（<a href="https://appgrowing-global.youcloud.com/material/eb01808aae3c5ecb589b8e1b825a2cd7-202" target="_blank">AGG详情(eb018)</a>），可直接迁移到中世纪铁匠铺、末日修车厂、边境检疫岗。</div>
+        <div class="future-cell"><div class="lbl">放量 / 证伪信号</div><strong>放量信号：</strong>TikTok 与 Reels 完播率、评论区“选 A 还是选 B”互动率显著拉高。<br/><strong>证伪信号：</strong>若只拍柜台段子不往后接主城建设或战力回报，易沦为纯娱乐流量。</div>
+      </div>
+    </div>
+
+    <div class="future-card">
+      <div class="future-head"><h4>B3｜「NO ADS / 轻松解压」反焦虑逆向定位</h4><span class="pill pill-good">TikTok / Meta 已跑出千万级爆款</span></div>
+      <div class="future-grid">
+        <div class="future-cell"><div class="lbl">演进逻辑</div>大量欧美休闲与中度玩家对“弹窗广告多、逼氪、太肝”极度反感。反其道而行之，直接打 <code>NO ADS</code>、<code>No Stress, Just Build</code> + 爽快切割/清理音效，把 4X 包装成“下班放松的电子积木”。</div>
+        <div class="future-cell"><div class="lbl">已出现的萌芽实例</div><em>Tiles Survive!</em> 在 TikTok 用电锯切开美元符号并大字承诺 <code>NO ADS</code>（190 条广告复用，<a href="https://appgrowing-global.youcloud.com/material/eb87fb916517836b4ee6b52e32b51248-202" target="_blank">AGG详情(eb87f)</a>），在 Meta/TikTok 均跑出千万级曝光。</div>
+        <div class="future-cell"><div class="lbl">放量 / 证伪信号</div><strong>放量信号：</strong>在 TikTok 与 Meta 泛人群池中 CPI 压低 20%–35% 且次留稳健。<br/><strong>证伪信号：</strong>若游戏内前期弹出过多付费礼包或强制社交，商店差评率飙升。</div>
+      </div>
+    </div>
+
+    <div class="future-group-title">C. 素材形式新方向（顺应平台自动化分发与长视频趋势）</div>
+
+    <div class="future-card">
+      <div class="future-head"><h4>C1｜「前 15 秒同场因果闭环 + 后 45 秒规则延展」60s 长片母版</h4><span class="pill pill-good">下一代主力形态</span></div>
+      <div class="future-grid">
+        <div class="future-cell"><div class="lbl">演进逻辑</div>严审发现现有困境片 8/9 只在开头兑现、中后段硬切割裂。下一代高 ROAS 长片标准是<strong>场景不跳脱</strong>：前 15 秒完成“困境→消耗资源→物件肉眼变好”，后 45 秒在同一场景上顺延出守夜、扩建与联盟对抗。</div>
+        <div class="future-cell"><div class="lbl">已出现的萌芽实例</div><em>Wild Water World</em> FAN #1 59 秒木筏全链路（<a href="https://funpub-material.oss-cn-beijing.aliyuncs.com/creativeplus/sensortower/6E/6E8A09E7BA385C0A4CB6F3F659638A2D/source.mp4" target="_blank">查看原片(6E8A09)</a>）；<em>Kingshot</em> 69.9 秒从轻剧情无缝落到城防实机连跑 12 周（<a href="https://funpub-material.oss-cn-beijing.aliyuncs.com/creativeplus/sensortower/A0/A0954D4AA137CBD70A507BD635655A32/source.mp4" target="_blank">查看原片(A0954D)</a>）。</div>
+        <div class="future-cell"><div class="lbl">放量 / 证伪信号</div><strong>放量信号：</strong>15 秒留存与 60 秒完播率同步提升，AppLovin/AdMob 放量周期突破 6 周。<br/><strong>证伪信号：</strong>若后 45 秒节奏拖沓无新冲突，30 秒掉线率超过 70%。</div>
+      </div>
+    </div>
+
+    <div class="future-card">
+      <div class="future-head"><h4>C2｜AI 从“全片生成”重定位为“前 5 秒低成本钩子测谎仪”</h4><span class="pill pill-warn">规避平台打标与低 ROI 陷阱</span></div>
+      <div class="future-grid">
+        <div class="future-cell"><div class="lbl">演进逻辑</div>全片 AI 生成在 UE/实机细节、动作连贯性与平台合规（Google 在 EU/加州/韩国已强制要求 AI 披露打标）上均存隐患。正确用法是<strong>AI 批量低成本测前 3–5 秒题材与困境钩子</strong>，一旦跑出高 CTR 概念，立刻用引擎/实机重制中后段放大投放。</div>
+        <div class="future-cell"><div class="lbl">已出现的萌芽实例</div>行业头部与内部实测均显示：纯 AI 短剧片偶有低 CPI，但中后段用引擎/实机承接规则与升级的混合管线，在付费回收与长跑稳定性上明显胜出。</div>
+        <div class="future-cell"><div class="lbl">放量 / 证伪信号</div><strong>放量信号：</strong>新概念测试周期缩短 50% 以上，同时混合重制版 D7 ROAS 不掉队。<br/><strong>证伪信号：</strong>若 AI 前 5 秒画风与实机落差过大，导致点击转化率（CVR）断崖下跌。</div>
+      </div>
+    </div>
+
+    <div class="future-card">
+      <div class="future-head"><h4>C3｜「一核三版」分渠道定制母版（告别一条片通投）</h4><span class="pill pill-good">适配 2026 渠道分工</span></div>
+      <div class="future-grid">
+        <div class="future-cell"><div class="lbl">演进逻辑</div>FB 与 IG 已高度合一（重合 95.7%–100%），而 Meta、AppLovin/AdMob/YouTube、TikTok 三大流量池的受众耐心和版位形态完全不同。同一个胜出创意核，拆成三套节奏剪辑才是性价比最高工业化打法。</div>
+        <div class="future-cell"><div class="lbl">已出现的萌芽实例</div><em>Foundation</em> 在 TikTok 用主播画中画单条复用 342 广告（<a href="https://appgrowing-global.youcloud.com/material/b0c9dbe4a9da459da327268a6d5b6df3-202" target="_blank">AGG详情(b0c9d)</a>）；<em>Wild Water World</em> 同一“列车营救”母概念在 Meta 跑 52s、在 AdMob/YouTube 拉长到 58s+ 冲 3.9M–5.6M 曝光（<a href="https://appgrowing-global.youcloud.com/material/bb68d2fb29d4d14acd34387265e2e3cc-202" target="_blank">AGG详情(bb68d)</a>）。</div>
+        <div class="future-cell"><div class="lbl">放量 / 证伪信号</div><strong>放量信号：</strong>单母概念三渠道复用后，整体素材制作边际成本下降 40%+ 且多端同步起量。<br/><strong>证伪信号：</strong>若未做前 3 秒节奏和竖横屏重剪、直接硬搬，TikTok 与 YouTube 均难跑出二阶消耗。</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="s6">
+    <div class="sec-head">
+      <h2>六、商业买量研究池：2026 年 10 月 4X SLG Top30 原表</h2>
+      <span class="sec-note">在 ST 全球下载 Top50 内按 10 月美区 13 渠道广告单元数降序；完整 50 款见附件 01</span>
+    </div>
+    <details open>
+      <summary>2026 年 10 月海外 4X SLG 商业 Top30 完整榜单（老品 15 款 / 中生代 6 款 / ≤12 月新品 9 款）</summary>
+      <div class="det-body">
+    <div class="table-wrap"><table>
+      <thead><tr><th class="num">广告位次</th><th class="num">下载位次</th><th>产品名</th><th>公司归组</th><th>产品阶段 / 首发日</th><th class="num">美区广告单元</th><th class="num">全球月下载</th><th class="num">全球月收入</th></tr></thead>
+      <tbody><tr>
+      <td class="num"><strong>#1</strong></td>
+      <td class="num">#10</td>
+      <td><strong>X 클래시</strong></td>
+      <td>冰川系 / Glaciers Game</td>
+      <td><span class="pill pill-accent">&gt;12–24 个月</span> <span class="small">2025-04-08</span></td>
+      <td class="num"><strong>5,548</strong></td>
+      <td class="num">1,896,229</td>
+      <td class="num">$4.31M</td>
+    </tr><tr>
+      <td class="num"><strong>#2</strong></td>
+      <td class="num">#26</td>
+      <td><strong>万国觉醒</strong></td>
+      <td>莉莉丝 / Farlight</td>
+      <td><span class="pill pill-accent">&gt;24 个月</span> <span class="small">2018-04-02</span></td>
+      <td class="num"><strong>5,488</strong></td>
+      <td class="num">722,004</td>
+      <td class="num">$8.36M</td>
+    </tr><tr>
+      <td class="num"><strong>#3</strong></td>
+      <td class="num">#2</td>
+      <td><strong>Kingshot</strong></td>
+      <td>点点互动 / Century Games</td>
+      <td><span class="pill pill-accent">&gt;24 个月</span> <span class="small">2024-08-16</span></td>
+      <td class="num"><strong>4,929</strong></td>
+      <td class="num">4,379,639</td>
+      <td class="num">$66.61M</td>
+    </tr><tr>
+      <td class="num"><strong>#4</strong></td>
+      <td class="num">#7</td>
+      <td><strong>醫起救世界：鼠裡逃生</strong></td>
+      <td>頑星遊戲</td>
+      <td><span class="pill pill-accent">&gt;12–24 个月</span> <span class="small">2025-09-05</span></td>
+      <td class="num"><strong>4,918</strong></td>
+      <td class="num">2,665,122</td>
+      <td class="num">$19.11M</td>
+    </tr><tr>
+      <td class="num"><strong>#5</strong></td>
+      <td class="num">#8</td>
+      <td><strong>Lordrush</strong></td>
+      <td>点点互动 / Century Games</td>
+      <td><span class="pill pill-warn">上线 ≤12 个月</span> <span class="small">2026-05-14</span></td>
+      <td class="num"><strong>4,277</strong></td>
+      <td class="num">2,158,006</td>
+      <td class="num">$8.86M</td>
+    </tr><tr>
+      <td class="num"><strong>#6</strong></td>
+      <td class="num">#16</td>
+      <td><strong>Tiles Survive!</strong> <span class="pill pill-good">自家对照</span></td>
+      <td>FunPlus (自家对照)</td>
+      <td><span class="pill pill-accent">&gt;12–24 个月</span> <span class="small">2025-03-13</span></td>
+      <td class="num"><strong>4,131</strong></td>
+      <td class="num">1,156,614</td>
+      <td class="num">$7.19M</td>
+    </tr><tr>
+      <td class="num"><strong>#7</strong></td>
+      <td class="num">#1</td>
+      <td><strong>Whiteout Survival</strong></td>
+      <td>点点互动 / Century Games</td>
+      <td><span class="pill pill-accent">&gt;24 个月</span> <span class="small">2022-12-02</span></td>
+      <td class="num"><strong>3,641</strong></td>
+      <td class="num">4,562,543</td>
+      <td class="num">$81.73M</td>
+    </tr><tr>
+      <td class="num"><strong>#8</strong></td>
+      <td class="num">#34</td>
+      <td><strong>Foundation: Galactic Frontier</strong> <span class="pill pill-good">自家对照</span></td>
+      <td>FunPlus (自家对照)</td>
+      <td><span class="pill pill-accent">&gt;12–24 个月</span> <span class="small">2025-04-03</span></td>
+      <td class="num"><strong>3,598</strong></td>
+      <td class="num">462,802</td>
+      <td class="num">$4.88M</td>
+    </tr><tr>
+      <td class="num"><strong>#9</strong></td>
+      <td class="num">#29</td>
+      <td><strong>Last Shelter: War Z</strong></td>
+      <td>LAST ORIGIN STUDIO LIMITED</td>
+      <td><span class="pill pill-warn">上线 ≤12 个月</span> <span class="small">2026-02-10</span></td>
+      <td class="num"><strong>3,196</strong></td>
+      <td class="num">644,386</td>
+      <td class="num">$2.25M</td>
+    </tr><tr>
+      <td class="num"><strong>#10</strong></td>
+      <td class="num">#12</td>
+      <td><strong>Doomsday: LS x Dune: Part 3</strong></td>
+      <td>IGG</td>
+      <td><span class="pill pill-accent">&gt;24 个月</span> <span class="small">2021-08-28</span></td>
+      <td class="num"><strong>2,744</strong></td>
+      <td class="num">1,669,977</td>
+      <td class="num">$2.35M</td>
+    </tr><tr>
+      <td class="num"><strong>#11</strong></td>
+      <td class="num">#3</td>
+      <td><strong>Warline: Sniper Squad</strong></td>
+      <td>Powerfantasy HK Limited</td>
+      <td><span class="pill pill-accent">&gt;12–24 个月</span> <span class="small">2025-07-25</span></td>
+      <td class="num"><strong>2,645</strong></td>
+      <td class="num">4,375,016</td>
+      <td class="num">$3.33M</td>
+    </tr><tr>
+      <td class="num"><strong>#12</strong></td>
+      <td class="num">#22</td>
+      <td><strong>Last Echo</strong></td>
+      <td>冰川系 / Glaciers Game</td>
+      <td><span class="pill pill-warn">上线 ≤12 个月</span> <span class="small">2026-01-15</span></td>
+      <td class="num"><strong>2,580</strong></td>
+      <td class="num">927,680</td>
+      <td class="num">$634.9K</td>
+    </tr><tr>
+      <td class="num"><strong>#13</strong></td>
+      <td class="num">#37</td>
+      <td><strong>The Grand Mafia-더 그랜드 마피아</strong></td>
+      <td>友塔 / Phantix Games</td>
+      <td><span class="pill pill-accent">&gt;24 个月</span> <span class="small">2019-07-05</span></td>
+      <td class="num"><strong>2,542</strong></td>
+      <td class="num">408,427</td>
+      <td class="num">$2.37M</td>
+    </tr><tr>
+      <td class="num"><strong>#14</strong></td>
+      <td class="num">#33</td>
+      <td><strong>Titan Rush</strong></td>
+      <td>江娱/三七/Funtap 发行系</td>
+      <td><span class="pill pill-warn">上线 ≤12 个月</span> <span class="small">2026-01-16</span></td>
+      <td class="num"><strong>2,470</strong></td>
+      <td class="num">498,865</td>
+      <td class="num">$1.65M</td>
+    </tr><tr>
+      <td class="num"><strong>#15</strong></td>
+      <td class="num">#11</td>
+      <td><strong>Total Battle: War Strategy</strong></td>
+      <td>Scorewarrior</td>
+      <td><span class="pill pill-accent">&gt;24 个月</span> <span class="small">2017-10-23</span></td>
+      <td class="num"><strong>2,380</strong></td>
+      <td class="num">1,799,966</td>
+      <td class="num">$20.81M</td>
+    </tr><tr>
+      <td class="num"><strong>#16</strong></td>
+      <td class="num">#49</td>
+      <td><strong>Savage Survival:Jurassic Isle</strong></td>
+      <td>友塔 / Phantix Games</td>
+      <td><span class="pill pill-accent">&gt;24 个月</span> <span class="small">2024-05-30</span></td>
+      <td class="num"><strong>2,334</strong></td>
+      <td class="num">251,666</td>
+      <td class="num">$1.56M</td>
+    </tr><tr>
+      <td class="num"><strong>#17</strong></td>
+      <td class="num">#6</td>
+      <td><strong>Z Route: Redemption</strong></td>
+      <td>BUILDING-BLOCKS NETWORK TECHNOLOGY CO.,LIMITED</td>
+      <td><span class="pill pill-warn">上线 ≤12 个月</span> <span class="small">2025-11-20</span></td>
+      <td class="num"><strong>2,173</strong></td>
+      <td class="num">2,724,312</td>
+      <td class="num">$8.01M</td>
+    </tr><tr>
+      <td class="num"><strong>#18</strong></td>
+      <td class="num">#14</td>
+      <td><strong>Last Beacon: Survival</strong></td>
+      <td>YG Technology FZ-LLC</td>
+      <td><span class="pill pill-warn">上线 ≤12 个月</span> <span class="small">2026-05-12</span></td>
+      <td class="num"><strong>1,899</strong></td>
+      <td class="num">1,289,816</td>
+      <td class="num">$1.67M</td>
+    </tr><tr>
+      <td class="num"><strong>#19</strong></td>
+      <td class="num">#23</td>
+      <td><strong>Salvage Empire</strong></td>
+      <td>Sparkhaven HK Limited</td>
+      <td><span class="pill pill-warn">上线 ≤12 个月</span> <span class="small">2026-03-09</span></td>
+      <td class="num"><strong>1,841</strong></td>
+      <td class="num">926,030</td>
+      <td class="num">$2.37M</td>
+    </tr><tr>
+      <td class="num"><strong>#20</strong></td>
+      <td class="num">#48</td>
+      <td><strong>Call of Dragons - Funtap</strong></td>
+      <td>莉莉丝 / Farlight</td>
+      <td><span class="pill pill-accent">&gt;24 个月</span> <span class="small">2022-09-28</span></td>
+      <td class="num"><strong>1,508</strong></td>
+      <td class="num">266,800</td>
+      <td class="num">$2.00M</td>
+    </tr><tr>
+      <td class="num"><strong>#21</strong></td>
+      <td class="num">#5</td>
+      <td><strong>Wild Water World</strong></td>
+      <td>益世界 / IYAGAME</td>
+      <td><span class="pill pill-warn">上线 ≤12 个月</span> <span class="small">2026-01-21</span></td>
+      <td class="num"><strong>1,469</strong></td>
+      <td class="num">2,750,348</td>
+      <td class="num">$9.81M</td>
+    </tr><tr>
+      <td class="num"><strong>#22</strong></td>
+      <td class="num">#13</td>
+      <td><strong>Lords Online (王國征戰)</strong></td>
+      <td>IGG</td>
+      <td><span class="pill pill-accent">&gt;24 个月</span> <span class="small">2015-12-22</span></td>
+      <td class="num"><strong>1,366</strong></td>
+      <td class="num">1,432,852</td>
+      <td class="num">$3.96M</td>
+    </tr><tr>
+      <td class="num"><strong>#23</strong></td>
+      <td class="num">#17</td>
+      <td><strong>Last Z: Survival Shooter</strong></td>
+      <td>Florere / Omnilojo (元趣系)</td>
+      <td><span class="pill pill-accent">&gt;24 个月</span> <span class="small">2023-12-29</span></td>
+      <td class="num"><strong>1,303</strong></td>
+      <td class="num">1,133,078</td>
+      <td class="num">$29.27M</td>
+    </tr><tr>
+      <td class="num"><strong>#24</strong></td>
+      <td class="num">#42</td>
+      <td><strong>마피아 시티-한국어</strong></td>
+      <td>友塔 / Phantix Games</td>
+      <td><span class="pill pill-accent">&gt;24 个月</span> <span class="small">2016-11-11</span></td>
+      <td class="num"><strong>1,198</strong></td>
+      <td class="num">319,636</td>
+      <td class="num">$2.08M</td>
+    </tr><tr>
+      <td class="num"><strong>#25</strong></td>
+      <td class="num">#4</td>
+      <td><strong>Top Lords</strong></td>
+      <td>GAME SPARK PTE. LTD.</td>
+      <td><span class="pill pill-warn">上线 ≤12 个月</span> <span class="small">2026-05-21</span></td>
+      <td class="num"><strong>1,190</strong></td>
+      <td class="num">3,719,428</td>
+      <td class="num">$12.94M</td>
+    </tr><tr>
+      <td class="num"><strong>#26</strong></td>
+      <td class="num">#46</td>
+      <td><strong>小小蟻國</strong></td>
+      <td>星合互娱 / StarUnion</td>
+      <td><span class="pill pill-accent">&gt;24 个月</span> <span class="small">2021-01-20</span></td>
+      <td class="num"><strong>1,161</strong></td>
+      <td class="num">276,925</td>
+      <td class="num">$1.53M</td>
+    </tr><tr>
+      <td class="num"><strong>#27</strong></td>
+      <td class="num">#30</td>
+      <td><strong>Viking Rise - Gamota</strong></td>
+      <td>IGG</td>
+      <td><span class="pill pill-accent">&gt;24 个月</span> <span class="small">2022-12-28</span></td>
+      <td class="num"><strong>957</strong></td>
+      <td class="num">609,303</td>
+      <td class="num">$1.22M</td>
+    </tr><tr>
+      <td class="num"><strong>#28</strong></td>
+      <td class="num">#19</td>
+      <td><strong>Top War: Battle Game - Funtap</strong></td>
+      <td>江娱/三七/Funtap 发行系</td>
+      <td><span class="pill pill-accent">&gt;24 个月</span> <span class="small">2019-04-19</span></td>
+      <td class="num"><strong>885</strong></td>
+      <td class="num">1,022,356</td>
+      <td class="num">$2.46M</td>
+    </tr><tr>
+      <td class="num"><strong>#29</strong></td>
+      <td class="num">#44</td>
+      <td><strong>世紀帝國M</strong></td>
+      <td>ROCGAME PTE.LTD.</td>
+      <td><span class="pill pill-accent">&gt;24 个月</span> <span class="small">2024-02-23</span></td>
+      <td class="num"><strong>786</strong></td>
+      <td class="num">299,739</td>
+      <td class="num">$3.09M</td>
+    </tr><tr>
+      <td class="num"><strong>#30</strong></td>
+      <td class="num">#9</td>
+      <td><strong>Top Force: Commander</strong></td>
+      <td>点点互动 / Century Games</td>
+      <td><span class="pill pill-accent">&gt;12–24 个月</span> <span class="small">2025-09-28</span></td>
+      <td class="num"><strong>717</strong></td>
+      <td class="num">2,011,565</td>
+      <td class="num">$7.04M</td>
+    </tr></tbody>
+    </table></div>
+      </div>
+    </details>
+    <p class="small">数据边界说明：ST 广告单元排序采用美区 13 渠道可比口径（API 不支持 WW）；公司归属已补充融合 Codex V4 的 UX 主表交叉校准，其余未覆盖项按 ST 发行商与公开归属汇总；所有原始 CSV 均存于本地 <code>evidence/</code> 目录。</p>
+  </section>
+</div>
+</body>
+</html>

@@ -1,0 +1,406 @@
+{
+  "machineId": "d812de87-cbd5-4df2-999c-d02ba6616ca1",
+  "W": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2",
+  "dest_root": "/workspace/tasks/K2_007A01/rerender_rg2",
+  "evidence": [
+    {
+      "check": "RG2无声H264成片",
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\out\\K2_007A01_rg2_S05-S06.mp4",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/out/K2_007A01_rg2_S05-S06.mp4",
+      "sha256": "0ee243796a9e2d4dd8bfdec131b2e64534f02be861a643aa1718b44d3d852c61",
+      "rel_note": "ok"
+    },
+    {
+      "check": "逐帧穿插汇总",
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\qa\\K2_007A01_rg2_collision_summary.json",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/qa/K2_007A01_rg2_collision_summary.json",
+      "sha256": "1109a064ecb46dc7d30d32f9ba1c448c7da77f035787720f591eb938d349f4bc",
+      "rel_note": "ok"
+    },
+    {
+      "check": "逐帧穿插明细",
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\qa\\K2_007A01_rg2_collision_per_frame.csv",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/qa/K2_007A01_rg2_collision_per_frame.csv",
+      "sha256": "f021323dc968a41db62de5013ab94cab5e870c88a979691714722b7665807e11",
+      "rel_note": "ok"
+    },
+    {
+      "check": "L3镜头及RG1接续",
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\qa\\camera_vs_l3.json",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/qa/camera_vs_l3.json",
+      "sha256": "837b5441a8f3214a165d6ccd917428f98cb987f7f4cb1d836ee2b5a7ee601da4",
+      "rel_note": "ok"
+    },
+    {
+      "check": "L3人数与加三拍点",
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\qa\\squad_vs_l3.json",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/qa/squad_vs_l3.json",
+      "sha256": "2eee4bad22f27e3d1ae2eea3372f28c6971981453e5b9c642434e8df0e666e6f",
+      "rel_note": "ok"
+    },
+    {
+      "check": "S05俯视动线",
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\out\\K2_007A01_rg2_top_S05.png",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/out/K2_007A01_rg2_top_S05.png",
+      "sha256": "0f6e442663782f212fbb79e1c85331f05f7b6d60d0f878f20d45e0f500c0e625",
+      "rel_note": "ok"
+    },
+    {
+      "check": "S06俯视动线",
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\out\\K2_007A01_rg2_top_S06.png",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/out/K2_007A01_rg2_top_S06.png",
+      "sha256": "e5601ec977caf3ca825924c233db46e89345d3b7f6860a9a0326db59e685c5cb",
+      "rel_note": "ok"
+    },
+    {
+      "check": "俯视总览",
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\out\\K2_007A01_rg2_top_overview.png",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/out/K2_007A01_rg2_top_overview.png",
+      "sha256": "a179e445b99c66f9283ab3f5e31c7b7845e6bef7de4d1f943329a22b6c2541e0",
+      "rel_note": "ok"
+    },
+    {
+      "check": "S05参考灰模对照",
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\out\\compare\\K2_007A01_rg2_S05_sidebyside.png",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/out/compare/K2_007A01_rg2_S05_sidebyside.png",
+      "sha256": "7b2f467d495d958818b9ecc50e3eb126a1f202b7995f5ef1587efe4aa2128be8",
+      "rel_note": "ok"
+    },
+    {
+      "check": "S06参考灰模对照",
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\out\\compare\\K2_007A01_rg2_S06_sidebyside.png",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/out/compare/K2_007A01_rg2_S06_sidebyside.png",
+      "sha256": "a0a9d60b38437969c8b8019f83666131700b3d7dc74b835447b7c2effd6c0eef",
+      "rel_note": "ok"
+    },
+    {
+      "check": "灰模图像复核",
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\qa\\greybox_review.json",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/qa/greybox_review.json",
+      "sha256": "7ed7fa4c7aee71d29eab5ab9186a1bf9639c88ecda981f0545687ccbebd9468e",
+      "rel_note": "ok"
+    },
+    {
+      "check": "G5实时静音回放",
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\qa\\g5_playback.json",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/qa/g5_playback.json",
+      "sha256": "0ea208aac6817122a673dbfd6b6f0fca69643edbccba6b7a77990586707d350a",
+      "rel_note": "ok"
+    },
+    {
+      "check": "G5起始可见截图",
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\qa\\g5_playback\\start.png",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/qa/g5_playback/start.png",
+      "sha256": "97965b5bf8b771068865b51ae58b07a76a41578ed8650c5c9625e086f375020b",
+      "rel_note": "ok"
+    },
+    {
+      "check": "G5结束可见截图",
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\qa\\g5_playback\\end.png",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/qa/g5_playback/end.png",
+      "sha256": "4da6edb07b00d7e74eb7f72d6af8b15ae0ef0fb5d544833fec42ed5c41918604",
+      "rel_note": "ok"
+    },
+    {
+      "check": "RG2最终工作副本",
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\work\\K2_007A01_rerender_rg2.blend",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/work/K2_007A01_rerender_rg2.blend",
+      "sha256": "f5b286bb8123a8df76e6d87086dd4c8118ac78fa3f32813e4962e6b2e4750174",
+      "rel_note": "ok"
+    },
+    {
+      "check": "RG1源复制起点SHA",
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\qa\\src_copy_sha_before.json",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/qa/src_copy_sha_before.json",
+      "sha256": "dba773252a9d62efafd77e8855ed5a16b65d2878df32e8c56a2614195a441ab1",
+      "rel_note": "ok"
+    },
+    {
+      "check": "全部输入开工SHA",
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\qa\\base_sha_before.json",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/qa/base_sha_before.json",
+      "sha256": "db039de9b5ad768cb24f249b3801de9c573859456ae923d8d7c4f9c85d44859f",
+      "rel_note": "ok"
+    },
+    {
+      "check": "冻结树开工元数据",
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\qa\\frozen_tree_before.json",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/qa/frozen_tree_before.json",
+      "sha256": "c68f5c6fcd7012606eaad8c9452aaa94d879adcc726820e5933e75b94321b961",
+      "rel_note": "ok"
+    },
+    {
+      "check": "成片ffprobe规格",
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\qa\\media_probe.json",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/qa/media_probe.json",
+      "sha256": "98b56835ddbb73b759d482038e3f67821becadb004c0228ec9b4546132a881b6",
+      "rel_note": "ok"
+    },
+    {
+      "check": "尸潮动态实测",
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\qa\\horde_motion.json",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/qa/horde_motion.json",
+      "sha256": "e0d5bd9ff07df675449a817e40e16d5cd7bcc3ba8d4d6b8e874a16555bc42aca",
+      "rel_note": "ok"
+    },
+    {
+      "check": "工作副本改动记录",
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\qa\\scene_changes.json",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/qa/scene_changes.json",
+      "sha256": "4e0c4f3b0531d7f1334d1d9015909c8f6a20af25f69774924d98756ef8addb8e",
+      "rel_note": "ok"
+    },
+    {
+      "check": "本轮场景与C18资产清单",
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\qa\\scene_inventory.json",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/qa/scene_inventory.json",
+      "sha256": "1c07a1b4140dc35533738508e1a863ce1397f829415fbf083972fab7451f1e8a",
+      "rel_note": "ok"
+    },
+    {
+      "check": "关键帧联系表",
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\qa\\keyframe_contact.png",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/qa/keyframe_contact.png",
+      "sha256": "0ad04b0b77bd80d90a25d1cd3c2131a1f1527aad278fbe2fac8b7fb25b71ada0",
+      "rel_note": "ok"
+    },
+    {
+      "check": "小屏联系表",
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\qa\\small_screen_contact.png",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/qa/small_screen_contact.png",
+      "sha256": "3a8f1a2c7c21cfed5f44e51a88d56ac5c18a8209816c3f2aa12b85d87118a394",
+      "rel_note": "ok"
+    },
+    {
+      "check": "可视证据生成记录",
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\qa\\visual_evidence_manifest.json",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/qa/visual_evidence_manifest.json",
+      "sha256": "c93e2cb0f2344213cb09268815827f0aee19c83d6ffc964d7ff1329b82c6b910",
+      "rel_note": "ok"
+    },
+    {
+      "check": "本地C18动作与骨架名录",
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\qa\\asset_reuse.json",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/qa/asset_reuse.json",
+      "sha256": "068d4d0262a112f24fce3d3f38e17fb6273dff2155de45a7a18ae70684f9c3c9",
+      "rel_note": "ok"
+    },
+    {
+      "check": "本轮MCP与接续烟测",
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\qa\\mcp_smoke.json",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/qa/mcp_smoke.json",
+      "sha256": "eb9af0bdb320220f558036cdc79ac6fc3aa5f8f61aa8716e640927cbd54b0c37",
+      "rel_note": "ok"
+    },
+    {
+      "check": "本轮工作副本保存记录",
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\qa\\work_save.json",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/qa/work_save.json",
+      "sha256": "696236ccde8ca981981d0c0f47d3168db8a5a111668a7af4a61d15eb5fa8cb44",
+      "rel_note": "ok"
+    },
+    {
+      "check": "俯视图场景几何",
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\qa\\scene_geometry.json",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/qa/scene_geometry.json",
+      "sha256": "e1045fe75f6501b3270d60299955eaf4f76ca53700dbc3dae1826d1eeb742d87",
+      "rel_note": "ok"
+    },
+    {
+      "check": "逐帧动线记录",
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\qa\\motion_per_frame.json",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/qa/motion_per_frame.json",
+      "sha256": "da788e0a5dd050e0698fef3a9902b4ed0a123b3ca1e73ba3d307ff2c5c6b9117",
+      "rel_note": "ok"
+    },
+    {
+      "check": "开工与补核详情",
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\qa\\preflight_findings.json",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/qa/preflight_findings.json",
+      "sha256": "1b5d4dad672227ad072682049bbfbca1f55d2452ef1b743d0aea1edafc13b87a",
+      "rel_note": "ok"
+    },
+    {
+      "check": "碰撞检测法向误报排查记录",
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\qa\\collision_probe_diagnostic.json",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/qa/collision_probe_diagnostic.json",
+      "sha256": "28b0eb28c730b1c8a2ed6fc4a73dd8f244992c9f5d121f52faf6fed81b2455e7",
+      "rel_note": "ok"
+    },
+    {
+      "check": "本轮场景处理与检测脚本",
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\qa\\rg2_scene.py",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/qa/rg2_scene.py",
+      "sha256": "adaca5fc7244f3a7e0c428b036d7b78b3d820a95438dcc50ee09802336f9b2a9",
+      "rel_note": "ok"
+    },
+    {
+      "check": "本轮可视证据脚本",
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\qa\\create_visual_evidence.py",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/qa/create_visual_evidence.py",
+      "sha256": "44f39da042fe2307f0410a6ca512039b963cb2d7bddc666c3390faa93946cb52",
+      "rel_note": "ok"
+    },
+    {
+      "check": "本轮交付整理脚本",
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\qa\\finalize_rg2.py",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/qa/finalize_rg2.py",
+      "sha256": "44a801a06072824f29669328203bc6c566937785705d8f46ee279a3a765b30dc",
+      "rel_note": "ok"
+    },
+    {
+      "check": "原样复制的实时回放脚本",
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\qa\\g5_playback\\run_live_playback.py",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/qa/g5_playback/run_live_playback.py",
+      "sha256": "d8bd9185e7c1d1982ce9c11c188984276eb03df0fc78990cc5146ae214771b34",
+      "rel_note": "ok"
+    },
+    {
+      "check": "实时回放原始结果",
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\qa\\g5_playback\\result.json",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/qa/g5_playback/result.json",
+      "sha256": "0ea208aac6817122a673dbfd6b6f0fca69643edbccba6b7a77990586707d350a",
+      "rel_note": "ok"
+    },
+    {
+      "check": "实时回放播放器日志",
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\qa\\g5_playback\\ffplay_stderr.log",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/qa/g5_playback/ffplay_stderr.log",
+      "sha256": "b169979f9375e685a6db7022099597db566442073eafa86611e461c81d6081f2",
+      "rel_note": "ok"
+    },
+    {
+      "check": "全部输入收尾SHA",
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\qa\\base_sha_after.json",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/qa/base_sha_after.json",
+      "sha256": "d5b3fb980f90889d45d6b9f9a491b6ec142ace6ad0be4d013b15dc2cdc0910d5",
+      "rel_note": "ok"
+    },
+    {
+      "check": "冻结树收尾元数据",
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\qa\\frozen_tree_after.json",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/qa/frozen_tree_after.json",
+      "sha256": "3ecb473764bb4d018747533c3c849cb01a6eb5ebf71375561eb2d29d77c9d40f",
+      "rel_note": "ok"
+    },
+    {
+      "check": "全部300渲染帧SHA清单",
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\qa\\frame_manifest.json",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/qa/frame_manifest.json",
+      "sha256": "a971d11a8a49c3cad34459407877ac8096f8b7b2e6d18a3555a5182aac588625",
+      "rel_note": "ok"
+    },
+    {
+      "check": "简体中文交付状态",
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\STATUS.md",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/STATUS.md",
+      "sha256": "a159f42de0f24272d5ce27cdde6c576edee9bb9a228b000f5d62508b51b5f4e5",
+      "rel_note": "ok"
+    }
+  ],
+  "logs": [
+    {
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\logs\\HEADER_RG2.txt",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/logs/HEADER_RG2.txt"
+    },
+    {
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\logs\\POST.err.log",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/logs/POST.err.log"
+    },
+    {
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\logs\\POST.out.log",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/logs/POST.out.log"
+    },
+    {
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\logs\\PRE.err.log",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/logs/PRE.err.log"
+    },
+    {
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\logs\\PRE.out.log",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/logs/PRE.out.log"
+    },
+    {
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\logs\\RUNNER_RG2_DONE.flag",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/logs/RUNNER_RG2_DONE.flag"
+    },
+    {
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\logs\\SESSION_RG2_START.txt",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/logs/SESSION_RG2_START.txt"
+    },
+    {
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\logs\\VALIDATE.err.log",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/logs/VALIDATE.err.log"
+    },
+    {
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\logs\\VALIDATE.out.log",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/logs/VALIDATE.out.log"
+    },
+    {
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\logs\\codex_RG2_exec.log",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/logs/codex_RG2_exec.log"
+    },
+    {
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\logs\\codex_RG2_prompt_final.txt",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/logs/codex_RG2_prompt_final.txt"
+    },
+    {
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\logs\\codex_RG2_try.log",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/logs/codex_RG2_try.log"
+    },
+    {
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\logs\\mcp_host_20261112_183232.log",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/logs/mcp_host_20261112_183232.log"
+    },
+    {
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\logs\\mcp_host_20261112_183232.log.err",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/logs/mcp_host_20261112_183232.log.err"
+    },
+    {
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\logs\\prompt_RG2.txt",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/logs/prompt_RG2.txt"
+    },
+    {
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\logs\\runner_launch.txt",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/logs/runner_launch.txt"
+    },
+    {
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\logs\\runner_stderr.log",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/logs/runner_stderr.log"
+    },
+    {
+      "computer_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\logs\\runner_stdout.log",
+      "box_path": "/workspace/tasks/K2_007A01/rerender_rg2/logs/runner_stdout.log"
+    }
+  ],
+  "already_copied": [
+    "/workspace/tasks/K2_007A01/rerender_rg2/EXIT_RG2.json",
+    "/workspace/tasks/K2_007A01/rerender_rg2/EXIT_RG2.validation.json"
+  ],
+  "do_not_copy": [
+    "out/frames/",
+    "work/assets/",
+    "work/*.blend1"
+  ],
+  "frozen": {
+    "assembled": "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297",
+    "modules": "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399",
+    "rg1_work": "c7c796e05353c1f546da7c7b0acf9af71e917a8b01950e4e92f5620e2aa001d0",
+    "rg1_film": "8f3a4aed5adb31d9c5972aa3cee10f5039addd772a9e9e6db58efc6904b333bf",
+    "g1_film": "182246d2c166a437b4adb8778a13d127475814cf6309ad90fcb2c65fce36168b",
+    "g2_film": "e5e4faeeab6788c8c8f955f401ca1744fc16908da9b5db922e08058ef2473d15"
+  },
+  "frozen_paths_hint": {
+    "assembled_dir": "C:\\Users\\Administrator\\k2_scn01\\v3e_r9_build",
+    "rg1_work": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg1\\work\\K2_007A01_rerender_rg1.blend",
+    "rg1_film": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg1\\out\\K2_007A01_rg1_S01-S04.mp4",
+    "g1_dir": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_greybox_g1",
+    "g2_dir": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_greybox_g2"
+  },
+  "ffprobe_expect": {
+    "duration": "10.000s",
+    "frames": 300,
+    "fps": "30",
+    "size": "720x900",
+    "audio": false
+  }
+}

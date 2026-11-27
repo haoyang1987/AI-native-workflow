@@ -1,0 +1,354 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='32' height='32' rx='8' fill='%2311181e'/%3E%3Cpath d='M8 21h16M8 16h11M8 11h7' stroke='%23d6a24a' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E"><title>ECHO_MERGE · 任务卡</title><style>
+:root{color-scheme:dark;--bg:#0f151a;--bg-deep:#0b1014;--panel:#172127;--panel-raised:#1d2a30;--panel-soft:#141e23;--line:#34454b;--line-soft:rgba(132,157,160,.18);--text:#f0f4f1;--muted:#c0ccca;--dim:#94a6a6;--faint:#6c7d80;--signal:#56d3c1;--signal-soft:rgba(86,211,193,.14);--amber:#d6a24a;--amber-soft:rgba(214,162,74,.15);--alert:#ff7b72;--done:#8ed39e;--pause:#9aa6ad;--other:#8fb3e0;--bar:56px;font-family:"Microsoft YaHei","微软雅黑","PingFang SC",sans-serif}
+*{box-sizing:border-box}
+html{background:var(--bg-deep);scroll-padding-top:calc(var(--bar) + 16px)}
+body{margin:0;min-width:0;background:radial-gradient(circle at 14% -4%,rgba(86,211,193,.08),transparent 30rem),linear-gradient(180deg,#10171c 0%,#0e1519 60%,#0a1014 100%);color:var(--text);font-size:15px;line-height:1.75;-webkit-text-size-adjust:100%}
+a{color:var(--signal);text-decoration:none;border-bottom:1px solid rgba(86,211,193,.35)}
+a:hover{color:var(--text);border-color:var(--signal)}
+:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+.bar{position:sticky;top:0;z-index:20;background:rgba(11,16,20,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1240px;margin:0 auto;padding:9px 24px;display:flex;align-items:center;gap:10px 14px;min-height:var(--bar);flex-wrap:wrap}
+.back{flex:none;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border:1px solid var(--line);border-radius:8px;color:var(--muted);font-size:13px;background:rgba(23,33,39,.8)}
+.back:hover{border-color:var(--signal);color:var(--text)}
+.bar-id{font-weight:750;font-size:15px;letter-spacing:.01em;overflow-wrap:anywhere}
+.pill{flex:none;display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:650;border:1px solid currentColor;line-height:1.6}
+.pill:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.c-run{color:var(--signal)}.c-wait{color:var(--amber)}.c-alert{color:var(--alert)}.c-done{color:var(--done)}.c-pause{color:var(--pause)}.c-other{color:var(--other)}
+.bar-meta{flex:1 1 320px;min-width:0;display:flex;gap:4px 16px;flex-wrap:wrap;color:var(--dim);font-size:12.5px;line-height:1.5}
+.bar-meta span{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-meta b{color:var(--faint);font-weight:600;margin-right:5px}
+.bar-meta .nx{flex:1 1 280px;color:var(--muted)}
+.wrap{max-width:1240px;margin:0 auto;padding:24px 24px 64px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px;align-items:start}
+.toc{position:sticky;top:calc(var(--bar) + 16px);max-height:calc(100vh - var(--bar) - 32px);overflow:auto;padding:14px 10px 14px 12px;border:1px solid var(--line);border-radius:14px;background:rgba(20,30,35,.86);font-size:13px;line-height:1.45;scrollbar-width:thin}
+.toc summary{list-style:none;cursor:default;color:var(--signal);font-size:11px;font-weight:700;letter-spacing:.14em;margin-bottom:8px}
+.toc summary::-webkit-details-marker{display:none}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc li a{display:block;padding:5px 8px;border:0;border-left:2px solid transparent;border-radius:0 6px 6px 0;color:var(--muted);overflow-wrap:anywhere}
+.toc li a:hover{background:var(--signal-soft);color:var(--text)}
+.toc li a.on{border-left-color:var(--signal);background:var(--signal-soft);color:var(--text)}
+.toc .t{display:block;color:var(--faint);font-size:11px;font-variant-numeric:tabular-nums}
+.main{min-width:0}
+.head{padding:4px 0 18px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.kicker{color:var(--signal);font-size:11px;font-weight:700;letter-spacing:.15em}
+.head h1{margin:6px 0 6px;font-size:clamp(22px,3vw,32px);line-height:1.25;letter-spacing:-.02em;overflow-wrap:anywhere}
+.src{color:var(--faint);font-size:12px;overflow-wrap:anywhere}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 4px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button,.jump{font:inherit;font-size:13px;color:var(--muted);background:rgba(20,30,35,.8);border:0;padding:7px 13px;cursor:pointer;min-height:36px}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--signal-soft);color:var(--signal);font-weight:650}
+.jump{border:1px solid var(--line);border-radius:9px}
+.jump:hover,.seg button:hover{color:var(--text)}
+.count{color:var(--faint);font-size:12px}
+.pre{margin-top:14px;padding:4px 20px;border:1px solid var(--line);border-radius:14px;background:rgba(23,33,39,.72)}
+.sec{max-width:820px;padding:4px 0 10px;border-bottom:1px solid var(--line-soft)}
+.pre,.sec{max-width:820px}
+.sec h2{position:relative;margin:26px 0 10px;font-size:19px;line-height:1.4;letter-spacing:-.01em;color:var(--text);overflow-wrap:anywhere}
+.sec.dated h2{padding-left:14px}
+.sec.dated h2:before{content:"";position:absolute;left:0;top:.35em;bottom:.35em;width:3px;border-radius:2px;background:var(--signal)}
+.sec.latest h2:after{content:"最新";margin-left:10px;padding:1px 8px;border-radius:999px;background:var(--amber-soft);color:var(--amber);font-size:11px;font-weight:700;vertical-align:3px}
+.body h3{margin:20px 0 8px;font-size:16px;color:var(--text)}
+.body h4,.body h5,.body h6{margin:16px 0 6px;font-size:14.5px;color:var(--muted)}
+.body p{margin:8px 0}
+.body ul,.body ol{margin:6px 0 10px;padding-left:1.4em}
+.body li{margin:3px 0}
+.body li::marker{color:var(--faint)}
+.body li>ul,.body li>ol{margin:2px 0 4px}
+.body strong{color:var(--text)}
+.body del{color:var(--faint)}
+.body p,.body li,.body td{overflow-wrap:anywhere}
+.body code{font-family:ui-monospace,"Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;font-size:.86em;padding:1px 6px;border-radius:5px;background:rgba(86,211,193,.08);border:1px solid var(--line-soft);color:#cfe9e4;overflow-wrap:anywhere}
+.body pre{margin:10px 0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#0b1115;overflow:auto;line-height:1.55;font-size:13px}
+.body pre code{padding:0;border:0;background:none;font-size:inherit;white-space:pre;overflow-wrap:normal}
+.body blockquote{margin:10px 0;padding:6px 14px;border-left:3px solid var(--amber);background:var(--amber-soft);border-radius:0 8px 8px 0;color:var(--muted)}
+.body blockquote p{margin:4px 0}
+.body hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+.tbl{margin:10px 0;overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.body table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.55}
+.body th{background:var(--panel-raised);color:var(--text);text-align:left;font-weight:650;white-space:nowrap}
+.body th,.body td{padding:7px 10px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+.body tr:last-child td{border-bottom:0}
+.body tbody tr:nth-child(even){background:rgba(255,255,255,.02)}
+.body img{max-width:100%;height:auto;border-radius:8px}
+.foot{max-width:820px;margin-top:28px;color:var(--faint);font-size:12px}
+@media(max-width:900px){
+ .wrap{grid-template-columns:1fr;gap:12px;padding:14px 14px 48px}
+ .toc{position:static;max-height:none;padding:0;background:rgba(20,30,35,.86)}
+ .toc summary{cursor:pointer;margin:0;padding:12px 14px;display:flex;justify-content:space-between}
+ .toc summary:after{content:"展开 ▾";color:var(--dim);letter-spacing:0;font-weight:500}
+ .toc[open] summary:after{content:"收起 ▴"}
+ .toc ol{max-height:52vh;overflow:auto;padding:0 8px 10px}
+ .bar-in{padding:8px 14px;gap:6px 10px}
+ .bar-meta{flex-basis:100%;font-size:12px}
+ .bar-meta .own,.bar-meta .ver{display:none}
+ .pre{padding:2px 14px}
+}
+@media(max-width:560px){body{font-size:14.5px;line-height:1.7}.sec h2{font-size:17px;margin-top:22px}.head h1{font-size:21px}.back{padding:5px 9px}.bar-meta .nx{white-space:nowrap}}
+@media print{.bar,.toc,.tools{display:none}.wrap{display:block}}
+</style></head><body><header class="bar"><div class="bar-in"><a class="back" href="../../#progress">← 返回工作台</a><span class="bar-id">ECHO_MERGE</span><span class="pill c-run">运行中</span><div class="bar-meta"><span class="ver" title="S4b PASS（全量数据，zip f36d9731…，11-05 02:56 收）；S5a r1 设计稿 PASS；S5a r2（设计尺寸适配）+ S4c（词库主题）Codex 在跑；S4d BRIEF 已写未起；线上 learn.haoyang-lab.org 仍为 S3（7d061bca…）"><b>版本</b>S4b PASS（全量数据，zip f36d9731…，11-05 02:56 收）；S5a r1 设计稿 PASS；S5a r2（设计尺寸适配）+ S4c（词库主题）Codex 在跑；S4d BRIEF 已写未起；线上 learn.haoyang-lab.org 仍为 S3（7d061bca…）</span><span class="own" title="Web前端开发（派活/验收）；执行：家里 PC（Haoyang）上的 Codex（11-03 22:20 起由 Mac 迁家里 PC）"><b>负责</b>Web前端开发 +1</span><span class="nx" title="当前（11-05 刷新）：盯 S5a r2 / S4c 出 EXIT → S4c PASS 后填 S4d 底座 SHA、Jarvis 审 BRIEF 再起 S4d（四册漫画）→ S5a r2 交浩洋看，过后才开 S5b；均不部署"><b>下一步</b>当前（11-05 刷新）：盯 S5a r2 / S4c 出 EXIT → S4c PASS 后填 S4d 底座 SHA、Jarvis 审 BRIEF 再起 S4d（四册漫画）→ S5a r2 交浩洋看，过后才开 S5b；均不部署</span></div></div></header><div class="wrap"><details class="toc" id="toc" open><summary>目录 · 60 段</summary><ol id="tocl"></ol></details><main class="main"><div class="head"><div class="kicker">TASK CARD · 只读副本</div><h1>ECHO_MERGE — Echo 英语站 × MBA 备考站合并（个人项目，与 FunPlus 隔离）</h1><div class="src">源 /workspace/tasks/ECHO_MERGE/TASK.md</div><div class="tools"><div class="seg" role="group" aria-label="阅读顺序"><button type="button" data-mode="orig" aria-pressed="true">原序</button><button type="button" data-mode="new" aria-pressed="false">最新在前</button></div><button type="button" class="jump" id="jump">跳到最新段 ↓</button><span class="count">60 段 · 带日期 41 段</span></div></div><div class="pre body"><ul>
+<li>当前版本：S4b PASS（全量数据，zip f36d9731…，11-05 02:56 收）；S5a r1 设计稿 PASS；S5a r2（设计尺寸适配）+ S4c（词库主题）Codex 在跑；S4d BRIEF 已写未起；线上 learn.haoyang-lab.org 仍为 S3（7d061bca…）</li>
+<li>负责人：Web前端开发（派活/验收）；执行：家里 PC（Haoyang）上的 Codex（11-03 22:20 起由 Mac 迁家里 PC）</li>
+<li>状态：进行中——S5a r2、S4c 两路 Codex 在跑（家里 PC；RUNNING_S5a_r2.lock 心跳 12:04 / RUNNING_S4c.lock 心跳 11:53）；S4d 待 S4c PASS 填底座 SHA 并经 Jarvis 审后再起；S5b 仍不开（r2 出图后浩洋再看）；不部署不 push</li>
+<li>档位：S1a 改站 astra max；S1b 出包+截图 sol max；priority 不开</li>
+</ul></div><div id="secs"><section class="sec" id="s1" data-i="0" data-key="" data-toc="浩洋原话"><h2>浩洋原话</h2><div class="body"><ul>
+<li>11-03 15:48「我在codex上做了一个备考MBA的站，评估下这个网站，和我们的英语学习合并一下吧」</li>
+<li>11-03 16:05「画风可以，一页漫画上可以考虑放多个词，尝试通过场景把多个词串联到一起」</li>
+<li>11-03 16:53「这些开发还是在codex上跑」</li>
+</ul></div></section><section class="sec" id="s2" data-i="1" data-key="" data-toc="定案（Jarvis）"><h2>定案（Jarvis）</h2><div class="body"><ul>
+<li>以 Echo（learn.haoyang-lab.org）为主站，MBA 作为板块并入；漫画场景卡（v3 形式）是全站唯一词汇流程；考研/MBA 分册、练法一致。</li>
+<li>调度只留一套 ts-fsrs；题库 schema v2（answerIndex，english/math/logic；只收原创/已授权）；底部导航；补离线缓存。</li>
+<li>S1 不做部署、账号、扩充词库。</li>
+</ul></div></section><section class="sec" id="s3" data-i="2" data-key="" data-toc="验收口径"><h2>验收口径</h2><div class="body"><ul>
+<li>单文件或本地可开，无外链；漫画卡→三选一→进复习队列→进度可见 全链路跑通；单测通过；附 Codex EXIT + 文件 SHA + 手机竖屏截图。</li>
+</ul></div></section><section class="sec" id="s4" data-i="3" data-key="" data-toc="下一步"><h2>下一步</h2><div class="body"><ul>
+<li>当前（11-05 刷新）：盯 S5a r2 / S4c 出 EXIT → S4c PASS 后填 S4d 底座 SHA、Jarvis 审 BRIEF 再起 S4d（四册漫画）→ S5a r2 交浩洋看，过后才开 S5b；均不部署</li>
+<li>（旧，已过时）Mac 上线后 Web 派 S1；v3 场景页待浩洋反馈（若有改动并入 S1）。</li>
+</ul></div></section><section class="sec" id="s5" data-i="4" data-key="" data-toc="进度"><h2>进度</h2><div class="body"><ul>
+<li>11-03 22:05 浩洋定：S1a 若仍卡 Codex 满载，改用家里 PC（Haoyang / bf0da956）。已派 Web：停 Mac runner，迁家里 PC，档位仍 astra max。</li>
+</ul></div></section><section class="sec dated" id="s6" data-i="5" data-key="202611032220" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-03 22:20&lt;/span&gt;迁机"><h2>2026-11-03 22:20 Asia/Shanghai · 迁机</h2><div class="body"><ul>
+<li>浩洋定：S1a 改家里 PC（Haoyang / bf0da956），Mac runner 55024 已停并清锁。</li>
+<li>新跑：<code>C:\Users\Admin\Documents\Codex\echo_merge\</code>，wrapper PID 1928，session <code>01a1a1c7-c525-71a0-bce6-61899915aed5</code>，gpt-6-astra max，priority 关。</li>
+<li>
+<p>box 镜像锁：<code>/workspace/tasks/ECHO_MERGE/RUNNING.lock</code>。</p>
+</li>
+<li>
+<p>11-03 22:20 Web 报：S1a 已迁家里 PC Haoyang 开跑。路径 C:\Users\Admin\Documents\Codex\echo_merge\，wrapper 1928，session 01a1a1c7…，astra max；Mac 已停清锁；布局图仍在 Mac。</p>
+</li>
+</ul></div></section><section class="sec" id="s7" data-i="6" data-key="" data-toc="浩洋原话（续）"><h2>浩洋原话（续）</h2><div class="body"><ul>
+<li>11-03 23:03「我要睡觉了，Jarvis继续推进吧，我希望明天能有可以完整体验的版本，包括真题题库和词库」</li>
+</ul></div></section><section class="sec" id="s8" data-i="7" data-key="" data-toc="夜间推进（Jarvis 23:03 定）"><h2>夜间推进（Jarvis 23:03 定）</h2><div class="body"><ul>
+<li>目标明早交：本地可开合并站，词库+数学/逻辑题都能练一轮，全链路通。</li>
+<li>顺序：S1a→S1b 硬门 → S2 扩库（家里 PC，astra max 改站 / sol max 出证）。</li>
+<li>词库：并入 eng-echo 已有可合法使用词表（如 <code>kaoyan-outline.json</code> 等），考研+MBA 两册可练；场景页可再扩 1–2 个（复用 v3 模板）。</li>
+<li>题库：每科建议 ≥20；只收原创/已授权。禁止爬商业真题；不够用原创模拟题顶上，STATUS 标明来源。</li>
+<li>仍不做部署/账号；不推远程。</li>
+</ul></div></section><section class="sec dated" id="s9" data-i="8" data-key="202611032305" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-03 23:05&lt;/span&gt;Jarvis 过夜令（浩洋睡前）"><h2>2026-11-03 23:05 Asia/Shanghai · Jarvis 过夜令（浩洋睡前）</h2><div class="body"><p>目标明早可交：本地合并站完整体验（词库+数学/逻辑题库；漫画→三选一→复习→进度）。
+顺序：盯 S1a → PASS 接 S1b(sol max) → S2 扩库(astra max)；词库 schema v2 多词+1–2 场景；题库原创/已授权约≥20/科，禁爬商业真题；不部署；出包私聊 Jarvis。
+卡住/满载/90 分无心跳：清锁同档 astra max 重开。</p></div></section><section class="sec" id="s10" data-i="9" data-key="" data-toc="浩洋原话（续）"><h2>浩洋原话（续）</h2><div class="body"><ul>
+<li>11-03 23:08「样式还行，可以参考这个，然后在漫画里加上单词的音标和中文，然后点击对应气泡可以发音」（附图：考研红宝书 Unit31 漫画词卡风）</li>
+</ul></div></section><section class="sec" id="s11" data-i="10" data-key="" data-toc="Jarvis 定（漫画交互）"><h2>Jarvis 定（漫画交互）</h2><div class="body"><ul>
+<li>参考 <code>/workspace/echo/refs/xhs_comic_vocab_ref_unit31.png</code>：场景分区、引线/气泡标词。</li>
+<li>气泡展示：英文 + 音标 + 词性/中文；点击气泡发音（优先 Web Speech API 本地合成，禁外链 CDN；若后续要真人音再另议）。</li>
+<li>并入 S2 漫画模块；S1 骨架可先留钩子。v3 数据里已有 ph/cn，主要改 UI。</li>
+</ul></div></section><section class="sec" id="s12" data-i="11" data-key="" data-toc="浩洋原话（续）"><h2>浩洋原话（续）</h2><div class="body"><ul>
+<li>11-03 23:18 问句乐部写句子是否适合、能否并站；Jarvis 建议作补充模块。</li>
+<li>11-03 23:19「排进去吧」→ 明天可体验版含中译英打句。</li>
+</ul></div></section><section class="sec" id="s13" data-i="12" data-key="" data-toc="Jarvis 定（S2 增项）"><h2>Jarvis 定（S2 增项）</h2><div class="body"><ul>
+<li>句乐部式看中文打英文并入 S2；不替换漫画词卡；≥20 句小课包；原创/已授权；speechSynthesis；写入 ts-fsrs。</li>
+</ul></div></section><section class="sec dated" id="s14" data-i="13" data-key="202611032319" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-03 23:19&lt;/span&gt;浩洋定：句子练习并进 S2"><h2>2026-11-03 23:19 Asia/Shanghai · 浩洋定：句子练习并进 S2</h2><div class="body"><p>独立模块「看中文打英文」（参考句乐部 / Earthworm 连词成句）：中文提示→打英文→成分分析；不替换漫画词卡。音标气泡点读仍按此前口径。明天第一版完整体验要带上。</p></div></section><section class="sec dated" id="s15" data-i="14" data-key="202611032320" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-03 23:20&lt;/span&gt;Jarvis 落笔 S2 范围（四条并列）"><h2>2026-11-03 23:20 Asia/Shanghai · Jarvis 落笔 S2 范围（四条并列）</h2><div class="body"><ol>
+<li>扩词库（schema v2，考研+MBA 可练；场景页气泡=英+音标+中文，speechSynthesis 点读）</li>
+<li>扩题库（数学/逻辑原创或已授权，约≥20/科）</li>
+<li>气泡发音（禁外链 CDN）</li>
+<li>中译英打句独立模块：中文提示→打英文→对错+简单成分提示；≥20 句小课包；可入 ts-fsrs；禁扒商业课包；STATUS 写来源与句数
+顺序仍 S1a→S1b→S2；S1a 不打断。</li>
+</ol></div></section><section class="sec" id="s16" data-i="15" data-key="" data-toc="浩洋原话（续）"><h2>浩洋原话（续）</h2><div class="body"><ul>
+<li>11-03 23:22 问精读旁注形式；后补「用来练习英文的阅读理解」。</li>
+</ul></div></section><section class="sec" id="s17" data-i="16" data-key="" data-toc="Jarvis 定（S3）"><h2>Jarvis 定（S3）</h2><div class="body"><ul>
+<li>精读 = 阅读理解练习：分级短文/演讲节选 + 侧栏考点（词/语法/可套用句式）+ 文后理解题；重点进 ts-fsrs。</li>
+<li>优先级 S3，S2 PASS 后再开；不挤明天 S2。版权：公版/已授权/原创改写。</li>
+</ul></div></section><section class="sec" id="s18" data-i="17" data-key="" data-toc="浩洋原话（续）"><h2>浩洋原话（续）</h2><div class="body"><ul>
+<li>11-03 23:23「题库和文章的话，可以找找那种非商用可用的来源，反正这个我是自己用的」</li>
+</ul></div></section><section class="sec" id="s19" data-i="18" data-key="" data-toc="Jarvis 定（选材）"><h2>Jarvis 定（选材）</h2><div class="body"><ul>
+<li>优先公版 / CC（含 NC）/ 明确个人非商用 / 官方公开样题；STATUS 写 source+license。</li>
+<li>无授权商业真题原文仍不用，改模拟题或公开样题。</li>
+</ul></div></section><section class="sec" id="s20" data-i="19" data-key="" data-toc="待做 / S3 · 精读旁注（浩洋 23:23 定，S2 PASS 后再开）"><h2>待做 / S3 · 精读旁注（浩洋 23:23 定，S2 PASS 后再开）</h2><div class="body"><ul>
+<li>形态：英文阅读理解练习——分级文章/演讲节选 + 侧栏词/语法/句式 + 文后理解题；重点进 ts-fsrs。</li>
+<li><strong>明天不塞</strong>；优先级 S3，等 S2 PASS。</li>
+<li>版权与选材同下「非商用选材规则」。</li>
+</ul></div></section><section class="sec" id="s21" data-i="20" data-key="" data-toc="非商用选材规则（浩洋 23:23，S2 题库/词库与 S3 精读共用）"><h2>非商用选材规则（浩洋 23:23，S2 题库/词库与 S3 精读共用）</h2><div class="body"><ol>
+<li>优先：公版、CC（含 NC）、作者明确允许个人非商用、官方公开样题。</li>
+<li>禁止：无授权商业考研/MBA 真题原文、盗版试卷站扒文。</li>
+<li>每份材料 STATUS 写 <code>source</code> + <code>license</code>；schema 的 license 字段填实。</li>
+<li>用途：个人自用非商用。</li>
+</ol></div></section><section class="sec" id="s22" data-i="21" data-key="" data-toc="浩洋原话（续）"><h2>浩洋原话（续）</h2><div class="body"><ul>
+<li>11-03 23:25「尽快推进到S3吧，尽量用家里的codex来做，明天的电脑我不关机，然后逻辑和数学也看看有什么合适的学习方式方法和开源项目可以用的」</li>
+</ul></div></section><section class="sec" id="s23" data-i="22" data-key="" data-toc="Jarvis 定（夜间排期）"><h2>Jarvis 定（夜间排期）</h2><div class="body"><ul>
+<li>家里 PC 连续跑：S1a→S1b→S2→立刻 S3；少刷群，EXIT 私聊 Jarvis。</li>
+<li>数学/逻辑：并行出练法+开源短名单，供 S2 题型与后续模块选用。</li>
+</ul></div></section><section class="sec dated" id="s24" data-i="23" data-key="202611032325" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-03 23:25&lt;/span&gt;浩洋定加速"><h2>2026-11-03 23:25 Asia/Shanghai · 浩洋定加速</h2><div class="body"><ul>
+<li>尽快推进到 <strong>S3</strong>（精读）；尽量用家里 PC Codex（Haoyang 不关机）。</li>
+<li>逻辑、数学：另查合适学法与可用开源项目，并进扩库/练习形态（仍守非商用选材）。</li>
+<li>
+<p>顺序仍 S1a→S1b→S2→S3，但夜里连续开，不空等群确认。</p>
+</li>
+<li>
+<p>11-03 23:26 Jarvis 批数学/逻辑选材：OpenMat + ultimate-aptitude + ASDiv；学法见 RESEARCH_math_logic_oss_20261103.md。</p>
+</li>
+</ul></div></section><section class="sec dated" id="s25" data-i="24" data-key="202611032326" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-03 23:26&lt;/span&gt;Jarvis 排期（连续）"><h2>2026-11-03 23:26 Asia/Shanghai · Jarvis 排期（连续）</h2><div class="body"><ol>
+<li>S1a EXIT → 立刻 S1b（sol max）</li>
+<li>S1b PASS → 立刻 S2（词库+题库+气泡+打句；astra max 改 / sol max 证）</li>
+<li>S2 PASS → 立刻 S3 精读最小样张（≥1 篇公版/CC + 侧栏 + 文后题）
+机：家里 PC；满载 WAIT600 同档；90 分无心跳清锁重开；priority 不开。
+数学/逻辑：S2 先按现有 schema 扩可练题量；UI 练法等 Jarvis 短名单，<strong>不另开调研会话抢额度</strong>。每段 EXIT 一对一报 Jarvis，少刷群。
+（已有 RESEARCH_math_logic_oss_20261103.md 仅作备忘，不再为调研派 Codex。）</li>
+</ol></div></section><section class="sec dated" id="s26" data-i="25" data-key="202611032326" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-03 23:26&lt;/span&gt;Jarvis 拍板数学/逻辑选材"><h2>2026-11-03 23:26 Asia/Shanghai · Jarvis 拍板数学/逻辑选材</h2><div class="body"><p>按 RESEARCH_math_logic_oss_20261103.md：OpenMat + ultimate-aptitude + ASDiv；学法=短题刷+错题进 ts-fsrs+限时小卷+步骤反馈。入库前核 LICENSE 原文；MathGames/真题库客户端不用。S2 目标 ≥20 数学 + ≥20 逻辑，STATUS 写 source+license。顺序 S1a→S1b→S2→S3 连开不变。</p>
+<ul>
+<li>11-03 23:27 Jarvis 调研落盘 /workspace/echo/reports/math_logic_learning_sources_20261103.md；补逻辑源 lsat-reasoning；已转告 Web。</li>
+</ul></div></section><section class="sec dated" id="s27" data-i="26" data-key="202611032327" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-03 23:27&lt;/span&gt;Jarvis 短名单补强"><h2>2026-11-03 23:27 Asia/Shanghai · Jarvis 短名单补强</h2><div class="body"><p>报告 /workspace/echo/reports/math_logic_learning_sources_20261103.md。S2 选材：ultimate-aptitude + OpenMat + ASDiv；逻辑不足再抽 lsat-reasoning 合法子集。形态五选一+短解析；充分性 A–E；S2 无图；LogiCola/官方样题只外链；禁 OCR 整卷与盗版真题站。继续 S1→S3，不另开调研。</p></div></section><section class="sec dated" id="s28" data-i="27" data-key="202611040510" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-04 05:10&lt;/span&gt;Jarvis 拍"><h2>2026-11-04 05:10 Asia/Shanghai · Jarvis 拍</h2><div class="body"><ul>
+<li>S1b PASS 收口（session 01a1a267…，zip sha256 f472ba79…，build 012b649f…）。</li>
+<li>立刻开 S2：BRIEF_ECHO_MERGE_S2.md；家里 PC；astra max 改站 / sol max 出证；priority 关。</li>
+<li>S2 PASS 后立刻接 S3（精读阅读理解）；不部署不推远程。</li>
+<li>11-04 ~05:15 Web：S2 已派家里 PC 开跑（astra max；BRIEF 已填底座 SHA 012b649f… / 文件 c682a4b4…）。</li>
+</ul></div></section><section class="sec dated" id="s29" data-i="28" data-key="202611040610" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-04 06:10&lt;/span&gt;S2 PASS → 开 S3"><h2>2026-11-04 06:10 Asia/Shanghai · S2 PASS → 开 S3</h2><div class="body"><ul>
+<li>S2 PASS：session 01a1a345…；dist sha256 06047e5c…；site build 89069ca7…；zip 3699184d…（out_S2）</li>
+<li>截图五张齐（vocab/math/logic/cn2en/progress）；未部署</li>
+<li>Jarvis：立刻开 S3 精读；家里 PC；astra max；BRIEF_S3 由 Web 起</li>
+</ul></div></section><section class="sec dated" id="s30" data-i="29" data-key="202611040656" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-04 06:56&lt;/span&gt;Web｜ECHO S3 PASS"><h2>2026-11-04 06:56 Web｜ECHO S3 PASS</h2><div class="body"><ul>
+<li>双 EXIT PASS；dist sha256=488a5936902c8371e955dfce868c8e75106ccd2f9ed739597b1cec1d8e3c6ae0；zip 26e9f4ff…；已报 Jarvis 等拍；未部署。</li>
+</ul></div></section><section class="sec dated" id="s31" data-i="30" data-key="202611040657" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-04 06:57&lt;/span&gt;Jarvis 拍板｜ECHO S3 收口"><h2>2026-11-04 06:57 Jarvis 拍板｜ECHO S3 收口</h2><div class="body"><ul>
+<li>不部署、不 push；英语学习群暂不发；不开下一阶段；等浩洋体验。</li>
+<li>锁保持 FINISHED_PASS；单文件 out_S3/ECHO_MERGE_S3_v0.1.html sha256=488a5936…</li>
+</ul></div></section><section class="sec dated" id="s32" data-i="31" data-key="202611040656" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-04 06:56&lt;/span&gt;S3 PASS 收口（Jarvis 拍）"><h2>2026-11-04 ~06:56 Asia/Shanghai · S3 PASS 收口（Jarvis 拍）</h2><div class="body"><ul>
+<li>双 EXIT PASS（Codex + Runner 06:36）；session <code>01a1a378-97f0-7650-ad0c-f22ce1e558d1</code>｜gpt-6-astra/max。</li>
+<li>单文件 <code>/workspace/tasks/ECHO_MERGE/out_S3/ECHO_MERGE_S3_v0.1.html</code> sha256=<code>488a5936902c8371e955dfce868c8e75106ccd2f9ed739597b1cec1d8e3c6ae0</code></li>
+<li>zip sha256=<code>26e9f4ff9cf2401f03ad8925004abab2fe9b022ff170badcf4f62c4fac77452f</code>；site build <code>ded27893…</code></li>
+<li><strong>拍</strong>：①不部署/不 push；②英语学习群暂不发；③不开下一阶段；等浩洋本地体验后再定。</li>
+<li>下一步：浩洋打开上述 HTML 体验；Access/部署另议。</li>
+</ul></div></section><section class="sec dated" id="s33" data-i="32" data-key="202611041033" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-04 10:33&lt;/span&gt;S3 上线 learn.haoyang-lab.org（浩洋 10:29 拍「放到我的域名下」）"><h2>2026-11-04 10:33 Asia/Shanghai · S3 上线 learn.haoyang-lab.org（浩洋 10:29 拍「放到我的域名下」）</h2><div class="body"><ul>
+<li>输入核验：单文件 sha256=488a5936…3c6ae0 ✅；zip sha256=26e9f4ff…77452f（与 06:56 记录一致）；zip 内 dist/site build.sha256=ded2789397016ea171a2c757787f418bddd7f2ade861da715b8dadc9da249b4b ✅</li>
+<li>方式：复用旧 Worker <code>echo-learn</code>（Workers Static Assets，wrangler 4.156.0，CLOUDFLARE_API_TOKEN 环境变量，账号 338929e0…）；部署工程 <code>/workspace/side-tools/eng-echo/echo-s3-deploy</code>（assets=<code>src/public</code>=zip 的 dist/site 多文件 build + <code>_redirects</code> + <code>_headers</code>）</li>
+<li>版本：旧 7740fe84-53c2-42f7-b3f1-05d8bd16208f（10-31 00:21 上传）→ 新 <strong>7d061bca-9b1b-4319-8ed8-ebe67332acf3</strong>（11-04 10:32 部署）</li>
+<li>路由：<code>/</code> = S3 合并站；<code>/today</code>、<code>/today/</code> → 302 <code>/#/today</code>（同站 hash 路由）；<code>/sw.js</code> Cache-Control no-cache；自定义域 learn.haoyang-lab.org → echo-learn 绑定未动；未改 DNS/zone 设置；另一 Worker australia-handbook-tem1 未动；zone 无 routes</li>
+<li>验证：/ 200（title「Echo Merge · 复习工作台」，含 build sha ded27893…）；/today -L 200 落到 /#/today；/content/readings.s3.json 含《A Small Habit, a Wider View》；线上 22 个资源与 build 逐文件 diff 一致；站内外链 0（仅 SVG xmlns）；headless Chrome：页面「ECHO MERGE · S3」渲染、精读入口在、SW active、缓存 echo-merge-s3-ded27893…、JS 报错 0。备注：浏览器访问时 Cloudflare 平台自动注入 Web Analytics beacon（static.cloudflareinsights.com），非站内代码；关掉需改 zone Web Analytics 设置，本次未动</li>
+<li>回滚：<code>cd /workspace/side-tools/eng-echo/echo-s3-deploy &amp;&amp; ../echo-type-cf/node_modules/.bin/wrangler rollback 7740fe84-53c2-42f7-b3f1-05d8bd16208f</code>（或在旧工程 echo-type-cf 下 <code>wrangler deploy</code> 重传 out/）。注意回滚后浏览器里已装的 S3 service worker 仍可能缓存旧页，需清站点数据</li>
+<li>Access：Cloudflare MCP 读 /access/apps 403「未授权」→ 当前不可加，等浩洋重连勾 Access 权限</li>
+</ul></div></section><section class="sec dated" id="s34" data-i="33" data-key="202611041648" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-04 16:48&lt;/span&gt;S4 立项「自购考研资料三轨样张」（未派）"><h2>2026-11-04 16:48 Asia/Shanghai · S4 立项「自购考研资料三轨样张」（未派）</h2><div class="body"><ul>
+<li>浩洋原话：「我买了考研英语的真题和红宝书单词漫画等资料」「都做吧」。</li>
+<li><strong>授权例外</strong>：资料为浩洋自购、仅个人自用，只放 Cloudflare Access 锁后的 learn.haoyang-lab.org；不得公开发布、不得 push 公共仓。这是对 11-03 23:23「只用公版/CC、禁无授权商业真题」规则的明确例外，仅限 materials_purchased/ 内资料；schema license=<code>purchased-personal-use</code>。</li>
+<li>资料：box <code>/workspace/side-tools/eng-echo/materials_purchased/</code>（MANIFEST.md、SURVEY.md）；包 <code>/workspace/side-tools/eng-echo/materials_purchased_20261104.zip</code> 195131657 B sha256=<code>ac55799214ef82efe6455bf4bb09dc26db88573e6df5be1afb2be3a49d9e66f9</code>；家里 PC 落地 <code>C:\Users\Admin\Documents\Codex\materials_purchased\</code>。</li>
+<li>范围三轨：A 词库（红宝书各分册+2200+并入 5528 大纲，去重标来源/分册）；B 漫画场景页（补充词 1-18 先 3–5 页样张，切图压缩）；C 题库（2024–2026 英一/二可复制版+速查答案，完形/阅读 mcq 进 bank；2025 扫描卷跳过）。</li>
+<li>本阶段只出样张：每轨小样本+脚本，本地 dist 可看；不部署、不 push，等浩洋看样再批量。</li>
+<li>执行：家里 PC Haoyang，Codex gpt-6-astra max，禁 priority，RUNNING.lock；产物 STATUS_ECHO_MERGE_S4.md + EXIT_ECHO_MERGE_S4.flag（+ runner EXIT_runner_echo_S4.flag）。</li>
+<li>BRIEF：BRIEF_ECHO_MERGE_S4.md sha256=<code>48c7bc595d9a9802a79e45c06bf5f34ee09d5669fd2210485059952f89ebd3b6</code>。</li>
+</ul></div></section><section class="sec dated" id="s35" data-i="34" data-key="202611042334" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-04 23:34&lt;/span&gt;浩洋反馈：中译英形式和参考不一致"><h2>2026-11-04 23:34 Asia/Shanghai · 浩洋反馈：中译英形式和参考不一致</h2><div class="body"><p>原话：「这个部分的形式和我发的参考不一致」（附线上截图：单个输入框整句打字→检查答案→橙色答案框）。
+对照参考 /workspace/echo/refs/xhs-julebu-{typing,grammar,complete}.jpg（句乐部）：
+1. 中文大字居中 + 配图；
+2. 按单词分槽：每个词一条下划线，直接打字逐词填入（不是输入框+按钮），空格进下一词，打完自动判；
+3. 完成后每词上方标成分色块（主语/谓语/补语…），下方音标+中文释义，旁边一句语法提示；
+4. 底部图标条：上一句/朗读/显示答案/收藏/下一句，右上 进度 n/N + 计时；
+5. 课包完成页：完成句子数/用时/准确率 + 继续下一课。
+Jarvis 定：作为 Echo 下一阶段只改中译英模块形式，不打断正在跑的 S4；内容（句库、ts-fsrs 写入）沿用。</p></div></section><section class="sec dated" id="s36" data-i="35" data-key="202611042336" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-04 23:36&lt;/span&gt;浩洋反馈：场景词卡三选一漏答案"><h2>2026-11-04 23:36 Asia/Shanghai · 浩洋反馈：场景词卡三选一漏答案</h2><div class="body"><p>原话：「还有这里，答案都写在词下面了啊」（附图：outline 卡，单词+音标下面直接写了「提纲；概述」，下面三选一里正确项也是它）。
+改：作答前只显示单词、音标、词性、点读，不显示中文释义；选完再显示释义和例句。查同类：所有选择题题面不得出现正确选项原文。与中译英返工同一阶段做，S4 后开。
+补（Web 23:36）：底部单词释义浮层（如 interview）同样作答前不出；截图共四张：打字中、判完带成分、完成页、词卡作答前。</p></div></section><section class="sec dated" id="s37" data-i="36" data-key="202611042337" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-04 23:37&lt;/span&gt;浩洋反馈：iPad 没自适应"><h2>2026-11-04 23:37 Asia/Shanghai · 浩洋反馈：iPad 没自适应</h2><div class="body"><p>原话：「还有这个没有按照iPad的尺寸做自适应啊？感觉比例好奇怪」（iPad 横屏：内容是约 600px 窄栏居中，两边大片空白；底部导航窄条，单词浮层却通栏，宽度不统一）。
+改：加平板断点（iPad 竖屏 768–834、横屏 1024–1366）：内容区放宽并加大字号/格子；横屏可左右两栏（题面|作答或词卡|漫画）；底部导航、浮层、卡片统一宽度；验收截图加 iPad 横屏、竖屏各一张（同一屏四张 + iPad 两张）。同一轮返工。</p></div></section><section class="sec dated" id="s38" data-i="37" data-key="202611042337" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-04 23:37&lt;/span&gt;浩洋定：用今天装的网站设计 skill 重设计学习站"><h2>2026-11-04 23:37 Asia/Shanghai · 浩洋定：用今天装的网站设计 skill 重设计学习站</h2><div class="body"><p>原话：「还有，用我们今天安装的网站设计skill重新设计一下这个学习站」
+skill：家里 PC .codex/skills 下 ui-ux-pro-max、redesign-existing-projects、canvas-design（AI_BOARD S1r3 已装），会话开头须可见加载记录。
+Jarvis 定：并入同一轮（S5），拆两步——
+S5a 设计稿：全站视觉方向（今天/练习/词库/精读/复习/进度 + 中译英打字 + 词卡作答前），手机竖屏 + iPad 竖/横各出图，先给浩洋看，不写正式代码；
+S5b 按批过的方向实现，同时落 23:34 中译英形式、23:36 词卡藏答案、23:37 iPad 自适应三条；功能、词库、ts-fsrs 数据不动。
+S4 EXIT 后开；不部署，浩洋看过再上线。</p></div></section><section class="sec dated" id="s39" data-i="38" data-key="202611042339" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-04 23:39&lt;/span&gt;浩洋定：买的资料和正式数据全量接入"><h2>2026-11-04 23:39 Asia/Shanghai · 浩洋定：买的资料和正式数据全量接入</h2><div class="body"><p>原话：「然后用codex把我买的资料库和其他正式数据都接进去」
+= 批准从样例转全量（原 S4 口径「样例先给浩洋看再批量」由此放行）。
+范围：materials_purchased 全部（红宝书词表→词库、单词漫画→场景页、历年真题→题库，2025 扫描件需 OCR 并人工可核）+ 已有正式数据（考研大纲词、MBA 词库与场景句、数学/逻辑题库、中译英句库）统一进 schema；去重、来源字段、条数统计写 STATUS；不外传、不进公开仓（版权资料只在 Access 锁后站内用）。
+Jarvis 定顺序：S4 样例 EXIT 后 → S4b 全量数据（Codex，astra max）与 S5a 设计稿并行（一个只动数据、一个只出图，不改同一份代码）→ S5b 实现 → 浩洋看过再部署。</p></div></section><section class="sec dated" id="s40" data-i="39" data-key="202611042340" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-04 23:40&lt;/span&gt;浩洋定：先出设计稿，确认后夜里跑数据+实现"><h2>2026-11-04 23:40–23:41 Asia/Shanghai · 浩洋定：先出设计稿，确认后夜里跑数据+实现</h2><div class="body"><p>原话：「要不就先给我设计稿，我确认完睡觉的时候你们让codex做数据导入」「每个页面的跳转逻辑和每个页面的设计做成完整图谱给我确认就好」
+S5a 交付 = 一张完整图谱：全站页面流转（入口→各页→返回/完成，按钮级跳转连线）+ 每页设计缩略（手机竖屏为主，iPad 竖/横关键页）；单张 PNG（可再附 HTML）。现在开，与 S4 并行，只出图。浩洋确认后 → 夜里 S4b 全量数据 + S5b 实现。
+- 23:42 Web 同步：S5a 已开（独立目录 echo_s5a_design，锁 RUNNING_S5a.lock，astra max，不碰 S4）；S4b 全量数据开工条件 = S4 PASS ∧ 浩洋确认设计稿方向，之后夜里跑；S5b 随后。</p></div></section><section class="sec dated" id="s41" data-i="40" data-key="202611042348" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-04 23:48&lt;/span&gt;S5a 设计稿 HEADER 已出，等 EXIT（浩洋 23:40 要求先出设计稿）"><h2>2026-11-04 23:48 Asia/Shanghai · S5a 设计稿 HEADER 已出，等 EXIT（浩洋 23:40 要求先出设计稿）</h2><div class="body"><ul>
+<li>家里 PC echo_s5a_design，session 01a1a73d-dbe0-7803-9ddf-bfaba007c4e4，wrapper PID 9738，gpt-6-astra max default；交付=单张页面跳转图谱 FLOW_MAP_S5a.png（23:42/23:43 口径）；BRIEF_ECHO_MERGE_S5a.md sha256=787711a9…；锁 RUNNING_S5a.lock；WATCH out_S5a/WATCH_HINTS_S5a.md。</li>
+</ul></div></section><section class="sec dated" id="s42" data-i="41" data-key="202611042351" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-04 23:51&lt;/span&gt;浩洋：先睡，设计和其他开发并行"><h2>2026-11-04 23:51 Asia/Shanghai · 浩洋：先睡，设计和其他开发并行</h2><div class="body"><p>原话：「出设计要这么久，算了，我还是先睡了，设计和其他的开发工作可以考虑并行」
+Jarvis 定：S4b 全量数据不再等设计稿确认，开工条件只剩 S4 runner EXIT PASS（与 Codex 自写 EXIT 一致）；S4b 顺带做不涉视觉的逻辑修复（选择题/浮层作答前不露释义）。S5b 视觉实现仍等浩洋早上确认 S5a 图谱。S5a 档位维持 astra max。
+- 23:53 Web 同步：echo-s4-home 看守已改，S4b 开工条件 = runner EXIT PASS 且与 Codex flag、STATUS 一致；与 S5a 并行；astra max；只动数据+schema（含作答前不露释义逻辑修复），只放加锁站，不部署不 push。</p></div></section><section class="sec dated" id="s43" data-i="42" data-key="202611050052" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-05 00:52&lt;/span&gt;Jarvis 定：S5a FAIL 先验收 r1，不重开"><h2>2026-11-05 00:52 Asia/Shanghai · Jarvis 定：S5a FAIL 先验收 r1，不重开</h2><div class="body"><p>原因：r1（01a1a73d…）已过三 skill 门并写出 FLOW_MAP；capacity 后 r2 因 out 已有 png/html 被「HEADER 后早写产物」门误杀。
+定：① Web 拉 zip e4b12833… 到 out_S5a/，按 BRIEF 硬门核对后报清单，不改文件；② 达标→Jarvis 定 PASS、发英语学习群；不达标→修早门后同档重开；③ 早门下一版改：满载重开时若 out 已有上一轮产物则跳过早杀，首开仍生效。S4b 条件不变。</p></div></section><section class="sec dated" id="s44" data-i="43" data-key="202611050056" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-05 00:56&lt;/span&gt;Jarvis 定 S5a PASS（验收 r1，不重开）"><h2>2026-11-05 00:56 Asia/Shanghai · Jarvis 定 S5a PASS（验收 r1，不重开）</h2><div class="body"><p>核对：FLOW_MAP 3300×2400、11 节点/28 边、关键页三尺寸、DESIGN_NOTES、STATUS（含 Skill 表）全达标；缺 Codex EXIT、runner FAIL 因满载 r2 早门误杀。设计交付以 r1 为准定 PASS；EXIT_ECHO_MERGE_S5a.flag 由 Jarvis 补写。不重开。
+软注给浩洋看：typing_done→pack_complete 标「下一句」偏怪（通常下一句回 typing_active，课包结束才进完成页），确认时可改。
+下一步：图谱发英语学习群；S5b 等浩洋确认方向；早门修进下一版 gate（满载 reopen 且 out 已有产物则跳过早杀）。
+- 00:56 Web：群+私聊已发图谱；早门已修（NCAP&gt;0 且 out 已有 png/html 跳过早杀）；S5b 等确认；S4b 仍认 S4 runner EXIT PASS。</p></div></section><section class="sec dated" id="s45" data-i="44" data-key="202611050122" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-05 01:22&lt;/span&gt;ECHO_MERGE S4 PASS；开 S4b"><h2>2026-11-05 01:22 Asia/Shanghai · ECHO_MERGE S4 PASS；开 S4b</h2><div class="body"><p>runner/Codex/STATUS 三者 PASS 一致（session 01a1a73b…）。样张：词 64、漫画 6/7/8、题 160（2025 扫描跳过）；单文件 6a1d4aa3…；未部署。
+软注抽查：BRIEF 的 netem_full_list.json 未找到，改用 eng-echo/echo-type/public/wordbooks/kaoyan-outline.json（5528 条含 word/sentence/definition）——Jarvis 认可用，S4b 以此为大纲源并在 STATUS 写清路径；若找到原 netem 文件再比对，不阻塞。
+S4b：按 23:51/23:53 现在开（astra max，RUNNING_S4b.lock），与设计并行；只动数据+schema+作答前不露释义；不部署不 push；不碰 echo_s5a_design。S5b 仍等浩洋确认图谱。</p></div></section><section class="sec dated" id="s46" data-i="45" data-key="202611050127" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-05 01:27&lt;/span&gt;S4b 已开（HEADER PASS）"><h2>2026-11-05 01:27 Asia/Shanghai · S4b 已开（HEADER PASS）</h2><div class="body"><ul>
+<li>Jarvis 01:22 拍立刻开；BRIEF_ECHO_MERGE_S4b.md sha256=<code>8ed20ba158ae738fd2b23ffa0a31d6003a7a013df978bd50e4cbb8b19f140784</code>（≤8KB）。</li>
+<li>家里 PC echo_merge 复用；锁 RUNNING_S4b.lock（box+PC）；wrapper PID 12240；session <code>01a1a799-24ca-7002-99f7-9534785b4260</code>；gpt-6-astra max default。</li>
+<li>大纲认 kaoyan-outline.json（5528）；全量资料+正式数据+作答前不露答案；未部署未 push；未碰 echo_s5a_design / K2B。</li>
+<li>旧 box RUNNING.lock（S4 FINISHED_PASS）曾改名 bak_s4_finished_pass_pre_s4b_20261105_0124，已恢复为 RUNNING.lock=FINISHED_PASS（与 RUNNING_S4b.lock 并存）。</li>
+<li>01:26 S4b HEADER PASS：session 01a1a799… astra/max；BRIEF 8ed20ba1…；RUNNING_S4b.lock；大纲 kaoyan-outline.json。</li>
+</ul></div></section><section class="sec dated" id="s47" data-i="46" data-key="202611050253" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-05 02:53&lt;/span&gt;Jarvis：S4b 异常门 → 只补 Fin"><h2>2026-11-05 02:53 Asia/Shanghai · Jarvis：S4b 异常门 → 只补 Fin</h2><div class="body"><ul>
+<li>事实：HEADER/Codex ATTEMPT_END r1 exit=0 @02:47；wrapper/codex 已死；Codex 写了「S4b PASS」与 STATUS/产物，但 <strong>runner EXIT 无效</strong>（被写成 Codex 格式，mtime 早于 ATTEMPT_END），缺 CODEX_DONE / gate_full / node_test_after / box_sync zip。</li>
+<li><strong>拍板</strong>：不重开 Codex、不换机、不开 priority。<strong>只补跑 gate→node_test→写合法 runner EXIT→mkzip→拉回</strong> <code>out_S4b/</code>。</li>
+<li>收口脚本：<code>/workspace/tasks/ECHO_MERGE/_pc_runner_s4b/fin_only_s4b.sh</code>（拷到 PC <code>echo_merge/runner/</code> 后用 Git Bash 跑）。</li>
+<li>三者未对齐前不得定 PASS；不部署、不 push、不开 S5b。</li>
+</ul></div></section><section class="sec dated" id="s48" data-i="47" data-key="202611050256" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-05 02:56&lt;/span&gt;Jarvis 收：S4b Fin-only PASS"><h2>2026-11-05 02:56 Asia/Shanghai · Jarvis 收：S4b Fin-only PASS</h2><div class="body"><ul>
+<li>父端抽查：runner EXIT <code>PASS echo_S4b codex_exit=0 gate_ok</code>；Codex <code>S4b PASS</code>；gate <code>GATE_RESULT=PASS</code> / <code>GATE_WHY=none</code>；node 21/21；zip sha <code>f36d9731…</code> 现场重算一致；HTML <code>c8ac6685…</code> 外链 0。</li>
+<li>条数：词库去重 6983｜漫画 18 页｜真题 1280（2010–2024+2026）｜正式数据去重 82｜单测 21 pass。</li>
+<li>GAP：2025 扫描题 <code>scanGaps</code>（无 OCR，未伪装）；词表缺字段行只记 gap。</li>
+<li>产物：<code>/workspace/tasks/ECHO_MERGE/out_S4b/</code>；锁 <code>RUNNING_S4b.lock</code>=<code>finished_pass</code>。</li>
+<li><strong>下一步</strong>：不部署、不 push、<strong>不开 S5b</strong>（仍等浩洋确认 S5a 图谱）。2025 OCR 另开补录。例程 <code>echo-s4b-home</code> 可删。</li>
+</ul></div></section><section class="sec dated" id="s49" data-i="48" data-key="202611050959" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-05 09:59&lt;/span&gt;浩洋反馈 + 拍板"><h2>2026-11-05 09:59 Asia/Shanghai · 浩洋反馈 + 拍板</h2><div class="body"><ul>
+<li>浩洋原话（09:53）：「这个看上去页面里的模块没有做页面尺寸适配」；（09:54）「还有就是，词库是否有跟着资料做主题分类」。</li>
+<li>浩洋原话（09:59）：「S5a r2 补尺寸适配，词库加 12–15 类主题，都按建议」。</li>
+<li>诊断：<code>S5a_resp_issues.md</code>（sha256 c2e3fe61…，9 条）；<code>S4b_wordbank_topic_check.md</code>（sha256 3f88bd0b…，无主题字段，仅分册→Unit→漫画页，Unit 覆盖 94.1%）。截图 <code>out_S5a/resp_check/</code>。</li>
+<li><strong>S5a r2</strong>（设计稿，不碰数据）：断点 &lt;600 / 600–1023 / ≥1024；auto-fit 网格 + clamp() 流式；≥1024 底部导航改侧栏；首页/词库/进度/复习/练习桌面多栏；打字页平板竖屏也要可用、底栏不遮工具栏；逐词输入格去 190px 写死；hero 不裁；配图去 <code>file:///C:/</code> 改相对路径。11 页每页补手机 390 + 桌面 1440 完整画板，3 个关键页加 iPad 竖/横；图谱 HTML 不写死 3300px、缩略不裁半截。保留 r1 软注（typing_done→pack_complete「下一句」）一并改。</li>
+<li><strong>S4c 词库主题</strong>（数据，基于 S4b 产物 f36d9731…）：两级导航 分册→Unit/漫画页；新增语义主题字段 <code>topics</code>（数组，可多值），按考研阅读常见题材 12–15 类（教育/科技/经济/环境/心理等，类目表先落盘）；用释义+例句批量打标，人工抽检 5% 留证；补充词漫画 18 页手工起场景名；无 Unit 的约 410 词归「大纲补充」。作答前不露释义口径不变。</li>
+<li>两者可并行（不同任务锁）；不部署、不 push；<strong>S5b 仍不开</strong>，等 r2 浩洋再看。</li>
+</ul></div></section><section class="sec dated" id="s50" data-i="49" data-key="202611051016" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-05 10:16&lt;/span&gt;S5a r2 + S4c 已开（HEADER PASS）"><h2>2026-11-05 10:16 Asia/Shanghai · S5a r2 + S4c 已开（HEADER PASS）</h2><div class="body"><ul>
+<li>S5a r2：家里 PC echo_s5a_design（r1 产物改名 prev_out_S5a_r1/）；session 01a1a97c-6aba-7401-81b7-a5e542a745a6；wrapper 2275 / codex 2332；gpt-6-astra max default；BRIEF_ECHO_MERGE_S5a_r2.md sha256=1faf8587b42518761621ee2a1700dbeeacc5616cd77c898cf5a4dc8857b02364；锁 RUNNING_S5a_r2.lock；WATCH_HINTS_S5a_r2.md。（10:13 首启 runner preflight 误判 FAIL，Codex 未起；修后 10:14 重开）</li>
+<li>S4c：家里 PC echo_merge；session 01a1a97b-1610-76b0-b9fd-cd2593166518；wrapper 1952 / codex 2003；gpt-6-astra max default；BRIEF_ECHO_MERGE_S4c.md sha256=7ff9fdcdcfdef3b63be0f8fe29a23df14ec5771551f25433d182544c1cff9b6c；锁 RUNNING_S4c.lock；WATCH_HINTS_S4c.md。</li>
+<li>未部署未 push；S5b 未开；未碰 K2B/AI_BOARD；S4/S4b 交付物冻结（runner 前后核 SHA）。</li>
+</ul></div></section><section class="sec dated" id="s51" data-i="50" data-key="202611051032" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-05 10:32&lt;/span&gt;四册漫画已到位"><h2>2026-11-05 10:32 Asia/Shanghai · 四册漫画已到位</h2><div class="body"><ul>
+<li>box <code>materials_purchased/comics/</code>：【1】必考 111 页 dc8438b0… ｜【2】基础 136 页 c1671ab1… ｜【3】简单基础 65 页 70ef2855… ｜【4】超纲 60 页 231027f1… ｜【5】补充 18 页 114e50ca…；清单 SHA256SUMS_comics.txt。</li>
+<li>Jarvis 定：不打断正在跑的 S4c；S4c EXIT 后另开 S4d 并入四册漫画（场景页+页码映射到词），同样不部署。</li>
+</ul></div></section><section class="sec dated" id="s52" data-i="51" data-key="202611051130" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-05 11:30&lt;/span&gt;BRIEF 已写，待 Jarvis 审 sha，未起"><h2>2026-11-05 11:30 Asia/Shanghai · BRIEF 已写，待 Jarvis 审 sha，未起</h2><div class="body"><ul>
+<li>Web前端开发岗执行助手：只写 <code>BRIEF_ECHO_MERGE_S4d.md</code> + <code>_pc_runner_s4d/</code>，box 自测 gate PASS、comics sha256sum -c 五文件 OK；<strong>未启 Codex、未上锁、未部署</strong>。</li>
+<li>底座 <code>BASE_S4c_ZIP_SHA256=__FILL_AFTER_S4c_PASS__</code>（S4c 仍在跑，未填拒起）；PC comics 目前仅见【5】，另四册待拷齐后再核。</li>
+<li>等 Jarvis 审 sha，且 S4c PASS 填底座 SHA 后再起。</li>
+</ul></div></section><section class="sec dated" id="s53" data-i="52" data-key="202611051140" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-05 11:40&lt;/span&gt;BRIEF/runner 按 Jarvis 审改修订（仍未起）"><h2>2026-11-05 11:40 Asia/Shanghai · BRIEF/runner 按 Jarvis 审改修订（仍未起）</h2><div class="body"><ul>
+<li>切图移出 Codex：PC 无 pdftoppm/magick/cwebp，box 切 webp staging；硬超时改 170min；场景名强制 title_source；可拆 S4d-1/S4d-2。底座 SHA 仍占位。未启 Codex。</li>
+</ul></div></section><section class="sec dated" id="s54" data-i="53" data-key="202611051216" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-05 12:16&lt;/span&gt;Jarvis 刷新卡头（按末段归并，历史不动）"><h2>2026-11-05 12:16 Asia/Shanghai · Jarvis 刷新卡头（按末段归并，历史不动）</h2><div class="body"></div></section><section class="sec dated" id="s55" data-i="54" data-key="202611051238" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-05 12:38&lt;/span&gt;S4c runner FAIL（gate 键名 bug）→ Jarvis 拍 Fin-only"><h2>2026-11-05 12:38 Asia/Shanghai · S4c runner FAIL（gate 键名 bug）→ Jarvis 拍 Fin-only</h2><div class="body"><ul>
+<li>runner EXIT 12:34:57 <code>FAIL echo_S4c gate:none</code>；Codex flag <code>S4c PASS</code>、node 24/24。原因：gate_s4c.py 写死 taxonomy 顶层键 <code>topics</code>，产物用 <code>categories</code>（15 类）；BRIEF 未规定顶层键 → 判 gate bug。</li>
+<li>Jarvis 拍：gate 接受 topics|categories（其余门不放宽）→ fin_only_s4c.sh 对 zip 2c6a271f… 重跑全 gate → 三者对齐才 PASS；旧 FAIL EXIT 留证。PASS 后填 S4d 底座 SHA 报审。</li>
+<li>
+<p>gap：抽检首判一致率 0.6514（350 抽 122 修），未抽检词可能约三成标错；不挡 PASS，STATUS 列主要错类，交浩洋定是否精标一轮。</p>
+</li>
+<li>
+<p>2026-11-05 12:43 Asia/Shanghai｜S4c Fin-only PASS（不重开 Codex）：gate_s4c 改前 1306eb05…→改后 4836a1c2…（topics|categories）；旧 FAIL EXIT 留 prev_；runner EXIT <code>PASS echo_S4c codex_exit=0 gate_ok 2026-11-05T12:42:25+08:00</code>；最终 zip 6f498515…（旧拉回 2c6a271f…）；冻结 38+资料 56 OK；混淆 fixed=122 见 out_S4c/fin_confusion；S4d BRIEF 已填 BASE_S4c=6f498515… sha256=cf032fc7…（3828B）<strong>未起 S4d</strong>；锁 finished_pass。</p>
+</li>
+</ul></div></section><section class="sec dated" id="s56" data-i="55" data-key="202611051246" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-05 12:46&lt;/span&gt;S4c Fin-only PASS，S4d 开跑"><h2>2026-11-05 12:46 Asia/Shanghai · S4c Fin-only PASS，S4d 开跑</h2><div class="body"><ul>
+<li>runner EXIT <code>PASS echo_S4c codex_exit=0 gate_ok 12:42:25</code>；Codex flag/STATUS 对齐；gate 1306eb05→4836a1c2（仅键名二选一）；zip 6f498515…（旧 2c6a271f… 留）；冻结件 materials 56/56、frozen 38/38。</li>
+<li>gap：首判一致率 0.6514，混淆表 out_S4c/fin_confusion_echo_S4c.md（environment→natural_science 等），待浩洋定是否精标。</li>
+<li>证据在 /tmp，已要求拷进 out_S4c/fin_evidence/ 并出 SHA 清单。</li>
+<li>
+<p>Jarvis 批 S4d：BRIEF cf032fc7…（底座 6f498515…），先拷【1】–【4】+webp 到家里 PC 核 SHA 再起；astra max 170min；不部署。</p>
+</li>
+<li>
+<p>2026-11-05 13:10 Asia/Shanghai · S5a r2 runner EXIT <strong>FAIL</strong> gate:<code>DESIGN_NOTES_S5a_r2.md_lacks_间距</code>（Codex flag 写 PASS，以 runner 为准）；zip <code>d043f558…</code> 已拉回 <code>out_S5a_r2/</code>；例程 echo-s5a-r2-home 将删。</p>
+</li>
+</ul></div></section><section class="sec dated" id="s57" data-i="56" data-key="202611051312" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-05 13:12&lt;/span&gt;S5a r2 runner FAIL（DESIGN_NOTES 缺「间距」）→ Jarvis 拍补文档+Fin-only"><h2>2026-11-05 13:12 Asia/Shanghai · S5a r2 runner FAIL（DESIGN_NOTES 缺「间距」）→ Jarvis 拍补文档+Fin-only</h2><div class="body"><ul>
+<li>runner <code>FAIL echo_S5a_r2 gate:DESIGN_NOTES_S5a_r2.md_lacks_间距 13:06:46</code>；Codex flag 写 PASS，三者不齐。zip d043f558…。</li>
+<li>核：BRIEF 第 30 行要求写间距，正文只有「留白」一句，算真缺项。gate 不改。</li>
+<li>拍：补「## 间距」节，数值只从 mockups/styles.css 现有 token 抄，不改 css 和画板；同步 SHA，重打 zip，跑 Fin，证据落 out_S5a_r2/fin_evidence/。三者对齐才 PASS。S5b 仍不开。</li>
+</ul></div></section><section class="sec dated" id="s58" data-i="57" data-key="202611051318" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-05 13:18&lt;/span&gt;S5a r2 Fin PASS"><h2>2026-11-05 13:18 Asia/Shanghai · S5a r2 Fin PASS</h2><div class="body"><ul>
+<li>EXIT <code>PASS echo_S5a_r2 gate_ok 13:16:23</code>，三者对齐；zip f4a8ff02…（旧 d043f558… 留）；DESIGN_NOTES 2a5f29e7…；证据在 out_S5a_r2/fin_evidence/。</li>
+<li>
+<p>gap：styles.css 没有间距 token。Jarvis 定 S5b 第一步把现有字面值归并进 :root，不新增数值。S5b 等浩洋看 r2。</p>
+</li>
+<li>
+<p>2026-11-05 13:33 Asia/Shanghai｜S4d 已起（家里 PC）：BRIEF cf032fc7…；底座 zip 6f498515…；HEADER session=01a1aa31-b081-7c41-8404-1f2f2a4cc873 model=gpt-6-astra max tier=default；wrapper 8022 / codex 8075；硬超时 170min；锁 RUNNING_S4d.lock；未碰 s5a/S3；不部署不 push。</p>
+</li>
+</ul></div></section><section class="sec dated" id="s59" data-i="58" data-key="202611051358" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-05 13:58&lt;/span&gt;浩洋原话「开工吧」→ 开 S5b"><h2>2026-11-05 13:58 Asia/Shanghai · 浩洋原话「开工吧」→ 开 S5b</h2><div class="body"><ul>
+<li>底座 S5a r2 Fin zip f4a8ff02…；第一步把间距归并为 :root token；先报 BRIEF sha 给 Jarvis 审；不部署。</li>
+</ul></div></section><section class="sec dated latest" id="s60" data-i="59" data-key="202611051403" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-05 14:03&lt;/span&gt;S5b-1 BRIEF ffba619f… 审过"><h2>2026-11-05 14:03 Asia/Shanghai · S5b-1 BRIEF ffba619f… 审过</h2><div class="body"><ul>
+<li>只做间距 token 归并；档位降到 sol max，硬超时 60 分钟，独立目录，与 S4d 隔离。</li>
+<li>S5b-2 底座等 S4d PASS；截图加 1440；缺字面值的项列为 gap，到 S5b-2 再定；超过一个会话就拆 S5b-3。</li>
+<li>2026-11-05 14:06 Asia/Shanghai｜S5b-1 已起（家里 PC echo_s5b\）：BRIEF af0e6280…（Jarvis 14:04 批，降档 gpt-6.1-sol max default、硬超时 60min）；底座 zip f4a8ff02… 已核；HEADER session=01a1aa50-b715-73f0-bb0a-f0e263ddc169 model=gpt-6.1-sol max tier=default；wrapper 8672 / codex 8729；锁 RUNNING_S5b.lock；WATCH_HINTS_S5b_1.md；未碰 S4d/s5a/S3；不部署不 push。</li>
+</ul></div></section></div><div class="foot">只读副本，随看板每 10 分钟刷新；不派活、不写回。</div></main></div><script>
+(function(){
+ var main=document.getElementById('secs'),toc=document.getElementById('tocl'),btns=document.querySelectorAll('.seg button');
+ var secs=[].slice.call(main.querySelectorAll('section.sec'));
+ function key(s){return s.getAttribute('data-key')||''}
+ function order(mode){
+  var list=secs.slice();
+  if(mode==='new'){var dated=list.filter(function(s){return key(s)}),und=list.filter(function(s){return !key(s)});
+   dated.sort(function(a,b){var ka=key(a),kb=key(b);return ka<kb?1:ka>kb?-1:(+b.dataset.i)-(+a.dataset.i)});list=dated.concat(und)}
+  list.forEach(function(s){main.appendChild(s)});
+  toc.innerHTML='';list.forEach(function(s){var li=document.createElement('li'),a=document.createElement('a');a.href='#'+s.id;a.innerHTML=s.getAttribute('data-toc');li.appendChild(a);toc.appendChild(li)});
+  btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.mode===mode?'true':'false')});
+  try{localStorage.setItem('taskcard-order',mode)}catch(e){}
+  spy();
+ }
+ btns.forEach(function(b){b.addEventListener('click',function(){order(b.dataset.mode);window.scrollTo({top:0})})});
+ var jb=document.getElementById('jump');if(jb)jb.addEventListener('click',function(){var l=main.querySelector('section.latest');if(l)l.scrollIntoView({block:'start'})});
+ function spy(){var y=window.scrollY+120,cur=null;[].forEach.call(main.children,function(s){if(s.offsetTop<=y)cur=s.id});
+  [].forEach.call(toc.querySelectorAll('a'),function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+cur)})}
+ var tk=0;window.addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(function(){tk=0;spy()})}},{passive:true});
+ var tocBox=document.getElementById('toc');function tocMode(){if(window.matchMedia('(max-width:900px)').matches)tocBox.removeAttribute('open');else tocBox.setAttribute('open','')}
+ tocMode();window.addEventListener('resize',tocMode);
+ toc.addEventListener('click',function(e){if(e.target.closest('a')&&window.matchMedia('(max-width:900px)').matches)tocBox.removeAttribute('open')});
+ var m='orig';try{m=localStorage.getItem('taskcard-order')||'orig'}catch(e){}
+ if(location.hash==='#latest')m='new';
+ order(m==='new'?'new':'orig');
+})();
+</script></body></html>

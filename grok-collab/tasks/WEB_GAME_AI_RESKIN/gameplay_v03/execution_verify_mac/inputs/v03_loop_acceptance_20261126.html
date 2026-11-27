@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<title>006 v0.3 产品：玩法循环与验收口径</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:880px;margin:24px auto;padding:0 16px;color:#1c1917;line-height:1.55;font-size:15px}
+h1{font-size:1.25rem;margin:0 0 8px}
+h2{font-size:1.05rem;margin:1.4em 0 .5em;border-bottom:1px solid #e7e5e4;padding-bottom:.25em}
+.meta{color:#57534e;font-size:.88rem}
+.fact{color:#166534}.hyp{color:#9a3412}.tv{color:#1e40af}
+.ok{background:#dcfce7;color:#166534;padding:1px 6px;border-radius:4px;font-size:.75rem}
+.warn{background:#ffedd5;color:#9a3412;padding:1px 6px;border-radius:4px;font-size:.75rem}
+.drop{background:#fee2e2;color:#991b1b;padding:1px 6px;border-radius:4px;font-size:.75rem}
+ul,ol{padding-left:1.2em} li{margin:.25em 0}
+code{font-size:.9em;background:#f5f5f4;padding:0 3px;border-radius:3px}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:.4em 0 1em}
+th,td{border:1px solid #e7e5e4;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#fafaf9}
+</style>
+</head>
+<body>
+<h1>006 v0.3 产品口径：玩法循环、试玩验收、与 K2/经营入口结合</h1>
+<p class="meta">2026-11-26 · 产品策划 · 一对一交可玩素材（课题 owner）· 不改视觉创意、不改已批 CONFIG<br/>
+依据：<code>BRIEF_GAMEPLAY_v03.md</code>；整合稿 <code>gameplay_v03/INTEGRATED_PROPOSAL.md</code>（SHA <code>1c60dbea…ca694</code>）；已批审阅件 <code>RECOMMENDATION_FOR_REVIEW.md</code>（SHA <code>6c33a3b9…9ee7</code>）；浩洋 2026-11-25 19:34 原话「006按推荐方案和附件起步数值制作。」；核收 <code>execution_verify/PARENT_VERIFY_REVIEW.md</code>（2026-11-26 14:21 交 Jarvis）<br/>
+<span class="fact">【事实】</span> v0.3 结构与起步数值已批，不是本轮新提案。<span class="tv">【待验证｜尚未可玩】</span> 正式 EXIT_VERIFY=FAIL（公司 PC Chrome/Edge 出画面前 Target crashed），不得称已经能玩、已出包或已录屏。逻辑复测不能代替实拖。本口径是设计验收，等能出画面后再核。</p>
+
+<h2>1. 结论</h2>
+<p>产品认已批的最小循环：<b>开敞基地 + 三房连续打怪救人</b>，一趟带回双资源——金币升铁球（3 档）、砖升一座仓棚（2 阶）。不加科技树、重甲、血条或死亡掉包，也不摆地块。</p>
+<p>试玩要过的门：首 3 秒只读懂「甩球破墙」；一趟能看见球变大和仓棚拔高；救人必须回到基地才计数；两块地贴分开，路过不误扣。学习门槛目标是<strong>低</strong>，标 <span class="hyp">【假设】</span>，实拖前不下定论。</p>
+<p>与 K2 / 放置经营的结合：<span class="hyp">【假设】</span>打房救人是出征，回基地结算是回城，投砖升仓棚是弱城建，投币升球是英雄/武器成长，三房纵向推进只是弱大地图。本版没有离线收益，放置入口先不进 v0.3。</p>
+<p>Jarvis 侧：没有新的 CONFIG 或数值要审。当前阻塞仍是核收里的「出不了画面」，产品不另开选项。</p>
+
+<h2>2. 玩法循环</h2>
+<p class="meta">30 秒核心循环 + 一局外围循环。结构已批，这里只收口产品怎么读。</p>
+<ol>
+<li><b>出击：</b>从开敞基地甩 2.16m 链球砸开房间墙（全墙可破，没有无敌墙），击杀骷髅、就近救难民（跟随，到基地落位才算救出）。</li>
+<li><b>收双资源：</b>骷髅掉金币（走近拾，只用于升球）；墙碎后砖略爆散（走近背走，只用于升仓棚）。两种资源不混用。</li>
+<li><b>回城一趟三结算：</b>交人；踩左侧投币地贴，铁球小→中→大；踩右侧投砖地贴，仓棚可见拔高并提高背砖上限，再去下一间。</li>
+</ol>
+<p><span class="hyp">【假设】</span>有意义的取舍只有一层：资源够升一级时，是立刻回城升级，还是再推一间多捞一点。不要再加第二套决策（摆地块、选科技、站位圈）。决策密度高不等于好。</p>
+
+<h2>3. 与 K2 / 放置经营入口的结合【假设】</h2>
+<table>
+<tr><th>入口</th><th>本版怎么接</th><th>边界</th></tr>
+<tr><td>出征 / 大地图</td><td>打房救人、纵向进下一间，对应英雄出征清图。</td><td>三房是弱大地图，不是正式 SLG 地图或联盟争夺。</td></tr>
+<tr><td>回城结算</td><td>带人、币、砖回基地一次结清，对应出征回城。</td><td>不要拆成多次空跑。</td></tr>
+<tr><td>城建</td><td>投砖升仓棚，建筑可见变大，并提高搬运能力。</td><td>地贴只是交付点，不是摆地块。地块只作辅助认知。</td></tr>
+<tr><td>英雄成长</td><td>投币升铁球，碰撞体和观感同步变大。</td><td>先不接多英雄或装备栏。</td></tr>
+<tr><td>放置经营</td><td>本版没有离线产出。若以后要接，仓棚离线产砖或基地离线出资源再单独立项。</td><td>接放置只是加分，不是 v0.3 过门条件。</td></tr>
+</table>
+<p class="meta">参照：K2-B 投币升建筑、Inc-B 出征带回结算。本条是「出征清房 + 回城双资源升级」，主题连续，不是另换一套游戏。<span class="hyp">【假设】</span></p>
+
+<h2>4. 试玩验收口径</h2>
+<p>等可玩包能出画面、浩洋或岗位实拖后再判定通过。当前只把门写清，避免事后改标准。</p>
+<table>
+<tr><th>门</th><th>通过</th><th>不成立</th></tr>
+<tr><td>首 3 秒可读</td><td>画面里只突出一个动作：甩球破墙。墙碎、砖散开一眼能看懂。</td><td>开场先讲规则、先推 UI，或 3 秒内看不出在打什么。</td></tr>
+<tr><td>双闭环走通</td><td>一趟能完成：破墙→杀怪掉币→拾币→回城投币→球变大；以及破墙→砖爆散→背回→交砖→仓棚可见升级。</td><td>缺任一环；升级没有可见反馈；金币和砖用途混在一起。</td></tr>
+<tr><td>救援诚实</td><td>难民跟随，必须回到基地安全点落位才计数。</td><td>未回城就计已救；人穿墙消失或挡住去路。</td></tr>
+<tr><td>全墙可破 / 不大球卡死</td><td>所有可见墙都能打爆，无隐形残留；最大球能进出必经通路，不穿墙。</td><td>任一可见墙打不爆；最大球卡门或通道卡死。</td></tr>
+<tr><td>地贴不误扣</td><td>两块地贴分开；踩入先预览，停留约 0.7s（已批起步值）才结算，离开取消。</td><td>路过就扣；不足额也扣；满级仍收。</td></tr>
+<tr><td>学习门槛低</td><td>一次只出现一个新概念（破墙、拾资源、回城升级）。无摆地块、无科技树、无血条死亡惩罚。</td><td>要先读一屏规则才能玩；或出现已明确不做的系统。</td></tr>
+<tr><td>录屏可入库</td><td>9:16 清洁画面，能交出完整未剪辑录像和操作日志，供创意库作试玩/录屏条目。</td><td>脚本直接改结果；只有逻辑日志、没有可看的画面。</td></tr>
+</table>
+<p><span class="fact">【事实】</span> 链长 2.16m（握把到球心）、三房、三级球、一座仓棚、无玩家 HP，以及附件起步数值，已在 11-25 批准，产品不重提一套数。<span class="tv">【待验证】</span> 链节数、跟随镜头、多击破墙冲量、真机帧率，仍按原整合稿交实现实测，不编参数。</p>
+
+<h2>5. 创意库侧</h2>
+<p>不另起库，继续用 <code>/workspace/tasks/K2_REF_LIBRARY/</code>。内容 owner 是创意策划；可玩素材负责把试玩 demo、录屏和可玩变体做成库内条目。产品只在条目接入后做方向筛选和学习门槛（Q=低/中/高，L=保留/待定/剔除），改造逻辑写在产品报告里，不进飞书「改造逻辑」列。</p>
+<p>006 v0.3 现在还没有可玩包和录屏，<b>先不打 Q/L</b>。</p>
+
+<h2>6. 理论清单</h2>
+<p>用到：1 / 2 / 3 / 5 / 7 / 8 / 11 / 12 / 13 / 14 / 15 / 17 / 18 / 19。<br/>
+未用 4：本版只有三房推进，不做难度曲线深写。<br/>
+未用 6：本切片不打目标人群动机标签。<br/>
+未用 9 / 10：本交付只做试玩循环和验收，不做 Hook 与 D1/D7/D30 分层。<br/>
+未用 16：不编人天；复用范围已明确为 v0.2 物理底座，不扩旧 006/007。</p>
+<p class="meta">7 / 15 / 17 已过：前 1 分钟进核心（甩球破墙）；本原型只验证「打房救人、回城双资源升级」这一条循环是否可读、是否能拍成素材；淘汰线就是第 4 节不成立条件，实拖后再判，不事后改门。</p>
+</body>
+</html>

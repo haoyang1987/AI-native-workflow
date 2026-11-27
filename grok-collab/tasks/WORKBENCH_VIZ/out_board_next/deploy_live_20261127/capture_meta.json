@@ -1,0 +1,43 @@
+{
+  "shots": [
+    {
+      "file": "01_home_full.png",
+      "bytes": 340177
+    },
+    {
+      "file": "02_home_machines.png",
+      "bytes": 58849,
+      "selector": "#executors"
+    },
+    {
+      "file": "03_home_alerts.png",
+      "bytes": 18084,
+      "selector": "#home-alerts"
+    },
+    {
+      "file": "04_home_waiting.png",
+      "bytes": 142532,
+      "selector": "#waiting"
+    },
+    {
+      "file": "05_l2_WORKBENCH_VIZ.png",
+      "bytes": 278502,
+      "url": "http://127.0.0.1:43863/index.html#/t/WORKBENCH_VIZ"
+    },
+    {
+      "file": "06_l2_K2_007A01.png",
+      "bytes": 283336,
+      "url": "http://127.0.0.1:43863/index.html#/t/K2_007A01"
+    }
+  ],
+  "probe_keys": [
+    "home",
+    "l2_workbench",
+    "l2_k2"
+  ],
+  "flags": [
+    "--headless=new",
+    "--no-sandbox"
+  ],
+  "base": "http://127.0.0.1:43863/"
+}

@@ -1,0 +1,18 @@
+{
+  "session": "01a1ddee-e34e-7273-bcce-13f4c35cb4dc",
+  "stage": "G1_FLAIL_r5",
+  "timestamp": "2026-11-15T14:47:11.842525+08:00",
+  "result": "FAIL",
+  "status": "baseline_inspected_revision_not_applied",
+  "grip_parent": "R2_GripShaft -> K2G1_Hero (body collision proxy); R2_FlailHandle -> none",
+  "grip_world_height_m": 1.4117419719696045,
+  "chain_anchor_world_height_m": 1.7200000286102295,
+  "sample_frame": 1,
+  "hand_attachment": false,
+  "shot_length_changed": false,
+  "ball_location_keyframes": false,
+  "bullet_chain_links": 12,
+  "bullet_ball_count": 1,
+  "revision_applied": false,
+  "reason": "Blender 5.2.4 LTS 在释放旧 bake 后启用 point_cache.use_disk_cache=True 时发生 EXCEPTION_ACCESS_VIOLATION；MCP 返回 WinError 10054。依用户硬性停机规则终止 Blender 工作。"
+}

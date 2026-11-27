@@ -1,0 +1,107 @@
+{
+  "result": "PASS",
+  "session": "01a1d945-b1a3-7f90-b3b4-9dbd0ba1dc1f",
+  "stage": "TOPIC_COMIC_NAV",
+  "evidence": [
+    {
+      "check": "简体中文交付结论与说明",
+      "path": "out/STATUS_TOPIC_COMIC_NAV.md",
+      "sha256": "9e5ac7d296688593fd0d0ba590748550d5bd9ded1def10c74657117b39e059a3"
+    },
+    {
+      "check": "桌面词库主题点击前",
+      "path": "out/shots/01_english_desktop.png",
+      "sha256": "2561f907bd46d7a77885c9973dfa2af2ab253a5302e44627e05b7ff9900f38a6"
+    },
+    {
+      "check": "桌面点击后主题漫画场景",
+      "path": "out/shots/02_topic_comic_desktop.png",
+      "sha256": "04c73a7834e022c2fd5fd9c81f90dd80fdec521749de136cd922dc564d132d42"
+    },
+    {
+      "check": "手机词库主题点击前",
+      "path": "out/shots/03_english_mobile.png",
+      "sha256": "79a7c1a20b6840b4874a21339fc961bbbff32a1900e1b7a2684b3e6cdb01c53b"
+    },
+    {
+      "check": "手机点击后主题漫画场景",
+      "path": "out/shots/04_topic_comic_mobile.png",
+      "sha256": "b98cc7531784759ce03d4b4e4bb433c15472972bb45684648d51c1c2dbf14cc8"
+    },
+    {
+      "check": "真实 gap 内存夹具的零映射空态",
+      "path": "out/shots/05_empty_gap_fixture_mobile.png",
+      "sha256": "e37fb0542e7f83393cf60644b5837e496ae7bb7a418c72b7c784d2493f4fddd3"
+    },
+    {
+      "check": "修改后的主题漫画渲染源码",
+      "path": "out/dist/site/views/render.mjs",
+      "sha256": "44e0c4593d63819d53bdab5c2c192d793d20135bf0a7de46df42949c63a66850"
+    },
+    {
+      "check": "修改后的主题路由源码",
+      "path": "out/dist/site/app.mjs",
+      "sha256": "316eb08c5104dc967ef1e2a4ea385a7b5d2f51acd04c8534f45bfcf34f10f77d"
+    },
+    {
+      "check": "修改后的响应式样式源码",
+      "path": "out/dist/site/styles.css",
+      "sha256": "6efdf398cf4aae2e3e42b58f56f8b0b27e8721594b4888ecba2f638be32087d3"
+    },
+    {
+      "check": "冻结 buildSha 标识",
+      "path": "out/dist/site/build.sha256",
+      "sha256": "8af14d6e008ebe1e557bf2b1041836f9edd7d5d3cdeb0f3fef3849a313084686"
+    },
+    {
+      "check": "冻结词条与 topics 数据",
+      "path": "out/dist/site/content/s4c_words.json",
+      "sha256": "4782c32523ba0df2fc65ab0e79828b9456bca149abb07921b7de45076aac3107"
+    },
+    {
+      "check": "冻结 15 类 taxonomy 数据",
+      "path": "out/dist/site/content/s4c_topics_taxonomy.json",
+      "sha256": "42912e87c6068dafbe0f036efd87daa2dcf9e4a37d59e733f65559cd2e010b2a"
+    },
+    {
+      "check": "冻结漫画索引与 wordMap 数据",
+      "path": "out/dist/site/content/comics_s4d.json",
+      "sha256": "57f1dc072c58d64ffec8f9c7ae11d64b789311af3a26b0a81d422813b8d42f2d"
+    },
+    {
+      "check": "浏览器验证与截图路由",
+      "path": "out/QA_TOPIC_COMIC_NAV.json",
+      "sha256": "213bec2691e1179b5720b8415b7bf3ab65b65a5438e230233307ce41420f4039"
+    },
+    {
+      "check": "交付与已测工作树一致性",
+      "path": "out/VALIDATION_TOPIC_COMIC_NAV.json",
+      "sha256": "196c04f6c6070443051aff0c837e1a3be862b252687aa523c61d467ae6427dc5"
+    },
+    {
+      "check": "三个数据文件及 390 张漫画图冻结清单",
+      "path": "out/FROZEN_SHA256_TOPIC_COMIC_NAV.json",
+      "sha256": "a84afaa2ef7cf585c14ce45c4fbe2ea02663f640f8b40184d984cabb3c96f397"
+    },
+    {
+      "check": "全站 415 个文件 SHA 清单",
+      "path": "out/SITE_SHA256_TOPIC_COMIC_NAV.json",
+      "sha256": "b5e8b26fb8b7534d79550fee5d7f1b853555b8c0bda3bb24690085a34b79f0a9"
+    },
+    {
+      "check": "15 类主题词数与去重页数",
+      "path": "out/TOPIC_PAGE_COUNTS.json",
+      "sha256": "35a593f4b0834671a23bc17575bbc8f3ace77ff6bb416e519abcdc8ad36eddbe"
+    },
+    {
+      "check": "三个前端文件差异",
+      "path": "out/FRONTEND_TOPIC_COMIC_NAV.patch",
+      "sha256": "2da5d6dd7c6916709dbb713286336e644db4bca1e4a331d7972e6180dd66aafd"
+    },
+    {
+      "check": "原底座 zip 保持原 SHA",
+      "path": "in/box_sync_echo_S5d_A2_r3.zip",
+      "sha256": "1816ae5c28b56d290eac97968a303f646348400036b4d2baeae315a5e348f238"
+    }
+  ]
+}

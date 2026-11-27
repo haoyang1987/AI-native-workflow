@@ -1,0 +1,240 @@
+{
+  "stage": "S5c_fin",
+  "status": "PASS",
+  "verdict": "PASS",
+  "session": "01a1ca4e-ebd2-7730-b1cb-e3d9d0a996e2",
+  "model": "gpt-6-astra",
+  "effort": "max",
+  "tier": "default",
+  "machine_time": "2026-11-11T20:54:48.4739507+08:00",
+  "host": "WIN-GBFB1H6D049",
+  "python": "3.12.10",
+  "script": {
+    "path": "fin_pc/fin_pc_s5c.py",
+    "sha256": "9434aa1324db9b9be3ae6f92facb359c7d44c063e681b4d106de0b80f4f319fe"
+  },
+  "gate_src": {
+    "path": "runner/gate_s5c.py",
+    "sha256": "f2386e9e45e7e930f2e5dc10ec4c1a709cdbb6e27f0a44786916df8c3e969f92",
+    "sha_match": true
+  },
+  "source_zip_sha256": "3a2cb38a6d2d7d52ee328ae0425c79bb05cb259d35ec7dd85bd3c90ae1c75ba5",
+  "source_zip_sha_match": true,
+  "screenshots": [
+    {
+      "path": "out_S5c/shots/01_entry.png",
+      "sha256": "245a0fe0f6038ff92c0cb24d9a72e85798a1987777eb4db248bb489d443e3dce",
+      "width": 1280,
+      "height": 900,
+      "bytes": 634464
+    },
+    {
+      "path": "out_S5c/shots/02_wordcard.png",
+      "sha256": "716e3fb90848ffdea38beeec794dc8b6c0b1ba225f8096648bb1aad161a68bad",
+      "width": 1280,
+      "height": 900,
+      "bytes": 568144
+    },
+    {
+      "path": "out_S5c/shots/03_scene.png",
+      "sha256": "b71d031443520e0b0f7d808d17623a76e876e91b7f36127fd430025d11fccbb0",
+      "width": 1280,
+      "height": 900,
+      "bytes": 604551
+    },
+    {
+      "path": "out_S5c/shots/04_phone.png",
+      "sha256": "883450db4ca2fd697834f9914cc15acf8381fd1dd8845857d1600bd6972dc828",
+      "width": 390,
+      "height": 844,
+      "bytes": 264806,
+      "is_phone_390": true
+    }
+  ],
+  "webp_count": 390,
+  "webp_total_bytes": 40487170,
+  "webp_max_side": 1600,
+  "webp_over_1600_count": 0,
+  "webp_work_dir": "work/comics_webp",
+  "mapped": 6468,
+  "total_words": 6983,
+  "unmapped": 515,
+  "mapping_ok": true,
+  "node_tests": {
+    "pass": 22,
+    "fail": 3,
+    "total": 25,
+    "fail_label": "底座旧 fixture 缺失 gap",
+    "failures": [
+      {
+        "name": "tests\\bank.test.mjs",
+        "label": "底座旧 fixture 缺失 gap"
+      },
+      {
+        "name": "S4 B 漫画样张满足尺寸、体积和授权约束",
+        "label": "底座旧 fixture 缺失 gap"
+      },
+      {
+        "name": "漫画切图为本地 WebP 且每页不超过 300KB",
+        "label": "底座旧 fixture 缺失 gap"
+      }
+    ],
+    "ok_22_25": true,
+    "returncode": 1,
+    "log_path": "fin_pc/evidence/npm_test.log",
+    "log_sha256": "cfe5eac45e5cc3946d80a1ea492714cf96085b7cd926393ac16825e4d9eeda7f"
+  },
+  "product_compare": {
+    "ok": true,
+    "matched_count": 13,
+    "mismatched_count": 0,
+    "zip_sha_match_box": true
+  },
+  "gaps": [
+    "515 词未匹配，只记 gap，不硬配（实算 mapped=6468 / total=6983 / unmapped=515）",
+    "页头旧标题「ECHO MERGE · S3」下阶段改；Fin 不动产物。出现于：out_S5c/src/01_entry.html, out_S5c/src/02_wordcard.html, out_S5c/src/03_scene.html, out_S5c/src/04_phone.html",
+    "Jarvis 判定：漫画印的单词释义是学习内容，不算漏答案；以后接拼写和默写时，交卷前不显示漫画，这次不改。",
+    "npm test 22/25（3 个失败标「底座旧 fixture 缺失 gap」）"
+  ],
+  "pre_gate_reasons": [],
+  "evidence": [
+    {
+      "check": "status",
+      "path": "out_S5c/STATUS_ECHO_MERGE_S5c.md",
+      "sha256": "76d33d4e0b5d5178795c6e8c9717a1d389bb6177f1a9270391c5df1efe545022"
+    },
+    {
+      "check": "shots_json",
+      "path": "out_S5c/shots/s5c_shots.json",
+      "sha256": "6c38e9dc3f07d220ec2da515e3dd1021c8c7c396ddb6d0418551fbd979d293cc"
+    },
+    {
+      "check": "png_entry",
+      "path": "out_S5c/shots/01_entry.png",
+      "sha256": "245a0fe0f6038ff92c0cb24d9a72e85798a1987777eb4db248bb489d443e3dce"
+    },
+    {
+      "check": "png_wordcard",
+      "path": "out_S5c/shots/02_wordcard.png",
+      "sha256": "716e3fb90848ffdea38beeec794dc8b6c0b1ba225f8096648bb1aad161a68bad"
+    },
+    {
+      "check": "png_scene",
+      "path": "out_S5c/shots/03_scene.png",
+      "sha256": "b71d031443520e0b0f7d808d17623a76e876e91b7f36127fd430025d11fccbb0"
+    },
+    {
+      "check": "png_phone390",
+      "path": "out_S5c/shots/04_phone.png",
+      "sha256": "883450db4ca2fd697834f9914cc15acf8381fd1dd8845857d1600bd6972dc828"
+    },
+    {
+      "check": "html_entry",
+      "path": "out_S5c/src/01_entry.html",
+      "sha256": "fcb0a334c4528edb0491fce8cc0ab2a4615bed6874e4b422065bf63e5efa60f1"
+    },
+    {
+      "check": "html_wordcard",
+      "path": "out_S5c/src/02_wordcard.html",
+      "sha256": "3fee993b6f1803a8989a4086436654fda2aaad0f846e4f3f0662738c1e1b382b"
+    },
+    {
+      "check": "html_scene",
+      "path": "out_S5c/src/03_scene.html",
+      "sha256": "6aa51359641ac4e534cfb9e5219e0982cd633339e0361c2f0a50ad3b281ce268"
+    },
+    {
+      "check": "html_phone",
+      "path": "out_S5c/src/04_phone.html",
+      "sha256": "3fee993b6f1803a8989a4086436654fda2aaad0f846e4f3f0662738c1e1b382b"
+    },
+    {
+      "check": "s5c_checks",
+      "path": "out_S5c/s5c_checks.json",
+      "sha256": "74782c91082855008b46cc905b0af0f87e6030f3a586f14f41c93fb01eff651f"
+    },
+    {
+      "check": "source_sha_check",
+      "path": "out_S5c/source_sha_check.json",
+      "sha256": "aac7e964f79b8846a24725606445f8ecb6e18eb95c6e996c394f31f0f2b71fa0"
+    },
+    {
+      "check": "node_test_log_orig",
+      "path": "out_S5c/node_test.log",
+      "sha256": "0bfd310de43b72e8fc9e58c69b9f9bf9b06d5564fc78f1e6ec0c3acf5ceac8ba"
+    },
+    {
+      "check": "source_zip",
+      "path": "box_sync_echo_S5c.zip",
+      "sha256": "3a2cb38a6d2d7d52ee328ae0425c79bb05cb259d35ec7dd85bd3c90ae1c75ba5"
+    },
+    {
+      "check": "fin_script",
+      "path": "fin_pc/fin_pc_s5c.py",
+      "sha256": "9434aa1324db9b9be3ae6f92facb359c7d44c063e681b4d106de0b80f4f319fe"
+    },
+    {
+      "check": "compare_out",
+      "path": "fin_pc/evidence/compare_out_s5c.json",
+      "sha256": "4b68561d8d0d49f0c436cae9489b6d018ce1ab447edc63f9baaafe3971f931bf"
+    },
+    {
+      "check": "mapping_evidence",
+      "path": "fin_pc/evidence/mapping.json",
+      "sha256": "b151a21e98610f590baf00f7065ee75e6158363e34b3358491ad7fd1bdaebb1f"
+    },
+    {
+      "check": "webp_evidence",
+      "path": "fin_pc/evidence/webp_work.json",
+      "sha256": "8386b34c01123e1f0b3c4e5c1e7ccf68c40e225487c9e77d0930d4d083799764"
+    },
+    {
+      "check": "shots_evidence",
+      "path": "fin_pc/evidence/shots.json",
+      "sha256": "9c0e1348ded658546808af58d936b55f62d80a530f4a63f82d3f4a33947c8a32"
+    },
+    {
+      "check": "npm_evidence",
+      "path": "fin_pc/evidence/npm_test.json",
+      "sha256": "6ebc6abaafdeec8b48c9973aa879b886b88dc55cc941e0350a778a64cef8d4ae"
+    },
+    {
+      "check": "word_page_map",
+      "path": "work/out_S5b_3/out/s4d_word_page_map.json",
+      "sha256": "8188e338fc1eaff22301579d3cc89100f71a33ba72996f87b0b6edec87708903"
+    },
+    {
+      "check": "resize_summary",
+      "path": "work/comics_resize_summary.json",
+      "sha256": "29f48678fddfd8ed6dbd07509e62f5f73badfe1cea5eac4ddaee06c04de1f9ff"
+    },
+    {
+      "check": "npm_test_log",
+      "path": "fin_pc/evidence/npm_test.log",
+      "sha256": "cfe5eac45e5cc3946d80a1ea492714cf96085b7cd926393ac16825e4d9eeda7f"
+    },
+    {
+      "check": "gate_log_r1",
+      "path": "fin_pc/evidence/gate_full_s5c_fin_r1.log",
+      "sha256": "70e113b0c0026896fd90d8eb0fc7bb4a6b02526d2dd792ac6cac68330ea3966e"
+    }
+  ],
+  "why": "",
+  "notes": {
+    "fin_only": true,
+    "no_codex": true,
+    "no_threshold_change": true,
+    "no_product_change": true,
+    "gate_start_epoch": 0,
+    "gate_start_epoch_reason": "Fin-only 对已有产物补 EXIT，不用当前时刻做 stale 起点"
+  },
+  "gate": {
+    "result": "PASS",
+    "why": [],
+    "returncode": 0,
+    "log_path": "fin_pc/evidence/gate_full_s5c_fin_r1.log",
+    "log_sha256": "70e113b0c0026896fd90d8eb0fc7bb4a6b02526d2dd792ac6cac68330ea3966e",
+    "start_epoch": 0,
+    "gate_src_sha256": "f2386e9e45e7e930f2e5dc10ec4c1a709cdbb6e27f0a44786916df8c3e969f92"
+  }
+}

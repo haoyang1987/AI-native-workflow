@@ -1,0 +1,87 @@
+{
+    "validated_at":  "2026-11-13T22:50:57+08:00",
+    "session_start":  "2026-11-13T22:45:00.6303845+08:00",
+    "mother_assembled":  "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297",
+    "mother_modules":  "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399",
+    "g1_film":  "80e3d7eefd240f2b9fa8b24a11d86195be183ce3fe0f1e820a5a8bf39a0b8823",
+    "g2_film":  "0c5b845c4734b3124ff7f6a1093a751d18b191153ad7127feb23922ebd682237",
+    "g3_film":  "043a94f720d0a47fc7e5aa2752b910b60495c38da5d1c213a18822aa4579b39a",
+    "checked":  [
+                    {
+                        "check":  "全片视频",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_stitch_phys\\out\\K2_006A01_full_0-40.mp4",
+                        "claimed":  "8ae5a1a73d0100242892fe0d6de997b5310dc3595c1735073fc71673c7d68686",
+                        "actual":  "8ae5a1a73d0100242892fe0d6de997b5310dc3595c1735073fc71673c7d68686",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "全片规格",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_stitch_phys\\qa\\ffprobe_full.json",
+                        "claimed":  "e273078f0eef2d97d5a17aefd4a9f5442bada46b15db99401ee67b0340294d5a",
+                        "actual":  "e273078f0eef2d97d5a17aefd4a9f5442bada46b15db99401ee67b0340294d5a",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "切镜与源片 SHA",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_stitch_phys\\qa\\stitch_seams.json",
+                        "claimed":  "888c7dcbbdfb4e6bf3774778190c2aa704670d15e923ecf2d41fc11205eb7acf",
+                        "actual":  "888c7dcbbdfb4e6bf3774778190c2aa704670d15e923ecf2d41fc11205eb7acf",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "G1_PHYS 源片",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_stitch_phys\\ref\\K2_006A01_g1_phys_L7.mp4",
+                        "claimed":  "80e3d7eefd240f2b9fa8b24a11d86195be183ce3fe0f1e820a5a8bf39a0b8823",
+                        "actual":  "80e3d7eefd240f2b9fa8b24a11d86195be183ce3fe0f1e820a5a8bf39a0b8823",
+                        "fresh":  false,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "G2_PHYS 源片",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_stitch_phys\\ref\\K2_006A01_g2_phys_L10.mp4",
+                        "claimed":  "0c5b845c4734b3124ff7f6a1093a751d18b191153ad7127feb23922ebd682237",
+                        "actual":  "0c5b845c4734b3124ff7f6a1093a751d18b191153ad7127feb23922ebd682237",
+                        "fresh":  false,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "G3_PHYS 源片",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_stitch_phys\\ref\\K2_006A01_g3_phys_L11.mp4",
+                        "claimed":  "043a94f720d0a47fc7e5aa2752b910b60495c38da5d1c213a18822aa4579b39a",
+                        "actual":  "043a94f720d0a47fc7e5aa2752b910b60495c38da5d1c213a18822aa4579b39a",
+                        "fresh":  false,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "母文件拼接前 SHA",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_stitch_phys\\qa\\base_sha_before.json",
+                        "claimed":  "3ae0bcff289552db36d3aff65686aa14b44bff50492ecef04516bc2272a84970",
+                        "actual":  "3ae0bcff289552db36d3aff65686aa14b44bff50492ecef04516bc2272a84970",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "母文件拼接后 SHA",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_stitch_phys\\qa\\base_sha_after.json",
+                        "claimed":  "3ae0bcff289552db36d3aff65686aa14b44bff50492ecef04516bc2272a84970",
+                        "actual":  "3ae0bcff289552db36d3aff65686aa14b44bff50492ecef04516bc2272a84970",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "阶段状态",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_stitch_phys\\STATUS.md",
+                        "claimed":  "cbe0524e812516818a52e2f89010768e912c9ab054052d3e0ce2ef0ec5611639",
+                        "actual":  "cbe0524e812516818a52e2f89010768e912c9ab054052d3e0ce2ef0ec5611639",
+                        "fresh":  true,
+                        "ok":  true
+                    }
+                ],
+    "fails":  [
+
+              ],
+    "verdict":  "PASS"
+}

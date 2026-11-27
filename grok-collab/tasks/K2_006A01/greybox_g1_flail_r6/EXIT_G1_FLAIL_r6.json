@@ -1,0 +1,306 @@
+{
+    "result":  "FAIL",
+    "stage":  "G1_FLAIL_r6",
+    "session":  "01a1e336-31dd-75d0-8d4d-93a63d65a9ee",
+    "hop":  1,
+    "completed_at":  "2026-11-16T15:56:38.222539+08:00",
+    "phase41_completed":  true,
+    "phase42_acceptance_completed":  false,
+    "failure_reasons":  [
+                            "F106 / 3.5 s actual authorized-wall surface gap is 0.252732675 m; the inherited wall breaks before ball contact.",
+                            "Character/static-solid audit has hits=23; zero-intersection gate failed.",
+                            "Furniture shard landing and full visual acceptance are incomplete.",
+                            "No final film, top acceptance set, side-by-side set or G5 live playback was produced after the hard-gate stop."
+                        ],
+    "persistent_disk_cache_verification_completed":  true,
+    "saved_work_reopen_verified":  true,
+    "base_sha_before":  {
+                            "assembled":  "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297",
+                            "modules":  "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399"
+                        },
+    "base_sha_after":  {
+                           "assembled":  "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297",
+                           "modules":  "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399"
+                       },
+    "work_sha256":  "c9e24c716adb8532ce81b53b30a459a81d1221a39993697183efcc21e81de466",
+    "evidence":  [
+                     {
+                         "check":  "全片视频",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\out\\K2_006A01_g1_flail_L7.mp4",
+                         "sha256":  null,
+                         "status":  "NOT_PRODUCED",
+                         "reason":  "Stopped at failed wall-impact/collision gates; no substitute artifact created."
+                     },
+                     {
+                         "check":  "flail_setup",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\qa\\flail_setup.json",
+                         "sha256":  "492383f91778fc38ed0803a5bcea4d182af4761b98367f7411486f7a1e3fcfd1",
+                         "status":  "PRESENT"
+                     },
+                     {
+                         "check":  "flail_bake",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\qa\\flail_bake.json",
+                         "sha256":  "59ca79d2704d294ca2c795aa2020aedc1c4233e70b8d4632474f537bd0923a72",
+                         "status":  "PRESENT"
+                     },
+                     {
+                         "check":  "cache_probe",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\qa\\cache_probe.json",
+                         "sha256":  "6b519193d2c772b29c092a976ac43ba29414126aed006bfd64db2c80dad826bf",
+                         "status":  "PRESENT"
+                     },
+                     {
+                         "check":  "furniture_break",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\qa\\furniture_break.json",
+                         "sha256":  "a04eebfc0a77ac34b7a57e3e1cf7fa6f1b9f32cfdf16af22dd4fa8a4c14a313f",
+                         "status":  "PRESENT"
+                     },
+                     {
+                         "check":  "穿插摘要",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\qa\\K2_006A01_g1_flail_collision_summary.json",
+                         "sha256":  "6b4997de3fb6590f24a58b421e35befe87bdecc137a3e8f6d153837a6c07737e",
+                         "status":  "PRESENT"
+                     },
+                     {
+                         "check":  "穿插逐帧",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\qa\\K2_006A01_g1_flail_collision_frames.csv",
+                         "sha256":  "0129200545df92908123b53889d919b3da6bb11dc42778c551e380a07a9faa26",
+                         "status":  "PRESENT"
+                     },
+                     {
+                         "check":  "俯视S01",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\out\\K2_006A01_g1_flail_top_S01.png",
+                         "sha256":  null,
+                         "status":  "NOT_PRODUCED",
+                         "reason":  "Stopped at failed wall-impact/collision gates; no substitute artifact created."
+                     },
+                     {
+                         "check":  "俯视S02",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\out\\K2_006A01_g1_flail_top_S02.png",
+                         "sha256":  null,
+                         "status":  "NOT_PRODUCED",
+                         "reason":  "Stopped at failed wall-impact/collision gates; no substitute artifact created."
+                     },
+                     {
+                         "check":  "俯视S03",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\out\\K2_006A01_g1_flail_top_S03.png",
+                         "sha256":  null,
+                         "status":  "NOT_PRODUCED",
+                         "reason":  "Stopped at failed wall-impact/collision gates; no substitute artifact created."
+                     },
+                     {
+                         "check":  "俯视总览",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\out\\K2_006A01_g1_flail_top_overview.png",
+                         "sha256":  null,
+                         "status":  "NOT_PRODUCED",
+                         "reason":  "Stopped at failed wall-impact/collision gates; no substitute artifact created."
+                     },
+                     {
+                         "check":  "并排S01",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\out\\compare\\K2_006A01_g1_flail_S01_sidebyside.png",
+                         "sha256":  null,
+                         "status":  "NOT_PRODUCED",
+                         "reason":  "Stopped at failed wall-impact/collision gates; no substitute artifact created."
+                     },
+                     {
+                         "check":  "并排S02",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\out\\compare\\K2_006A01_g1_flail_S02_sidebyside.png",
+                         "sha256":  null,
+                         "status":  "NOT_PRODUCED",
+                         "reason":  "Stopped at failed wall-impact/collision gates; no substitute artifact created."
+                     },
+                     {
+                         "check":  "并排S03",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\out\\compare\\K2_006A01_g1_flail_S03_sidebyside.png",
+                         "sha256":  null,
+                         "status":  "NOT_PRODUCED",
+                         "reason":  "Stopped at failed wall-impact/collision gates; no substitute artifact created."
+                     },
+                     {
+                         "check":  "greybox_review",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\qa\\greybox_review.json",
+                         "sha256":  "6ba4edb8a608562755245a3a86ae4e73b77bd78996f398e397d086d43fdebb60",
+                         "status":  "PRESENT"
+                     },
+                     {
+                         "check":  "camera_vs_ref",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\qa\\camera_vs_ref.json",
+                         "sha256":  "643d55d181fa919594fb8c86753b212954f43129a924eee27abc1f4a757d7587",
+                         "status":  "PRESENT"
+                     },
+                     {
+                         "check":  "g5_playback",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\qa\\g5_playback.json",
+                         "sha256":  "cd7cc24d18315bf5bc5f2d6c45aa4daeaab7c636aed5726801dbee902a61708f",
+                         "status":  "PRESENT"
+                     },
+                     {
+                         "check":  "g5_start",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\qa\\g5_playback\\start.png",
+                         "sha256":  null,
+                         "status":  "NOT_PRODUCED",
+                         "reason":  "Stopped at failed wall-impact/collision gates; no substitute artifact created."
+                     },
+                     {
+                         "check":  "g5_end",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\qa\\g5_playback\\end.png",
+                         "sha256":  null,
+                         "status":  "NOT_PRODUCED",
+                         "reason":  "Stopped at failed wall-impact/collision gates; no substitute artifact created."
+                     },
+                     {
+                         "check":  "工作复制件",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\work\\K2_006A01_greybox_g1_flail.blend",
+                         "sha256":  "c9e24c716adb8532ce81b53b30a459a81d1221a39993697183efcc21e81de466",
+                         "status":  "PRESENT"
+                     },
+                     {
+                         "check":  "母文件开工前 SHA",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\qa\\base_sha_before.json",
+                         "sha256":  "bf1a100b8dec438cd94e31a00c1dbf70e6736172c96e69fdec327050d82f7929",
+                         "status":  "PRESENT"
+                     },
+                     {
+                         "check":  "母文件收尾后 SHA",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\qa\\base_sha_after.json",
+                         "sha256":  "2b48a2b97ca1f5048e9808fdeb01328ed3528ce80c83ccddae186877c047ce87",
+                         "status":  "PRESENT"
+                     },
+                     {
+                         "check":  "阶段状态",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\STATUS.md",
+                         "sha256":  "f36c905855dcc863137d8bfeb214f3bde6dd9ee6483a48c6585f69dde51d7fac",
+                         "status":  "PRESENT"
+                     },
+                     {
+                         "check":  "wall_impact",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\qa\\wall_impact.json",
+                         "sha256":  "728ed1748be8731b0572a0b1e7220616fc261ab17ca4aa4c48d40f8a0daeaa77",
+                         "status":  "PRESENT"
+                     },
+                     {
+                         "check":  "cache_source_review",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\qa\\cache_source_review.json",
+                         "sha256":  "3aa32e20dc061f3b141d4f880643f4ccc39937a77dfb38e2219aca9e50ef0cf1",
+                         "status":  "PRESENT"
+                     },
+                     {
+                         "check":  "cache_phase41_before",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\qa\\cache_phase41_before_reopen.json",
+                         "sha256":  "62deb5a318fdb31c8e5ece7896ac913f900dc0f76649d09aac9b48a6cda8d777",
+                         "status":  "PRESENT"
+                     },
+                     {
+                         "check":  "cache_phase41_after",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\qa\\cache_phase41_after_reopen.json",
+                         "sha256":  "fa52507e2f438e93db6a0ad9e7c1eee3a039a029f46d5a97dedd497cd5c3aad3",
+                         "status":  "PRESENT"
+                     },
+                     {
+                         "check":  "cache_final_before",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\qa\\cache_final_before_reopen.json",
+                         "sha256":  "e24dff9f4215e870d850582cc4ee99c8c6cd15c2183991b9725a800ad9eee9ed",
+                         "status":  "PRESENT"
+                     },
+                     {
+                         "check":  "cache_final_after",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\qa\\cache_final_after_reopen.json",
+                         "sha256":  "18e4cae66021ad8c5e9fca9439c633b47141df1f142c4456a271198b695ef24d",
+                         "status":  "PRESENT"
+                     },
+                     {
+                         "check":  "final_scene_readback",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\qa\\final_scene_readback.json",
+                         "sha256":  "0b6ecc0824c50d5d7f2dd7b8dfe297bfe7a0eb2a4e9f1c8f429ba1d57187567d",
+                         "status":  "PRESENT"
+                     },
+                     {
+                         "check":  "final_furniture_contact",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\qa\\contact_after_furniture5.json",
+                         "sha256":  "9c6d5e5fb3018516d38fcbb8d51cf53c84c0eee1d5322fb7d12d5137f4436ec1",
+                         "status":  "PRESENT"
+                     },
+                     {
+                         "check":  "hand_rest_alignment",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\qa\\hand_rest_alignment.json",
+                         "sha256":  "3f91773099226bfe37287c72a4f38c64c5ea23bceb9a0daf23ed51fe17bdc15c",
+                         "status":  "PRESENT"
+                     },
+                     {
+                         "check":  "blender_version",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\qa\\blender_version.json",
+                         "sha256":  "58c181f2ec2807d6f9146036cd40c44446fbbd39ae1956f1fd2c637590b5beb7",
+                         "status":  "PRESENT"
+                     },
+                     {
+                         "check":  "diagnostic_F001",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\qa\\review_F001.png",
+                         "sha256":  "e906cc849f61022227c072cc7d467ad7bac9d3a1bc9e883fc6f0436e610edc55",
+                         "status":  "PRESENT"
+                     },
+                     {
+                         "check":  "diagnostic_F031",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\qa\\review_F031.png",
+                         "sha256":  "cdb557d13dfe5c3800e4cdae01e67c4bcde10d14cbdeca5050a57b47db5e9007",
+                         "status":  "PRESENT"
+                     },
+                     {
+                         "check":  "diagnostic_F049",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\qa\\review_F049.png",
+                         "sha256":  "64cfdbafe15a27eeb2892e2f66f24ab8d9a5d5c52f256eb115abeaebb89e8c92",
+                         "status":  "PRESENT"
+                     },
+                     {
+                         "check":  "diagnostic_F106",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\qa\\review_F106.png",
+                         "sha256":  "23aaf5eaa08bb596b6fe901291db2618378fd2a4f93589d82b1910c4d980db00",
+                         "status":  "PRESENT"
+                     },
+                     {
+                         "check":  "diagnostic_F151",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\qa\\review_F151.png",
+                         "sha256":  "9ebf442c627ae66c4e0389343f83cb9c47e0c27ee57783614edfd4c24024f535",
+                         "status":  "PRESENT"
+                     },
+                     {
+                         "check":  "diagnostic_F270",
+                         "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\qa\\review_F270.png",
+                         "sha256":  "06079450a1a01ca35c4bce1993f089813ca65ecfb23c99fab1323ea1456ca712",
+                         "status":  "PRESENT"
+                     }
+                 ],
+    "no_automatic_next_round":  true,
+    "g5_performed":  false,
+    "runner_fail_reasons":  [
+                                "codex result=FAIL",
+                                "missing C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\out\\K2_006A01_g1_flail_L7.mp4",
+                                "missing C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\out\\K2_006A01_g1_flail_top_S01.png",
+                                "missing C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\out\\K2_006A01_g1_flail_top_S02.png",
+                                "missing C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\out\\K2_006A01_g1_flail_top_S03.png",
+                                "missing C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\out\\K2_006A01_g1_flail_top_overview.png",
+                                "missing C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\out\\compare\\K2_006A01_g1_flail_S01_sidebyside.png",
+                                "missing C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\out\\compare\\K2_006A01_g1_flail_S02_sidebyside.png",
+                                "missing C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\out\\compare\\K2_006A01_g1_flail_S03_sidebyside.png",
+                                "missing C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\qa\\g5_playback\\start.png",
+                                "missing C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\qa\\g5_playback\\end.png",
+                                "required file missing: out\\K2_006A01_g1_flail_L7.mp4",
+                                "required file missing: out\\K2_006A01_g1_flail_top_S01.png",
+                                "required file missing: out\\K2_006A01_g1_flail_top_S02.png",
+                                "required file missing: out\\K2_006A01_g1_flail_top_S03.png",
+                                "required file missing: out\\K2_006A01_g1_flail_top_overview.png",
+                                "required file missing: out\\compare\\K2_006A01_g1_flail_S01_sidebyside.png",
+                                "required file missing: out\\compare\\K2_006A01_g1_flail_S02_sidebyside.png",
+                                "required file missing: out\\compare\\K2_006A01_g1_flail_S03_sidebyside.png",
+                                "required file missing: qa\\g5_playback\\start.png",
+                                "required file missing: qa\\g5_playback\\end.png",
+                                "collision hits=23",
+                                "g5_playback missing player name/command",
+                                "g5 command missing required mute/sync flags",
+                                "g5_playback muted/silent not true",
+                                "g5_playback script_sha256_before= != a4e8169d0bf89d9f1c459af693d6fb0ece24d4bc067b1cad43d226115fb63d63",
+                                "g5_playback script_sha256_after= != a4e8169d0bf89d9f1c459af693d6fb0ece24d4bc067b1cad43d226115fb63d63",
+                                "g5_playback needs start and end screenshots",
+                                "g5 silent_playback.performed is not true",
+                                "wall_clock_sec=0 \u003c 9.0"
+                            ]
+}

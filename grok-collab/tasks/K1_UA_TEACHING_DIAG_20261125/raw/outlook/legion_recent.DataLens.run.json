@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "/Users/zhaohaoyang/.local/bin/datalens",
+    "sql",
+    "SELECT INSTALL_DATE AS day, INSTALL_SOURCE_GROUP AS source_group,\n  COUNT(*) AS fact_rows,\n  SUM(COST) AS cost,\n  SUM(NEW_INSTALLS_C) AS installs,\n  SUM(D30_REVENUE_C) AS r30,\n  SUM(D30_PAYERS_C) AS p30,\n  SUM(D3_REVENUE_C) AS r3,\n  SUM(D7_REVENUE_C) AS r7\nFROM rs_dw.ad_tech.v_koa_agg_marketing_roi_test_geo\nWHERE GAMECODE='koa' AND APP_ID='koa.legion_lof02.prod'\n  AND COALESCE(CAST(IS_PC AS INT),0)=0\n  AND INSTALL_DATE BETWEEN DATE('2026-08-27') AND DATE('2026-11-24')\nGROUP BY INSTALL_DATE, INSTALL_SOURCE_GROUP\nORDER BY INSTALL_DATE, INSTALL_SOURCE_GROUP",
+    "--max-rows",
+    "10000",
+    "--json"
+  ],
+  "start": "2026-11-26T00:07:44.287106+08:00",
+  "end": "2026-11-26T00:07:49.997143+08:00",
+  "exit_code": 0,
+  "sql_sha256": "c6914bec1e0c7fee788cd76e5759fddbefd3da88aedb2f8a1922ad93f6ad4302",
+  "ok": true,
+  "metadata": {
+    "rowCount": 606,
+    "executionTime": 2096,
+    "query": "SELECT INSTALL_DATE AS day, INSTALL_SOURCE_GROUP AS source_group,\n  COUNT(*) AS fact_rows,\n  SUM(COST) AS cost,\n  SUM(NEW_INSTALLS_C) AS installs,\n  SUM(D30_REVENUE_C) AS r30,\n  SUM(D30_PAYERS_C) AS p30,\n  SUM(D3_REVENUE_C) AS r3,\n  SUM(D7_REVENUE_C) AS r7\nFROM rs_dw.ad_tech.v_koa_agg_marketing_roi_test_geo\nWHERE GAMECODE='koa' AND APP_ID='koa.legion_lof02.prod'\n  AND COALESCE(CAST(IS_PC AS INT),0)=0\n  AND INSTALL_DATE BETWEEN DATE('2026-08-27') AND DATE('2026-11-24')\nGROUP BY INSTALL_DATE, INSTALL_SOURCE_GROUP\nORDER BY INSTALL_DATE, INSTALL_SOURCE_GROUP",
+    "requestId": "b2c21c1c-0bed-458a-8551-d066c6991bb5"
+  },
+  "rows_returned": 606
+}

@@ -1,0 +1,29 @@
+{
+  "trial_range_s": [
+    0,
+    60
+  ],
+  "tested_before_primary_full": true,
+  "assessed_at": "2026-11-20T02:21:15+08:00",
+  "method_1": {
+    "engine": "macOS SpeechTranscriber，zh_CN，timeIndexedTranscriptionWithAlternatives，系统内置模型",
+    "files": [
+      "A_minute.jsonl",
+      "B_minute.jsonl"
+    ],
+    "A_example": "18.3–25.0 秒切成“盗”“不或者如果变相的是有”等碎片。",
+    "B_example": "约 27.6–31.3 秒为“一个呢就是跟人人／一／报钩……”。"
+  },
+  "method_2": {
+    "engine": "pywhispercpp 1.5.1，Whisper large-v3 GGML Q5_0，Metal（Apple M1 Pro）",
+    "python": "3.12.14",
+    "files": [
+      "A_whisper_minute.json",
+      "B_whisper_minute.json"
+    ],
+    "A_example": "0–11 秒识出“得罪人的事”“厂商朋友在场”“我还特别要讲这个”。44–49 秒的疑似引句仍失真。",
+    "B_example": "27–39 秒两处出现“人民币挂钩”。19–27 秒反复出现“国际日期”，语义异常。"
+  },
+  "selection": "方案二作主底稿，保留方案一全段读法作同时点旁证。只定性比较，不计算准确率。",
+  "input_handling": "两者均在本机独立识别。Whisper 经 afconvert 解为 16 kHz 单声道 PCM，无术语提示、无滤波。Apple 全段直接读 m4a。只下载公开权重和软件包。"
+}

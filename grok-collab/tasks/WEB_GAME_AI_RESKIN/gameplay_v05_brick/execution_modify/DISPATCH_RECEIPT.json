@@ -1,0 +1,242 @@
+{
+  "stage": "MODIFY_V05_BRICK",
+  "status": "HEADER_OK_ENQUEUED",
+  "note": "本阶段只入队并实核HEADER后交回；未等完整改动或对照图，未出包，未录屏，未启T-2，未自建例程，未改已批数值，未写入Mac核验包，未改写或删除指挥台 RUNNING_BOARD_NEXT.lock 及其 fixtures 锁，未覆盖 v0.4 或 v0.5 墙高工作区。这是入队收据，不是改动完成，不能宣称能玩或可交实拖。父端须按HEADER_OK建立唯一90分钟截止。首次启动 14:38:56 因 runner 把冻结输入 inputs/EXIT_MODIFY_V05.json 误写成 inputs/EXIT_MODIFY_V05_BRICK.json 立即失败，已归档到 from_failed_start_143856，修正 runner 后于 14:39:53 重新启动并 HEADER_OK。",
+  "board_next_check": {
+    "company_pc_board_next_dir": "C:\\Users\\Administrator\\codex-runs\\board_next",
+    "root_RUNNING_BOARD_NEXT.lock_exists": false,
+    "fixture_locks_present": true,
+    "fixture_WEB_GAME_AI_RESKIN_RUNNING.lock_mtime": "2026-11-26 19:33:41",
+    "fixture_WEB_GAME_AI_RESKIN_RUNNING.lock_len": 240,
+    "fixture_locks_untouched": true,
+    "session": "01a21797-0ec4-73a0-86a4-cde27355f0a7",
+    "live_same_session_codex": false,
+    "decision": "BOARD_NEXT session 01a21797 was not live on company PC; used company PC; did not rewrite, delete, or write any RUNNING_BOARD_NEXT.lock or fixtures locks; did not occupy desktop Chrome."
+  },
+  "machine": "BJQJPC-0853",
+  "machineId": "d812de87-cbd5-4df2-999c-d02ba6616ca1",
+  "workdir": "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v05_brick",
+  "did_not_overwrite": [
+    "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v05_wall",
+    "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v04_scale",
+    "C:\\Users\\Administrator\\codex-runs\\board_next",
+    "/Users/zhaohaoyang/Documents/Codex/2026-11-26/web_game_ai_reskin_006_demo_v03/app/"
+  ],
+  "copy_from_v05_wall": {
+    "src": "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v05_wall",
+    "dst": "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v05_brick",
+    "src_unmodified": true,
+    "src_still_no_RUNNING.lock": true,
+    "baseline_shas_ok": true,
+    "app/config.json": "3a63348f0f91f6711afbb84f6272ee466ba98b9d49af8d5d81b7cc7e43c72342",
+    "wall_height": 2.4,
+    "app/src/layout.js": "7cda0b2651f8b06755e19b5095d1a79156cd5abb75d6110b3ac5f819a83d802d",
+    "app/src/art.js": "b3078815c2dc2fa54f9a2b3ea9ae6ba859393845ca602d841c19f6fadf8741fe",
+    "app/src/art.js_matches_box_review_copy": true,
+    "app/src/sim.js": "68ba969e08278bde2120b40ee4a0c7f4a2015015be541a5f26373d0f2b8400e4",
+    "setup_report": "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v05_brick\\SETUP_WORKDIR_V05_BRICK.json",
+    "parked_v05_live_exits_headers_locks": true
+  },
+  "session_id": "01a21bbb-5f7a-7351-abe4-6502ab9e5dd8",
+  "new_session_not_resume": true,
+  "not_resume_of": [
+    "01a21aff",
+    "01a21738",
+    "01a21712",
+    "01a21735",
+    "01a21746",
+    "01a21797",
+    "01a2132e",
+    "01a21690",
+    "01a21183"
+  ],
+  "official_exe": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1120.6357.0_x64__2p2nqsd0c76g0\\app\\resources\\codex.exe",
+  "official_exe_note": "参考路径仍存在且可执行，含 sandbox-service。采用 26.1120.6357.0 / codex-cli 0.171.0-alpha.13.2。未使用缺 sandbox-service 的便携包，未用 AppData Local bin，未改全局 config.toml。未把桌面 Codex app-server PID 9136、exec-server PID 13572 当成本会话，也未结束它们。",
+  "official_version": "codex-cli 0.171.0-alpha.13.2",
+  "cli_version_header": "0.171.0-alpha.13.2",
+  "launch_flags": {
+    "ignore_user_config": true,
+    "skip_git_repo_check": true,
+    "sandbox_cli": "workspace-write",
+    "windows_sandbox": "elevated",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra",
+    "service_tier": "default",
+    "priority_forbidden": true,
+    "priority_flag_present": false,
+    "network_access_override": false,
+    "danger_full_access": false,
+    "bypass_approvals": false,
+    "project_doc_max_bytes": 0
+  },
+  "launch_command": [
+    "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1120.6357.0_x64__2p2nqsd0c76g0\\app\\resources\\codex.exe",
+    "exec",
+    "--ignore-user-config",
+    "--skip-git-repo-check",
+    "-s",
+    "workspace-write",
+    "-m",
+    "gpt-6.2-astra",
+    "-c",
+    "model_reasoning_effort=\"ultra\"",
+    "-c",
+    "service_tier=\"default\"",
+    "-c",
+    "windows.sandbox=\"elevated\"",
+    "-c",
+    "project_doc_max_bytes=0",
+    "-C",
+    "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v05_brick",
+    "--json",
+    "--color",
+    "never",
+    "-o",
+    "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v05_brick\\runner\\last_message_modify_v05_brick.md",
+    "-"
+  ],
+  "runner_pid": 59656,
+  "codex_pid": 13164,
+  "runner_alive_at_receipt": true,
+  "codex_alive_at_receipt": true,
+  "desktop_codex_app_server_pid_9136_left_alone": true,
+  "desktop_codex_exec_server_pid_13572_left_alone": true,
+  "header_ok_time": "2026-11-27T14:39:58+08:00",
+  "deadline_time": "2026-11-27T16:09:58+08:00",
+  "timezone": "Asia/Shanghai",
+  "deadline_rule": "unique 90 minutes from HEADER_OK; do not invent; parent creates the only fallback routine; this agent did not create a routine",
+  "verified": {
+    "header_ok_passed": true,
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra",
+    "service_tier": "default",
+    "service_tier_rollout": "default",
+    "sandbox_type": "workspace-write",
+    "network_access": false,
+    "permission_profile_type": "managed",
+    "workdir_write": true,
+    "approval_policy": "never",
+    "priority_off": true,
+    "header_sha256": "07d287a9c9a252a859c4bed3cc8ba49495f9d0c9a732293d1a3902b83a4ce4b9",
+    "err_log_bytes_at_short_check": 0,
+    "header_block_file_present": false,
+    "real_policy_rejection_at_short_check": false
+  },
+  "shas_before_modify": {
+    "BRIEF_pre_deadline": "12b7d5bec16156544950b800ab0c5f75a547d86fe3a056a68c4042bf1fe0203d",
+    "BRIEF_after_deadline_append": "7183d2b19c8b11665fef3c5082cd51156e5f6cc2be55681943c5f3be21f1f4d1",
+    "APPROVAL.json": "993f9335ec6dc55d1ac2c4511eeba7db1dc430f77c648e8166420360dbcbb92a",
+    "PROMPT.md": "ec1db4d67327b16b56aaf001bb99ceda6063ff0bec966543ef1ee927184aff9c",
+    "inputs/CONFIG_V05.json": "3a63348f0f91f6711afbb84f6272ee466ba98b9d49af8d5d81b7cc7e43c72342",
+    "inputs/EXIT_MODIFY_V05.json": "ae3ffcf6c685365701e21344f763ceba9af6e3f2a063913f593e1cccc372149b",
+    "inputs/CONFIG_APPROVED_SNAPSHOT.json": "90f61c67fe504c87a9a97a12175599a48a90c1f75df4ec43c38de57ec270862e",
+    "inputs/MEASUREMENTS_V05.json": "f142d521cfa8069380433cad40b9e269259ac2eeaa81c07a496f496c2bd7ff9e",
+    "inputs/room_wall_comparison_v05.png": "aed9aa9a0dd34042f625fddaa2ed1c84a68efa1f26cada4edc1388f41ac36422",
+    "app/config.json_before_modify": "3a63348f0f91f6711afbb84f6272ee466ba98b9d49af8d5d81b7cc7e43c72342",
+    "app/src/layout.js_before_modify": "7cda0b2651f8b06755e19b5095d1a79156cd5abb75d6110b3ac5f819a83d802d",
+    "app/src/art.js_before_modify": "b3078815c2dc2fa54f9a2b3ea9ae6ba859393845ca602d841c19f6fadf8741fe",
+    "app/src/sim.js_before_modify": "68ba969e08278bde2120b40ee4a0c7f4a2015015be541a5f26373d0f2b8400e4"
+  },
+  "brief_append_only": {
+    "pre_sha256": "12b7d5bec16156544950b800ab0c5f75a547d86fe3a056a68c4042bf1fe0203d",
+    "backup_sha256": "12b7d5bec16156544950b800ab0c5f75a547d86fe3a056a68c4042bf1fe0203d",
+    "post_sha256": "7183d2b19c8b11665fef3c5082cd51156e5f6cc2be55681943c5f3be21f1f4d1",
+    "appended_line": "运行截止：2026-11-27T16:09:58+08:00（北京时间，HEADER_OK+90分钟）。",
+    "other_body_unchanged": true,
+    "newline_note": "runner 以二进制追加纯 LF 行，未走 Windows 文本模式，故盒上 LF 正文与追加后 SHA 干净可复算。"
+  },
+  "new_runner": {
+    "run_modify_v05_brick_py": "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v05_brick\\runner\\run_modify_v05_brick.py",
+    "run_modify_v05_brick_sha256_started": "08c397713b653a07e78ff1e3900e0fc9a12798c8a4dc6b8759135ade8db916e9",
+    "start_modify_v05_brick_ps1": "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v05_brick\\runner\\start_modify_v05_brick.ps1",
+    "start_modify_v05_brick_sha256": "8f559e9a9145d33768b8d07dd4068372a53dbf137fd9009f3c87b195ef4416ba",
+    "poll_header_v05_brick_sha256": "0353152bf2729b75e052853751f75869aad58e4509b9c66f2c802b62db9affeb",
+    "setup_workdir_v05_brick_sha256": "10b91d5521e1572c98cf681ba62f0072eac490b3daa2bb7998b29894e2f9f9a0",
+    "first_start_14_38_56_failed_frozen_input_name": true,
+    "failed_start_archived_to": "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v05_brick\\from_failed_start_143856",
+    "optional_capture_cleanup_no_longer_auto_FAIL": true
+  },
+  "lock": {
+    "box_RUNNING_V05_BRICK.lock": "/workspace/tasks/WEB_GAME_AI_RESKIN/RUNNING_V05_BRICK.lock",
+    "box_execution_modify_RUNNING_V05_BRICK.lock": "/workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v05_brick/execution_modify/RUNNING_V05_BRICK.lock",
+    "box_lock_sha256": "33442e229994abf08cf875a8c79c05020d6117e860e12a57a8819cb5f308bfcc",
+    "pc_RUNNING.lock": "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v05_brick\\RUNNING.lock",
+    "pc_RUNNING_V05_BRICK.lock": "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v05_brick\\RUNNING_V05_BRICK.lock",
+    "pc_lock_sha256": "eb2a5c5d53410f71ee2cb57206eff8c80b99ec1de1465c4bf85623cce387f76f",
+    "present": true,
+    "state": "running",
+    "stage": "MODIFY_V05_BRICK",
+    "hop": 1,
+    "pid": 59656,
+    "codex_pid": 13164,
+    "session": "01a21bbb-5f7a-7351-abe4-6502ab9e5dd8",
+    "did_not_reuse_RUNNING_V05.lock_name": true,
+    "board_next_locks_untouched": true
+  },
+  "rollout_path": "C:\\Users\\Administrator\\.codex\\sessions\\2026\\11\\27\\rollout-2026-11-27T14-39-55-01a21bbb-5f7a-7351-abe4-6502ab9e5dd8.jsonl",
+  "session_started_at_shanghai": "2026-11-27T14:39:55.497000+08:00",
+  "authorization": {
+    "jarvis_session": "5e70bd5f-a81f-454e-ae5d-468c4aafcecc",
+    "hao_yang_original_position": 7055,
+    "hao_yang_original": "就按照这版走吧，然后砖块的体积可以小一点，这样墙被打碎之后可以把砖收集起来作为建造材料就没那么突兀",
+    "scope_note": "石高约 0.35–0.45 m、对照三项、经济数值先不动等实施边界来自 TASK 2026-11-27 14:16 节与 Jarvis 交办，不是浩洋口头给出的精确数。"
+  },
+  "box_receipts": {
+    "HEADER_MODIFY_V05_BRICK.json": {
+      "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v05_brick/execution_modify/HEADER_MODIFY_V05_BRICK.json",
+      "sha256": "07d287a9c9a252a859c4bed3cc8ba49495f9d0c9a732293d1a3902b83a4ce4b9"
+    },
+    "BRIEF.md": {
+      "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v05_brick/execution_modify/BRIEF.md",
+      "sha256": "7183d2b19c8b11665fef3c5082cd51156e5f6cc2be55681943c5f3be21f1f4d1"
+    },
+    "BRIEF.md.pre_deadline_backup": {
+      "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v05_brick/execution_modify/BRIEF.md.pre_deadline_backup",
+      "sha256": "12b7d5bec16156544950b800ab0c5f75a547d86fe3a056a68c4042bf1fe0203d"
+    },
+    "BRIEF_DEADLINE_APPEND.json": {
+      "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v05_brick/execution_modify/BRIEF_DEADLINE_APPEND.json",
+      "sha256": "2119bc910dd2a6fe9f1b6eea1acb6648ffafd3d76b8bab89de114104f5986ee9"
+    },
+    "LAUNCH_MODIFY_V05_BRICK.json": {
+      "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v05_brick/execution_modify/LAUNCH_MODIFY_V05_BRICK.json",
+      "sha256": "cde5bfc7c76e8fe4fee53951ffa141a3c35261b5f7e4464464d4353b1b420ced"
+    },
+    "RUNNING_V05_BRICK.lock": {
+      "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v05_brick/execution_modify/RUNNING_V05_BRICK.lock",
+      "sha256": "33442e229994abf08cf875a8c79c05020d6117e860e12a57a8819cb5f308bfcc"
+    },
+    "RUNNING.lock.pc.json": {
+      "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v05_brick/execution_modify/RUNNING.lock.pc.json",
+      "sha256": "eb2a5c5d53410f71ee2cb57206eff8c80b99ec1de1465c4bf85623cce387f76f"
+    },
+    "RUNNING_V05_BRICK.lock.pc.json": {
+      "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v05_brick/execution_modify/RUNNING_V05_BRICK.lock.pc.json",
+      "sha256": "eb2a5c5d53410f71ee2cb57206eff8c80b99ec1de1465c4bf85623cce387f76f"
+    },
+    "SETUP_WORKDIR_V05_BRICK.json": {
+      "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v05_brick/execution_modify/SETUP_WORKDIR_V05_BRICK.json",
+      "sha256": "2455ca76c66ba01b2ac3da4cf77bd7292f3411b5b37785aee52efe14400cca9e"
+    },
+    "START_MODIFY_V05_BRICK_PROCESS.json": {
+      "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v05_brick/execution_modify/START_MODIFY_V05_BRICK_PROCESS.json",
+      "sha256": "89e6469c934ad935f3d595ee90708eabf74ad9d436a2249c8e5520bc922aaecb"
+    },
+    "runner_modify_v05_brick.log": {
+      "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v05_brick/execution_modify/runner_modify_v05_brick.log",
+      "sha256": "4f13010c9d718b708244e439f1cdf255c43c75ef6e5e22ff55b11f069a7c9ccc"
+    },
+    "HEADER_ROLLOUT_SOURCE.json": {
+      "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v05_brick/execution_modify/HEADER_ROLLOUT_SOURCE.json",
+      "sha256": "8b4efe0ddcde0c1100792a4952d829777cdcbda4331af182d6b4275b786f729f"
+    },
+    "STATUS_MODIFY_V05_BRICK.md": {
+      "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v05_brick/execution_modify/STATUS_MODIFY_V05_BRICK.md",
+      "sha256": "bed655d0623aa316e9ae637e95eeda5c760b5f20601ec2821c219abf451f9adf"
+    },
+    "box_RUNNING_V05_BRICK.lock": {
+      "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/RUNNING_V05_BRICK.lock",
+      "sha256": "33442e229994abf08cf875a8c79c05020d6117e860e12a57a8819cb5f308bfcc"
+    }
+  }
+}

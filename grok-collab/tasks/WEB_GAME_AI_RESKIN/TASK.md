@@ -1,0 +1,233 @@
+# 006可操作网页Demo
+2026-11-25 12:23（北京时间）起｜总控落笔。当前版本：v0.2 K2角色试装已于 2026-11-25 16:40 北京时间截止核收。可玩包已交浩洋实拖。Codex EXIT 为 PASS，正式 runner 旗为 FAIL abnormal_exit，不改口整阶段机器门通过。链条长度未改。不自动做 AI 换皮，不扩更多资产。
+## 用户目标
+真正可操作的游戏demo；手动操作时录屏，或按脚本节奏自动操作录屏。不是固定时长动画。附件HTML为形式参考，不抄其环营或守城玩法。
+## 当前方案
+独立轻3D，Three.js＋Rapier优先，若物理适配有问题由Codex论证等价轻量实现，不迁移Phaser主线。以英雄手带链球、撞开墙和家具、救幸存者为最小可玩闭环。分色低模先验证可玩性和因果，AI换皮后置。
+手动、脚本、操作重播通过同一输入接口；脚本不得直接碎墙或指定救援结果。重置同种子；重播主要事件可复现，不承诺跨机器逐帧相同。固定斜俯视、9:16、可切清洁画面和必要HUD；支持手动和自动录制WebM及操作日志。短片长度仅剪辑选择，不限制Demo。
+## 冻结/边界
+新独立目录和版本，不改006/007旧工程、CONFIG、灰模和ASK结论，不重开Blender r19，不抢公司PC旧环境。旧稿12秒不是要求；Gemini的固定砖数/固定链节数/30秒等不是浩洋硬门。初版无需完整编辑器、多关卡或双头升级；做好当前单球核心并留可扩展结构。不购买、不发布、不做AI换皮生成。
+## 当前进度
+2026-11-25 14:15（Asia/Shanghai）截止核收已完成（一次性例程，不续期）。Codex EXIT_DEMO.json 为 PASS，构建 `006-v0.1-16db29ae4914`，会话 `01a210f7-a921-7253-ba6d-bf0ba56ae125`，HEADER 实核 gpt-6.2-astra / ultra / default，完成于 12:50:25，早于截止 13:59:58。无 ASK。
+Runner 校验日志 `runner/logs/exit_validate.log` 为 `OK result=PASS`（12:51:14）；正式旗 `runner/EXIT_runner_DEMO.flag` 未留下，STATUS_runner 未写结束行，记为回执文件缺口，不据此改写 EXIT，未重启或降档。
+父端抽查 `out/index.html` SHA `e1e55d38baabb61ac5d05a2a9e517c5cc7af260885b6a7912a1435cd87950822` 与 EXIT 一致，并复核 ZIP、STATUS、两份 WebM；STATUS 为中文 UTF-8。证据不是仅有源码：Chromium Headless Shell 141 中手动键盘通道与 AutoBot 均跑通破墙/碎柜/救援，样例 WebM 可解码（131 / 186 帧，540×960 VP8），父端抽帧可见完整过程。桌面 Chrome 158 启动 SIGABRT，硬件 GPU 与手机真机未验证；残砖可能挡路，需横移后再前进。
+可玩包在 Mac 原位与 box 回收目录。下一步交浩洋用桌面 Chrome 实拖；不自动换皮，不改旧 006/007。
+## 入口
+BRIEF.md；CODEX_HANDOFF_PREP.md；gemini_playable_revision.md；附件只读指针见BRIEF。
+核收回执：/workspace/tasks/WEB_GAME_AI_RESKIN/receipt_20261125/RECEIPT.md
+Mac 工作目录：/Users/zhaohaoyang/Documents/Codex/2026-11-25/web_game_ai_reskin_006_demo
+试玩：该目录 out/index.html 或 out/WEB_GAME_AI_RESKIN_006_v0.1.zip
+
+## 2026-11-25 14:56（北京时间）v0.2 K2资产试接入
+浩洋t1346u已决定先用K2资产试试，落实t1344u页面换皮需求。盘点见K2_ASSET_INTAKE.md：有官方已导出FBX+PNG角色，无现成glTF；无独立网页墙地面/柜体/链球资产。本轮先英雄与幸存者真实模型＋材质协调，页面原版/K2角色试装切换；环境仍程序几何，明确标注不冒充全套K2。资产本地复制转换，不上传外部AI；不用授权不明第三方包，不改UE源或大场景。物理数值保持v0.1，不捎带加链；链短反馈保留另议。先不因等环境全资产卡住已授权角色试装。具体执行BRIEF_K2_SKIN_v02.md；Codex完成后交实际对照。
+
+## 2026-11-25 16:40 Asia/Shanghai · v0.2 K2_SKIN 截止核收
+
+一次性例程「006 K2皮肤试装截止核收」已核收并自删，不续期。结果只发本 Grok 私聊，不发群、不发飞书。未改正式旗，未重启任务。
+
+- 结论须分写，不能把整阶段说成机器门已通过：Codex `EXIT_K2_SKIN.json` 为 PASS（15:17:59 北京时间，build `006-v0.2-e3ee8ce1f8ec`），28 项证据路径+SHA 在 Mac 与收据上复算全部一致；runner 校验日志 `OK result=PASS`。正式旗 `runner/EXIT_runner_K2_SKIN.flag` 为 `FAIL K2_SKIN abnormal_exit`（15:18:42）。原因不是缺证据或 SHA 不符，而是校验通过后 `run_k2_skin.sh` 第 452 行写状态时，全角括号「）」的首字节 0xEF 被 bash（set -u）拼进变量名，报 `FINAL_RES\xef: unbound variable`，EXIT trap 在尚未写正式通过旗时落入 fallback FAIL。此前日志已有 `VALIDATE OK FINAL_RES=PASS`，Codex 子进程退出码 0（989 秒）。
+- 开工 HEADER_OK 15:02:16，截止 16:32:16，模型 gpt-6.2-astra / ultra / default，会话 `01a21183-1952-73e0-a5c8-a4a4b260f731`，无降档。
+- 可玩包 Mac：`/Users/zhaohaoyang/Documents/Codex/2026-11-25/web_game_ai_reskin_006_demo_v02_k2skin/out/WEB_GAME_AI_RESKIN_006_v0.2.zip`
+- Box 收据：`/workspace/tasks/WEB_GAME_AI_RESKIN/receipts/006_v0.2_K2_SKIN_20261125/`（已解出 `playable/`）
+- 启动：解压后 `node serve.mjs`，桌面 Chrome 打开 http://127.0.0.1:4176/ ，点「K2角色试装」。不要直接用 file:// 打开。
+- 便携包 1,509,467 字节，SHA-256 `a1c7053e6bdecf357d3993d32a624b68f86f657bb83eec4b2a1d89bf7ff01db5`；网页入口 SHA-256 `4da194518fca58a878e827fc610eef5913be6723da11938fe5d2bbd5b995c6b9`；收据 tar SHA-256 `3084fb8bf117fdd1f85c9e66b0771f32f83a096b3530b4de1666cd105447ceaf`。
+- 对照图 `evidence/skin-comparison.png` SHA `fc546dac6f9124369211da75fcf047919834906c7e4f42ab4de2e42b64a9375c`；救援录像 `evidence/browser/k2-rescue.mp4`（9.45 秒，SHA `4b0dd518419e4825c094a912c46dc8d789cf4df0b15010b147cdb3de90ceae17`）；清洁 WebM SHA `747d12b8eb6aba9487133e9314e51a6e04752ca84b06d526eeaaa708311fbcca`；四阶段抽帧 `evidence/browser/video-stages.jpg`。
+- 真实 K2 模型贴图，不是按颜色画的几何人：英雄 SKL-0052 + 漫反射 + 跑/待机（蒙皮 GLB），幸存者 CHR-0074 静态网格+贴图。同一局可热切换原版/K2，加载失败会提示并退回原版。
+- 手动 12 个、自动 11 个主事件与 v0.1 同输入对比，发生步偏差为 0。清洁录像解码 247 帧，终局更接近 K2（英雄 100.00%，幸存者 98.90%）。浏览器验收报告 result=PASS，无页面异常、无外部网络请求；测试环境 macOS 桌面 Chromium Headless 151、软件 WebGL2。
+- 物理未改：`sim.js` / `bot.js` / `input.js` 现时 SHA 与 v0.1 开工指纹一致；链条仍是 4 节、每节 0.27 米。链短反馈未改，不是这次修的。v0.1 原包 `index.html` 仍是 `e1e55d38baabb61ac5d05a2a9e517c5cc7af260885b6a7912a1435cd87950822`，未写回。墙、柜、链球、街景仍是程序几何，页面标明「K2角色试装，环境暂用程序几何」，是局部试装，不是全套 K2。
+- 限制：幸存者是静态 A 姿，获救后只跟随位置和朝向；俯视靠近时英雄会挡住幸存者。右手已追链锚，左手和手指仍是源动作持握姿；没有逐指扣环，也没有按砖缝/倒角做脚底贴合。尚未做移动真机和跨浏览器实拖。
+- 下一步：等浩洋实拖看 K2 实装对照。不自动做 AI 换皮，不扩更多资产。公司 PC 用研发 skill 做对照版仍待机器连接恢复，不迁回 Mac 抢本包。
+
+
+## 2026-11-25 17:33–17:34 北京时间 · v0.3玩法需求与方案路线
+浩洋t1368u实拖认可整体物理：绳长翻倍；球从小到大成长，杀骷髅掉金币、拾后回基地投币地贴升级；多房间各有怪和难民，连续破房救人；所有墙可爆，砖块略爆散、靠近拾取堆背、背回基地升级建筑。t1369u明确方案可走Gemini或Gemini/Grok独立再整合。本轮采用两路独立后整合、Codex实现验证，公司PC优先。正式BRIEF_GAMEPLAY_v03.md；先方案与集中CONFIG建议，不把未给定的成本倍率说成批准，不自动重开旧Blender。原skill同题对照试验与新玩法版本分开，不混成不公平对比。
+
+## 2026-11-25 17:42–17:43 北京时间 · Antigravity试用
+浩洋t1375u要求网上真实案例参考，t1376u同意试用；采用独立去敏基地投币升级铁球小样，与Codex同题对比。正式BRIEF_ANTIGRAVITY_TRIAL.md，不影响研发skill基线对照及v0.3方案，不上传公司资产、不改变正式CONFIG。
+
+## 2026-11-25 17:59 北京时间 · Antigravity对照范围修订
+浩洋t1379u要求：若Antigravity可用，按研发skill对照版同一006基线做独立demo，与现版比较效果；替代此前升级UI小样，不混v0.3新玩法。已修BRIEF_ANTIGRAVITY_TRIAL.md并交可玩素材接续。真实试用未启动，仍先核官方入口可用性。
+
+## 2026-11-25 18:10 北京时间 · Antigravity官方App本次资格拒绝
+浩洋t1381u亲自回传错误：`failed to start stream generation: User location is not supported for the API use.` Trajectory ID `v1/default/jetski_remote_agents_3p_devbox/701ca508-0d6e-49d6-8f18-5288530339f5`。本次在模型开始生成前被地区资格检查拒绝；不是额度用尽或代码失败，没有demo产物/HEADER/截止。依原BRIEF停止条件挂起本路，不重复提交、不改网络/账号/CLI绕过。不将此拒绝作为工具效果胜负。Codex+研发skill对照与v0.3各按原授权独立接续；PC原生传包缺口仍须如实记录。已通知可玩素材，用户已获解释。
+
+## 2026-11-26 14:15 Asia/Shanghai · 课题 owner
+浩洋定：本课题 owner 为可玩素材；创意策划、产品策划配合做试玩 demo，并把试玩/录屏接入现有组内创意库（见 `/workspace/tasks/K2_REF_LIBRARY/TASK.md`），不另起一摊。Owner 主动推进已授权事项（含 v0.3 玩法方案与实现），阻塞时推 Jarvis 审核或要优先级。Jarvis 不再做本课题日常跟进人。改 CONFIG 或数值仍须浩洋批。
+
+## 2026-11-26 14:25 Asia/Shanghai · v0.3 VERIFY 正式结论 FAIL
+依据父端回执 `/workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v03/execution_verify/PARENT_VERIFY_REVIEW.md`（SHA256 `cc9b170956be3c52210c154ea62e2daffe2027347505f459d865c2e6a3cb5fac`）。不作改判。
+
+- 正式 EXIT_VERIFY=FAIL，原因 LOCAL_BROWSER_GAMEPLAY_BLOCKED，不是超时未见 EXIT。不得称已经能玩，更不得称已出包或已录屏。
+- 机器 BJQJPC-0853，工作区 `C:\Users\Administrator\codex-runs\006_gameplay_v03_T3_r2`，会话 `01a2132e-7901-7de0-81b1-5f3796ac5fef`。
+- HEADER_OK 2026-11-25 22:49:06，正式 EXIT_VERIFY 于 22:55:40 写出（早于截止 2026-11-26 00:19:06）。
+- EXIT_VERIFY.json SHA256 `545ec17ddf8cb2916dd4262e9d7bc6d3d9a8cfcbef2e7de140788bbe73b31ff2`（回执写明与 runner 旗、校验一致）。档位仍为 gpt-6.2-astra / ultra / default，sandbox=workspace-write，未降档、未扩权限。
+- 服务能起来，逻辑/重播复测通过（三房、双资源、三档铁球、可升级仓棚、同输入 1/60 重播），但这不等于能玩。Chrome 与 Edge 均在出画面前 Target crashed，GPU 子进程退出码 -1073741790，没有游戏画面和实拖证据。
+- 抽查 `evidence_verify/BROWSER_chrome.json` 现场 SHA `9e6996a9d3b045b23e018390133dc35c276e4043dd229f453c75e089cd6418cf`，回执写明与 EXIT 一致；抽查无误，不改变正式 FAIL。
+- runner 对 EXIT/证据的校验 PASS 只说明文件齐全，不能当 VERIFY 交付。
+- 旧正式 EXIT_MODIFY.json 未被改写，SHA 仍 `75cb1a93e5a84a3389f5ce08ca128bdf68ce8b6943bf315ffcbf941b136b6ba1`。不把覆盖前自称 PASS 当交付，也不改写正式 MODIFY FAIL。
+- 未重开制作、未出包、未录屏、未启 T-2、未换机。唯一截止例程已自删，不续期。
+- 下一步（已更新）：浩洋已选在公司 PC 排查 GPU 后同一工作区只重做 VERIFY。创意库第一批只考虑已交实拖的 006 v0.2；v0.3 未确认能玩，先不入库。
+
+## 2026-11-26 14:26 Asia/Shanghai · 浩洋选定排查路径
+浩洋在选择卡上选定：先在公司 PC 排查桌面 Chrome/Edge 的 GPU 崩溃，修好后在同一工作区只重做 VERIFY，不重开制作、不改批准数值、不换机。
+- 工作区仍是 `C:\Users\Administrator\codex-runs\006_gameplay_v03_T3_r2`。
+- 可用软件渲染做诊断，但不能用 Headless/软件渲染代替「能玩」和浩洋实拖；修好后的 VERIFY 必须是桌面 Chrome 或 Edge 能出画面并留下实玩证据。
+- 未出画面前不得称能玩，不得出包、不得录屏，不得启 T-2，不得开研发 skill 对照版。
+- 已交可玩素材作为课题 owner 推进；完成后交回结论，再视结果交浩洋实拖。
+
+## 2026-11-26 14:27 Asia/Shanghai · 产品策划交 v0.3 循环与验收口径
+产品策划已看过任务卡，一对一把产品口径交给可玩素材；声明没有新的 CONFIG 或数值要审，认 2026-11-25 已批的推荐方案和起步数值。报告：`/workspace/tasks/WEB_GAME_AI_RESKIN/product/v03_loop_acceptance_20261126.html`（SHA256 `950cfeadd414648690f56552aa25788781567524389aaaa3d06bea94a0c73ef9`，父端已核哈希）。其文写明：三房双资源回城循环；验收门为首 3 秒可读、双闭环可见反馈、救人必须回城、地贴不误扣、学习门槛目标为低；与 K2 的结合（出征/回城/弱城建/英雄成长）标为【假设】，放置不进本版。创意库筛选等可玩条目接入后再打。浏览器实玩路径仍以浩洋 14:26 选择为准，不另开选项。
+
+## 2026-11-26 14:34–14:37 Asia/Shanghai · v0.3 DIAGNOSE 已入队（收据，不是诊断结论）
+可玩素材交回入队收据。父端已核 box 文件哈希，与所报一致：
+- `/workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v03/execution_diagnose/DISPATCH_RECEIPT.json` SHA256 `58b0510819a5efdee2c1942b99e7732d6f1b154634c802ddeaaeac392e37caef`
+- `HEADER_DIAGNOSE.json` SHA256 `b4a0f1ac4a62a17f9683f44c15204d569321a45f400f0e3babf2c443eda19f61`
+这是入队收据，不是诊断结论，更不是能玩结论。未出包、未录屏、未重开制作、未换机、未启 T-2。
+
+- 机器：公司 PC BJQJPC-0853，工作区仍是 `C:\Users\Administrator\codex-runs\006_gameplay_v03_T3_r2`
+- 新会话 `01a21690-6238-7802-8833-26732f344957`（非 resume，不是旧 VERIFY 会话 `01a2132e-7901-7de0-81b1-5f3796ac5fef`）
+- HEADER_OK 2026-11-26 14:34:54（北京时间），唯一截止 16:04:54（北京时间），90 分钟
+- 档位仍为 gpt-6.2-astra / ultra / default，sandbox=workspace-write，network_access=false，无降档、无扩权、无 priority
+- 官方 exe 按目标机实际路径采用 WindowsApps 26.1120.6357.0（codex-cli 0.171.0-alpha.13.2）；未用 AppData 便携 exe
+- 盒上未见原正式 EXIT_MODIFY / EXIT_VERIFY 文件；本阶段收据声明二者未被改写（SHA 仍分别为 `75cb1a93e5a84a3389f5ce08ca128bdf68ce8b6943bf315ffcbf941b136b6ba1`、`545ec17ddf8cb2916dd4262e9d7bc6d3d9a8cfcbef2e7de140788bbe73b31ff2`），父端此轮未再对原件复哈希
+- 软件渲染只作诊断；只有桌面 Chrome 或 Edge 能出画面，才会另开 VERIFY
+- 唯一截止例程已由可玩素材建立：`006v03-diagnose`（2026-11-26 16:04 Asia/Shanghai，一次），到点只读核 EXIT_DIAGNOSE 后交回 Jarvis。Jarvis 不重复建例程，避免双份截止；若到点未交回再补核。不向用户重复推送、不续期轮询
+
+创意库 v8.3.5：浩洋已选另建新报告作为当前入口，旧入口和损坏 /v2.html 保留不用；必须等本次 GPU 排查和随后 VERIFY 完成后再占用公司 PC 发布，现在不启动。
+
+## 2026-11-26 14:37 Asia/Shanghai · v0.3 包装与录屏脚本已交（草稿，不是评审）
+创意策划起草，可玩素材已收下待用。父端已核 SHA256 `f15a4c5d86690fed4411e21dba1b6f7581d0b9336bf8ffbdbb70f04f00d99d49`，与所报一致。
+- 路径：`/workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v03/PACKAGING_AND_RECORD_SCRIPT_v03.md`
+- 首 3 秒主推墙外甩长链球砸墙（备选不混写）；录屏顺序砸墙→进房救人收资源→回基地交人升球升仓棚→再进房 B；9:16 完整未剪一局，不用 v0.2 过程样例冒充。
+- 现在不录、不称能玩、不称已出包。等桌面 Chrome 或 Edge 能出画面并完成 VERIFY 后再按此稿录完整一局，录完再叫创意策划评审并写看过范围。
+
+## 2026-11-26 16:25 Asia/Shanghai · 浩洋停止 GPU 排查，改在 Mac 试开 v0.3
+浩洋原话：「别诊断了，继续推进吧」（t1483u）。此前选定的「先在公司 PC 排查 Chrome/Edge GPU 崩溃，修好后同一工作区只重做 VERIFY、不换机」废止继续排查；改为把已做好的 v0.3 拿到 Mac 上用桌面 Chrome 确认能否出画面（v0.2 已能在 Mac 打开）。
+- 已交课题 owner 可玩素材：立即停掉公司 PC 工作区 `C:\Users\Administrator\codex-runs\006_gameplay_v03_T3_r2` 上的 DIAGNOSE（会话 `01a21690-6238-7802-8833-26732f344957`），作废排查截止例程，不再补核诊断、不续期。
+- 不要再改 GPU/驱动/浏览器设置做根因分析；不要把软件渲染当作能玩或实拖；不要改已批数值、不要重开制作、不要启 T-2、不得在出画面前称能玩或出包/录屏。
+- 可玩素材停妥后须交回：诊断是否已停、Mac 路径与启动方式、桌面 Chrome 是否已出画面。出画面后再决定是否只做核验。
+- 创意库 v8.3.5 仍等公司 PC 确认空出后再安排发布，本轮不抢。
+
+## 2026-11-26 16:31 Asia/Shanghai · 可玩素材过程回报（排查已停，Mac 试开未完成）
+可玩素材交回过程结果，Jarvis 已转告浩洋。以下为 owner 回报，父端本轮未独立复核进程与哈希。
+- 诊断进程：回报已停。公司 PC 工作区无 RUNNING.lock；收据时 runner 57816、Codex 47448 及会话 `01a21690-6238-7802-8833-26732f344957` 相关进程均不在。未再改 GPU/驱动/浏览器，不补核诊断。原例程 `006v03-diagnose` 回报此前已自删。未改已批数值，未重开制作，未启 T-2，未录屏。
+- 打包同步（owner 声明这不是正式出包交付）：BUILD `006-v0.3-5e9a02611304cdf9`；zip SHA-256 `d848109d5b2b28067ea2520df80f72c63ac13071991c24f7e93381405f38b899`（1,519,959 字节）。计划 Mac 路径 `/Users/zhaohaoyang/Documents/Codex/2026-11-26/web_game_ai_reskin_006_demo_v03/app/`。启动：该目录 `node serve.mjs`，桌面 Chrome 打开 http://127.0.0.1:4176/（不要 file://；4176 占用则 `PORT=4177`）。页面直接进入试玩，默认已选 K2 角色。
+- 桌面 Chrome 是否出画面：回报尚未打开，正在往 Mac 放包并试开。唯一截止 2026-11-26 17:30（北京时间），例程「006v03 Mac试开唯一截止」；提前完成也会交回。出画面前不得称能玩、出包或录屏。
+
+## 2026-11-26 16:43 Asia/Shanghai · Mac 桌面 Chrome 已出画面，开正式核验
+可玩素材交回试开结果。Jarvis 已核 box 截图 SHA256 `02466876569a6bf0410b582bd6f35f80b8c8ed02ee516a47e3dcdf521464532a`，与所报一致，并已把启动方式和截图交给浩洋。这还不是能玩结论，也还没有出包或录屏。
+- Mac 路径：`/Users/zhaohaoyang/Documents/Codex/2026-11-26/web_game_ai_reskin_006_demo_v03/app/`；启动 `node serve.mjs`，桌面 Chrome 打开 http://127.0.0.1:4176/ ，不要 file://。BUILD `006-v0.3-5e9a02611304cdf9`。未改游戏文件，未覆盖 v0.2。
+- 截图可见加载层已消失，9:16 画布上有场地、链球角色、营地、地贴和房间人物，标记为本地试玩 v0.3。不是白屏或卡在加载。
+- Jarvis 拍板：下一步只在 Mac 对这份包做正式核验（桌面 Chrome 实玩证据）。不改已批数值，不重开制作，不换回公司 PC 做这轮核验，核验通过前不出包、不录屏、不启 T-2。已交可玩素材执行，完成后再决定是否交浩洋实拖。
+
+## 2026-11-26 16:51 Asia/Shanghai · 浩洋实看：角色和建筑比例不对；工作台与 006 分线
+浩洋在 Mac 上看 v0.3 后指出：「这角色和建筑的比例不对啊」（t1490u）。随后纠正工作台和 006 是两件事（t1493u），比例问题只留在本卡，不并入工作台开工。
+- 已交可玩素材：把比例作为 006 本条线的问题；对照 v0.2 与当前画面查清是角色缩放、建筑尺寸还是镜头；如需改已批数值先交方案，不要先改。核验技术证据可留，但比例修正前不得按能玩出包、录屏或交实拖。
+- 工作台改走独立卡 `/workspace/tasks/PLAYABLE_WORKBENCH/TASK.md`。
+
+## 2026-11-26 17:00 Asia/Shanghai · 比例反馈已交 owner
+- 浩洋原话（出画面后）：「这角色和建筑的比例不对啊」。
+- Mac 正式核验可继续作技术证据（会话 `01a21712-3dba-7711-8144-63918b931be0`，HEADER_OK 16:56:46，唯一截止 18:26:46 北京时间），但核验通过也不等于可交实拖。
+- 已通知可玩素材对照 v0.2 查清角色/建筑比例差并回报改法；改 CONFIG 或已批数值须浩洋批，不得自行改。仍不出包、不录屏、不启 T-2。
+
+## 2026-11-26 17:20 Asia/Shanghai · 比例已查清，等浩洋选改法
+- 报告：`gameplay_v03/proportion_compare/REPORT.md` sha256 `8e1661b7934c1ee307b9502d5071e4a371c1c43b2f7ba920450faa24e6b82877`；`MEASUREMENTS.json` sha256 `28dcc98fb125f1b4fab8737e58dfeaa5beeeffb3010162f1a9537e5a6587048d`。只读，未改包。
+- 结论：同一套 K2 角色（Idle 约 1.97m）未被放大；v0.3 墙 1.65m、仓棚顶 2.21m，且拿掉了 v0.2 的 2.99m 牌楼和约 2.8m 街屋。只把墙改回 1.80m 不够。
+- 建议：不缩小角色；加回 2.8–3.0m 视觉参照；墙至少 1.80、仓棚顶 2.8–3.2 须浩洋批；相机先不动。核验仍在跑，通过也不等于可交实拖。已出选择卡。
+
+## 2026-11-26 17:24 Asia/Shanghai · 浩洋批比例改法，已交可玩素材
+- 浩洋选：「加回高参照，墙和仓棚也加高」。
+- 已定：`wall_height` 1.65→1.80；仓棚 0 级屋顶 2.21→约 3.0m（`warehouse()` / `raiseShed` 一起改）；加回约 2.8–3.0m 视觉牌楼/标识，墙体加压顶与偏大砌石，营地可加 2.5–2.8m 不碰撞街屋。`camera_width`、链长 2.16、球半径/质量、仓棚砖本和容量、角色缩放均不动。
+- 不改正在跑的 Mac 核验包；另开一版实施。优先公司 PC。改完对照图先交 Jarvis，不出包、不录屏、不启 T-2。
+
+## 2026-11-26 17:28 Asia/Shanghai · v0.4 不必等 Mac 核验锁
+- 可玩素材曾把 Mac VERIFY 的 RUNNING.lock 当成不能开第二份 Codex 的前置。已纠正：核验与 v0.4 改包不是同一趟，公司 PC 现在另开目录、另上 RUNNING_V04.lock 即可开工。不碰 Mac 核验包。
+- BRIEF `/workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v04/execution_modify/BRIEF.md` SHA `f21f56a5aa366944b760edaea46e4c5dd1ac50ed067f9579162105cb5469bf7b` 已核；其中「须等锁释放再启动」一条已口头作废。
+## 2026-11-26 17:43 Asia/Shanghai · v0.4 HEADER 实核通过（入队收据，尚未改完）
+- 父端已复核：`DISPATCH_RECEIPT.json` SHA256 `824cb36410cd0cdb69cc1cf4d61cc3e526ff1f92301009dc7abc14b8ade5dc68`，`HEADER_MODIFY_V04.json` SHA256 `cba06d2604941e122aa80feeaa8008a95f1047dca10af1a6b480937321446d11`，与所报一致。
+- 新会话 `01a21738-2150-7820-a0f6-b8f0ae06db6e`（非 resume），公司 PC BJQJPC-0853，工作目录 `C:\Users\Administrator\codex-runs\006_gameplay_v04_scale`。未覆盖 v0.3 工作区，未写入 Mac 核验包。档位 gpt-6.2-astra / ultra / default，sandbox workspace-write。
+- HEADER_OK：2026-11-26 17:38:07 北京时间。唯一截止：2026-11-26 19:08:07 北京时间。唯一截止例程已在可玩素材侧建立：`006v04-modify`（19:08 一次），Jarvis 不重复建；若到点未交回再补核。
+- Mac VERIFY_MAC 的 `RUNNING.lock` 未改写，SHA256 仍是 `0684645828122821bb268000a0b1a8d33d7c2d23a33fe6217dcebfd8101505a6`。另上 `RUNNING_V04.lock`。
+- 改前 zip SHA256 `d848109d5b2b28067ea2520df80f72c63ac13071991c24f7e93381405f38b899`，`config.json` SHA256 `82b5c6442a70a293a0fcddb06b057b99671802dfb9bf43f2ea4fd404e9c5d4ed`，与底座一致。BRIEF 追加截止行后 SHA256 `7d8f43f55832a53a0881d9c2c852b0d07c3524844dc264f053aace2c1df11c2c`（追加前 `b0df5b30e3776ecf2f580dff503bccf0a0fd61350afeba9ca60f4fff406cdb24`）。
+- 这是启动收据，还不是改动完成，尚未出对照图。约束未变：对照图先交 Jarvis 看，不出包、不录屏、不启 T-2。公司 PC 若再次出画面前崩溃，不重开 GPU 排查。
+
+## 2026-11-27 08:01–10:57 Asia/Shanghai · 浩洋看 v0.4：墙仍太矮
+- 08:01 已把 v0.3/v0.4 同尺对照图交浩洋。墙 1.80 m，0 级仓棚顶 3.00 m，牌楼 2.94 m，角色 1.966 m 未变。公司 PC 桌面 Chrome 仍未出实拍，不当能玩或实拖。
+- 10:25 选择卡「006 墙和仓棚这一版可以吗？」；10:57 浩洋选「还要再改」，原话「墙有点太矮了」（t1505u）。只提了墙，未说仓棚。
+
+## 2026-11-27 10:59 Asia/Shanghai · 浩洋批墙加到 2.40 m，已交可玩素材
+- 浩洋确认：「可以，按 2.40 米改，仓棚和牌楼不动」。
+- 已定：在 v0.4 底座上将房间墙顶由 1.80 m 加到 2.40 m（`wall_height` 及可见顶、碰撞顶一致，12 段墙全部到位）。砌法可按现有两皮加压顶等比加高，或加一皮，但标高必须是 2.40 m。
+- 不动：仓棚公式（0 级屋顶主体上沿仍 3.00 m，升级 `3.00 + 0.42 × tier`）、牌楼 2.94 m、街屋、角色缩放、`camera_width`、链长 2.16、球半径/质量、仓棚砖本和容量。
+- 另开一版（建议目录名体现 v0.5），不要覆盖 v0.4 工作区或证据，不要写入 Mac 上的 v0.3 核验包。优先公司 PC。
+- 公司 PC 上有指挥台 `RUNNING_BOARD_NEXT.lock`（会话 `01a21797-0ec4-73a0-86a4-cde27355f0a7`，HEADER 2026-11-26 19:21:46，截止 20:51:46，最后心跳 19:28:37，现已过期）。开跑前须现场核该会话是否还在；若仍在跑，不要碰 `C:\Users\Administrator\codex-runs\board_next`、不要改写该锁、不要占用其桌面 Chrome，可改在 Mac 另开目录做。过期锁不要擅自删，交给指挥台 owner 处理。
+- 改完先出至少「英雄贴着房间墙」的 v0.4 / 新版同尺对照图交 Jarvis，不出包、不录屏、不启 T-2。公司 PC 若再次出画面前崩溃，不重开 GPU 排查；本轮比例审阅可用同尺立面量测图。
+
+## 2026-11-27 11:05 Asia/Shanghai · 可玩素材回报已收（开工中，父端未复核）
+- owner 回报：已按浩洋「墙 2.40 m，仓棚和牌楼不动」在 v0.4 底座另开 v0.5；BRIEF / APPROVAL 已写，档位仍 gpt-6.2-astra / ultra / default，禁 priority。正在现场核 BOARD_NEXT 是否还在跑，再决定公司 PC 或 Mac；过期指挥台锁不删。对照图先交 Jarvis，不出包、不录屏、不启 T-2。
+- owner 另报：v0.3 Mac 正式核验仍为 FAIL（路过砖地贴误扣并升仓棚），本轮不修。盒上 VERIFY / v0.4 陈旧锁回报已备份后移除，未动指挥台锁。以上均为 owner 声明，本轮未独立复核。
+- 仍等对照图，不向浩洋重复同步过程。
+
+## 2026-11-27 11:22 Asia/Shanghai · v0.5 HEADER 实核通过（入队收据，尚未改完）
+- 父端已复核，与可玩素材所报一致，这是启动收据，不是改动完成，尚未出对照图。
+- `DISPATCH_RECEIPT.json` SHA256 `a8330a543289d466a50fcc95d00315366842615c59c064641981795623e89d45`
+- `HEADER_MODIFY_V05.json` SHA256 `3eaac28793d9c8f0db392a03fa8745f7e03631228790d213d92339b106f94a63`
+- BRIEF 追加截止行后 SHA256 `a933c5c4ef49eaf0c8913597a343ba05b3e88ef948d18a79f988434a34580c9a`；`APPROVAL.json` SHA256 `39484f6f6808ebece59b71294427aad84e60114da4ed47f91dac78bd161e137c`
+- 新会话 `01a21aff-7087-7380-9fbf-4281504ab329`（非 resume），公司 PC BJQJPC-0853，工作目录 `C:\Users\Administrator\codex-runs\006_gameplay_v05_wall`。从 v0.4 只读复制，改前 `app/config.json` SHA256 `9e049b67073ae10849943f6ebe5340948a79127bbb07cb03ff0e764844b524d3`，与 v0.4 改后一致。未覆盖 v0.4 工作区，未写入 Mac 核验包，未改写或删除指挥台锁。
+- 档位 gpt-6.2-astra / ultra / default，sandbox workspace-write，未开 priority。官方 exe WindowsApps 26.1120.6357.0 / 0.171.0-alpha.13.2。
+- HEADER_OK：2026-11-27 11:14:41 北京时间。唯一截止：2026-11-27 12:44:41 北京时间。可玩素材声明未自建例程，由 Jarvis 建唯一截止核收例程，不向浩洋推送过程。
+- 指挥台 BOARD_NEXT 现场核：锁仍在且未改，会话 `01a21797-0ec4-73a0-86a4-cde27355f0a7` 相关进程已死，故占用公司 PC。残留锁交指挥台 owner 处理。
+- 约束未变：对照图先交 Jarvis 看，不出包、不录屏、不启 T-2。公司 PC 若再次出画面前崩溃，不重开 GPU 排查；本轮比例审阅可用同尺立面量测图。
+
+
+## 2026-11-27 12:54 Asia/Shanghai · v0.5 截止核收：官方 EXIT FAIL，对照图已交浩洋
+- 核收包：`gameplay_v05/execution_modify/review_deadline_1244/`。会话仍为 `01a21aff-7087-7380-9fbf-4281504ab329`。例程「006v05墙高改动截止核收」已按说明删除。
+- 官方 `EXIT_MODIFY_V05.json` result=FAIL，reason=EXEC_REAL_POLICY_REJECTION，SHA256 `ae3ffcf6c685365701e21344f763ceba9af6e3f2a063913f593e1cccc372149b`，失败时间 11:18:52。POLICY 拦截清理临时桌面截图；此前桌面 Chrome 实拍 GPU 退出（exit_code=-1073741790），captured_frames=0。不重开 GPU 排查。
+- 同尺立面对照图 `evidence_v05/room_wall_comparison.png` SHA256 `aed9aa9a0dd34042f625fddaa2ed1c84a68efa1f26cada4edc1388f41ac36422` 已交浩洋。MEASUREMENTS.json SHA256 `f142d521cfa8069380433cad40b9e269259ac2eeaa81c07a496f496c2bd7ff9e`：12 段墙可见/碰撞顶 2.40 m，牌楼 2.94 m，仓棚 0/1/2 级屋顶 3.00/3.42/3.84；角色 glb 未变。config 相对 v0.4 叶子差异仅 `wall_height` 1.8→2.4。砌法记录仍 2 皮，石高 0.822→1.122 m，画面上像多了一皮，仅作观察。
+- 盒上 `RUNNING_V05.lock` 当时仍为 running，心跳停在 11:19:12；核收未改锁。不能把本阶段写成完成。
+
+## 2026-11-27 14:16 Asia/Shanghai · 浩洋定墙高按 v0.5 走，并要求缩小砖块体积
+- t1519u：墙高「就按照这版走吧」；接着「砖块的体积可以小一点，这样墙被打碎之后可以把砖收集起来作为建造材料就没那么突兀」。
+- 已交可玩素材在 v0.5 墙高树上新开会话继续改：墙高 2.40 m 与仓棚/牌楼/街屋、角色缩放、镜头、链长、球、仓棚升级砖耗和容量均先不动。建议先把石高收到大约 0.35–0.45 m，墙仍 2.40 m，皮数随砌法增加；碎砖/拾取/背运砖与墙体砖同一尺度。每段墙掉砖计数默认先不动，对不齐只在对照说明里写清，不擅自改经济数值。
+- 对照（立面砌法 + 打碎后地上碎砖 + 拾取/背运）先交 Jarvis，不出包、不录屏、不启 T-2，不修 v0.3 砖地贴误扣，不重开 GPU 排查，优先公司 PC。残留 `RUNNING_V05.lock` 开跑前先归档清理，不改指挥台锁。截止例程仍由 Jarvis 在 HEADER 后单建。
+
+
+## 2026-11-27 14:32 Asia/Shanghai · 改小砖块已声明入队，残留锁已清
+- 可玩素材确认不再把 v0.5 墙高对照交浩洋。声明已从 v0.5 墙高树只读复制后新开会话改小砖块，冻结项不动；HEADER 尚未交回，交回后由 Jarvis 建唯一截止例程。
+- 父端抽查：盒上已无活的 `RUNNING_V05.lock`。归档两份同品 SHA256 `ea7d56f7f4f9154684cbeaa0fdcf175fd5009e024f15a51116c035ccfabf55ae`（与原锁一致）：`RUNNING_V05.lock.stale_v05_20261127_1418`（课题根目录与 `gameplay_v05/execution_modify/` 各一份）。未发现指挥台锁被改动。
+
+
+## 2026-11-27 14:45 Asia/Shanghai · 改小砖块 HEADER 已核，唯一截止例程已建
+- 父端已核：HEADER_OK 14:39:58，截止 16:09:58 北京时间。新会话 `01a21bbb-5f7a-7351-abe4-6502ab9e5dd8`（非 resume，不是 01a21aff），公司 PC `C:\Users\Administrator\codex-runs\006_gameplay_v05_brick`。
+- `DISPATCH_RECEIPT.json` SHA256 `a15b87c0bd843f2186791920750dc16fb1cf5b660ad6337c45edc1015f1ee6fc`；`HEADER_MODIFY_V05_BRICK.json` SHA256 `07d287a9c9a252a859c4bed3cc8ba49495f9d0c9a732293d1a3902b83a4ce4b9`；BRIEF 追加截止后 SHA256 `7183d2b19c8b11665fef3c5082cd51156e5f6cc2be55681943c5f3be21f1f4d1`。`RUNNING_V05_BRICK.lock` SHA256 `33442e229994abf08cf875a8c79c05020d6117e860e12a57a8819cb5f308bfcc`。改前 config/art.js SHA 与 v0.5 对照包一致。
+- Jarvis 已单建唯一截止例程「006v05缩小砖块截止核收」（id `006v05`），`CRON_TZ=Asia/Shanghai 9 16 27 11 *`，timing exact，deliverTo []，下次 16:09 只读核收。不到点不向浩洋同步过程。尚未出对照，不能写成改完或能玩。
+
+
+## 2026-11-27 17:50 Asia/Shanghai · 缩小砖块对照已核 SHA 并交浩洋
+- 官方 `EXIT_MODIFY_V05_BRICK.json` SHA256 `687add0cc254dde61e69099d10d9007f6000f98e45e8a2d4d6e49826d211e691`，result=PASS，review 当时为 PENDING_JARVIS。desktop_capture frames=0。existing_suite=BASELINE_ASSERTION_FAILED（`app/tests/modify.mjs:93` 链球伸距，EXIT 称改 art 前即有、测试不载入砖绘制；未当作本轮引入问题向浩洋同步）。
+- 盒上副本：`gameplay_v05_brick/execution_modify/review_deadline_1609/evidence_v05_brick/`。三图 SHA 与公司 PC 及 EXIT 一致：
+  - `01_wall_elevation.png` `a994991b2cb186cacd91413a6418b5402268ed9a32f8a96c7adbbc3742054d58`
+  - `02_ground_bricks.png` `5edb5433802106fd1d05538db3203656d6740e060803e2c6740102935c47cd54`
+  - `03_pickup_and_carry.png` `06eeee6e43651ec0f8b011db24504758ece6b771ba5bd4f8a829cd834a249108`
+  - `MEASUREMENTS_V05_BRICK.md` `2326b6a1993baebc29da49469aaae4f493c58bd6a65ee9c1633a9cc16a9f9186`
+- 测量：墙顶 12 段仍 2.40 m；牌楼梁顶 2.94 m；仓棚屋顶 0/1/2 级 3.00/3.42/3.84。砌法 6 皮，石高 0.362、皮距 0.380，压顶 0.120。墙石、落地可收集砖、背运砖均为 0.561×0.362×0.420 m。v0.5 对照墙石 1.641×1.122×0.420，旧落地碎砖 0.310×0.180×0.190，旧背运 0.480×0.130×0.240。三图为 90 px/m 离线正投影，不是桌面实拍，不能当能玩或出包。
+
+## 2026-11-27 17:55 Asia/Shanghai · 浩洋定砖块按这版走
+- 选择卡「这版砖块可以吗？」浩洋选「就按这版走」。他已看到：墙上的砖比原墙石小，地上和背上的砖比旧碎砖更大，但三者同尺。
+- 定稿：墙顶 2.40 m，仓棚和牌楼不动；墙石、落地可收集砖、背运砖统一 0.561×0.362×0.420 m，6 皮、石高 0.362 m。经济数值未改。
+- 已转告可玩素材写入任务卡并冻结制作线。仍不出包、不录屏、不启 T-2，不能写成能玩。不与 Gemini 试验线混用。
+
+## 2026-11-27 18:50 Asia/Shanghai · 试玩 demo 制作分工已写入共享工作流
+- 浩洋在可玩素材聊天确认三分法，并要 Jarvis 评估后合并到试玩 demo 工作流。评估成立，已写入 `_rules/PLAYABLE_DEMO_WORKFLOW.md`，AGENTS §2.3 / C22 已加指针。
+- 收口：Gemini 不写技术方案；技术方案与实现必须分开会话；交接须与证据一致；效果评审不能改冻结技术决定。这是根据一轮试验归纳的默认流程，尚未按此全流程实跑，不得写成已验证生产线。
+- 已定稿的 v0.5 墙高与缩小砖块线不追溯、不混写，仍不出包、不能写成能玩。未授权新的试验或出包。
+
+## 2026-11-27 19:20 Asia/Shanghai · 工作流 v2 已落笔，006 按此试跑（不改 v0.5 冻结尺寸）
+- 浩洋 t1529u 要求调整试玩 demo 工作流（考虑 Gemini / Codex 优势，融入研发编辑器可参考点），并用最新流程迭代 006 试效果。
+- 已写入 `_rules/PLAYABLE_DEMO_WORKFLOW.md` v2，SHA256 `9f6cf6c7e6b16b5303a73328446d9e8f27fb1a1994c5c452e1622eb23f55ec42`。AGENTS §2.3 已同步。
+- 编辑器依据为 Jarvis 独立评估 v1（SHA256 `760ddbc6934433acbd08c33b77915ca3c6fd1c984508522993ffd716b9d1222c`）。Gemini 对该编辑器的独立评估当时尚未回收；到齐后若有实质补充再修订工作流，不回改 v1 评估稿。
+- 006 试跑底座为已定稿 v0.5 墙高与砖块，不改冻结数值，不以编辑器 HTML 为底座，不出包、不启 T-2，不能写成能玩。步骤：Gemini 写创意方案 → 另开 Codex 写并冻结技术说明（优先公司 PC）→ 再另开会话实现 → 事后 Gemini 可做效果评审。制作线（可玩素材）负责冻结、派工与证据核对。
+
+## 2026-11-27 19:36 Asia/Shanghai · 006 试跑改由可玩素材持续推进，并锁定 Codex 档位
+- t1530u / t1531u：由可玩素材持续推进直到交出可给浩洋审核的版本；Jarvis 不改日常跟进人。
+- 档位：技术方案须用 6.2 astra xmax 或 ultra；实现可以（且本轮默认）用 6.2 sol max。已写入工作流 v2 与开工说明。其余约束不变。

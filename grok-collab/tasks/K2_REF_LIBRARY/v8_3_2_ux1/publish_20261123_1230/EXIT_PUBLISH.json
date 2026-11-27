@@ -1,0 +1,57 @@
+{
+  "result": "FAIL",
+  "session": "UX1-PUBLISH-20261123",
+  "stage": "PUBLISH",
+  "reason": "REQUEST_TIMEOUT；官方最终仍version3，未观察到本轮更新提交",
+  "attempts": 1,
+  "expected_version": 3,
+  "observed_version": 3,
+  "evidence": [
+    {
+      "check": "local_candidate_v8_3_2.html",
+      "path": "/workspace/tasks/K2_REF_LIBRARY/v8_3_2_ux1/publish_20261123_1230/local_candidate_v8_3_2.html",
+      "sha256": "bc8db484cd9b79c08cfc4263a3864aa28600052ed5fb47e457ff81b8912113d7"
+    },
+    {
+      "check": "deployed.html",
+      "path": "/workspace/tasks/K2_REF_LIBRARY/v8_3_2_ux1/publish_20261123_1230/deployed.html",
+      "sha256": "c354d939ffaf414343bea8b05683c886a1e83491a8b37b9860a8ac502fa57971"
+    },
+    {
+      "check": "deployed.headers.txt",
+      "path": "/workspace/tasks/K2_REF_LIBRARY/v8_3_2_ux1/publish_20261123_1230/deployed.headers.txt",
+      "sha256": "7be19faf09d0f047dfae9d7bf3b1f8dab41758b4bfa79f183197756d61cd7983"
+    },
+    {
+      "check": "report_list_before.json",
+      "path": "/workspace/tasks/K2_REF_LIBRARY/v8_3_2_ux1/publish_20261123_1230/report_list_before.json",
+      "sha256": "a087aa8a1b78985dd01fb5cf1450a88aaad6e89dd6813c25cd96026041e887e8"
+    },
+    {
+      "check": "report_list_after.json",
+      "path": "/workspace/tasks/K2_REF_LIBRARY/v8_3_2_ux1/publish_20261123_1230/report_list_after.json",
+      "sha256": "a087aa8a1b78985dd01fb5cf1450a88aaad6e89dd6813c25cd96026041e887e8"
+    },
+    {
+      "check": "report_list_final.json",
+      "path": "/workspace/tasks/K2_REF_LIBRARY/v8_3_2_ux1/publish_20261123_1230/report_list_final.json",
+      "sha256": "a087aa8a1b78985dd01fb5cf1450a88aaad6e89dd6813c25cd96026041e887e8"
+    },
+    {
+      "check": "PUBLISH_VALIDATION.json",
+      "path": "/workspace/tasks/K2_REF_LIBRARY/v8_3_2_ux1/publish_20261123_1230/PUBLISH_VALIDATION.json",
+      "sha256": "10802f5b5c46e7e822210a7ea8d284adcb4fabb0426140bb0be63491ef352638"
+    },
+    {
+      "check": "official_cli_error.txt",
+      "path": "/workspace/tasks/K2_REF_LIBRARY/v8_3_2_ux1/publish_20261123_1230/official_cli_error.txt",
+      "sha256": "2d16f417e5c63171b86b63d7b7b6d550659f736a6ee21e8139bc854416118163"
+    },
+    {
+      "check": "STATUS_PUBLISH.md",
+      "path": "/workspace/tasks/K2_REF_LIBRARY/v8_3_2_ux1/publish_20261123_1230/STATUS_PUBLISH.md",
+      "sha256": "e47d7f9124121782727052e6289f675c15c25c2455a2de126f390ea2ecdf1184"
+    }
+  ],
+  "next": "父端收口CLI超时；不要宣称v8.3.2已发布或SHA一致，不盲目重传"
+}

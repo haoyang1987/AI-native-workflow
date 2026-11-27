@@ -1,0 +1,195 @@
+{
+  "result": "PARTIAL",
+  "session": "01a2072c-0773-75d2-9e03-ba52a15c30c0",
+  "stage": "LIBAPP_S1",
+  "hop": 1,
+  "header_ok": "2026-11-23T14:51:05+08:00",
+  "completed_at": "2026-11-23T15:13:22+08:00",
+  "summary": "本地预览、SQLite 迁移及部署准备已交付。3 张真实单片实点均因官方域名无法解析，确认实播 0 条，页内实播硬门待复验。",
+  "source": {
+    "path": "inputs/k2_ref_library_v8_3_2.html",
+    "sha256": "bc8db484cd9b79c08cfc4263a3864aa28600052ed5fb47e457ff81b8912113d7"
+  },
+  "counts": {
+    "daily": 40,
+    "direction": 64,
+    "research": 4,
+    "video": 207,
+    "export_index": 186,
+    "known_export_gap": 21,
+    "w6_clip": 8
+  },
+  "checks": {
+    "migration": "PASS",
+    "desktop_mobile_filter": "PASS",
+    "preview_process_restart": "PASS / HTTP over stdio",
+    "loopback_tcp": "沙箱禁止监听，待常规终端复核",
+    "player_fallback": "PASS",
+    "real_playback": "PARTIAL / 0 of 3 samples confirmed",
+    "deployment_preparation": "PASS / 仅本地产物"
+  },
+  "status_path": "STATUS.md",
+  "preview_path": "out/preview/index.html",
+  "evidence": [
+    {
+      "path": "out/DEPLOY.md",
+      "sha256": "4f51c945b8c37d0985854c59671a4ad5f870510c8f6f06680baa2b5b09837acf"
+    },
+    {
+      "path": "out/DESIGN_NOTES.md",
+      "sha256": "c2dd806ca641f862e2e39400829704984cca0098354554c11cbc44d2db23e54b"
+    },
+    {
+      "path": "out/MIGRATION_VERIFY.md",
+      "sha256": "23cc688be2ffacbfbf8e500a4251c5ed31fbf6df465a9c5e2844bd1512a80efb"
+    },
+    {
+      "path": "out/PLAYBACK_VERIFY.md",
+      "sha256": "1c13b0e89ef458f816ef0d6712e509fb81ff945042bb366f662368dd00437575"
+    },
+    {
+      "path": "out/app/covers/dome-keeper.webp",
+      "sha256": "9dc3b91a3480ea4d77037c4b7833a537926cb6c5d05a857d79738b8d266e18cc"
+    },
+    {
+      "path": "out/app/covers/factory.webp",
+      "sha256": "3493711090cffa1f0b7612a5a0269f2dafce131a0a2ffff9c16197f84bb03afd"
+    },
+    {
+      "path": "out/app/covers/into-the-breach.webp",
+      "sha256": "901a9a01f8557e2778f51c2a67220a4ac70246b5cb5988b38910bd1296a78c51"
+    },
+    {
+      "path": "out/app/covers/kingdom-rush.webp",
+      "sha256": "7e508fc4cc3d63fe9cbc242ccedf45a5565f69866965f64f3b9f2f4e91582c39"
+    },
+    {
+      "path": "out/app/covers/puzzle.webp",
+      "sha256": "6070548a1ae240ff337496a08dd35055f634e6dd8bd1f47285d9ad7b73776402"
+    },
+    {
+      "path": "out/app/covers/rescue-hq.webp",
+      "sha256": "6acd06fa406057a539c0984e13f088fc945f44b78a0b7e85fa859acd0c744765"
+    },
+    {
+      "path": "out/app/covers/riftbreaker.webp",
+      "sha256": "2caa0c91d1ff52e84ced5b516624c6fae502ed978c88a04b3f1578839f757faf"
+    },
+    {
+      "path": "out/app/covers/snowrunner.webp",
+      "sha256": "2d98e5ff32f028d51b3b8006370c1011b2bac98674c1dfdcaded11b6b44e1432"
+    },
+    {
+      "path": "out/app/covers/they-are-billions.webp",
+      "sha256": "361723a68653f133794a980163b5769fa50c25386386a96e50b71a012344605d"
+    },
+    {
+      "path": "out/app/covers/this-war-of-mine.webp",
+      "sha256": "7c2a25867e8c87a68982de5e4218b75e0f7d5f5563bc414ba07a4223d4bfef12"
+    },
+    {
+      "path": "out/app/icon.png",
+      "sha256": "53bf10012ba9427077d8fccb5dd78fa380a58f7c552d764ebf3c97b8b08b8a6d"
+    },
+    {
+      "path": "out/app/library.css",
+      "sha256": "c4ddb938ffcdd16b306b21567bf85c3115a2c50f33945db4d69df57c895a3868"
+    },
+    {
+      "path": "out/app/library.js",
+      "sha256": "3e2c29b3a678ebb432b6df72ff5b99bcd782b3d36e365ed3321edd5c732173e9"
+    },
+    {
+      "path": "out/app/migrate.py",
+      "sha256": "2580a755ab723c6bacca115fec1ba7af30ec1276748fbf037cbd5aab7a3c5c8e"
+    },
+    {
+      "path": "out/app/player.css",
+      "sha256": "1f08d9395f1ddb78af2e998b57ec8cf91d7d352689055f9b174eafa5c2cf7fb1"
+    },
+    {
+      "path": "out/app/player.js",
+      "sha256": "37b948f4f9838ed24ace8e17d0755e7522477d3451a2f75ebc30977eb865a90f"
+    },
+    {
+      "path": "out/app/serve.py",
+      "sha256": "d914419075b5c42499a30c4bca048b65f08d22ef4499ef592cf9549e317b57cc"
+    },
+    {
+      "path": "out/data/library.sqlite",
+      "sha256": "a1863dd3318b7f1c87d75cfd0b34fe9dcd317365ac5b9bf428bd4d91251bf44a"
+    },
+    {
+      "path": "out/data/verify.json",
+      "sha256": "38280caf9a9d1fac835e1cda7ba246cc271a65a333f0c26c31c1b6878a135592"
+    },
+    {
+      "path": "out/deploy/k2-ref-library.service",
+      "sha256": "13cb6c0ed088402e94fa53c948c7208e22651227e9ec3e86ee5a0daa12ef101b"
+    },
+    {
+      "path": "out/evidence/desktop.png",
+      "sha256": "c72c5e96112aee585bb1672b0f552e564d45b429f6458fbdce18f376e4c301ee"
+    },
+    {
+      "path": "out/evidence/filtered.png",
+      "sha256": "ad19591aa21a9069d3db92eee151a8660aff051934e016e86b04678759a9f4f5"
+    },
+    {
+      "path": "out/evidence/mobile-filtered.png",
+      "sha256": "1b92219ee3e2b6aec7313f521e324fb6731012965dfc0d071188427abd75f726"
+    },
+    {
+      "path": "out/evidence/mobile.png",
+      "sha256": "9ba2d561d5fa9ffcb132ab74f367284f053d838830771aaa0ef136461964e124"
+    },
+    {
+      "path": "out/evidence/persistence.json",
+      "sha256": "c330b46743391a3b2d36f3c11f26ab166e817dded019b4c9be7ab5b808891f81"
+    },
+    {
+      "path": "out/evidence/playback-browser.json",
+      "sha256": "82f81957f255f4b3b2b077242d98c059e8b132faf772f651af5627f9dfd644d6"
+    },
+    {
+      "path": "out/evidence/playback-privacy.json",
+      "sha256": "143f4aab900b910713f1254f1ba424ab27b50ad6e2ccaf3fdd15d97e6518585f"
+    },
+    {
+      "path": "out/evidence/playback-search-fallback.png",
+      "sha256": "0e311458a74efc7f6d75b5ee586a6fe953fb761d6babb7b25cd68271d5a3af96"
+    },
+    {
+      "path": "out/evidence/playback-unconfirmed.png",
+      "sha256": "42046cff2e97c0775e7e259aeff3fdef427b0b2c9af48b728a84e94200095ff7"
+    },
+    {
+      "path": "out/evidence/playback-webkit.json",
+      "sha256": "23865bad90fdb0e6ddf2a31ed2a31e54fe96476feca350ef83ca272107dc8213"
+    },
+    {
+      "path": "out/evidence/ui-check.json",
+      "sha256": "5aa258983e3d49c90bb7ad029eb7187f4b8984fdb5a069659c79a91321e5d5e8"
+    },
+    {
+      "path": "out/preview/catalog.js",
+      "sha256": "8b18d897a76cfd0c99381857eda954738d6a4e7815fbce9e57694d17e9e0c127"
+    },
+    {
+      "path": "out/preview/index.html",
+      "sha256": "2c41c4c1f32e6602b0dcb112e7ee97e2deb7b66886384fc3694326e4f6a171e8"
+    },
+    {
+      "path": "out/tools/check_preview.cjs",
+      "sha256": "10c842dfdf46a4b2e70324000ec605b71cfe65a6093d085e9bed2edd2150d09a"
+    },
+    {
+      "path": "out/tools/make_covers.py",
+      "sha256": "45a03f2b44d276846eb9888be117c6aa024f11a79625420bf57ff0b45322939d"
+    },
+    {
+      "path": "out/启动本地预览.command",
+      "sha256": "5c7913034e72834ff4c214f645c64124ae6fa07953c83e896bf05bb219e43744"
+    }
+  ]
+}

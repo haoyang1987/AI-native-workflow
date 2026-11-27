@@ -1,0 +1,42 @@
+﻿file,line_no,row_key,影响
+hook_same_number.csv,291,KOA_14881A01↔KOA_14881D01,有效：D01 侧文件正确，不受影响
+hook_same_number.csv,307,KOA_14881A01↔KOA_14881U01,作废：U01 侧帧哈希算自 D01 文件，需用正确 U01 文件重算
+hook_same_number.csv,309,KOA_14881A02↔KOA_14881D01,有效：D01 侧文件正确，不受影响
+hook_same_number.csv,325,KOA_14881A02↔KOA_14881U01,作废：U01 侧帧哈希算自 D01 文件，需用正确 U01 文件重算
+hook_same_number.csv,333,KOA_14881B02↔KOA_14881D01,有效：D01 侧文件正确，不受影响
+hook_same_number.csv,349,KOA_14881B02↔KOA_14881U01,作废：U01 侧帧哈希算自 D01 文件，需用正确 U01 文件重算
+hook_same_number.csv,355,KOA_14881D01↔KOA_14881D02,有效：D01 侧文件正确，不受影响
+hook_same_number.csv,356,KOA_14881D01↔KOA_14881D04,有效：D01 侧文件正确，不受影响
+hook_same_number.csv,357,KOA_14881D01↔KOA_14881D05,有效：D01 侧文件正确，不受影响
+hook_same_number.csv,358,KOA_14881D01↔KOA_14881D06,有效：D01 侧文件正确，不受影响
+hook_same_number.csv,359,KOA_14881D01↔KOA_14881D07,有效：D01 侧文件正确，不受影响
+hook_same_number.csv,360,KOA_14881D01↔KOA_14881D10,有效：D01 侧文件正确，不受影响
+hook_same_number.csv,361,KOA_14881D01↔KOA_14881D11,有效：D01 侧文件正确，不受影响
+hook_same_number.csv,362,KOA_14881D01↔KOA_14881D18,有效：D01 侧文件正确，不受影响
+hook_same_number.csv,363,KOA_14881D01↔KOA_14881D19,有效：D01 侧文件正确，不受影响
+hook_same_number.csv,364,KOA_14881D01↔KOA_14881D25,有效：D01 侧文件正确，不受影响
+hook_same_number.csv,365,KOA_14881D01↔KOA_14881K01,有效：D01 侧文件正确，不受影响
+hook_same_number.csv,366,KOA_14881D01↔KOA_14881U01,作废：两侧实为同一文件(D01)，score=1.0 为登记错误伪影
+hook_same_number.csv,379,KOA_14881D02↔KOA_14881U01,作废：U01 侧帧哈希算自 D01 文件，需用正确 U01 文件重算
+hook_same_number.csv,399,KOA_14881D04↔KOA_14881U01,作废：U01 侧帧哈希算自 D01 文件，需用正确 U01 文件重算
+hook_same_number.csv,414,KOA_14881D05↔KOA_14881U01,作废：U01 侧帧哈希算自 D01 文件，需用正确 U01 文件重算
+hook_same_number.csv,428,KOA_14881D06↔KOA_14881U01,作废：U01 侧帧哈希算自 D01 文件，需用正确 U01 文件重算
+hook_same_number.csv,440,KOA_14881D07↔KOA_14881U01,作废：U01 侧帧哈希算自 D01 文件，需用正确 U01 文件重算
+hook_same_number.csv,457,KOA_14881D10↔KOA_14881U01,作废：U01 侧帧哈希算自 D01 文件，需用正确 U01 文件重算
+hook_same_number.csv,468,KOA_14881D11↔KOA_14881U01,作废：U01 侧帧哈希算自 D01 文件，需用正确 U01 文件重算
+hook_same_number.csv,490,KOA_14881D18↔KOA_14881U01,作废：U01 侧帧哈希算自 D01 文件，需用正确 U01 文件重算
+hook_same_number.csv,491,KOA_14881D19↔KOA_14881U01,作废：U01 侧帧哈希算自 D01 文件，需用正确 U01 文件重算
+hook_same_number.csv,499,KOA_14881D25↔KOA_14881U01,作废：U01 侧帧哈希算自 D01 文件，需用正确 U01 文件重算
+hook_same_number.csv,510,KOA_14881K01↔KOA_14881U01,作废：U01 侧帧哈希算自 D01 文件，需用正确 U01 文件重算
+segment_table.csv,2282,KOA_14881D01 seg1,有效：D01 文件正确
+segment_table.csv,2283,KOA_14881D01 seg2,有效：D01 文件正确
+segment_table.csv,2284,KOA_14881D01 seg3,有效：D01 文件正确
+segment_table.csv,2285,KOA_14881D01 seg4,有效：D01 文件正确
+segment_table.csv,2452,KOA_14881U01 seg1,待重切：同底片(same_base_of)/offset/帧哈希来自错误文件；文字来自 U01 字幕(zilliz_rebuild，所述画面对应哪份文件尚不能判断)
+segment_table.csv,2453,KOA_14881U01 seg2,待重切：同底片(same_base_of)/offset/帧哈希来自错误文件；文字来自 U01 字幕(zilliz_rebuild，所述画面对应哪份文件尚不能判断)
+segment_table.csv,2454,KOA_14881U01 seg3,待重切：同底片(same_base_of)/offset/帧哈希来自错误文件；文字来自 U01 字幕(zilliz_rebuild，所述画面对应哪份文件尚不能判断)
+segment_table.csv,2455,KOA_14881U01 seg4,待重切：同底片(same_base_of)/offset/帧哈希来自错误文件；文字来自 U01 字幕(zilliz_rebuild，所述画面对应哪份文件尚不能判断)
+family_lineage_p2_r2.csv,264,KOA_14881D01,有效
+family_lineage_p2_r2.csv,282,KOA_14881U01,待复核：same_base_of=KOA_14881A01 由错误文件帧哈希得出
+coverage.csv,264,KOA_14881D01,有效
+coverage.csv,282,KOA_14881U01,待复核：framehash=是 但算自 D01 文件

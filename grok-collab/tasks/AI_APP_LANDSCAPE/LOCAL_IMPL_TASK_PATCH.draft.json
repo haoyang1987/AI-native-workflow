@@ -1,0 +1,44 @@
+{
+  "task": "AI_APP_LANDSCAPE",
+  "purpose": "消解卡头「待另批真实发送适配器…」与浩洋 11:16 调度下沉授权冲突；明确本阶段仅为本地实现（mock/离线/规则对齐），部署/真连/启规则/真活仍另批。仅草案，父端落笔。",
+  "do_not": [
+    "不覆盖 /workspace/tasks/AI_APP_LANDSCAPE/BRIEF.md（旧研究 BRIEF 保留）",
+    "不写正式 BRIEF.md / 正式 TASK.md（本文件与 BRIEF_DISPATCH_LOCAL_IMPL.draft.md 皆为候选）",
+    "不启 Codex / 不访问用户机器 / 不启服务 / 不联网测试 / 不发送消息"
+  ],
+  "related_draft_brief": {
+    "path": "/workspace/tasks/AI_APP_LANDSCAPE/BRIEF_DISPATCH_LOCAL_IMPL.draft.md",
+    "sha256": "1448aa9a27855d12085fbc2815c50fea8f74d558f9477ef942eb28c6a7cf8e6f",
+    "bytes": 6709,
+    "suggested_formal_name": "BRIEF_DISPATCH_LOCAL_IMPL.md",
+    "tier": "gpt-6-astra / max / default",
+    "sandbox": "workspace-write",
+    "machine": "BJQJPC-0853",
+    "hop": 1
+  },
+  "changes": [
+    {
+      "id": "header_current_version",
+      "where": "TASK.md 卡头「当前版本」行",
+      "old": "当前版本：报告 v1 已交付 AdClaw；adclaw-cli PASS；autoloop r5 联调冒烟通过（OPEN_ID 已写，飞书测试成功、webhook HTTP 200；正式派单未启用）",
+      "new": "当前版本：报告 v1 已交付 AdClaw；adclaw-cli PASS；autoloop r5 联调冒烟通过（OPEN_ID 已写，飞书测试成功、webhook HTTP 200；正式派单未启用）。下一阶段候选：dispatch_local_impl（真实发送适配器仅 mock、intake 离线+单测、rules 与 v3 §2 四类对齐；enabled=false；见 BRIEF_DISPATCH_LOCAL_IMPL.draft.md）"
+    },
+    {
+      "id": "header_next_step",
+      "where": "TASK.md 卡头「下一步」行",
+      "old": "下一步：待另批真实发送适配器、长连接收单与 K2_002P01 真活试点；sensortower①/agg 进例程仍待定",
+      "new": "下一步：①父端落笔正式 BRIEF_DISPATCH_LOCAL_IMPL 并派公司 PC Codex 做本地实现（mock 发送适配器 + intake 离线单测 + rules 四类对齐；enabled=false；不启常驻/真连/实发/真活）；②长连接真连、发送切真通道、规则启用、K2_002P01 真活试点仍另批；sensortower①/agg 进例程仍待定。企业自建应用/发送 scope/长连接出网均【未验】，不得宣称调度可用"
+    },
+    {
+      "id": "stage_append_20261106_1116_clarify",
+      "where": "TASK.md 末尾追加（在「2026-11-06 11:16」段之后；历史段不改写）",
+      "old": null,
+      "new": "## 2026-11-06 · Jarvis 消解：dispatch_local_impl 单阶段（草案待落笔）\n- 依据浩洋 11:16「走调度下沉那一套吧」+ AI 应用专家 r5 收口：本阶段明确为「真实发送适配器代码（只 mock 测）、intake 离线实现与单测、固定规则与 v3 §2 四类（补件/Fin复核/同BRIEF重渲/自检）严格对齐」。\n- enabled=false；不启常驻/真连；不实发飞书或发送 webhook；不进真活试点；不动 K2B；不扩权限；不改数值阈值。\n- 属既定落地的本地实现，不把「启监听/实发」一并批准。部署/CONFIG/新阶段/真活仍卡住另批。\n- 候选 BRIEF：`BRIEF_DISPATCH_LOCAL_IMPL.draft.md`（sha256 见同目录 LOCAL_IMPL_TASK_PATCH.draft.json）；旧研究 `BRIEF.md` 不覆盖。\n- r5 证据仍有效：`evidence/r5_smoke/r5_smoke_report.json` sha256 `cb1c4867bc41b8967a972daea624a2dbf4f0cd36e18325b94b242dd79f950552`。发送/长连接目前是壳；应用类型/scope/长连接出网【未验】。\n- 档位建议：公司 PC · astra max / default · workspace-write · hop≤3。"
+    }
+  ],
+  "notes_for_parent": [
+    "两处卡头变更 + 一处阶段追加；请父端人工落笔正式 TASK，勿让子代理直写正式文件（本任务约定）。",
+    "落正式 BRIEF 时建议复制 draft → BRIEF_DISPATCH_LOCAL_IMPL.md 并重算 SHA 写入 TASK；保留 BRIEF.md。",
+    "AI 应用专家正等此文档；本子代理未联系对方。"
+  ]
+}

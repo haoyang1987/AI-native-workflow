@@ -1,0 +1,9 @@
+**K2_SKIN 已通过。** 006 v0.2 可在同一局实时切换原版与 K2 英雄、幸存者。破墙、碎柜和救援逻辑保持 v0.1，链条仍为 4 节，每节 0.27 米。
+
+[下载便携试玩包（1.44 MiB）](</Users/zhaohaoyang/Documents/Codex/2026-11-25/web_game_ai_reskin_006_demo_v02_k2skin/out/WEB_GAME_AI_RESKIN_006_v0.2.zip>) · [原版 / K2 同帧对照图](</Users/zhaohaoyang/Documents/Codex/2026-11-25/web_game_ai_reskin_006_demo_v02_k2skin/evidence/skin-comparison.png>) · [完整救援视频（9.45 秒）](</Users/zhaohaoyang/Documents/Codex/2026-11-25/web_game_ai_reskin_006_demo_v02_k2skin/evidence/browser/k2-rescue.mp4>)
+
+解压后在包目录运行 `node serve.mjs`，用桌面 Chrome 打开 `http://127.0.0.1:4176/`，点击「K2角色试装」。
+
+桌面浏览器实测 **9/9 通过**。同种子、同输入下，手动局 12 个、自动局 11 个主事件与 v0.1 逐项一致，发生步偏差为 **0**。清洁 WebM 的 247 帧全部可解码，画面核对确认同时录入了两名 K2 角色。单个模型加载失败时，页面会提示并回到原版，当局可继续。
+
+环境暂用程序几何。幸存者以静态姿势跟随，英雄右掌已对齐链锚，手指保留源动作握姿。移动真机手感待实拖。[阶段报告与 SHA](</Users/zhaohaoyang/Documents/Codex/2026-11-25/web_game_ai_reskin_006_demo_v02_k2skin/STATUS.md>) · [EXIT_K2_SKIN.json](</Users/zhaohaoyang/Documents/Codex/2026-11-25/web_game_ai_reskin_006_demo_v02_k2skin/EXIT_K2_SKIN.json>)

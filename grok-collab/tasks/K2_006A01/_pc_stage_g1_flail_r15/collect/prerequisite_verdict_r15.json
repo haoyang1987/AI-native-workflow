@@ -1,0 +1,38 @@
+{
+  "stage": "G1_FLAIL_r15",
+  "result": "ASK",
+  "failed_prerequisite_sections": [
+    "4.7"
+  ],
+  "failure_count": 2,
+  "failed_checks": [
+    "家具基线接触：CHAIR_OFFICE.004 在 F238 尚有正间隙，F239 已释放。",
+    "家具全部落地：F270 至少四块位于所有地板平面范围外。"
+  ],
+  "chair_F238_gap_m": 0.0256683039665222,
+  "missed_furniture_frame": 238,
+  "outside_and_above": [
+    "R6_Shard_CHAIR_OFFICE.004_011",
+    "R6_Shard_CHAIR_OFFICE.004_211"
+  ],
+  "outside_and_below": [
+    "R6_Shard_DESK_WORK.001_201",
+    "R6_Shard_DESK_EXEC.001_001"
+  ],
+  "all_54_final_bounds_match_r14": true,
+  "wall_timing_confirmed": true,
+  "wall_runtime_trigger_causality": "现有烘焙片段仅验证接触与释放先后。可见性使用恒值关键帧。",
+  "wall_rest_seam_and_trajectory_confirmed": true,
+  "flail_setup_confirmed": true,
+  "full_motion_visual_review_completed": false,
+  "g5_script_contract": {
+    "legacy_expected": "cfcacae108e0ad4aab64a8960fb6f549007a6e142f2515624da14b902d4029d8",
+    "r14_script_sha256": "cfcacae108e0ad4aab64a8960fb6f549007a6e142f2515624da14b902d4029d8",
+    "r15_script_sha256": "1ada70ced4cebb06a67fc28a71cd4939eff7db1b64e7b646b469144ff9469d78",
+    "reverse_path_bytes_match": true,
+    "same_as_legacy": false,
+    "playback_run": false
+  },
+  "render_started": false,
+  "g5_started": false
+}

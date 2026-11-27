@@ -1,0 +1,352 @@
+{
+  "task": "K2_007A01 RG2 evidence collect+verify",
+  "generated_at": "2026-11-12T20:12:03+08:00",
+  "timezone": "Asia/Shanghai",
+  "machineId": "d812de87-cbd5-4df2-999c-d02ba6616ca1",
+  "W": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2",
+  "dest_root": "/workspace/tasks/K2_007A01/rerender_rg2",
+  "copy_failures": [],
+  "already_copied_not_overwritten": [
+    "/workspace/tasks/K2_007A01/rerender_rg2/EXIT_RG2.json",
+    "/workspace/tasks/K2_007A01/rerender_rg2/EXIT_RG2.validation.json"
+  ],
+  "do_not_copy_observed": [
+    "out/frames/",
+    "work/assets/",
+    "work/*.blend1"
+  ],
+  "match_count": 42,
+  "evidence_count": 42,
+  "mismatch": [],
+  "missing": [],
+  "logs_copied": [
+    "/workspace/tasks/K2_007A01/rerender_rg2/logs/HEADER_RG2.txt",
+    "/workspace/tasks/K2_007A01/rerender_rg2/logs/POST.err.log",
+    "/workspace/tasks/K2_007A01/rerender_rg2/logs/POST.out.log",
+    "/workspace/tasks/K2_007A01/rerender_rg2/logs/PRE.err.log",
+    "/workspace/tasks/K2_007A01/rerender_rg2/logs/PRE.out.log",
+    "/workspace/tasks/K2_007A01/rerender_rg2/logs/RUNNER_RG2_DONE.flag",
+    "/workspace/tasks/K2_007A01/rerender_rg2/logs/SESSION_RG2_START.txt",
+    "/workspace/tasks/K2_007A01/rerender_rg2/logs/VALIDATE.err.log",
+    "/workspace/tasks/K2_007A01/rerender_rg2/logs/VALIDATE.out.log",
+    "/workspace/tasks/K2_007A01/rerender_rg2/logs/codex_RG2_exec.log",
+    "/workspace/tasks/K2_007A01/rerender_rg2/logs/codex_RG2_prompt_final.txt",
+    "/workspace/tasks/K2_007A01/rerender_rg2/logs/codex_RG2_try.log",
+    "/workspace/tasks/K2_007A01/rerender_rg2/logs/mcp_host_20261112_183232.log",
+    "/workspace/tasks/K2_007A01/rerender_rg2/logs/mcp_host_20261112_183232.log.err",
+    "/workspace/tasks/K2_007A01/rerender_rg2/logs/prompt_RG2.txt",
+    "/workspace/tasks/K2_007A01/rerender_rg2/logs/runner_launch.txt",
+    "/workspace/tasks/K2_007A01/rerender_rg2/logs/runner_stderr.log",
+    "/workspace/tasks/K2_007A01/rerender_rg2/logs/runner_stdout.log"
+  ],
+  "logs_copied_count": 18,
+  "logs_missing": [],
+  "exit_sha256": "b61b25b7c559cd4bd35d52f93904b808f111e792b07dee6c1f491173bb6f75ef",
+  "validation_sha256": "b8619156d7f6efb8b9963f24e5401bdaa36efb29f8780977a1e9ad5a10d19737",
+  "status_sha256": "a159f42de0f24272d5ce27cdde6c576edee9bb9a228b000f5d62508b51b5f4e5",
+  "mp4_sha256": "0ee243796a9e2d4dd8bfdec131b2e64534f02be861a643aa1718b44d3d852c61",
+  "ffprobe": {
+    "file": "/workspace/tasks/K2_007A01/rerender_rg2/out/K2_007A01_rg2_S05-S06.mp4",
+    "duration_sec": "10.000000",
+    "frames": 300,
+    "nb_read_frames": "300",
+    "nb_frames": "300",
+    "r_frame_rate": "30/1",
+    "avg_frame_rate": "30/1",
+    "width": 720,
+    "height": 900,
+    "codec_name": "h264",
+    "nb_streams": 1,
+    "audio_present": false,
+    "matches_expect": {
+      "duration_10.000s": true,
+      "frames_300": true,
+      "fps_30": true,
+      "size_720x900": true,
+      "no_audio": true
+    },
+    "raw_video_and_format": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 720,
+          "height": 900,
+          "r_frame_rate": "30/1",
+          "avg_frame_rate": "30/1",
+          "nb_frames": "300",
+          "nb_read_frames": "300"
+        }
+      ],
+      "format": {
+        "nb_streams": 1,
+        "duration": "10.000000"
+      }
+    },
+    "raw_audio_streams": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": []
+    },
+    "raw_all_streams": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "index": 0,
+          "codec_name": "h264",
+          "codec_type": "video"
+        }
+      ]
+    }
+  },
+  "collision": {
+    "source": "/workspace/tasks/K2_007A01/rerender_rg2/qa/K2_007A01_rg2_collision_summary.json",
+    "hits": 0,
+    "horde_wall_hits": 0,
+    "min_clearance_m": 5.3705831944694804e-05,
+    "squad_min_clearance_lower_bound_m": 3.3087190193918947,
+    "horde_min_clearance_lower_bound_m": 5.3705831944694804e-05,
+    "summary_has_frame_or_object": false,
+    "per_frame_csv_derivation": {
+      "source": "/workspace/tasks/K2_007A01/rerender_rg2/qa/K2_007A01_rg2_collision_per_frame.csv",
+      "note": "汇总 JSON 未给出最小净空对应帧或对象；明细 CSV 无对象列。整体/尸潮最小净空出现在下列帧。",
+      "overall_and_horde_min_clearance_m": 5.3705831944694804e-05,
+      "overall_and_horde_min_frames": [
+        {
+          "frame": 582,
+          "time_s": 19.366666666666667,
+          "horde_min_clearance_lower_bound_m": 5.3705831944694804e-05,
+          "squad_min_clearance_lower_bound_m": 5.76863608787334
+        }
+      ],
+      "squad_min_clearance_lower_bound_m": 3.3087190193918947,
+      "squad_min_frame_first": 511,
+      "squad_min_frame_last": 541,
+      "squad_min_time_s_first": 17.0,
+      "squad_min_time_s_last": 18.0,
+      "squad_min_frame_count": 31,
+      "object": null
+    }
+  },
+  "g5_playback": {
+    "g5_playback_json": "/workspace/tasks/K2_007A01/rerender_rg2/qa/g5_playback.json",
+    "result_json": "/workspace/tasks/K2_007A01/rerender_rg2/qa/g5_playback/result.json",
+    "files_identical_sha256": true,
+    "performed": true,
+    "result_performed": true,
+    "wall_clock_sec": 10.177723,
+    "silent_playback_wall_clock_sec": 10.177723,
+    "dropped_frames_reported": 0,
+    "frame_log_count": 300,
+    "result": "PASS",
+    "start_local": "2026-11-12T19:02:33.896742+08:00",
+    "end_local": "2026-11-12T19:02:44.074465+08:00",
+    "muted": true,
+    "seeking_performed": false
+  },
+  "camera_vs_l3": {
+    "source": "/workspace/tasks/K2_007A01/rerender_rg2/qa/camera_vs_l3.json",
+    "camera_cut_count": 0,
+    "frame_481_vs_rg1": {
+      "frame": 481,
+      "location": [
+        24.309999465942383,
+        29.399999618530273,
+        8.979999542236328
+      ],
+      "rotation_euler_rad": [
+        0.7853982448577881,
+        3.893860878179112e-08,
+        1.5707964897155762
+      ],
+      "lens_mm": 31.799999237060547,
+      "location_delta_norm_m": 0.0,
+      "rotation_max_abs_deg": 0.0,
+      "lens_delta_mm": 0.0
+    },
+    "max_location_delta_m": 0.0,
+    "max_rotation_delta_deg": 0.0,
+    "max_lens_delta_mm": 0.0,
+    "max_adjacent_location_step_m": 0.09910776820657546,
+    "camera_changed": false
+  },
+  "squad_vs_l3": {
+    "source": "/workspace/tasks/K2_007A01/rerender_rg2/qa/squad_vs_l3.json",
+    "count_at_16s_frame_481": 4,
+    "count_from_frame_651": 7,
+    "events_actual": [
+      {
+        "frame": 481,
+        "count": 4
+      },
+      {
+        "frame": 651,
+        "count": 7
+      }
+    ],
+    "mismatches": [],
+    "semantic_event_time_s": 21.65,
+    "actual_event_frame": 651,
+    "actual_event_time_s": 21.666666666666668,
+    "unique_counts_frames_481_to_650": [
+      4
+    ],
+    "unique_counts_frames_651_to_780": [
+      7
+    ]
+  },
+  "status": {
+    "path": "/workspace/tasks/K2_007A01/rerender_rg2/STATUS.md",
+    "utf8_strict": true,
+    "has_bom": false,
+    "replacement_char_count": 0,
+    "ascii_question_mark_count": 0,
+    "cjk_char_count": 1127,
+    "simplified_chinese_ok_no_mojibake": true,
+    "failure_count_field_in_status": null,
+    "conclusion": "结论：PASS。官方原版验收器已返回 VALIDATION PASS；首次通过时间：2026-11-12T19:10:43+08:00。",
+    "validation_fails": [],
+    "validation_verdict": "PASS",
+    "note": "STATUS.md 正文未单独写失败计数字段；结论为 PASS，对应 EXIT_RG2.validation.json fails=[]、verdict=PASS。首次通过时间 2026-11-12T19:10:43+08:00（Asia/Shanghai）。"
+  },
+  "frozen": {
+    "expected": {
+      "assembled": "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297",
+      "modules": "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399",
+      "rg1_work": "c7c796e05353c1f546da7c7b0acf9af71e917a8b01950e4e92f5620e2aa001d0",
+      "rg1_film": "8f3a4aed5adb31d9c5972aa3cee10f5039addd772a9e9e6db58efc6904b333bf",
+      "g1_film": "182246d2c166a437b4adb8778a13d127475814cf6309ad90fcb2c65fce36168b",
+      "g2_film": "e5e4faeeab6788c8c8f955f401ca1744fc16908da9b5db922e08058ef2473d15"
+    },
+    "before": {
+      "file": "/workspace/tasks/K2_007A01/rerender_rg2/qa/base_sha_before.json",
+      "file_sha256": "db039de9b5ad768cb24f249b3801de9c573859456ae923d8d7c4f9c85d44859f",
+      "verdict": "PASS",
+      "locked_hashes_pass": true,
+      "top_mother_assembled": "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297",
+      "top_mother_modules": "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399",
+      "items": {
+        "assembled": {
+          "check": "mother_assembled",
+          "path": "C:\\Users\\Administrator\\k2_scn01\\v3e_r9_build\\K2_SCN01_assembled_v3e_r9.blend",
+          "sha256": "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297",
+          "expected": "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297",
+          "match": true
+        },
+        "modules": {
+          "check": "mother_modules",
+          "path": "C:\\Users\\Administrator\\k2_scn01\\v3e_r9_build\\K2_SCN01_modules_v3e_r9.blend",
+          "sha256": "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399",
+          "expected": "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399",
+          "match": true
+        },
+        "rg1_work": {
+          "check": "rg1_work",
+          "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg1\\work\\K2_007A01_rerender_rg1.blend",
+          "sha256": "c7c796e05353c1f546da7c7b0acf9af71e917a8b01950e4e92f5620e2aa001d0",
+          "expected": "c7c796e05353c1f546da7c7b0acf9af71e917a8b01950e4e92f5620e2aa001d0",
+          "match": true
+        },
+        "rg1_film": {
+          "check": "rg1_film",
+          "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg1\\out\\K2_007A01_rg1_S01-S04.mp4",
+          "sha256": "8f3a4aed5adb31d9c5972aa3cee10f5039addd772a9e9e6db58efc6904b333bf",
+          "expected": "8f3a4aed5adb31d9c5972aa3cee10f5039addd772a9e9e6db58efc6904b333bf",
+          "match": true
+        },
+        "g1_film": {
+          "check": "g1_film",
+          "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_greybox_g1\\out\\K2_007A01_g1_S01-S04.mp4",
+          "sha256": "182246d2c166a437b4adb8778a13d127475814cf6309ad90fcb2c65fce36168b",
+          "expected": "182246d2c166a437b4adb8778a13d127475814cf6309ad90fcb2c65fce36168b",
+          "match": true
+        },
+        "g2_film": {
+          "check": "g2_film",
+          "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_greybox_g2\\out\\K2_007A01_g2_S05-S06.mp4",
+          "sha256": "e5e4faeeab6788c8c8f955f401ca1744fc16908da9b5db922e08058ef2473d15",
+          "expected": "e5e4faeeab6788c8c8f955f401ca1744fc16908da9b5db922e08058ef2473d15",
+          "match": true
+        }
+      },
+      "all_six_match_expected": true,
+      "rg2_work_copy_in_this_file": {
+        "check": "rg2_work_before",
+        "sha256": "c7c796e05353c1f546da7c7b0acf9af71e917a8b01950e4e92f5620e2aa001d0",
+        "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\work\\K2_007A01_rerender_rg2.blend",
+        "note": "该键是本工作副本当时哈希，不是冻结项；after 中变为终稿属预期。"
+      }
+    },
+    "after": {
+      "file": "/workspace/tasks/K2_007A01/rerender_rg2/qa/base_sha_after.json",
+      "file_sha256": "d5b3fb980f90889d45d6b9f9a491b6ec142ace6ad0be4d013b15dc2cdc0910d5",
+      "verdict": "PASS",
+      "locked_hashes_pass": true,
+      "top_mother_assembled": "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297",
+      "top_mother_modules": "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399",
+      "items": {
+        "assembled": {
+          "check": "mother_assembled",
+          "path": "C:\\Users\\Administrator\\k2_scn01\\v3e_r9_build\\K2_SCN01_assembled_v3e_r9.blend",
+          "sha256": "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297",
+          "expected": "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297",
+          "match": true
+        },
+        "modules": {
+          "check": "mother_modules",
+          "path": "C:\\Users\\Administrator\\k2_scn01\\v3e_r9_build\\K2_SCN01_modules_v3e_r9.blend",
+          "sha256": "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399",
+          "expected": "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399",
+          "match": true
+        },
+        "rg1_work": {
+          "check": "rg1_work",
+          "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg1\\work\\K2_007A01_rerender_rg1.blend",
+          "sha256": "c7c796e05353c1f546da7c7b0acf9af71e917a8b01950e4e92f5620e2aa001d0",
+          "expected": "c7c796e05353c1f546da7c7b0acf9af71e917a8b01950e4e92f5620e2aa001d0",
+          "match": true
+        },
+        "rg1_film": {
+          "check": "rg1_film",
+          "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg1\\out\\K2_007A01_rg1_S01-S04.mp4",
+          "sha256": "8f3a4aed5adb31d9c5972aa3cee10f5039addd772a9e9e6db58efc6904b333bf",
+          "expected": "8f3a4aed5adb31d9c5972aa3cee10f5039addd772a9e9e6db58efc6904b333bf",
+          "match": true
+        },
+        "g1_film": {
+          "check": "g1_film",
+          "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_greybox_g1\\out\\K2_007A01_g1_S01-S04.mp4",
+          "sha256": "182246d2c166a437b4adb8778a13d127475814cf6309ad90fcb2c65fce36168b",
+          "expected": "182246d2c166a437b4adb8778a13d127475814cf6309ad90fcb2c65fce36168b",
+          "match": true
+        },
+        "g2_film": {
+          "check": "g2_film",
+          "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_greybox_g2\\out\\K2_007A01_g2_S05-S06.mp4",
+          "sha256": "e5e4faeeab6788c8c8f955f401ca1744fc16908da9b5db922e08058ef2473d15",
+          "expected": "e5e4faeeab6788c8c8f955f401ca1744fc16908da9b5db922e08058ef2473d15",
+          "match": true
+        }
+      },
+      "all_six_match_expected": true,
+      "rg2_work_copy_in_this_file": {
+        "check": "rg2_work_before",
+        "sha256": "f5b286bb8123a8df76e6d87086dd4c8118ac78fa3f32813e4962e6b2e4750174",
+        "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg2\\work\\K2_007A01_rerender_rg2.blend",
+        "note": "该键是本工作副本当时哈希，不是冻结项；after 中变为终稿属预期。"
+      }
+    },
+    "before_after_expected_all_match": true
+  },
+  "key_paths": {
+    "keyframe_contact": "/workspace/tasks/K2_007A01/rerender_rg2/qa/keyframe_contact.png",
+    "top_overview": "/workspace/tasks/K2_007A01/rerender_rg2/out/K2_007A01_rg2_top_overview.png",
+    "report": "/workspace/tasks/K2_007A01/rerender_rg2/_collect_report.json",
+    "film": "/workspace/tasks/K2_007A01/rerender_rg2/out/K2_007A01_rg2_S05-S06.mp4",
+    "status": "/workspace/tasks/K2_007A01/rerender_rg2/STATUS.md",
+    "exit": "/workspace/tasks/K2_007A01/rerender_rg2/EXIT_RG2.json",
+    "validation": "/workspace/tasks/K2_007A01/rerender_rg2/EXIT_RG2.validation.json"
+  }
+}

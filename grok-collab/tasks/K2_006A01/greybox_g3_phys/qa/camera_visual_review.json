@@ -1,0 +1,32 @@
+{
+  "session": "01a1d495-2825-7cf1-bef7-dd49dc2db98a",
+  "stage": "G3_PHYS",
+  "checked_at": "2026-11-13T19:31:24.865375+08:00",
+  "result": "PASS_WITH_NOTES",
+  "film_camera_class": "oblique_perspective_follow",
+  "is_straight_down_ortho": false,
+  "method": "人工查看三个参考并排图、最终联系表、160x200小屏联系表及实际G5首帧截图；不把静帧检查当作G5通过",
+  "reviewed": [
+    "out/compare/K2_006A01_g3_phys_S07_sidebyside.png",
+    "out/compare/K2_006A01_g3_phys_S08_sidebyside.png",
+    "out/compare/K2_006A01_g3_phys_S09_sidebyside.png",
+    "qa/keyframe_contact.png",
+    "qa/small_screen_contact.png",
+    "qa/g5_playback/start.png"
+  ],
+  "observations": [
+    "三个并排图两侧都能看到墙顶和立面，成片PERSP 48mm，向下俯角47.745度。",
+    "英雄在画面下方、水平居中，跟随冻结动线；体量约画面高度10.6%至11.7%。",
+    "墙体先完整出现，随后有灰色块体崩开、旋转和落地堆积，双头链球可辨。",
+    "四个复用C18骷髅使用单凸包刚体击退，未使用关节布娃娃。"
+  ],
+  "residual_differences": [
+    "母版警局为不规则房间，参考为规则牢房格；保留已批布局。",
+    "灰模碎块较参考大，局部堆叠较密。",
+    "S09约36秒英雄下半身部分被碎块和家具遮挡，上身与链球仍可辨。",
+    "灰模英雄约占画面高度10.6%至11.7%，参考体量与位置未做逐像素拟合。",
+    "提取点仍为西侧(-2,13)，北侧道路替换保持待验证。"
+  ],
+  "g5_result": "FAIL",
+  "g5_failure_is_preserved": true
+}

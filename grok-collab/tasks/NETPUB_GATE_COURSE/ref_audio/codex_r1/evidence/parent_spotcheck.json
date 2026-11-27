@@ -1,0 +1,41 @@
+{
+  "stage": "AUDIO_R1",
+  "type": "本次 Codex 主会话对本地转写与打包结果的独立抽查",
+  "scope": "B 尾段的旧稿越界、真实时长与新版处理",
+  "checked_at": "2026-11-20T02:41:21+08:00",
+  "tools": [
+    "macOS afinfo",
+    "/usr/bin/shasum -a 256",
+    "逐项核对 B 旧稿末行、Whisper 原始末段、易读稿与 HTML"
+  ],
+  "source": "/Users/zhaohaoyang/Documents/Codex/2026-11-19/NETPUB_GATE_COURSE/ref_audio/raw/ref_audio_B_26m22s_20261119.m4a",
+  "source_sha256": "dc24f6a1fddf26bc3dbfa201f8c6916adea5a17c8cc21036f643fd407c7de2d1",
+  "afinfo_duration_s": 1582.764989,
+  "old_row": "[26:13–26:43] 请不吝点赞订阅订阅并订阅 【模型幻觉：不像讲解内容，且时间已超出音频结尾 26:22.83，不采信】",
+  "browser_container_duration_s": 1582.834649,
+  "old_stamp_end_s": 1603,
+  "old_end_past_decode_s": 20.235011,
+  "old_end_past_container_s": 20.165351,
+  "new_tail_segments": [
+    {
+      "start": 1571.29,
+      "end": 1575.53,
+      "window": 63,
+      "raw_window_start": 13.2,
+      "raw_window_end": 17.44,
+      "text": "我们不要想着靠开箱和卖药",
+      "model_score": 0.5618
+    },
+    {
+      "start": 1575.53,
+      "end": 1582.765,
+      "window": 63,
+      "raw_window_start": 17.44,
+      "raw_window_end": 24.68,
+      "text": "对 这样的游戏不是也不能成就于人吗",
+      "model_score": 0.65812
+    }
+  ],
+  "judgment": "旧稿订阅句及越界时标在对比中可见；易读版说明音频边界和结尾疑点，不把宣传语列为讲者发言。",
+  "result": "PASS"
+}

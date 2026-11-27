@@ -1,0 +1,16 @@
+{
+  "start": "2026-11-26T00:07:15+08:00",
+  "end": "2026-11-26T00:07:18+08:00",
+  "code": 0,
+  "source": "datalens",
+  "sql": "raw/core/sql/source_clock.sql",
+  "sql_sha256": "8de5c8d0ad0200b9580a44b405890cae9ec580cb3b957744f11da9494c41e621",
+  "argv": [
+    "/Users/zhaohaoyang/.local/bin/datalens",
+    "sql",
+    "SELECT CURRENT_TIMEZONE() AS session_zone, CAST(CURRENT_DATE() AS STRING) AS session_date,\n CAST(CURRENT_TIMESTAMP() AS STRING) AS session_instant\n",
+    "--max-rows",
+    "10000",
+    "--json"
+  ]
+}

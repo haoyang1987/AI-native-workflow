@@ -1,0 +1,25 @@
+{
+    "reviewed_at":  "2026-11-17T17:51:22.1593978+08:00",
+    "session":  "01a1e8e5-aa44-7650-b61f-6355d81e7619",
+    "script":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_cache_dynamic_r1_20261117_1726\\qa\\static_copy_preflight.py",
+    "sha256":  "e17c17c6e78bf28aa061ff8b6a6732f07293db883befc893793faa0fd12e4cf1",
+    "verdict":  "PASS",
+    "reviewers":  [
+                      "/root/review_isolation",
+                      "/root"
+                  ],
+    "scope":  "Stage A static copy and identity verification only",
+    "resolution":  "Added second frozen blend SHA check at baseline capture before execution",
+    "previous_unexecuted_sha256":  "0738138753aada03cc7235c045c683a0cae1ba870b8d4a76125e5589ee9c3cc4",
+    "previous_backup":  "qa/script_backups/static_copy_preflight_pre_review_0738138753.py",
+    "blender_execution_authorized":  false,
+    "checks":  [
+                   "Writes only to new paths under W",
+                   "Source opened read-only",
+                   "No process launch or Blender APIs",
+                   "270 exact file-set and two frozen inventories",
+                   "SHA/bytes/mtime_ns checked before and after copy",
+                   "No lock/config/ACL changes"
+               ],
+    "command":  "python -B qa/static_copy_preflight.py"
+}

@@ -1,0 +1,42 @@
+$ErrorActionPreference = 'Stop'
+[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new()
+$OutputEncoding = [Console]::OutputEncoding
+chcp 65001 | Out-Null
+
+function Get-Sha256([string]$Path) {
+  return (Get-FileHash -Algorithm SHA256 -Path $Path).Hash.ToLower()
+}
+
+$dir = 'C:\Users\Administrator\k2_ref_library\v8_3_5_20261126'
+$file = Join-Path $dir 'k2_ref_library_v8_3_5.html'
+$metaPath = Join-Path $dir 'upload_meta.json'
+$listOut = Join-Path $dir 'report_list_before.json'
+$out = Join-Path $dir 'update_library.json'
+
+$meta = Get-Content -Raw -Encoding UTF8 $metaPath | ConvertFrom-Json
+$sha = Get-Sha256 $file
+$bytes = (Get-Item $file).Length
+Write-Output ("WHEN=" + (Get-Date -Format 'yyyy-MM-dd HH:mm:ss zzz'))
+Write-Output ("HOST=" + $env:COMPUTERNAME)
+Write-Output "CLI_VERSION"
+& adclaw-cli --version
+Write-Output ("LIB_SHA=" + $sha)
+Write-Output ("LIB_BYTES=" + $bytes)
+if ($sha -ne $meta.expectSha -or $bytes -ne $meta.bytes) { throw "library sha/bytes mismatch: $sha $bytes" }
+
+$id = '7cb15bca-102d-4bb7-9bac-bd558eceaf01'
+Write-Output "LIST_BEFORE"
+$list = & adclaw-cli report list --keyword 7cb15bca --json
+if ($list -is [System.Array]) { $listText = ($list -join [Environment]::NewLine) } else { $listText = [string]$list }
+Set-Content -Path $listOut -Value $listText -Encoding utf8
+Write-Output $listText
+
+Write-Output ("UPDATE_START=" + $meta.title)
+$json = & adclaw-cli report update $id --if-version 1 --file $file --title $meta.title --summary $meta.summary --json
+$code = $LASTEXITCODE
+if ($json -is [System.Array]) { $text = ($json -join [Environment]::NewLine) } else { $text = [string]$json }
+Set-Content -Path $out -Value $text -Encoding utf8
+Write-Output $text
+Write-Output ("UPDATE_EXIT=" + $code)
+if ($code -ne 0) { throw "adclaw-cli update failed exit=$code output=$text" }
+Write-Output ("UPDATE_OK=" + $out)

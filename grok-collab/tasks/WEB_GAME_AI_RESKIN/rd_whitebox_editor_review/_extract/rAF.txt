@@ -1,0 +1,37 @@
+# 'requestAnimationFrame' total=12 showing=12
+
+----- L176 off=308167 -----
+ndow<"u"&&(window.__THREE__?st("WARNING: Multiple instances of Three.js being imported."):window.__THREE__="187")});function mA(){let i=null,e=!1,t=null,n=null;function r(s,a){n=i.requestAnimationFrame(r),t(s,a)}return{start:function(){e!==!0&&t!==null&&i!==null&&(n=i.requestAnimationFrame(r),e=!0)},stop:function(){i!==null&&i.cancelAnimationFrame(n),e=!1},setAnimationLoop:funct
+
+----- L176 off=308256 -----
+:window.__THREE__="187")});function mA(){let i=null,e=!1,t=null,n=null;function r(s,a){n=i.requestAnimationFrame(r),t(s,a)}return{start:function(){e!==!0&&t!==null&&i!==null&&(n=i.requestAnimationFrame(r),e=!0)},stop:function(){i!==null&&i.cancelAnimationFrame(n),e=!1},setAnimationLoop:function(s){t=s},setContext:function(s){i=s}}}function cS(i){let e=new WeakMap;function t(l,o)
+
+----- L4577 off=2763352 -----
+unning")for(qh+=e;qh>=Lu;){if(qn)for(;pm<qn.trace.length&&qn.trace[pm].tick<=ht.tick;){let t=qn.trace[pm++];Xm(ht,t.held,t)}aJ(ht),qh-=Lu}BM(),Fo?.render(ht,{guide:$p,reticle:!0}),requestAnimationFrame(AM)}var it,RM,xt,ht,Fo,Qn,$r,Vp,$p,Dm,bs,qn,pm,qh,Jm,dM,Ho,Xp,ul,Dt,Ma,Za,xs,yo,aD,Op,mM,MM=be(()=>{eR();oM();Wp();vo();document.title="火力压制 · 定点守城 | 群岛工坊";document.body.className
+
+----- L4585 off=2771825 -----
+preventDefault(),ht.phase==="running"?($r=!$r,tD()):lD()))});mM=null;try{Fo=lM(xs),nD()}catch(i){Yn("无法启动 WebGL 画面，请用支持 WebGL 的 Chrome 或 Edge 打开。"),console.error(i)}eD();rD();Yh();requestAnimationFrame(AM);window.siegeDebug={get state(){return jc(ht)},get config(){return structuredClone(xt)},get enemies(){return structuredClone(ht.enemies)},get recording(){return structuredClone
+
+----- L4734 off=3068794 -----
+window<"u"&&(window.__THREE__?It("WARNING: Multiple instances of Three.js being imported."):window.__THREE__="187");function ku(){let i=null,t=!1,e=null,n=null;function s(r,a){n=i.requestAnimationFrame(s),e(r,a)}return{start:function(){t!==!0&&e!==null&&i!==null&&(n=i.requestAnimationFrame(s),t=!0)},stop:function(){i!==null&&i.cancelAnimationFrame(n),t=!1},setAnimationLoop:funct
+
+----- L4734 off=3068883 -----
+"):window.__THREE__="187");function ku(){let i=null,t=!1,e=null,n=null;function s(r,a){n=i.requestAnimationFrame(s),e(r,a)}return{start:function(){t!==!0&&e!==null&&i!==null&&(n=i.requestAnimationFrame(s),t=!0)},stop:function(){i!==null&&i.cancelAnimationFrame(n),t=!1},setAnimationLoop:function(r){e=r},setContext:function(r){i=r}}}function bf(i){let t=new WeakMap;function e(o,l)
+
+----- L8957 off=3456027 -----
+\`,wc+=t,wc>.07&&(Ue(),wc=0),vn&&(Tc+=t,Tc>.25&&(Tc=0,Math.abs(qe.currentTime-et.clock)>.22&&(qe.currentTime=et.clock),(me||et.mode==="manual"||et.state!=="playing")&&qe.pause())),requestAnimationFrame(ld)}try{hn=new Yo(tt("world"),tn),Ac(),Ue(),tt("loading").hidden=!0,requestAnimationFrame(ld)}catch(i){tt("loading").hidden=!0,tt("error").hidden=!1,tt("error").textContent="白盒启动失
+
+----- L8957 off=3456117 -----
+2&&(qe.currentTime=et.clock),(me||et.mode==="manual"||et.state!=="playing")&&qe.pause())),requestAnimationFrame(ld)}try{hn=new Yo(tt("world"),tn),Ac(),Ue(),tt("loading").hidden=!0,requestAnimationFrame(ld)}catch(i){tt("loading").hidden=!0,tt("error").hidden=!1,tt("error").textContent="白盒启动失败："+i.message,console.error(i)}window.addEventListener("message",i=>{if(i.source!==parent|
+
+----- L8967 off=7134561 -----
+==="play";){let E=Math.min(S,.03333333333333333);iZ(o,E),S-=E}}function j(Z){if(!o)return;let S=u?Math.min(.18,(Z-u)/1e3):0;u=Z,document.hidden||(A(S),J(),c.render(),p?.draw(Z)),f=requestAnimationFrame(j)}function M(){p?.stop(),p=null,cancelAnimationFrame(f),f=0,c?.dispose(),c=null,o=null,r.replaceChildren(),d="",u=0}function B(Z){M(),m=Z,o=eZ(Z),n.download=Z.marchRevision>=3?"晨
+
+----- L8967 off=7135052 -----
+tribute("aria-label","晨湾远征，点击地面或城堡行军"),r.append(h),c=_Z(h,o),h.onpointerup=S=>{if(S.button!==0)return;let E=c.pick(S.clientX,S.clientY);E&&(D(),Yo(o,E,E.id),J())},J(),c.render(),f=requestAnimationFrame(j)}return _t("mDemo").onclick=()=>{o&&(o.auto=!o.auto,o.auto||(o.order=null,o.trail=[],o.destination=null),J())},t.onclick=()=>{if(p){p.stop(),p=null;return}if(m){B(m),o.auto=!0,J
+
+----- L9025 off=7241756 -----
+P)}}}function S(K,b=!1){!c||!h||(h.render(c,K),B(),(b||c.time>=d)&&(d=c.time+.12,Z()))}function E(K){if(!c)return;let b=Math.max(0,Math.min(.12,(K-(u??K))/1e3));u=K,YD(c,b),S(b),f=requestAnimationFrame(E)}function Q(){f&&cancelAnimationFrame(f),f=0,h?.dispose(),h=null,c=null,u=null,d=0,m=null,p=0,g="",D=0,R=[];for(let K of J)K.el.remove();J.length=0,l.textContent="",r.replaceChi
+
+----- L9025 off=7242242 -----
+",()=>{An("playZone").dataset.camera=w.value,c&&(c.cameraMode=w.value,S(0,!0))});function V(K){Q();let b=structuredClone(K);try{c=vj(b),c.cameraMode=w.value,h=_j(t,b),S(.016,!0),f=requestAnimationFrame(E)}catch(ne){throw Q(),ne}}function T(K){if(!c)return;let b=Math.max(0,Math.min(Number(K)||0,300));for(;b>1e-5;){let ne=Math.min(.1,b);YD(c,ne),b-=ne}S(.1,!0)}function $(K){!c||c.

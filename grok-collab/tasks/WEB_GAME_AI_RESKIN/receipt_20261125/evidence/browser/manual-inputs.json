@@ -1,0 +1,220 @@
+{
+  "format": "rift-rescue/input-v1",
+  "build": "006-v0.1-16db29ae4914",
+  "seed": 606,
+  "hz": 60,
+  "ticks": 312,
+  "inputs": [
+    {
+      "tick": 0,
+      "x": 0,
+      "z": 0,
+      "swing": false,
+      "source": "manual"
+    },
+    {
+      "tick": 4,
+      "x": 0,
+      "z": 0,
+      "swing": true,
+      "source": "manual"
+    },
+    {
+      "tick": 61,
+      "x": 0,
+      "z": -1,
+      "swing": true,
+      "source": "manual"
+    },
+    {
+      "tick": 302,
+      "x": 0,
+      "z": 0,
+      "swing": true,
+      "source": "manual"
+    },
+    {
+      "tick": 303,
+      "x": 0,
+      "z": 0,
+      "swing": false,
+      "source": "manual"
+    }
+  ],
+  "events": [
+    {
+      "tick": 134,
+      "type": "wall",
+      "id": "front-0-3",
+      "x": 0.7293,
+      "y": 0.8932,
+      "z": 0.1619,
+      "speed": 17.7539,
+      "minSpeed": 4,
+      "impulse": 43.2663,
+      "threshold": 1.15
+    },
+    {
+      "tick": 134,
+      "type": "wall",
+      "id": "front-1-4",
+      "x": 0.7293,
+      "y": 0.9255,
+      "z": 0.161,
+      "speed": 17.7539,
+      "minSpeed": 4,
+      "impulse": 20.4088,
+      "threshold": 1.15
+    },
+    {
+      "tick": 175,
+      "type": "wall",
+      "id": "front-1-5",
+      "x": 1.3674,
+      "y": 1.2536,
+      "z": 0.1248,
+      "speed": 17.51,
+      "minSpeed": 4,
+      "impulse": 60.0792,
+      "threshold": 1.15
+    },
+    {
+      "tick": 179,
+      "type": "wall",
+      "id": "front-1-3",
+      "x": 0.4085,
+      "y": 1.301,
+      "z": 0.1496,
+      "speed": 11.8003,
+      "minSpeed": 4,
+      "impulse": 43.0128,
+      "threshold": 1.15
+    },
+    {
+      "tick": 186,
+      "type": "wall",
+      "id": "front-0-2",
+      "x": -0.2259,
+      "y": 0.8948,
+      "z": 0.1485,
+      "speed": 10.8445,
+      "minSpeed": 4,
+      "impulse": 17.0191,
+      "threshold": 1.15
+    },
+    {
+      "tick": 187,
+      "type": "wall",
+      "id": "front-1-2",
+      "x": -0.4606,
+      "y": 0.9065,
+      "z": 0.1603,
+      "speed": 10.4979,
+      "minSpeed": 4,
+      "impulse": 39.8672,
+      "threshold": 1.15
+    },
+    {
+      "tick": 196,
+      "type": "wall",
+      "id": "front-0-1",
+      "x": -1.3103,
+      "y": 0.758,
+      "z": 0.179,
+      "speed": 4.7718,
+      "minSpeed": 4,
+      "impulse": 6.8985,
+      "threshold": 1.15
+    },
+    {
+      "tick": 206,
+      "type": "wall",
+      "id": "front-1-1",
+      "x": -1.4585,
+      "y": 1.2951,
+      "z": 0.1711,
+      "speed": 9.6998,
+      "minSpeed": 4,
+      "impulse": 6.0754,
+      "threshold": 1.15
+    },
+    {
+      "tick": 228,
+      "type": "furniture",
+      "id": "cabinet",
+      "x": 0.809,
+      "y": 1.4664,
+      "z": -1.901,
+      "speed": 21.3008,
+      "minSpeed": 4,
+      "impulse": 89.5479,
+      "threshold": 1.4
+    },
+    {
+      "tick": 262,
+      "type": "rescue",
+      "id": "survivor",
+      "x": 0,
+      "y": 0,
+      "z": -3.38
+    },
+    {
+      "tick": 276,
+      "type": "wall",
+      "id": "back-1-4",
+      "x": 1.1109,
+      "y": 1.7941,
+      "z": -4.1583,
+      "speed": 14.7672,
+      "minSpeed": 4,
+      "impulse": 48.1158,
+      "threshold": 1.15
+    }
+  ],
+  "final": {
+    "hero": {
+      "x": -0.3439662255475878,
+      "y": 0,
+      "z": -3.8078598347296064,
+      "yaw": 39.77728636160621,
+      "moving": 0.09669658116833,
+      "swing": false
+    },
+    "ball": {
+      "x": -0.7254325747489929,
+      "y": 1.676574468612671,
+      "z": -3.0263476371765137,
+      "radius": 0.34,
+      "speed": 7.287090598657006
+    },
+    "survivor": {
+      "x": -0.04202645430784998,
+      "y": 0,
+      "z": -3.26052220358446,
+      "rescued": true
+    }
+  },
+  "recording": {
+    "source": "manual",
+    "startTick": 1,
+    "endTick": 312,
+    "width": 540,
+    "height": 960,
+    "targetFps": 30,
+    "hudRequested": false,
+    "mimeType": "video/webm;codecs=vp8",
+    "changes": [
+      {
+        "tick": 1,
+        "hud": false
+      }
+    ],
+    "sourceChanges": [
+      {
+        "tick": 1,
+        "source": "manual"
+      }
+    ],
+    "elapsedMs": 5209
+  }
+}

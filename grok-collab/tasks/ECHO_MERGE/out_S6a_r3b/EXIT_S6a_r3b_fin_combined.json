@@ -1,0 +1,330 @@
+{
+  "stage": "S6a_r3b_fin_combined",
+  "verdict": "PASS",
+  "machine_time_note": "PC time from EXIT_S6a_r3b_fin_pc.json; box time from EXIT_S6a_r3b_fin.json",
+  "checks": [
+    {
+      "name": "png_sizes",
+      "result": "PASS",
+      "evidence": "/workspace/tasks/ECHO_MERGE/out_S6a_r3b/fin_gate/evidence/png_sizes.json",
+      "values": {
+        "s6a_r3b_spell_portrait": {
+          "expected": [
+            820,
+            1180
+          ],
+          "actual": [
+            820,
+            1180
+          ]
+        },
+        "s6a_r3b_spell_landscape": {
+          "expected": [
+            1180,
+            820
+          ],
+          "actual": [
+            1180,
+            820
+          ]
+        },
+        "s6a_r3b_dictation_portrait": {
+          "expected": [
+            820,
+            1180
+          ],
+          "actual": [
+            820,
+            1180
+          ]
+        },
+        "s6a_r3b_dictation_landscape": {
+          "expected": [
+            1180,
+            820
+          ],
+          "actual": [
+            1180,
+            820
+          ]
+        }
+      },
+      "detail": "all 4 PNGs match viewport (portrait 820x1180, landscape 1180x820)",
+      "source": "box_fin"
+    },
+    {
+      "name": "png_rerender_diff",
+      "result": "PASS",
+      "evidence": "C:\\Users\\Administrator\\echo_s6a_r3b\\fin_pc\\evidence\\png_diffs.json",
+      "evidence_sha256": "5684cc2699b6c908c8984090d64faca1d19ca2e4aebef0f6986a305daf49c33d",
+      "values": {
+        "s6a_r3b_spell_portrait": {
+          "diff_ratio": 0.0,
+          "threshold": 0.003,
+          "ok": true,
+          "rerender": "C:\\Users\\Administrator\\echo_s6a_r3b\\fin_pc\\evidence\\rerender\\s6a_r3b_spell_portrait.png",
+          "rerender_sha256": "6b58c8882755a2801db5844f46355f3851131c57ae5de790fe1b0a3d6eaaea93",
+          "diff_png": "C:\\Users\\Administrator\\echo_s6a_r3b\\fin_pc\\evidence\\diff\\s6a_r3b_spell_portrait_diff.png",
+          "diff_png_sha256": "f07327c7608877566f3ede60ba803c22b929f881c7d5b2adde703c101767bf60",
+          "error": null
+        },
+        "s6a_r3b_spell_landscape": {
+          "diff_ratio": 0.0,
+          "threshold": 0.003,
+          "ok": true,
+          "rerender": "C:\\Users\\Administrator\\echo_s6a_r3b\\fin_pc\\evidence\\rerender\\s6a_r3b_spell_landscape.png",
+          "rerender_sha256": "dbea5adf1e2f5f2fead3542028a19c122b0f64e1b26a4b0d38f5199bc414dc4b",
+          "diff_png": "C:\\Users\\Administrator\\echo_s6a_r3b\\fin_pc\\evidence\\diff\\s6a_r3b_spell_landscape_diff.png",
+          "diff_png_sha256": "bc78e797da13b526952b4d2cb62dea2337ca15e7aff94e665f9298f59239f578",
+          "error": null
+        },
+        "s6a_r3b_dictation_portrait": {
+          "diff_ratio": 0.0,
+          "threshold": 0.003,
+          "ok": true,
+          "rerender": "C:\\Users\\Administrator\\echo_s6a_r3b\\fin_pc\\evidence\\rerender\\s6a_r3b_dictation_portrait.png",
+          "rerender_sha256": "1e9c19c699a33e4969b75e6340217c7c120dc44aa6f45374944c906e8b421028",
+          "diff_png": "C:\\Users\\Administrator\\echo_s6a_r3b\\fin_pc\\evidence\\diff\\s6a_r3b_dictation_portrait_diff.png",
+          "diff_png_sha256": "f07327c7608877566f3ede60ba803c22b929f881c7d5b2adde703c101767bf60",
+          "error": null
+        },
+        "s6a_r3b_dictation_landscape": {
+          "diff_ratio": 0.0,
+          "threshold": 0.003,
+          "ok": true,
+          "rerender": "C:\\Users\\Administrator\\echo_s6a_r3b\\fin_pc\\evidence\\rerender\\s6a_r3b_dictation_landscape.png",
+          "rerender_sha256": "3657ae3e0878b4539ce5a5d3a9fff0ea407558a6d3604d0154a77c8ea9d15735",
+          "diff_png": "C:\\Users\\Administrator\\echo_s6a_r3b\\fin_pc\\evidence\\diff\\s6a_r3b_dictation_landscape_diff.png",
+          "diff_png_sha256": "bc78e797da13b526952b4d2cb62dea2337ca15e7aff94e665f9298f59239f578",
+          "error": null
+        }
+      },
+      "detail": "all diffs <= 0.003: s6a_r3b_spell_portrait=0.00000, s6a_r3b_spell_landscape=0.00000, s6a_r3b_dictation_portrait=0.00000, s6a_r3b_dictation_landscape=0.00000",
+      "threshold": 0.003,
+      "source": "pc_fin"
+    },
+    {
+      "name": "visible_text_count",
+      "result": "PASS",
+      "evidence": "/workspace/tasks/ECHO_MERGE/out_S6a_r3b/fin_gate/evidence/text_counts.json",
+      "values": {
+        "s6a_r3b_spell_portrait": {
+          "visible_text_count": 15,
+          "above_keyboard_text_count": 13,
+          "cap_r2": 41,
+          "ok": true
+        },
+        "s6a_r3b_spell_landscape": {
+          "visible_text_count": 15,
+          "above_keyboard_text_count": 13,
+          "cap_r2": 41,
+          "ok": true
+        },
+        "s6a_r3b_dictation_portrait": {
+          "visible_text_count": 12,
+          "above_keyboard_text_count": 10,
+          "cap_r2": 36,
+          "ok": true
+        },
+        "s6a_r3b_dictation_landscape": {
+          "visible_text_count": 12,
+          "above_keyboard_text_count": 10,
+          "cap_r2": 36,
+          "ok": true
+        }
+      },
+      "detail": "spell=15,15 <=41; dictation=12,12 <=36",
+      "caps": {
+        "spell": 41,
+        "dictation": 36
+      },
+      "source": "box_fin"
+    },
+    {
+      "name": "layout_spec_consistency",
+      "result": "PASS",
+      "evidence": "C:\\Users\\Administrator\\echo_s6a_r3b\\fin_pc\\evidence\\layout_spec_cmp.json",
+      "evidence_sha256": "2db97f9a2815a39ed2e14f4280ac4b594b50bda2fe1553388cc391e2c61e3776",
+      "values": {
+        "s6a_r3b_spell_portrait": {
+          "measure_error": null,
+          "spec_cmp_why": [],
+          "spec_max_delta_px": {
+            "keyboard": 0.0,
+            "elements": {
+              "audio_btn": 0.0,
+              "letters": 0.0,
+              "meaning": 0.0,
+              "nav_next": 0.0,
+              "nav_prev": 0.0,
+              "phonetic": 0.0,
+              "progress": 0.0,
+              "retry_counter": 0.0,
+              "skip": 0.0,
+              "submit_text": 0.0
+            },
+            "elements_max": 0.0,
+            "return_key": 0.0,
+            "text_box_max": 0.0,
+            "container_max": 0.0
+          },
+          "visible_text_count": 15,
+          "above_keyboard_text_count": 13
+        },
+        "s6a_r3b_spell_landscape": {
+          "measure_error": null,
+          "spec_cmp_why": [],
+          "spec_max_delta_px": {
+            "keyboard": 0.0,
+            "elements": {
+              "audio_btn": 0.0,
+              "letters": 0.0,
+              "meaning": 0.0,
+              "nav_next": 0.0,
+              "nav_prev": 0.0,
+              "phonetic": 0.0,
+              "progress": 0.0,
+              "retry_counter": 0.0,
+              "skip": 0.0,
+              "submit_text": 0.0
+            },
+            "elements_max": 0.0,
+            "return_key": 0.0,
+            "text_box_max": 0.0,
+            "container_max": 0.0
+          },
+          "visible_text_count": 15,
+          "above_keyboard_text_count": 13
+        },
+        "s6a_r3b_dictation_portrait": {
+          "measure_error": null,
+          "spec_cmp_why": [],
+          "spec_max_delta_px": {
+            "keyboard": 0.0,
+            "elements": {
+              "audio_btn": 0.0,
+              "letters": 0.0,
+              "meaning": 0.0,
+              "nav_next": 0.0,
+              "nav_prev": 0.0,
+              "progress": 0.0,
+              "retry_counter": 0.0,
+              "skip": 0.0,
+              "submit_text": 0.0
+            },
+            "elements_max": 0.0,
+            "return_key": 0.0,
+            "text_box_max": 0.0,
+            "container_max": 0.0
+          },
+          "visible_text_count": 12,
+          "above_keyboard_text_count": 10
+        },
+        "s6a_r3b_dictation_landscape": {
+          "measure_error": null,
+          "spec_cmp_why": [],
+          "spec_max_delta_px": {
+            "keyboard": 0.0,
+            "elements": {
+              "audio_btn": 0.0,
+              "letters": 0.0,
+              "meaning": 0.0,
+              "nav_next": 0.0,
+              "nav_prev": 0.0,
+              "progress": 0.0,
+              "retry_counter": 0.0,
+              "skip": 0.0,
+              "submit_text": 0.0
+            },
+            "elements_max": 0.0,
+            "return_key": 0.0,
+            "text_box_max": 0.0,
+            "container_max": 0.0
+          },
+          "visible_text_count": 12,
+          "above_keyboard_text_count": 10
+        }
+      },
+      "detail": "cmp_spec ok; text_box_max={'s6a_r3b_spell_portrait': 0.0, 's6a_r3b_spell_landscape': 0.0, 's6a_r3b_dictation_portrait': 0.0, 's6a_r3b_dictation_landscape': 0.0}; elements/keyboard/container recorded",
+      "threshold_px": 1.01,
+      "source": "pc_fin"
+    },
+    {
+      "name": "external_links",
+      "result": "PASS",
+      "evidence": "/workspace/tasks/ECHO_MERGE/out_S6a_r3b/fin_gate/evidence/external_links.json",
+      "values": {
+        "total_pattern_hits": 0,
+        "total_http_urls": 0,
+        "files": {
+          "src/s6a_r3b_spell_portrait.html": {
+            "pattern_hits": [],
+            "http_urls": [],
+            "pattern_hit_count": 0,
+            "url_count": 0
+          },
+          "src/s6a_r3b_spell_landscape.html": {
+            "pattern_hits": [],
+            "http_urls": [],
+            "pattern_hit_count": 0,
+            "url_count": 0
+          },
+          "src/s6a_r3b_dictation_portrait.html": {
+            "pattern_hits": [],
+            "http_urls": [],
+            "pattern_hit_count": 0,
+            "url_count": 0
+          },
+          "src/s6a_r3b_dictation_landscape.html": {
+            "pattern_hits": [],
+            "http_urls": [],
+            "pattern_hit_count": 0,
+            "url_count": 0
+          },
+          "LAYOUT_S6a_r3b.html": {
+            "pattern_hits": [],
+            "http_urls": [],
+            "pattern_hit_count": 0,
+            "url_count": 0
+          }
+        }
+      },
+      "detail": "5 HTML files, pattern_hits=0, http(s) urls=0",
+      "source": "box_fin"
+    }
+  ],
+  "sources": {
+    "box_fin": {
+      "path": "/workspace/tasks/ECHO_MERGE/out_S6a_r3b/EXIT_S6a_r3b_fin.json",
+      "sha256": "18d1326299cb0061e448b74fa798091ceef02f0486a2e8ee8abf299bde8ca324",
+      "stage": "S6a_r3b_fin",
+      "verdict": "FAIL",
+      "machine_time": "2026-11-11T20:34:00+08:00",
+      "used_checks": [
+        "png_sizes",
+        "visible_text_count",
+        "external_links"
+      ]
+    },
+    "pc_fin": {
+      "path": "/workspace/tasks/ECHO_MERGE/out_S6a_r3b/EXIT_S6a_r3b_fin_pc.json",
+      "pc_path": "C:\\Users\\Administrator\\echo_s6a_r3b\\fin_pc\\EXIT_S6a_r3b_fin_pc.json",
+      "sha256": "6f6117f3405d02922f02ba836f149af4e5e1a0bf059af14f83d0256d11cec84c",
+      "stage": "S6a_r3b_fin_pc",
+      "verdict": "PASS",
+      "machine_time": "2026-11-11T20:38:08.0822755+08:00",
+      "host": "WIN-GBFB1H6D049",
+      "used_checks": [
+        "png_rerender_diff",
+        "layout_spec_consistency"
+      ]
+    }
+  },
+  "source_zip_sha256": "21b93b5b7b4e6cc6d88507326b8789a0817291a06e01ce7128b23c4a81a20945",
+  "notes": [
+    "①③⑤ 取 box Fin（Linux 上可判定且已 PASS 的项）。",
+    "②④ 取公司 PC Fin（同一套 Windows Chrome / 字体 / 原 gate.cmp_spec 与 png_diff，阈值未放宽）。",
+    "五项全 PASS 则合成 verdict 为 PASS。STATUS 自写 PASS 不计入。",
+    "未改原产物、未部署、未开 S6b、未重开 Codex。"
+  ]
+}

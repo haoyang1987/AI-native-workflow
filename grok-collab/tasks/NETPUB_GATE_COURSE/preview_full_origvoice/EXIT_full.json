@@ -1,0 +1,53 @@
+{
+  "task": "preview_full_origvoice candidate (t1443u / pt1443u)",
+  "status": "PASS",
+  "time": "2026-11-26 09:10 Asia/Shanghai (UTC+8)",
+  "workdir": "/workspace/tasks/NETPUB_GATE_COURSE/preview_full_origvoice",
+  "gemini_not_sent": true,
+  "not_delivered_to_user": true,
+  "old_films_not_overwritten": {
+    "p1_12_rev_mp4_sha256": "19ae4d32f58628246b7731ed8e7e8fd760aee670298d87442b69a8549ea78840",
+    "p1_9_mp4_sha256": "4b0da535b6ffa949a1e7b3d5f29e1d530987db5ba52a6e326cccbbd80db67d25"
+  },
+  "candidate": {
+    "mp4": "/workspace/tasks/NETPUB_GATE_COURSE/preview_full_origvoice/output/网络出版物内容把关要点_全课件原声_字幕校时候选版.mp4",
+    "mp4_bytes": 93720408,
+    "mp4_sha256": "361a9a9fc35d14fd8ba4fdd572bb419af95cc10fb68d6ea83ed29e4f646f245d",
+    "duration_s": 1789.666667,
+    "frames": 53690,
+    "fps": 30,
+    "resolution": "1920x1080",
+    "video": "h264 high@L4.1 crf18 stillimage",
+    "audio": "aac 48kHz stereo 160k",
+    "srt": "/workspace/tasks/NETPUB_GATE_COURSE/preview_full_origvoice/output/网络出版物内容把关要点_全课件原声_字幕校时候选版.srt",
+    "srt_bytes": 40188,
+    "srt_sha256": "4f8737d94e74589ae8ca4997a9ff3ae56b8aebbea1d6634e35c29e48848c7ea8",
+    "ass": "/workspace/tasks/NETPUB_GATE_COURSE/preview_full_origvoice/output/网络出版物内容把关要点_全课件原声_字幕校时候选版.ass",
+    "ass_bytes": 54731,
+    "ass_sha256": "62c406ff135e734cc5d76d4c753e9bd19a7e64888ce23f739d99effbd45914ac",
+    "cues": 457,
+    "pages_in_film": "visible 1-24 (p25 hidden TOC omitted)"
+  },
+  "loudness": {
+    "target_I_LUFS": -17.2,
+    "target_TP_dBTP": -1.5,
+    "full_mix_I_LUFS": -17.3,
+    "full_mix_LRA_LU": 4.1,
+    "full_mix_TP_dBFS": -1.2,
+    "log": "/workspace/tasks/NETPUB_GATE_COURSE/preview_full_origvoice/audio_proc/loudness_process_log.json"
+  },
+  "p23_p24_split": {
+    "source": "audio/p23.m4a",
+    "split_s": 188.766667,
+    "p24_video_s": 3.7,
+    "thank_you_ctc": "188.760-190.640"
+  },
+  "evidence": {
+    "STATUS": "/workspace/tasks/NETPUB_GATE_COURSE/preview_full_origvoice/STATUS.md",
+    "page_map": "/workspace/tasks/NETPUB_GATE_COURSE/preview_full_origvoice/页-音频对应.md",
+    "cues": "/workspace/tasks/NETPUB_GATE_COURSE/preview_full_origvoice/alignment/corrected_cues.json",
+    "timing": "/workspace/tasks/NETPUB_GATE_COURSE/preview_full_origvoice/alignment/page_timing.json",
+    "ffprobe": "/workspace/tasks/NETPUB_GATE_COURSE/preview_full_origvoice/alignment/final_ffprobe.json",
+    "qa_frames": "/workspace/tasks/NETPUB_GATE_COURSE/preview_full_origvoice/alignment/qa"
+  }
+}

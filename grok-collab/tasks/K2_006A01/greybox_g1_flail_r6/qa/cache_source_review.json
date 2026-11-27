@@ -1,0 +1,14 @@
+{
+  "session": "01a1e336-31dd-75d0-8d4d-93a63d65a9ee",
+  "status": "candidate_not_proven_root_cause",
+  "version_tag": "v5.2.4",
+  "observed_initial_state": {"name": "", "index": -1, "use_disk_cache": false, "use_external": false, "is_baked": true, "is_outdated": true},
+  "source_findings": [
+    {"url": "https://raw.githubusercontent.com/blender/blender/v5.2.4/source/blender/blenkernel/intern/pointcache.cc", "lines": [1010, 1295, 1357, 3217], "finding": "Scene rigid-body cache may have owner_id=nullptr. Empty name and negative index reach owner_id-dependent path construction. Memory-to-disk conversion has its own baked-state handling."},
+    {"url": "https://raw.githubusercontent.com/blender/blender/v5.2.4/source/blender/makesrna/intern/rna_object_force.cc", "lines": [283, 946], "finding": "name and index share rna_Cache_idname_change; with disk=false and external=false the callback does not rename disk files."},
+    {"url": "https://raw.githubusercontent.com/blender/blender/v5.2.4/source/blender/makesdna/DNA_ID.h", "lines": [378, 395], "finding": "On x64, five pointer fields precede ID.name, making name+2 offset 0x2A. This is compatible with the supplied failure address, not proof of the actual faulting instruction."},
+    {"url": "https://raw.githubusercontent.com/blender/blender/v5.2.4/source/blender/editors/physics/physics_pointcache.cc", "lines": [154, 303], "finding": "free_bake clears baked state and does not initialize name/index/path."}
+  ],
+  "candidate_minimal_change": "Initialize a unique nonempty cache name and index=0 while disk=false; save, fresh-host reopen, verify actual directory, then one isolated disk-cache toggle. Keep physics, CONFIG and scene content unchanged.",
+  "acceptance": "Only successful new bake, persistent disk file verification and save/reopen transform checks can open phase 4.2."
+}

@@ -1,0 +1,15 @@
+# BRIEF_AUDIO_R1 原始语音重新转写、版本对比、易读优化
+- 负责人 Jarvis；执行 Mac Codex；hop=1；6.2 astra max/default，不开 priority，核 HEADER。
+- 浩洋 2026-11-20 01:38 Asia/Shanghai 原话：「这个也发给codex转换一下出个版本对比看一下，然后做一下易读性优化」「把语音给codex」。必须给原始音频，不是只润色旧稿。
+- 工程 /Users/zhaohaoyang/Documents/Codex/2026-11-19/NETPUB_GATE_COURSE；写集仅 ref_audio/codex_r1/，本阶段锁也在此处，不夺工程根 S0 锁，不改 S0/BRIEF_S0/源PPT/中央规则/市场会话。不打断任何在跑会话，不杀PID12940，不重启app-server，不改sqlite。
+- 输入从 box /workspace/tasks/NETPUB_GATE_COURSE/ref_audio/ 精确复制到 Mac ref_audio/raw/：两份 m4a 原始音频和 TRANSCRIPT_A/B_verbatim.md、TRANSCRIPT_A/B_paragraphs.md、LECTURE_REF.md、META.md。输入只读保留。
+- A ref_audio_A_17m10s_20250605_voicememo.m4a SHA256 a3c66daa3a410cd19b2bfef7ae559467b4e24094bc8a176a003d536f2bbf53f5。
+- B ref_audio_B_26m22s_20261119.m4a SHA256 dc24f6a1fddf26bc3dbfa201f8c6916adea5a17c8cc21036f643fd407c7de2d1。
+- 只读中央规则 AGENTS §6、START.md、会话接续规则和本 BRIEF，不读 TASK 全部历史，无项目规则。
+- 从原始音频实际调用可用转写工具生成新版，记录工具/模型/参数；如不能原生听音频如实记所用链路。优先 Mac 现有本地工具/硬件加速，不上传新第三方、不购买、不读无关密钥；不在box重跑旧慢进程。先测一分钟中文质量再整段，最多试两个方案。
+- A/B 保持独立、带时间戳，不强拼一次录音。专名、法条/文号/次数听不清保留【待核】，不靠常识补法规，不联网找法规替代音频。旧稿仅作对照，改旧稿不能称重新转写。新版不保证更准，不编人工准确率。
+- 易读版允许分段/小标题/去口头重复，保留含义、限制条件和重要示例，保留待核，不变配音，不塞进第一章。
+- 交付：A/B 新版带时间戳底稿、A/B 易读文本；一份离线可读中文 HTML 对比（非幻灯片）：原稿/新版/易读版清楚区分，A/B 可切换，时间逐段对应，具体差异及依据、待核清单，不能只有噪声字符diff。可编辑文本保留，不覆盖旧稿。
+- 必检：原音SHA不变；A/B均有结果或明确缺口；中文无乱码；HTML离线可读；STATUS.md、EXIT_AUDIO_R1.json 含 result/session/stage/evidence路径+全SHA；runner校验路径/哈希/新鲜度，父端抽一项。禁止仅口头报成功。
+- 2026-11-20 02:00 Asia/Shanghai 浩洋 t1171u 明确授权：「那你还是直接派单吧，然后给我个结果」。本轮直接用 Mac Codex 后台 exec 新会话，不再等待桌面可见性；如实说明后台执行，不冒称手机可见。不得重启桌面、app-server，不改其他会话。
+- HEADER_OK后90分钟收口，到点保存结果及缺口，不重启/轮询；无工具转写时留证报阻塞，不能冒充已听音。不铺开PPT，不开配音/字幕/成片，不对外发送发布。

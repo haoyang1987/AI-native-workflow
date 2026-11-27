@@ -1,6 +1,8 @@
 # K2_004P01 N3 资源冲刺（Resource Rush）
 > 本卡是该任务唯一准的版本。查不到写"待补"，不编；区分 事实 / 假设 / 待验证。
 - 编号：K2_004P01　项目：K2　类型：P（试玩）　序号：01
+- 当前版本：v2.6（v2.6b，包 5a1c5143…；冻结，任务已暂停）
+- 负责人：卡头未写；下一步第 1 项归 UX（找参考），重启由 Jarvis
 - 状态：已暂停（2026-10-20 21:43 浩洋叫停；学习门槛不过，等 UX 参考后再重启）
 - 更新：2026-10-20 21:43（UTC+8）by Jarvis（浩洋叫停，等参考）
 - 来源：`/workspace/playable/n3_v2/STATUS.md`、`/workspace/playable/N3_READABILITY_v2.md`、`/workspace/playable/N3_PRIORITY_GRAYBOX.md`、`/workspace/playable/n3_ACCEPTANCE.md`
@@ -79,3 +81,5 @@
 | 时间 | 版本 | 局数 | 结果 |
 |---|---|---|---|
 | 2026-10-17 时间待补 | v1 | 待补 | "完全看不懂"（转述） |
+
+## 2026-11-05 12:16 Asia/Shanghai · Jarvis 刷新卡头（按末段归并，历史不动）
