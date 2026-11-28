@@ -1,0 +1,122 @@
+{
+  "stage": "REVISE_TECH_PLAN",
+  "header_ok_time": "2026-11-28T01:49:57+08:00",
+  "deadline_time": "2026-11-28T03:19:57+08:00",
+  "timezone": "Asia/Shanghai",
+  "model": "gpt-6.2-astra",
+  "reasoning_effort": "ultra",
+  "service_tier": "default",
+  "service_tier_rollout": "default",
+  "service_tier_evidence": "explicit CLI override service_tier=default; no priority flag; --ignore-user-config plus windows.sandbox=elevated; thread_settings_applied.service_tier verified",
+  "session_id": "01a21e20-c5bf-7972-a599-7a834fc17977",
+  "runner_pid": 55980,
+  "codex_pid": 66304,
+  "workdir": "C:\\Users\\Administrator\\codex-runs\\006_workflow_v2_revise_techplan",
+  "machineId": "d812de87-cbd5-4df2-999c-d02ba6616ca1",
+  "machine": "BJQJPC-0853",
+  "sandbox": {
+    "type": "workspace-write",
+    "network_access": false,
+    "exclude_tmpdir_env_var": false,
+    "exclude_slash_tmp": false
+  },
+  "permission_profile": {
+    "type": "managed",
+    "file_system": {
+      "type": "restricted",
+      "entries": [
+        {
+          "path": {
+            "type": "special",
+            "value": {
+              "kind": "root"
+            }
+          },
+          "access": "read"
+        },
+        {
+          "path": {
+            "type": "path",
+            "path": "C:\\Users\\Administrator\\codex-runs\\006_workflow_v2_revise_techplan"
+          },
+          "access": "write"
+        },
+        {
+          "path": {
+            "type": "special",
+            "value": {
+              "kind": "slash_tmp"
+            }
+          },
+          "access": "write"
+        },
+        {
+          "path": {
+            "type": "special",
+            "value": {
+              "kind": "tmpdir"
+            }
+          },
+          "access": "write"
+        },
+        {
+          "path": {
+            "type": "path",
+            "path": "C:\\Users\\Administrator\\codex-runs\\006_workflow_v2_revise_techplan\\.git"
+          },
+          "access": "read",
+          "missing_path_behavior": "skip"
+        },
+        {
+          "path": {
+            "type": "path",
+            "path": "C:\\Users\\Administrator\\codex-runs\\006_workflow_v2_revise_techplan\\.agents"
+          },
+          "access": "read",
+          "missing_path_behavior": "skip"
+        },
+        {
+          "path": {
+            "type": "path",
+            "path": "C:\\Users\\Administrator\\codex-runs\\006_workflow_v2_revise_techplan\\.codex"
+          },
+          "access": "read",
+          "missing_path_behavior": "skip"
+        },
+        {
+          "path": {
+            "type": "path",
+            "path": "C:\\Users\\Administrator\\codex-runs\\006_workflow_v2_revise_techplan\\.aws"
+          },
+          "access": "read",
+          "missing_path_behavior": "skip"
+        }
+      ]
+    },
+    "network": "restricted"
+  },
+  "approval_policy": "never",
+  "cli_version": "0.171.0-alpha.13.2",
+  "codex_exe": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1120.6357.0_x64__2p2nqsd0c76g0\\app\\resources\\codex.exe",
+  "rollout_path": "C:\\Users\\Administrator\\.codex\\sessions\\2026\\11\\28\\rollout-2026-11-28T01-49-54-01a21e20-c5bf-7972-a599-7a834fc17977.jsonl",
+  "session_started_at_shanghai": "2026-11-28T01:49:55.304000+08:00",
+  "new_session_not_resume": true,
+  "not_resume_of": [
+    "01a21d0f-b664-7963-98d9-84c35a422a37",
+    "01a21db6-078a-7231-a7a1-d6140ac3fc99",
+    "01a21bbb-5f7a-7351-abe4-6502ab9e5dd8",
+    "01a21d0f",
+    "01a21db6",
+    "01a21bbb",
+    "01a21aff",
+    "01a21738",
+    "01a21712",
+    "01a21735",
+    "01a21746",
+    "01a21797",
+    "01a2132e",
+    "01a21690",
+    "01a21183"
+  ],
+  "brief_sha256_at_header": "79dcfc065182f11fd61da1c88f1e53dec6a858cb009d96b4159e8bfd559c70f1"
+}

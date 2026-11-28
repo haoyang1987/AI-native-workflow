@@ -1,0 +1,83 @@
+{
+  "source": [
+    "input.jsonl",
+    "gameplay.json",
+    "live/runtime.json",
+    "live/ticks.jsonl",
+    "live/events.jsonl",
+    "live/settlement.json"
+  ],
+  "comparisons": [
+    {
+      "name": "replay",
+      "paths": [
+        "replay/runtime.json",
+        "replay/ticks.jsonl",
+        "replay/events.jsonl",
+        "replay/settlement.json"
+      ],
+      "same_input": true,
+      "same_gameplay": true,
+      "same_initial_build": true,
+      "tick_counts": [
+        10665,
+        10665
+      ],
+      "first_mismatch_tick": null,
+      "events_match": true,
+      "settlement_match": true,
+      "skin_sha": [
+        "23427df11e49fcd77d5d338abb2570bb4dad0515836944f6f40b1b1b86b914ab",
+        "23427df11e49fcd77d5d338abb2570bb4dad0515836944f6f40b1b1b86b914ab"
+      ]
+    },
+    {
+      "name": "reskin",
+      "paths": [
+        "reskin/runtime.json",
+        "reskin/ticks.jsonl",
+        "reskin/events.jsonl",
+        "reskin/settlement.json"
+      ],
+      "same_input": true,
+      "same_gameplay": true,
+      "same_initial_build": true,
+      "tick_counts": [
+        10665,
+        10665
+      ],
+      "first_mismatch_tick": null,
+      "events_match": true,
+      "settlement_match": true,
+      "skin_sha": [
+        "23427df11e49fcd77d5d338abb2570bb4dad0515836944f6f40b1b1b86b914ab",
+        "ab1c315a07636a8911375230023d8f7f93268fc389792ddef7f93111bdde06e9"
+      ]
+    }
+  ],
+  "events_count": 193,
+  "conservation": {
+    "brick_total": 36,
+    "brick_expected": 36,
+    "coin_total": 36,
+    "coin_balance_and_cost": 36
+  },
+  "settlement": {
+    "tick": 10665,
+    "input_sha": "407192883f1a8a8c993aa39b45f2330013f8594331dcb5d64eb4e560ce6b9801",
+    "gameplay_sha": "77cea078c7dee09ffa1c3a2fabe50976585cba4d89f0b76abda1136c2953f7be",
+    "walls_broken": 12,
+    "skeletons_defeated": 6,
+    "rescued_at_base": 3,
+    "ball_level": 3,
+    "warehouse_tier": 2,
+    "coins_collected": 36,
+    "coins_spent": 22,
+    "coins_balance": 14,
+    "bricks_ground": 0,
+    "bricks_carried": 0,
+    "bricks_stored": 16,
+    "bricks_pledged": 0,
+    "bricks_spent": 20
+  }
+}

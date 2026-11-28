@@ -1,0 +1,5767 @@
+{
+  "check": "frozen_warehouse_upgrade_pad_occluded",
+  "source": [
+    "CREATIVE_PLAN.md:48",
+    "TECH_PLAN.md:73",
+    "TECH_PLAN.md:75",
+    "TECH_PLAN.md:129"
+  ],
+  "renderer": "Three.js SVGRenderer with the runtime render scene and orthographic camera; sampled PNGs composed with the runtime HUD",
+  "camera": {
+    "tick": 0,
+    "position": [
+      0,
+      14.920241378202588,
+      18.4
+    ],
+    "direction": [
+      0,
+      -0.6819983600624986,
+      -0.7313537016191706
+    ],
+    "pitch_deg": 43,
+    "ortho": [
+      -5.4,
+      5.4,
+      -9.600000000000001,
+      9.600000000000001
+    ],
+    "zoom": 1
+  },
+  "measurement": "Raycaster through actual warehouse-upgrade pad footprint on each submitted tick frame; sample rays checked against Rapier wall pieces",
+  "wall": {
+    "entity": "boundary/south",
+    "north_face_z": 7.79,
+    "south_face_z": 8.21,
+    "wall_top": 2.4,
+    "runtime_colliders": 121
+  },
+  "pad": {
+    "entity": "warehouse-upgrade",
+    "center": [
+      -2.15,
+      0,
+      6.35
+    ],
+    "radius": 0.65,
+    "actual_geometry_top": 0.018000000000000002
+  },
+  "whole_pad_ray_bounds": {
+    "formula": "Y_at_Z = Y_pad + (Z_wall - Z_pad) * (camera_direction_y / camera_direction_z)",
+    "north_face_min_y": 0.7366869180487529,
+    "north_face_max_y": 1.9669565300277139,
+    "south_face_max_y": 2.358612866205532,
+    "shortfall_below_wall_top_at_north": 0.43304346997228604
+  },
+  "sample_ticks": [
+    0,
+    180
+  ],
+  "png_ticks": [
+    0,
+    36,
+    72,
+    108,
+    180
+  ],
+  "per_tick": 49,
+  "ray_count": 8869,
+  "in_camera_viewport_count": 8869,
+  "first_hit_south_wall_count": 8869,
+  "sampled_max_north_cross_y": 1.9669565300277139,
+  "sampled_max_south_cross_y": 2.358612866205532,
+  "checked_rapier_rays": [
+    {
+      "tick": 0,
+      "point": [
+        -2.15,
+        0.018000000000000002,
+        6.35
+      ],
+      "first_hit": "boundary/south",
+      "ray_distance_m": 16.432886123657227
+    },
+    {
+      "tick": 0,
+      "point": [
+        -1.5,
+        0.018000000000000002,
+        6.35
+      ],
+      "first_hit": "boundary/south",
+      "ray_distance_m": 16.432886123657227
+    },
+    {
+      "tick": 0,
+      "point": [
+        -2.15,
+        0.018000000000000002,
+        7
+      ],
+      "first_hit": "boundary/south",
+      "ray_distance_m": 16.846269607543945
+    },
+    {
+      "tick": 0,
+      "point": [
+        -2.8,
+        0.018000000000000002,
+        6.35
+      ],
+      "first_hit": "boundary/south",
+      "ray_distance_m": 16.432886123657227
+    },
+    {
+      "tick": 0,
+      "point": [
+        -2.15,
+        0.018000000000000002,
+        5.699999999999999
+      ],
+      "first_hit": "boundary/south",
+      "ray_distance_m": 16.01950454711914
+    },
+    {
+      "tick": 36,
+      "point": [
+        -2.15,
+        0.018000000000000002,
+        6.35
+      ],
+      "first_hit": "boundary/south",
+      "ray_distance_m": 16.432886123657227
+    },
+    {
+      "tick": 36,
+      "point": [
+        -1.5,
+        0.018000000000000002,
+        6.35
+      ],
+      "first_hit": "boundary/south",
+      "ray_distance_m": 16.432886123657227
+    },
+    {
+      "tick": 36,
+      "point": [
+        -2.15,
+        0.018000000000000002,
+        7
+      ],
+      "first_hit": "boundary/south",
+      "ray_distance_m": 16.846269607543945
+    },
+    {
+      "tick": 36,
+      "point": [
+        -2.8,
+        0.018000000000000002,
+        6.35
+      ],
+      "first_hit": "boundary/south",
+      "ray_distance_m": 16.432886123657227
+    },
+    {
+      "tick": 36,
+      "point": [
+        -2.15,
+        0.018000000000000002,
+        5.699999999999999
+      ],
+      "first_hit": "boundary/south",
+      "ray_distance_m": 16.01950454711914
+    },
+    {
+      "tick": 72,
+      "point": [
+        -2.15,
+        0.018000000000000002,
+        6.35
+      ],
+      "first_hit": "boundary/south",
+      "ray_distance_m": 16.432886123657227
+    },
+    {
+      "tick": 72,
+      "point": [
+        -1.5,
+        0.018000000000000002,
+        6.35
+      ],
+      "first_hit": "boundary/south",
+      "ray_distance_m": 16.432886123657227
+    },
+    {
+      "tick": 72,
+      "point": [
+        -2.15,
+        0.018000000000000002,
+        7
+      ],
+      "first_hit": "boundary/south",
+      "ray_distance_m": 16.846269607543945
+    },
+    {
+      "tick": 72,
+      "point": [
+        -2.8,
+        0.018000000000000002,
+        6.35
+      ],
+      "first_hit": "boundary/south",
+      "ray_distance_m": 16.432886123657227
+    },
+    {
+      "tick": 72,
+      "point": [
+        -2.15,
+        0.018000000000000002,
+        5.699999999999999
+      ],
+      "first_hit": "boundary/south",
+      "ray_distance_m": 16.01950454711914
+    },
+    {
+      "tick": 108,
+      "point": [
+        -2.15,
+        0.018000000000000002,
+        6.35
+      ],
+      "first_hit": "boundary/south",
+      "ray_distance_m": 16.432886123657227
+    },
+    {
+      "tick": 108,
+      "point": [
+        -1.5,
+        0.018000000000000002,
+        6.35
+      ],
+      "first_hit": "boundary/south",
+      "ray_distance_m": 16.432886123657227
+    },
+    {
+      "tick": 108,
+      "point": [
+        -2.15,
+        0.018000000000000002,
+        7
+      ],
+      "first_hit": "boundary/south",
+      "ray_distance_m": 16.846269607543945
+    },
+    {
+      "tick": 108,
+      "point": [
+        -2.8,
+        0.018000000000000002,
+        6.35
+      ],
+      "first_hit": "boundary/south",
+      "ray_distance_m": 16.432886123657227
+    },
+    {
+      "tick": 108,
+      "point": [
+        -2.15,
+        0.018000000000000002,
+        5.699999999999999
+      ],
+      "first_hit": "boundary/south",
+      "ray_distance_m": 16.01950454711914
+    },
+    {
+      "tick": 180,
+      "point": [
+        -2.15,
+        0.018000000000000002,
+        6.35
+      ],
+      "first_hit": "boundary/south",
+      "ray_distance_m": 16.432886123657227
+    },
+    {
+      "tick": 180,
+      "point": [
+        -1.5,
+        0.018000000000000002,
+        6.35
+      ],
+      "first_hit": "boundary/south",
+      "ray_distance_m": 16.432886123657227
+    },
+    {
+      "tick": 180,
+      "point": [
+        -2.15,
+        0.018000000000000002,
+        7
+      ],
+      "first_hit": "boundary/south",
+      "ray_distance_m": 16.846269607543945
+    },
+    {
+      "tick": 180,
+      "point": [
+        -2.8,
+        0.018000000000000002,
+        6.35
+      ],
+      "first_hit": "boundary/south",
+      "ray_distance_m": 16.432886123657227
+    },
+    {
+      "tick": 180,
+      "point": [
+        -2.15,
+        0.018000000000000002,
+        5.699999999999999
+      ],
+      "first_hit": "boundary/south",
+      "ray_distance_m": 16.01950454711914
+    }
+  ],
+  "actual_npc_north_bounds": {
+    "A-skeleton-1": {
+      "full_model_max_z": -0.7718787491321564,
+      "capsule_max_z": -0.7949999570846558
+    },
+    "A-refugee": {
+      "full_model_max_z": -0.7463051045218511,
+      "capsule_max_z": -0.7949999570846558
+    }
+  },
+  "ticks": [
+    {
+      "tick": 0,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487529,
+        1.9669565300277139
+      ],
+      "south_face_y": [
+        1.1463432542265715,
+        2.358612866205532
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7463051045218511,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.7900000262260437,
+        1.04,
+        -0.7999999618530274
+      ],
+      "refugee_hand_q": 1.786012033337502
+    },
+    {
+      "tick": 1,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487529,
+        1.9669565300277139
+      ],
+      "south_face_y": [
+        1.1463432542265715,
+        2.358612866205532
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7463051045218511,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.7900000262260437,
+        1.04,
+        -0.7999999618530274
+      ],
+      "refugee_hand_q": 1.786012033337502
+    },
+    {
+      "tick": 2,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7465595358532858,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.7905708215122819,
+        1.0402853976431192,
+        -0.8002473064770639
+      ],
+      "refugee_hand_q": 1.78652808357401
+    },
+    {
+      "tick": 3,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.747321027109334,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.7922788632742125,
+        1.0411394185240845,
+        -0.8009874579072338
+      ],
+      "refugee_hand_q": 1.7880723068296351
+    },
+    {
+      "tick": 4,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7485841791395677,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.7951111522826835,
+        1.0425555630283199,
+        -0.8022147831442379
+      ],
+      "refugee_hand_q": 1.7906329506329741
+    },
+    {
+      "tick": 5,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7503400219203158,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.7990461331081574,
+        1.044523053441057,
+        -0.8039199415019433
+      ],
+      "refugee_hand_q": 1.7941905269385254
+    },
+    {
+      "tick": 6,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.8040538581705462,
+        1.0470269159722514,
+        -0.8060899556956451
+      ],
+      "refugee_hand_q": 1.7987179604424797
+    },
+    {
+      "tick": 7,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.810096215658378,
+        1.0500480947161672,
+        -0.8087083106070388
+      ],
+      "refugee_hand_q": 1.8041807946421327
+    },
+    {
+      "tick": 8,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.817127219582695,
+        1.0535635966783257,
+        -0.8117550789742429
+      ],
+      "refugee_hand_q": 1.810537454070676
+    },
+    {
+      "tick": 9,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.825093359758197,
+        1.0575466667660767,
+        -0.8152070730502938
+      ],
+      "refugee_hand_q": 1.8177395607116023
+    },
+    {
+      "tick": 10,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.8339340090480616,
+        1.061966991411009,
+        -0.8190380210759017
+      ],
+      "refugee_hand_q": 1.8257323021846235
+    },
+    {
+      "tick": 11,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487529,
+        1.9669565300277139
+      ],
+      "south_face_y": [
+        1.1463432542265715,
+        2.358612866205532
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.8435818847730628,
+        1.0667909292735096,
+        -0.8232187672234024
+      ],
+      "refugee_hand_q": 1.8344548489009804
+    },
+    {
+      "tick": 12,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487529,
+        1.9669565300277139
+      ],
+      "south_face_y": [
+        1.1463432542265715,
+        2.358612866205532
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.8539635607733869,
+        1.0719817672736716,
+        -0.8277174934902094
+      ],
+      "refugee_hand_q": 1.8438408170133438
+    },
+    {
+      "tick": 13,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.8650000262260438,
+        1.0775000000000001,
+        -0.8324999618530273
+      ],
+      "refugee_hand_q": 1.8538187736369758
+    },
+    {
+      "tick": 14,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.8766072869649388,
+        1.0833036303694477,
+        -0.8375297748398819
+      ],
+      "refugee_hand_q": 1.8643127804971162
+    },
+    {
+      "tick": 15,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.8886970047271934,
+        1.089348489250575,
+        -0.842768652536859
+      ],
+      "refugee_hand_q": 1.875242971865105
+    },
+    {
+      "tick": 16,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.9011771694606656,
+        1.095588571617311,
+        -0.8481767239213636
+      ],
+      "refugee_hand_q": 1.8865261623848009
+    },
+    {
+      "tick": 17,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.9139527995760042,
+        1.1019763866749803,
+        -0.8537128303046768
+      ],
+      "refugee_hand_q": 1.8980764801633727
+    },
+    {
+      "tick": 18,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487529,
+        1.9669565300277139
+      ],
+      "south_face_y": [
+        1.1463432542265715,
+        2.358612866205532
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.926926664813895,
+        1.1084633192939257,
+        -0.8593348385744295
+      ],
+      "refugee_hand_q": 1.9098060203082534
+    },
+    {
+      "tick": 19,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487529,
+        1.9669565300277139
+      ],
+      "south_face_y": [
+        1.1463432542265715,
+        2.358612866205532
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.9400000262260437,
+        1.115,
+        -0.8649999618530273
+      ],
+      "refugee_hand_q": 1.92162551393645
+    },
+    {
+      "tick": 20,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.9530733876381924,
+        1.1215366807060745,
+        -0.8706650851316251
+      ],
+      "refugee_hand_q": 1.933445007564646
+    },
+    {
+      "tick": 21,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.9660472528760833,
+        1.1280236133250199,
+        -0.8762870934013778
+      ],
+      "refugee_hand_q": 1.9451745477095268
+    },
+    {
+      "tick": 22,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.9788228829914218,
+        1.1344114283826892,
+        -0.8818231997846913
+      ],
+      "refugee_hand_q": 1.9567248654880989
+    },
+    {
+      "tick": 23,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487529,
+        1.9669565300277139
+      ],
+      "south_face_y": [
+        1.1463432542265715,
+        2.358612866205532
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.991303047724894,
+        1.140651510749425,
+        -0.8872312711691959
+      ],
+      "refugee_hand_q": 1.968008056007795
+    },
+    {
+      "tick": 24,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0033927654871486,
+        1.1466963696305525,
+        -0.8924701488661728
+      ],
+      "refugee_hand_q": 1.9789382473757833
+    },
+    {
+      "tick": 25,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0150000262260437,
+        1.1525,
+        -0.8974999618530274
+      ],
+      "refugee_hand_q": 1.9894322542359237
+    },
+    {
+      "tick": 26,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0260364916787006,
+        1.1580182327263284,
+        -0.9022824302158454
+      ],
+      "refugee_hand_q": 1.9994102108595562
+    },
+    {
+      "tick": 27,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487529,
+        1.9669565300277139
+      ],
+      "south_face_y": [
+        1.1463432542265715,
+        2.358612866205532
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0364181676790247,
+        1.1632090707264906,
+        -0.9067811564826525
+      ],
+      "refugee_hand_q": 2.0087961789719198
+    },
+    {
+      "tick": 28,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0460660434040259,
+        1.1680330085889912,
+        -0.910961902630153
+      ],
+      "refugee_hand_q": 2.017518725688276
+    },
+    {
+      "tick": 29,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487529,
+        1.9669565300277139
+      ],
+      "south_face_y": [
+        1.1463432542265715,
+        2.358612866205532
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0549066926938904,
+        1.1724533332339233,
+        -0.914792850655761
+      ],
+      "refugee_hand_q": 2.0255114671612975
+    },
+    {
+      "tick": 30,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0628728328693926,
+        1.1764364033216745,
+        -0.9182448447318118
+      ],
+      "refugee_hand_q": 2.0327135738022237
+    },
+    {
+      "tick": 31,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0699038367937095,
+        1.179951905283833,
+        -0.9212916130990159
+      ],
+      "refugee_hand_q": 2.039070233230767
+    },
+    {
+      "tick": 32,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0759461942815411,
+        1.1829730840277488,
+        -0.9239099680104096
+      ],
+      "refugee_hand_q": 2.04453306743042
+    },
+    {
+      "tick": 33,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.08095391934393,
+        1.1854769465589432,
+        -0.9260799822041115
+      ],
+      "refugee_hand_q": 2.0490605009343743
+    },
+    {
+      "tick": 34,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.084888900169404,
+        1.1874444369716801,
+        -0.9277851405618168
+      ],
+      "refugee_hand_q": 2.052618077239925
+    },
+    {
+      "tick": 35,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0877211891778749,
+        1.1888605814759157,
+        -0.9290124657988209
+      ],
+      "refugee_hand_q": 2.0551787210432644
+    },
+    {
+      "tick": 36,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0894292309398055,
+        1.189714602356881,
+        -0.9297526172289908
+      ],
+      "refugee_hand_q": 2.0567229442988895
+    },
+    {
+      "tick": 37,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0900000262260436,
+        1.19,
+        -0.9299999618530274
+      ],
+      "refugee_hand_q": 2.0572389945353975
+    },
+    {
+      "tick": 38,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487529,
+        1.9669565300277139
+      ],
+      "south_face_y": [
+        1.1463432542265715,
+        2.358612866205532
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0894292309398055,
+        1.189714602356881,
+        -0.9297526172289908
+      ],
+      "refugee_hand_q": 2.05672294429889
+    },
+    {
+      "tick": 39,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0877211891778749,
+        1.1888605814759157,
+        -0.9290124657988209
+      ],
+      "refugee_hand_q": 2.0551787210432644
+    },
+    {
+      "tick": 40,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487529,
+        1.9669565300277139
+      ],
+      "south_face_y": [
+        1.1463432542265715,
+        2.358612866205532
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.084888900169404,
+        1.1874444369716801,
+        -0.9277851405618168
+      ],
+      "refugee_hand_q": 2.0526180772399254
+    },
+    {
+      "tick": 41,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.08095391934393,
+        1.1854769465589432,
+        -0.9260799822041115
+      ],
+      "refugee_hand_q": 2.0490605009343743
+    },
+    {
+      "tick": 42,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0759461942815411,
+        1.1829730840277488,
+        -0.9239099680104096
+      ],
+      "refugee_hand_q": 2.04453306743042
+    },
+    {
+      "tick": 43,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0699038367937095,
+        1.179951905283833,
+        -0.9212916130990159
+      ],
+      "refugee_hand_q": 2.039070233230767
+    },
+    {
+      "tick": 44,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487529,
+        1.9669565300277139
+      ],
+      "south_face_y": [
+        1.1463432542265715,
+        2.358612866205532
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0628728328693924,
+        1.1764364033216743,
+        -0.9182448447318118
+      ],
+      "refugee_hand_q": 2.0327135738022237
+    },
+    {
+      "tick": 45,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487529,
+        1.9669565300277139
+      ],
+      "south_face_y": [
+        1.1463432542265715,
+        2.358612866205532
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0549066926938904,
+        1.1724533332339233,
+        -0.914792850655761
+      ],
+      "refugee_hand_q": 2.0255114671612975
+    },
+    {
+      "tick": 46,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0460660434040259,
+        1.1680330085889912,
+        -0.910961902630153
+      ],
+      "refugee_hand_q": 2.017518725688276
+    },
+    {
+      "tick": 47,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487529,
+        1.9669565300277139
+      ],
+      "south_face_y": [
+        1.1463432542265715,
+        2.358612866205532
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0364181676790245,
+        1.1632090707264904,
+        -0.9067811564826525
+      ],
+      "refugee_hand_q": 2.0087961789719193
+    },
+    {
+      "tick": 48,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0260364916787006,
+        1.1580182327263284,
+        -0.9022824302158453
+      ],
+      "refugee_hand_q": 1.999410210859556
+    },
+    {
+      "tick": 49,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0150000262260437,
+        1.1525,
+        -0.8974999618530273
+      ],
+      "refugee_hand_q": 1.9894322542359237
+    },
+    {
+      "tick": 50,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0033927654871486,
+        1.1466963696305525,
+        -0.8924701488661728
+      ],
+      "refugee_hand_q": 1.9789382473757833
+    },
+    {
+      "tick": 51,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487529,
+        1.9669565300277139
+      ],
+      "south_face_y": [
+        1.1463432542265715,
+        2.358612866205532
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.9913030477248939,
+        1.140651510749425,
+        -0.8872312711691958
+      ],
+      "refugee_hand_q": 1.9680080560077948
+    },
+    {
+      "tick": 52,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.9788228829914218,
+        1.1344114283826892,
+        -0.8818231997846913
+      ],
+      "refugee_hand_q": 1.9567248654880989
+    },
+    {
+      "tick": 53,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.9660472528760831,
+        1.1280236133250197,
+        -0.8762870934013778
+      ],
+      "refugee_hand_q": 1.9451745477095264
+    },
+    {
+      "tick": 54,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.9530733876381924,
+        1.1215366807060745,
+        -0.8706650851316251
+      ],
+      "refugee_hand_q": 1.933445007564646
+    },
+    {
+      "tick": 55,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.9400000262260436,
+        1.115,
+        -0.8649999618530273
+      ],
+      "refugee_hand_q": 1.9216255139364495
+    },
+    {
+      "tick": 56,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.9269266648138947,
+        1.1084633192939255,
+        -0.8593348385744295
+      ],
+      "refugee_hand_q": 1.909806020308253
+    },
+    {
+      "tick": 57,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.9139527995760041,
+        1.1019763866749803,
+        -0.8537128303046768
+      ],
+      "refugee_hand_q": 1.8980764801633727
+    },
+    {
+      "tick": 58,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.9011771694606655,
+        1.095588571617311,
+        -0.8481767239213635
+      ],
+      "refugee_hand_q": 1.8865261623848006
+    },
+    {
+      "tick": 59,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.8886970047271934,
+        1.089348489250575,
+        -0.8427686525368588
+      ],
+      "refugee_hand_q": 1.8752429718651047
+    },
+    {
+      "tick": 60,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487529,
+        1.9669565300277139
+      ],
+      "south_face_y": [
+        1.1463432542265715,
+        2.358612866205532
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.8766072869649388,
+        1.0833036303694477,
+        -0.8375297748398819
+      ],
+      "refugee_hand_q": 1.8643127804971167
+    },
+    {
+      "tick": 61,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.8650000262260437,
+        1.0775000000000001,
+        -0.8324999618530273
+      ],
+      "refugee_hand_q": 1.8538187736369758
+    },
+    {
+      "tick": 62,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.8539635607733869,
+        1.0719817672736716,
+        -0.8277174934902094
+      ],
+      "refugee_hand_q": 1.8438408170133433
+    },
+    {
+      "tick": 63,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.8435818847730628,
+        1.0667909292735096,
+        -0.8232187672234024
+      ],
+      "refugee_hand_q": 1.8344548489009802
+    },
+    {
+      "tick": 64,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.8339340090480614,
+        1.0619669914110088,
+        -0.8190380210759017
+      ],
+      "refugee_hand_q": 1.825732302184623
+    },
+    {
+      "tick": 65,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.8250933597581971,
+        1.0575466667660767,
+        -0.8152070730502938
+      ],
+      "refugee_hand_q": 1.8177395607116023
+    },
+    {
+      "tick": 66,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.8171272195826949,
+        1.0535635966783257,
+        -0.8117550789742428
+      ],
+      "refugee_hand_q": 1.8105374540706758
+    },
+    {
+      "tick": 67,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.8100962156583779,
+        1.0500480947161672,
+        -0.8087083106070388
+      ],
+      "refugee_hand_q": 1.8041807946421327
+    },
+    {
+      "tick": 68,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.8040538581705461,
+        1.0470269159722512,
+        -0.8060899556956451
+      ],
+      "refugee_hand_q": 1.7987179604424792
+    },
+    {
+      "tick": 69,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7503400219203159,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.7990461331081575,
+        1.044523053441057,
+        -0.8039199415019433
+      ],
+      "refugee_hand_q": 1.7941905269385254
+    },
+    {
+      "tick": 70,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7485841791395677,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.7951111522826835,
+        1.0425555630283199,
+        -0.8022147831442379
+      ],
+      "refugee_hand_q": 1.7906329506329741
+    },
+    {
+      "tick": 71,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.747321027109334,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.7922788632742125,
+        1.0411394185240843,
+        -0.8009874579072338
+      ],
+      "refugee_hand_q": 1.788072306829635
+    },
+    {
+      "tick": 72,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487529,
+        1.9669565300277139
+      ],
+      "south_face_y": [
+        1.1463432542265715,
+        2.358612866205532
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7465595358532858,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.7905708215122819,
+        1.0402853976431192,
+        -0.8002473064770639
+      ],
+      "refugee_hand_q": 1.7865280835740103
+    },
+    {
+      "tick": 73,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7463051045218511,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.7900000262260437,
+        1.04,
+        -0.7999999618530274
+      ],
+      "refugee_hand_q": 1.7860120333375016
+    },
+    {
+      "tick": 74,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7465595358532858,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.7905708215122819,
+        1.0402853976431192,
+        -0.8002473064770639
+      ],
+      "refugee_hand_q": 1.78652808357401
+    },
+    {
+      "tick": 75,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.747321027109334,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.7922788632742126,
+        1.0411394185240845,
+        -0.8009874579072338
+      ],
+      "refugee_hand_q": 1.7880723068296351
+    },
+    {
+      "tick": 76,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487529,
+        1.9669565300277139
+      ],
+      "south_face_y": [
+        1.1463432542265715,
+        2.358612866205532
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7485841791395677,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.7951111522826835,
+        1.0425555630283199,
+        -0.8022147831442379
+      ],
+      "refugee_hand_q": 1.7906329506329746
+    },
+    {
+      "tick": 77,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7503400219203159,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.7990461331081574,
+        1.044523053441057,
+        -0.8039199415019433
+      ],
+      "refugee_hand_q": 1.7941905269385254
+    },
+    {
+      "tick": 78,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.8040538581705463,
+        1.0470269159722514,
+        -0.8060899556956451
+      ],
+      "refugee_hand_q": 1.7987179604424797
+    },
+    {
+      "tick": 79,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.810096215658378,
+        1.0500480947161672,
+        -0.8087083106070388
+      ],
+      "refugee_hand_q": 1.8041807946421327
+    },
+    {
+      "tick": 80,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.817127219582695,
+        1.0535635966783257,
+        -0.8117550789742429
+      ],
+      "refugee_hand_q": 1.810537454070676
+    },
+    {
+      "tick": 81,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.8250933597581971,
+        1.0575466667660767,
+        -0.8152070730502938
+      ],
+      "refugee_hand_q": 1.8177395607116023
+    },
+    {
+      "tick": 82,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.8339340090480617,
+        1.061966991411009,
+        -0.8190380210759018
+      ],
+      "refugee_hand_q": 1.8257323021846235
+    },
+    {
+      "tick": 83,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.8435818847730631,
+        1.0667909292735098,
+        -0.8232187672234024
+      ],
+      "refugee_hand_q": 1.8344548489009802
+    },
+    {
+      "tick": 84,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.853963560773387,
+        1.0719817672736716,
+        -0.8277174934902094
+      ],
+      "refugee_hand_q": 1.8438408170133433
+    },
+    {
+      "tick": 85,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.8650000262260439,
+        1.0775000000000001,
+        -0.8324999618530274
+      ],
+      "refugee_hand_q": 1.8538187736369758
+    },
+    {
+      "tick": 86,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.8766072869649391,
+        1.0833036303694477,
+        -0.837529774839882
+      ],
+      "refugee_hand_q": 1.8643127804971162
+    },
+    {
+      "tick": 87,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.8886970047271936,
+        1.089348489250575,
+        -0.842768652536859
+      ],
+      "refugee_hand_q": 1.875242971865105
+    },
+    {
+      "tick": 88,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.9011771694606658,
+        1.095588571617311,
+        -0.8481767239213636
+      ],
+      "refugee_hand_q": 1.8865261623848009
+    },
+    {
+      "tick": 89,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487529,
+        1.9669565300277139
+      ],
+      "south_face_y": [
+        1.1463432542265715,
+        2.358612866205532
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.913952799576004,
+        1.10197638667498,
+        -0.8537128303046768
+      ],
+      "refugee_hand_q": 1.8980764801633727
+    },
+    {
+      "tick": 90,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.9269266648138951,
+        1.1084633192939257,
+        -0.8593348385744296
+      ],
+      "refugee_hand_q": 1.9098060203082534
+    },
+    {
+      "tick": 91,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487529,
+        1.9669565300277139
+      ],
+      "south_face_y": [
+        1.1463432542265715,
+        2.358612866205532
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.940000026226044,
+        1.1150000000000002,
+        -0.8649999618530275
+      ],
+      "refugee_hand_q": 1.9216255139364504
+    },
+    {
+      "tick": 92,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.9530733876381923,
+        1.1215366807060743,
+        -0.8706650851316251
+      ],
+      "refugee_hand_q": 1.933445007564646
+    },
+    {
+      "tick": 93,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487529,
+        1.9669565300277139
+      ],
+      "south_face_y": [
+        1.1463432542265715,
+        2.358612866205532
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.9660472528760835,
+        1.1280236133250199,
+        -0.8762870934013779
+      ],
+      "refugee_hand_q": 1.945174547709527
+    },
+    {
+      "tick": 94,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.978822882991422,
+        1.1344114283826892,
+        -0.8818231997846913
+      ],
+      "refugee_hand_q": 1.9567248654880989
+    },
+    {
+      "tick": 95,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.9913030477248942,
+        1.1406515107494253,
+        -0.8872312711691959
+      ],
+      "refugee_hand_q": 1.9680080560077948
+    },
+    {
+      "tick": 96,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0033927654871486,
+        1.1466963696305525,
+        -0.8924701488661728
+      ],
+      "refugee_hand_q": 1.9789382473757833
+    },
+    {
+      "tick": 97,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0150000262260437,
+        1.1525,
+        -0.8974999618530274
+      ],
+      "refugee_hand_q": 1.9894322542359237
+    },
+    {
+      "tick": 98,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0260364916787008,
+        1.1580182327263286,
+        -0.9022824302158454
+      ],
+      "refugee_hand_q": 1.9994102108595562
+    },
+    {
+      "tick": 99,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0364181676790247,
+        1.1632090707264906,
+        -0.9067811564826525
+      ],
+      "refugee_hand_q": 2.0087961789719193
+    },
+    {
+      "tick": 100,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0460660434040259,
+        1.1680330085889912,
+        -0.910961902630153
+      ],
+      "refugee_hand_q": 2.017518725688276
+    },
+    {
+      "tick": 101,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487529,
+        1.9669565300277139
+      ],
+      "south_face_y": [
+        1.1463432542265715,
+        2.358612866205532
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0549066926938906,
+        1.1724533332339235,
+        -0.914792850655761
+      ],
+      "refugee_hand_q": 2.0255114671612975
+    },
+    {
+      "tick": 102,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0628728328693926,
+        1.1764364033216745,
+        -0.9182448447318118
+      ],
+      "refugee_hand_q": 2.0327135738022237
+    },
+    {
+      "tick": 103,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0699038367937097,
+        1.179951905283833,
+        -0.921291613099016
+      ],
+      "refugee_hand_q": 2.039070233230767
+    },
+    {
+      "tick": 104,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0759461942815411,
+        1.1829730840277488,
+        -0.9239099680104096
+      ],
+      "refugee_hand_q": 2.04453306743042
+    },
+    {
+      "tick": 105,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.08095391934393,
+        1.1854769465589432,
+        -0.9260799822041115
+      ],
+      "refugee_hand_q": 2.0490605009343743
+    },
+    {
+      "tick": 106,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.084888900169404,
+        1.1874444369716801,
+        -0.9277851405618168
+      ],
+      "refugee_hand_q": 2.052618077239925
+    },
+    {
+      "tick": 107,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0877211891778749,
+        1.1888605814759157,
+        -0.9290124657988209
+      ],
+      "refugee_hand_q": 2.0551787210432644
+    },
+    {
+      "tick": 108,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0894292309398055,
+        1.189714602356881,
+        -0.9297526172289908
+      ],
+      "refugee_hand_q": 2.0567229442988895
+    },
+    {
+      "tick": 109,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487529,
+        1.9669565300277139
+      ],
+      "south_face_y": [
+        1.1463432542265715,
+        2.358612866205532
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0900000262260436,
+        1.19,
+        -0.9299999618530274
+      ],
+      "refugee_hand_q": 2.057238994535398
+    },
+    {
+      "tick": 110,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0894292309398055,
+        1.189714602356881,
+        -0.9297526172289908
+      ],
+      "refugee_hand_q": 2.0567229442988895
+    },
+    {
+      "tick": 111,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0877211891778749,
+        1.1888605814759157,
+        -0.9290124657988208
+      ],
+      "refugee_hand_q": 2.0551787210432644
+    },
+    {
+      "tick": 112,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.084888900169404,
+        1.1874444369716801,
+        -0.9277851405618168
+      ],
+      "refugee_hand_q": 2.052618077239925
+    },
+    {
+      "tick": 113,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.08095391934393,
+        1.1854769465589432,
+        -0.9260799822041114
+      ],
+      "refugee_hand_q": 2.049060500934374
+    },
+    {
+      "tick": 114,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0759461942815411,
+        1.1829730840277488,
+        -0.9239099680104096
+      ],
+      "refugee_hand_q": 2.04453306743042
+    },
+    {
+      "tick": 115,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0699038367937095,
+        1.179951905283833,
+        -0.9212916130990159
+      ],
+      "refugee_hand_q": 2.039070233230767
+    },
+    {
+      "tick": 116,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0628728328693922,
+        1.1764364033216743,
+        -0.9182448447318117
+      ],
+      "refugee_hand_q": 2.0327135738022233
+    },
+    {
+      "tick": 117,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0549066926938904,
+        1.1724533332339233,
+        -0.9147928506557609
+      ],
+      "refugee_hand_q": 2.025511467161297
+    },
+    {
+      "tick": 118,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487529,
+        1.9669565300277139
+      ],
+      "south_face_y": [
+        1.1463432542265715,
+        2.358612866205532
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0460660434040256,
+        1.168033008588991,
+        -0.9109619026301529
+      ],
+      "refugee_hand_q": 2.017518725688276
+    },
+    {
+      "tick": 119,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0364181676790247,
+        1.1632090707264906,
+        -0.9067811564826525
+      ],
+      "refugee_hand_q": 2.0087961789719193
+    },
+    {
+      "tick": 120,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0260364916787006,
+        1.1580182327263284,
+        -0.9022824302158453
+      ],
+      "refugee_hand_q": 1.999410210859556
+    },
+    {
+      "tick": 121,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0150000262260437,
+        1.1525,
+        -0.8974999618530273
+      ],
+      "refugee_hand_q": 1.9894322542359237
+    },
+    {
+      "tick": 122,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0033927654871488,
+        1.1466963696305525,
+        -0.8924701488661729
+      ],
+      "refugee_hand_q": 1.9789382473757833
+    },
+    {
+      "tick": 123,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487529,
+        1.9669565300277139
+      ],
+      "south_face_y": [
+        1.1463432542265715,
+        2.358612866205532
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.9913030477248941,
+        1.1406515107494253,
+        -0.8872312711691959
+      ],
+      "refugee_hand_q": 1.968008056007795
+    },
+    {
+      "tick": 124,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.9788228829914221,
+        1.1344114283826892,
+        -0.8818231997846913
+      ],
+      "refugee_hand_q": 1.9567248654880989
+    },
+    {
+      "tick": 125,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487529,
+        1.9669565300277139
+      ],
+      "south_face_y": [
+        1.1463432542265715,
+        2.358612866205532
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.9660472528760833,
+        1.1280236133250199,
+        -0.8762870934013778
+      ],
+      "refugee_hand_q": 1.9451745477095268
+    },
+    {
+      "tick": 126,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.9530733876381919,
+        1.1215366807060743,
+        -0.8706650851316249
+      ],
+      "refugee_hand_q": 1.9334450075646457
+    },
+    {
+      "tick": 127,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.9400000262260437,
+        1.115,
+        -0.8649999618530274
+      ],
+      "refugee_hand_q": 1.9216255139364495
+    },
+    {
+      "tick": 128,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.9269266648138947,
+        1.1084633192939255,
+        -0.8593348385744295
+      ],
+      "refugee_hand_q": 1.909806020308253
+    },
+    {
+      "tick": 129,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.9139527995760042,
+        1.1019763866749803,
+        -0.8537128303046769
+      ],
+      "refugee_hand_q": 1.8980764801633727
+    },
+    {
+      "tick": 130,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.9011771694606656,
+        1.095588571617311,
+        -0.8481767239213636
+      ],
+      "refugee_hand_q": 1.8865261623848009
+    },
+    {
+      "tick": 131,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.8886970047271929,
+        1.0893484892505747,
+        -0.8427686525368587
+      ],
+      "refugee_hand_q": 1.8752429718651045
+    },
+    {
+      "tick": 132,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.8766072869649386,
+        1.0833036303694474,
+        -0.8375297748398818
+      ],
+      "refugee_hand_q": 1.864312780497116
+    },
+    {
+      "tick": 133,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.8650000262260436,
+        1.0775,
+        -0.8324999618530273
+      ],
+      "refugee_hand_q": 1.8538187736369756
+    },
+    {
+      "tick": 134,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.8539635607733863,
+        1.0719817672736713,
+        -0.8277174934902092
+      ],
+      "refugee_hand_q": 1.843840817013343
+    },
+    {
+      "tick": 135,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.8435818847730625,
+        1.0667909292735094,
+        -0.8232187672234021
+      ],
+      "refugee_hand_q": 1.8344548489009798
+    },
+    {
+      "tick": 136,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.8339340090480614,
+        1.0619669914110088,
+        -0.8190380210759016
+      ],
+      "refugee_hand_q": 1.825732302184623
+    },
+    {
+      "tick": 137,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487529,
+        1.9669565300277139
+      ],
+      "south_face_y": [
+        1.1463432542265715,
+        2.358612866205532
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.8250933597581964,
+        1.0575466667660764,
+        -0.8152070730502936
+      ],
+      "refugee_hand_q": 1.817739560711602
+    },
+    {
+      "tick": 138,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487529,
+        1.9669565300277139
+      ],
+      "south_face_y": [
+        1.1463432542265715,
+        2.358612866205532
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.8171272195826949,
+        1.0535635966783257,
+        -0.8117550789742429
+      ],
+      "refugee_hand_q": 1.8105374540706762
+    },
+    {
+      "tick": 139,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487529,
+        1.9669565300277139
+      ],
+      "south_face_y": [
+        1.1463432542265715,
+        2.358612866205532
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.810096215658378,
+        1.0500480947161672,
+        -0.808708310607039
+      ],
+      "refugee_hand_q": 1.804180794642133
+    },
+    {
+      "tick": 140,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.8040538581705462,
+        1.0470269159722514,
+        -0.8060899556956451
+      ],
+      "refugee_hand_q": 1.7987179604424797
+    },
+    {
+      "tick": 141,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487529,
+        1.9669565300277139
+      ],
+      "south_face_y": [
+        1.1463432542265715,
+        2.358612866205532
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7503400219203158,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.7990461331081573,
+        1.0445230534410568,
+        -0.8039199415019432
+      ],
+      "refugee_hand_q": 1.7941905269385254
+    },
+    {
+      "tick": 142,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7485841791395677,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.7951111522826834,
+        1.0425555630283199,
+        -0.8022147831442379
+      ],
+      "refugee_hand_q": 1.7906329506329741
+    },
+    {
+      "tick": 143,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487529,
+        1.9669565300277139
+      ],
+      "south_face_y": [
+        1.1463432542265715,
+        2.358612866205532
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.747321027109334,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.7922788632742125,
+        1.0411394185240843,
+        -0.8009874579072338
+      ],
+      "refugee_hand_q": 1.7880723068296351
+    },
+    {
+      "tick": 144,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7465595358532858,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.7905708215122819,
+        1.040285397643119,
+        -0.8002473064770639
+      ],
+      "refugee_hand_q": 1.7865280835740098
+    },
+    {
+      "tick": 145,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7463051045218511,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.7900000262260437,
+        1.04,
+        -0.7999999618530274
+      ],
+      "refugee_hand_q": 1.7860120333375016
+    },
+    {
+      "tick": 146,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7465595358532858,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.7905708215122819,
+        1.0402853976431192,
+        -0.8002473064770639
+      ],
+      "refugee_hand_q": 1.78652808357401
+    },
+    {
+      "tick": 147,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487529,
+        1.9669565300277139
+      ],
+      "south_face_y": [
+        1.1463432542265715,
+        2.358612866205532
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.747321027109334,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.7922788632742125,
+        1.0411394185240845,
+        -0.8009874579072338
+      ],
+      "refugee_hand_q": 1.7880723068296354
+    },
+    {
+      "tick": 148,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7485841791395678,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.7951111522826835,
+        1.0425555630283199,
+        -0.8022147831442379
+      ],
+      "refugee_hand_q": 1.7906329506329741
+    },
+    {
+      "tick": 149,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7503400219203159,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.7990461331081575,
+        1.044523053441057,
+        -0.8039199415019433
+      ],
+      "refugee_hand_q": 1.7941905269385254
+    },
+    {
+      "tick": 150,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.8040538581705463,
+        1.0470269159722514,
+        -0.8060899556956451
+      ],
+      "refugee_hand_q": 1.7987179604424797
+    },
+    {
+      "tick": 151,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487529,
+        1.9669565300277139
+      ],
+      "south_face_y": [
+        1.1463432542265715,
+        2.358612866205532
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.8100962156583781,
+        1.0500480947161672,
+        -0.808708310607039
+      ],
+      "refugee_hand_q": 1.804180794642133
+    },
+    {
+      "tick": 152,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487529,
+        1.9669565300277139
+      ],
+      "south_face_y": [
+        1.1463432542265715,
+        2.358612866205532
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.8171272195826951,
+        1.0535635966783257,
+        -0.8117550789742429
+      ],
+      "refugee_hand_q": 1.8105374540706762
+    },
+    {
+      "tick": 153,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.8250933597581971,
+        1.0575466667660767,
+        -0.8152070730502938
+      ],
+      "refugee_hand_q": 1.8177395607116023
+    },
+    {
+      "tick": 154,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.833934009048061,
+        1.0619669914110088,
+        -0.8190380210759015
+      ],
+      "refugee_hand_q": 1.825732302184623
+    },
+    {
+      "tick": 155,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487529,
+        1.9669565300277139
+      ],
+      "south_face_y": [
+        1.1463432542265715,
+        2.358612866205532
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.8435818847730631,
+        1.0667909292735096,
+        -0.8232187672234024
+      ],
+      "refugee_hand_q": 1.8344548489009804
+    },
+    {
+      "tick": 156,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.8539635607733869,
+        1.0719817672736716,
+        -0.8277174934902094
+      ],
+      "refugee_hand_q": 1.8438408170133433
+    },
+    {
+      "tick": 157,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.8650000262260442,
+        1.0775000000000003,
+        -0.8324999618530275
+      ],
+      "refugee_hand_q": 1.8538187736369762
+    },
+    {
+      "tick": 158,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.8766072869649388,
+        1.0833036303694477,
+        -0.8375297748398819
+      ],
+      "refugee_hand_q": 1.8643127804971162
+    },
+    {
+      "tick": 159,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487529,
+        1.9669565300277139
+      ],
+      "south_face_y": [
+        1.1463432542265715,
+        2.358612866205532
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.8886970047271936,
+        1.089348489250575,
+        -0.842768652536859
+      ],
+      "refugee_hand_q": 1.8752429718651051
+    },
+    {
+      "tick": 160,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.9011771694606653,
+        1.0955885716173108,
+        -0.8481767239213633
+      ],
+      "refugee_hand_q": 1.8865261623848004
+    },
+    {
+      "tick": 161,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.9139527995760044,
+        1.1019763866749803,
+        -0.853712830304677
+      ],
+      "refugee_hand_q": 1.898076480163373
+    },
+    {
+      "tick": 162,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.9269266648138954,
+        1.108463319293926,
+        -0.8593348385744297
+      ],
+      "refugee_hand_q": 1.9098060203082536
+    },
+    {
+      "tick": 163,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.9400000262260436,
+        1.115,
+        -0.8649999618530273
+      ],
+      "refugee_hand_q": 1.9216255139364495
+    },
+    {
+      "tick": 164,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.9530733876381928,
+        1.1215366807060747,
+        -0.8706650851316253
+      ],
+      "refugee_hand_q": 1.9334450075646465
+    },
+    {
+      "tick": 165,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.966047252876084,
+        1.12802361332502,
+        -0.8762870934013781
+      ],
+      "refugee_hand_q": 1.9451745477095272
+    },
+    {
+      "tick": 166,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487529,
+        1.9669565300277139
+      ],
+      "south_face_y": [
+        1.1463432542265715,
+        2.358612866205532
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.9788228829914216,
+        1.134411428382689,
+        -0.8818231997846911
+      ],
+      "refugee_hand_q": 1.9567248654880989
+    },
+    {
+      "tick": 167,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        0.9913030477248946,
+        1.1406515107494255,
+        -0.8872312711691961
+      ],
+      "refugee_hand_q": 1.9680080560077953
+    },
+    {
+      "tick": 168,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.003392765487149,
+        1.1466963696305528,
+        -0.892470148866173
+      ],
+      "refugee_hand_q": 1.9789382473757837
+    },
+    {
+      "tick": 169,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0150000262260437,
+        1.1525,
+        -0.8974999618530274
+      ],
+      "refugee_hand_q": 1.9894322542359237
+    },
+    {
+      "tick": 170,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0260364916787008,
+        1.1580182327263284,
+        -0.9022824302158454
+      ],
+      "refugee_hand_q": 1.9994102108595562
+    },
+    {
+      "tick": 171,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0364181676790252,
+        1.1632090707264906,
+        -0.9067811564826527
+      ],
+      "refugee_hand_q": 2.0087961789719198
+    },
+    {
+      "tick": 172,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.046066043404026,
+        1.1680330085889912,
+        -0.910961902630153
+      ],
+      "refugee_hand_q": 2.017518725688276
+    },
+    {
+      "tick": 173,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0549066926938906,
+        1.1724533332339235,
+        -0.914792850655761
+      ],
+      "refugee_hand_q": 2.0255114671612975
+    },
+    {
+      "tick": 174,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0628728328693926,
+        1.1764364033216745,
+        -0.9182448447318119
+      ],
+      "refugee_hand_q": 2.0327135738022237
+    },
+    {
+      "tick": 175,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0699038367937097,
+        1.179951905283833,
+        -0.921291613099016
+      ],
+      "refugee_hand_q": 2.039070233230767
+    },
+    {
+      "tick": 176,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0759461942815414,
+        1.1829730840277488,
+        -0.9239099680104097
+      ],
+      "refugee_hand_q": 2.04453306743042
+    },
+    {
+      "tick": 177,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.08095391934393,
+        1.1854769465589432,
+        -0.9260799822041115
+      ],
+      "refugee_hand_q": 2.0490605009343743
+    },
+    {
+      "tick": 178,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487529,
+        1.9669565300277139
+      ],
+      "south_face_y": [
+        1.1463432542265715,
+        2.358612866205532
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.084888900169404,
+        1.1874444369716801,
+        -0.9277851405618168
+      ],
+      "refugee_hand_q": 2.0526180772399254
+    },
+    {
+      "tick": 179,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487525,
+        1.9669565300277132
+      ],
+      "south_face_y": [
+        1.1463432542265712,
+        2.3586128662055312
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0877211891778749,
+        1.1888605814759157,
+        -0.9290124657988209
+      ],
+      "refugee_hand_q": 2.0551787210432644
+    },
+    {
+      "tick": 180,
+      "first_hits": {
+        "boundary/south": 49
+      },
+      "north_face_y": [
+        0.7546869180487529,
+        1.9669565300277139
+      ],
+      "south_face_y": [
+        1.1463432542265715,
+        2.358612866205532
+      ],
+      "actor_north_bounds": {
+        "A-skeleton-1": {
+          "full_model_max_z": -0.7718787491321564,
+          "capsule_max_z": -0.7949999570846558
+        },
+        "A-refugee": {
+          "full_model_max_z": -0.7519999618530273,
+          "capsule_max_z": -0.7949999570846558
+        }
+      },
+      "refugee_hand_tip": [
+        1.0894292309398055,
+        1.189714602356881,
+        -0.9297526172289908
+      ],
+      "refugee_hand_q": 2.05672294429889
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "film_sha256": "e514d241d51f56fcd4bc4c39512dc9fce7470fb4fd4d6b25b8beede0cb05a7f9",
+  "silent": {
+    "pass": true,
+    "observation": "本机可见 ffplay -an、1.0×、-noframedrop 全段播放，编码文件无音轨；745 个时刻连续，均完成解码。",
+    "evidence": "qa/g5_playback.json"
+  },
+  "small_screen": {
+    "pass": true,
+    "observation": "核对 360×450 播放窗口中的 8 次可见截图。小屏可辨两侧推进、小队倒地、黑框和宣传棚切换。",
+    "evidence": "qa/playback_contact.jpg",
+    "physical_handset_tested": false
+  },
+  "contact_sheet": {
+    "pass": true,
+    "path": "qa/greybox_contact_sheet.jpg",
+    "observation": "已查看最终视频解码的 15 个时刻以及各镜 RG5 同帧对照。"
+  },
+  "untextured_grey": {
+    "pass": true,
+    "image_texture_count": 0,
+    "colored_material_count": 0,
+    "evidence": "qa/grey_materials.json"
+  },
+  "stage": "G5"
+}

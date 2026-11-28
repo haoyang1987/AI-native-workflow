@@ -1,0 +1,42 @@
+[
+    {
+        "ProcessId":  55980,
+        "ParentProcessId":  61632,
+        "Name":  "python.exe",
+        "CreationDate":  "\/Date(1795801793682)\/",
+        "ExecutablePath":  "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "CommandLine":  "\"C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe\" -X utf8 \"C:\\Users\\Administrator\\codex-runs\\006_workflow_v2_revise_techplan\\runner\\run_revise_tech_plan.py\" --model gpt-6.2-astra --effort ultra --tier default --codex-exe \"C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1120.6357.0_x64__2p2nqsd0c76g0\\app\\resources\\codex.exe\" "
+    },
+    {
+        "ProcessId":  66304,
+        "ParentProcessId":  55980,
+        "Name":  "codex.exe",
+        "CreationDate":  "\/Date(1795801793850)\/",
+        "ExecutablePath":  "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1120.6357.0_x64__2p2nqsd0c76g0\\app\\resources\\codex.exe",
+        "CommandLine":  "\"C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1120.6357.0_x64__2p2nqsd0c76g0\\app\\resources\\codex.exe\" exec --ignore-user-config --skip-git-repo-check -s workspace-write -m gpt-6.2-astra -c model_reasoning_effort=\\\"ultra\\\" -c service_tier=\\\"default\\\" -c windows.sandbox=\\\"elevated\\\" -c project_doc_max_bytes=0 -C C:\\Users\\Administrator\\codex-runs\\006_workflow_v2_revise_techplan --json --color never -o C:\\Users\\Administrator\\codex-runs\\006_workflow_v2_revise_techplan\\runner\\last_message_revise_tech_plan.md -"
+    },
+    {
+        "ProcessId":  49216,
+        "ParentProcessId":  66304,
+        "Name":  "codex-code-mode-host.exe",
+        "CreationDate":  "\/Date(1795801801105)\/",
+        "ExecutablePath":  "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1120.6357.0_x64__2p2nqsd0c76g0\\app\\resources\\codex-code-mode-host.exe",
+        "CommandLine":  "\"C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1120.6357.0_x64__2p2nqsd0c76g0\\app\\resources\\codex-code-mode-host.exe\" --listen grpc+stdio://"
+    },
+    {
+        "ProcessId":  20552,
+        "ParentProcessId":  1332,
+        "Name":  "codex-windows-sandbox-service.exe",
+        "CreationDate":  "\/Date(1795489439856)\/",
+        "ExecutablePath":  "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1117.4957.0_x64__2p2nqsd0c76g0\\app\\resources\\codex-windows-sandbox-service.exe",
+        "CommandLine":  "\"C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1117.4957.0_x64__2p2nqsd0c76g0\\app\\resources\\codex-windows-sandbox-service.exe\""
+    },
+    {
+        "ProcessId":  44684,
+        "ParentProcessId":  11148,
+        "Name":  "ChatGPT.exe",
+        "CreationDate":  "\/Date(1795489439890)\/",
+        "ExecutablePath":  "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1117.4957.0_x64__2p2nqsd0c76g0\\app\\ChatGPT.exe",
+        "CommandLine":  "\"C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1117.4957.0_x64__2p2nqsd0c76g0\\app\\ChatGPT.exe\" --codex-update-attempt=b07b79fc-67e0-444a-b3ae-6d2d15cdaa2f"
+    }
+]

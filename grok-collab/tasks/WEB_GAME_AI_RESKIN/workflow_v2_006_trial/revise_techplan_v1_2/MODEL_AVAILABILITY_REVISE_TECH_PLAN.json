@@ -1,0 +1,52 @@
+{
+  "slug": "gpt-6.2-astra",
+  "display_name": "GPT-6.2-Astra",
+  "supported_reasoning_levels": [
+    {
+      "effort": "low",
+      "description": "Fast responses with lighter reasoning"
+    },
+    {
+      "effort": "medium",
+      "description": "Balances speed and reasoning depth for everyday tasks"
+    },
+    {
+      "effort": "high",
+      "description": "Greater reasoning depth for complex problems"
+    },
+    {
+      "effort": "xhigh",
+      "description": "Extra high reasoning depth for complex problems"
+    },
+    {
+      "effort": "max",
+      "description": "Maximum reasoning depth for the hardest problems"
+    },
+    {
+      "effort": "ultra",
+      "description": "Maximum reasoning with automatic task delegation"
+    }
+  ],
+  "service_tiers": [
+    {
+      "id": "priority",
+      "name": "Fast",
+      "description": "2x speed, increased usage"
+    }
+  ],
+  "cache_path": "/Users/zhaohaoyang/.codex/models_cache.json",
+  "cache_sha256": "6e1971c767e26f7f6822857bcaa952b5d358337270ddabe00e921e3925e733ab",
+  "cache_bytes": 604018,
+  "fetched_at": "2026-11-28T06:28:40.520916Z",
+  "client_version": "0.171.0",
+  "has_gpt_6_2_astra": true,
+  "has_ultra": true,
+  "efforts": [
+    "low",
+    "medium",
+    "high",
+    "xhigh",
+    "max",
+    "ultra"
+  ]
+}

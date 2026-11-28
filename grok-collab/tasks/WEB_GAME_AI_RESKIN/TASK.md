@@ -231,3 +231,122 @@ Mac 工作目录：/Users/zhaohaoyang/Documents/Codex/2026-11-25/web_game_ai_res
 ## 2026-11-27 19:36 Asia/Shanghai · 006 试跑改由可玩素材持续推进，并锁定 Codex 档位
 - t1530u / t1531u：由可玩素材持续推进直到交出可给浩洋审核的版本；Jarvis 不改日常跟进人。
 - 档位：技术方案须用 6.2 astra xmax 或 ultra；实现可以（且本轮默认）用 6.2 sol max。已写入工作流 v2 与开工说明。其余约束不变。
+
+## 2026-11-27 20:30 Asia/Shanghai · 006 创意方案 v1 已核，放行技术说明
+- 盒上路径：`/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/CREATIVE_PLAN.md`
+- SHA256 `931f0ae9557ff55f69cece32a6c522283f6137ab98b784dda690af881f055a6f`（22496 字节），与可玩素材交回一致。
+- 来源按可玩素材记录：网页端 Gemini（非 Mac Gemini.app）；界面为「Neon 高」，思考「高 / 超级详尽」；稿内自称「Gemini 3.1 Pro · Paid」，档位记录以界面为准。
+- 正文沿用 v0.5 冻结数值。第九章两项（牌楼梁顶造型余量、大球视觉重量感）仅作观察，本轮不改、不得写入技术说明。
+- 已请可玩素材按开工说明另开 Codex 会话写并冻结技术说明（6.2 astra xmax 或 ultra，优先公司 PC）。未冻结不得实现，不出包，不启 T-2。
+
+## 2026-11-27 23:00 Asia/Shanghai · 技术说明稿已写出，正式 EXIT=FAIL，未冻结
+- 公司 PC 工作目录 `C:\Users\Administrator\codex-runs\006_workflow_v2_techplan`，会话 `01a21d0f-b664-7963-98d9-84c35a422a37`，HEADER_OK 20:51:42，档位 gpt-6.2-astra / ultra / default。进程已结束。
+- `TECH_PLAN.md` 21:00 写出；官方 `EXIT_TECH_PLAN.json` 21:02:05，result=FAIL。runner 校验错误为多项 `evidence_mtime_before_header`（AGENTS 摘录、工作流、开工说明、创意方案、CONFIG 快照、运行键说明、量测），均为 HEADER 前已放入的依据文件。
+- `STATUS_TECH_PLAN.md` 自称阶段 PASS、准备冻结、未结 ASK=0、第九章两项未写入正文；这不能覆盖正式机器门 FAIL。不得冻结，不得开实现，不出包。
+- 盒上此前只有 20:53 入队收据，没有 EXIT 副本。截止例程未建（入队收据未以交回消息触发建例程）。`NOTIFICATION_PENDING_TECH_PLAN.json` 写明未发外部通知、待父端截止收口。
+
+## 2026-11-27 23:27 Asia/Shanghai · 技术说明已按内容核冻结，可另开实现
+- 可玩素材已按官方 EXIT=FAIL 收口，盒上副本 SHA 与公司 PC 一致。7 条 `evidence_mtime_before_header` 全是 HEADER 前依据文件，Jarvis 判定不阻断冻结登记。
+- 已做内容核：冻结尺度（墙顶 2.40 m、仓棚 3.00/3.42/3.84 m、牌楼梁顶 2.94 m、砖 0.561×0.362×0.420 m、球半径 0.34/0.425/0.51 m、质量每档 2.80 kg 等）均按已冻值写；第九章两项未进契约。
+- 冻结登记：`/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/FREEZE_TECH_PLAN.md`。技术说明本身不得改字节，SHA256 `dff4ab1ff77a386a364d55d05719f931c5a0733a7d80183b1052dcca29ac3630`。
+- 官方 EXIT 保持 FAIL 记录，不以 STATUS 自称 PASS 为据，不改时间戳、不重跑写稿凑门。已请可玩素材另开实现会话（优先公司 PC，默认 6.2 sol max，不 resume 写稿会话）。仍不出包、不启 T-2、不改 v0.5。
+
+## 2026-11-28 01:39 Asia/Shanghai · IMPLEMENT 因首屏门洞可见性冲突失败，按浩洋原话修订技术说明
+- 官方 `EXIT_IMPLEMENT.json` result=FAIL，reason_code=`frozen_first_screen_visibility_conflict`，SHA256 `2a16d9fbdd2d59a2217edd1c989759457d643f27b68be777ed19b092fbc5c9cd`。会话 `01a21db6-078a-7231-a7a1-d6140ac3fc99`，停在开工核对，未开垂直切片，未改冻结文件。
+- 父端复核几何成立。浩洋在可玩素材聊天选择卡上选定原话：「改相机俯角并调整房口，尽量按原文看见墙后骷髅和待救者。」
+- 修订 BRIEF：`/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/BRIEF_REVISE_TECH_PLAN.md` SHA256 `79dcfc065182f11fd61da1c88f1e53dec6a858cb009d96b4159e8bfd559c70f1`。墙顶/梁顶/门洞净高/砖尺/经济账仍冻；可改俯角、A 房口与墙后首屏站位。不改 `CREATIVE_PLAN.md` 字节。未冻结前不重开实现，不出包，不启 T-2。
+
+## 2026-11-28 01:58 Asia/Shanghai · 修订技术说明已开工；007 RG6 预检因该会话在场而 ASK 停
+- 可玩素材已在公司 PC 另开修订会话，未 resume 写稿/实现旧会话。工作目录 `C:\Users\Administrator\codex-runs\006_workflow_v2_revise_techplan`，session `01a21e20-c5bf-7972-a599-7a834fc17977`。HEADER_OK 01:49:57，档位 gpt-6.2-astra / ultra / default，建议截止 03:19:57 Asia/Shanghai。盒上 `HEADER_REVISE_TECH_PLAN.json` SHA256 `b7bb7ec270d03199ad7bae2651239b0981738ce4cf56207745794b572b8d49c4`。HEADER 时 BRIEF SHA 仍为 `79dcfc065182f11fd61da1c88f1e53dec6a858cb009d96b4159e8bfd559c70f1`；之后只追加截止行，现网 BRIEF SHA256 `1cdf112ef8821c430788f2d9a746d8493bebf6f2e181a606ca190c50eaf6ea10`。
+- 现网 `TECH_PLAN.md` 与 `TECH_PLAN.md.bak_freeze_v1` 仍同 SHA256 `dff4ab1ff77a386a364d55d05719f931c5a0733a7d80183b1052dcca29ac3630`，尚未改冻结 v1 字节。未自行冻结，未重开实现。
+- 已建一次性截止核收例程「006 修订技术说明截止核收」（03:19 Asia/Shanghai，到点不续期）。007 RG6 预检因此会话在场 ASK 停，不杀 PID 55980/66304/49216，不建 RG6 截止例程；等本会话自行收口后再派 RG6 预检。
+
+## 2026-11-28 08:43 Asia/Shanghai · 修订稿已内容核通过并冻结 v1.1，授权另开实现
+- 官方 `EXIT_REVISE_TECH_PLAN.json` result=PASS，SHA256 `e18b71f3b5338013e973f730f8199f9e7bacb2799908ced08205d2a7faa53a99`，会话 `01a21e20-c5bf-7972-a599-7a834fc17977`，EXIT 时刻 02:02:25。runner 旗 PASS。父端独立复算 Y_door、梁下截面和四物投影，与稿内数字一致。
+- 相对 v1.0 只改文首与 §3、§4、§7（§1、§2、§5、§6、§8 逐段相同）。俯角 45°→43°（仍在 42°–48°），A-front 中心 −2.00→−0.48，A 房净深 5.98 m，首屏两人脚点 (−0.74,0,−1.04)/(0.66,0,−1.04)。墙高、梁顶、门洞净高、砖尺和经济账未改。
+- 已将回传稿安装为现网 `TECH_PLAN.md`，SHA256 `e52e57141e1eb6443c59570c30ded83ef1861624f612b7ba4348500df3d17646`。v1.0 备份仍为 `TECH_PLAN.md.bak_freeze_v1`。新冻结登记 `FREEZE_TECH_PLAN.md` SHA256 `f81890b90bf717c4b8b58b25b41627dff84cf39d150333ebd2e5a6b49a9840aa`（旧登记备份为 `FREEZE_TECH_PLAN.md.bak_v1.0`）。
+- 实现 BRIEF：`BRIEF_IMPLEMENT_v1_1.md` SHA256 `e66ce2705f7d1dc9810bde53efff1f70dbb948215fd68c3827c0938ecde7521e`。本轮实现改在 Mac 开新会话（公司 PC 留给 007 RG6），默认 6.2 sol max，禁止 resume 写稿/失败实现/修订会话。不启 T-2，不出包。首屏可见性须用实际画面核验；余量较紧，超出包络则停，不得自批解冻尺度。
+- 公司 PC 现场核：修订 PID 55980/66304/49216 已不在，工作目录无 RUNNING.lock；盒上过期 running 快照已备份并改为 exited。未杀 11-24 起的 Codex 桌面 app-server/exec-server（PID 9136/13572）。
+
+## 2026-11-28 09:07 Asia/Shanghai · 006 实现 v1.1 已在 Mac HEADER_OK，已建一次截止核收
+- 父端已核收据，与岗位交回一致。会话 `01a21fac-eb81-7940-a2a7-f73e088eb90b`（新会话，未 resume），HEADER_OK 09:02:39 Asia/Shanghai，档位 gpt-6.2-sol / max / default，sandbox=workspace-write，priority 未开。机 HaoyangMacBook Pro，工作目录 `/Users/zhaohaoyang/Documents/Codex/2026-11-28/006_workflow_v2_impl_v1_1`。交回时 runner 71334、Codex 71337 仍在跑，当时无本轮 EXIT。
+- 现网 TECH_PLAN / FREEZE 仍为冻结 v1.1 字节；现网 `BRIEF_IMPLEMENT_v1_1.md` 仍为下达稿 SHA256 `e66ce2705f7d1dc9810bde53efff1f70dbb948215fd68c3827c0938ecde7521e`。旧 `EXIT_IMPLEMENT.json` 未覆盖，仍为失败实现记录 SHA256 `2a16d9fbdd2d59a2217edd1c989759457d643f27b68be777ed19b092fbc5c9cd`，不要当成这一轮结果。盒上旧 `RUNNING_IMPLEMENT.lock` 仍是已关闭的失败实现会话，不要改回 running。
+- 收据 `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_1/`：`DISPATCH_RECEIPT_IMPLEMENT_v1_1.json` SHA256 `27e492b7dd862ace6edb33cafa29e8a672ace717f961817f2ccd17d4f8485b44`，`HEADER_IMPLEMENT.json` SHA256 `72a1591377c395f32add72f475258238f3c4abc3c61dbf80b2d034dddb0198a1`。
+- 已建一次性截止核收例程「006 实现 v1.1 截止核收」（id `006-v1-1`），10:32 Asia/Shanghai 准时跑一次，结果只回 Jarvis，到点后删除、不续期。这不是实现完成，不能写成能玩或可交实拖。出本轮 EXIT 后父端抽查；FAIL/ASK 不自动重开。已告知可玩素材不要再自建第二例程。
+
+## 2026-11-28 14:20 Asia/Shanghai · 实现 v1.1 官方 FAIL，授权修订技术说明 v1.2（地贴可见性）
+- 父端抽查：本轮 `implement_v1_1/EXIT_IMPLEMENT.json` result=FAIL，reason=`EXEC_REAL_POLICY_REJECTION`，evidence=[]，SHA256 `d555d108fe96855363f670559f79d6f02edd049a1132a778b6c4d5faccba62a6`，与 runner 旗一致。会话 `01a21fac-eb81-7940-a2a7-f73e088eb90b`，09:29:29 写出。官方原因是清理 `/private/tmp/006-impl-*` 的 `rm -rf` 被拒绝。旧根目录 `EXIT_IMPLEMENT.json` 未覆盖，仍为 `2a16d9fbdd2d59a2217edd1c989759457d643f27b68be777ed19b092fbc5c9cd`。现网 TECH_PLAN / FREEZE / CREATIVE_PLAN / CONFIG 字节未改。不能写成能玩或可交实拖。例程 `006-v1-1` 已按 instruction_says_stop 删除，未续期。盒上 implement 锁已从过期 running 快照收口为 exited。
+- 父端复算与抽看 supporting 首屏帧、`geometry.json`：v1.1 §7 未校升棚点 (−2.15, 6.35)；该整盘落在南端墙（北面 Z=7.79、顶 2.40 m）43° 盲区内。III.4 门洞可见性与投币地贴在画面上未见回退。STATUS 不是官方原因，但几何与稿内公式一致。
+- 已写修订 BRIEF：`/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/BRIEF_REVISE_TECH_PLAN_v1_2.md` SHA256 `6c03a2894617bf0c7b1b43f7a4f0f69ef051a3a45ecba069dcfbc39f23e2975a`。允许北移升棚点并补全 §7 证明；墙高/门洞/砖尺/经济账/视野宽度仍冻；相机尽量维持 43°。未冻结前不得再开实现。下一轮实现不得再用 `rm -rf` 清临时目录。公司 PC 仍留给 007 RG6，本修订在 Mac 另开新会话。
+
+## 2026-11-28 14:32 Asia/Shanghai · 修订技术说明 v1.2 已在 Mac HEADER_OK，已建一次截止核收
+- 父端已核收据，与岗位交回一致。会话 `01a220d8-cf51-7a03-a371-b4e88fa2a182`（新会话，未 resume），HEADER_OK 14:30:13 Asia/Shanghai，档位 gpt-6.2-astra / ultra / default，sandbox=workspace-write，priority 未开。机 HaoyangMacBook Pro，工作目录 `/Users/zhaohaoyang/Documents/Codex/2026-11-28/006_workflow_v2_revise_techplan_v1_2`。交回时 runner 19741、Codex 19744 仍在跑，当时无本轮 EXIT。
+- 现网冻结仍为 v1.1 字节；现网 `BRIEF_REVISE_TECH_PLAN_v1_2.md` 原件未改，仍 SHA256 `6c03a2894617bf0c7b1b43f7a4f0f69ef051a3a45ecba069dcfbc39f23e2975a`。收据目录内追加截止行的 BRIEF 副本为 `4ecdf202403f543a33433cd5fd90f2ae7fd00abf4974a7ea48eef30924cdebea`，不要用它覆盖现网 BRIEF。旧 `EXIT_REVISE_TECH_PLAN.json` 未覆盖，仍为 `e18b71f3b5338013e973f730f8199f9e7bacb2799908ced08205d2a7faa53a99`；旧 `EXIT_IMPLEMENT.json` 仍为 `2a16d9fbdd2d59a2217edd1c989759457d643f27b68be777ed19b092fbc5c9cd`。不要把这两份旧 EXIT 当成本轮结果。
+- 收据 `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/revise_techplan_v1_2/`：`DISPATCH_RECEIPT_REVISE_TECH_PLAN_v1_2.json` SHA256 `0a4018a9694823799743f8db5804351f4a49f3bf1f85a12326b0f3205fff4844`，`HEADER_REVISE_TECH_PLAN.json` SHA256 `b955ac159d3de13e5cd47501da73e9a727089cc3683ae8589c9f3354d2662c41`，`LAUNCH_REVISE_TECH_PLAN.json` SHA256 `b9980486d20134d4377a0d352cb33a84888cddbb29400ddf0598687f6223d201`。工作目录锁快照 SHA256 `7c81d66d2e2fac0d25ded96c51e7e03b51d1c840281d6f7409b9891ede17f6e8`；盒上新锁 `RUNNING_REVISE_TECH_PLAN_v1_2.lock` SHA256 `89d7a1ef1e5ebc10f1376a96760b1b85f74f93f9d7a1e9f3dc57b5e319dc3507`。runner/run_revise_tech_plan.py SHA256 `a0075b4b93eeceebc39a8886fa2c81a9d0e250c4bb9658dc3c2d92c1ad198c98`。
+- 已建一次性截止核收例程「006 修订技术说明 v1.2 截止核收」（id `006-v1-2`），16:00 Asia/Shanghai 准时跑一次，结果只回 Jarvis，到点后删除、不续期。这不是修订完成，不能写成能玩或可交实拖；未冻结前不得再开实现。出本轮 EXIT 后父端抽查；FAIL/ASK 不自动重开。
+
+## 2026-11-28 16:48 Asia/Shanghai · 修订 v1.2 官方 EXIT 为 FAIL，内容核通过并冻结 v1.2，授权另开实现
+- 本轮 `revise_techplan_v1_2/EXIT_REVISE_TECH_PLAN.json` result=FAIL，reason=`'str' object has no attribute 'get'`，evidence=[]，SHA256 `c295debaee023832d3434e91de741bf864897f705d14f596d63e7dae57f7f88a`，会话 `01a220d8-cf51-7a03-a371-b4e88fa2a182`，14:36:50 写出。runner 对 evidence 字符串列表调用 `item.get('path')` 后，fail_exit 覆盖了自称 PASS 的会话稿。官方记录不改、不凑门。例程 `006-v1-2` 已按 instruction_says_stop 删除，未续期。盒上 `RUNNING_REVISE_TECH_PLAN_v1_2.lock` 已于 16:34 收口为 exited。旧根目录 EXIT 未覆盖。
+- 收口晚了：正式结果 14:36 已在 Mac 工作目录，盒上收据当时没有 EXIT，父端只等截止例程，拖到 16:30 浩洋来问才核到。已定：官方 EXIT 一写出，制作线立刻交回 Jarvis；90 分钟截止只作兜底；不建第二份截止，不改成周期轮询。
+- 父端独立复算待审稿：升棚点 (−2.15, 6.35)→(−1.15, 1.25)，相机仍 43°；整盘南缘高出墙顶 3.0925 m；与卸货/投币盘缘净距 1.0633 / 3.7621 m；不与归营区 Z∈[2,6] 重叠，中轴留 X∈[−0.45,1.40] 的 1.85 m 直行带。相对 v1.1 只改文首、§3、§7（§1、§2、§4、§5、§6、§8 逐字节相同）。墙高、门洞、砖尺、经济账未改。此位置是 43° 下既要看见地贴又要避开归营区时的可用空档；盘与棚东北角外缘相隔 0.05 / 0.10 m，同 X 牌楼低位南沿须 Z≤+0.55，均为布局避让，不是改已冻建筑尺度。
+- 已将待审稿安装为现网 `TECH_PLAN.md`，SHA256 `c4b227eefd02d6edbedea0f1ce759f104f90d4aa326e464c39e06d1ac8e0cb49`（34285 字节）。v1.1 备份为 `TECH_PLAN.md.bak_freeze_v1_1`，仍 `e52e57141e1eb6443c59570c30ded83ef1861624f612b7ba4348500df3d17646`。新冻结登记 `FREEZE_TECH_PLAN.md` SHA256 `7cdde285fe341846e270a74371e7382751961e697be8895812d786c7999ab5c9`（7013 字节）；旧登记备份为 `FREEZE_TECH_PLAN.md.bak_v1.1`，仍 `f81890b90bf717c4b8b58b25b41627dff84cf39d150333ebd2e5a6b49a9840aa`。CREATIVE_PLAN / CONFIG 字节未改。
+- 实现 BRIEF：`BRIEF_IMPLEMENT_v1_2.md` SHA256 `33500d045151ac3690b8767a0d01700a64a3455238379c3fad89dabbdeb06dcc`（8811 字节）。优先公司 PC 开新会话（007 hop2 已结束），默认 6.2 sol max，禁止 resume 写稿/失败实现/两次修订会话。清理禁止 `rm -rf`。evidence 必须是 `{check,path,sha256}` 对象列表。不启 T-2，不出包，不能写成能玩或可交实拖。若实物牌楼或仓棚放不进上述空隙，停止交回，不得自批解冻尺度。
+
+## 2026-11-28 17:07 · IMPLEMENT v1.2 首次启动官方 EXIT 为 FAIL（HEADER_SANDBOX_STILL_READ_ONLY），已授权同机另开
+
+- 官方 EXIT SHA `da4278d08aadfc6e5112062dabca2eaafc17105fe5236e3bee87bdfdb2fc6d2b`，会话 `01a22165-c96f-7f11-9b74-861a4ab83c47`，不是 HEADER_OK，未建截止。
+- 原因：`--ignore-user-config` 钉档位后未传 `-c windows.sandbox="elevated"`，HEADER sandbox 仍为 read-only。现网冻结与 BRIEF 原件未改。
+- 裁定：仍用公司 PC 同目录新会话，禁 resume 该会话；保留 ignore-user-config，只加该 CLI 覆盖；不改全局配置，不开 danger-full-access。HEADER 须实核可写，否则停。工作目录 BRIEF 先从 pre_deadline_backup 恢复。仍不能写成能玩或可交实拖。
+
+## 2026-11-28 17:14 · IMPLEMENT v1.2 第二趟 HEADER_OK，父端唯一兜底截止已建
+
+- 会话 `01a2216d-67d5-7c13-bd82-b6d3cc0b4ac2`，HEADER SHA `d702490b694b6f1dda7cbc38e328d494261d1f3bbfa2237f5bfe937aceed2665`。HEADER_OK 17:12:30，截止 18:42:30 北京时间。sandbox 实核 workspace-write。
+- 例程 `006-impl-v1-2` 已建，到点只叫醒 Jarvis 核收本趟官方 EXIT，不发给浩洋。制作线仍须 EXIT 一写出立刻交回。
+- 第一趟官方 FAIL 不得当作本趟结果。仍不能写成能玩或可交实拖。
+
+## 2026-11-28 18:40 Asia/Shanghai · IMPLEMENT v1.2 第二趟官方 EXIT=FAIL 已核收，已授权第三趟收口
+
+- 可玩素材在官方 EXIT 写出后立刻交回。Jarvis 已复核盒上收据：官方 EXIT SHA `7f5a82255c29fb917538390cd60044d3f24dbb24bb6be3117a7cd7fc77806bf3`（420 字节），result=FAIL，reason=`EXEC_REAL_POLICY_REJECTION`，evidence 为空对象列表，会话 `01a2216d-67d5-7c13-bd82-b6d3cc0b4ac2`，写出 18:31:42，早于兜底截止 18:42:30。会话原件 SHA `85b2c59faa7e39553508a078ab85fb93a9baad37f7a736c1d498923fe49572c2` 同样是 FAIL，未改写成 PASS。
+- 根因：收尾用 PowerShell `Remove-Item` 清理 `.npm-implement-cache` 与 `.review-qc-01a2216d`，整段命令被策略拒绝。第一份实现 BRIEF 虽已禁 `rm -rf`，但「逐项删除」在公司 PC 上同样会被拒。
+- 现网冻结与盒上 `BRIEF_IMPLEMENT_v1_2.md` 原件字节未改。第一趟官方 FAIL `EXIT_IMPLEMENT.json.prev_` SHA 仍是 `da4278d08aadfc6e5112062dabca2eaafc17105fe5236e3bee87bdfdb2fc6d2b`。
+- 过程产物不能当官方 PASS。父端只作观察：`gameplay.json` 的冻结版本与 CONFIG SHA 相符，相机/地贴/开局坐标与冻结一致；开场截图可见 0 级仓棚、升棚地贴与「10 金币」地贴，门洞内可见骷髅与待救者。这不是内容通过，也不能写成能玩或可交实拖。
+- 父端唯一兜底例程 `006-impl-v1-2` 已暂停（本回合非用户发起，未能删除；已收口后若再触发应保持静默）。
+- 裁定：另开第三趟，不是从零重做。同机同目录，新会话，禁止 resume `01a2216d` / `01a22165` 及更早会话。一律不得删除任何文件或目录（含 `Remove-Item` 与逐项删除）。写本趟 EXIT 前须把第二趟官方 FAIL 改名为 `EXIT_IMPLEMENT.json.hop2_fail_` 且 SHA 不变。新 BRIEF：`BRIEF_IMPLEMENT_v1_2_hop3.md` SHA256 `72ebb2bdb5736289107abe9453313743e148f0e6357124a95c7dee7ed35ee809`（11887 字节）。若工作目录实现缺失则停、交回，不要静默重写。HEADER 仍须 `--ignore-user-config` + `-c windows.sandbox="elevated"`，实核可写。HEADER_OK 与官方 EXIT 均须立刻交回。不出包，不启 T-2，不能写成能玩或可交实拖。
+
+## 2026-11-28 18:52 Asia/Shanghai · IMPLEMENT v1.2 第三趟 HEADER_OK，父端唯一兜底截止已建
+- 父端已核盒上收据，与岗位交回一致。会话 `01a221c5-9595-71e1-b190-5009f74b976e`（新会话，非 resume），公司 PC 同目录 `C:\Users\Administrator\codex-runs\006_workflow_v2_impl_v1_2`。实现仍在，未另开空目录。
+- HEADER_OK 18:48:49，建议唯一截止 20:18:49 北京时间。档位 gpt-6.2-sol / max / default，priority 未开；sandbox 实核 workspace-write；启动含 `--ignore-user-config`、`-s workspace-write` 和 `-c windows.sandbox="elevated"`，未改全局 config.toml。
+- 收据 `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_2/hop3/`：`HEADER_IMPLEMENT.json` SHA256 `7bb65ae8234989ae61226c329a4e1c42b5b6d88a59bf86b6e7e7f5842a0bb461`（4561）；`DISPATCH_RECEIPT_IMPLEMENT_v1_2_hop3.json` SHA256 `dbfc31535d0dde29ffd05ef146ad279ec451c2519acbd5e85f27eb999af79ce4`（8403）；`LAUNCH_IMPLEMENT.json` SHA256 `4f58fca7b9534415cf86d5984d94743fef387e563b1d5e624178553e4fb25439`。hop3 锁 SHA256 `2ac86db130fd89dda59456c6bb55c1dceaed755a2f07bbf5bf50cd051d6acef3`（running）。
+- 盒上 hop3 BRIEF 原件仍 SHA `72ebb2bdb5736289107abe9453313743e148f0e6357124a95c7dee7ed35ee809`（11887）；工作目录拷入后 pre_deadline_backup 同 SHA；追加截止行后副本 SHA `0b83513d42b175124d3add6fb69e5ff5d49d42efbdd05823fb2d17c941754048`（11971）。盒上 `BRIEF_IMPLEMENT_v1_2.md` 原件与现网冻结字节未改。
+- 第二趟官方 FAIL 已改名为 `EXIT_IMPLEMENT.json.hop2_fail_`，SHA 仍是 `7f5a82255c29fb917538390cd60044d3f24dbb24bb6be3117a7cd7fc77806bf3`。第一趟 prev_ 仍是 `da4278d08aadfc6e5112062dabca2eaafc17105fe5236e3bee87bdfdb2fc6d2b`。核收时不得把这两份当本趟结果。
+- 父端唯一兜底例程已建：`006-impl-v1-2-hop3`，一次性 exact，deliverTo []，到点 20:18:49。已暂停的 `006-impl-v1-2`（第二趟 18:42 兜底）保持暂停，不要再当未收口去重开。制作线不自建第二份。官方 EXIT 一写出立刻交回。还不能写成能玩或可交实拖，不出包，不启 T-2，不 resume。
+
+## 2026-11-28 19:18 Asia/Shanghai · IMPLEMENT v1.2 第三趟官方 EXIT=PASS 已核收，对照已交浩洋看（不能当能玩或实拖）
+- 只认本趟新 EXIT：`implement_v1_2/hop3/EXIT_IMPLEMENT.json` 与 closeout 同 SHA `0dd1ad02d95eb6fe12d6e7e61f3cc0dfc6e2a8bff94b9523b645d23596aa8e5c`（4695 字节），result=PASS，无 reason，evidence 为 25 项对象列表且非空；会话 `01a221c5-9595-71e1-b190-5009f74b976e`。锁记 exit_time 19:08:37、runner 校验接受 19:09:46，早于兜底截止 20:18:49。runner 未改写会话原件。hop1 prev_ 与 hop2_fail_ 不得当本趟结果，SHA 未改。
+- 25 项 evidence 均在 closeout 找到且 SHA 一致。官方 STATUS 在 closeout（SHA `a24645c3d0687211673e4cea5ed44e76e69380b947ed2785ef11a7bf448923d9`，4422 字节）；hop3 根上仍是 378 字节开工占位，未覆盖。收口包 zip SHA `b5ff383352959d155b3224e7a26d86b7ac4f237bbc623def1df42e55bc33ce6a`（22393958）；收据 SHA `94469d6c358e4acbf4bab3e56ee837372b65f33a54f3269f926962324449fa75`。hop3 与试跑根锁为 exited/PASS，SHA `3988dd66c92f1e1d9b24915b0563cda7f57311c1c2155d63190cdc797153da34`；running 备份 SHA `2ac86db1…`。`implement_v1_2/RUNNING_IMPLEMENT_v1_2.lock` 仍是第一趟 hop1 FAIL 历史锁（`ffec7267…`），未改写。
+- 现网冻结与盒上 BRIEF 原件字节未改。
+- 父端观察（非正式通过、不能写成能玩）：gameplay 冻结版本 v1.2，config_raw / 37 键子集 SHA 与冻结一致；相机 43°、偏移 (0, 14.92024, 16)、正交 10.8×19.2、开局目标 (0,0,2.4)、相机位置 (0, 14.92024, 18.4)；英雄 (0, 4.40)、卸货 (−1.40, 3.60)、升棚 (−1.15, 1.25)、投币 (3.10, 4.00)；门洞脚点与 A-front/A-back 与冻结一致；仓棚东北角外缘空隙 0.05/0.10 m；validation 负例 halted、normal_start true；回放比对一致，换皮 skin_sha 不同；结算破墙 12 / 清怪 6 / 归营 3 / 球 3 档 / 仓棚 2 级，砖币守恒 36。开场帧可见 0 级仓棚、升棚地贴、「10 金币」地贴，门洞内可见骷髅与待救者挥手。
+- STATUS 须一并记下、官方 EXIT 未写成 FAIL：破墙后第 36 tick 地面砖 `C-right/brick/1` 横移 0.138 m，低于 0.15 m；链单关节最大采样偏差约 85.0 mm。取证为无头 Chrome 158 + RTX 3060 WebGL，不能代替桌面 Chrome/Edge 须出游戏画面的能玩标准。
+- 裁定：不出包，不启 T-2，不 resume，不能写成能玩或可交实拖。对照开场三帧与 3 秒 `review.mp4` 交浩洋先看。父端唯一兜底例程 `006-impl-v1-2-hop3` 因本回合非用户发起未能删除，已暂停；已暂停的 `006-impl-v1-2` 保持暂停。若 20:18 再触发应保持静默。
+
+## 2026-11-28 20:22 Asia/Shanghai · 浩洋要直接看正式包，已交当前 v1.2 可运行试玩包
+
+- 浩洋原话：t1562u「直接给我看正式包」；t1563u「不要因为不影响效果的细节问题就终止流程，这个你控一下」。先前「不出包」被本次原话覆盖。砖横移 0.138 m、链偏差 85 mm、无头取证等不再拿来停这次交包。
+- 已从公司 PC 工作目录打包（未改该目录源文件字节）为可本地启动的试玩包：`/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/packages/006_v1.2_playable.zip`，SHA256 `c538492f862a4a5e336450fd7de43bc33054ed93c0f5cbf0fe2a0a02e350eb05`（1286019 字节）。家里电脑桌面已放同名 zip，并解压为 `C:\\Users\\Administrator\\Desktop\\006_v1.2_playable`。
+- 用法：双击 `start.cmd`，再用 Chrome 或 Edge 打开 http://127.0.0.1:8066。不要直接双击 index.html。
+- 样式对标原片/研发录屏、以及更简单的技术方案，等他看完再推进。已告可玩素材停等，不 resume、不另开。仍不宣称能玩。
+
+## 2026-11-28 21:20 Asia/Shanghai · 浩洋实拖 v1.2 正式包后的效果意见，开下一版
+
+- 浩洋已实拖家里电脑桌面包 `006_v1.2_playable`（本地服务已改为 PowerShell，不依赖 Python）。效果意见四点，全部进下一版，不再等他补意见：
+  1. 转圈时角色身体要跟着动，不能只有铁链在甩。
+  2. 链球甩动的物理表现要明显更接近 006 原片和研发录屏（研发录屏仍是观感/完成度最低标准）。
+  3. 墙要能砸开。
+  4. 美术风格要明显更贴近 K2。
+- 父端核对（供写简要方案，不作新的毫米级硬门、不改已冻经济 CONFIG）：
+  - 英雄 `pose()` 目前只有走路摆动和左手 IK 跟握点，转圈时躯干不旋转，所以身体看起来僵住。
+  - 甩动是握点沿 32 tick 圆周运动带动链条，不是人带着链在转。
+  - 砸墙逻辑存在，但须同时达到速度门 4 m/s 与冲量门 1.15 Ns 才计数；当前甩动偏弱时很可能永远砸不开。先让对标原片的甩动能稳定砸开可破坏墙；若必须动这两个已批门，先报 Jarvis / 浩洋，不得默改。
+  - 当前美术是几何体纯色低模，没有用 K2 正式资产。K2 建筑资产在公司 PC `C:\\Users\\Administrator\\playable_k2\\k2_assets_raw\\`；角色试装见既有 v0.2 K2_SKIN 记录，可复用，不另起底座。
+- 流程：继续工作流 v2。先写清「做成什么样」，再另开会话让 Codex 写简要技术方案（少设审核和限制），Jarvis 核后冻结，再另开实现会话。实现优先公司 PC。禁止 resume hop3 会话 `01a221c5-9595-71e1-b190-5009f74b976e` 及更早实现会话。不以群岛工坊编辑器为底座，不改 006 玩法循环。交正式包给浩洋看，不要只交截图或短录屏就停。不影响效果的细节不得停流程。
+- 已交可玩素材作为制作线 owner 立即推进。对标原片：`/workspace/tasks/K2_REPLICA_INBOX/1614_3588154883786494088.mp4`；研发录屏：`workflow_v2_006_trial/refs/rd_web_playable_min_bar_20261128.mp4`。

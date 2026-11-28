@@ -1,0 +1,71 @@
+{
+  "result": "FAIL",
+  "session": "01a21d0f-b664-7963-98d9-84c35a422a37",
+  "stage": "WRITE_TECH_PLAN",
+  "evidence": [
+    {
+      "check": "技术稿 v1.0；工作流 §3.2 十项、冻结尺度与配置、创意约束的正文核对",
+      "path": "TECH_PLAN.md",
+      "sha256": "dff4ab1ff77a386a364d55d05719f931c5a0733a7d80183b1052dcca29ac3630"
+    },
+    {
+      "check": "本阶段中文 UTF-8 状态、冻结指针、ASK 及验证边界",
+      "path": "STATUS_TECH_PLAN.md",
+      "sha256": "1b0ecbc2ca579f13862b86a2bba03e4a31e4b14e07eeb3c9374668bfafd8894b"
+    },
+    {
+      "check": "现会话、阶段、模型档位与 default 服务档",
+      "path": "HEADER_TECH_PLAN.json",
+      "sha256": "6ebdaf5888f2f67db469a8acf6d8a17b471dfea2c05f7ea407f3ca24c369470e"
+    },
+    {
+      "check": "本阶段范围与硬门，含 runner 追加的截止行",
+      "path": "BRIEF_TECH_PLAN.md",
+      "sha256": "ed3eddeff5a361602889da4c51974d808d2d0dcb2a84f78cae30808d7e3d42b4"
+    },
+    {
+      "check": "执行与交接规则依据",
+      "path": "rules/AGENTS_SECTION6.md",
+      "sha256": "ab5228150dcbe2a620ba8a189bb0e08a5a54e3463a4122c8f99b1f2f120c6c54"
+    },
+    {
+      "check": "工作流 v2 磁盘版本及 §3.2 原文",
+      "path": "rules/PLAYABLE_DEMO_WORKFLOW.md",
+      "sha256": "dfac7e31571e4c60d7f9c4b6994d8efd81b948c35afd4fe6efcb62184e5f8a7a"
+    },
+    {
+      "check": "006 本轮开工边界",
+      "path": "TRIAL_KICKOFF.md",
+      "sha256": "b0048d4a8d211e5fd0292c24241c9e7fdc00122de4b57e78d084d9f8b7a0303a"
+    },
+    {
+      "check": "Gemini v1 原文；效果与布局依据",
+      "path": "CREATIVE_PLAN.md",
+      "sha256": "931f0ae9557ff55f69cece32a6c522283f6137ab98b784dda690af881f055a6f"
+    },
+    {
+      "check": "已冻 CONFIG 原始字节；37 键子集另按说明重算",
+      "path": "inputs/CONFIG_APPROVED_SNAPSHOT.json",
+      "sha256": "90f61c67fe504c87a9a97a12175599a48a90c1f75df4ec43c38de57ec270862e"
+    },
+    {
+      "check": "37 键集合、规范化和摘要依据",
+      "path": "APPROVED_RUNTIME_KEYS.md",
+      "sha256": "619258ea53bedafe74ee8c0d5e094d3d51c5d71bc3446d95f7fae946bcd18e71"
+    },
+    {
+      "check": "墙段、砖、角色及建筑实测尺寸依据",
+      "path": "inputs/MEASUREMENTS_V05_BRICK.md",
+      "sha256": "2326b6a1993baebc29da49469aaae4f493c58bd6a65ee9c1633a9cc16a9f9186"
+    }
+  ],
+  "runner_validation_errors": [
+    "evidence_mtime_before_header:rules/AGENTS_SECTION6.md",
+    "evidence_mtime_before_header:rules/PLAYABLE_DEMO_WORKFLOW.md",
+    "evidence_mtime_before_header:TRIAL_KICKOFF.md",
+    "evidence_mtime_before_header:CREATIVE_PLAN.md",
+    "evidence_mtime_before_header:inputs/CONFIG_APPROVED_SNAPSHOT.json",
+    "evidence_mtime_before_header:APPROVED_RUNTIME_KEYS.md",
+    "evidence_mtime_before_header:inputs/MEASUREMENTS_V05_BRICK.md"
+  ]
+}

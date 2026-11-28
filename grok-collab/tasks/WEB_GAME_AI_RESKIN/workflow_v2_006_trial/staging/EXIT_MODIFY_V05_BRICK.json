@@ -1,0 +1,93 @@
+{
+  "result": "PASS",
+  "session": "01a21bbb-5f7a-7351-abe4-6502ab9e5dd8",
+  "stage": "MODIFY_V05_BRICK",
+  "evidence": [
+    {
+      "check": "stage_status",
+      "path": "STATUS_MODIFY_V05_BRICK.md",
+      "sha256": "0fea6f86127af199bb90b69529c92d5649b31d2a9ef631e6392be1c85a0db964"
+    },
+    {
+      "check": "verified_session_and_workspace",
+      "path": "HEADER_MODIFY_V05_BRICK.json",
+      "sha256": "07d287a9c9a252a859c4bed3cc8ba49495f9d0c9a732293d1a3902b83a4ce4b9"
+    },
+    {
+      "check": "runtime_brick_implementation",
+      "path": "app/src/art.js",
+      "sha256": "116a0b4b079e2b3a2fe8bfb2d25072f07d80111ecfc4bc28a3615ab864f61ae0"
+    },
+    {
+      "check": "wall_old_and_new_at_90_px_per_m",
+      "path": "evidence_v05_brick/01_wall_elevation.png",
+      "sha256": "a994991b2cb186cacd91413a6418b5402268ed9a32f8a96c7adbbc3742054d58"
+    },
+    {
+      "check": "settled_ground_bricks_at_90_px_per_m",
+      "path": "evidence_v05_brick/02_ground_bricks.png",
+      "sha256": "5edb5433802106fd1d05538db3203656d6740e060803e2c6740102935c47cd54"
+    },
+    {
+      "check": "first_pickup_and_carry_at_90_px_per_m",
+      "path": "evidence_v05_brick/03_pickup_and_carry.png",
+      "sha256": "06eeee6e43651ec0f8b011db24504758ece6b771ba5bd4f8a829cd834a249108"
+    },
+    {
+      "check": "measurements_table_all_12_segments",
+      "path": "evidence_v05_brick/MEASUREMENTS_V05_BRICK.md",
+      "sha256": "2326b6a1993baebc29da49469aaae4f493c58bd6a65ee9c1633a9cc16a9f9186"
+    },
+    {
+      "check": "measured_world_transforms_and_collider_tops",
+      "path": "evidence_v05_brick/MEASUREMENTS_V05_BRICK.json",
+      "sha256": "854fb8f85f9ea766e47e207d705def0e17ab2a8a70d20c9c161a36161655a4b1"
+    },
+    {
+      "check": "frozen_config_and_protected_code",
+      "path": "evidence_v05_brick/CONFIG_DIFF.json",
+      "sha256": "148491a121e0febfac7fc8cdc9a7ec8fd65885982eb57a3d65800b423a678052"
+    },
+    {
+      "check": "ledger_and_baseline_chain_assertion",
+      "path": "evidence_v05_brick/LOGIC_CHECK.json",
+      "sha256": "00aaec0bd3a7b45c6839767432a0957807aa8c893eaabffd8a2f9b6dd40038a6"
+    },
+    {
+      "check": "optional_desktop_capture_zero_frames",
+      "path": "evidence_v05_brick/DESKTOP_CAPTURE.json",
+      "sha256": "74b801e35a7702ed66f63ce3bcd212c02f0bcfcf01f9e4647bcaab06716e1daf"
+    },
+    {
+      "check": "v05_reference_mesh_sample",
+      "path": "evidence_v05_brick/BASELINE_BRICK_SAMPLE.json",
+      "sha256": "ad436db28a7e5315b972e74f4adcfe806710461e66c1d0854723f0b528e07db7"
+    },
+    {
+      "check": "measurement_reproduction",
+      "path": "evidence_v05_brick/measure_bricks.mjs",
+      "sha256": "0d9e7e867ba73815c1a874d9f4f7927921348f71e88d69d68ff5a2533d5635ff"
+    },
+    {
+      "check": "plate_reproduction",
+      "path": "evidence_v05_brick/draw_brick_plates.py",
+      "sha256": "07f9dc2b31115a222f29e3e1ca8cdd21f783a70ec6c70f75c76fd51ddb0467b4"
+    },
+    {
+      "check": "idle_pose_reference_sampler",
+      "path": "evidence_v05_brick/sample_idle_mesh.mjs",
+      "sha256": "8704c293827905e990a1938acb6bb50726d7392174d86b80877279cb8daff6f8"
+    }
+  ],
+  "scope": "Local brick-scale implementation and measured comparison for parent handoff to Jarvis.",
+  "desktop_capture": {
+    "frames": 0,
+    "required_for_stage": false
+  },
+  "existing_suite": {
+    "result": "BASELINE_ASSERTION_FAILED",
+    "check": "app/tests/modify.mjs:93",
+    "details": "evidence_v05_brick/LOGIC_CHECK.json"
+  },
+  "review": "PENDING_JARVIS"
+}

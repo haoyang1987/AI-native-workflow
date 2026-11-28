@@ -1,5 +1,5 @@
 # K2_007A01 任务卡（Blender 母版 + MCP 复刻）
-- 当前版本：v0（0–26s 全片已核收；浩洋 11-13 16:41「007 全片过，开 26 秒之后」；L4 r1、L4 r2 均于 2026-11-18 官方 FAIL，记录保留不得改写成 PASS；L4 r3 于 2026-11-19 01:16 Asia/Shanghai 核收官方 PASS，S07–S10 布局静帧已拷回；2026-11-19 10:34 Asia/Shanghai 浩洋已批「按现版开始成片」；RG3 于 2026-11-19 12:28 Asia/Shanghai 核收官方 PASS，26s至片尾灰模已拷回，官方PASS保留但不视为视觉定稿；2026-11-19 13:45 浩洋指出须改为前排被消灭、后排继续前压；2026-11-23 10:01 Asia/Shanghai t1233u「这两个继续吧」已授权恢复修改；RG4 于 2026-11-23 13:29 Asia/Shanghai 截止核收为官方技术门 PASS（非视觉定稿）；26s至片尾灰模已拷回；2026-11-23 13:47 浩洋看RG4后要求「怪不要超过主角，还是要让怪有围攻主角的效果」；RG5 于 2026-11-23 21:01:49 Asia/Shanghai HEADER_OK 已启动；22:38 截止核收时公司 PC 离线，未能读取 EXIT_RG5，未拷回产物，不判定 PASS/FAIL；止于G5，未拼整片，不开Seedance）
+- 当前版本：v0（0–26s 全片已核收；浩洋 11-13 16:41「007 全片过，开 26 秒之后」；L4 r1、L4 r2 均于 2026-11-18 官方 FAIL，记录保留不得改写成 PASS；L4 r3 于 2026-11-19 01:16 Asia/Shanghai 核收官方 PASS，S07–S10 布局静帧已拷回；2026-11-19 10:34 Asia/Shanghai 浩洋已批「按现版开始成片」；RG3 于 2026-11-19 12:28 Asia/Shanghai 核收官方 PASS，26s至片尾灰模已拷回，官方PASS保留但不视为视觉定稿；2026-11-19 13:45 浩洋指出须改为前排被消灭、后排继续前压；2026-11-23 10:01 Asia/Shanghai t1233u「这两个继续吧」已授权恢复修改；RG4 于 2026-11-23 13:29 Asia/Shanghai 截止核收为官方技术门 PASS（非视觉定稿）；26s至片尾灰模已拷回；2026-11-23 13:47 浩洋看RG4后要求「怪不要超过主角，还是要让怪有围攻主角的效果」；RG5 于 2026-11-23 21:01:49 Asia/Shanghai HEADER_OK 已启动；22:38 截止核收时公司 PC 离线，未能读取 EXIT_RG5，未拷回产物，不判定 PASS/FAIL；止于G5，未拼整片，不开Seedance；2026-11-28 17:40 浩洋过 RG6 后半段观感并授权继续，已拼 0–26s+RG6 全片交实拖，26s 接缝有跳，未开 Seedance）
 - 组：K2　taskboard：—
 - 飞书 message_id: om_x100b606464bf4ca8ce7a374613d09a0
 - 参考原片：/workspace/tasks/K2_REPLICA_INBOX/1614_20260917-150825.mp4（sha256 2bcd92ac3923ec8585099c152d9ae6d2967934519b8fdefaa20bcc72b65fa79f）
@@ -10,6 +10,8 @@
 - 执行：公司 PC BJQJPC-0853 Codex（Blender MCP 只在此机跑通），所有 Blender 交 Codex
 
 ## 浩洋原话
+- 2026-11-28 17:40 Asia/Shanghai（本私聊 t1552u，台前打开 RG6 成片 K2_007A01_v0_rg6_S07-S10.mp4）：「效果好很多了，继续吧」。后半段（S07–S10 / 26s 至片尾）灰模观感通过。Jarvis 按同一规格将已通过的 0–26s 全片与 RG6 拼成全片交其实拖；不改已通过的 0–26s 与 RG6 源片，不开 Seedance/上色/发布。
+- 2026-11-28 01:29 Asia/Shanghai（本私聊选择卡 t1539s7156「要不要按这份评审开 RG6？」）：「按这份评审开 RG6」。授权按 2026-11-27 网页 Gemini 对 RG5 成片的正式观感评审改写 BRIEF 后再派制作；不得直接使用 11-24 旧 BRIEF_RG6 / INPUT_LOCKS_RG6 作为开制依据。2026-11-28 01:36 父端已核稿并派素材制作开工。
 - 2026-11-23 13:47 Asia/Shanghai（浩洋看 RG4 成片后，t1248u）：「007的怪不要超过主角，还是要让怪有围攻主角的效果」。范围：26s 后尸潮不得越过仍在场主角，并保持围攻可读效果；同时保留 11-19 13:45 的前排受击消失、后排仍前压，不得整群倒退。不改已通过的 0–26s 与母版。本轮仅授权准备下一修改 BRIEF，不正式启动；须待 006 r14 于 15:09 唯一核收确认释放后由父端再启动。
 - 2026-11-23 10:01 Asia/Shanghai（本私聊 t1233u，回复 006/007 现状说明）：「这两个继续吧」。007 范围：按 11-19 13:45 原话恢复修改 26s 后尸潮受击/推进因果；已通过的 0–26s 不改；RG3 官方 PASS 历史保留，但不视为视觉定稿。本轮仅授权准备，启动由父端在 006 宿主确认后安排。
 - 2026-11-19 13:45 Asia/Shanghai（用户 t1131u 审 RG3 成片）：「怪物退是因为英雄攻击消灭了前排的怪物，而不是所有怪物都往后走的感觉」。修改要求：英雄命中消灭前排，前沿因此后移，后排持续向英雄推进，不能整群往后走。
@@ -25,7 +27,7 @@
 
 ## 负责人 / 下一步
 - 创意策划：拆解已交；素材制作：0–26s 全片已核收；L4 r1/r2 官方 FAIL 记录保留；L4 r3、RG3 与 RG4 官方技术门 PASS 证据已拷回，均未获视觉定稿
-- 下一步：RG5 于 22:38 截止核收时公司 PC 离线，未见官方 EXIT/ASK，未拷回产物，不判定 PASS/FAIL。等公司 PC 重新上线后由 Jarvis 再核现场官方结果；不擅自重启、不续期轮询。不改0–26s与母版，不覆盖 RG4/RG3，不自动拼整片，不做 Seedance/上色/发布。本卡不派 006。
+- 下一步：2026-11-28 17:40 Asia/Shanghai 浩洋已过 RG6 后半段观感。盒上已将 0–26s 全片与 RG6 按 stream copy 拼成全片交其实拖（`/workspace/tasks/K2_007A01/greybox_full_stitch_rg6/out/K2_007A01_v0_full.mp4`，50.833s / 1525 帧 / 30fps / 720×900，SHA `32ebe4614b250e0a014d326dc662d5b159a9d153dec7062d495d93ea5538907e`）。26s 接缝有可见跳跃（前半保留 11-13 武器门与较远尸潮，后半为 RG6 布局）。未改源片，未开 Seedance。等他看完整条后的结论；FAIL/ASK 不自动重开。本卡不派 006。
 
 ## 进度
 - 2026-11-11 16:18 创意定编号，Jarvis 建卡
@@ -288,3 +290,67 @@
 - 对照建议：RG4 同段成片 `/workspace/tasks/K2_007A01/greybox_rg4/out/K2_007A01_v0_rg4_S07-S10.mp4`，SHA256=`c964da9eff1d40a488f16907b3d4ee64ca72123e8c28f3f6fb894df3e94a9dea`。
 - 浩洋已有反馈原话仍保留：2026-11-24 18:36 t1316u「所有的怪尤其是两边的应该都冲着主角就好了」；2026-11-23 13:47 t1248u「007的怪不要超过主角，还是要让怪有围攻主角的效果」；2026-11-19 13:45「怪物退是因为英雄攻击消灭了前排的怪物，而不是所有怪物都往后走的感觉」。
 - **尚未开 RG6**。BRIEF_RG6.md 与 INPUT_LOCKS_RG6.json 仍为 11-24 18:41 已准备未启动状态。等 006 释放公司电脑环境后再由父端决定是否启动；本步未开 Codex/Blender，未抢 006 r19，未建例程。
+
+
+## 2026-11-27 23:16 Asia/Shanghai
+浩洋 t1539u 让 Jarvis 把 RG5 成片交给网页 Gemini 做观感评审（不再等他本人交回）。已用现成说明与盒上成片开跑；不开 RG6，不改片，不占用公司电脑取片。产物预定 `/workspace/tasks/K2_007A01/gemini_review_rg5_20261127/`。
+
+
+## 2026-11-27 23:44 Asia/Shanghai · RG5 网页 Gemini 观感评审已交回
+- 浩洋 t1539u 让 Jarvis 把 RG5 成片交给网页 Gemini。正式对话 https://gemini.google.com/app/4848b773224d7b08 ，完成 23:41:20（Asia/Shanghai）。
+- 档位界面：Neon 高（已选「更深入的分析 / 4 Neon」，思考「高 / 超级详尽」）；4 Carbon 带锁，未购买、未改计费。
+- 原文：`/workspace/tasks/K2_007A01/gemini_review_rg5_20261127/FULL_REPLY.md` SHA256 `87730de2982dd297cd92cbc77442c036d3f6299fa32db655301496de5fd736e3`；元数据 `META.md` SHA256 `e860cca5ceed8f6dacd937115dc5638e4e65723d2775efacbc31b3e015f05079`。
+- Gemini 自称看完片内 0.000s–24.833s。A 两侧朝向主角：部分如此；B 两侧观望：明显如此；C 整群倒退：基本没有。总评：还需要再改一版，关键是打通 S09–S10 两翼隐形横墙并做向心围攻，且不越过主角底线。未开 RG6，未改片。
+
+## 2026-11-28 Asia/Shanghai · 浩洋已批按评审开 RG6，BRIEF 已按正式回复改写，尚未派制作
+- 2026-11-28 01:29 Asia/Shanghai，浩洋在选择卡 t1539s7156 上选「按这份评审开 RG6」。授权范围：按 2026-11-27 网页 Gemini 对 RG5 成片的正式观感评审改写 BRIEF，然后才能派制作；不得直接使用 11-24 旧 BRIEF_RG6.md / INPUT_LOCKS_RG6.json 作为开制依据。
+- 依据：对话 https://gemini.google.com/app/4848b773224d7b08 ；`gemini_review_rg5_20261127/FULL_REPLY.md` SHA256 `87730de2982dd297cd92cbc77442c036d3f6299fa32db655301496de5fd736e3`；档位 Neon 高。
+- 11-24 旧稿已备份（内容与改写前一致，未覆盖乱备份）：`BRIEF_RG6.md.bak_20261124_prereview` SHA256 `1409f5fd6a34f2ead19366f67199ff956f2603582e5c151212fb4c66c641bed2`；`INPUT_LOCKS_RG6.json.bak_20261124_prereview` SHA256 `1e523d407e54122de8891d419f3dbe8815b29525eb759c31d5d94c0560114216`。
+- 新稿已按正式回复覆写：`BRIEF_RG6.md` 与 `INPUT_LOCKS_RG6.json`（SHA 见本段落笔后重算，写于下两条）。本步未派制作，未开 Codex/Blender，未建 greybox_rg6，未改成片、未改规则层、未动 RUNNING.lock。
+- 新 `BRIEF_RG6.md` SHA256 `aaa515a5da09dd4ff81448edfaa39b5911e5c7358368f08ae907c12b3a3ae237`（18542 字节）。
+- 新 `INPUT_LOCKS_RG6.json` SHA256 `1d57d6db69aeb7fc93d05e5966969cfa11aac4fffe5790b9091e95bba82cb371`（5977 字节）。
+- 主改点已按评审写入：打通 S09–S10（13.5s–22.433s）两翼斑马线后隐形横墙，全段向心斜向内切围攻；并含 S08 外侧翼早衰与 10.0s 右翼补压、S09 13.0s–14.6s 左翼退空、S10 团灭后收尾涌动、S09 末 19.2s–20.6s 落地回缩等叠改。冻结 0–26s、机位切镜、人数时间表、不过线、前排消灭+后排前压、黑框/灰模、宣传棚 CTA。验收口径 A 部分如此须补全、B 明显观望须消灭、C 整群倒退基本没有须保持。
+- **尚未派制作**。不得绕过本BRIEF直接开 RG6。
+
+## 2026-11-28 01:36 Asia/Shanghai · 父端核稿并派 RG6 制作
+- 新 BRIEF / 锁经父端复核，与 Gemini 正式回复 P0–P2 及冻结项一致，锁内盒上证据 SHA 全部重算一致。
+- 盒上 `RUNNING.lock` 为 11-23 RG5 残留（session `01a2087e-b17d-7d23-bc62-2fdadae911e8`，心跳 2026-11-23 21:01:49，远超 90 分钟）。已备份为 `RUNNING.lock.bak_20261123_rg5_stale` 后清锁，供素材制作现场确认旧 PID 53472/35612 已不在后写 RG6 新锁。未把残留锁当成仍在跑。
+- 已派素材制作：公司 PC BJQJPC-0853，新隔离 W=`C:\Users\Administrator\k2_replica\K2_007A01_rerender_rg6`，新会话，不续 RG5 会话，档位 gpt-6.2-astra / ultra / default，priority 不开，止于 G5。
+
+## 2026-11-28 01:58 Asia/Shanghai · RG6 预检 ASK 停，未启会话、未写锁、未建 W
+- 素材制作在公司 PC 预检：9876 空闲、无 Blender、旧 PID 53472/35612 不在；阻断是已在跑的无关 Codex 会话，即 006 修订技术说明 `01a21e20-c5bf-7972-a599-7a834fc17977`（工作区 `C:\Users\Administrator\codex-runs\006_workflow_v2_revise_techplan`，HEADER_OK 01:49:57，截止 03:19:57 Asia/Shanghai）。
+- 本岗未杀、未接管、未换机、未自动重开。未回写 RG5/RG4/RG3，未动 K2_006A01 冻结树。BRIEF/锁 SHA 与下达一致。盒上证据 `/workspace/tasks/K2_007A01/precheck_rg6_20261128_ask/`：`PRECHECK_ASK.json` SHA256 `2c006cbaee1358166a8cc804dbd637dd5402b7dbda45ae472ae8829d875b228a`；`REPORT.md` SHA256 `19bbda396fb6dee557f50b73e26a3d37345eebfcd7d0c22c98ad74724077dbca`。
+- 不建 RG6 截止例程。等 006 修订会话自行收口，或确认机上已无无关 Codex 后，再派一次 RG6 预检。不要杀 55980/66304/49216。
+
+## 2026-11-28 08:43 Asia/Shanghai · 006 修订会话已收口，再派一次 RG6 预检
+- 公司 PC 只读核：修订会话 PID 55980/66304/49216 已不在，工作目录无 RUNNING.lock，EXIT 仍为 PASS；9876 空闲，无 Blender。11-24 起的 Codex 桌面 app-server/exec-server（PID 9136/13572，父进程 ChatGPT.exe）仍在，与昨晚预检时同类常驻进程，不要杀。
+- 已再派素材制作做一次 RG6 预检；通过则按既有 BRIEF/锁开制。HEADER_OK 交回后再建一次截止核收例程。未改片，未写 RG6 锁。
+
+## 2026-11-28 09:05 Asia/Shanghai · RG6 预检通过并 HEADER_OK，已建一次截止核收
+- 父端已核盒上证据，与岗位交回一致。会话 `01a21faa-8829-74a3-882a-73268b8c21d4`（新会话，无 --resume），HEADER_OK 09:00:59 Asia/Shanghai，档位 gpt-6.2-astra / ultra / default，priority 未开。W=`C:\Users\Administrator\k2_replica\K2_007A01_rerender_rg6`，机 BJQJPC-0853。
+- 盒上 `RUNNING.lock` SHA256 `759ea5c34e60f262ad2c774202643517b93ef06586ef7eebab54206a1cdd96e0`，state=running，截止 10:30:59。BRIEF / INPUT_LOCKS SHA 与下达一致；起点 blend 源与拷贝均为 `a608ae64e2d1911f31e26c4a669ea439a16cc44a73ec3740a071033fe38073da`。证据 `/workspace/tasks/K2_007A01/precheck_rg6_20261128_r2/`，`REPORT.md` SHA256 `6abb6fd5f1557d791d8c412acbe075485e1d4bb761851c251b07e0b3054061be`。昨晚 ASK 目录未动。未杀桌面残留进程。
+- 已建一次性截止核收例程「007 RG6 截止核收」（id `007-rg6`），10:30 Asia/Shanghai 准时跑一次，结果只回 Jarvis，不发给浩洋；到点后删除，不续期。出 EXIT 后父端抽查再交浩洋。FAIL/ASK 不自动重开。
+
+## 2026-11-28 14:20 Asia/Shanghai · RG6 官方 FAIL/ASK（缺评审说明文件），授权拷入后另开新会话
+- 截止核收（10:38–10:40）与父端盒上抽查：盒上无 `EXIT_RG6`、无成片、无 greybox_rg6 回传。BRIEF_RG6 仍为 `f4b3d817…`，INPUT_LOCKS_RG6 仍为 `1d57d6db…`。盒上 `GEMINI_REVIEW_RG5.md` 存在且 SHA256 `f28d56de8147a48dad59855535d43520fefffd1a2de126b74bbffa559e51448d`（12080 字节），与锁一致；该文件未进入 PC 工作树 `raw\GEMINI_REVIEW_RG5.md`。例程 `007-rg6` 已按 instruction_says_stop 删除，未续期。盒上过期 running 锁已备份并收口为 exited。未杀进程，未改 BRIEF/锁/成片。
+- 核收在公司电脑读到的官方记录（待岗位拷回盒上归档，父端本轮未再从 PC 复算）：`EXIT_RG6.json` result=FAIL，reason=`runner_exit_no_flag`，SHA256 `0812645fdd991d6b3ebaa64ae35f412cc8b4bca08fd2df067df80a150f5a8e61`；`ASK_RG6.json` id `007A01-RG6-01`，SHA256 `b40b7bc74b1f6d671ad6374a094d39ed2d52886cc09996213f6634cb6faac728`。未改工作副本、未出片。blend 仍为开工拷贝 `a608ae64e2d1911f31e26c4a669ea439a16cc44a73ec3740a071033fe38073da`。
+- 这是派装漏文件，不是改评审、也不是改片。浩洋此前已批准按这份评审开 RG6。已请素材制作把该文件拷到 W\raw\、核 SHA 后按现网 BRIEF/锁另开新会话（禁 resume `01a21faa-…`），档位仍 astra/ultra/default，机仍公司 PC。HEADER_OK 后再建一次截止核收。FAIL/ASK 不自行再开。
+
+## 2026-11-28 14:35 Asia/Shanghai · RG6 hop2 已补文件并 HEADER_OK，已建一次截止核收
+- 父端已核盒上证据，与岗位交回一致。会话 `01a220d7-8c28-7160-b917-4939d3ee58ae`（新会话，无 --resume，不是 `01a21faa-…`），hop=2，try=1。HEADER_OK 14:29:40 Asia/Shanghai，档位 gpt-6.2-astra / ultra / default，priority 未开。W=`C:\Users\Administrator\k2_replica\K2_007A01_rerender_rg6`（沿用原树，未重建、未回写 RG5），机 BJQJPC-0853。
+- 评审说明已拷入 `W\raw\GEMINI_REVIEW_RG5.md`，现场 SHA256 与盒上源文件一致 `f28d56de8147a48dad59855535d43520fefffd1a2de126b74bbffa559e51448d`（12080 字节），源文件未改。BRIEF / INPUT_LOCKS / FULL_REPLY 字节未改；起点 blend 源与拷贝仍为 `a608ae64e2d1911f31e26c4a669ea439a16cc44a73ec3740a071033fe38073da`。
+- hop1 已归档到 `/workspace/tasks/K2_007A01/greybox_rg6_hop1_ask/`（不是正式交付目录）。父端复算 hop1 `EXIT_RG6.json` SHA256 `0812645fdd991d6b3ebaa64ae35f412cc8b4bca08fd2df067df80a150f5a8e61`，`ASK_RG6.json` SHA256 `b40b7bc74b1f6d671ad6374a094d39ed2d52886cc09996213f6634cb6faac728`。盒上 14:20 exited 锁备份 `RUNNING.lock.bak_20261128_rg6_hop1_exited`（SHA256 `82e58695a368c644ff62faa0f3757a655f6eab6d1d4e6ba9477a8834ccdf65b3`）及 `bak_header_ok_20261128_rg6`、`bak_20261123_rg5_stale` 均未改。桌面残留进程未杀。未动 006，未用 Mac，未换机。
+- hop2 证据 `/workspace/tasks/K2_007A01/precheck_rg6_20261128_hop2/`，`REPORT.md` SHA256 `f36de7ef78c108b321820b1e5d8e48dbfde1c2c0c0abd774e7ffc8d7c65d72cd`；HEADER 原文快照 SHA256 `7fe957f92c982918906dcbfda1aad48133a058654ad2f09aca88992701658e1e`。盒上新锁 `/workspace/tasks/K2_007A01/RUNNING.lock` SHA256 `d6d69990892fc3260ec16c3bfe8c0858b01813cdf8fb14b67b7359049e941d0c`（4115 字节，state=running，心跳 14:30:54）；PC 锁 HEADER_OK 快照 SHA256 `d20279949623a41af967b338ae69d791e64a05e843c0a0e6cf3d456f5bb58384`。
+- 已建一次性截止核收例程「007 RG6 hop2 截止核收」（id `007-rg6-hop2`），15:59 Asia/Shanghai 准时跑一次，结果只回 Jarvis，到点后删除、不续期。出本轮 EXIT 后父端抽查；有成片再交浩洋。FAIL/ASK 不自动重开。不要把 hop1 失败 EXIT 当成本轮结果。
+
+## 2026-11-28 16:50 Asia/Shanghai · RG6 hop2 官方 EXIT 为 PASS，成片已核 SHA，观感抽查后交浩洋
+- 核收拷贝 `/workspace/tasks/K2_007A01/greybox_rg6_hop2_checkout/`（不是正式 greybox_rg6 交付目录）。官方 `EXIT_RG6.json` result=PASS，failures=0，open_ask=0，completed_at 14:59:24，SHA256 `7cb839a735a110c27f2bdf7a16c47976068e2d4f8cafe02cb70cd620f279e21c`（15349 字节）。runner_gate SHA256 `7b3698441f6664b20ff5a06be47c70cfafa6efb7123ff18d6c135dd394b82c1a` verdict=PASS（15:02:26）；validation SHA256 `fddbb089a28db0538a1a80414bd7b347286296ca4224ba2462074adc6d5a56fa` verdict=PASS（15:02:25）。成片 `out/K2_007A01_v0_rg6_S07-S10.mp4` SHA256 `e514d241d51f56fcd4bc4c39512dc9fce7470fb4fd4d6b25b8beede0cb05a7f9`（13369192 字节，720×900，30 fps，745 帧，时长 24.833 s）。会话 `01a220d7-8c28-7160-b917-4939d3ee58ae`。BRIEF / INPUT_LOCKS / 评审说明 / 起点 blend 字节未改。不要把 hop1 归档 EXIT 当成本轮结果。
+- 例程 `007-rg6-hop2` 已按 instruction_says_stop 删除，未续期。盒上过期 running 锁已备份为 `RUNNING.lock.bak_20261128_rg6_hop2_running` 并收口为 exited。PC 锁与 PID 在收口前已不在。未改片，未自动开下一轮。
+- 对照图可见 21.533–22.433 s 为「小队覆灭」黑框，随后切到摩托 CTA，这是成片结构，不是渲染损坏。尸潮推进是否仍有整群倒退，须看完成片再下观感结论；未看完前不把官方 PASS 写成已验收观感，也不把片子当作已交浩洋。
+
+
+## 2026-11-28 17:43 Asia/Shanghai · 浩洋过 RG6 观感，已拼全片交实拖
+- 原话 t1552u：「效果好很多了，继续吧」。范围：后半段 S07–S10 灰模观感通过；授权继续。不改已通过的 0–26s，不改 RG6 源片，不开 Seedance/上色/发布。
+- 盒上预览拼接（非公司 PC 官方 EXIT/G5；公司 PC 当时仍在跑 006 实现 v1.2 第二趟，故未另开 Codex 拼接会话）。方法与 11-13 官方 STITCH 相同：ffmpeg concat + H.264 stream copy，无淡入淡出、无补帧。目录 `/workspace/tasks/K2_007A01/greybox_full_stitch_rg6/`。
+- 源片 SHA 拼接前后未变：0–26s `2a1c82f0b319922c5ab62d8c0ac9abb04fae84901a1ab2cfb5561d486d05c169`（26.000s / 780 帧）；RG6 `e514d241d51f56fcd4bc4c39512dc9fce7470fb4fd4d6b25b8beede0cb05a7f9`（24.833s / 745 帧）。成片 `out/K2_007A01_v0_full.mp4` SHA256 `32ebe4614b250e0a014d326dc662d5b159a9d153dec7062d495d93ea5538907e`（25551894 字节；H.264 High、50.833333s、1525 帧、30fps、720×900、无音轨），时长与参考原片 50.833s / 1525 帧一致。
+- 26.000s 接缝（第 780 帧末 / 第 781 帧始）有可见跳跃：前半结尾仍有两侧「武器」门、尸潮较远；RG6 开头武器门已不在、尸潮贴得更近、远处可见 Boss 腿。这是 11-13 已冻前半与后来重铺的后半布局差异，不是拼接丢帧。已告知浩洋，等他看完整条后再决定是否修接缝或开 Seedance。

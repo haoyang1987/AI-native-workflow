@@ -1,0 +1,34 @@
+{
+  "result": "PASS",
+  "session": "01a21e20-c5bf-7972-a599-7a834fc17977",
+  "stage": "REVISE_TECH_PLAN",
+  "reason": "本地 v1.1 修订稿已完成，解析几何和冻结输入已核对。",
+  "scope": "文档修订与几何自检",
+  "disposition": "交父端内容核，官方 EXIT 由 runner 校验写定；新冻结、实现和实物验收均待后续另行处理。",
+  "evidence": [
+    {
+      "check": "revised_tech_plan_and_geometry",
+      "path": "TECH_PLAN.md",
+      "sha256": "e52e57141e1eb6443c59570c30ded83ef1861624f612b7ba4348500df3d17646",
+      "detail": "文首变更表、首屏 Y_door 几何验算；§3 房间通行、§4 裂口实体与碰撞、§7 同框投影和后续验收。"
+    },
+    {
+      "check": "frozen_v1_backup",
+      "path": "TECH_PLAN.md.bak_freeze_v1",
+      "sha256": "dff4ab1ff77a386a364d55d05719f931c5a0733a7d80183b1052dcca29ac3630",
+      "detail": "冻结 v1.0 对照原件。"
+    },
+    {
+      "check": "revision_status",
+      "path": "STATUS_REVISE_TECH_PLAN.md",
+      "sha256": "c50e39a8f173f8c6bd87489be2d72b36f3b37f0fb4db6a5aa9fff7e709c957ea",
+      "detail": "当前一步/下一步、核算、设计假设、待验证事项及输入 SHA。"
+    },
+    {
+      "check": "geometry_acceptance_basis",
+      "path": "BRIEF_REVISE_TECH_PLAN.md",
+      "sha256": "1cdf112ef8821c430788f2d9a746d8493bebf6f2e181a606ca190c50eaf6ea10",
+      "detail": "浩洋原话、不可改项、首屏 Y_door 公式与验收次序。"
+    }
+  ]
+}
