@@ -1,0 +1,24 @@
+{
+  "source_path": "C:\\Users\\Administrator\\codex-runs\\006_workflow_v2_impl_v1_3",
+  "source_not_modified": true,
+  "copy_method": "read-only slim zip from company PC into new home workdir; source dir not deleted, moved, or rewritten",
+  "route": "company_pc_readonly_slim_copy",
+  "transfer_zip": "C:\\Users\\Administrator\\codex-runs\\_transfer\\006_impl_v1_3_effect_src_slim_20261129.zip",
+  "transfer_zip_sha256": "5a0aff2786b17317b149758c5a5bc616b42a60f8ffdfccf35b6606fd3a506aed",
+  "transfer_zip_bytes": 28758179,
+  "file_count": 1596,
+  "included": [
+    "src",
+    "assets",
+    "assets_raw_k2",
+    "tools",
+    "packaging",
+    "node_modules",
+    "package.json",
+    "package-lock.json",
+    "index.html"
+  ],
+  "excluded_reason": "browser caches, unpacked temp dirs, old locks/EXIT/BRIEF/runner, official zips (copied separately as readonly from box)",
+  "official_zip_not_used_as_starting_tree": true,
+  "official_zip_readonly_sha256": "fedc7782c29faa52b5eed3823512ed44db76b4b3f921edba09ada7399e4b1712"
+}

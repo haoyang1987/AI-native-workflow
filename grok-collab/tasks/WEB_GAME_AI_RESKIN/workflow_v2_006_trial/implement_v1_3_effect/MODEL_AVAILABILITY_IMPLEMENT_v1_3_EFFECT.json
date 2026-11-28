@@ -1,0 +1,58 @@
+{
+  "slug": "gpt-6.2-sol",
+  "display_name": "GPT-6.2-Sol",
+  "supported_reasoning_levels": [
+    {
+      "effort": "low",
+      "description": "Fast responses with lighter reasoning"
+    },
+    {
+      "effort": "medium",
+      "description": "Balances speed and reasoning depth for everyday tasks"
+    },
+    {
+      "effort": "high",
+      "description": "Greater reasoning depth for complex problems"
+    },
+    {
+      "effort": "xhigh",
+      "description": "Extra high reasoning depth for complex problems"
+    },
+    {
+      "effort": "max",
+      "description": "Maximum reasoning depth for the hardest problems"
+    },
+    {
+      "effort": "ultra",
+      "description": "Maximum reasoning with automatic task delegation"
+    }
+  ],
+  "service_tiers": [
+    {
+      "id": "priority",
+      "name": "Fast",
+      "description": "2x speed, increased usage"
+    },
+    {
+      "id": "ultrafast",
+      "name": "Ultrafast",
+      "description": "The fastest available responses for latency-sensitive work."
+    }
+  ],
+  "cache_path": "C:\\Users\\Administrator\\.codex\\models_cache.json",
+  "cache_sha256": "a2bf19e148576bf908e8ab4fdfb8efa7e379479d857b7c61fed6e97259de0e84",
+  "cache_bytes": 604021,
+  "fetched_at": "2026-11-26T10:01:35.005081600Z",
+  "client_version": "0.169.0",
+  "requested_effort": "max",
+  "has_gpt_6_2_sol": true,
+  "has_max": true,
+  "efforts": [
+    "low",
+    "medium",
+    "high",
+    "xhigh",
+    "max",
+    "ultra"
+  ]
+}

@@ -3,7 +3,7 @@
 > 由 `/workspace/tasks/_sync_github.sh` 自动生成。规则：只收文本（md/json/txt/html/py/js/csv 等）；单个文件超过 1MB、或图片/视频/二进制，一律不进仓库，只在此登记。原文件留在 Grok box 上。
 > 任务卡里引用的 `/workspace/playable`、`/workspace/k2`、`/workspace/neo` 等路径下的文件也都不在本仓库，引用原样保留。
 
-共 37181 个。
+共 37246 个。
 
 | box 路径 | 大小（字节） | sha256 前 12 位 | 原因 |
 |---|---|---|---|
@@ -23586,6 +23586,7 @@
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/RUNNING_IMPLEMENT_v1_2.lock.exited_fail_hop2_before_hop3` | 1,845 | `cdf6a180e5ba` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/RUNNING_IMPLEMENT_v1_2.lock.running_before_closeout` | 1,348 | `2ac86db130fd` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/RUNNING_IMPLEMENT_v1_3.lock` | 1,831 | `131dfa4c79d2` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/RUNNING_IMPLEMENT_v1_3_EFFECT.lock` | 1,208 | `32255cf22d63` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/RUNNING_REVISE_TECH_PLAN.lock` | 842 | `697fa924319c` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/RUNNING_REVISE_TECH_PLAN.lock.bak_header_ok_20261128` | 1,162 | `4d4a5f15a13d` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/RUNNING_REVISE_TECH_PLAN.lock.header_ok_snapshot` | 817 | `a8e8e843cd46` | 图片/视频/二进制或非白名单类型 |
@@ -36748,6 +36749,11 @@
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3/desktop_verify_r8/from_pc/key_extracted/05b_walk4_after.png` | 1,209,021 | `ae92cfeee171` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3/desktop_verify_r8/from_pc/key_extracted/idle_check.log` | 4,446 | `c2e1d5a38aac` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3/evidence/v1_3/contacts.jsonl` | 6,553 | `fa31fa06ee0c` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect/BRIEF_IMPLEMENT_v1_3_EFFECT.md.pre_deadline_backup` | 16,256 | `850ef7d1fe9d` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect/BRIEF_IMPLEMENT_v1_3_EFFECT.md.workdir_post_deadline` | 16,340 | `2ff75649341f` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect/RUNNING_IMPLEMENT_v1_3_EFFECT.lock` | 1,208 | `32255cf22d63` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect/RUNNING_IMPLEMENT_v1_3_EFFECT.lock.header_ok_snapshot` | 1,208 | `32255cf22d63` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect/runner_implement_v1_3_effect.log.header_ok` | 280 | `b4d37ee78d18` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/packages/006_v1.2_playable.zip` | 1,286,019 | `c538492f862a` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/packages/006_v1.2_playable_adclaw.html` | 1,495,436 | `026c0b942a45` | 超过 1MB |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/packages/006_v1.3_playable.zip` | 6,338,422 | `fedc7782c29f` | 图片/视频/二进制或非白名单类型 |
@@ -36841,6 +36847,65 @@
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_build/payload/readonly_packages/006_v1.2_playable.zip` | 1,286,019 | `c538492f862a` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_build/payload/runner/launch_implement_v1_3.cmd` | 106 | `4873c6ec03d9` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_build/payload/runner/wait_header_implement_v1_3.cmd` | 564 | `5582652090bd` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/006_impl_v1_3_effect_src_slim_20261129.zip` | 28,758,179 | `5a0aff2786b1` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/006_workflow_v2_impl_v1_3_effect_payload.zip` | 52,334,768 | `35f586a3b1de` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/BRIEF_IMPLEMENT_v1_3_EFFECT.md.pre_deadline_backup` | 16,256 | `850ef7d1fe9d` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/FREEZE_TECH_PLAN.md.bak_v1.2` | 7,013 | `7cdde285fe34` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/TECH_PLAN.md.bak_freeze_v1` | 21,745 | `dff4ab1ff77a` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/TECH_PLAN.md.bak_freeze_v1_1` | 31,105 | `e52e57141e1e` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/assets/k2/hero.glb` | 1,246,672 | `997a6027266b` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/assets/k2/survivor.glb` | 4,347,124 | `99d852d24a85` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/assets_raw_k2/ANM-0088_hero_run.fbx` | 450,752 | `398ced2145ed` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/assets_raw_k2/ANM-0089_hero_idle.fbx` | 586,192 | `03bb4366974f` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/assets_raw_k2/CHR-0074_hero_civilian_1.fbx` | 930,176 | `db2d0c5fe2a1` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/assets_raw_k2/CHR-0074_hero_civilian_1_d.png` | 3,193,039 | `c4c4acdda4a3` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/assets_raw_k2/SKL-0052_zhujiao_Rig_mesh.fbx` | 243,328 | `142caeb686b9` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/assets_raw_k2/npc_man_01_d.png` | 974,039 | `30ab9f24c12c` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/assets_raw_k2/converted_initial/hero.glb` | 1,246,672 | `997a6027266b` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/assets_raw_k2/converted_initial/survivor.glb` | 3,594,660 | `9d4440eecfa5` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/packaging/start.cmd` | 391 | `6c009daba2af` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/r8_stills/05b_walk4_after.png` | 1,209,021 | `ae92cfeee171` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/r8_stills/08c_nudge_east_after.png` | 1,205,289 | `23e829edfaa5` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/r8_stills/09d_smash4_inner_wall_after.png` | 1,181,520 | `730ea8ccad4c` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/r8_stills/12_final.png` | 1,189,457 | `fc22439a50f2` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/readonly_packages/006_v1.2_playable.zip` | 1,286,019 | `c538492f862a` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/readonly_packages/006_v1.3_playable.zip` | 6,338,422 | `fedc7782c29f` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/runner/launch_implement_v1_3_effect.cmd` | 116 | `7e4503284ecb` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/runner/wait_header_implement_v1_3_effect.cmd` | 746 | `2693235718bf` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/runner/python-embed/_asyncio.pyd` | 74,096 | `c77de90cad74` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/runner/python-embed/_bz2.pyd` | 86,896 | `65f610646d10` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/runner/python-embed/_ctypes.pyd` | 127,480 | `0e56107a8911` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/runner/python-embed/_decimal.pyd` | 262,000 | `aeacfead2bef` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/runner/python-embed/_elementtree.pyd` | 135,160 | `5009a9a53c03` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/runner/python-embed/_hashlib.pyd` | 68,976 | `03d233dbace5` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/runner/python-embed/_lzma.pyd` | 161,136 | `e3deecc1f59a` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/runner/python-embed/_msi.pyd` | 46,584 | `b49332bae154` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/runner/python-embed/_multiprocessing.pyd` | 37,368 | `2c636df7059c` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/runner/python-embed/_overlapped.pyd` | 57,336 | `662126ff80c3` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/runner/python-embed/_queue.pyd` | 33,784 | `48e76e0ad63f` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/runner/python-embed/_socket.pyd` | 85,496 | `3efa4636cf9e` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/runner/python-embed/_sqlite3.pyd` | 126,184 | `64b51df2805c` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/runner/python-embed/_ssl.pyd` | 179,432 | `0bc527d2dbc5` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/runner/python-embed/_uuid.pyd` | 27,128 | `acce4f281d7f` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/runner/python-embed/_wmi.pyd` | 40,304 | `a980f1e7a298` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/runner/python-embed/_zoneinfo.pyd` | 49,656 | `76f1439cda82` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/runner/python-embed/libcrypto-3.dll` | 5,231,472 | `ccfffddcd3de` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/runner/python-embed/libffi-8.dll` | 39,696 | `eff52743773e` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/runner/python-embed/libssl-3.dll` | 794,992 | `007142039f04` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/runner/python-embed/pyexpat.pyd` | 205,304 | `d615e193d1af` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/runner/python-embed/python.cat` | 574,231 | `5d85439736ae` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/runner/python-embed/python.exe` | 104,952 | `4d6f5f81a4bc` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/runner/python-embed/python3.dll` | 70,376 | `fb975a606e7f` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/runner/python-embed/python312._pth` | 80 | `2820f241bc9d` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/runner/python-embed/python312.dll` | 6,945,272 | `9a0e3435aaa6` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/runner/python-embed/python312.zip` | 3,835,482 | `fb131c0ef7e3` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/runner/python-embed/pythonw.exe` | 104,304 | `d72294fb338b` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/runner/python-embed/select.pyd` | 33,136 | `d4d7181b11db` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/runner/python-embed/sqlite3.dll` | 1,583,608 | `8daa45684bf6` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/runner/python-embed/unicodedata.pyd` | 1,140,592 | `208ee1cd3cba` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/runner/python-embed/vcruntime140.dll` | 120,400 | `052ad6a20d37` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/runner/python-embed/vcruntime140_1.dll` | 49,776 | `6a99bc0128e0` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/runner/python-embed/winsound.pyd` | 31,736 | `100e8d676777` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_revise_build/payload/TECH_PLAN.md.bak_freeze_v1` | 21,745 | `dff4ab1ff77a` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_revise_v1_2_build/006_workflow_v2_revise_techplan_v1_2_payload.tgz` | 75,545 | `06231c114dea` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_revise_v1_2_build/payload/TECH_PLAN.md.bak_freeze_v1` | 21,745 | `dff4ab1ff77a` | 图片/视频/二进制或非白名单类型 |

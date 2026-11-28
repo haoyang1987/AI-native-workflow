@@ -1,0 +1,136 @@
+{
+  "stage": "IMPLEMENT_v1_3_EFFECT",
+  "hop": 1,
+  "header_ok": true,
+  "header_ok_time": "2026-11-29T04:21:31+08:00",
+  "deadline_time": "2026-11-29T05:51:31+08:00",
+  "timezone": "Asia/Shanghai",
+  "session_id": "01a223d1-aed0-7513-91b5-546f0debecf0",
+  "new_session_not_resume": true,
+  "machine": "WIN-20261115RFX",
+  "machineId": "087ab802-b470-4619-a432-169f1d9776e8",
+  "machine_change_reason": "公司 PC BJQJPC-0853 有 LogonUI.exe，属于锁屏；按裁定改家里电脑 WIN-20261115RFX 用后台 Codex，不抢前台、不解锁。",
+  "workdir": "C:\\Users\\Administrator\\Documents\\Codex\\2026-11-29\\006_workflow_v2_impl_v1_3_effect",
+  "official_exe": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1120.6357.0_x64__2p2nqsd0c76g0\\app\\resources\\codex.exe",
+  "official_version": "codex-cli 0.171.0-alpha.13.2",
+  "official_path_changed": false,
+  "used_windowsapps_official": true,
+  "not_used_local_openai_bin": true,
+  "runner_pid": 10892,
+  "codex_pid": 9028,
+  "header_verify": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "max",
+    "service_tier": "default",
+    "service_tier_rollout": "default",
+    "priority_open": false,
+    "sandbox.type": "workspace-write",
+    "ignore_user_config": true,
+    "windows_sandbox_override": "elevated",
+    "sandbox_cli": "workspace-write",
+    "match": true
+  },
+  "source_route": "company_pc_readonly_slim_copy",
+  "source_path": "C:\\Users\\Administrator\\codex-runs\\006_workflow_v2_impl_v1_3",
+  "source_not_modified": true,
+  "source_slim_zip_sha256": "5a0aff2786b17317b149758c5a5bc616b42a60f8ffdfccf35b6606fd3a506aed",
+  "source_slim_zip_bytes": 28758179,
+  "official_zip_not_used_as_starting_tree": true,
+  "box_brief_original_sha256": "850ef7d1fe9d25fb767b13d602a2be822c6f7bf1f5bbd1059a7ec3c7d781d6c8",
+  "box_brief_original_bytes": 16256,
+  "box_brief_original_not_modified": true,
+  "official_v13_zip_sha256_unchanged": "fedc7782c29faa52b5eed3823512ed44db76b4b3f921edba09ada7399e4b1712",
+  "official_v13_zip_bytes": 6338422,
+  "workdir_brief_pre_deadline_sha256": "850ef7d1fe9d25fb767b13d602a2be822c6f7bf1f5bbd1059a7ec3c7d781d6c8",
+  "workdir_brief_post_deadline_sha256": "2ff75649341f6e49049c369369510a4a038a111118d5d8820b2e6bee514f9d8b",
+  "old_locks_not_rewritten": true,
+  "old_locks_verified": [
+    "RUNNING.lock",
+    "RUNNING_IMPLEMENT.lock",
+    "RUNNING_IMPLEMENT_v1_1.lock",
+    "RUNNING_IMPLEMENT_v1_2.lock",
+    "RUNNING_IMPLEMENT_v1_3.lock",
+    "RUNNING_REVISE_TECH_PLAN.lock",
+    "RUNNING_REVISE_TECH_PLAN_v1_2.lock",
+    "RUNNING_WRITE_TECH_PLAN_v1_3.lock",
+    "RUNNING_V05_BRICK.lock"
+  ],
+  "lock_paths": {
+    "pc_workdir": "C:\\Users\\Administrator\\Documents\\Codex\\2026-11-29\\006_workflow_v2_impl_v1_3_effect\\RUNNING_IMPLEMENT_v1_3_EFFECT.lock",
+    "box_receipt_dir": "/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect/RUNNING_IMPLEMENT_v1_3_EFFECT.lock",
+    "box_trial_root": "/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/RUNNING_IMPLEMENT_v1_3_EFFECT.lock"
+  },
+  "receipt_files": {
+    "HEADER_IMPLEMENT_v1_3_EFFECT.json": {
+      "box_path": "/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect/HEADER_IMPLEMENT_v1_3_EFFECT.json",
+      "sha256": "e643bb9e3f646283cf75ff4fb693e1a8cb8a2cfe4e45614565c94c548cb7420c",
+      "bytes": 5170
+    },
+    "LAUNCH_IMPLEMENT_v1_3_EFFECT.json": {
+      "box_path": "/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect/LAUNCH_IMPLEMENT_v1_3_EFFECT.json",
+      "sha256": "904d778f57cd299ed418462b87ab87ebdc9acc6bcaba985c1a1d3811fb9d2bbf",
+      "bytes": 3072
+    },
+    "START_IMPLEMENT_PROCESS.json": {
+      "box_path": "/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect/START_IMPLEMENT_PROCESS.json",
+      "sha256": "12f9326166cd634b4f19c1e4812f237f9723defba4eba8cd32aa474e740a2303",
+      "bytes": 1566
+    },
+    "RUNNING_IMPLEMENT_v1_3_EFFECT.lock": {
+      "box_path": "/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect/RUNNING_IMPLEMENT_v1_3_EFFECT.lock",
+      "sha256": "32255cf22d63fdf31245f55b1cd0073cd0d19c539748e447722a6d2b38483243",
+      "bytes": 1208
+    },
+    "RUNNING_IMPLEMENT_v1_3_EFFECT.lock.trial_root": {
+      "box_path": "/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/RUNNING_IMPLEMENT_v1_3_EFFECT.lock",
+      "sha256": "32255cf22d63fdf31245f55b1cd0073cd0d19c539748e447722a6d2b38483243",
+      "bytes": 1208
+    },
+    "RUNNING_IMPLEMENT_v1_3_EFFECT.lock.header_ok_snapshot": {
+      "box_path": "/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect/RUNNING_IMPLEMENT_v1_3_EFFECT.lock.header_ok_snapshot",
+      "sha256": "32255cf22d63fdf31245f55b1cd0073cd0d19c539748e447722a6d2b38483243",
+      "bytes": 1208
+    },
+    "BRIEF_DEADLINE_APPEND.json": {
+      "box_path": "/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect/BRIEF_DEADLINE_APPEND.json",
+      "sha256": "b95da29d1f77b1f2d4f5a14c7e0455c96f982b00d5f49a52f4edc920b61fb555",
+      "bytes": 736
+    },
+    "HEADER_ROLLOUT_SOURCE.json": {
+      "box_path": "/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect/HEADER_ROLLOUT_SOURCE.json",
+      "sha256": "062c09ea3c9184d532545c63283d7fdde96fe1a7c95d9bcd0f5850bbc37410c3",
+      "bytes": 38458
+    },
+    "MODEL_AVAILABILITY_IMPLEMENT_v1_3_EFFECT.json": {
+      "box_path": "/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect/MODEL_AVAILABILITY_IMPLEMENT_v1_3_EFFECT.json",
+      "sha256": "3b1481d64987c6f038e6cf9bec9e2edb54c1b8584de800a3dc2454618908fad8",
+      "bytes": 1514
+    },
+    "SOURCE_COPY_RECEIPT.json": {
+      "box_path": "/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect/SOURCE_COPY_RECEIPT.json",
+      "sha256": "ceaab8404f5f1d3b85d3fa2dc2464d057b60028413b30a6e8290f48782cce7e7",
+      "bytes": 1021
+    },
+    "BRIEF_IMPLEMENT_v1_3_EFFECT.md.pre_deadline_backup": {
+      "box_path": "/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect/BRIEF_IMPLEMENT_v1_3_EFFECT.md.pre_deadline_backup",
+      "sha256": "850ef7d1fe9d25fb767b13d602a2be822c6f7bf1f5bbd1059a7ec3c7d781d6c8",
+      "bytes": 16256
+    },
+    "BRIEF_IMPLEMENT_v1_3_EFFECT.md.workdir_post_deadline": {
+      "box_path": "/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect/BRIEF_IMPLEMENT_v1_3_EFFECT.md.workdir_post_deadline",
+      "sha256": "2ff75649341f6e49049c369369510a4a038a111118d5d8820b2e6bee514f9d8b",
+      "bytes": 16340
+    },
+    "runner_implement_v1_3_effect.log.header_ok": {
+      "box_path": "/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect/runner_implement_v1_3_effect.log.header_ok",
+      "sha256": "b4d37ee78d1871d437dd7cb6f9275570bba50a18d86fa6ee0c3bd93d4e479bc9",
+      "bytes": 280
+    }
+  },
+  "runner_continues_for_exit": true,
+  "executor_stopped_after_header_ok": true,
+  "no_routine_created": true,
+  "exit_will_be_written_on_home_workdir": true,
+  "exit_copyback_note": "Home PC runner will wait, validate official EXIT, and write it in the workdir. It cannot write /workspace directly; parent should collect EXIT and evidence from the home workdir into implement_v1_3_effect/ when the official EXIT appears. Do not rewrite EXIT into PASS.",
+  "written_at": "2026-11-29T04:22:44+08:00"
+}
