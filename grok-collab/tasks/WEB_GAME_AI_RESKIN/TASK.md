@@ -361,3 +361,11 @@ Mac 工作目录：/Users/zhaohaoyang/Documents/Codex/2026-11-25/web_game_ai_res
 
 - 可玩素材已开新会话写简要技术方案，未 resume。会话 `01a22267-cf2f-7252-b9ba-0b8edfdecee5`，公司 PC，工作目录 `C:\\Users\\Administrator\\codex-runs\\006_workflow_v2_techplan_v1_3`。HEADER_OK 21:46:02 Asia/Shanghai，档位 gpt-6.2-astra / ultra / default，priority 未开。HEADER SHA256 `893178f8974b1167e20829608c65f44a09b689106bf09d29483d6e9a3711b9f0`（4796 字节），盒上收据已复算一致。现网 TECH_PLAN / FREEZE 字节未改。官方 EXIT 尚未写出。
 - 父端已建唯一一次性截止兜底「006 技术方案 v1.3 截止核收」（id `006-v1-3`），23:16 Asia/Shanghai 准时跑一次，结果只回 Jarvis，到点删除、不续期，不给浩洋发过程消息。制作线不要再自建第二份。已暂停的 `006-impl-v1-2` 与 `006-impl-v1-2-hop3` 保持暂停。
+
+## 2026-11-28 21:58 Asia/Shanghai · 已核冻技术方案 v1.3 增补
+
+- 写稿会话 `01a22267-cf2f-7252-b9ba-0b8edfdecee5` 官方 EXIT=PASS（21:53:42，早于 23:16 兜底），EXIT SHA256 `75c9d108686056e88583748494ba9a9b098f114fe25d906bdf4171f9ed46c9cb`（3629 字节），无未结 ASK。父端复算 EXIT、候选增补、盘点与现网 v1.2 冻结字节后已核冻。写稿完成不等于能玩或可交实拖。
+- v1.2 正文 `TECH_PLAN.md` 字节未改，仍为 `c4b227eefd02d6edbedea0f1ce759f104f90d4aa326e464c39e06d1ac8e0cb49`（34285 字节）。v1.3 作为增补安装到 `workflow_v2_006_trial/TECH_PLAN_v1_3.md`，SHA256 `4743f1c87c51a93178c316c3ce5b1e979da99671e8bdd01fc72b5952a342d4fa`（8201 字节）；盘点 `K2_ASSETS_RAW_INVENTORY_v1_3.md` SHA256 `9d7199aa53e141bf6a2a09bc05529b96beed60f0f73ae2a870ed62fbedd316bf`（2192 字节）。上一版冻结登记备份为 `FREEZE_TECH_PLAN.md.bak_v1.2`（仍为 `7cdde285fe341846e270a74371e7382751961e697be8895812d786c7999ab5c9`）。现网冻结登记 `FREEZE_TECH_PLAN.md` SHA256 `c142afd1551d05e0c9b1fd62517705a1ae47f44bdd0f39e475eecc83e89389c6`（8102 字节）。
+- 增补与三项拍板一致：人带着链转；握把发力甩开并沿用 Rapier；砸墙沿用 4 m/s 与 1.15 Ns，不改门，加强后仍砸不开先报 Jarvis、不默改 CONFIG；角色接 v0.2 K2_SKIN，建筑能换则换、否则正式材质覆盖，不等资产凑齐。未写入第九章建议改值。镜头/坐标若须动只列待拍板。
+- BRIEF：盒上原件 `3336417060df7f0ddbdd2eda9cece0c63b9101c8dd0cfde140f38b43173f7653`；EXIT 证据指向工作目录已追加截止行副本 `abc02d1c55d07c83cc0a56901c1de719d7defcedf91a1d19229eaa9da274c452`，已用 `.workdir_post_deadline` 复算一致。
+- 已告可玩素材另开新的实现会话，优先公司 PC，默认 6.2 sol max / default，禁 priority。禁止 resume 本轮写稿会话及 `01a221c5` 等更早实现/写稿会话。交可运行正式包给浩洋实拖，不要只交截图或短录屏；不影响效果的细节不得停流程。截止兜底 `006-v1-3`（23:16）仍保留，到点若已核冻则保持静默并删除，不必再自建第二份。
