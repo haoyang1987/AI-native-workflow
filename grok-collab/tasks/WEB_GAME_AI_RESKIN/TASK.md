@@ -369,3 +369,9 @@ Mac 工作目录：/Users/zhaohaoyang/Documents/Codex/2026-11-25/web_game_ai_res
 - 增补与三项拍板一致：人带着链转；握把发力甩开并沿用 Rapier；砸墙沿用 4 m/s 与 1.15 Ns，不改门，加强后仍砸不开先报 Jarvis、不默改 CONFIG；角色接 v0.2 K2_SKIN，建筑能换则换、否则正式材质覆盖，不等资产凑齐。未写入第九章建议改值。镜头/坐标若须动只列待拍板。
 - BRIEF：盒上原件 `3336417060df7f0ddbdd2eda9cece0c63b9101c8dd0cfde140f38b43173f7653`；EXIT 证据指向工作目录已追加截止行副本 `abc02d1c55d07c83cc0a56901c1de719d7defcedf91a1d19229eaa9da274c452`，已用 `.workdir_post_deadline` 复算一致。
 - 已告可玩素材另开新的实现会话，优先公司 PC，默认 6.2 sol max / default，禁 priority。禁止 resume 本轮写稿会话及 `01a221c5` 等更早实现/写稿会话。交可运行正式包给浩洋实拖，不要只交截图或短录屏；不影响效果的细节不得停流程。截止兜底 `006-v1-3`（23:16）仍保留，到点若已核冻则保持静默并删除，不必再自建第二份。
+
+## 2026-11-28 22:12 Asia/Shanghai · IMPLEMENT_v1_3 已 HEADER_OK，已建唯一截止兜底
+
+- 可玩素材已开新实现会话，未 resume 写稿 `01a22267` 或 hop3 `01a221c5`。会话 `01a2227d-aab6-7941-bb08-7178642656ec`，公司 PC，工作目录 `C:\\Users\\Administrator\\codex-runs\\006_workflow_v2_impl_v1_3`。HEADER_OK 22:09:54 Asia/Shanghai，档位 gpt-6.2-sol / max / default，priority 未开。HEADER SHA256 `6616ed231e47dbbeec00753b39ffc69392b48fa49cff9c699ef6fb2e3dc6d01d`（4835 字节），盒上收据已复算一致。现网冻结 `TECH_PLAN.md` / `TECH_PLAN_v1_3.md` / `FREEZE_TECH_PLAN.md` 与 v1.2 正式包字节未改。官方 EXIT 尚未写出。这不是完成，不是能玩，也不是可交实拖。
+- BRIEF：盒上原件（未追加截止行）SHA256 `29bd3cc59ea0e33412f26102baddf272baa7f78008144db7fe91c19b4404f555`（15411 字节）；工作目录副本（已追加截止行）SHA256 `203bf495d349f603aa0ffcec1934ff462443482c7545c98568b368f42d93f502`（15495 字节），已用 `.workdir_post_deadline` 复算一致。
+- 父端已建唯一一次性截止兜底「006 实现 v1.3 截止核收」（id `006-v1-3-2`），23:39 Asia/Shanghai 准时跑一次，结果只回 Jarvis，到点删除、不续期，不给浩洋发过程消息。制作线不要再自建第二份。写稿截止 `006-v1-3`（23:16）仍保留到点静默删除；已暂停的 `006-impl-v1-2` 与 `006-impl-v1-2-hop3` 保持暂停。
