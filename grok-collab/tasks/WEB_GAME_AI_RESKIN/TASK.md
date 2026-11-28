@@ -350,3 +350,9 @@ Mac 工作目录：/Users/zhaohaoyang/Documents/Codex/2026-11-25/web_game_ai_res
   - 当前美术是几何体纯色低模，没有用 K2 正式资产。K2 建筑资产在公司 PC `C:\\Users\\Administrator\\playable_k2\\k2_assets_raw\\`；角色试装见既有 v0.2 K2_SKIN 记录，可复用，不另起底座。
 - 流程：继续工作流 v2。先写清「做成什么样」，再另开会话让 Codex 写简要技术方案（少设审核和限制），Jarvis 核后冻结，再另开实现会话。实现优先公司 PC。禁止 resume hop3 会话 `01a221c5-9595-71e1-b190-5009f74b976e` 及更早实现会话。不以群岛工坊编辑器为底座，不改 006 玩法循环。交正式包给浩洋看，不要只交截图或短录屏就停。不影响效果的细节不得停流程。
 - 已交可玩素材作为制作线 owner 立即推进。对标原片：`/workspace/tasks/K2_REPLICA_INBOX/1614_3588154883786494088.mp4`；研发录屏：`workflow_v2_006_trial/refs/rd_web_playable_min_bar_20261128.mp4`。
+
+## 2026-11-28 21:36 Asia/Shanghai · 已核效果目标 v1.3 并拍板三项
+
+- 已核可玩素材原稿 `workflow_v2_006_trial/EFFECT_GOALS_v1_3.md`，SHA256 `248ebff00c7a10c21a321661983550609eb8454a44ef2e1f004e6e300b2901d7`（14960 字节），可以采用，作为下一版「做成什么样」。现网 TECH_PLAN / FREEZE / CREATIVE_PLAN / CONFIG 字节未改。决策全文见 `EFFECT_GOALS_v1_3_DECISIONS.md`。
+- 三项已定：①砸墙优先加强甩动打过现有 4 m/s 与 1.15 Ns，技术方案不写改门，加强后仍砸不开须先报、不默改 CONFIG；②指定研发录屏只作观感/完成度最低条，转圈/甩链/砸墙只对标 006 原片，不等另补 006 玩法录屏，不以移动城堡或编辑器为底座；③不等建筑资产补齐再交包，角色必须用 v0.2 K2_SKIN，能换的建筑换多少换多少，缺口如实交代，不现编、不改已冻尺度。
+- 已告可玩素材按工作流 v2 另开 Codex 写简要技术方案，交 Jarvis 核冻后再另开实现。实现优先公司 PC。仍不 resume `01a221c5` 及更早实现会话。
