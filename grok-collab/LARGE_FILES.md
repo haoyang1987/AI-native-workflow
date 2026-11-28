@@ -3,7 +3,7 @@
 > 由 `/workspace/tasks/_sync_github.sh` 自动生成。规则：只收文本（md/json/txt/html/py/js/csv 等）；单个文件超过 1MB、或图片/视频/二进制，一律不进仓库，只在此登记。原文件留在 Grok box 上。
 > 任务卡里引用的 `/workspace/playable`、`/workspace/k2`、`/workspace/neo` 等路径下的文件也都不在本仓库，引用原样保留。
 
-共 24296 个。
+共 24303 个。
 
 | box 路径 | 大小（字节） | sha256 前 12 位 | 原因 |
 |---|---|---|---|
@@ -23588,6 +23588,7 @@
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/RUNNING_REVISE_TECH_PLAN.lock.bak_header_ok_20261128` | 1,162 | `4d4a5f15a13d` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/RUNNING_REVISE_TECH_PLAN.lock.header_ok_snapshot` | 817 | `a8e8e843cd46` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/RUNNING_REVISE_TECH_PLAN_v1_2.lock` | 1,487 | `8bae7a362b9f` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/RUNNING_WRITE_TECH_PLAN_v1_3.lock` | 1,289 | `4b987f37b0ae` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/TECH_PLAN.md.bak_freeze_v1` | 21,745 | `dff4ab1ff77a` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/TECH_PLAN.md.bak_freeze_v1_1` | 31,105 | `e52e57141e1e` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_1/006_impl_v1_1_closeout_20261128_103747.tgz` | 1,499,706 | `a8d822dc44ec` | 图片/视频/二进制或非白名单类型 |
@@ -23968,6 +23969,12 @@
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_revise_v1_2_build/006_workflow_v2_revise_techplan_v1_2_payload.tgz` | 75,545 | `06231c114dea` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_revise_v1_2_build/payload/TECH_PLAN.md.bak_freeze_v1` | 21,745 | `dff4ab1ff77a` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_revise_v1_2_build/payload/TECH_PLAN.md.bak_freeze_v1_1` | 31,105 | `e52e57141e1e` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_write_techplan_v1_3/006_workflow_v2_write_techplan_v1_3_payload.zip` | 103,443 | `35e3f0f79181` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_write_techplan_v1_3/payload/BRIEF_WRITE_TECH_PLAN_v1_3.md.pre_deadline_backup` | 11,606 | `3336417060df` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/write_techplan_v1_3/BRIEF_WRITE_TECH_PLAN_v1_3.md.pre_deadline_backup` | 11,606 | `3336417060df` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/write_techplan_v1_3/BRIEF_WRITE_TECH_PLAN_v1_3.md.workdir_post_deadline` | 11,690 | `abc02d1c55d0` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/write_techplan_v1_3/RUNNING_WRITE_TECH_PLAN_v1_3.lock` | 984 | `89765239e614` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/write_techplan_v1_3/RUNNING_WRITE_TECH_PLAN_v1_3.lock.header_ok_snapshot` | 984 | `89765239e614` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WORKBENCH_VIZ/_pc_runner_board_next/board_next_pack.tgz` | 70,420 | `948c2e7955ae` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WORKBENCH_VIZ/_pc_runner_board_next/board_next_pack_company.tgz` | 70,976 | `0869be99a0cb` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WORKBENCH_VIZ/gemini_review_20261125/GEMINI_POST_SUBMIT_URL.png` | 125,816 | `19d715bf861d` | 图片/视频/二进制或非白名单类型 |

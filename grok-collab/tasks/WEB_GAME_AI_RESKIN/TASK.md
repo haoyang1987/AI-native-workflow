@@ -356,3 +356,8 @@ Mac 工作目录：/Users/zhaohaoyang/Documents/Codex/2026-11-25/web_game_ai_res
 - 已核可玩素材原稿 `workflow_v2_006_trial/EFFECT_GOALS_v1_3.md`，SHA256 `248ebff00c7a10c21a321661983550609eb8454a44ef2e1f004e6e300b2901d7`（14960 字节），可以采用，作为下一版「做成什么样」。现网 TECH_PLAN / FREEZE / CREATIVE_PLAN / CONFIG 字节未改。决策全文见 `EFFECT_GOALS_v1_3_DECISIONS.md`。
 - 三项已定：①砸墙优先加强甩动打过现有 4 m/s 与 1.15 Ns，技术方案不写改门，加强后仍砸不开须先报、不默改 CONFIG；②指定研发录屏只作观感/完成度最低条，转圈/甩链/砸墙只对标 006 原片，不等另补 006 玩法录屏，不以移动城堡或编辑器为底座；③不等建筑资产补齐再交包，角色必须用 v0.2 K2_SKIN，能换的建筑换多少换多少，缺口如实交代，不现编、不改已冻尺度。
 - 已告可玩素材按工作流 v2 另开 Codex 写简要技术方案，交 Jarvis 核冻后再另开实现。实现优先公司 PC。仍不 resume `01a221c5` 及更早实现会话。
+
+## 2026-11-28 21:47 Asia/Shanghai · WRITE_TECH_PLAN_v1_3 已 HEADER_OK，已建唯一截止兜底
+
+- 可玩素材已开新会话写简要技术方案，未 resume。会话 `01a22267-cf2f-7252-b9ba-0b8edfdecee5`，公司 PC，工作目录 `C:\\Users\\Administrator\\codex-runs\\006_workflow_v2_techplan_v1_3`。HEADER_OK 21:46:02 Asia/Shanghai，档位 gpt-6.2-astra / ultra / default，priority 未开。HEADER SHA256 `893178f8974b1167e20829608c65f44a09b689106bf09d29483d6e9a3711b9f0`（4796 字节），盒上收据已复算一致。现网 TECH_PLAN / FREEZE 字节未改。官方 EXIT 尚未写出。
+- 父端已建唯一一次性截止兜底「006 技术方案 v1.3 截止核收」（id `006-v1-3`），23:16 Asia/Shanghai 准时跑一次，结果只回 Jarvis，到点删除、不续期，不给浩洋发过程消息。制作线不要再自建第二份。已暂停的 `006-impl-v1-2` 与 `006-impl-v1-2-hop3` 保持暂停。
