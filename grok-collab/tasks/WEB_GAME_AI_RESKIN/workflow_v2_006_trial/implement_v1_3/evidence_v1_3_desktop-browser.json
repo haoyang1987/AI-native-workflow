@@ -1,0 +1,43 @@
+{
+  "package": "006_v1.3_playable.zip",
+  "url": "http://127.0.0.1:53358/",
+  "loopback_verified": true,
+  "checks": [
+    {
+      "browser": "Edge",
+      "version": "158.0.4370.45",
+      "headed": true,
+      "software_requested": false,
+      "navigated_to_game": false,
+      "gpu_process_exit": -1073741790,
+      "ntstatus": "0xC0000022",
+      "log": "evidence/v1_3/edge/launch.log",
+      "log_sha256": "880f9b62f44f5787419c2c9c7a4ebfa9ab02d9fdf64f0ce16f2feec3090945f1"
+    },
+    {
+      "browser": "Chrome",
+      "version": "158.0.8127.37",
+      "headed": true,
+      "software_requested": false,
+      "navigated_to_game": false,
+      "gpu_process_exit": -1073741790,
+      "ntstatus": "0xC0000022",
+      "log": "evidence/v1_3/chrome-final/launch.log",
+      "log_sha256": "168644309e983721d1c0b68557d9db4e62c5625a18b57867c4f0856ba4578870"
+    },
+    {
+      "browser": "Chrome",
+      "version": "158.0.8127.37",
+      "headed": false,
+      "software_requested": true,
+      "navigated_to_game": false,
+      "gpu_process_exit": -1073741790,
+      "ntstatus": "0xC0000022",
+      "log": "evidence/v1_3/headless-review/launch.log",
+      "log_sha256": "cf0ec5f8ea9e4251f0b7ed7ae4e876fd5362020b6e2c9ba750192c8666cc9ca8"
+    }
+  ],
+  "desktop_frame_verified": false,
+  "manual_play_verified": false,
+  "review_mp4_produced": false
+}

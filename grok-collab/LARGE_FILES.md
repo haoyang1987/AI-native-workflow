@@ -3,7 +3,7 @@
 > 由 `/workspace/tasks/_sync_github.sh` 自动生成。规则：只收文本（md/json/txt/html/py/js/csv 等）；单个文件超过 1MB、或图片/视频/二进制，一律不进仓库，只在此登记。原文件留在 Grok box 上。
 > 任务卡里引用的 `/workspace/playable`、`/workspace/k2`、`/workspace/neo` 等路径下的文件也都不在本仓库，引用原样保留。
 
-共 24320 个。
+共 24326 个。
 
 | box 路径 | 大小（字节） | sha256 前 12 位 | 原因 |
 |---|---|---|---|
@@ -23585,7 +23585,7 @@
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/RUNNING_IMPLEMENT_v1_2.lock` | 2,103 | `3988dd66c92f` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/RUNNING_IMPLEMENT_v1_2.lock.exited_fail_hop2_before_hop3` | 1,845 | `cdf6a180e5ba` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/RUNNING_IMPLEMENT_v1_2.lock.running_before_closeout` | 1,348 | `2ac86db130fd` | 图片/视频/二进制或非白名单类型 |
-| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/RUNNING_IMPLEMENT_v1_3.lock` | 1,309 | `bd9f38539b96` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/RUNNING_IMPLEMENT_v1_3.lock` | 1,831 | `131dfa4c79d2` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/RUNNING_REVISE_TECH_PLAN.lock` | 842 | `697fa924319c` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/RUNNING_REVISE_TECH_PLAN.lock.bak_header_ok_20261128` | 1,162 | `4d4a5f15a13d` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/RUNNING_REVISE_TECH_PLAN.lock.header_ok_snapshot` | 817 | `a8e8e843cd46` | 图片/视频/二进制或非白名单类型 |
@@ -23884,12 +23884,18 @@
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_2/runner/runner_implement.log` | 397 | `e95d5a594c59` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_2/runner/start_implement.err.log` | 0 | `e3b0c44298fc` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_2/runner/start_implement.out.log` | 0 | `e3b0c44298fc` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3/006_v1.3_playable.zip` | 6,338,422 | `fedc7782c29f` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3/BRIEF_IMPLEMENT_v1_3.md.pre_deadline_backup` | 15,411 | `29bd3cc59ea0` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3/BRIEF_IMPLEMENT_v1_3.md.workdir_post_deadline` | 15,495 | `203bf495d349` | 图片/视频/二进制或非白名单类型 |
-| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3/RUNNING_IMPLEMENT_v1_3.lock` | 999 | `a675c70316ba` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3/EXIT_IMPLEMENT_v1_3.json.first_seen` | 5,259 | `a33d1757a6cd` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3/EXIT_runner_IMPLEMENT_v1_3.flag` | 368 | `b80f12df376a` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3/RUNNING_IMPLEMENT_v1_3.lock` | 1,831 | `131dfa4c79d2` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3/RUNNING_IMPLEMENT_v1_3.lock.exited_closeout` | 1,019 | `7df4c3c12eb1` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3/RUNNING_IMPLEMENT_v1_3.lock.header_ok_snapshot` | 999 | `a675c70316ba` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3/evidence/v1_3/contacts.jsonl` | 6,553 | `fa31fa06ee0c` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/packages/006_v1.2_playable.zip` | 1,286,019 | `c538492f862a` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/packages/006_v1.2_playable_adclaw.html` | 1,495,436 | `026c0b942a45` | 超过 1MB |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/packages/006_v1.3_playable.zip` | 6,338,422 | `fedc7782c29f` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/refs/rd_web_playable_min_bar_20261128.mp4` | 11,677,701 | `5fb21bf59422` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/refs/effect_goals_v1_3_frames/orig/orig_t00p00_open.png` | 338,765 | `a579b8b3d7fd` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/refs/effect_goals_v1_3_frames/orig/orig_t01p00_swing_trail_body.png` | 445,319 | `f362ac8953e7` | 图片/视频/二进制或非白名单类型 |
