@@ -619,3 +619,16 @@ HEADER_OK 截止为 10:08:04 Asia/Shanghai，现已过点。已请制作线立�
 
 裁定：官方 EXIT=PASS 只表示新包与离线证据已就绪，桌面出画和手拖仍待核。不要在沙箱里重试出画，不要 resume `01a224bc` 及更早会话，不要自建例程，不要默改 CONFIG，不要先改启动器，不要把此包发给浩洋。立刻在 Windows 真实桌面做 Chrome/Edge 手拖核验（工作副本临时回环，不改官方 zip）。启动当下再看公司 PC：已解锁则优先公司 PC；若仍锁屏，改家里电脑只做真实桌面浏览器手拖，不再用同一套 flags 开 Codex 实现、不改家里电脑沙箱。若家里电脑用户正在用主屏或未 IDLE，不要抢前台、不要往主屏发键，停住交回。核验目标仍是四点：人带着链转完整链弧；握把发力甩开；沿用已批双门砸开 `B-front` 并从同一破口进房；继续用已可见的 v0.2 K2_SKIN。`PLAY_RESULT=RAN` 不表示四点打满。四点通过后再改启动器，由 Jarvis 把可运行正式包交给浩洋实拖。
 
+
+## 2026-11-29 11:28 Asia/Shanghai · 桌面手拖 r9 停手已核收；不允许抢前台盖住飞书
+
+制作线按裁定停住，PLAY_RESULT=NOT_RUN，未出画、未手拖，四点均为无法判断。父端已复算哈希，并亲自看过主屏与副屏截图。此包仍不发给浩洋，过程细节不另发。
+
+- STATUS `desktop_verify_r9/STATUS_DESKTOP_VERIFY_R9.md` 7867 字节，SHA256 `c5235c6e431b0cad3fbeb3abc44607ed2f6207c2eb6ed53728192e64c6a270ac`，合法 UTF-8 中文，未覆盖 `.mac_exit` `7e79c012…` 或 08:38 旧 STATUS `4e11c779…`。
+- 主屏截图 `idle_screens_1_x0_y0_2560x1440.png` SHA256 `05299ceafe1a5e0a53409d0274d38696f7d2ef8802f3d3bf754399a36c476cc9`：左侧壁纸与桌面图标，右侧可见飞书消息列表。
+- 副屏截图 SHA256 `1f7b492884909dac7baddcee241252a6cfa94f4bfa03d06bd80768eb0030c7fe`：哔哩哔哩 Chrome 与本聊天。
+- 清单 `EVIDENCE_SHA256.txt` SHA256 `f2ef2865e254486c30a38201bcc0fc6f99b8a3b6e7fa796bb913548c348b2059`。
+- 官方包仍为 `de60ea68…`，旧包 `fedc7782…`、EXIT `533e2441…` 未改写。公司 PC 11:20 仍同一 LogonUI PID 66460，未解锁。脚本曾把 Program Manager 写成 IDLE_OK，截图与窗口清单已纠正。未拉起浏览器、未开回环、未拷官方 zip、未抢前台、未往主屏发键。
+
+裁定：不允许。约 12 分钟无输入不等于可以抢前台或把核验窗铺到主屏盖住飞书；副屏同样不要铺。不解锁公司 PC，不自建例程，不 resume，不默改 CONFIG，不先改启动器。已问浩洋是否方便用家里这台；他同意前制作线保持停住。若同意，再用工作副本与 r8 同类 PowerShell TcpListener 临时回环（家里没有真正 Python 3），不写入官方 zip。
+

@@ -3,7 +3,7 @@
 > 由 `/workspace/tasks/_sync_github.sh` 自动生成。规则：只收文本（md/json/txt/html/py/js/csv 等）；单个文件超过 1MB、或图片/视频/二进制，一律不进仓库，只在此登记。原文件留在 Grok box 上。
 > 任务卡里引用的 `/workspace/playable`、`/workspace/k2`、`/workspace/neo` 等路径下的文件也都不在本仓库，引用原样保留。
 
-共 37304 个。
+共 37309 个。
 
 | box 路径 | 大小（字节） | sha256 前 12 位 | 原因 |
 |---|---|---|---|
@@ -7574,6 +7574,7 @@
 | `/workspace/tasks/K2_007A01/precheck_rg6_20261128_ask/006_snapshot/runner_revise_tech_plan.log` | 143 | `9c67a062fc35` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_007A01/precheck_rg6_20261128_hop2/header_ok_snapshot/RUNNING.lock` | 585 | `d20279949623` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_007A01/precheck_rg6_20261128_r2/header_ok_snapshot/RUNNING.lock` | 585 | `ff07b981da40` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_007A01/precheck_seam_r1_20261129/PRECHECK_SEAM_R1.md.sha256` | 86 | `e9937b90b12a` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_007A01/rerender_rg1/logs/POST.err.log` | 0 | `e3b0c44298fc` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_007A01/rerender_rg1/logs/POST.out.log` | 24 | `0a8b02985b0e` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_007A01/rerender_rg1/logs/PRE.err.log` | 0 | `e3b0c44298fc` | 图片/视频/二进制或非白名单类型 |
@@ -36767,6 +36768,10 @@
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_2/STATUS_IMPLEMENT_v1_3_EFFECT_2.md.mac_exit` | 5,910 | `7e79c0120606` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_2/header_ok_receipts.tar` | 92,160 | `d1b2a1aa723f` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_2/runner_implement_v1_3_effect_2.log.header_ok` | 267 | `5dcc9da2ed73` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_2/desktop_verify_r9/from_pc/idle_check.log` | 8,732 | `2268e39886d2` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_2/desktop_verify_r9/from_pc/idle_screens_0_x-2560_y0_2560x1440.png` | 2,348,149 | `1f7b49288490` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_2/desktop_verify_r9/from_pc/idle_screens_1_x0_y0_2560x1440.png` | 5,642,864 | `05299ceafe1a` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_2/desktop_verify_r9/from_pc/window_inventory.log` | 2,101 | `ccdd31e10a57` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_2/evidence_effect_2/packed_verified/inner-wall-center.input.jsonl` | 28,423 | `eb6e26ad5bfc` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_2/evidence_effect_2/packed_verified/inner-wall-east.input.jsonl` | 33,552 | `a6570201446a` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_2/evidence_effect_2/packed_verified/inner-wall-west.input.jsonl` | 29,033 | `b28ade501edb` | 图片/视频/二进制或非白名单类型 |
