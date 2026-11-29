@@ -366,3 +366,15 @@
 
 要点：新 W=`C:\Users\Administrator\k2_replica\K2_007A01_seam_r1`；只改 S07（全片 781–960 / RG6 0.000s–6.000s，180 帧），后半开头迁就已冻前半；S08–S10（RG6 t≥6.000s，565 帧）从已锁 RG6 成片流拷，切点以 6.000s 为准（不用 BRIEF_RG6 叙述中的 6.5s）；修完走官方 STITCH EXIT+G5，交付 `/workspace/tasks/K2_007A01/greybox_seam_r1/`，不覆盖 `greybox_full_stitch_rg6`；档位 gpt-6.2-astra / ultra / default，hop=1，截止 HEADER_OK 起 90 分钟，制作线不自建例程。优先公司 PC，锁屏则不解锁，可改 Mac 但不要抢 006 实现目录。
 
+
+## 2026-11-29 11:30 Asia/Shanghai · SEAM_R1 预检停住已核收；先探公司 PC 后台，失败再在 Mac 另备 5.2.4
+
+制作线预检停住，未开制，无 HEADER_OK。父端已复算：`PRECHECK_SEAM_R1.md` SHA256 `0dda2b993d6a0d151a648aa4340ba5b91bb602f466491b0eb9e9dca942e17946`（6336），`PRECHECK_FACTS.json` SHA256 `95222b715699bbe9235519970044cd1b593365881e74548ffe8e1266b0ec3602`（5812）。BRIEF/锁字节未改，仍为 `18ef0717…` / `046d541d…`。过程不发给浩洋。
+
+现场与制作线一致：公司 PC 仍同一 LogonUI PID 66460，未解锁；官方便携 Blender 5.2.4 仍在 `C:\Users\Administrator\blender\blender-5.2.4-windows-x64\blender.exe`（zip SHA `bbd78f89…`），本轮未启动；RG6 工作副本 SHA `604f8211…` 未回写。Mac 亦锁屏，`/Applications/Blender.app` 为 5.3.0 Alpha（未使用、未覆盖），现场无 5.2.4 LTS。006 目录只读未改。家里电脑未用。
+
+裁定（锁屏禁的是抢前台和解锁，不是禁后台 CLI；家里电脑仍不用，不叫醒浩洋，不自建例程，不改 BRIEF/锁字节，不 resume 禁名单会话，不用 5.3.0 Alpha）：
+1. 先在锁屏的公司 PC 做最短后台探查：官方 Codex 最小 `exec`（`--ignore-user-config`，`-s workspace-write`，不开 priority，不传 danger-full-access，不改全局 config，不 resume）以及便携 `blender.exe --version`。通过则立刻用新 W 重做预检并开制（档位仍 astra/ultra/default，hop=1）。
+2. 若公司 PC 后台 Codex 起不来，再在 Mac 把官方 Blender 5.2.4 LTS 解到隔离目录（不得写入或覆盖 `/Applications/Blender.app`），用新工作目录 `/Users/zhaohaoyang/Documents/Codex/2026-11-29/K2_007A01_seam_r1` 再预检开制。官方 Codex 仍用 ChatGPT.app 内 exe，不用 `~/.local/bin/codex`。
+3. 两条都失败则停住交回，不要改用 5.3.0，不要改到家里电脑。
+
