@@ -359,3 +359,10 @@
 
 选择卡「007 全片你看完后，下一步怎么做？」已结算，原话：「先修 26 秒接缝，再给你看」。不开 Seedance/上色，不改已通过的 0–26s 源片（SHA `2a1c82f0…`），不改 RG6 源片后半已通过的观感主体。优先在后半开头（RG6 侧）把 26.000s 接缝的可见跳跃收掉：前半结尾仍有两侧武器门、尸潮较远；RG6 开头武器门已不在、尸潮更近、远处可见 Boss 腿（11-13 已冻前半与后来重铺后半的布局差，不是拼接丢帧）。修完重新拼全片，交 Jarvis 抽查后再给浩洋看。已派素材制作执行（Blender 必须经公司 PC 或 Mac 上的 Codex，不要自行跑 Blender；不要抢正在跑的 006 Mac 实现会话）。全片原件 `greybox_full_stitch_rg6/out/K2_007A01_v0_full.mp4` SHA256 `32ebe4614b250e0a014d326dc662d5b159a9d153dec7062d495d93ea5538907e` 保留不改写。
 
+
+## 2026-11-29 11:12 Asia/Shanghai · 已落笔 SEAM_R1 BRIEF 与锁，派素材制作预检开制
+
+父端已独立复算三份片 SHA，与制作线交回一致。已写 `/workspace/tasks/K2_007A01/BRIEF_SEAM_R1.md`（10540 字节，SHA256 `18ef07171ec1101bd2b372daabffa1c1c5ddbec2238d04239ffa40657ce74916`）与 `INPUT_LOCKS_SEAM_R1.json`（4481 字节，SHA256 `046d541d7019213c02606538b4fec084c157907ff7027c173cf6bc63f5a92a62`）。未写新 RUNNING.lock；旧 RG6 hop2 锁只允许 rename-only 归档。过程不发给浩洋。
+
+要点：新 W=`C:\Users\Administrator\k2_replica\K2_007A01_seam_r1`；只改 S07（全片 781–960 / RG6 0.000s–6.000s，180 帧），后半开头迁就已冻前半；S08–S10（RG6 t≥6.000s，565 帧）从已锁 RG6 成片流拷，切点以 6.000s 为准（不用 BRIEF_RG6 叙述中的 6.5s）；修完走官方 STITCH EXIT+G5，交付 `/workspace/tasks/K2_007A01/greybox_seam_r1/`，不覆盖 `greybox_full_stitch_rg6`；档位 gpt-6.2-astra / ultra / default，hop=1，截止 HEADER_OK 起 90 分钟，制作线不自建例程。优先公司 PC，锁屏则不解锁，可改 Mac 但不要抢 006 实现目录。
+
