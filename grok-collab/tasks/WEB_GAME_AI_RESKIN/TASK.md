@@ -685,3 +685,16 @@ HEADER_OK 截止为 10:08:04 Asia/Shanghai，现已过点。已请制作线立�
 - 盒上收据包 `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/.mac_exit/effect3_exit_receipts_20261129_1540.tar.gz` SHA256 `1489ce8010b8277d0cb2a60cfb566d85375dbe2f6fd5766e8e4579aaa818a53c`（998324 字节）。
 
 裁定：官方 EXIT=PASS 只表示新包与离线证据已就绪。离线「完整链弧」不能写成已手拖打满第 1 点。不要在沙箱里重试出画，不要 resume，不要开 hop2 实现，不要自建例程，不要默改 CONFIG，不要先改启动器，不要把此包发给浩洋。立刻在家里电脑对 SHA `08b70208…` 这份新包做真实桌面手拖（r11）：工作副本临时 PowerShell 回环，不改官方 zip。启动前先拍双屏预检；主屏已是全屏程序、或他正在操作且看起来不是给核验用的，停住交回，不要硬抢。11:44 授权可用于家里这台做手拖，但不是可以在他正在用时硬抢。不要解锁公司 PC，不要在家里电脑开 Codex 实现，不要抢正在换路的 007 公司 PC。核验目标仍是四点，本轮重点收口第 1 点；第 2/3/4 点不得回退。`PLAY_RESULT=RAN` 不表示四点打满。四点通过后再改启动器，由 Jarvis 把可运行正式包交给浩洋实拖。
+
+## 2026-11-29 15:53 Asia/Shanghai · 桌面手拖 r11 预检后停手：PLAY_RESULT=NOT_RUN，四点无法判断
+
+父端已独立复算 r11 证据哈希，并亲自看过双屏预检截图，与停手结论一致。未取前台、未开本轮 Chrome、未出画，未把包发给浩洋。过程不发给浩洋。不就同一问题再问他是否方便核验。
+
+- 预检 2026-11-29 15:50:32 Asia/Shanghai，仅家里电脑 WIN-20261115RFX。未锁屏（LogonUI=0）。无 Wow.exe。idle 约 160 分钟，不能当作可取前台的许可。脚本曾写 `OK_PROCEED`（`PRECHECK_RESULT.txt` 15 字节，含 BOM），最终以画面停手为准。
+- 主屏（`precheck_screens_1_x0_y0_2560x1440.png`，SHA256 `30464c33926a47d670839595add28a77dd3414ddd82d70b9bf4c6195af9f3631`，3422987 字节）：右侧大半是战网窗口，页面为《魔兽世界：无垠》（可见「游戏可升级」），不是全屏正在跑的游戏，但是他自己的游戏启动器占了主屏。
+- 副屏（`precheck_screens_0_x-2560_y0_2560x1440.png`，SHA256 `5126644de07f344bd025262dbf9bead2d382db75f41c4d79b101100c178d5018`，2586171 字节）：左侧前台为哔哩哔哩 Chrome，右侧为 Grok Bot。
+- 盒上目录 `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/desktop_verify_r11/`：`STATUS_DESKTOP_VERIFY_R11.md` SHA256 `239bb4f0afbfb920f488543f26c29a403e2c70b6922c145ca47679eafddbacd0`（3849 字节）；`EVIDENCE_SHA256.txt` SHA256 `960a108aab612fe298f11ba3276a61561fb09986f91b818a1e0aa31cd572ba23`（771 字节）。所列 7 项哈希全部相符。家里预检目录已留存，未删。本轮证据不覆盖。
+- 新包 `006_v1.3_effect_3_playable.zip` SHA256 `08b70208d289247554ce55e853dffff2a9a376c4b0db187bffea5f8f806760f9`（6339129）桌面核验仍 pending。盒上尚无完整 zip。未从 Mac 取包，未解锁 Mac / 公司 PC。不得把离线转圈写成已手拖打满，也未对旧包 `de60ea68…` 再拖。
+- 保护项未改写：r10 STATUS `aebbc9642804ea97e9340a5f312fb240464d053cd8e36a53a042bd72ca741b14`（7735）；BRIEF 原件 `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/BRIEF_IMPLEMENT_v1_3_EFFECT_3.md` 与 `implement_v1_3_effect_3/BRIEF_IMPLEMENT_v1_3_EFFECT_3.md.pre_deadline_backup` 均为 `bc0fbe6df1beb012a0125eb2363c8c41078dd0b156fb914bbb44690eceb1fb78`（16047）；EFFECT_3 官方 EXIT `6bd81173dce395238dff0a6251077545d6b30615c45d65c4975c695842009eb7`（5235）。
+
+裁定：停手正确。11:44 授权仍可用于家里这台做后续手拖（含 EFFECT_3 r11），但不是可以在他正在用的主屏上硬抢。本次因此停住，不再就「现在方不方便用家里这台」重问同一张卡。不自建例程、不轮询。主屏不再被他的窗口占用时，由 Jarvis 再派新一轮：对新包 SHA `08b70208…`，新工作目录，先拍双屏预检，不覆盖本轮 r11 预检。未过四点不交包，不先改启动器，不 resume，不在家里电脑开 Codex 实现，不抢公司 PC 上的 007。

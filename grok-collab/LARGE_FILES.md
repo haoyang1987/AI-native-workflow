@@ -3,7 +3,7 @@
 > 由 `/workspace/tasks/_sync_github.sh` 自动生成。规则：只收文本（md/json/txt/html/py/js/csv 等）；单个文件超过 1MB、或图片/视频/二进制，一律不进仓库，只在此登记。原文件留在 Grok box 上。
 > 任务卡里引用的 `/workspace/playable`、`/workspace/k2`、`/workspace/neo` 等路径下的文件也都不在本仓库，引用原样保留。
 
-共 38532 个。
+共 38539 个。
 
 | box 路径 | 大小（字节） | sha256 前 12 位 | 原因 |
 |---|---|---|---|
@@ -7180,11 +7180,12 @@
 | `/workspace/tasks/K2_007A01/BRIEF_RG4.md.bak_20261123_rg4_close` | 8,345 | `aab359d5e694` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_007A01/BRIEF_RG6.md.bak_20261124_prereview` | 10,495 | `1409f5fd6a34` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_007A01/INPUT_LOCKS_RG6.json.bak_20261124_prereview` | 4,056 | `1e523d407e54` | 图片/视频/二进制或非白名单类型 |
-| `/workspace/tasks/K2_007A01/RUNNING.lock` | 3,663 | `a06b10018c10` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_007A01/RUNNING.lock` | 3,906 | `bd1f812bf7fe` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_007A01/RUNNING.lock.bak_20261123_rg5_stale` | 509 | `4ce523284ecb` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_007A01/RUNNING.lock.bak_20261128_rg6_hop1_exited` | 5,222 | `82e58695a368` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_007A01/RUNNING.lock.bak_20261128_rg6_hop2_running` | 4,115 | `d6d69990892f` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_007A01/RUNNING.lock.bak_20261129_rg6_hop2_exited_pass` | 5,162 | `97ddb048da87` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_007A01/RUNNING.lock.bak_20261129_seam_r1_hop1_header_ok_running` | 3,663 | `a06b10018c10` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_007A01/RUNNING.lock.bak_header_ok_20261128_rg6` | 4,301 | `759ea5c34e60` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_007A01/RUNNING.lock.g1_fail_cleared.bak` | 695 | `58a0426057c5` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_007A01/RUNNING.lock.g2_collected.bak` | 801 | `cfd66ed1950c` | 图片/视频/二进制或非白名单类型 |
@@ -7479,6 +7480,9 @@
 | `/workspace/tasks/K2_007A01/greybox_rg6_hop2_checkout/out/K2_007A01_v0_rg6_S07-S10.mp4` | 13,369,192 | `e514d241d51f` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_007A01/greybox_rg6_hop2_checkout/qa/greybox_contact_sheet.jpg` | 286,010 | `8735fd278500` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_007A01/greybox_rg6_hop2_checkout/qa/playback_contact.jpg` | 148,814 | `c03344c5a4e5` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_007A01/hop2_seam_r1_20261129/HEADER_OK_SEAM_R1_HOP2.md.sha256` | 92 | `21c3c5549156` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_007A01/hop2_seam_r1_20261129/RUNNING.lock.bak_20261129_seam_r1_hop1_waiting_ask` | 588 | `91a84127cfea` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_007A01/hop2_seam_r1_20261129/runner_stdout_hop2.log` | 523 | `0d6cccca5258` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_007A01/layout_l2/K2_007A01_layout_S01.png` | 117,067 | `c7d9892fe2c7` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_007A01/layout_l2/K2_007A01_layout_S02.png` | 118,231 | `32275bf9cb03` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_007A01/layout_l2/K2_007A01_layout_S03.png` | 119,346 | `9e21442f710c` | 图片/视频/二进制或非白名单类型 |
@@ -38011,6 +38015,9 @@
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/.mac_exit/unpack/effect3_exit_receipts_20261129_1540/runner/._runner_implement_v1_3_effect_3.log` | 163 | `7788ee3efa51` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/.mac_exit/unpack/effect3_exit_receipts_20261129_1540/runner/EXIT_runner_IMPLEMENT_v1_3_EFFECT_3.flag` | 393 | `094f1a09f4a7` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/.mac_exit/unpack/effect3_exit_receipts_20261129_1540/runner/runner_implement_v1_3_effect_3.log` | 303 | `f303f29c2e7f` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/desktop_verify_r11/from_pc/precheck.log` | 4,382 | `35d5fed3fd26` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/desktop_verify_r11/from_pc/precheck_screens_0_x-2560_y0_2560x1440.png` | 2,586,171 | `5126644de07f` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/desktop_verify_r11/from_pc/precheck_screens_1_x0_y0_2560x1440.png` | 3,422,987 | `30464c33926a` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/packages/006_v1.2_playable.zip` | 1,286,019 | `c538492f862a` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/packages/006_v1.2_playable_adclaw.html` | 1,495,436 | `026c0b942a45` | 超过 1MB |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/packages/006_v1.3_playable.zip` | 6,338,422 | `fedc7782c29f` | 图片/视频/二进制或非白名单类型 |
