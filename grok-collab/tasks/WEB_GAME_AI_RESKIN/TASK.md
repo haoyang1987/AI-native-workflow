@@ -598,3 +598,10 @@ Mac 工作目录：/Users/zhaohaoyang/Documents/Codex/2026-11-25/web_game_ai_res
 
 裁定：HEADER_OK 已核收。制作线继续在 Mac 后台等官方 EXIT；官方 EXIT 一写出就把 EXIT 与证据收回盒上交 Jarvis。不要 resume，不要默改 CONFIG，不要在沙箱里重试出画，不要自建例程，过程不要发给浩洋。完成只认官方 EXIT + runner 校验。若官方 EXIT 仍是沙箱 GPU 问题，收新包（另记 SHA）后走 Windows 真实桌面核验。
 
+
+## 2026-11-29 11:05 Asia/Shanghai · 浩洋问正式包；盒上仍无 EFFECT_2 EXIT，已请制作线立即收回
+
+浩洋 11:04 在私聊问「试玩还没有正式包？」。父端核盒：`implement_v1_3_effect_2/` 仍无官方 EXIT、无新 zip；08:38 之后没有新包。已告知他还没有新的正式包（上次实拖仍是 v1.2；四点意见的下一版还不能交实拖），未把过程细节发给他。
+
+HEADER_OK 截止为 10:08:04 Asia/Shanghai，现已过点。已请制作线立即从 Mac 工作目录 `/Users/zhaohaoyang/Documents/Codex/2026-11-29/006_workflow_v2_impl_v1_3_effect_2` 把官方 EXIT 与证据收回盒上交 Jarvis。若尚未写出 EXIT，交回现场状态（锁/心跳/是否仍在跑），不要解锁、不要抢前台、不要叫醒浩洋、不要 resume、不要自建例程。旧 zip `fedc7782…` 与旧 EXIT 原件不要改写。
+
