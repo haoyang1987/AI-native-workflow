@@ -605,3 +605,17 @@ Mac 工作目录：/Users/zhaohaoyang/Documents/Codex/2026-11-25/web_game_ai_res
 
 HEADER_OK 截止为 10:08:04 Asia/Shanghai，现已过点。已请制作线立即从 Mac 工作目录 `/Users/zhaohaoyang/Documents/Codex/2026-11-29/006_workflow_v2_impl_v1_3_effect_2` 把官方 EXIT 与证据收回盒上交 Jarvis。若尚未写出 EXIT，交回现场状态（锁/心跳/是否仍在跑），不要解锁、不要抢前台、不要叫醒浩洋、不要 resume、不要自建例程。旧 zip `fedc7782…` 与旧 EXIT 原件不要改写。
 
+
+## 2026-11-29 11:16 Asia/Shanghai · IMPLEMENT_v1_3_EFFECT_2 官方 EXIT=PASS 已核收；离线证据不能当手拖；立刻做 Windows 真实桌面核验
+
+制作线已收回官方 EXIT 与新包。父端已独立复算哈希，抽查 STATUS 中文 UTF-8，并核对 24 条 evidence 中 23 条盒上路径一致；剩余 1 条是盒上 `STATUS_IMPLEMENT_v1_3_EFFECT_2.md` 仍为 08:38 旧快照（433 字节，SHA256 `4e11c7792a6db9d7be265cabb1792d254b2ca207fad8442aae47957e0d341b8f`）未覆盖，官方 STATUS 在 `.mac_exit`，SHA 与 EXIT 所列一致。这不是能玩，也还不是可交实拖。过程不发给浩洋，也不把此包发给他。
+
+- 官方 EXIT：盒上 `EXIT_IMPLEMENT_v1_3_EFFECT_2.json` 5476 字节，SHA256 `533e24415c7aaa8185076f63b8babb0f7b7cd5dbd2d0d5c02de349fee5aeb823`。`result=PASS`，`reason=IMPLEMENTATION_PACKAGE_AND_OFFLINE_EVIDENCE_READY`，stage=`IMPLEMENT_v1_3_EFFECT_2`，hop=1，session=`01a224bc-c8ad-7000-8dbf-78571eb83b57`，写出 09:05:19 Asia/Shanghai（截止 10:08:04 之前，不是超时未见）。`package_sha256` 与新包一致。`target_wall_id=B-front`。`desktop.state=PENDING_PARENT`，`loopback=SANDBOX_BIND_DENIED_ERRNO_1`，`gpu_render_attempted=false`（未在沙箱重试出画）。evidence 24 条。
+- runner 旗标 09:05:43，`result=PASS`，`exit_sha256` 与官方 EXIT 一致，`frozen_after=[]`；err.log 为空（0 字节）。
+- 现场锁 `.mac_live` 1571 字节，SHA256 `cd8b67c448b2fe6cc8bedbb85ff8bb55299d3a3b14409f54fd965f7e54dae56c`，`state=exited`，`result=PASS`，heartbeat 09:05:43。盒上锁原件未覆盖，仍为 SHA256 `82d53e881724b9c3360d1664ea0c29ddaca667b76ef1c78aedc23c97c8227258`。
+- 新包 `006_v1.3_effect_2_playable.zip` 6338062 字节，SHA256 `de60ea68c820eba1404a0dad21148c20979ac4838a5e70259f85f277d1a6cc7f`（另记，未覆盖旧包）。旧官方包两份仍为 `fedc7782c29faa52b5eed3823512ed44db76b4b3f921edba09ada7399e4b1712`。包内仍是 LF 的 Python `start.cmd` + `serve.py`，桌面核验用工作副本临时回环服务，不要写入官方 zip；交浩洋前再改启动器。
+- STATUS `.mac_exit` 5910 字节，SHA256 `7e79c01206063650d1260714b55490a2636625b391ce84002604689bbd6c15fa`：合法 UTF-8 中文，无 BOM、无替换符，1125 个汉字。冻结输入未改：CONFIG 快照仍 `90f61c67…`，37 键子集仍 `6692bf2e…`，速度门 4 m/s、冲量门 1.15 Ns 未改；`config.ts` / `level.ts` / 启动器 SHA 未变。改动在 `physics.ts`、`createWorld.ts`、`rules.ts`。
+- 第 8 轮目标墙是可破的 `B-front`（女人与骷髅前、穿过牌楼进内院后的厚墙，Z=−9.00 m），不是牌楼口 `A-front`。离线（解包 + 固定步，无 WebGL）有破墙进 B 房记录，不能写成已手拖打满四点。`r8_stills/` 四帧 SHA 与第 8 轮原件相同，只是基线静帧。
+
+裁定：官方 EXIT=PASS 只表示新包与离线证据已就绪，桌面出画和手拖仍待核。不要在沙箱里重试出画，不要 resume `01a224bc` 及更早会话，不要自建例程，不要默改 CONFIG，不要先改启动器，不要把此包发给浩洋。立刻在 Windows 真实桌面做 Chrome/Edge 手拖核验（工作副本临时回环，不改官方 zip）。启动当下再看公司 PC：已解锁则优先公司 PC；若仍锁屏，改家里电脑只做真实桌面浏览器手拖，不再用同一套 flags 开 Codex 实现、不改家里电脑沙箱。若家里电脑用户正在用主屏或未 IDLE，不要抢前台、不要往主屏发键，停住交回。核验目标仍是四点：人带着链转完整链弧；握把发力甩开；沿用已批双门砸开 `B-front` 并从同一破口进房；继续用已可见的 v0.2 K2_SKIN。`PLAY_RESULT=RAN` 不表示四点打满。四点通过后再改启动器，由 Jarvis 把可运行正式包交给浩洋实拖。
+
