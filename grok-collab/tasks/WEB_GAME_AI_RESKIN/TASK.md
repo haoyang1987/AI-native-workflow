@@ -637,3 +637,25 @@ HEADER_OK 截止为 10:08:04 Asia/Shanghai，现已过点。已请制作线立�
 
 浩洋在选择卡上回复：「可以，现在就用家里这台核验」。这是他本人授权，可以取前台并把核验窗铺到主屏。已派可玩素材立刻开手拖。仍不把此包发给他，须四点通过后再改启动器、再交正式包。过程细节不另发。
 
+
+
+## 2026-11-29 12:16 Asia/Shanghai · 桌面手拖 r10 已核收：出画，2/3/4 成立，完整链弧不成立；另开实现
+
+制作线交回家里电脑真实桌面手拖 r10，PLAY_RESULT=RAN（已出画），四点未打满。父端已独立复算关键文件 SHA，并亲自看过接触条与关键静帧（未看完整两段 81.8s 视频）。与制作线四点结论一致。此包仍不发给浩洋，不先改启动器，过程不发给浩洋。
+
+- STATUS `desktop_verify_r10/STATUS_DESKTOP_VERIFY_R10.md` 7735 字节，SHA256 `aebbc9642804ea97e9340a5f312fb240464d053cd8e36a53a042bd72ca741b14`，合法 UTF-8 中文，无 BOM、无替换符
+- `desktop_play_r10.mp4` 5175633 字节，SHA256 `c39b5cb3c39922a301b158a53a612c8defecde86c57f5c466e33e8b3ab8c2b92`（1280×720，12fps，982 帧，约 81.8s）
+- `desktop_play_r10_canvas916.mp4` 10540701 字节，SHA256 `cfce764f8436b9dbcf51163eacfa263e822dbdaa397bc3eb32c42134e81375bd`（720×1280，同一时间轴）
+- `EVIDENCE_SHA256.txt` 20088 字节，SHA256 `a62731e8984eef4a215c3f245a97889839656a33bcf140cb44bc365d3ba45094`
+- 关键静帧：smash1 mid `09_smash1_inner_wall_mid.png` SHA256 `0d4a89cf01b49fc77b6e92e2b6eb927b503837bc8c3f0f0ee828f2ef0a991d97` 1225561；进房后 `10_breach_walk_after.png` SHA256 `cc71d46c6be019ab36b1b3c75cff1a5e0a39c04bd8349513aa944b6d57f6b6b9` 1089907；链弧中 `12_chain_arc_mid.png` SHA256 `e5fe7190f9a27df9d88aa857dcca1f820c2cf560a82576b9e999402b2f5da48b` 1123416
+- 官方包收尾仍为 `de60ea68c820eba1404a0dad21148c20979ac4838a5e70259f85f277d1a6cc7f` 6338062。保护项未覆盖：r9 STATUS `c5235c6e…`、EXIT `533e2441…`、`.mac_exit` `7e79c012…`、08:38 STATUS `4e11c779…`、旧包 `fedc7782…`
+- 机位仅家里电脑 WIN-20261115RFX / Administrator，Chrome 158.0.8127.37 主屏最大化，`http://127.0.0.1:18066/`。输入送到 `#game`。未改 CONFIG，未解锁公司 PC，未动 Mac，未 resume，全量 GDI 帧留在家里未整包拷回
+
+四点（父端亲眼看过画面后的裁定）：
+1. 完整链弧 + 身体跟着转：**不成立**。内院摇杆绕圈 3 圈 / 3600 ms：人被走到左侧长凳并挤在墙角，链基本贴身，不是绕身一周（`07_spin_mid/after`、`sheet_joy_spin.jpg`）。进房后右侧画圆可见身体转向和链球甩出，HUD 4/8→7/8，但未见链绕身体一周的完整圈（`12_chain_arc_*`、`sheet_chain_arc.jpg`）。这是效果问题，不是输入无效。
+2. 握把发力甩开：**成立**。牌楼甩开栅栏；smash1 中帧可见挥击姿势、链球向右伸出、木箱腾空（`09_smash1_inner_wall_mid.png`）。
+3. 已批双门砸开 `B-front`（牌楼后、女人与骷髅前厚墙）并从同一破口进房：**成立**。砸前墙连续（HUD 2/8）；smash1/smash2 后破口可通行；向北走 1000 ms，motion pct 从砸前 walk4 的 1.367 升到 30.708，人物从该破口进入与红发女人、骷髅同室（`10_breach_walk_before/mid/after`，HUD 4/8）。未改速度门 4 m/s、冲量门 1.15 Ns。
+4. v0.2 K2_SKIN 全程可见、无回退：**成立**。
+
+裁定：此包不能交浩洋，不先改启动器，不在同一 `de60ea68…` zip 上再做第 11 轮手拖指望第 1 点自己好。不 resume `01a224bc` 及更早会话，不默改 CONFIG。第 1 点是浩洋原话「转圈时身体不动只有铁链在甩」对应的效果目标，不是不影响效果的细节，须另开全新实现会话 `IMPLEMENT_v1_3_EFFECT_3`。范围只收口第 1 点：人带着链转完整链弧、身体跟着转；内院绕圈不得把人挤到左侧长凳、链贴身；进房后只见部分弧也不算过。第 2、3、4 点已成立，不得回退。必须改门才能保住砸墙则停住交 Jarvis，不得默改已批双门。不另写技术说明，不改冻结文档字节。起点用 EFFECT_2 工程只读瘦包拷贝，不用官方 zip 当起点。档位 6.2 sol max / default，不开 priority。机位改到 Mac（公司 PC 正在跑 007 SEAM_R1，不要抢；家里电脑只做日后真实桌面手拖，不再用同一套 flags 开 Codex 实现）。官方启动方式与 EFFECT_2 相同。完成只认官方 EXIT + runner 校验；若仍是沙箱出画问题，收新包后走真实桌面核验，不要在沙箱重试出画。不自建例程，过程不发给浩洋。
+
