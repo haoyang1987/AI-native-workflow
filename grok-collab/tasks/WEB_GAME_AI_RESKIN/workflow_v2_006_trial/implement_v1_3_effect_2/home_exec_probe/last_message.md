@@ -1,0 +1,1 @@
+Shell 启动时 `CryptUnprotectData` 失败（错误码 `2148073483`），`echo probe` 未执行。

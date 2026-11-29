@@ -553,3 +553,19 @@ Mac 工作目录：/Users/zhaohaoyang/Documents/Codex/2026-11-25/web_game_ai_res
 
 裁定：不 resume `01a223d1-aed0-7513-91b5-546f0debecf0` 及更早会话，也不要在该会话上开 hop2。效果收口目标不变，不另写技术说明，不改冻结文档字节，不默改 CONFIG，不改 `fedc7782…` 原件，不先改启动器，不把过程发给浩洋，不自建例程。无新包，不能走桌面核验。另开全新实现会话（仍按已冻 v1.3 收口效果）。机位优先公司 PC BJQJPC-0853：若未锁屏且可后台启动，按与 IMPLEMENT_v1_3 hop1 相同的已授权启动方式另开新会话；起点仍用上一版 v1.3 工程只读瘦包拷贝，不要把官方 zip 当起点解压。完成只认官方 EXIT + runner 校验；若官方 EXIT 仍是沙箱 GPU 问题，不要在沙箱里重试出画，收新包（另记 SHA）后走真实桌面核验。若公司 PC 仍锁屏或不可用：不要用同一套 flags 在家里电脑再空跑一轮指望结果不同，也不要自行改沙箱策略、不要改全局 config.toml、不要传 danger-full-access / bypass、不要开 priority、不要抢前台、不要解锁。先只读确认家里电脑现在创建 unified exec 是否仍会 CryptUnprotectData，把现场结果交回由 Jarvis 定换路。
 
+
+## 2026-11-29 08:11 Asia/Shanghai · 公司 PC 仍锁屏；家里电脑未锁屏但 unified exec 仍复现 CryptUnprotectData；改换 Mac
+
+制作线按 07:59 裁定：未开 IMPLEMENT_v1_3_EFFECT_2。公司 PC 仍锁屏，只在家里电脑做了最小、非实现的 `codex exec` 探查。父端已独立复算哈希并抽查原文。这不是能玩，也还不是可交实拖，也没有新包。过程不发给浩洋。
+
+- `workflow_v2_006_trial/implement_v1_3_effect_2/COMPANY_PC_STATUS.json`：1026 字节，SHA256 `1791b25b8e4446c963173de7a2f8b3d0afc7b934af594453dcce15e588afc1f0`。2026-11-29 08:03:35 Asia/Shanghai 公司 PC BJQJPC-0853 在线，有 LogonUI.exe（PID 66460，Console 会话 1）。未解锁、未抢前台，未在该公司 PC 启动实现。
+- 家里电脑 WIN-20261115RFX 探查期间无 LogonUI（未锁屏）。新目录 `C:\Users\Administrator\Documents\Codex\2026-11-29\006_exec_probe_cryptunprotect` 用已授权 flags 做了一次最短非实现 `codex exec`（官方 WindowsApps `codex-cli 0.171.0-alpha.13.2`，未 --resume，未改沙箱/全局 config.toml，未传 danger-full-access / bypass / priority，未写入失败那趟实现目录）。
+- `home_exec_probe/PROBE_RECEIPT.json`：5530 字节，SHA256 `9ab7ef059287f492f6cf0a19d3ab86f7bac13eb2c102505feb9f0593fee774e4`。探查 08:05:12 起、08:07:34 止。新探查会话 `01a2249e-bf2e-72e3-8c8f-584f184344f7`，不要拿去开实现。
+- `home_exec_probe/stderr.log`：247 字节，SHA256 `15986ba3346665d6899c1755255892381f7e989ff5e882a0110c890ff077ad7a`。原文与 04:23 官方 FAIL 同文：`2026-11-29T00:07:20.590012Z`（即 2026-11-29 08:07:20.590 Asia/Shanghai）`Failed to create unified exec process: CryptUnprotectData failed: 2148073483`。
+- `home_exec_probe/stdout.log` SHA256 `10f97be12818a70addf5071d3b0ddfa907b65c4cf6a98a43bfc8402b755c60ff`：先有 WebSocket 超时并回落 HTTPS，随后模型仍尝试 `powershell.exe -NoProfile -Command 'echo probe'`，工具结果 `exit_code=-1` / `status=failed`，`echo probe` 未执行。`exit_code.txt` 为空（0 字节）是 wrapper 重定向写法问题；以 stdout 里的工具失败为准。
+- 未写 `BRIEF_IMPLEMENT_v1_3_EFFECT_2.md`、未写 EFFECT_2 官方 EXIT、未写新锁。旧原件未改：BRIEF SHA256 `850ef7d1fe9d25fb767b13d602a2be822c6f7bf1f5bbd1059a7ec3c7d781d6c8`，旧 EXIT SHA256 `dc70186ba3524808e85ee602a0ba4e43f5fcb3c2b64b16bf4dba7088675107c7`，旧锁 SHA256 `32255cf22d63fdf31245f55b1cd0073cd0d19c539748e447722a6d2b38483243`，`.home_live` SHA256 `db6acbcb33c5aa190c0ce5abf92a3bb7c20fd32897c9cf83b2479a04642a0b05`，官方 zip SHA256 `fedc7782c29faa52b5eed3823512ed44db76b4b3f921edba09ada7399e4b1712`。未 resume `01a223d1` 或更早会话，也未对其开 hop2。
+
+结论：这不是锁屏问题。同一套已授权 CLI 在家里电脑未锁屏时仍无法创建 unified exec；公司 PC 仍锁屏，不能在那里开实现。不要在家里电脑用同一套 flags 再空跑，也不要自行改沙箱策略。
+
+裁定：不 resume `01a223d1` 及更早会话，也不要把探查会话 `01a2249e` 拿去开实现。效果收口目标不变，不另写技术说明，不改冻结文档字节，不默改 CONFIG，不改 `fedc7782…` 原件，不先改启动器，不把过程发给浩洋，不自建例程，不改全局 config.toml，不传 danger-full-access / bypass，不开 priority，不抢前台，不解锁。另开全新实现会话 IMPLEMENT_v1_3_EFFECT_2。启动当下再看一次公司 PC：若已解锁且可后台启动，仍优先公司 PC，用与 IMPLEMENT_v1_3 hop1 相同的已授权 Windows 启动方式。若公司 PC 仍锁屏：改到 Mac（HaoyangMacBook Pro，machineId `1c4e281f-300d-4b31-ae1e-6f044a08cd59`）。先只读预检是否锁屏、官方 Codex CLI 是否可用及版本；不要抢前台、不要解锁。若 Mac 可用：在 Mac 新工作目录用 `--ignore-user-config`、`-s workspace-write`、gpt-6.2-sol / effort max / tier default 启动全新会话；不要带 `windows.sandbox`（那是 Windows 参数）。起点仍用上一版 v1.3 工程只读瘦包拷贝（或 hop1 家里电脑工作目录里那份未改动的瘦包拷贝），不要把官方 zip 当起点解压，不要用探查目录当工程。完成只认官方 EXIT + runner 校验；若官方 EXIT 仍是沙箱 GPU 问题，不要在沙箱里重试出画，收新包（另记 SHA）后走真实桌面核验（桌面核验仍在 Windows）。若 Mac 也锁屏或没有可用的官方 Codex CLI：不要改家里电脑沙箱策略，不要开实现，把预检结果交回由 Jarvis 再定；不要叫醒浩洋。
+

@@ -1,0 +1,31 @@
+{
+  "machine": "BJQJPC-0853",
+  "machineId": "d812de87-cbd5-4df2-999c-d02ba6616ca1",
+  "connected": true,
+  "online": true,
+  "checked_at_asia_shanghai": "2026-11-29T08:03:35+08:00",
+  "checked_at_utc": "2026-11-29T00:03:35Z",
+  "whoami": "win-gbfb1h6d049\\administrator",
+  "hostname": "BJQJPC-0853",
+  "logonui_present": true,
+  "logonui": {
+    "image": "LogonUI.exe",
+    "pid": 66460,
+    "session_name": "Console",
+    "session": 1,
+    "mem": "80868 K",
+    "user": "NT AUTHORITY\\SYSTEM"
+  },
+  "query_user": {
+    "username": "administrator",
+    "session_name": "console",
+    "id": 1,
+    "state": "Active",
+    "idle_time": "none",
+    "logon_time": "2026-11-19 19:08 Asia/Shanghai"
+  },
+  "locked": true,
+  "implementation_started": false,
+  "reason": "Company PC is locked (LogonUI.exe present). Per ruling, do not unlock, do not steal foreground, do not start IMPLEMENT_v1_3_EFFECT_2 on company PC or home PC. Proceed to home-PC unified exec probe only.",
+  "branch": "company_pc_unavailable_home_exec_probe"
+}

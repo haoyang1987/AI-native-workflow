@@ -1,0 +1,117 @@
+{
+  "branch": "company_pc_unavailable_home_exec_probe",
+  "implementation_started": false,
+  "official_exit_written": false,
+  "brief_effect_2_written": false,
+  "new_lock_written": false,
+  "resume_used": false,
+  "sandbox_policy_changed": false,
+  "global_config_toml_changed": false,
+  "danger_full_access_or_bypass_passed": false,
+  "foreground_stolen_or_unlock_attempted": false,
+  "files_deleted": false,
+  "sent_to_haoyang": false,
+  "company_pc": {
+    "machine": "BJQJPC-0853",
+    "machineId": "d812de87-cbd5-4df2-999c-d02ba6616ca1",
+    "connected": true,
+    "locked": true,
+    "unavailable_reason": "LogonUI.exe present (PID 66460, Console session 1, NT AUTHORITY\\SYSTEM). query user: administrator console session 1 state=Active, idle=none, logon 2026-11-19 19:08 Asia/Shanghai. Checked 2026-11-29 08:03:35 Asia/Shanghai. Per ruling, did not unlock, did not start IMPLEMENT_v1_3_EFFECT_2.",
+    "status_file": "/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_2/COMPANY_PC_STATUS.json"
+  },
+  "home_pc": {
+    "machine": "WIN-20261115RFX",
+    "machineId": "087ab802-b470-4619-a432-169f1d9776e8",
+    "connected": true,
+    "logonui_present": false,
+    "query_user": {
+      "username": "administrator",
+      "session_name": "console",
+      "id": 1,
+      "state": "running",
+      "idle_time": "none",
+      "logon_time": "2026-11-28 12:36 Asia/Shanghai"
+    },
+    "note": "Home PC was unlocked (no LogonUI) during the probe. Probe still failed with CryptUnprotectData."
+  },
+  "probe": {
+    "workdir": "C:\\Users\\Administrator\\Documents\\Codex\\2026-11-29\\006_exec_probe_cryptunprotect",
+    "did_not_write_failed_implement_dir": true,
+    "official_exe": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1120.6357.0_x64__2p2nqsd0c76g0\\app\\resources\\codex.exe",
+    "official_windowsapps": true,
+    "used_local_bin": false,
+    "official_version": "codex-cli 0.171.0-alpha.13.2",
+    "command": [
+      "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1120.6357.0_x64__2p2nqsd0c76g0\\app\\resources\\codex.exe",
+      "exec",
+      "--ignore-user-config",
+      "--skip-git-repo-check",
+      "-s",
+      "workspace-write",
+      "-m",
+      "gpt-6.2-sol",
+      "-c",
+      "model_reasoning_effort=\"max\"",
+      "-c",
+      "service_tier=\"default\"",
+      "-c",
+      "windows.sandbox=\"elevated\"",
+      "-c",
+      "project_doc_max_bytes=0",
+      "-C",
+      "C:\\Users\\Administrator\\Documents\\Codex\\2026-11-29\\006_exec_probe_cryptunprotect",
+      "--json",
+      "--color",
+      "never",
+      "-o",
+      "last_message.md",
+      "Run exactly this shell command and then stop: echo probe. Do not edit, create, or delete any files. Do not install anything. Do not start any other task."
+    ],
+    "start_asia_shanghai": "2026-11-29T08:05:12+08:00",
+    "start_utc": "2026-11-29T00:05:13Z",
+    "end_asia_shanghai": "2026-11-29T08:07:34+08:00",
+    "end_utc": "2026-11-29T00:07:34Z",
+    "error_utc": "2026-11-29T00:07:20.590012Z",
+    "error_asia_shanghai": "2026-11-29T08:07:20.590012+08:00",
+    "thread_id": "01a2249e-bf2e-72e3-8c8f-584f184344f7",
+    "not_resume_of": "01a223d1-aed0-7513-91b5-546f0debecf0",
+    "still_cryptunprotectdata": true,
+    "echo_probe_executed": false,
+    "unified_exec_command": "\"C:\\\\windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -NoProfile -Command 'echo probe'",
+    "unified_exec_json_exit_code": -1,
+    "unified_exec_status": "failed",
+    "unified_exec_aggregated_output": "Failed to create unified exec process: CryptUnprotectData failed: 2148073483",
+    "stderr_error_line": "2026-11-29T00:07:20.590012Z ERROR codex_core::tools::router: error=exec_command failed: CreateProcess { message: \"Rejected(\\\"Failed to create unified exec process: CryptUnprotectData failed: 2148073483\\\")\" }",
+    "last_message": "Shell 启动时 `CryptUnprotectData` 失败（错误码 `2148073483`），`echo probe` 未执行。",
+    "wrapper_process_exit_code": 0,
+    "exit_code_txt_empty_reason": "run_probe.cmd used 'echo EXIT_CODE=%ERRORLEVEL%> exit_code.txt'. When codex.exe likely exited 0, cmd parsed this as stdin redirect 0> and left exit_code.txt empty (0 bytes). Wrapper/script process exit_code is 0 (see shell_171600.txt). The unified exec tool result is exit_code=-1 / status=failed in stdout.log, which is the result that matters.",
+    "note_websocket_fallback": "stdout also shows WebSocket request timed out (2/5 through 5/5) then fallback to HTTPS transport; after that the model still attempted the probe command and hit CryptUnprotectData."
+  },
+  "originals_unchanged": {
+    "BRIEF_IMPLEMENT_v1_3_EFFECT.md": {
+      "sha256": "850ef7d1fe9d25fb767b13d602a2be822c6f7bf1f5bbd1059a7ec3c7d781d6c8",
+      "bytes": 16256,
+      "verified": true
+    },
+    "RUNNING_IMPLEMENT_v1_3_EFFECT.lock": {
+      "sha256": "32255cf22d63fdf31245f55b1cd0073cd0d19c539748e447722a6d2b38483243",
+      "bytes": 1208,
+      "verified": true
+    },
+    "RUNNING_IMPLEMENT_v1_3_EFFECT.lock.home_live": {
+      "sha256": "db6acbcb33c5aa190c0ce5abf92a3bb7c20fd32897c9cf83b2479a04642a0b05",
+      "bytes": 1228,
+      "verified": true
+    },
+    "EXIT_IMPLEMENT_v1_3_EFFECT.json": {
+      "sha256": "dc70186ba3524808e85ee602a0ba4e43f5fcb3c2b64b16bf4dba7088675107c7",
+      "bytes": 453,
+      "verified": true
+    },
+    "packages/006_v1.3_playable.zip": {
+      "sha256": "fedc7782c29faa52b5eed3823512ed44db76b4b3f921edba09ada7399e4b1712",
+      "bytes": 6338422,
+      "verified": true
+    }
+  }
+}
