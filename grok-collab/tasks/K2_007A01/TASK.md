@@ -413,3 +413,17 @@
 1. 保留公司 PC 路径。锁屏禁的是抢前台和解锁，不是禁后台 CLI。11:25 换路与 11:55 HEADER_OK 已确认可在锁屏公司 PC 后台开制；本次预检不应再因同一锁屏停住。不改派 Mac（现网 `/Applications/Blender.app` 仍是 5.3.0 Alpha，禁止使用或覆盖），不用家里电脑，不叫醒浩洋。
 2. 素材制作开全新会话（hop=2，无 `--resume`），禁止 resume `01a22570` 或探查会话 `01a2255e`。W 仍为 `C:\Users\Administrator\k2_replica\K2_007A01_seam_r1`。可复用仍活着的官方 5.2.4 宿主 63020 / 9876；若启动当下宿主已不在，用同一官方路径 `--background --factory-startup` 重新拉起，不杀他任务、不抢无关端口。
 3. 档位仍 gpt-6.2-astra / ultra / default，priority 不开，sandbox 沿用该机已跑通的 danger-full-access。不改已通过的 0–26s，不开上色。官方 EXIT + G5 一次交回 Jarvis 抽查后再把全片交浩洋。FAIL/ASK 不要自行再开。不要自建例程。过程不要发给浩洋。
+
+## 2026-11-29 15:59 Asia/Shanghai · SEAM_R1 hop=2 HEADER_OK 已核收；一次性截止核收例程 17:24:12
+
+父端已独立复算 hop=2 HEADER_OK 报告、盒锁、旧锁归档、BRIEF / INPUT_LOCKS 字节，均与制作线交回一致。已在仍锁屏的公司 PC 后台开制。无全片，不发给浩洋。过程不发给浩洋。不叫醒浩洋，不解锁，不抢前台，不用家里电脑，不改派 Mac。
+
+- HEADER_OK：2026-11-29 15:54:12 Asia/Shanghai；建议截止 17:24:12（HEADER_OK+90 分钟）。
+- 会话 `01a2264b-3225-7262-a15f-51d6b54a93f5`（全新，无 `--resume`；不是 hop1 `01a22570` 或探查 `01a2255e`）。档位 gpt-6.2-astra / ultra / default（HEADER 无 service_tier 行；启动参数含 `-c service_tier=default`，无 priority）。sandbox 沿用 danger-full-access。
+- W 仍为 `C:\Users\Administrator\k2_replica\K2_007A01_seam_r1`。已复用官方 5.2.4 宿主 63020 / `127.0.0.1:9876`，未重拉。PID：runner 46108，wrapper 43772，codex 58396，code-mode-host 63148，MCP 65752/54876，python 15156/25876，Blender 63020。LogonUI 66460 仍在。
+- 盒锁 SHA256 `bd1f812bf7fe4d468352ebb72ce9dcbbb2c317ee2a7d68892e04bf41d90aad79`（3906 字节，state=running，hop=2）。PC 锁 HEADER_OK 快照 SHA256 `c0efc772a5dcff47b81492668a99dd6ae878c382783e10b00b38a0cd313af979`（584 字节）。
+- hop1 盒锁 rename-only 归档 `RUNNING.lock.bak_20261129_seam_r1_hop1_header_ok_running`，SHA 仍 `a06b10018c106688fb34d7088fa5e5d6375cd2995c0a08234c277a1985d28b33`（3663）。hop1 PC 锁归档（盒上收据）SHA 仍 `91a84127cfea89903f776c0c901a55fa7541273b353a1142acf2bae5d6095d28`（588）。指定既有 bak 未动。
+- BRIEF_SEAM_R1.md SHA 仍 `18ef07171ec1101bd2b372daabffa1c1c5ddbec2238d04239ffa40657ce74916`（10540；仅 touch 到 15:45:52，未改字节、未预写截止）。INPUT_LOCKS SHA 仍 `046d541d7019213c02606538b4fec084c157907ff7027c173cf6bc63f5a92a62`（4481）。工作副本与 RG6 源仍为 `604f8211f606f8e18186d7c94e66f8eee4e672e288e15c4e6c91aaf3e987ea43`，未回写源。
+- 报告 `/workspace/tasks/K2_007A01/hop2_seam_r1_20261129/HEADER_OK_SEAM_R1_HOP2.md` SHA256 `98c58659531dde7b3050bd4109e5f75d56dfe800c2ce1f00314899308f7d08f6`（5205 字节）。HEADER 原文与 runner 核验文件哈希与报告所列一致。
+
+已建一次性截止核收例程「007 SEAM_R1 hop2 截止核收」（id `007-seam-r1-hop2`），2026-11-29 17:24 Asia/Shanghai 准时跑一次，timing=exact，deliverTo=[]，结果只回 Jarvis。跑完后删除，不续期、不改成周期性看守。官方 EXIT + G5 一次交回后父端抽查再把全片交浩洋。FAIL/ASK 不自动重开。制作线不自建例程、不轮询。
