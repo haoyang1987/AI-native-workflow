@@ -1,0 +1,1606 @@
+{
+  "method": "packaged device-input path with fixed ticks in Node, no browser",
+  "no_swing_before_break": {
+    "x": -0.0017320339102298021,
+    "y": 0,
+    "z": -0.021807942539453506
+  },
+  "wall_north_face": -0.69,
+  "scenarios": [
+    {
+      "name": "center",
+      "input": {
+        "side_ticks": 0,
+        "forward_ticks": 90,
+        "rest_ticks": 0,
+        "swing_ticks": 125,
+        "reapproach_ticks": 0,
+        "entry_ticks": 85,
+        "device": "keyboard"
+      },
+      "start": {
+        "x": 0,
+        "y": 0,
+        "z": 1.025005578994751
+      },
+      "end": {
+        "x": 0,
+        "y": 0,
+        "z": -2.1624951362609863
+      },
+      "events": [
+        {
+          "tick": 123,
+          "kind": "weapon-contact",
+          "subject_id": "ball",
+          "target_id": "A-front",
+          "detail": {
+            "relative_speed": 7.623850610444862,
+            "impulse_Ns": 12.475713014602661,
+            "usable": true,
+            "position": [
+              -0.17260217666625977,
+              1.1447885036468506,
+              -0.2771720290184021
+            ],
+            "ball_center": [
+              -0.16820010542869568,
+              1.1845645904541016,
+              0.07972775399684906
+            ],
+            "shapes": [
+              "A-front/tie-0/0",
+              "A-front/tie--1/0",
+              "A-front/tie--2/0",
+              "A-front/tie--3/0"
+            ]
+          }
+        },
+        {
+          "tick": 123,
+          "kind": "wall-cracked",
+          "subject_id": "ball",
+          "target_id": "A-front",
+          "detail": {
+            "hits": 1,
+            "position": [
+              -0.17260217666625977,
+              1.1447885036468506,
+              -0.2771720290184021
+            ]
+          }
+        },
+        {
+          "tick": 215,
+          "kind": "weapon-contact",
+          "subject_id": "ball",
+          "target_id": "A-front",
+          "detail": {
+            "relative_speed": 12.449185572641303,
+            "impulse_Ns": 36.64082145690918,
+            "usable": true,
+            "position": [
+              0.3783917725086212,
+              0.9270855188369751,
+              -0.27845844626426697
+            ],
+            "ball_center": [
+              0.33913880586624146,
+              1.030600905418396,
+              0.11481435596942902
+            ],
+            "shapes": [
+              "A-front/tie-9/0",
+              "A-front/tie-7/0",
+              "A-front/tie-6/0",
+              "A-front/tie-8/0",
+              "A-front/joint-2-6/0",
+              "A-front/course-2-6/2",
+              "A-front/course-2-7/0",
+              "A-front/course-2-6/0"
+            ]
+          }
+        },
+        {
+          "tick": 215,
+          "kind": "wall-broken",
+          "subject_id": "ball",
+          "target_id": "A-front",
+          "detail": {
+            "position": [
+              0.3783917725086212,
+              0.9270855188369751,
+              -0.27845844626426697
+            ],
+            "brick_ids": [
+              "A-front/brick/1",
+              "A-front/brick/2",
+              "A-front/brick/3"
+            ],
+            "hits": 2
+          }
+        }
+      ],
+      "turn": {
+        "yaw": 24.99437298916478,
+        "speed": 9.984499623387881,
+        "extension": 0.941733584948485,
+        "held": true,
+        "heldTicks": 125,
+        "lift": 0,
+        "feet": [
+          {
+            "position": [
+              -0.17707377254753803,
+              0.12900000000000003,
+              0.8990933910390857
+            ],
+            "yaw": 24.852383861267107,
+            "planted": true
+          },
+          {
+            "position": [
+              0.07759732939083779,
+              0.27517873982803964,
+              0.9717050458661549
+            ],
+            "yaw": 25.17653192301899,
+            "planted": false
+          }
+        ],
+        "footWeight": 1,
+        "handIK": true,
+        "grip": [
+          -0.6519164443016052,
+          1.4469653367996216,
+          1.23323392868042
+        ],
+        "palm": [
+          -0.6519165998792439,
+          1.4469653655322867,
+          1.2332339450980192
+        ],
+        "hips": [
+          -0.016943316466774404,
+          0.6220532521683984,
+          1.0475440374263234
+        ],
+        "chest": [
+          0.04294956342642251,
+          0.9686109718961589,
+          1.046218460077012
+        ],
+        "hips_rotation": [
+          0.38258966522204346,
+          0.32009388873848227,
+          0.5229933661833739,
+          0.6911172105394375
+        ],
+        "chest_rotation": [
+          0.4384745676795765,
+          0.402108978698693,
+          0.6056460345743535,
+          0.5284329049720189
+        ],
+        "ankles": [
+          [
+            -0.17707378131539656,
+            0.1289999925947921,
+            0.8990933858667878
+          ],
+          [
+            0.07759733491101943,
+            0.27517894716109975,
+            0.9717050959097596
+          ]
+        ],
+        "foot_errors": [
+          1.258829270408436e-8,
+          2.1335846032330146e-7
+        ]
+      }
+    },
+    {
+      "name": "center-rest",
+      "input": {
+        "side_ticks": 0,
+        "forward_ticks": 90,
+        "rest_ticks": 24,
+        "swing_ticks": 240,
+        "reapproach_ticks": 26,
+        "entry_ticks": 85,
+        "device": "keyboard"
+      },
+      "start": {
+        "x": 0,
+        "y": 0,
+        "z": 1.025005578994751
+      },
+      "end": {
+        "x": 0.0800456628203392,
+        "y": 0,
+        "z": -2.8460185527801514
+      },
+      "events": [
+        {
+          "tick": 313,
+          "kind": "weapon-contact",
+          "subject_id": "ball",
+          "target_id": "A-front",
+          "detail": {
+            "relative_speed": 10.121711763651115,
+            "impulse_Ns": 28.19510841369629,
+            "usable": true,
+            "position": [
+              0.2342817187309265,
+              1.304921269416809,
+              -0.2805101275444031
+            ],
+            "ball_center": [
+              0.27175039052963257,
+              1.338706612586975,
+              0.09091667085886002
+            ],
+            "shapes": [
+              "A-front/tie-3/0",
+              "A-front/tie-7/0",
+              "A-front/tie-6/0",
+              "A-front/tie-8/0",
+              "A-front/tie-5/0",
+              "A-front/tie-4/0"
+            ]
+          }
+        },
+        {
+          "tick": 313,
+          "kind": "wall-cracked",
+          "subject_id": "ball",
+          "target_id": "A-front",
+          "detail": {
+            "hits": 1,
+            "position": [
+              0.2342817187309265,
+              1.304921269416809,
+              -0.2805101275444031
+            ]
+          }
+        },
+        {
+          "tick": 359,
+          "kind": "weapon-contact",
+          "subject_id": "ball",
+          "target_id": "A-front",
+          "detail": {
+            "relative_speed": 9.15899738534883,
+            "impulse_Ns": 41.49660283327103,
+            "usable": true,
+            "position": [
+              0.708991289138794,
+              0.6767001748085022,
+              -0.27579155564308167
+            ],
+            "ball_center": [
+              0.9406754374504089,
+              0.6828855872154236,
+              0.01338779553771019
+            ],
+            "shapes": [
+              "A-front/course-1-7/8",
+              "A-front/course-2-8/2",
+              "A-front/bed-1/17",
+              "A-front/course-1-7/5",
+              "A-front/course-1-7/2",
+              "A-front/tie-18/0",
+              "A-front/tie-17/0",
+              "A-front/tie-19/0",
+              "A-front/tie-15/0",
+              "A-front/tie-14/0",
+              "A-front/tie-16/0",
+              "A-front/course-2-8/0",
+              "A-front/joint-2-7/0",
+              "A-front/course-2-7/0",
+              "A-front/bed-1/15",
+              "A-front/course-1-7/0",
+              "A-front/joint-1-6/0",
+              "A-front/course-1-6/2"
+            ]
+          }
+        },
+        {
+          "tick": 359,
+          "kind": "wall-broken",
+          "subject_id": "ball",
+          "target_id": "A-front",
+          "detail": {
+            "position": [
+              0.708991289138794,
+              0.6767001748085022,
+              -0.27579155564308167
+            ],
+            "brick_ids": [
+              "A-front/brick/1",
+              "A-front/brick/2",
+              "A-front/brick/3"
+            ],
+            "hits": 2
+          }
+        }
+      ],
+      "turn": {
+        "yaw": 40.840704496667314,
+        "speed": 0,
+        "extension": 0,
+        "held": false,
+        "heldTicks": 0,
+        "lift": 0,
+        "feet": null,
+        "footWeight": 0,
+        "handIK": true,
+        "grip": [
+          0.3100000023841858,
+          1.1399999856948853,
+          -0.09999469667673111
+        ],
+        "palm": [
+          0.3099999677106271,
+          1.1400000391727116,
+          -0.09999471961355577
+        ],
+        "hips": [
+          -0.00007223161115959795,
+          0.7208104715561613,
+          0.06425797874204892
+        ],
+        "chest": [
+          0.005349959134001316,
+          1.0663195477536829,
+          0.002149069505401495
+        ],
+        "hips_rotation": [
+          0.510543679921119,
+          0.48922920403087655,
+          -0.5105435050670883,
+          -0.4892292016571853
+        ],
+        "chest_rotation": [
+          0.5854586064583788,
+          0.4204588831175881,
+          -0.5542713082985887,
+          -0.4162160652171048
+        ],
+        "ankles": [
+          [
+            0.15223945775772416,
+            0.17107133975365668,
+            -0.1914863265701544
+          ],
+          [
+            -0.14782620368732538,
+            0.4495627084624327,
+            0.5112400352805738
+          ]
+        ],
+        "foot_errors": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "north-lip",
+      "input": {
+        "side_ticks": 0,
+        "forward_ticks": 100,
+        "rest_ticks": 0,
+        "swing_ticks": 158,
+        "reapproach_ticks": 0,
+        "entry_ticks": 85,
+        "device": "keyboard"
+      },
+      "start": {
+        "x": 0,
+        "y": 0,
+        "z": 0.6500053405761719
+      },
+      "end": {
+        "x": 0,
+        "y": 0,
+        "z": -2.53749418258667
+      },
+      "events": [
+        {
+          "tick": 128,
+          "kind": "weapon-contact",
+          "subject_id": "ball",
+          "target_id": "A-front",
+          "detail": {
+            "relative_speed": 8.434040546114163,
+            "impulse_Ns": 41.269067227840424,
+            "usable": true,
+            "position": [
+              0.13378921151161194,
+              0.7411974668502808,
+              -0.28049570322036743
+            ],
+            "ball_center": [
+              0.2991293966770172,
+              0.7850645780563354,
+              0.06632427126169205
+            ],
+            "shapes": [
+              "A-front/course-2-7/0",
+              "A-front/tie-7/0",
+              "A-front/tie-6/0",
+              "A-front/tie-5/0",
+              "A-front/tie-4/0",
+              "A-front/joint-2-6/0",
+              "A-front/course-2-6/2",
+              "A-front/bed-1/15",
+              "A-front/course-1-6/2",
+              "A-front/course-1-6/0",
+              "A-front/tie-3/0",
+              "A-front/course-2-6/0",
+              "A-front/bed-1/13",
+              "A-front/joint-1-5/0",
+              "A-front/course-1-5/2"
+            ]
+          }
+        },
+        {
+          "tick": 128,
+          "kind": "wall-cracked",
+          "subject_id": "ball",
+          "target_id": "A-front",
+          "detail": {
+            "hits": 1,
+            "position": [
+              0.13378921151161194,
+              0.7411974668502808,
+              -0.28049570322036743
+            ]
+          }
+        },
+        {
+          "tick": 258,
+          "kind": "weapon-contact",
+          "subject_id": "ball",
+          "target_id": "A-front",
+          "detail": {
+            "relative_speed": 9.221897373139452,
+            "impulse_Ns": 34.542348861694336,
+            "usable": true,
+            "position": [
+              0.7056338787078857,
+              0.6523361206054688,
+              -0.31226277351379395
+            ],
+            "ball_center": [
+              0.7258155941963196,
+              0.6528496146202087,
+              0.03136104717850685
+            ],
+            "shapes": [
+              "A-front/tie-14/0",
+              "A-front/course-1-7/0",
+              "A-front/tie-13/0",
+              "A-front/course-2-7/0",
+              "A-front/bed-1/15",
+              "A-front/joint-1-6/0",
+              "A-front/course-1-6/2"
+            ]
+          }
+        },
+        {
+          "tick": 258,
+          "kind": "wall-broken",
+          "subject_id": "ball",
+          "target_id": "A-front",
+          "detail": {
+            "position": [
+              0.7056338787078857,
+              0.6523361206054688,
+              -0.31226277351379395
+            ],
+            "brick_ids": [
+              "A-front/brick/1",
+              "A-front/brick/2",
+              "A-front/brick/3"
+            ],
+            "hits": 2
+          }
+        }
+      ],
+      "turn": {
+        "yaw": 30.98640949750722,
+        "speed": 10.385472319868049,
+        "extension": 0.9647402150743962,
+        "held": true,
+        "heldTicks": 158,
+        "lift": 0,
+        "feet": [
+          {
+            "position": [
+              -0.2052721468776277,
+              0.12900000000000003,
+              0.5787849381885861
+            ],
+            "yaw": 31.419726923908865,
+            "planted": true
+          },
+          {
+            "position": [
+              0.12947626959291178,
+              0.19475156155351642,
+              0.7982973533377334
+            ],
+            "yaw": 30.31298762877305,
+            "planted": false
+          }
+        ],
+        "footWeight": 1,
+        "handIK": true,
+        "grip": [
+          -0.6863632798194885,
+          1.4488708972930908,
+          0.6623671650886536
+        ],
+        "palm": [
+          -0.6863634287062897,
+          1.4488708438452877,
+          0.6623670950252019
+        ],
+        "hips": [
+          -0.0022635380668509213,
+          0.6584353048227425,
+          0.6333524977344235
+        ],
+        "chest": [
+          0.03787699908754207,
+          1.0079495599294392,
+          0.6372872838940739
+        ],
+        "hips_rotation": [
+          0.30076174076087836,
+          0.2585959515175446,
+          0.5821223639381383,
+          0.7097915738020657
+        ],
+        "chest_rotation": [
+          0.3247289663877986,
+          0.33098676742200084,
+          0.6737296928216612,
+          0.5754017789996859
+        ],
+        "ankles": [
+          [
+            -0.20527214604224303,
+            0.12899994778037138,
+            0.578784911845538
+          ],
+          [
+            0.1294764612488141,
+            0.19475182647853337,
+            0.7982972352989047
+          ]
+        ],
+        "foot_errors": [
+          5.849396264355847e-8,
+          3.4763546220529904e-7
+        ]
+      }
+    },
+    {
+      "name": "south-approach",
+      "input": {
+        "side_ticks": 0,
+        "forward_ticks": 82,
+        "rest_ticks": 0,
+        "swing_ticks": 268,
+        "reapproach_ticks": 26,
+        "entry_ticks": 85,
+        "device": "keyboard"
+      },
+      "start": {
+        "x": 0,
+        "y": 0,
+        "z": 1.3250057697296143
+      },
+      "end": {
+        "x": 0.0541183240711689,
+        "y": 0,
+        "z": -2.537341356277466
+      },
+      "events": [
+        {
+          "tick": 233,
+          "kind": "weapon-contact",
+          "subject_id": "ball",
+          "target_id": "A-front",
+          "detail": {
+            "relative_speed": 15.120846612663582,
+            "impulse_Ns": 35.22555923461914,
+            "usable": true,
+            "position": [
+              -1.1064677238464355,
+              1.7279753684997559,
+              -0.27522194385528564
+            ],
+            "ball_center": [
+              -1.1084790229797363,
+              1.672380805015564,
+              0.1343812495470047
+            ],
+            "shapes": [
+              "A-front/course-4-4/9",
+              "A-front/tie--14/1",
+              "A-front/tie--14/0",
+              "A-front/tie--15/0",
+              "A-front/tie--16/0",
+              "A-front/tie--17/0",
+              "A-front/tie--18/0",
+              "A-front/tie--19/0"
+            ]
+          }
+        },
+        {
+          "tick": 233,
+          "kind": "wall-cracked",
+          "subject_id": "ball",
+          "target_id": "A-front",
+          "detail": {
+            "hits": 1,
+            "position": [
+              -1.1064677238464355,
+              1.7279753684997559,
+              -0.27522194385528564
+            ]
+          }
+        },
+        {
+          "tick": 376,
+          "kind": "weapon-contact",
+          "subject_id": "ball",
+          "target_id": "A-front",
+          "detail": {
+            "relative_speed": 7.342243800423502,
+            "impulse_Ns": 37.7942932844162,
+            "usable": true,
+            "position": [
+              0.7108629941940308,
+              0.5824359655380249,
+              -0.30829185247421265
+            ],
+            "ball_center": [
+              0.6996600031852722,
+              0.5903877019882202,
+              0.033336248248815536
+            ],
+            "shapes": [
+              "A-front/course-2-7/0",
+              "A-front/bed-1/15",
+              "A-front/course-1-7/0",
+              "A-front/joint-1-6/0",
+              "A-front/course-1-6/2"
+            ]
+          }
+        },
+        {
+          "tick": 376,
+          "kind": "wall-broken",
+          "subject_id": "ball",
+          "target_id": "A-front",
+          "detail": {
+            "position": [
+              0.7108629941940308,
+              0.5824359655380249,
+              -0.30829185247421265
+            ],
+            "brick_ids": [
+              "A-front/brick/1",
+              "A-front/brick/2",
+              "A-front/brick/3"
+            ],
+            "hits": 2
+          }
+        }
+      ],
+      "turn": {
+        "yaw": 38.704624376081455,
+        "speed": 11,
+        "extension": 1,
+        "held": true,
+        "heldTicks": 28,
+        "lift": 0,
+        "feet": [
+          {
+            "position": [
+              -0.20750220661618082,
+              0.12900000000000003,
+              0.41443999764796097
+            ],
+            "yaw": 38.33795770941482,
+            "planted": true
+          },
+          {
+            "position": [
+              -0.08221318944251996,
+              0.206,
+              0.1791223173956859
+            ],
+            "yaw": 39.260215577917116,
+            "planted": false
+          }
+        ],
+        "footWeight": 1,
+        "handIK": true,
+        "grip": [
+          -0.0808020606637001,
+          1.4500000476837158,
+          1.0329670906066895
+        ],
+        "palm": [
+          -0.08080207068457596,
+          1.4500001178677346,
+          1.0329672193227923
+        ],
+        "hips": [
+          0.014713076208910386,
+          0.6162813617589116,
+          0.3757507165244983
+        ],
+        "chest": [
+          0.03321458065341819,
+          0.9643553923380355,
+          0.3289663758496371
+        ],
+        "hips_rotation": [
+          0.6044896554489076,
+          0.6443632306913589,
+          0.24388324166817635,
+          0.39988652928500557
+        ],
+        "chest_rotation": [
+          0.6951582248373673,
+          0.6299094366710541,
+          0.2759726313302444,
+          0.20930424174678983
+        ],
+        "ankles": [
+          [
+            -0.20750218238434615,
+            0.12900000804526596,
+            0.41444002485441395
+          ],
+          [
+            -0.08221307776161865,
+            0.20600013243472654,
+            0.1791223678237547
+          ]
+        ],
+        "foot_errors": [
+          3.7310845599925963e-8,
+          1.8042885201964823e-7
+        ]
+      }
+    },
+    {
+      "name": "left",
+      "input": {
+        "side_ticks": -9,
+        "forward_ticks": 90,
+        "rest_ticks": 0,
+        "swing_ticks": 63,
+        "reapproach_ticks": 0,
+        "entry_ticks": 85,
+        "device": "keyboard"
+      },
+      "start": {
+        "x": -0.3374999761581421,
+        "y": 0,
+        "z": 1.025005578994751
+      },
+      "end": {
+        "x": 0,
+        "y": 0,
+        "z": -2.1624951362609863
+      },
+      "events": [
+        {
+          "tick": 124,
+          "kind": "weapon-contact",
+          "subject_id": "ball",
+          "target_id": "A-front",
+          "detail": {
+            "relative_speed": 10.927103402880194,
+            "impulse_Ns": 37.99460768699646,
+            "usable": true,
+            "position": [
+              -0.2135840356349945,
+              0.7765660285949707,
+              -0.29060423374176025
+            ],
+            "ball_center": [
+              -0.08191610872745514,
+              0.8731473088264465,
+              0.05432260408997536
+            ],
+            "shapes": [
+              "A-front/bed-1/13",
+              "A-front/joint-1-5/0",
+              "A-front/joint-2-5/0",
+              "A-front/bed-1/11",
+              "A-front/course-1-6/0",
+              "A-front/course-1-5/2",
+              "A-front/course-1-5/0",
+              "A-front/tie--1/0",
+              "A-front/tie--2/0",
+              "A-front/tie--4/0",
+              "A-front/tie--3/0",
+              "A-front/course-2-5/2",
+              "A-front/course-2-5/0",
+              "A-front/tie-3/0",
+              "A-front/tie-2/0",
+              "A-front/tie-1/0",
+              "A-front/tie-0/0",
+              "A-front/course-2-6/0"
+            ]
+          }
+        },
+        {
+          "tick": 124,
+          "kind": "wall-cracked",
+          "subject_id": "ball",
+          "target_id": "A-front",
+          "detail": {
+            "hits": 1,
+            "position": [
+              -0.2135840356349945,
+              0.7765660285949707,
+              -0.29060423374176025
+            ]
+          }
+        },
+        {
+          "tick": 162,
+          "kind": "weapon-contact",
+          "subject_id": "ball",
+          "target_id": "A-front",
+          "detail": {
+            "relative_speed": 11.532724999988213,
+            "impulse_Ns": 48.28352737426758,
+            "usable": true,
+            "position": [
+              0.6377026438713074,
+              1.1412402391433716,
+              -0.27266526222229004
+            ],
+            "ball_center": [
+              0.54676753282547,
+              1.1465009450912476,
+              0.11313944309949875
+            ],
+            "shapes": [
+              "A-front/tie-10/0",
+              "A-front/tie-11/0"
+            ]
+          }
+        },
+        {
+          "tick": 162,
+          "kind": "wall-broken",
+          "subject_id": "ball",
+          "target_id": "A-front",
+          "detail": {
+            "position": [
+              0.6377026438713074,
+              1.1412402391433716,
+              -0.27266526222229004
+            ],
+            "brick_ids": [
+              "A-front/brick/1",
+              "A-front/brick/2",
+              "A-front/brick/3"
+            ],
+            "hits": 2
+          }
+        }
+      ],
+      "turn": {
+        "yaw": 13.169315046777397,
+        "speed": 7.902806511601829,
+        "extension": 0.822292176895187,
+        "held": true,
+        "heldTicks": 63,
+        "lift": 0,
+        "feet": [
+          {
+            "position": [
+              -0.4941280117681058,
+              0.12900000000000003,
+              1.1755932891870635
+            ],
+            "yaw": 13.669870631973593,
+            "planted": true
+          },
+          {
+            "position": [
+              -0.14094988986126541,
+              0.19044280825803697,
+              0.983841764764311
+            ],
+            "yaw": 12.489312659118365,
+            "planted": false
+          }
+        ],
+        "footWeight": 1,
+        "handIK": true,
+        "grip": [
+          -0.6650804281234741,
+          1.424109935760498,
+          1.5968782901763916
+        ],
+        "palm": [
+          -0.6650804504629441,
+          1.4241100425927782,
+          1.5968783526726003
+        ],
+        "hips": [
+          -0.3529580350901454,
+          0.6688340162742087,
+          1.0184109358769058
+        ],
+        "chest": [
+          -0.3295204470945002,
+          1.018416680763837,
+          0.9863237898434114
+        ],
+        "hips_rotation": [
+          0.5487293155287157,
+          0.5754795935256107,
+          0.3584658476565726,
+          0.4891028636049566
+        ],
+        "chest_rotation": [
+          0.6104749309286216,
+          0.5598054076569345,
+          0.43510922252483625,
+          0.35301308131281733
+        ],
+        "ankles": [
+          [
+            -0.49412801151301305,
+            0.12900000125163247,
+            1.1755933035295316
+          ],
+          [
+            -0.14094992281666643,
+            0.19044306758138516,
+            0.9838418645386574
+          ]
+        ],
+        "foot_errors": [
+          1.4399237733750119e-8,
+          2.7980274762683187e-7
+        ]
+      }
+    },
+    {
+      "name": "right",
+      "input": {
+        "side_ticks": 9,
+        "forward_ticks": 90,
+        "rest_ticks": 0,
+        "swing_ticks": 340,
+        "reapproach_ticks": 26,
+        "entry_ticks": 85,
+        "device": "keyboard"
+      },
+      "start": {
+        "x": 0.3374999761581421,
+        "y": 0,
+        "z": 1.025005578994751
+      },
+      "end": {
+        "x": 0,
+        "y": 0,
+        "z": -3.1374926567077637
+      },
+      "events": [
+        {
+          "tick": 121,
+          "kind": "weapon-contact",
+          "subject_id": "ball",
+          "target_id": "A-front",
+          "detail": {
+            "relative_speed": 11.05605229191853,
+            "impulse_Ns": 40.233126640319824,
+            "usable": true,
+            "position": [
+              0.8173226118087769,
+              0.8758004903793335,
+              -0.2783823013305664
+            ],
+            "ball_center": [
+              0.8935922384262085,
+              0.934664249420166,
+              0.09530827403068542
+            ],
+            "shapes": [
+              "A-front/tie-19/0",
+              "A-front/tie-18/0",
+              "A-front/tie-17/0",
+              "A-front/tie-16/0",
+              "A-front/tie-15/0",
+              "A-front/tie-14/0",
+              "A-front/course-2-8/0",
+              "A-front/joint-2-7/0",
+              "A-front/course-2-7/0",
+              "A-front/bed-1/15",
+              "A-front/course-1-7/0"
+            ]
+          }
+        },
+        {
+          "tick": 121,
+          "kind": "wall-cracked",
+          "subject_id": "ball",
+          "target_id": "A-front",
+          "detail": {
+            "hits": 1,
+            "position": [
+              0.8173226118087769,
+              0.8758004903793335,
+              -0.2783823013305664
+            ]
+          }
+        },
+        {
+          "tick": 465,
+          "kind": "weapon-contact",
+          "subject_id": "ball",
+          "target_id": "A-front",
+          "detail": {
+            "relative_speed": 14.628754407858175,
+            "impulse_Ns": 67.08310079574585,
+            "usable": true,
+            "position": [
+              0.4059482216835022,
+              1.111771821975708,
+              -0.27624568343162537
+            ],
+            "ball_center": [
+              0.6443176865577698,
+              1.1162689924240112,
+              -0.04320177063345909
+            ],
+            "shapes": [
+              "A-front/tie-15/0",
+              "A-front/tie-14/0",
+              "A-front/tie-12/0",
+              "A-front/tie-11/0",
+              "A-front/tie-13/0",
+              "A-front/tie-9/0",
+              "A-front/tie-8/0",
+              "A-front/tie-10/0",
+              "A-front/tie-7/0",
+              "A-front/course-2-7/0"
+            ]
+          }
+        },
+        {
+          "tick": 465,
+          "kind": "wall-broken",
+          "subject_id": "ball",
+          "target_id": "A-front",
+          "detail": {
+            "position": [
+              0.4059482216835022,
+              1.111771821975708,
+              -0.27624568343162537
+            ],
+            "brick_ids": [
+              "A-front/brick/1",
+              "A-front/brick/2",
+              "A-front/brick/3"
+            ],
+            "hits": 2
+          }
+        }
+      ],
+      "turn": {
+        "yaw": 50.28753520596721,
+        "speed": 11,
+        "extension": 1,
+        "held": true,
+        "heldTicks": 100,
+        "lift": 0,
+        "feet": [
+          {
+            "position": [
+              0.22687740944185425,
+              0.2791388984760008,
+              0.04278886063958759
+            ],
+            "yaw": 50.39120893072006,
+            "planted": false
+          },
+          {
+            "position": [
+              0.5484224853561629,
+              0.12900000000000003,
+              -0.0021549810802942437
+            ],
+            "yaw": 50.17015368923019,
+            "planted": true
+          }
+        ],
+        "footWeight": 1,
+        "handIK": true,
+        "grip": [
+          -0.2757869064807892,
+          1.4500000476837158,
+          0.3612045347690582
+        ],
+        "palm": [
+          -0.27578705638230305,
+          1.4500000750894155,
+          0.36120459565404595
+        ],
+        "hips": [
+          0.3242646844800063,
+          0.6167056740176126,
+          0.07608389629048098
+        ],
+        "chest": [
+          0.3399837244074019,
+          0.9679097362395088,
+          0.06625977581800438
+        ],
+        "hips_rotation": [
+          0.3999180782240543,
+          0.398498504894846,
+          0.5315126349644348,
+          0.6314735328387625
+        ],
+        "chest_rotation": [
+          0.4709688391651796,
+          0.466563281277167,
+          0.6020505012240335,
+          0.4450193197763005
+        ],
+        "ankles": [
+          [
+            0.22687738904218324,
+            0.2791389057554411,
+            0.042788869501077215
+          ],
+          [
+            0.5484224513856906,
+            0.12900012101010147,
+            -0.0021548446123141884
+          ]
+        ],
+        "foot_errors": [
+          2.3402197040026413e-8,
+          1.8552883123825021e-7
+        ]
+      }
+    },
+    {
+      "name": "right-recenter",
+      "input": {
+        "side_ticks": 5,
+        "forward_ticks": 85,
+        "rest_ticks": 18,
+        "swing_ticks": 339,
+        "reapproach_ticks": 26,
+        "entry_ticks": 85,
+        "device": "pointer"
+      },
+      "start": {
+        "x": 0.1875,
+        "y": 0,
+        "z": 1.2125056982040405
+      },
+      "end": {
+        "x": 0,
+        "y": 0,
+        "z": -2.949993133544922
+      },
+      "events": [
+        {
+          "tick": 125,
+          "kind": "weapon-contact",
+          "subject_id": "ball",
+          "target_id": "A-front",
+          "detail": {
+            "relative_speed": 3.9136014456677115,
+            "impulse_Ns": 12.81233263015747,
+            "usable": false,
+            "position": [
+              0.7711244821548462,
+              0.36220449209213257,
+              -0.28984349966049194
+            ],
+            "ball_center": [
+              0.7465226650238037,
+              0.3860073387622833,
+              0.07635166496038437
+            ],
+            "shapes": [
+              "A-front/course-1-7/0",
+              "A-front/joint-1-6/0",
+              "A-front/course-1-6/2",
+              "A-front/course-0-7",
+              "A-front/bed-0"
+            ]
+          }
+        },
+        {
+          "tick": 397,
+          "kind": "weapon-contact",
+          "subject_id": "ball",
+          "target_id": "A-front",
+          "detail": {
+            "relative_speed": 9.530647707456183,
+            "impulse_Ns": 19.51212501525879,
+            "usable": true,
+            "position": [
+              0.06206931173801422,
+              0.856363832950592,
+              -0.2738049030303955
+            ],
+            "ball_center": [
+              -0.019673675298690796,
+              0.880728542804718,
+              0.0915636345744133
+            ],
+            "shapes": [
+              "A-front/course-2-6/0",
+              "A-front/tie-3/0",
+              "A-front/tie-2/0",
+              "A-front/tie-1/0"
+            ]
+          }
+        },
+        {
+          "tick": 397,
+          "kind": "wall-cracked",
+          "subject_id": "ball",
+          "target_id": "A-front",
+          "detail": {
+            "hits": 1,
+            "position": [
+              0.06206931173801422,
+              0.856363832950592,
+              -0.2738049030303955
+            ]
+          }
+        },
+        {
+          "tick": 473,
+          "kind": "weapon-contact",
+          "subject_id": "ball",
+          "target_id": "A-front",
+          "detail": {
+            "relative_speed": 5.955345261027803,
+            "impulse_Ns": 21.323113813996315,
+            "usable": true,
+            "position": [
+              1.0060756206512451,
+              0.760695219039917,
+              -0.28766971826553345
+            ],
+            "ball_center": [
+              1.0465810298919678,
+              0.7370873689651489,
+              0.07561209797859192
+            ],
+            "shapes": [
+              "A-front/tie-19/0",
+              "A-front/tie-18/0",
+              "A-front/course-2-8/8",
+              "A-front/bed-1/23",
+              "A-front/course-2-8/5",
+              "A-front/course-2-8/2",
+              "A-front/bed-1/20",
+              "A-front/bed-1/17",
+              "A-front/course-2-8/0",
+              "A-front/tie-20/0",
+              "A-front/course-1-7/8",
+              "A-front/course-1-7/5",
+              "A-front/course-1-7/2",
+              "A-front/course-2-7/0",
+              "A-front/bed-1/15",
+              "A-front/course-1-7/0",
+              "A-front/joint-2-7/0"
+            ]
+          }
+        },
+        {
+          "tick": 473,
+          "kind": "wall-broken",
+          "subject_id": "ball",
+          "target_id": "A-front",
+          "detail": {
+            "position": [
+              1.0060756206512451,
+              0.760695219039917,
+              -0.28766971826553345
+            ],
+            "brick_ids": [
+              "A-front/brick/1",
+              "A-front/brick/2",
+              "A-front/brick/3"
+            ],
+            "hits": 2
+          }
+        }
+      ],
+      "turn": {
+        "yaw": 55.87813796735783,
+        "speed": 11,
+        "extension": 1,
+        "held": true,
+        "heldTicks": 99,
+        "lift": 0,
+        "feet": [
+          {
+            "position": [
+              0.27409333150545795,
+              0.24940204830007662,
+              0.1348966937603696
+            ],
+            "yaw": 55.065552079088306,
+            "planted": false
+          },
+          {
+            "position": [
+              0.40335441589607834,
+              0.12900000000000003,
+              0.2623220380925051
+            ],
+            "yaw": 56.09643965715712,
+            "planted": true
+          }
+        ],
+        "footWeight": 1,
+        "handIK": true,
+        "grip": [
+          -0.48319438099861145,
+          1.4500000476837158,
+          0.08540394902229309
+        ],
+        "palm": [
+          -0.4831945434249899,
+          1.450000031477104,
+          0.08540386232526223
+        ],
+        "hips": [
+          0.16571168184135107,
+          0.623600818268473,
+          0.24412114542839936
+        ],
+        "chest": [
+          0.18657197517821483,
+          0.9746841890653284,
+          0.24777445319734545
+        ],
+        "hips_rotation": [
+          0.20045889100106257,
+          0.16344484029819856,
+          0.6327470686968238,
+          0.7298857259194118
+        ],
+        "chest_rotation": [
+          0.24129104703103493,
+          0.28229695099483854,
+          0.7289294217103133,
+          0.5751077980370917
+        ],
+        "ankles": [
+          [
+            0.2740933241541291,
+            0.24940207157819358,
+            0.13489668617482287
+          ],
+          [
+            0.4033544247123518,
+            0.12900005876722712,
+            0.26232207167690474
+          ]
+        ],
+        "foot_errors": [
+          2.556273233043562e-8,
+          6.82585200274335e-8
+        ]
+      }
+    },
+    {
+      "name": "against-wall",
+      "input": {
+        "side_ticks": 0,
+        "forward_ticks": 126,
+        "rest_ticks": 0,
+        "swing_ticks": 64,
+        "reapproach_ticks": 0,
+        "entry_ticks": 85,
+        "device": "keyboard"
+      },
+      "start": {
+        "x": -0.0005183674511499703,
+        "y": 0,
+        "z": -0.021843276917934418
+      },
+      "end": {
+        "x": -0.0005183674511499703,
+        "y": 0,
+        "z": -3.209341049194336
+      },
+      "events": [
+        {
+          "tick": 149,
+          "kind": "weapon-contact",
+          "subject_id": "ball",
+          "target_id": "A-front",
+          "detail": {
+            "relative_speed": 5.173831828327424,
+            "impulse_Ns": 23.1584392786026,
+            "usable": true,
+            "position": [
+              0.3100930452346802,
+              0.339417964220047,
+              -0.2705957293510437
+            ],
+            "ball_center": [
+              0.31474733352661133,
+              0.39562246203422546,
+              0.0790083110332489
+            ],
+            "shapes": [
+              "A-front/course-1-6/0",
+              "A-front/course-0-6"
+            ]
+          }
+        },
+        {
+          "tick": 149,
+          "kind": "wall-cracked",
+          "subject_id": "ball",
+          "target_id": "A-front",
+          "detail": {
+            "hits": 1,
+            "position": [
+              0.3100930452346802,
+              0.339417964220047,
+              -0.2705957293510437
+            ]
+          }
+        },
+        {
+          "tick": 190,
+          "kind": "weapon-contact",
+          "subject_id": "ball",
+          "target_id": "A-front",
+          "detail": {
+            "relative_speed": 9.136087317121172,
+            "impulse_Ns": 27.27685546875,
+            "usable": true,
+            "position": [
+              0.5877083539962769,
+              1.012941598892212,
+              -0.2766343057155609
+            ],
+            "ball_center": [
+              0.5210328698158264,
+              0.9721720218658447,
+              0.09611275792121887
+            ],
+            "shapes": [
+              "A-front/tie-11/0",
+              "A-front/tie-9/0",
+              "A-front/tie-10/0"
+            ]
+          }
+        },
+        {
+          "tick": 190,
+          "kind": "wall-broken",
+          "subject_id": "ball",
+          "target_id": "A-front",
+          "detail": {
+            "position": [
+              0.5877083539962769,
+              1.012941598892212,
+              -0.2766343057155609
+            ],
+            "brick_ids": [
+              "A-front/brick/1",
+              "A-front/brick/2",
+              "A-front/brick/3"
+            ],
+            "hits": 2
+          }
+        }
+      ],
+      "turn": {
+        "yaw": 13.431283953500827,
+        "speed": 11,
+        "extension": 1,
+        "held": true,
+        "heldTicks": 64,
+        "lift": 0,
+        "feet": [
+          {
+            "position": [
+              -0.20012569709445358,
+              0.12900000000000003,
+              0.06398162595220883
+            ],
+            "yaw": 13.310203082834047,
+            "planted": true
+          },
+          {
+            "position": [
+              0.11139532190983716,
+              0.2623679121828036,
+              -0.09347057645382031
+            ],
+            "yaw": 13.046313150473262,
+            "planted": false
+          }
+        ],
+        "footWeight": 1,
+        "handIK": true,
+        "grip": [
+          -0.17623090744018555,
+          1.4500000476837158,
+          0.6430558562278748
+        ],
+        "palm": [
+          -0.176230937959696,
+          1.4500001174402257,
+          0.643055976099864
+        ],
+        "hips": [
+          -0.0036564570490445463,
+          0.6364651402177793,
+          -0.009567029131712356
+        ],
+        "chest": [
+          0.021958354869860072,
+          0.9840778992836183,
+          -0.05701966069706608
+        ],
+        "hips_rotation": [
+          0.5896860133023606,
+          0.6224773054082088,
+          0.27468495512881413,
+          0.4351328383032496
+        ],
+        "chest_rotation": [
+          0.6636304978461335,
+          0.6209321420900912,
+          0.32048369468068344,
+          0.2670731282909049
+        ],
+        "ankles": [
+          [
+            -0.20012568433943106,
+            0.12900002138823072,
+            0.06398165757783801
+          ],
+          [
+            0.1113953024545539,
+            0.262368215286279,
+            -0.0934705869566937
+          ]
+        ],
+        "foot_errors": [
+          4.025329095220452e-8,
+          3.039087613301007e-7
+        ]
+      }
+    }
+  ]
+}

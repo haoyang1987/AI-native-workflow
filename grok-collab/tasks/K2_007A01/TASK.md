@@ -393,3 +393,23 @@
 - W=`C:\Users\Administrator\k2_replica\K2_007A01_seam_r1`；官方 5.2.4 LTS，`--background --factory-startup`；9876 owner=63020；PID runner 63108 / wrapper 54380 / codex 65592 / Blender 63020
 
 已建一次性截止核收例程「007 SEAM_R1 截止核收」（id `007-seam-r1`），2026-11-29 13:25 Asia/Shanghai 准时跑一次，结果只回 Jarvis，到点后删除、不续期。制作线出官方 EXIT 后一次交回；父端抽查通过后再把全片交浩洋。不改 0–26s，不开上色，不抢 006，不用家里电脑，不叫醒浩洋。过程不发给浩洋。
+
+## 2026-11-29 15:45 Asia/Shanghai · SEAM_R1 截止核收：官方 EXIT=FAIL（预检 ASK），无全片；裁定留在锁屏公司 PC 开新会话
+
+一次性例程「007 SEAM_R1 截止核收」（id `007-seam-r1`）已按说明删除。制作线未把官方 EXIT 交回；父端在截止后独立到公司 PC 工作目录取证并复算哈希。无合格可播放全片，不发给浩洋。过程不发给浩洋。不叫醒浩洋，不解锁，不抢前台，不用家里电脑。
+
+官方结果（公司 PC `C:\Users\Administrator\k2_replica\K2_007A01_seam_r1`，写出 11:58:19 Asia/Shanghai；父端 15:39–15:44 复算，与 13:32 例程取证一致）：
+
+- `EXIT_SEAM_R1.json` 1094 字节，SHA256 `ea2a28462dda89b42e80eb9d46cf8b255ad7a5ca99481ba20ced5cdc4306ebda`：`result=FAIL`，`state=waiting_ask`，`halted_at=preflight`，`g5/stitch=not_run`，`full_film_sha256=null`，理由「Windows 控制台锁屏，执行机路径待 Jarvis 决定。」会话 `01a22570-c9e8-7b61-b4ff-96a72da44129`，hop=1。
+- `EXIT_SEAM_R1.runner_gate.json` 114 字节，SHA256 `70e5d2b5738d1869a59fe6e0908089aecb55cd53e855f1feaf9ec9e38115f5b1`，`verdict=PASS`，`fails=[]`。`logs/VALIDATE.out.log` 为「RUNNER_GATE PASS」，SHA256 `b2ac5c10b9509252c5bada431c64f271af10a8415138592f67fe8f8538b3a203`。`logs/RUNNER_SEAM_R1_DONE.flag` SHA256 `2c90038379e57509d91b999c0abc4478bad7412232128af1ce2c66ea07696e9c`。
+- `STATUS.md` SHA256 `0d0ceb739a206c2159d688025e277dde0ea364a6293e940489b03d8e987a15a0`；`qa/base_sha_before.json` `87ccddac0976cd5236432b11e20ca2b001260387f35def3eac2989a7869fde06`；`qa/seam_r1_preflight.json` `090da8ffb2b3e2b84721b8e18d423871e423b2210193bcd83c89487563b506f3`（均与 EXIT.evidence 一致）。输入锁与起点 SHA 全部相符；S07 修改、渲染、拼接和 G5 均未执行。`out/` 空。`work\K2_007A01_seam_r1.blend` 仍为 2026-11-28 14:51 起点副本（62824843 字节）。
+- `ASK_SEAM_R1.json` 磁盘 SHA256 `93390ce1ddba4d2463bbb7636412e2143bfe8294e9b9329507bf0446c6cd7c7b`（517 字节）。EXIT.evidence 所记为 `edac803b43e2c74578c69008e715cefe293cfd9f90fa656e4b617163d8728ac5`，与磁盘不一致；父端以磁盘复算为准，不改写 ASK。
+- PC `RUNNING.lock` `state=waiting_ask`，heartbeat 11:58:19，SHA256 `91a84127cfea89903f776c0c901a55fa7541273b353a1142acf2bae5d6095d28`（588 字节）。盒上 `RUNNING.lock` 仍为 HEADER_OK 的 running 快照 `a06b10018c106688fb34d7088fa5e5d6375cd2995c0a08234c277a1985d28b33`（3663 字节），本趟不覆盖。BRIEF / 锁字节未改，仍为 `18ef0717…` / `046d541d…`。
+- 现场 15:39：runner 63108 / wrapper 54380 / codex 65592 已不在；Blender 63020 仍在（约 613 MB），监听 `127.0.0.1:9876`，`host_heartbeat` 15:40:22、uptime_s=13544.7、queue_size=0。LogonUI 66460 仍在，控制台仍锁屏。本趟未停宿主、未解锁。
+- 盒上收据：`/workspace/tasks/K2_007A01/reroute_seam_r1_20261129/deadline_audit_1540/`（zip SHA256 `6b55d96dd67d36aadb91b608b49c60b93170a6ab6b883e54a0bdae0f54573e62`，14924 字节；解包后逐项复算与上列一致）。
+
+裁定（覆盖 BRIEF 第 6 条在「已经于锁屏公司 PC 开制并 HEADER_OK」之后再因同一锁屏停住的适用；不改 BRIEF / INPUT_LOCKS 字节，不自动重开或 resume 失败会话）：
+
+1. 保留公司 PC 路径。锁屏禁的是抢前台和解锁，不是禁后台 CLI。11:25 换路与 11:55 HEADER_OK 已确认可在锁屏公司 PC 后台开制；本次预检不应再因同一锁屏停住。不改派 Mac（现网 `/Applications/Blender.app` 仍是 5.3.0 Alpha，禁止使用或覆盖），不用家里电脑，不叫醒浩洋。
+2. 素材制作开全新会话（hop=2，无 `--resume`），禁止 resume `01a22570` 或探查会话 `01a2255e`。W 仍为 `C:\Users\Administrator\k2_replica\K2_007A01_seam_r1`。可复用仍活着的官方 5.2.4 宿主 63020 / 9876；若启动当下宿主已不在，用同一官方路径 `--background --factory-startup` 重新拉起，不杀他任务、不抢无关端口。
+3. 档位仍 gpt-6.2-astra / ultra / default，priority 不开，sandbox 沿用该机已跑通的 danger-full-access。不改已通过的 0–26s，不开上色。官方 EXIT + G5 一次交回 Jarvis 抽查后再把全片交浩洋。FAIL/ASK 不要自行再开。不要自建例程。过程不要发给浩洋。

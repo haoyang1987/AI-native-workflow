@@ -3,7 +3,7 @@
 > 由 `/workspace/tasks/_sync_github.sh` 自动生成。规则：只收文本（md/json/txt/html/py/js/csv 等）；单个文件超过 1MB、或图片/视频/二进制，一律不进仓库，只在此登记。原文件留在 Grok box 上。
 > 任务卡里引用的 `/workspace/playable`、`/workspace/k2`、`/workspace/neo` 等路径下的文件也都不在本仓库，引用原样保留。
 
-共 38475 个。
+共 38532 个。
 
 | box 路径 | 大小（字节） | sha256 前 12 位 | 原因 |
 |---|---|---|---|
@@ -7666,6 +7666,15 @@
 | `/workspace/tasks/K2_007A01/reroute_seam_r1_20261129/codex_bg_probe.err.txt` | 1,744 | `562ba533451b` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_007A01/reroute_seam_r1_20261129/codex_bg_probe.out.txt` | 44 | `822fb4819f17` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_007A01/reroute_seam_r1_20261129/runner_stdout.log` | 628 | `13a8291d6a0d` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_007A01/reroute_seam_r1_20261129/deadline_audit_1540/seam_r1_exit_receipts_20261129_1540.zip` | 14,924 | `6b55d96dd67d` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_007A01/reroute_seam_r1_20261129/deadline_audit_1540/unpack/RUNNING.lock` | 588 | `91a84127cfea` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_007A01/reroute_seam_r1_20261129/deadline_audit_1540/unpack/logs/RUNNER_SEAM_R1_DONE.flag` | 45 | `2c90038379e5` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_007A01/reroute_seam_r1_20261129/deadline_audit_1540/unpack/logs/VALIDATE.err.log` | 0 | `e3b0c44298fc` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_007A01/reroute_seam_r1_20261129/deadline_audit_1540/unpack/logs/VALIDATE.out.log` | 18 | `b2ac5c10b950` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_007A01/reroute_seam_r1_20261129/deadline_audit_1540/unpack/seam_r1_exit_receipts_20261129_1540/RUNNING.lock` | 588 | `91a84127cfea` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_007A01/reroute_seam_r1_20261129/deadline_audit_1540/unpack/seam_r1_exit_receipts_20261129_1540/logs/RUNNER_SEAM_R1_DONE.flag` | 45 | `2c90038379e5` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_007A01/reroute_seam_r1_20261129/deadline_audit_1540/unpack/seam_r1_exit_receipts_20261129_1540/logs/VALIDATE.err.log` | 0 | `e3b0c44298fc` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_007A01/reroute_seam_r1_20261129/deadline_audit_1540/unpack/seam_r1_exit_receipts_20261129_1540/logs/VALIDATE.out.log` | 18 | `b2ac5c10b950` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_REF_LIBRARY/LIBAPP_S1/EXPECTED.sha256` | 893 | `86224621fbf6` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_REF_LIBRARY/LIBAPP_S1/inputs/k2_ref_library_v8_3_2.html` | 1,107,127 | `bc8db484cd9b` | 超过 1MB |
 | `/workspace/tasks/K2_REF_LIBRARY/LIBAPP_S1/out/启动本地预览.command` | 94 | `5c7913034e72` | 图片/视频/二进制或非白名单类型 |
@@ -37954,6 +37963,54 @@
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/RUNNING_IMPLEMENT_v1_3_EFFECT_3.lock` | 1,674 | `0f086947dd5a` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/RUNNING_IMPLEMENT_v1_3_EFFECT_3.lock.header_ok_snapshot` | 1,674 | `0f086947dd5a` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/header_ok_receipts.tar` | 112,640 | `18e5dfe8fa27` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/.mac_exit/RUNNING_IMPLEMENT_v1_3_EFFECT_3.lock.mac_exit` | 1,693 | `08dcc777f8df` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/.mac_exit/effect3_exit_receipts_20261129_1540.tar.gz` | 998,324 | `1489ce8010b8` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/.mac_exit/runner/EXIT_runner_IMPLEMENT_v1_3_EFFECT_3.flag` | 393 | `094f1a09f4a7` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/.mac_exit/runner/runner_implement_v1_3_effect_3.log` | 303 | `f303f29c2e7f` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/.mac_exit/unpack/._effect3_exit_receipts_20261129_1540` | 163 | `7788ee3efa51` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/.mac_exit/unpack/effect3_exit_receipts_20261129_1540/._006_v1.3_effect_3_playable.zip.sha256` | 163 | `7788ee3efa51` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/.mac_exit/unpack/effect3_exit_receipts_20261129_1540/._EXIT_IMPLEMENT_v1_3_EFFECT_3.json` | 163 | `7788ee3efa51` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/.mac_exit/unpack/effect3_exit_receipts_20261129_1540/._HEADER_IMPLEMENT_v1_3_EFFECT_3.json` | 163 | `7788ee3efa51` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/.mac_exit/unpack/effect3_exit_receipts_20261129_1540/._NOTIFICATION_PENDING_IMPLEMENT_v1_3_EFFECT_3.json` | 163 | `7788ee3efa51` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/.mac_exit/unpack/effect3_exit_receipts_20261129_1540/._PACKAGE_GAPS_IMPLEMENT_v1_3_EFFECT_3.md` | 163 | `7788ee3efa51` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/.mac_exit/unpack/effect3_exit_receipts_20261129_1540/._RUNNING_IMPLEMENT_v1_3_EFFECT_3.lock` | 163 | `7788ee3efa51` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/.mac_exit/unpack/effect3_exit_receipts_20261129_1540/._RUNNING_IMPLEMENT_v1_3_EFFECT_3.lock.header_ok_snapshot` | 163 | `7788ee3efa51` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/.mac_exit/unpack/effect3_exit_receipts_20261129_1540/._STATUS_IMPLEMENT_v1_3_EFFECT_3.md` | 163 | `7788ee3efa51` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/.mac_exit/unpack/effect3_exit_receipts_20261129_1540/._evidence` | 163 | `7788ee3efa51` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/.mac_exit/unpack/effect3_exit_receipts_20261129_1540/._r10_stills` | 163 | `7788ee3efa51` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/.mac_exit/unpack/effect3_exit_receipts_20261129_1540/._runner` | 163 | `7788ee3efa51` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/.mac_exit/unpack/effect3_exit_receipts_20261129_1540/006_v1.3_effect_3_playable.zip.sha256` | 97 | `2aeb9594d8f1` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/.mac_exit/unpack/effect3_exit_receipts_20261129_1540/RUNNING_IMPLEMENT_v1_3_EFFECT_3.lock` | 1,693 | `08dcc777f8df` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/.mac_exit/unpack/effect3_exit_receipts_20261129_1540/RUNNING_IMPLEMENT_v1_3_EFFECT_3.lock.header_ok_snapshot` | 1,674 | `0f086947dd5a` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/.mac_exit/unpack/effect3_exit_receipts_20261129_1540/evidence/._effect_3` | 163 | `7788ee3efa51` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/.mac_exit/unpack/effect3_exit_receipts_20261129_1540/evidence/effect_3/._closeout-checks.json` | 163 | `7788ee3efa51` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/.mac_exit/unpack/effect3_exit_receipts_20261129_1540/evidence/effect_3/._device-arcs-expanded.json` | 163 | `7788ee3efa51` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/.mac_exit/unpack/effect3_exit_receipts_20261129_1540/evidence/effect_3/._final-rig.json` | 163 | `7788ee3efa51` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/.mac_exit/unpack/effect3_exit_receipts_20261129_1540/evidence/effect_3/._input-integrity.json` | 163 | `7788ee3efa51` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/.mac_exit/unpack/effect3_exit_receipts_20261129_1540/evidence/effect_3/._loopback.json` | 163 | `7788ee3efa51` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/.mac_exit/unpack/effect3_exit_receipts_20261129_1540/evidence/effect_3/._packaged` | 163 | `7788ee3efa51` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/.mac_exit/unpack/effect3_exit_receipts_20261129_1540/evidence/effect_3/._packaged-verification.log` | 163 | `7788ee3efa51` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/.mac_exit/unpack/effect3_exit_receipts_20261129_1540/evidence/effect_3/device-arcs-expanded.json` | 2,360,815 | `295ddf72442c` | 超过 1MB |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/.mac_exit/unpack/effect3_exit_receipts_20261129_1540/evidence/effect_3/packaged-verification.log` | 541 | `ec610e82941e` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/.mac_exit/unpack/effect3_exit_receipts_20261129_1540/evidence/effect_3/packaged/._comparison.json` | 163 | `7788ee3efa51` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/.mac_exit/unpack/effect3_exit_receipts_20261129_1540/evidence/effect_3/packaged/._default-skin.json` | 163 | `7788ee3efa51` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/.mac_exit/unpack/effect3_exit_receipts_20261129_1540/evidence/effect_3/packaged/._inner-wall-entry.json` | 163 | `7788ee3efa51` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/.mac_exit/unpack/effect3_exit_receipts_20261129_1540/evidence/effect_3/packaged/._orbit-A-joystick.json` | 163 | `7788ee3efa51` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/.mac_exit/unpack/effect3_exit_receipts_20261129_1540/evidence/effect_3/packaged/._orbit-B-center.json` | 163 | `7788ee3efa51` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/.mac_exit/unpack/effect3_exit_receipts_20261129_1540/evidence/effect_3/packaged/._orbits.json` | 163 | `7788ee3efa51` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/.mac_exit/unpack/effect3_exit_receipts_20261129_1540/evidence/effect_3/packaged/._package-offline.json` | 163 | `7788ee3efa51` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/.mac_exit/unpack/effect3_exit_receipts_20261129_1540/evidence/effect_3/packaged/._wall-entry.json` | 163 | `7788ee3efa51` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/.mac_exit/unpack/effect3_exit_receipts_20261129_1540/r10_stills/._sheet_chain_arc.jpg` | 163 | `7788ee3efa51` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/.mac_exit/unpack/effect3_exit_receipts_20261129_1540/r10_stills/._sheet_enter.jpg` | 163 | `7788ee3efa51` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/.mac_exit/unpack/effect3_exit_receipts_20261129_1540/r10_stills/._sheet_joy_spin.jpg` | 163 | `7788ee3efa51` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/.mac_exit/unpack/effect3_exit_receipts_20261129_1540/r10_stills/sheet_chain_arc.jpg` | 182,544 | `207d2e43b7fa` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/.mac_exit/unpack/effect3_exit_receipts_20261129_1540/r10_stills/sheet_enter.jpg` | 149,639 | `a6019e989999` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/.mac_exit/unpack/effect3_exit_receipts_20261129_1540/r10_stills/sheet_joy_spin.jpg` | 192,441 | `b553faa14fb0` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/.mac_exit/unpack/effect3_exit_receipts_20261129_1540/runner/._EXIT_runner_IMPLEMENT_v1_3_EFFECT_3.flag` | 163 | `7788ee3efa51` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/.mac_exit/unpack/effect3_exit_receipts_20261129_1540/runner/._STATUS_runner_IMPLEMENT_v1_3_EFFECT_3.md` | 163 | `7788ee3efa51` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/.mac_exit/unpack/effect3_exit_receipts_20261129_1540/runner/._runner_implement_v1_3_effect_3.log` | 163 | `7788ee3efa51` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/.mac_exit/unpack/effect3_exit_receipts_20261129_1540/runner/EXIT_runner_IMPLEMENT_v1_3_EFFECT_3.flag` | 393 | `094f1a09f4a7` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/.mac_exit/unpack/effect3_exit_receipts_20261129_1540/runner/runner_implement_v1_3_effect_3.log` | 303 | `f303f29c2e7f` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/packages/006_v1.2_playable.zip` | 1,286,019 | `c538492f862a` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/packages/006_v1.2_playable_adclaw.html` | 1,495,436 | `026c0b942a45` | 超过 1MB |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/packages/006_v1.3_playable.zip` | 6,338,422 | `fedc7782c29f` | 图片/视频/二进制或非白名单类型 |

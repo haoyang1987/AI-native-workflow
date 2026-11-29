@@ -1,0 +1,455 @@
+{
+  "archive": {
+    "path": "006_v1.3_effect_3_playable.zip",
+    "sha256": "08b70208d289247554ce55e853dffff2a9a376c4b0db187bffea5f8f806760f9",
+    "bytes": 6339129,
+    "offline_routes": 36
+  },
+  "frozen_and_reference_sha256": {
+    "FREEZE_TECH_PLAN.md": "c142afd1551d05e0c9b1fd62517705a1ae47f44bdd0f39e475eecc83e89389c6",
+    "TECH_PLAN.md": "c4b227eefd02d6edbedea0f1ce759f104f90d4aa326e464c39e06d1ac8e0cb49",
+    "TECH_PLAN_v1_3.md": "4743f1c87c51a93178c316c3ce5b1e979da99671e8bdd01fc72b5952a342d4fa",
+    "K2_ASSETS_RAW_INVENTORY_v1_3.md": "9d7199aa53e141bf6a2a09bc05529b96beed60f0f73ae2a870ed62fbedd316bf",
+    "EFFECT_GOALS_v1_3.md": "248ebff00c7a10c21a321661983550609eb8454a44ef2e1f004e6e300b2901d7",
+    "EFFECT_GOALS_v1_3_DECISIONS.md": "0ccf6fd5ec3105e2736a828d624127498d6aee2d424abe0d0603fc59039f3c14",
+    "CREATIVE_PLAN.md": "931f0ae9557ff55f69cece32a6c522283f6137ab98b784dda690af881f055a6f",
+    "inputs/CONFIG_APPROVED_SNAPSHOT.json": "90f61c67fe504c87a9a97a12175599a48a90c1f75df4ec43c38de57ec270862e",
+    "APPROVED_RUNTIME_KEYS.md": "619258ea53bedafe74ee8c0d5e094d3d51c5d71bc3446d95f7fae946bcd18e71",
+    "inputs/APPROVED_RUNTIME_KEYS_37_SUBSET.json": "6692bf2eeac58582bce9ae276c38056c47527b664e3a574d97722a8a1259a096",
+    "rules/AGENTS_SECTION6.md": "ab5228150dcbe2a620ba8a189bb0e08a5a54e3463a4122c8f99b1f2f120c6c54",
+    "rules/PLAYABLE_DEMO_WORKFLOW.md": "dfac7e31571e4c60d7f9c4b6994d8efd81b948c35afd4fe6efcb62184e5f8a7a",
+    "BRIEF_K2_SKIN_v02.md": "0be379b187ad2446e8ae6105e58f185b6ee83e45ab8f01874a6186c934ae2e72",
+    "readonly_packages/006_v1.3_effect_2_playable.zip": "de60ea68c820eba1404a0dad21148c20979ac4838a5e70259f85f277d1a6cc7f",
+    "readonly_packages/006_v1.3_playable.zip": "fedc7782c29faa52b5eed3823512ed44db76b4b3f921edba09ada7399e4b1712",
+    "readonly_packages/006_v1.2_playable.zip": "c538492f862a4a5e336450fd7de43bc33054ed93c0f5cbf0fe2a0a02e350eb05",
+    "r10_stills/07_spin_mid.png": "7a8026f050ff58d195c17e9777b7b34745f3765793cbfa1aafccfbd3219a0ec3",
+    "r10_stills/sheet_joy_spin.jpg": "b553faa14fb035c64ef44419b689f27a7f0847756da2def1f33a079dd7c628cf",
+    "r10_stills/12_chain_arc_mid.png": "e5fe7190f9a27df9d88aa857dcca1f820c2cf560a82576b9e999402b2f5da48b",
+    "r10_stills/sheet_chain_arc.jpg": "207d2e43b7fa05c8cc7703832d6a7f15a136ed939a060710230e15749f0d504e",
+    "r10_stills/09_smash1_inner_wall_mid.png": "0d4a89cf01b49fc77b6e92e2b6eb927b503837bc8c3f0f0ee828f2ef0a991d97",
+    "r10_stills/10_breach_walk_after.png": "cc71d46c6be019ab36b1b3c75cff1a5e0a39c04bd8349513aa944b6d57f6b6b9",
+    "r10_stills/sheet_smash1.jpg": "6ed5dcc5c9438d6f8a4e0f1e587f351e1f9a347f09691597238ce18fe8bab6ce",
+    "r10_stills/sheet_enter.jpg": "a6019e989999d38f4cf9c39212dbfd4ee3548718ae5d5cf51cb02a236dd35029",
+    "BRIEF_IMPLEMENT_v1_3_EFFECT_3.md": "01f9343cbcda7a1f6f2cd35aaf5b78663e73aac0740f669fe83b3ccfef3f2b81"
+  },
+  "unchanged_source_sha256": {
+    "src/data/config.ts": "f7b5e1eb1bf874ff61cdec35b293cec4afee1f6fb160548a42c47362e44ac097",
+    "src/data/scale.ts": "232132ae51936728747173be398c5fbe565b4e4df257abfe6af6aa7fe611505b",
+    "src/data/level.ts": "defe44a3246a3d63030acacb07c7cc87506a42f1a0bdc10d4d7155671fc9f931",
+    "src/data/solids.ts": "ed5b5881e553711f882a54417d5ed6e6800d50183d98f42a835f6d48f9257674",
+    "src/sim/rules.ts": "ae3165c996fdacc7b3b2acdb3eb142e1edfb1872739c03c801360908a7ded791",
+    "src/sim/movement.ts": "a81050e675404564b6616d1dff95a1b36edb939ae008c366cfd98d1cbce9fc38",
+    "src/sim/update.ts": "b62b4ac9f2c728b23f06cc426ec322b2af25cacd61c29de099f5c6962f548d50",
+    "src/view/skin.ts": "e9d78609ddb9e2e9d6c8310ecb279cddd98514c4d40a5bdc775f4aed9988d344",
+    "index.html": "04a26693201e9ed98a81222c08f7f4678362fa98cab7f7fc9f477b2d77908ee2",
+    "assets/k2/hero.glb": "997a6027266ba1fc5ec71d61007cc9e08473a3a4535d264e8fded1927561472f",
+    "assets/k2/survivor.glb": "99d852d24a8520440306b5563520cf43a55f7067d7d26548ee0a460a3d6a09f6",
+    "packaging/start.cmd": "6c009daba2afe04f127dddffa87d2e20a995f9b6813f0602944cd86464092678",
+    "packaging/serve.py": "b3f33b14912ec20e75f315b2a5eb65418e1c31a5b5a6d24ef5c0d22cae77b9cc",
+    "packaging/README.txt": "adc44eb2cd9bc5b87748008f41eb4c732229de0cf0f49d30f00ea9aaaf659ac1"
+  },
+  "changed_runtime_sources": {
+    "src/data/physics.ts": {
+      "effect_2": "e9e67431833e9a1b9a58b8d2c83c0d6c55fdf503c3b3b0027d5767e797f52009",
+      "effect_3": "48bbc90aa847d15de17086b2980eaf4a2afe5a11549a17bb201a43c7df371a2d"
+    },
+    "src/sim/controls.ts": {
+      "effect_2": "1d5a15d8acf0a706e56b0c84851ee331f100cf1ac0efcb94b82e8420c435e912",
+      "effect_3": "1cc65d1e89be70768f4904fe14a58ff0949994d9e769cd6c9a5627c4836f5bcf"
+    },
+    "src/sim/createWorld.ts": {
+      "effect_2": "ee57c54d3d325c3090e7742deb1488a5d03d1d486f2cc5cc1858bf11a80fe491",
+      "effect_3": "bf6d72a0b5601c2a2e272d1496c785dd4ae84ca943422f938e7d52123e2e1cfc"
+    },
+    "src/view/createView.ts": {
+      "effect_2": "4dea7e6a1bd0fc4bb4c7abf040c24e75b0e95e59502964b80553163ac5a1e426",
+      "effect_3": "6da5c68e43a20a051b97e21d1696d4d49e223d67bbc2de05692409341e7af20d"
+    },
+    "src/view/k2.ts": {
+      "effect_2": "e63dde303a4e8a23baf50ac0b8f4dd1c045eec7a87ea78176a2f7945b98cc045",
+      "effect_3": "ddc9fe1cdbfdd14691c5a55a9ccf0788262e0339e6bb41bb38ac38e8877d2f23"
+    },
+    "src/view/weaponEffects.ts": {
+      "effect_2": "2599b7417551b7ba55268968b30843f68162918794750ac50d4f5e570ae32811",
+      "effect_3": "90394f693d54f1374f8702d9b969423549057bf8ee46442279b665d27b371b4a"
+    }
+  },
+  "packaged_arcs": [
+    {
+      "name": "B-center",
+      "elapsed_ticks": 152,
+      "held_hero_drift_m": 0,
+      "max_sampled_grip_error_m": 1.8069183400382726e-07,
+      "ticks": [
+        856,
+        928
+      ],
+      "ball_radians": 6.32593353367817,
+      "body_radians": 10.694815762827815,
+      "radius_m": [
+        0.905077992999736,
+        1.526492917922504
+      ]
+    },
+    {
+      "name": "B-west",
+      "elapsed_ticks": 89,
+      "held_hero_drift_m": 0,
+      "max_sampled_grip_error_m": 2.2023209246156617e-07,
+      "ticks": [
+        833,
+        881
+      ],
+      "ball_radians": 6.283278159888175,
+      "body_radians": 5.5648743837184895,
+      "radius_m": [
+        1.0174907109487523,
+        2.001244127093371
+      ]
+    },
+    {
+      "name": "B-east",
+      "elapsed_ticks": 128,
+      "held_hero_drift_m": 0,
+      "max_sampled_grip_error_m": 1.986829757767926e-07,
+      "ticks": [
+        974,
+        1050
+      ],
+      "ball_radians": 6.318300047757431,
+      "body_radians": 11.112210786438354,
+      "radius_m": [
+        0.9190539126495957,
+        1.8432651375821822
+      ]
+    },
+    {
+      "name": "A-joystick",
+      "elapsed_ticks": 72,
+      "held_hero_drift_m": 0,
+      "max_sampled_grip_error_m": 1.8368968111827627e-07,
+      "ticks": [
+        461,
+        523
+      ],
+      "ball_radians": 6.305032019782856,
+      "body_radians": 8.52796866534737,
+      "radius_m": [
+        0.9381294144008298,
+        1.8080640354786257
+      ]
+    }
+  ],
+  "expanded_arcs": [
+    {
+      "name": "A-joy-by-bench",
+      "effect_2": [
+        {
+          "radius": 0.7,
+          "maxTurn": 0
+        },
+        {
+          "radius": 0.8,
+          "maxTurn": 0
+        },
+        {
+          "radius": 0.9,
+          "maxTurn": 0
+        }
+      ],
+      "effect_3": [
+        {
+          "radius": 0.7,
+          "maxTurn": 7.907,
+          "completed": 71
+        },
+        {
+          "radius": 0.8,
+          "maxTurn": 7.907,
+          "completed": 71
+        },
+        {
+          "radius": 0.9,
+          "maxTurn": 7.907,
+          "completed": 71
+        }
+      ],
+      "effect_3_held_hero_drift_m": 0,
+      "walls_during_effect_3": [
+        [
+          117,
+          "A-back"
+        ],
+        [
+          256,
+          "A-left"
+        ]
+      ]
+    },
+    {
+      "name": "A-joy-center",
+      "effect_2": [
+        {
+          "radius": 0.7,
+          "maxTurn": 0
+        },
+        {
+          "radius": 0.8,
+          "maxTurn": 0
+        },
+        {
+          "radius": 0.9,
+          "maxTurn": 0
+        }
+      ],
+      "effect_3": [
+        {
+          "radius": 0.7,
+          "maxTurn": 2.233,
+          "completed": 107
+        },
+        {
+          "radius": 0.8,
+          "maxTurn": 2.233,
+          "completed": 108
+        },
+        {
+          "radius": 0.9,
+          "maxTurn": 2.188,
+          "completed": 108
+        }
+      ],
+      "effect_3_held_hero_drift_m": 0,
+      "walls_during_effect_3": []
+    },
+    {
+      "name": "B-center",
+      "effect_2": [
+        {
+          "radius": 0.7,
+          "maxTurn": 0.943
+        },
+        {
+          "radius": 0.8,
+          "maxTurn": 0.923
+        },
+        {
+          "radius": 0.9,
+          "maxTurn": 0.899
+        }
+      ],
+      "effect_3": [
+        {
+          "radius": 0.7,
+          "maxTurn": 2.032,
+          "completed": 141
+        },
+        {
+          "radius": 0.8,
+          "maxTurn": 1.971,
+          "completed": 147
+        },
+        {
+          "radius": 0.9,
+          "maxTurn": 1.943,
+          "completed": 151
+        }
+      ],
+      "effect_3_held_hero_drift_m": 0,
+      "walls_during_effect_3": []
+    },
+    {
+      "name": "B-west",
+      "effect_2": [
+        {
+          "radius": 0.7,
+          "maxTurn": 3.486,
+          "completed": 101
+        },
+        {
+          "radius": 0.8,
+          "maxTurn": 3.461,
+          "completed": 101
+        },
+        {
+          "radius": 0.9,
+          "maxTurn": 3.419,
+          "completed": 106
+        }
+      ],
+      "effect_3": [
+        {
+          "radius": 0.7,
+          "maxTurn": 4.175,
+          "completed": 86
+        },
+        {
+          "radius": 0.8,
+          "maxTurn": 4.149,
+          "completed": 87
+        },
+        {
+          "radius": 0.9,
+          "maxTurn": 4.139,
+          "completed": 88
+        }
+      ],
+      "effect_3_held_hero_drift_m": 0,
+      "walls_during_effect_3": [
+        [
+          331,
+          "B-left"
+        ]
+      ]
+    },
+    {
+      "name": "B-east",
+      "effect_2": [
+        {
+          "radius": 0.7,
+          "maxTurn": 1.873,
+          "completed": 101
+        },
+        {
+          "radius": 0.8,
+          "maxTurn": 1.493,
+          "completed": 134
+        },
+        {
+          "radius": 0.9,
+          "maxTurn": 1.493,
+          "completed": 209
+        }
+      ],
+      "effect_3": [
+        {
+          "radius": 0.7,
+          "maxTurn": 2.513,
+          "completed": 101
+        },
+        {
+          "radius": 0.8,
+          "maxTurn": 2.447,
+          "completed": 104
+        },
+        {
+          "radius": 0.9,
+          "maxTurn": 1.991,
+          "completed": 127
+        }
+      ],
+      "effect_3_held_hero_drift_m": 0,
+      "walls_during_effect_3": []
+    },
+    {
+      "name": "B-offset-east",
+      "effect_2": [
+        {
+          "radius": 0.7,
+          "maxTurn": 0.727
+        },
+        {
+          "radius": 0.8,
+          "maxTurn": 0.676
+        },
+        {
+          "radius": 0.9,
+          "maxTurn": 0.612
+        }
+      ],
+      "effect_3": [
+        {
+          "radius": 0.7,
+          "maxTurn": 1.371,
+          "completed": 257
+        },
+        {
+          "radius": 0.8,
+          "maxTurn": 0.747
+        },
+        {
+          "radius": 0.9,
+          "maxTurn": 0.716
+        }
+      ],
+      "effect_3_held_hero_drift_m": 0,
+      "walls_during_effect_3": []
+    },
+    {
+      "name": "B-right-wall",
+      "effect_2": [
+        {
+          "radius": 0.7,
+          "maxTurn": 0.714
+        },
+        {
+          "radius": 0.8,
+          "maxTurn": 0.673
+        },
+        {
+          "radius": 0.9,
+          "maxTurn": 0.624
+        }
+      ],
+      "effect_3": [
+        {
+          "radius": 0.7,
+          "maxTurn": 1.433,
+          "completed": 397
+        },
+        {
+          "radius": 0.8,
+          "maxTurn": 1.425,
+          "completed": 397
+        },
+        {
+          "radius": 0.9,
+          "maxTurn": 1.425,
+          "completed": 397
+        }
+      ],
+      "effect_3_held_hero_drift_m": 0,
+      "walls_during_effect_3": [
+        [
+          91,
+          "B-right"
+        ]
+      ]
+    }
+  ],
+  "b_front": {
+    "identical_events_to_effect_2_source": [
+      "B-center",
+      "B-west",
+      "B-east"
+    ],
+    "packaged_entry": "evidence/effect_3/packaged/inner-wall-entry.json"
+  },
+  "same_input": {
+    "fixed_ticks": 11597,
+    "settlement": {
+      "tick": 11597,
+      "input_sha": "78855be5014de5dc80df004e6b93598cb2296ee2854100fafa49ef954004c5fb",
+      "gameplay_sha": "46e4f1858ff2364712c356d5d11ab96b8d18e849ec389604e1d2bcb1bbb2519a",
+      "walls_broken": 12,
+      "skeletons_defeated": 6,
+      "rescued_at_base": 3,
+      "ball_level": 3,
+      "warehouse_tier": 2,
+      "coins_collected": 36,
+      "coins_spent": 22,
+      "coins_balance": 14,
+      "bricks_ground": 0,
+      "bricks_carried": 0,
+      "bricks_stored": 16,
+      "bricks_pledged": 0,
+      "bricks_spent": 20
+    }
+  },
+  "loopback": {
+    "endpoint": "127.0.0.1:0",
+    "bound": false,
+    "errno": 1,
+    "message": "[Errno 1] Operation not permitted"
+  }
+}
