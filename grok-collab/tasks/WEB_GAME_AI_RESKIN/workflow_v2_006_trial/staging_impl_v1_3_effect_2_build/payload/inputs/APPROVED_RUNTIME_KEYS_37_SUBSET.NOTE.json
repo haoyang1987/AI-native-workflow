@@ -1,0 +1,15 @@
+{
+  "path_in_payload": "inputs/APPROVED_RUNTIME_KEYS_37_SUBSET.json",
+  "independent_file_in_trial_root_inputs": false,
+  "derived_from": "inputs/CONFIG_APPROVED_SNAPSHOT.json",
+  "source_sha256": "90f61c67fe504c87a9a97a12175599a48a90c1f75df4ec43c38de57ec270862e",
+  "dropped_remark_keys": [
+    "limits",
+    "not_runtime_config",
+    "technical_values_to_determine_inside_approved_bounds"
+  ],
+  "canonicalization": "UTF-8 JSON, recursively sorted keys, ensure_ascii=False, separators=(comma,colon), no whitespace",
+  "sha256": "6692bf2eeac58582bce9ae276c38056c47527b664e3a574d97722a8a1259a096",
+  "bytes": 1543,
+  "note": "试跑根目录 inputs/ 没有独立的 37 键子集文件。本文件由已批快照去掉 3 个备注键后按 APPROVED_RUNTIME_KEYS.md 规范化规则现场生成，SHA 与冻结值一致。不是新的授权源，不得改值。"
+}

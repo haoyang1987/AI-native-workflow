@@ -581,3 +581,20 @@ Mac 工作目录：/Users/zhaohaoyang/Documents/Codex/2026-11-25/web_game_ai_res
 
 裁定：锁屏禁的是抢前台和解锁，不是禁后台 CLI。此次只读预检已在锁屏状态下跑通官方 `codex --version`，说明 Mac 后台命令可达。因此换路为：启动当下再看一次公司 PC，若已解锁且可后台启动，仍优先公司 PC，用与 IMPLEMENT_v1_3 hop1 相同的已授权 Windows 启动方式开全新 IMPLEMENT_v1_3_EFFECT_2。若公司 PC 仍锁屏：不要在家里电脑开实现或改沙箱策略；在 Mac 上保持锁屏、不抢前台、不解锁，先用官方 exe（不要用 `~/.local/bin/codex`）做一次最短、非实现的 `codex exec` 探查（新目录，`--ignore-user-config`，`-s workspace-write`，gpt-6.2-sol / effort max / tier default，不带 `windows.sandbox`，不开 priority，不传 danger-full-access / bypass，不改全局 config，不 resume）。若探查命令能实际执行，立刻在 Mac 新工作目录另开全新实现会话 IMPLEMENT_v1_3_EFFECT_2（仍按已冻 v1.3 收口效果，不另写技术说明）；起点仍用上一版 v1.3 工程只读瘦包拷贝，不要把官方 zip 当起点解压，不要用探查目录当工程。完成只认官方 EXIT + runner 校验；若官方 EXIT 仍是沙箱 GPU 问题，不要在沙箱里重试出画，收新包（另记 SHA）后走真实桌面核验（桌面核验仍在 Windows）。若 Mac 探查失败（例如钥匙串/鉴权因锁屏不可用），不要解锁、不要叫醒浩洋、不要改家里电脑沙箱策略、不要开实现，把探查证据交回由 Jarvis 再定。不要自建例程，过程不要发给浩洋。不要 resume `01a223d1` / `01a2249e` 及更早会话。
 
+
+## 2026-11-29 08:40 Asia/Shanghai · IMPLEMENT_v1_3_EFFECT_2 已在 Mac 后台启动，HEADER_OK 已核收
+
+制作线交回：启动当下公司 PC 仍锁屏，改到 Mac；Mac 最短 exec 探查通过后，已另开全新实现会话，HEADER_OK。父端已独立复算哈希并抽查 HEADER / 探查 stdout 原文。这不是能玩，也还没有新包，也还不是可交实拖。过程不发给浩洋。不自建截止例程。
+
+- 启动当下：`COMPANY_PC_STATUS_20261129T081914.json` 1461 字节，SHA256 `2ecbc16d598c7df8bf9228e3ed70c7195a52c2f86ae2d8f621be0feba574c0c3`。08:19:14 Asia/Shanghai 公司 PC 仍有 LogonUI.exe PID 66460（与 08:03 / 08:14 同一 PID）。未覆盖 08:03、08:14 收据。未在公司 PC 开实现。
+- `HOME_PC_STATUS_20261129T081915.json` 994 字节，SHA256 `5b9fc863d6720d350ac9d66b0a2dbeb38fae411bfd296a7a464a184aacfbdf20`。08:19:15 家里电脑无 LogonUI（未锁屏）。本趟未在该机开实现，未改沙箱策略。
+- Mac 探查：`mac_exec_probe/PROBE_RECEIPT.json` 4964 字节，SHA256 `82fb9a2def6e1bea28dfd5fa3de830531c072d0150b4973cf38ab6f205d2ea71`。父端抽查 stdout：会话 `01a224ac-913e-7951-9501-b0e2e0e0e2a3`，08:20:18–08:20:26 Asia/Shanghai 实际执行 `/bin/zsh -c 'echo probe'`，status=completed，exit_code=0，输出 `probe`。官方 exe（SHA `e1c3d034…`，`codex-cli 0.171.0-alpha.13.2`），未用 `~/.local/bin/codex`，未带 `windows.sandbox`，未抢前台、未解锁。该探查会话未拿去开实现。
+- HEADER（父端亲看原文）：会话 `01a224bc-c8ad-7000-8dbf-78571eb83b57`，`new_session_not_resume=true`，未 resume `01a223d1` / `01a2249e` / `01a224ac` 及更早名单。HEADER_OK 2026-11-29 08:38:04 Asia/Shanghai；截止 10:08:04 Asia/Shanghai。工作目录 `/Users/zhaohaoyang/Documents/Codex/2026-11-29/006_workflow_v2_impl_v1_3_effect_2`。model=gpt-6.2-sol，reasoning_effort=max，service_tier=default（rollout 亦 default），priority_open=false，sandbox.type=workspace-write（非 read-only），ignore_user_config=true，windows_sandbox_passed=false。runner PID 77528，codex PID 77531。官方 exe 同上。盒上 `HEADER_IMPLEMENT_v1_3_EFFECT_2.json` 4799 字节，SHA256 `58f562b3b6492c1d3e51859168c4f16083c36b7cec2f98eb52b963ab9ff94b57`。
+- LAUNCH SHA256 `2a97fcf1cde766673d57f96da0056d531c66fef1eaccee24270976793d373771`；DISPATCH SHA256 `0151b5ac9d3e479a2cf115fe5a091222571fce40bdac333677a1d65d55273bd5`。
+- 盒上新 BRIEF `BRIEF_IMPLEMENT_v1_3_EFFECT_2.md` 18080 字节，SHA256 `84b8c96af2544f414e0d8375e664b3b4abdbde73015a8f339ca8075ed8a17448`。盒上原件无具体截止时刻 10:08:04（截止行只追加到工作目录副本）。旧 BRIEF `850ef7d1…` 未改。
+- 起点瘦包父端现场重算：盒上 `staging_impl_v1_3_effect_build/006_impl_v1_3_effect_src_slim_20261129.zip` 28758179 字节，SHA256 `5a0aff2786b17317b149758c5a5bc616b42a60f8ffdfccf35b6606fd3a506aed`，与 `SOURCE_COPY_RECEIPT.json`（1312 字节，SHA256 `ff96d2f3bfa60a1ed0e52be251ee48a49b1d7ac2e4c6327b906b093abb8c3a57`）一致。未把官方 zip 当起点解压。
+- 新锁 `RUNNING_IMPLEMENT_v1_3_EFFECT_2.lock` state=running，1552 字节，SHA256 `82d53e881724b9c3360d1664ea0c29ddaca667b76ef1c78aedc23c97c8227258`（与 header_ok_snapshot 相同）。
+- 旧原件未改：官方 zip 两份仍为 `fedc7782c29faa52b5eed3823512ed44db76b4b3f921edba09ada7399e4b1712`；旧 EXIT `dc70186b…`；旧锁 `32255cf2…`；`.home_live` `db6acbcb…`。
+
+裁定：HEADER_OK 已核收。制作线继续在 Mac 后台等官方 EXIT；官方 EXIT 一写出就把 EXIT 与证据收回盒上交 Jarvis。不要 resume，不要默改 CONFIG，不要在沙箱里重试出画，不要自建例程，过程不要发给浩洋。完成只认官方 EXIT + runner 校验。若官方 EXIT 仍是沙箱 GPU 问题，收新包（另记 SHA）后走 Windows 真实桌面核验。
+
