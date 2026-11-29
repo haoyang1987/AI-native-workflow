@@ -659,3 +659,15 @@ HEADER_OK 截止为 10:08:04 Asia/Shanghai，现已过点。已请制作线立�
 
 裁定：此包不能交浩洋，不先改启动器，不在同一 `de60ea68…` zip 上再做第 11 轮手拖指望第 1 点自己好。不 resume `01a224bc` 及更早会话，不默改 CONFIG。第 1 点是浩洋原话「转圈时身体不动只有铁链在甩」对应的效果目标，不是不影响效果的细节，须另开全新实现会话 `IMPLEMENT_v1_3_EFFECT_3`。范围只收口第 1 点：人带着链转完整链弧、身体跟着转；内院绕圈不得把人挤到左侧长凳、链贴身；进房后只见部分弧也不算过。第 2、3、4 点已成立，不得回退。必须改门才能保住砸墙则停住交 Jarvis，不得默改已批双门。不另写技术说明，不改冻结文档字节。起点用 EFFECT_2 工程只读瘦包拷贝，不用官方 zip 当起点。档位 6.2 sol max / default，不开 priority。机位改到 Mac（公司 PC 正在跑 007 SEAM_R1，不要抢；家里电脑只做日后真实桌面手拖，不再用同一套 flags 开 Codex 实现）。官方启动方式与 EFFECT_2 相同。完成只认官方 EXIT + runner 校验；若仍是沙箱出画问题，收新包后走真实桌面核验，不要在沙箱重试出画。不自建例程，过程不发给浩洋。
 
+## 2026-11-29 12:35 Asia/Shanghai · IMPLEMENT_v1_3_EFFECT_3 已在 Mac 后台启动，HEADER_OK 已核收
+
+制作线交回：全新会话已在 Mac 启动并实核通过，HEADER_OK；runner / Codex 仍在跑。父端已独立复算盒上收据哈希，并抽查 HEADER / LAUNCH / DISPATCH / 锁原文。这不是能玩，也还没有新包，也还不是可交实拖。此包与 r10 包都不发给浩洋。过程不发给浩洋。不自建截止例程（沿用 EFFECT_2 HEADER_OK 先例，避免对浩洋弹出确认卡）。等官方 EXIT + runner 校验后一次交回再核。
+
+- 会话 `01a22590-c1e7-7881-ac9d-6f3f2a06a391`，`new_session_not_resume=true`，未 resume `01a224bc` 及更早名单。HEADER_OK 2026-11-29 12:29:37 Asia/Shanghai；截止 13:59:37 Asia/Shanghai。工作目录 `/Users/zhaohaoyang/Documents/Codex/2026-11-29/006_workflow_v2_impl_v1_3_effect_3`。机位仅 Mac `1c4e281f-300d-4b31-ae1e-6f044a08cd59` / `zhaohaoyang`。未占用公司 PC 上的 007 SEAM_R1，未在家里电脑开实现。
+- 实核：model=`gpt-6.2-sol`，effort=`max`，tier=`default`，priority_open=`false`，sandbox.type=`workspace-write`；官方 exe（ChatGPT.app，`codex-cli 0.171.0-alpha.13.2`）；`--ignore-user-config`；LAUNCH 命令未见 `windows.sandbox` / `--resume` / `danger-full-access` / `bypass` / priority / `~/.local/bin/codex`。runner PID 13488，Codex PID 13490。
+- 盒上收据（父端复算）：HEADER 4843 字节，SHA256 `ab138d13b5cb1418a9fbfbe76fdaabc11f6b72ba80670cd63855bbdecf57b63e`；LAUNCH 3180，`41c6b08b81e561b2d4da421a9b1e262454591fefc4817b4dc737e222e4a68787`；DISPATCH 4236，`27ff52cb3ebaf5b926dadd78dad4c727a2f7d640d4cebf4d662fa48a8f16762e`；新锁 `RUNNING_IMPLEMENT_v1_3_EFFECT_3.lock` 1674，`0f086947dd5aa7de76b0af3648f97a9f4eafa507daebe5029168a53f97f09a8a`（与 header_ok 快照一致）。
+- 盒上 BRIEF 原件 `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/BRIEF_IMPLEMENT_v1_3_EFFECT_3.md` 仍为 16047 字节，SHA256 `bc0fbe6df1beb012a0125eb2363c8c41078dd0b156fb914bbb44690eceb1fb78`，未被追加。工作目录 BRIEF 仅在 HEADER_OK 后追加截止行（收据记 post SHA `01f9343c…` / 16131），盒上原件未改。
+- 起点收据：EFFECT_2 工程只读瘦拷 `f91fae080228a94ec436b96b5fe3dd7fe1d1e40fd0c0ac7eaf83c48b7af68c8c`，47466272 字节，1623 项（Mac 侧 SOURCE_COPY_RECEIPT，父端未在盒上复算该 zip 本体）。未用官方 zip `de60ea68…` 或旧瘦包 `5a0aff…` 作起点。
+- 保护项父端复算未改写：官方包 `de60ea68c820eba1404a0dad21148c20979ac4838a5e70259f85f277d1a6cc7f` 6338062；旧包 `fedc7782…` 6338422；EXIT `533e2441…` 5476；`.mac_exit` `7e79c012…` 5910；r9 STATUS `c5235c6e…` 7867；r10 STATUS `aebbc964…` 7735；08:38 STATUS `4e11c779…` 433。007 盒锁仍为 `a06b10018c106688fb34d7088fa5e5d6375cd2995c0a08234c277a1985d28b33` 3663。
+
+裁定：HEADER_OK 成立。制作线保持跑完 hop1；不要 resume、不要开 hop2、不要自建例程、不要发给浩洋、不要默改 CONFIG、不要先改启动器。官方 EXIT 写出并经 runner 校验后一次交 Jarvis 核收。

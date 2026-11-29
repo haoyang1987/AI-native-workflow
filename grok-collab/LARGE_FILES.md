@@ -3,7 +3,7 @@
 > 由 `/workspace/tasks/_sync_github.sh` 自动生成。规则：只收文本（md/json/txt/html/py/js/csv 等）；单个文件超过 1MB、或图片/视频/二进制，一律不进仓库，只在此登记。原文件留在 Grok box 上。
 > 任务卡里引用的 `/workspace/playable`、`/workspace/k2`、`/workspace/neo` 等路径下的文件也都不在本仓库，引用原样保留。
 
-共 38469 个。
+共 38475 个。
 
 | box 路径 | 大小（字节） | sha256 前 12 位 | 原因 |
 |---|---|---|---|
@@ -37950,6 +37950,10 @@
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_2/runner/codex_implement_v1_3_effect_2.out.jsonl` | 782,228 | `02759c14b12f` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_2/runner/codex_implement_v1_3_effect_2.pid` | 5 | `b8672926ab23` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_2/runner/runner_implement_v1_3_effect_2.log` | 303 | `fce03dad9c71` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/BRIEF_IMPLEMENT_v1_3_EFFECT_3.md.pre_deadline_backup` | 16,047 | `bc0fbe6df1be` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/RUNNING_IMPLEMENT_v1_3_EFFECT_3.lock` | 1,674 | `0f086947dd5a` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/RUNNING_IMPLEMENT_v1_3_EFFECT_3.lock.header_ok_snapshot` | 1,674 | `0f086947dd5a` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/header_ok_receipts.tar` | 112,640 | `18e5dfe8fa27` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/packages/006_v1.2_playable.zip` | 1,286,019 | `c538492f862a` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/packages/006_v1.2_playable_adclaw.html` | 1,495,436 | `026c0b942a45` | 超过 1MB |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/packages/006_v1.3_playable.zip` | 6,338,422 | `fedc7782c29f` | 图片/视频/二进制或非白名单类型 |
@@ -38070,6 +38074,8 @@
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_2_build/payload_parts/006_workflow_v2_impl_v1_3_effect_2_payload.zip.part02` | 8,388,608 | `a914868fd6a2` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_2_build/payload_parts/006_workflow_v2_impl_v1_3_effect_2_payload.zip.part03` | 8,388,608 | `0d5f1d4a9f0e` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_2_build/payload_parts/006_workflow_v2_impl_v1_3_effect_2_payload.zip.part04` | 7,614,950 | `73b3caef5dd9` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_3_build/effect_3_overlays.zip` | 5,125,092 | `d15915e2f3a1` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_3_build/effect_3_overlays_with_patched_runner.zip` | 5,125,092 | `d15915e2f3a1` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/006_impl_v1_3_effect_src_slim_20261129.zip` | 28,758,179 | `5a0aff2786b1` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/006_workflow_v2_impl_v1_3_effect_payload.zip` | 52,334,768 | `35f586a3b1de` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/staging_impl_v1_3_effect_build/payload/BRIEF_IMPLEMENT_v1_3_EFFECT.md.pre_deadline_backup` | 16,256 | `850ef7d1fe9d` | 图片/视频/二进制或非白名单类型 |
