@@ -1,0 +1,36 @@
+﻿【K2_007A01 SEAM_R1 · hop=1 新会话】本会话只做 BRIEF_SEAM_R1 范围内的接缝修复，止于官方 STITCH EXIT + 灰模 G5。不要读 TASK.md 或任何旧会话历史。不要 sleep/wait/轮询进程。不要 --resume。不要给浩洋发消息、不要发布、不要上色、不要调用 Seedance。
+
+只读：W\BRIEF.md（与 BRIEF_SEAM_R1.md 同字节）、W\_rules\AGENTS.md 第 6 节、W\_rules\K2.md、W\_rules\skills\codex-dispatch.md 与 blender-greybox-delivery.md、W\INPUT_LOCKS_SEAM_R1.json。开工先全量重核输入锁 SHA，不符则 ASK 停。
+
+工作目录 W = C:\Users\Administrator\k2_replica\K2_007A01_seam_r1
+工作副本（已由派活岗只读复制到位，先核再改）= W\work\K2_007A01_seam_r1.blend
+起点源（只读，禁止回写）= C:\Users\Administrator\k2_replica\K2_007A01_rerender_rg6\work\K2_007A01_rerender_rg6.blend
+起点 SHA256（源与工作副本都必须仍是）= 604f8211f606f8e18186d7c94e66f8eee4e672e288e15c4e6c91aaf3e987ea43
+
+禁止 resume 的会话：01a220d7-8c28-7160-b917-4939d3ee58ae、01a21faa-8829-74a3-882a-73268b8c21d4、01a21e20-c5bf-7972-a599-7a834fc17977、01a2087e-b17d-7d23-bc62-2fdadae911e8 及更早会话；也不要 resume 本轮后台探查会话 01a2255e-93b2-77f3-b4e0-71dc168bf903。本会话必须是全新会话。
+
+【范围，不得改口】
+- 只改 S07：全片第 781–960 帧（RG6 0.000s–6.000s，180 帧）。后半开头迁就已冻前半。
+- S08–S10（RG6 t≥6.000s，565 帧）从已锁 RG6 成片流拷，不得重渲、不得改运动或布局。
+- 切点以 6.000s / 帧表为准，不要用 BRIEF_RG6 叙述里的 6.5s。
+- 接缝第一帧（全片 26.000s / 第 781 帧）：两侧武器门仍在、尸潮距离与前半结尾同档（较远）、不得突然冒出前半结尾没有的 Boss 腿。
+- 6.000s 必须接到已锁 RG6 同一刻的 S08 开头，不能再造一道新跳。若 6.000s 不够自然过渡，ASK 停，不得自行延长到 S08。
+- 已通过的 RG6 观感不得改坏：活体不过主角线；前排受击消灭、后排持续前压，整群倒退基本没有；S07 0.0s–2.6s 两翼向路中收口仍要保持。
+- 不改时长 / 帧数 / fps / 分辨率，不改已冻机位与 lens 锁值。
+- 穿插=0 优先。若对齐前半与保持 RG6 围攻/不过线冲突，ASK 停，附前后值与理由。
+
+【冻结，禁止改写】
+- 0–26s 源片（盒上原件与 W\raw\K2_007A01_full_0-26.mp4）SHA 2a1c82f0b319922c5ab62d8c0ac9abb04fae84901a1ab2cfb5561d486d05c169
+- 已锁 RG6 成片（盒上原件与 W\raw\K2_007A01_v0_rg6_S07-S10.mp4）SHA e514d241d51f56fcd4bc4c39512dc9fce7470fb4fd4d6b25b8beede0cb05a7f9
+- 全片预览原件（只读对照；W 副本为 W\raw\K2_007A01_v0_full_preview_rg6.mp4）SHA 32ebe4614b250e0a014d326dc662d5b159a9d153dec7062d495d93ea5538907e。禁止覆盖 /workspace/tasks/K2_007A01/greybox_full_stitch_rg6/
+- 不回写 RG5 / RG6 工作副本与成片目录，尤其不要写回 K2_007A01_rerender_rg6 与 rg5 树。
+- assembled SHA 9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297、modules SHA 17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399：只读。
+- 不要动 /workspace/tasks/K2_006A01/ 与 Mac 上 006 实现目录。不要删任何文件或目录。
+
+【做法与交付】
+- Blender 必须官方便携 5.2.4：C:\Users\Administrator\blender\blender-5.2.4-windows-x64\blender.exe，且 --background --factory-startup，留日志。禁止改用或覆盖已装 5.2.1，禁止换版。同机不要并行第二份 Blender。9876 若被无关 owner 占用则 ASK 停，不杀共享端口或他任务进程。
+- 先出新 S07（180 帧 / 6.000s / 30fps / 720×900 / H.264 / 无音轨）并过门；接缝段未过门禁止拼全片。
+- 过门后再官方拼接全片：已冻 0–26s（780 帧）+ 新 S07（180 帧）+ 已锁 RG6 尾段从 6.000s 起（565 帧）。成片名 out\K2_007A01_v0_full_seam_r1.mp4（1525 帧 / 50.833333s / 30fps / 720×900 / H.264 / 无音轨）。
+- 走官方 STITCH EXIT + blender-greybox-delivery 步骤 1–8 / G5。穿插 hits=0（至少覆盖新 S07）；S07 俯视动线图；接缝两侧（约 25.8s–26.2s）与 6.000s 切点的并排对照图；G5 三项过。
+- 盒上交付目录由收口拷到 /workspace/tasks/K2_007A01/greybox_seam_r1/（及其 out/、qa/）。本会话在 W 内写齐 STATUS.md、EXIT_SEAM_R1.json（result/session/stage=SEAM_R1 与 evidence 路径+全长 SHA）。需要浩洋或 Jarvis 决策时写 ASK 块，不要自己放门。
+- FAIL/ASK 不要自行再开一轮。中文 STATUS 用 UTF-8，写完回读确认没有变成问号。长活交给 runner/后台 Blender 一次跑完，不要在会话里轮询等待。

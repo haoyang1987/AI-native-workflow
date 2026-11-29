@@ -3,7 +3,7 @@
 > 由 `/workspace/tasks/_sync_github.sh` 自动生成。规则：只收文本（md/json/txt/html/py/js/csv 等）；单个文件超过 1MB、或图片/视频/二进制，一律不进仓库，只在此登记。原文件留在 Grok box 上。
 > 任务卡里引用的 `/workspace/playable`、`/workspace/k2`、`/workspace/neo` 等路径下的文件也都不在本仓库，引用原样保留。
 
-共 37309 个。
+共 37310 个。
 
 | box 路径 | 大小（字节） | sha256 前 12 位 | 原因 |
 |---|---|---|---|
@@ -7223,6 +7223,7 @@
 | `/workspace/tasks/K2_007A01/_pc_stage_rg5/RG5_dispatch.zip` | 309,101 | `1a5f7a45a942` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_007A01/_pc_stage_rg5/_mcp/mcp_blender.cmd` | 384 | `1905940cfc84` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_007A01/_pc_stage_rg6/_mcp/mcp_blender.cmd` | 384 | `1905940cfc84` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/K2_007A01/_pc_stage_seam_r1/_mcp/mcp_blender.cmd` | 384 | `1905940cfc84` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_007A01/gemini_review_rg5_20261127/screenshot_composer_attachments.png` | 138,070 | `67160013baf3` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_007A01/gemini_review_rg5_20261127/screenshot_mode_picker_Neon_high.png` | 40,639 | `ec5663091961` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/K2_007A01/gemini_review_rg5_20261127/screenshot_mode_picker_Neon_high_after_reply.png` | 42,428 | `02b26b781644` | 图片/视频/二进制或非白名单类型 |
