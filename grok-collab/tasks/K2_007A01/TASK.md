@@ -378,3 +378,18 @@
 2. 若公司 PC 后台 Codex 起不来，再在 Mac 把官方 Blender 5.2.4 LTS 解到隔离目录（不得写入或覆盖 `/Applications/Blender.app`），用新工作目录 `/Users/zhaohaoyang/Documents/Codex/2026-11-29/K2_007A01_seam_r1` 再预检开制。官方 Codex 仍用 ChatGPT.app 内 exe，不用 `~/.local/bin/codex`。
 3. 两条都失败则停住交回，不要改用 5.3.0，不要改到家里电脑。
 
+
+
+## 2026-11-29 12:00 Asia/Shanghai · SEAM_R1 HEADER_OK 已核收；已建一次性截止例程
+
+制作线交回：公司 PC 后台探查通过后已开制，HEADER_OK 2026-11-29 11:55:38 Asia/Shanghai。未解锁、未抢前台、未走 Mac、未发浩洋。父端已独立复算并核收：
+
+- 报告 `/workspace/tasks/K2_007A01/reroute_seam_r1_20261129/HEADER_OK_SEAM_R1.md` SHA256 `0add21cdc655d8e8cf1ae5c97b086cc242b9a4ce15c42dc058d520edd7f380fe`（5581 字节）
+- 盒锁 `/workspace/tasks/K2_007A01/RUNNING.lock` state=running，SHA256 `a06b10018c106688fb34d7088fa5e5d6375cd2995c0a08234c277a1985d28b33`（3663 字节）；会话 `01a22570-c9e8-7b61-b4ff-96a72da44129`（新会话，无 `--resume`；探查会话 `01a2255e-93b2-77f3-b4e0-71dc168bf903` 未续）
+- 旧锁 rename-only 归档 `RUNNING.lock.bak_20261129_rg6_hop2_exited_pass`，SHA256 仍为 `97ddb048da879f300a9c8e6004a2d27f5fa23a2d08eccbd0116f3ed4103b5cf9`
+- 盒上 PC 锁 HEADER_OK 快照 `reroute_seam_r1_20261129/RUNNING.lock.header_ok.json` SHA256 `c0e30b2081a4e912cdf5161997a5dd9d3986f779e3affeb4ab9cf17793d95926`（与报告所列 PC 锁快照一致）
+- BRIEF / 锁字节未改，仍为 `18ef0717…` / `046d541d…`；全片预览对照仍为 `32ebe461…`；AGENTS `e3f6632d…`、K2 `6e0eb753…` 未改写
+- 档位 gpt-6.2-astra / ultra / default（HEADER 无 service_tier 行，default 由启动参数确认）；sandbox 沿用该机已跑通的 danger-full-access；priority 未开
+- W=`C:\Users\Administrator\k2_replica\K2_007A01_seam_r1`；官方 5.2.4 LTS，`--background --factory-startup`；9876 owner=63020；PID runner 63108 / wrapper 54380 / codex 65592 / Blender 63020
+
+已建一次性截止核收例程「007 SEAM_R1 截止核收」（id `007-seam-r1`），2026-11-29 13:25 Asia/Shanghai 准时跑一次，结果只回 Jarvis，到点后删除、不续期。制作线出官方 EXIT 后一次交回；父端抽查通过后再把全片交浩洋。不改 0–26s，不开上色，不抢 006，不用家里电脑，不叫醒浩洋。过程不发给浩洋。
