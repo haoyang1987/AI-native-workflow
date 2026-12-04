@@ -19,7 +19,7 @@
 |---|---|---|---|---|
 | **Jarvis** | AGENTS 全文 + 项目规则 + TASK 全文 → 写 BRIEF | BRIEF + TASK 末节 + 新原话 | 岗位报告/STATUS 关键项抽查（SHA、抽帧、对照参考，§6.1 第 6 条）→ 改 TASK、修 BRIEF（skill `task-card-sync`） | §2.1 + §5.2 + TASK「验收口径」（skill `haoyang-decision-card`） |
 | **各 Grok 岗位** | AGENTS §0–§5（派 Codex 时加 §6）+ 项目规则 + 本任务 BRIEF；以 BRIEF/TASK「当前版本 + SHA + CONFIG」为基线，对不上先报 Jarvis | BRIEF；需要时按 BRIEF 第 8 节查 TASK 指定节 | 收 Codex 结果，一次报 Jarvis（§6.1 第 5 条），不在 Grok 上逐个核文件 | §2.1：看完整片 / 整局实拖并写看过范围 + BRIEF「硬门与验收」 |
-| **Codex 新会话** | **只读** AGENTS §6 + 项目规则 + BRIEF + 所用流程 skill；下一项新任务再读 `TRIAL_20261118.md` 相关节 | 同左；靠 BRIEF「当前一步/下一步/软注」接 | 写 STATUS（中文 UTF-8）+ 只更新 BRIEF 三栏 + 删 `RUNNING.lock` | 只做 BRIEF 写明的自检/视觉判断门；不做定稿评审 |
+| **Codex 新会话** | **只读** AGENTS §6 + 项目规则 + BRIEF + 所用流程 skill；下一项新任务再读 `TRIAL_20261118.md` 相关节 | 同左；靠 BRIEF「当前一步/下一步/软注」接 | 写 STATUS（中文 UTF-8）+ 重要变化沿途更新 BRIEF 相关栏目、会话结束收口「当前一步/下一步/软注」+ 删 `RUNNING.lock` | 只做 BRIEF 写明的自检/视觉判断门；不做定稿评审 |
 | **Codex 子代理** | （Jarvis 10-30 定）只读父会话交下的那一步说明 + BRIEF「冻结与禁改」「硬门与验收」两节 | 不接续，由父会话收口 | 结果交回父会话，不写 BRIEF、不写 TASK | 不做评审 |
 - **Codex 硬规定**：不读 TASK.md 历史，除非 BRIEF 指到具体某一节（AGENTS §6.1「分层规则文件」）。大文件只读需要的部分。
 - 2026-11-18 起，下一项新任务再读 `TRIAL_20261118.md` 里和自己有关的节。不读全库历史，不读 runner / `inputs/` 里的规则快照。
@@ -36,7 +36,7 @@
 |---|---|---|
 | AGENTS.md、项目规则、archive、CHANGELOG、skills | 只有 Jarvis（AI 应用专家每周去重、出建议） | AGENTS §0 |
 | TASK.md | Jarvis 维护 | AGENTS §6.1「TASK.md … 由 Jarvis 维护」 |
-| BRIEF.md | Jarvis 从 TASK 提炼；每次会话结束只更新「当前一步/下一步/软注」三栏 | AGENTS §6.1 |
+| BRIEF.md | Jarvis 从 TASK 提炼；重要变化沿途更新相关栏目，会话结束收口「当前一步/下一步/软注」 | AGENTS §6.1 |
 | STATUS_*.md、产物 | Codex / 执行岗位 | — |
 - （Jarvis 10-30 定）TASK.md 按 §6.1 由 Jarvis 维护；旧 `/workspace/tasks/README.md`（10-20）已改为指向本文件。
 

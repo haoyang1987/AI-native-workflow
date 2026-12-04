@@ -60,7 +60,7 @@ metadata:
 
 ### 5. 等待（不轮询）
 - 动作：Codex 不在会话里 wait/sleep；Grok 岗位不反复追问进度（§6.1 第 1、5 条）。**禁止**为查 EXIT、ASK 或进度而建周期性例程（例如每 15/20 分钟一次）；已有的立即暂停或删除。等待只靠 runner 通知，或派活时建的**一个**截止一次性例程（时刻=BRIEF 截止时间，未写则自 HEADER_OK 起约 1.5 小时）。到点后不续期、不改成轮询，例程自删。
-- 通知通道（过渡，§6.1 第 5 条）：Jarvis webhook 尚未验通前，主路径（写完即叫醒）暂缓，实际收口靠截止兜底（任务提前完成会等到截止才被收口）。webhook 修通验收后再接主路径。
+- 通知通道（2026-12-03 已验通，§6.1 第 5 条）：主路径是 runner 写出并校验完 EXIT 或 ASK 后，立刻调用本机 `~/.config/codex-dispatch/notify_exit.py`（Windows 为 `%USERPROFILE%\.config\codex-dispatch\notify_exit.py`）POST 一次，叫醒 Jarvis 收口。载荷只含任务编号、EXIT 或 ASK 路径、结果、派活岗位名，不附正文、不含凭据。密钥和 webhook URL 只放在执行机本地配置目录，不写入仓库、规则层、任务卡或聊天。通知失败时在 STATUS 记「通知失败、改走截止兜底」，不把通知失败当成产物失败，也不重试成轮询。
 - 失败：到点仍无 EXIT → 一对一报 Jarvis「超时未见 EXIT」；不偷偷重启、不把兜底改成轮询。`RUNNING.lock` 90 分钟无心跳仍是接管规则，不是让岗位轮询心跳。
 
 ### 6. 会话分段
@@ -68,7 +68,7 @@ metadata:
 - 通过：新会话只靠 BRIEF 能接上。
 
 ### 7. 收结果、解锁、报一次（EXIT 机器门）
-- 动作：Codex 收尾时在 `<EXIT文件>` 写 `result`（PASS | FAIL）、`session`（`<会话id>`）、`stage`（`<阶段>`），以及 `evidence` 列表，每项 `{"check":"检查名","path":"证据文件路径","sha256":"全长"}`；本阶段每个 PASS 都要有一项（C9）。runner 校验完 EXIT（或写出 ASK）后必须通知派活岗位一次（§6.1 第 5 条）；过渡期 webhook 未验通则本步先记「待通知」，实际叫醒靠截止兜底例程，验通后改为 POST 一次（载荷只含任务编号、EXIT 或 ASK 路径、结果、派活岗位名，不附正文、不含凭据）。runner 超时或退出前必须先写 EXIT，不得只杀进程不留旗。
+- 动作：Codex 收尾时在 `<EXIT文件>` 写 `result`（PASS | FAIL）、`session`（`<会话id>`）、`stage`（`<阶段>`），以及 `evidence` 列表，每项 `{"check":"检查名","path":"证据文件路径","sha256":"全长"}`；本阶段每个 PASS 都要有一项（C9）。runner 校验完 EXIT（或写出 ASK）后必须立刻调用本机 `notify_exit.py` 通知一次（§6.1 第 5 条）；载荷只含任务编号、EXIT 或 ASK 路径、结果、派活岗位名，不附正文、不含凭据。通知失败则在 STATUS 记一笔并改走截止兜底，不阻塞已写出的 EXIT，不轮询重试。runner 超时或退出前必须先写 EXIT，不得只杀进程不留旗。
 - runner 退出前校验 `evidence`：文件都在、SHA256 重算一致、修改时间晚于本会话开始（旧 `prev_` 不算）、产物路径/SHA 与 STATUS 所列一致；本轮有未结 ASK 时不得写 PASS。任一不符 → runner 把 EXIT 改写为 FAIL，写明哪一项没过。
 - 父端只抽查：读 EXIT 结果，任抽 1 项证据核路径与 SHA，回读 STATUS 中文 UTF-8（C19）；不做规格/质量两轮审查，不逐条勾选；删 `RUNNING.lock`；Grok 岗位一次报 Jarvis（§6.1 第 5 条），报文挂 `<EXIT文件>` 路径。（2026-11-04 23:19｜浩洋批门禁精简②）
 - 通过：runner 校验后 EXIT = PASS 且抽查无误 → 进对应流程下一步（出包 / 灰模交付等）。
