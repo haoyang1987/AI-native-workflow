@@ -1,0 +1,63 @@
+{
+  "task": "K2_007A01_COLOR_R1",
+  "state": "running",
+  "round": "color_r1",
+  "phase": "seg01_regen_4x5_queued",
+  "machine": "HaoyangMacBook Pro",
+  "machineId": "1c4e281f-300d-4b31-ae1e-6f044a08cd59",
+  "started_at_asia_shanghai": "2026-11-30 11:19:21",
+  "header_ok_at_asia_shanghai": "2026-11-30 11:19:21",
+  "header_ok_at_utc": "2026-11-30T03:19:21.155229Z",
+  "retry_header_at_asia_shanghai": "2026-12-01 14:56:11",
+  "retry_header_at_utc": "2026-12-01T06:56:11.953159Z",
+  "tool": "ignis CLI 0.12.3",
+  "skill": "omni-video-swap",
+  "account": "haoyang.zhao@funplus.com",
+  "session_id": "session_31fc26f2-a277-4461-8c81-5862b093cc52",
+  "canvas_id": "ff14c6be-00f0-45af-8e67-c078a59e7d49",
+  "prev_turn_id": "turn_de53ac12-7410-4a32-8935-882d18dad539",
+  "prev_turn_status": "completed",
+  "prev_turn_completed_at_asia_shanghai": "2026-11-30 11:32:32",
+  "prev_seg01_rejected": true,
+  "prev_seg01_reject_reason": "5fFDjX.mp4 is 834x1112 3:4 @24fps 12.000s 288 frames; plate is 720x900 4:5 @30fps; do not use as last_frame, do not stitch, do not crop to 4:5",
+  "quota_fail_turn_id": "turn_149e2c07-d47b-40f5-9426-c49f9874e3e2",
+  "quota_fail_at_asia_shanghai": "2026-11-30 13:06:39",
+  "quota_fail_reason": "unified-utils twice: Account quota/balance issue detected; not a 4:5 rejection",
+  "turn_id": "turn_3c5f6d66-7955-4adb-bdc1-aa2b6d5c4aaf",
+  "ask_status": "queued",
+  "regen_submitted_at_asia_shanghai": "2026-12-01 14:56:11",
+  "regen_submitted_at_utc": "2026-12-01T06:56:11.953159Z",
+  "local_cli": "exited_after_async_submit",
+  "request": {
+    "type": "any2video",
+    "models": [
+      "ultra-seedance-2-omni"
+    ],
+    "aspect_ratio": "4:5",
+    "width": 720,
+    "height": 900,
+    "duration": 15,
+    "return_last_frame": true
+  },
+  "plate_sha256": "f9ceeb5f178069db3f1ceb0b4179d81d746b4b89ccc885c354e34cd5d1e8070a",
+  "plate_bytes": 32423725,
+  "plate_untouched": true,
+  "brief_sha256": "17248ac6c27d308e82dced3aaca81f05de81a580e1b76cab7c53118f84d37d32",
+  "prompt_seg01_regen_4x5_sha256": "7cdcd53aaf8dff63c3423a601282a78b246e083b032b0fa02373aae36ce5cbfe",
+  "ask_json": "logs/ignis_ask_seg01_regen_4x5_20261201.json",
+  "ask_json_sha256": "fcc632cdfce6f5e4af4b8c48b1e4e511813e154c8a28604b51772df56558de5a",
+  "seg01_source_sha256": "3d4f06ba0f95fbb9bba35a2e1c4f2be75bd7177c4261cdd2d356051735be5d42",
+  "file_ids": [
+    "tQBD6Q.mp4",
+    "8RKBLo.png",
+    "GKOIy2.png",
+    "tAPVHj.png"
+  ],
+  "delivery_gate": "720x900 4:5 or same-ratio higher res, prefer 30fps; do not crop 3:4/9:16",
+  "limits_after_submit": {
+    "turn_in_flight": 1,
+    "turn_available": 99,
+    "daily_limited": false
+  },
+  "note": "Same-round COLOR_R1 seg01 4:5 resubmit after 11-30 quota FAIL/ASK. Not COLOR_R2. Do not resume 007 greybox sessions. Do not use office PC or home PC. No self-built deadline routine. Do not send process to Haoyang. Do not use rejected 3:4 clips as last_frame or crop to 4:5."
+}

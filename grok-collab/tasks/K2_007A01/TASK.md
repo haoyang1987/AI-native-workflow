@@ -10,6 +10,7 @@
 - 执行：公司 PC BJQJPC-0853 Codex（Blender MCP 只在此机跑通），所有 Blender 交 Codex
 
 ## 浩洋原话
+- 2026-11-30 10:35 Asia/Shanghai（本私聊回答选择卡 t1599s7391「修好的 007 全片看完后，下一步怎么做？」）：「可以开上色」。授权按 SEAM_R1 现版全片开 Seedance 上色/换正式资产，不改已通过的灰模运动与布局；不要在 Blender 里换正式皮。
 - 2026-11-28 17:40 Asia/Shanghai（本私聊 t1552u，台前打开 RG6 成片 K2_007A01_v0_rg6_S07-S10.mp4）：「效果好很多了，继续吧」。后半段（S07–S10 / 26s 至片尾）灰模观感通过。Jarvis 按同一规格将已通过的 0–26s 全片与 RG6 拼成全片交其实拖；不改已通过的 0–26s 与 RG6 源片，不开 Seedance/上色/发布。
 - 2026-11-28 01:29 Asia/Shanghai（本私聊选择卡 t1539s7156「要不要按这份评审开 RG6？」）：「按这份评审开 RG6」。授权按 2026-11-27 网页 Gemini 对 RG5 成片的正式观感评审改写 BRIEF 后再派制作；不得直接使用 11-24 旧 BRIEF_RG6 / INPUT_LOCKS_RG6 作为开制依据。2026-11-28 01:36 父端已核稿并派素材制作开工。
 - 2026-11-23 13:47 Asia/Shanghai（浩洋看 RG4 成片后，t1248u）：「007的怪不要超过主角，还是要让怪有围攻主角的效果」。范围：26s 后尸潮不得越过仍在场主角，并保持围攻可读效果；同时保留 11-19 13:45 的前排受击消失、后排仍前压，不得整群倒退。不改已通过的 0–26s 与母版。本轮仅授权准备下一修改 BRIEF，不正式启动；须待 006 r14 于 15:09 唯一核收确认释放后由父端再启动。
@@ -27,7 +28,7 @@
 
 ## 负责人 / 下一步
 - 创意策划：拆解已交；素材制作：0–26s 全片已核收；L4 r1/r2 官方 FAIL 记录保留；L4 r3、RG3 与 RG4 官方技术门 PASS 证据已拷回，均未获视觉定稿
-- 下一步：2026-11-28 17:40 Asia/Shanghai 浩洋已过 RG6 后半段观感。盒上已将 0–26s 全片与 RG6 按 stream copy 拼成全片交其实拖（`/workspace/tasks/K2_007A01/greybox_full_stitch_rg6/out/K2_007A01_v0_full.mp4`，50.833s / 1525 帧 / 30fps / 720×900，SHA `32ebe4614b250e0a014d326dc662d5b159a9d153dec7062d495d93ea5538907e`）。26s 接缝有可见跳跃（前半保留 11-13 武器门与较远尸潮，后半为 RG6 布局）。未改源片，未开 Seedance。等他看完整条后的结论；FAIL/ASK 不自动重开。本卡不派 006。
+- 下一步：2026-11-30 14:35 Asia/Shanghai COLOR_R1 第 1 段 4:5 重抽截止核收为 FAIL/ASK（Ignis/Seedance 账户额度或余额），不是仍在排队，也不是接口拒绝 4:5。盒上与 Mac 均无合格 4:5 第 1 段或全片。额度恢复经浩洋确认后，再叫醒素材制作用同一份 4:5 请求重发；不新开 COLOR_R2，不把已否决 3:4 片当 last_frame 或裁成 4:5，不 resume 灰模会话。过程不发给浩洋。
 
 ## 进度
 - 2026-11-11 16:18 创意定编号，Jarvis 建卡
@@ -427,3 +428,67 @@
 - 报告 `/workspace/tasks/K2_007A01/hop2_seam_r1_20261129/HEADER_OK_SEAM_R1_HOP2.md` SHA256 `98c58659531dde7b3050bd4109e5f75d56dfe800c2ce1f00314899308f7d08f6`（5205 字节）。HEADER 原文与 runner 核验文件哈希与报告所列一致。
 
 已建一次性截止核收例程「007 SEAM_R1 hop2 截止核收」（id `007-seam-r1-hop2`），2026-11-29 17:24 Asia/Shanghai 准时跑一次，timing=exact，deliverTo=[]，结果只回 Jarvis。跑完后删除，不续期、不改成周期性看守。官方 EXIT + G5 一次交回后父端抽查再把全片交浩洋。FAIL/ASK 不自动重开。制作线不自建例程、不轮询。
+
+## 2026-11-29 19:37 Asia/Shanghai · SEAM_R1 hop=2 全片已抽查并交浩洋
+
+截止核收例程「007 SEAM_R1 hop2 截止核收」（id `007-seam-r1-hop2`）已跑完删除。父端已独立复算全片与证据哈希，并目视对照 26 秒、32 秒接缝与旧全片。裁定：runner_gate 的 FAIL 是认路/工作目录问题，不是成片缺失；官方 STITCH=PASS、G5=PASS，38 项证据哈希全部相符。已把正式全片作为附件发给浩洋。过程细节与 runner 认路失败不发给他。制作线不要再发同一份附件。不开上色。
+
+- 全片 `/workspace/tasks/K2_007A01/greybox_seam_r1/out/K2_007A01_v0_full_seam_r1.mp4` SHA256 `f9ceeb5f178069db3f1ceb0b4179d81d746b4b89ccc885c354e34cd5d1e8070a`（32423725 字节；1525 帧 / 50.833333 秒 / 30 fps / 720×900 / H.264 / 无音轨）。新 S07 SHA256 `45915ec71b3c0eeb3de58282cc3e0cef46de44848496e1c0d5d06ede11b06709`（10975555 字节；180 帧 / 6.000 秒）。
+- 与已交他看过的旧全片（SHA `32ebe4614b250e0a014d326dc662d5b159a9d153dec7062d495d93ea5538907e`）逐帧对照：0–779 帧（已通过的 0–26s）原始像素完全相同；960 帧起（已锁 RG6 自 6.000s / S08 起）完全相同。只改了 780–959 帧（新 S07）。32 秒交接点 959/960/961 帧与旧全片相同，接上已通过的后半段。
+- 26 秒接缝：新片第 779→780 帧（冻结末帧到新 S07 首帧）画面连续，两侧「武器」门仍在，与旧片在此处门消失、远景构图跳变不同。邻帧差异不大于片内正常运动。BRIEF / INPUT_LOCKS 字节未改，仍为 `18ef0717…` / `046d541d…`。0–26s 源与 RG6 成片 SHA 未变（`2a1c82f0…` / `e514d241…`）。
+- 官方 EXIT 16:19:17 预改写件 result=PASS（SHA `8b1cc422a351888f5cb4d5d5435d604b111c1df99d20eb3dbcf88f5064af40ef`，9414 字节）；16:19:37 被 runner 改写为 result=FAIL（SHA `9e9b93d6864476928f24a140cbbab113b492b17019552d8902c8c6c192d8e0b2`，14091 字节），仍保留 official_stitch_exit=PASS、g5=PASS、failures=0。runner_gate SHA `9885b9f22a129ba8d8f0f9abb66bd82ae808ec8a65baa7039c31b65f3fa92463`。会话 `01a2264b` 已结束；盒锁 running/hop=2 快照已 rename-only 归档为 `RUNNING.lock.bak_20261129_seam_r1_hop2_header_ok_running`，SHA 仍 `bd1f812bf7fe4d468352ebb72ce9dcbbb2c317ee2a7d68892e04bf41d90aad79`（3906），未改写字节。
+- 收据：`/workspace/tasks/K2_007A01/hop2_seam_r1_20261129/deadline_audit_1728/DEADLINE_AUDIT.md` SHA `ded29aa837109c4650fe155ce0303c7c10e433bea1e2e68fea0dede9d02bc445`。
+
+## 2026-11-30 10:35 Asia/Shanghai · 浩洋批准开上色，已派 COLOR_R1
+
+选择卡 t1599s7391 结算：原话「可以开上色」。灰模全片以 SEAM_R1 为准（SHA `f9ceeb5f…`），不再等看片。已写 `/workspace/tasks/K2_007A01/BRIEF_COLOR_R1.md`（SHA `17248ac6c27d308e82dced3aaca81f05de81a580e1b76cab7c53118f84d37d32`），只读底片副本在 `/workspace/tasks/K2_007A01/color_r1/plate/`（SHA 与原件一致）。已派素材制作在 Mac 用 Ignis/Seedance 做正式资产替换；不抢公司 PC，不 resume `01a2264b` 等灰模会话，不在 Blender 换皮。HEADER_OK 后再建唯一 90 分钟截止一次性例程。过程不发给浩洋。成片交回 Jarvis 抽查后再发给他。
+
+## 2026-11-30 10:56 Asia/Shanghai · 浩洋授权 Mac Ignis 跑 COLOR_R1，已叫开工
+
+选择卡结算：原话「授权，开始做」。授权素材制作在 Mac 上用已登录的 Ignis CLI（omni-video-swap / Seedance）跑 COLOR_R1。已立刻派预检（先核 Mac 底片同一 SHA `f9ceeb5f…`）并开工。HEADER_OK 交回后由 Jarvis 建唯一 90 分钟截止一次性例程。已提醒浩洋点机器批准卡。过程不发给他。
+
+## 2026-11-30 11:19 Asia/Shanghai COLOR_R1 HEADER_OK（素材制作交回，待成片）
+
+素材制作称已在 Mac（HaoyangMacBook Pro）用已登录 Ignis CLI 0.12.3 / omni-video-swap 提交第 1 段，status=queued。声称底片现场复核与冻结值同一 SHA `f9ceeb5f178069db3f1ceb0b4179d81d746b4b89ccc885c354e34cd5d1e8070a`，BRIEF SHA `17248ac6c27d308e82dced3aaca81f05de81a580e1b76cab7c53118f84d37d32`，底片只读未改写。
+
+分段（制作线称工具仅支持 5/10/15 秒，无法按 26s 一次两段跑完）：0.000–12.000（已提交）、12.000–26.000、26.000–38.000、38.000–50.833。26s 为段界；32s 留在第 3 段内部。后三段尚未提交。这些提交细节以制作线交回为准，父端未在 Ignis 控制台独立复核。
+
+Jarvis 已建唯一 90 分钟截止一次性例程，目标约 12:49 Asia/Shanghai，不对浩洋播报过程。制作线不自建例程、不发给浩洋，FAIL/ASK 不自行再开下一轮。
+
+## 2026-11-30 约 12:54 Asia/Shanghai COLOR_R1 90 分钟截止核收
+
+截止例程已按一次性删除。父端核盒上：仍无 `K2_007A01_v0_color_r1.mp4`，底片与 BRIEF SHA 未变。例程报告第 1 段约 11:32 完成，后三段从未提交，声称 Ignis 输出 `5fFDjX.mp4` 为 834×1112（3:4），文件尚未回到 Mac `out/` 或盒上，故画幅数字以下载后 ffprobe 为准。
+
+裁定：交付须与底片一致，720×900（4:5）或同比例更高清晰度；若确是 3:4，同一轮重抽第 1 段，不裁、不问浩洋、不新开 COLOR_R2。已叫醒素材制作续跑。新的截止例程等他们提交下一段后再建。过程不发给浩洋。
+
+## 2026-11-30 13:01 Asia/Shanghai COLOR_R1 第 1 段按 4:5 重抽已提交
+
+父端已核盒上否决片与底片 SHA，规格与制作线交回一致：
+- `out/5fFDjX.mp4` SHA `17b0a09f3a188b2f33337d6efbc897f5cf90c95faae6638fa217c1de7b7b5287`，834×1112，12.000s，24fps，288 帧，已否决
+- `out/D0mTyD.mp4` SHA `5db63da348166d1fac3b591d0790fee072456492d101c817dea501a3bdfecd97`，834×1112，3.000s，24fps
+- `out/XR6C3v.mp4` SHA `a0831f1536c9bf475be5b7698edc0ba24d0978343516bdc8512b17f2f902e265`，834×1112，15.104s，24fps，未裁 15s 原片，不裁成 4:5
+- 底片 SHA 仍为 `f9ceeb5f178069db3f1ceb0b4179d81d746b4b89ccc885c354e34cd5d1e8070a`
+- 重抽提示 SHA `7cdcd53aaf8dff63c3423a601282a78b246e083b032b0fa02373aae36ce5cbfe`
+
+制作线称 13:01:36 已提交同一轮重抽（turn `turn_149e2c07-d47b-40f5-9426-c49f9874e3e2`），status=queued，指定 720×900 / 4:5。Jarvis 将建唯一 90 分钟截止一次性例程，约 14:31 Asia/Shanghai，不对浩洋播报过程。这三份 3:4 片不得当 last_frame、不得拼全片。
+## 2026-11-30 14:35 Asia/Shanghai COLOR_R1 4:5 重抽截止核收 FAIL/ASK（额度）
+
+一次性例程 `k2-007a01-color-r1` 已按说明删除。结论：FAIL/ASK（Ignis/Seedance 账户额度或余额），不是仍在排队生成，也不是接口拒绝 4:5。未新开 COLOR_R2，未 resume 灰模会话，未在 Blender 换皮，过程未发给浩洋。
+
+现场：
+- 盒上与 Mac `out/` 均无 `K2_007A01_v0_color_r1.mp4`，也无合格 4:5 第 1 段。
+- 仍只有已否决 3:4 片（SHA 与 13:01 一致，不得当 last_frame、不得拼全片、不裁成 4:5）：`5fFDjX.mp4` SHA `17b0a09f…` 834×1112 12.000s 24fps 288帧；`D0mTyD.mp4` SHA `5db63da3…` 3.000s；`XR6C3v.mp4` SHA `a0831f15…` 15.104s。
+- 底片 SHA 仍为 `f9ceeb5f178069db3f1ceb0b4179d81d746b4b89ccc885c354e34cd5d1e8070a`。
+- 重抽提示 SHA 仍为 `7cdcd53aaf8dff63c3423a601282a78b246e083b032b0fa02373aae36ce5cbfe`。
+
+Mac 实况（HaoyangMacBook Pro 只读，工作目录 `/Users/zhaohaoyang/Documents/Codex/2026-11-30/K2_007A01_color_r1/`）：
+- turn `turn_149e2c07-d47b-40f5-9426-c49f9874e3e2` / session `session_31fc26f2-a277-4461-8c81-5862b093cc52` / canvas `ff14c6be-00f0-45af-8e67-c078a59e7d49` status=completed。
+- `ignis wait` 于 13:06:39 CST exit 0；14:35 无 ignis 进程。artifacts 为空。
+- unified-utils 连续两次（13:01:43 与 13:04:05 发起，13:04:00 / 13:06:33 返回）同一原文：`task_failed — Account quota/balance issue detected. RETRY_STRATEGY: Retry the same generation request immediately without any changes - this is likely a temporary quota restoration issue.`
+- 两次请求均为 type=any2video、models=[ultra-seedance-2-omni]、aspect_ratio=4:5、width=720、height=900、duration=15、return_last_frame=true。不是拒 4:5。未改 3:4/9:16，未开第 2 段，未碰已否决三片。账号 `haoyang.zhao@funplus.com`，Ignis 0.12.3。
+
+证据已拷回盒上：
+- `/workspace/tasks/K2_007A01/color_r1/logs/ignis_wait_seg01_regen_4x5.json` SHA `7a713179de3c9b3ece05a04517af6a8eb5957457c40e6d2e526788b65531b14e`（13850 字节）
+- 同目录 `ignis_wait_seg01_regen_4x5.exit`、`DEADLINE_AUDIT_20261130_1435.md` SHA `75092786b00f8d809975a95953fa8a623877113493c5df370124a057e4b2c363`
+
+盒锁已改记为 FAIL/ASK（额度），不再写成 queued。额度恢复经浩洋确认后，再叫醒素材制作用同一份 4:5 请求重发。

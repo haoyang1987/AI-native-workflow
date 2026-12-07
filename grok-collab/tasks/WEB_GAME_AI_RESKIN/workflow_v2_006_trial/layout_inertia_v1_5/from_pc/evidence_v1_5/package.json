@@ -1,0 +1,274 @@
+{
+  "archive": "006_v1.5_layout_inertia_playable.zip",
+  "bytes": 11175941,
+  "sha256": "b27a7b4243f5e1763b730db9cff3349502e5dc761324931a3213373db859678e",
+  "crc": "PASS",
+  "entries": 35,
+  "archiveRoot": "006_v1.5_layout_inertia_playable",
+  "launchers": {
+    "start.cmd": {
+      "unixMode": "0o100777",
+      "sha256": "585d7f06c8e41280cee1d386362c2f4d400bcd84c12c5a9f6d9379605323837f"
+    },
+    "start.command": {
+      "unixMode": "0o100755",
+      "sha256": "6b2f9cff549c4451c1147bce7daf8498c03fd480c1ae2e71502e054cc58429e2"
+    }
+  },
+  "changedFromBase": [
+    {
+      "path": "README.txt",
+      "sha256": "3531ce4398fc448072d13d690423b4a0918b84703bcd5b5799ae8bfac92d9f4b"
+    },
+    {
+      "path": "game/characters.mjs",
+      "sha256": "21a5d4ec6be0365418db336ddb144ec7aecf69d82b976886d9a721197243982f"
+    },
+    {
+      "path": "game/editor.mjs",
+      "sha256": "17d140207002d0afff0787ff0db8a311ec7c1b7d4cfc3392dc8d1d860e1e67b1"
+    },
+    {
+      "path": "game/geometry.mjs",
+      "sha256": "639fd4dacde076a3756775a114741cfb31b20f3e972be5d2861453a49f9c2d1c"
+    },
+    {
+      "path": "game/host.mjs",
+      "sha256": "a5e4042d43bbf403645281912fb6b703d77269597e0e2ac9cae525ac02f081a2"
+    },
+    {
+      "path": "game/play.css",
+      "sha256": "9264fbdbebd8d4ba70c1fae2b23961c4a039fdd6421e7212181bbcf5836eb37a"
+    },
+    {
+      "path": "game/sim.mjs",
+      "sha256": "38d0e91f0cd9f52f283312d3c6e6bd89da25f0cc076c361602927b8a069c1fe7"
+    },
+    {
+      "path": "game/view.mjs",
+      "sha256": "02a969c2f13f3672cc20b9f166ee1aa786893b4a6df692596a683a04901752c4"
+    },
+    {
+      "path": "index.html",
+      "sha256": "d069e4d8f0a0d52d369dfc480c73cde20384940f1e8df6fbc478addb6dc496e9"
+    },
+    {
+      "path": "inputs/CONFIG_V1_5_ADDENDUM.json",
+      "sha256": "ece794e6efa2d9dd16f1d7de1c4243c65a9d549eb49a1c3b42f74a4ff670080a"
+    },
+    {
+      "path": "levels/006.json",
+      "sha256": "dbf7e5689550f91775d80516c6fa1e877166769f97ee86b1a722a02afccab6fc"
+    }
+  ],
+  "byteIdenticalToBase": [
+    {
+      "path": "assets/k2/hero.glb",
+      "sha256": "997a6027266ba1fc5ec71d61007cc9e08473a3a4535d264e8fded1927561472f"
+    },
+    {
+      "path": "assets/k2/survivor.glb",
+      "sha256": "99d852d24a8520440306b5563520cf43a55f7067d7d26548ee0a460a3d6a09f6"
+    },
+    {
+      "path": "assets/surfaces/ball-0.png",
+      "sha256": "dc54525c0b5efaebc9f6edc1c1ac8079dd986d1878ccde43ffe0463b3d000034"
+    },
+    {
+      "path": "assets/surfaces/ball-1.png",
+      "sha256": "4ba659e49f2772a88c8e7585c73f1a086e55446529ba5228f187e1ce556931cb"
+    },
+    {
+      "path": "assets/surfaces/ball-2.png",
+      "sha256": "a71bfe45bf2fa8fb354fee98bfe4f19e7301de5c2f938443df2b5e604898adf3"
+    },
+    {
+      "path": "assets/surfaces/gate.png",
+      "sha256": "a008860d83ed3c7b8dacdcc7a05fa3ac0377863ad05e03a6921dc1a9b4630f83"
+    },
+    {
+      "path": "assets/surfaces/paving.jpg",
+      "sha256": "f561846d8ff3cc612ad5b716368d5f1484e731eb446dd65d15eea28a54883ec6"
+    },
+    {
+      "path": "assets/surfaces/shed-0.png",
+      "sha256": "25a3f593387902cf086206ad65cf39cd61d42215056cf13bde0491d5b28610fd"
+    },
+    {
+      "path": "assets/surfaces/shed-1.png",
+      "sha256": "e99de29b0daffedb55a75a8181aa2e85ee0d7ae1443a5f38372262d23568b854"
+    },
+    {
+      "path": "assets/surfaces/shed-2.png",
+      "sha256": "8e838c272a601965dd8c3186b7a4f9b6307ad2ed6ac429c813b479015a72dc41"
+    },
+    {
+      "path": "assets/surfaces/stone.jpg",
+      "sha256": "7bb7042bd19b58581d72505ebb4ce9641bd8dda2d43c897387b2fb65d9002bed"
+    },
+    {
+      "path": "assets/surfaces/timber.jpg",
+      "sha256": "9fc5a9edeb632534c522a36d40ebb3c1fb9c8b50c05a9f207ebf9dfbc7e0e2d4"
+    },
+    {
+      "path": "inputs/CONFIG_APPROVED_SNAPSHOT.json",
+      "sha256": "90f61c67fe504c87a9a97a12175599a48a90c1f75df4ec43c38de57ec270862e"
+    },
+    {
+      "path": "inputs/CONFIG_V1_4_ADDENDUM.json",
+      "sha256": "2bbcbb0228fe169ea2101705b1431ed5828916d9a430deffa72e889c12d6aab5"
+    },
+    {
+      "path": "serve.py",
+      "sha256": "d1c284441fa677ce5fbbe96d4a705e393e8805d8a19b739e033e3cd532064592"
+    },
+    {
+      "path": "start.cmd",
+      "sha256": "585d7f06c8e41280cee1d386362c2f4d400bcd84c12c5a9f6d9379605323837f"
+    },
+    {
+      "path": "start.command",
+      "sha256": "6b2f9cff549c4451c1147bce7daf8498c03fd480c1ae2e71502e054cc58429e2"
+    },
+    {
+      "path": "vendor/rapier/package.json",
+      "sha256": "0e0b00bc0e8d0dd7afed4da18831a5bc416fce03637c64b48329898dfd9e3320"
+    },
+    {
+      "path": "vendor/rapier/rapier.mjs",
+      "sha256": "bce2c762b440101ebf8cbff038a71fe1884488becd0a53b9a7c0a7e3daf13a2b"
+    },
+    {
+      "path": "vendor/three/LICENSE",
+      "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601"
+    },
+    {
+      "path": "vendor/three/build/three.core.js",
+      "sha256": "3cd45beb4da9ce682bb7f5894dafd8a146379aa4b6b5aa3acd9ef5d47fdaaf92"
+    },
+    {
+      "path": "vendor/three/build/three.webgpu.js",
+      "sha256": "f73f371fec18d1dd9b5fc56ecbb30147abf2ad46974b179f044daf877a5e8f7b"
+    },
+    {
+      "path": "vendor/three/examples/jsm/loaders/GLTFLoader.js",
+      "sha256": "caba6c51cfd8c7d5313bd7705a54b76bc0a7199d9822ecc497c5311eaffe8e5e"
+    },
+    {
+      "path": "vendor/three/examples/jsm/utils/BufferGeometryUtils.js",
+      "sha256": "cbcfe1864abedcc0122cb893373918fe14469491717a34ca6efcc38551805765"
+    }
+  ],
+  "original": "official/006_v1.4_expand_combat_playable.zip",
+  "originalSha256": "ae67c3ac354a4bfab2addd6ac59a5ef0cbf9f6852886e6572d3c6a0bac5b305f",
+  "verifiedInputs": [
+    {
+      "path": "materials/BRIEF_IMPLEMENT_v1_5.md",
+      "sha256": "3b05e6901e2c2d2b68ea0f8936e877d09d495cad1ee6eee0dae4e4787a49b494"
+    },
+    {
+      "path": "materials/TECH_PLAN_v1_5.md",
+      "sha256": "c5dbcff4fae1b74fcfa508f553e7e2d6adff3c08f5bb31b0f6b71476840b4f51"
+    },
+    {
+      "path": "materials/CONFIG_V1_5_ADDENDUM.json",
+      "sha256": "ece794e6efa2d9dd16f1d7de1c4243c65a9d549eb49a1c3b42f74a4ff670080a"
+    },
+    {
+      "path": "materials/LEVEL_PLAN_v1_5.md",
+      "sha256": "325e23329ea0bd7e75216a98cce176b5a637a514e5b021b6718a0c1274b5e38f"
+    },
+    {
+      "path": "materials/DECISIONS_v1_5.md",
+      "sha256": "4630e12e26109a96eb236144f378f3d18d8e31eaa71a9fbbd54381c4a279b96e"
+    },
+    {
+      "path": "materials/WORDING.md",
+      "sha256": "6738499bc619e3f2147094da0c6c6a5abcdd12265bc78944c10e37aeb1f3f8b8"
+    },
+    {
+      "path": "materials/FREEZE_TECH_PLAN.md",
+      "sha256": "573f620538c3f3c2e7a5eebd3c30de3f6f74cf5f63fbe45fb86c389838f7125a"
+    },
+    {
+      "path": "materials/FREEZE_TECH_PLAN.md.bak_v1.4",
+      "sha256": "0a6ecf11347b47f58814760e21db9888ebfe5c2bba123f4380a094c7e1d5ff40"
+    },
+    {
+      "path": "materials/TECH_PLAN_v1_4.md",
+      "sha256": "3181138b0826c65d7285e591491f32584b971b95636d7e067e6b36f5f9d3f555"
+    },
+    {
+      "path": "materials/CONFIG_V1_4_ADDENDUM.json",
+      "sha256": "2bbcbb0228fe169ea2101705b1431ed5828916d9a430deffa72e889c12d6aab5"
+    },
+    {
+      "path": "materials/LEVEL_PLAN_v1_4.md",
+      "sha256": "fc92ae043801fedf319ff4a99bec68e2d6deae3e1ac476195a49b151c477f11e"
+    },
+    {
+      "path": "materials/DECISIONS_v1_4.md",
+      "sha256": "daf889e5ab228bb7846c6bfc336f86f139ec0d49ddab9fb143c0ed25fa31355d"
+    },
+    {
+      "path": "materials/TECH_PLAN.md",
+      "sha256": "c4b227eefd02d6edbedea0f1ce759f104f90d4aa326e464c39e06d1ac8e0cb49"
+    },
+    {
+      "path": "materials/TECH_PLAN_v1_3.md",
+      "sha256": "4743f1c87c51a93178c316c3ce5b1e979da99671e8bdd01fc72b5952a342d4fa"
+    },
+    {
+      "path": "materials/CONFIG_APPROVED_SNAPSHOT.json",
+      "sha256": "90f61c67fe504c87a9a97a12175599a48a90c1f75df4ec43c38de57ec270862e"
+    },
+    {
+      "path": "official/006_v1.4_expand_combat_playable.zip",
+      "sha256": "ae67c3ac354a4bfab2addd6ac59a5ef0cbf9f6852886e6572d3c6a0bac5b305f"
+    },
+    {
+      "path": "frames/orig/orig_t00p00_open.png",
+      "sha256": "a579b8b3d7fd0738c0eeb2c3ebe1b64d030bbde9fc77e806b4fffdf7498b1446"
+    },
+    {
+      "path": "frames/orig/orig_t01p00_swing_trail_body.png",
+      "sha256": "f362ac8953e704d7cb221874801ce08e43186f96afe19c8aa4e43f263c522413"
+    },
+    {
+      "path": "frames/orig/orig_t02p00_first_break.png",
+      "sha256": "d4cff3fb047356c2e8122e8c5f018fe5d35aaf79d03ac5b451080b0c36765c48"
+    },
+    {
+      "path": "frames/orig/orig_t03p00_body_aligned_swing.png",
+      "sha256": "2e7375f88e6669bebcc31d89f8be1a5210b0802f636ff8920ad618532713db3f"
+    },
+    {
+      "path": "frames/orig/orig_t04p00_debris_burst.png",
+      "sha256": "f9d3a601cdca3f3353fc1579ce195f24b41f2ea0525e15eb5faa418232210b31"
+    },
+    {
+      "path": "frames/orig/orig_t05p00_rubble_followthrough.png",
+      "sha256": "e256edbff580740f0f5a45f2c90cd8b69426b97a66f9f32578dffeba193c8e37"
+    },
+    {
+      "path": "frames/orig/orig_t07p00_inside_breached_room.png",
+      "sha256": "55a8cab5dac79fcfafecb0cc8eb010b397763e29ce8cbd97722eb3a3ed35561b"
+    },
+    {
+      "path": "frames/orig/orig_t11p00_long_shaft_body_spin.png",
+      "sha256": "b5d35963341452afd2176aef47ef31eee4f1c7c5986ebc6ff42f0ea4e6c12f7b"
+    },
+    {
+      "path": "frames/orig/orig_t17p00_spin_pose_sampled.png",
+      "sha256": "c9915aeb97da99cb8d034b466dda23e0206be0c2bd3a380a74469563532b6265"
+    },
+    {
+      "path": "frames/orig/orig_t27p00_row_smash.png",
+      "sha256": "f3631366563db4580d65a7678e5cc98ebe6c7601bb6507c35e57bc6c312d37cc"
+    },
+    {
+      "path": "frames/orig/orig_t35p00_later_art_layout.png",
+      "sha256": "cebc8e4592bce21816733b092a5dc3674d095b30a36f194c5a52604d744c2cfe"
+    }
+  ]
+}

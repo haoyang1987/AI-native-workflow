@@ -698,3 +698,92 @@ HEADER_OK 截止为 10:08:04 Asia/Shanghai，现已过点。已请制作线立�
 - 保护项未改写：r10 STATUS `aebbc9642804ea97e9340a5f312fb240464d053cd8e36a53a042bd72ca741b14`（7735）；BRIEF 原件 `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/BRIEF_IMPLEMENT_v1_3_EFFECT_3.md` 与 `implement_v1_3_effect_3/BRIEF_IMPLEMENT_v1_3_EFFECT_3.md.pre_deadline_backup` 均为 `bc0fbe6df1beb012a0125eb2363c8c41078dd0b156fb914bbb44690eceb1fb78`（16047）；EFFECT_3 官方 EXIT `6bd81173dce395238dff0a6251077545d6b30615c45d65c4975c695842009eb7`（5235）。
 
 裁定：停手正确。11:44 授权仍可用于家里这台做后续手拖（含 EFFECT_3 r11），但不是可以在他正在用的主屏上硬抢。本次因此停住，不再就「现在方不方便用家里这台」重问同一张卡。不自建例程、不轮询。主屏不再被他的窗口占用时，由 Jarvis 再派新一轮：对新包 SHA `08b70208…`，新工作目录，先拍双屏预检，不覆盖本轮 r11 预检。未过四点不交包，不先改启动器，不 resume，不在家里电脑开 Codex 实现，不抢公司 PC 上的 007。
+
+
+## 2026-11-30 10:22 Asia/Shanghai · EFFECT_3 四点手拖改到公司 PC；主屏被对话窗占用，预检后停手
+
+浩洋 10:18 在 AI 应用专家私聊原话：「为什么要在我家里的电脑拖。」「放公司PC上做啊」。这是他本人要求改机，不是授权失效。Jarvis 裁定：EFFECT_3 四点手拖改到公司 PC BJQJPC-0853（machineId `d812de87-cbd5-4df2-999c-d02ba6616ca1`），不再等家里电脑主屏空出，也不再用家里这台做这次核验。包仍是 `006_v1.3_effect_3_playable.zip` SHA256 `08b70208d289247554ce55e853dffff2a9a376c4b0db187bffea5f8f806760f9`。未过四点不交包，不先改启动器，不 resume，不在公司 PC 开 Codex 实现，不重开 GPU 排查，不自建例程，不轮询。家里 r11 / 08:19 预检原件不覆盖。
+
+父端独立核验：10:21:51 LogonUI 已不在（10:20 所见 PID 66460 已退出）。10:22:54 只读预检（新工作目录，未取前台、未发键、未开 Chrome、未出手拖）：
+
+- 未锁屏。无 Wow 游戏进程。idle 约 68.8 秒，不能当作可取前台的许可。
+- 只有一块主屏 2560×1440。前台是 Grok Bot pid 20436，rect=1273,0,2567,1399，primary_overlap_frac=0.4884；画面右侧一半是他与 AI 应用专家的这次对话。战网/飞书等为最小化。
+- PLAY_RESULT=NOT_RUN。按既有裁定停住：主屏被他自己的窗口占用，不硬抢。主屏空出后再由 Jarvis 派新一轮手拖（新工作目录，先只读预检）。
+- 盒上证据：`/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_3_effect_3/desktop_precheck_company_20261130_1022/`。主屏截图 SHA256 `8c424722d81cd3894f832e279982bd244e9b66c59a9ec9b92e225c32f0a00ddf`（650563 字节）。公司电脑目录：`C:\Users\Administrator\Documents\Codex\2026-11-30\006_effect3_company_precheck_1022\`。
+
+
+## 2026-11-30 规则去重：t1529u 试跑范围保留在本卡，已从规则层降回
+
+周一规则去重已把 AGENTS.md §2.3 与 `_rules/PLAYABLE_DEMO_WORKFLOW.md` 中 006 本轮试跑的授权范围、v0.5 冻结尺寸与当时「不出包」限制降回本卡（原已记在 2026-11-27 t1529u 各节）。规则层不再重复这些任务级条目。后来 t1562u「直接给我看正式包」仍覆盖先前「不出包」，本卡后续交包门不变。
+
+## 2026-11-30 约 10:28 Asia/Shanghai 公司 PC 四点手拖已派（不覆盖 10:22 预检原件）
+
+- 已核浩洋在 AI 应用专家私聊 10:21 原话「再试试」，以及 10:18「放公司PC上做啊」。机台仍是公司 PC BJQJPC-0853，不再用家里电脑做这次核验。
+- 官方包已从 Mac `/Users/zhaohaoyang/Documents/Codex/2026-11-29/006_workflow_v2_impl_v1_3_effect_3/006_v1.3_effect_3_playable.zip` 拷到盒上与公司 PC 工作目录 `official\`，三端 SHA 均为 `08b70208d289247554ce55e853dffff2a9a376c4b0db187bffea5f8f806760f9`（6339129 字节）。官方原件不改写。
+- 已派可玩素材：新工作目录 `C:\Users\Administrator\Documents\Codex\2026-11-30\006_v1.3_effect_3_desktop_verify_company_r1\`；先只读预检前台，再四点手拖。他已要求用这台，主屏若仍是这次对话窗，允许把核验窗铺上主屏。若又锁屏或全屏游戏则停。
+- 未过四点不交包、不先改启动器。不要 resume、不要开 hop2 实现、不要重开 GPU 排查。
+
+## 2026-11-30 约 11:02 Asia/Shanghai 公司 PC 桌面手拖 company r1 已核收停手（未覆盖 10:22 / r11 / 08:19）
+
+已独立复核可玩素材交回：STATUS SHA `587a4a17e7c0bcc93e17eb4635548484b6526d337814dec126b72d773dddcf64`，EVIDENCE SHA `881a96f39e436da4adcb6d49abd60049d6185aa8173c89ff01c160f07bb139b0`，10:40:09 PrintWindow 合成主屏图 SHA `d683f246fbec7b64129abc371bf5253860f0b70bc107592699ac490a28106b29`，官方 zip 仍为 `08b70208d289247554ce55e853dffff2a9a376c4b0db187bffea5f8f806760f9`。10:22 预检 STATUS / 主屏图哈希未变。`PLAY_RESULT=NOT_RUN`。四点无法判断（未向画面派发手拖），不是把 r10 已成立的第 2/3/4 点改写成失败；本包仍须实拖四点后才能交。锁屏后的工作副本回环与 CDP 静帧不得当四点证据。
+
+停手依据：10:40:11 工作站锁定（Security 4800），此后无 4801。父端 11:02 只读复查 LogonUI 仍为 pid 60248，无 python 回环。未解锁。未交包，未改启动器。不自行重开、不轮询、不自建例程。解锁后若还要在这台做，由 Jarvis 再派新一轮（先只读预检）。
+
+## 2026-11-30 17:17 Asia/Shanghai · 浩洋已批 v1.4 拓展战斗解冻并开工
+
+浩洋确认对照版物理和操作更好、上一版美术稍好，并定下一版按研发 skill 开发结构继续走，把升级破墙、高级砖、伤害数字和 Boss 一起做。17:17 选择「按这个方案解冻并开工」。
+
+已落笔增补（不改写旧冻结正文字节），目录：`/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/expand_combat_v1_4/`。冻结登记已更新为 v1.2 + v1.3 + v1.4，上一版登记备份为 `FREEZE_TECH_PLAN.md.bak_v1.3`。已交可玩素材在公司 PC 另开新会话，以对照包为底座改包；正式包出来后立刻交浩洋。不 resume 禁名单，不覆盖对照包原件和 EFFECT_3 官方包。
+
+
+## 2026-11-30 18:14 Asia/Shanghai · 浩洋已定原片布局与单摇杆惯性甩球
+
+浩洋原话：场景要靠近视频的布局，不是上一版的；操作只需要单摇杆移动，不需要单独操作铁球，铁球靠移动的物理惯性甩起来。
+
+已落笔 v1.5 增补（不改写旧冻结正文字节），目录：`/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/layout_inertia_v1_5/`。冻结登记已更新为 v1.2 + v1.3 + v1.4 + v1.5，上一版登记备份为 `FREEZE_TECH_PLAN.md.bak_v1.4`。改写起点仍是 v1.4 正式包 `ae67c3ac…`，不覆盖该原件、对照包和 EFFECT_3。已交可玩素材在公司 PC 另开新会话改包；正式包出来后立刻交浩洋。半径、质量、链长、双门和 v1.4 战斗数值不改。不 resume 禁名单（含 `01a22bd1`）。
+
+
+## 2026-11-30 19:05 Asia/Shanghai · v1.5 正式包已核收并只发浩洋一次；新坐标表已冻结
+
+父端已复算：官方 EXIT=PASS 于 18:58:33 写出（早于 20:00:08 截止），会话 `01a22c01-2ce0-7f13-b685-c75064b0cd1e`，未重启、未另开第二份。EXIT SHA256 `ea07a03c8ef4266ce980d630aa871e1d1cefb035af6c7b2ad332c577521a7450`（1335，UTF-8 无 BOM），evidence 6 项均为对象且路径存在、SHA 复算一致，无 prev_。正式包 `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/layout_inertia_v1_5/official/006_v1.5_layout_inertia_playable.zip`，11,175,941 字节，SHA256 `b27a7b4243f5e1763b730db9cff3349502e5dc761324931a3213373db859678e`。STATUS SHA256 `3010ba3bbbde25aaf05b9a7b606576af57c85b0c502369b68d5b5e918992aefe`（3438）。用词：正文「左侧长凳」3 次，原话「身体跟着动，不能只有铁链在甩」1 次；「长决」「甥」「长击」「完整链弧」「绕身一周才算过」均为 0。
+
+只读原件未改写：v1.4 `ae67c3ac354a4bfab2addd6ac59a5ef0cbf9f6852886e6572d3c6a0bac5b305f`（11,163,607）；对照包 `69445d927e77422a953f22bfe9d1b857c194ed20c4d1bbd17cff723ad51b6ea5`（11,160,974）；EFFECT_3 `08b70208d289247554ce55e853dffff2a9a376c4b0db187bffea5f8f806760f9`（6,339,129）。已把本包只发浩洋一次，未再发旧包。
+
+新坐标表 `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/layout_inertia_v1_5/COORDINATES_IMPLEMENT_v1_5.md` SHA256 `5eb316bdb6bfaed503e6563bb5723fc1828538c0b9ac189186b52538158cc56b`（4658）已收入冻结登记。C-boss 新脚点 `(1.40, −19.18)`，面朝 +Z；左侧长凳记为 `base-bench-left` (−4.28, 9.55)。收口前登记备份为 `FREEZE_TECH_PLAN.md.bak_v1.5`（SHA256 `573f620538c3f3c2e7a5eebd3c30de3f6f74cf5f63fbe45fb86c389838f7125a`，6064）。v1.2 / v1.3 / v1.4 / v1.5 增补与已冻 CONFIG 快照字节仍未改写。
+
+分层：能生成已过；能跑仅有 Windows 本地 HTTP / 模块自检；Chrome/Edge 离屏 GPU 子进程 `0xC0000022`，浏览器画面待验；macOS 实机启动待验；本机桌面实拖未做；效果未收口；未定稿。本包桌面实拖等 Jarvis 另派，不自行重开、不关屏保。官方 EXIT=PASS 只表示能生成，不能写成桌面手拖或效果定稿。
+
+
+## 2026-12-01 14:39 Asia/Shanghai · 浩洋要求用 6.2 Astra Ultra 新会话再做一版试玩
+
+浩洋原话：考虑把试玩demo的任务在codex上用6.2 astra ultra再做一次，可以基于通用规则文档新建会话来做。
+
+已落笔实现 BRIEF（不改写冻结登记及表内文件、不覆盖已发 v1.5 正式包）：`/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/layout_inertia_v1_5_astra_ultra/BRIEF_IMPLEMENT_v1_5_ASTRA_ULTRA.md`，SHA256 `14f796a85f1df0c1176439853f37379b50b3a2dfa4903d684bb5ab41238abf73`（10645）。改写起点是已发 v1.5 正式包 `b27a7b42…` 的只读拷贝；新包建议名 `006_v1.5_astra_ultra_playable.zip`。已交可玩素材在公司 PC 开全新会话，档位 `gpt-6.2-astra` / ultra / default。坐标、战斗数值、输入契约均不改。不 resume 禁名单（含 `01a22c01`）。包出来后由 Jarvis 抽查再只发浩洋一次。
+
+## 2026-12-01 14:45 Asia/Shanghai · 给 Codex 的 BRIEF 须同步最终目标
+
+浩洋原话：哦对了还有个规则补充，给codex的话，可以把我们最终想要达成的目标也同步给他。
+
+已写入 AGENTS.md §6.1 BRIEF 固定栏目、START.md 与 PLAYABLE_DEMO_WORKFLOW.md §3.3。本轮 Astra Ultra BRIEF 已补「最终要达成的目标」一节并更新规则文件 SHA：`BRIEF_IMPLEMENT_v1_5_ASTRA_ULTRA.md` SHA256 `44696935583728b44901fc274504dec82607e1587915679512c01ff6baa729ad`（12397）。冻结登记与已发 v1.5 正式包字节未改。已通知可玩素材改用新稿；若会话已启动，把该节同步进会话，不重开、不 resume、不改冻结。
+
+## 2026-12-01 约 14:52 Asia/Shanghai · 高级模型 BRIEF 须同步课题定位
+
+浩洋原话：尤其是用高级模型的时候，把我们要做什么东西补充进去，比如试玩demo是希望能够做网页版的原型玩法验证，并能支持录制验证原型的素材视频，之类的完整项目/课题定位和目标。
+
+已写入 AGENTS.md §6.1、START.md 与 PLAYABLE_DEMO_WORKFLOW.md §3.3。本轮 Astra Ultra BRIEF 已补「课题定位与完整目标」一节并更新规则文件 SHA：`BRIEF_IMPLEMENT_v1_5_ASTRA_ULTRA.md` SHA256 `5a35628f85e96971178a7d3f8ffc8ca8fe5dd1d38a982d1db4709c0d5f6f3e8e`（13312）。课题定位是对齐方向，不把未解冻的录屏规格写成当前硬门。冻结登记与已发 v1.5 正式包字节未改。已通知可玩素材改用新稿；若会话已启动，把该节同步进会话，不重开、不 resume、不改冻结。
+
+## 2026-12-01 15:26 Asia/Shanghai · Astra Ultra 正式包已核收并只发浩洋一次
+
+父端独立抽查通过：官方 EXIT=PASS，会话 `01a23064-95fe-7f63-b5ab-e06a412f9c50`，档位仍为 `gpt-6.2-astra` / ultra / default。正式包 `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/layout_inertia_v1_5_astra_ultra/official/006_v1.5_astra_ultra_playable.zip`，11,174,651 字节，SHA256 `44778cf3297f5924ab0f17b992fc12df104cc224f0cdc1e9661cfe2c98203a6c`。EXIT SHA `5a33137de0bdbf55f02a9fe77e6cc4990b040eef5d43718ef5ebd261fc8d2a71`（2358）；STATUS SHA `f3629872d021775840fb1a71e8c34d7a80a4f795d4fa903564446115c8c91f50`（5816）；HEADER 未改 `b0530b39b5959f7d1f1c1078affa2f5b6f18e58344a4af31366172a356413282`（4835）；BRIEF 仍为最终稿 `5a35628f85e96971178a7d3f8ffc8ca8fe5dd1d38a982d1db4709c0d5f6f3e8e`（13312）。ZIP 37 成员 CRC 通过；`start.command` Unix create_system=3、模式 0755、LF。
+
+已把本包只发浩洋一次（附件 t1640s7618，说明 t1640s7619），未再发已发 v1.5 / v1.4 / 对照包 / EFFECT_3。只读原件未改写：v1.5 `b27a7b4243f5e1763b730db9cff3349502e5dc761324931a3213373db859678e`（11,175,941）；v1.4 `ae67c3ac354a4bfab2addd6ac59a5ef0cbf9f6852886e6572d3c6a0bac5b305f`（11,163,607）；对照包 `69445d927e77422a953f22bfe9d1b857c194ed20c4d1bbd17cff723ad51b6ea5`（11,160,974）；EFFECT_3 `08b70208d289247554ce55e853dffff2a9a376c4b0db187bffea5f8f806760f9`（6,339,129）。
+
+分层：能生成已过；Windows 本地 HTTP / 模块自检能跑；无头 Chrome/Edge 遇 GPU 子进程 `0xC0000022`，浏览器画面待验；macOS 实机启动待验；本机桌面实拖未做；效果未收口；未定稿。本包桌面实拖等 Jarvis 另派，不自行重开、不关屏保。等浩洋实拖反馈，不要催，不要重发。
+
+## 2026-12-01 15:48 Asia/Shanghai · 006 试玩任务归档
+
+浩洋原话：算了，006这个得完全重做，和我想要的效果差太多了，这个任务归档吧，我们用新的流程来做007吧。
+
+006 试玩制作线至此归档：不再迭代、不再重开实现会话、不再把已发包重发给浩洋。已发各包只读保留，原件不得覆盖。Astra Ultra 包 `006_v1.5_astra_ultra_playable.zip` SHA256 `44778cf3297f5924ab0f17b992fc12df104cc224f0cdc1e9661cfe2c98203a6c`（11,174,651）及此前 v1.5 / v1.4 / 对照包 / EFFECT_3 均不删除。不要把 006 的冻结数值、坐标或会话带到 007。
+
+新流程与 007 试玩另见 `_rules/PLAYABLE_DEMO_WORKFLOW.md`（v3）与 `workflow_v3_007_playable/`。

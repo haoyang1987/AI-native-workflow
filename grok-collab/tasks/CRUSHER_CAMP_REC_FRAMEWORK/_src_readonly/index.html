@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#283b32"><title>轰鸣营地 · Crusher Camp</title><link rel="stylesheet" href="./style.css"><script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script></head><body>
+<canvas id="world" aria-label="卡车碾压与基地建造游戏"></canvas>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="truckIcon" viewBox="0 0 32 24"><path d="M2 6h13v9H2zm14-3h8l5 8v5H16z" fill="currentColor"/><path d="M19 5h4l3 5h-7z" fill="#24372f"/><path d="M1 16h29" stroke="currentColor" stroke-width="3"/><g fill="#24372f" stroke="currentColor" stroke-width="2.6"><circle cx="7" cy="19" r="3.3"/><circle cx="24" cy="19" r="3.3"/></g></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+<symbol id="camera" viewBox="0 0 24 24"><path d="m3 8 4 0 2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="3.4"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 0 6M4 4v6h6"/></symbol>
+<symbol id="box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7 5l9 5"/></symbol>
+</defs></svg>
+<header><div class="brand"><i><svg><use href="#truckIcon"/></svg></i><div><small>CRUSHER CAMP</small><h1>轰鸣营地</h1></div></div><div class="wallet" aria-label="仓库库存"><span><b class="ingot">◆</b>废铁 <strong id="iron">0</strong></span><span><b class="gold">⬢</b>合金 <strong id="alloy">0</strong></span></div><nav><button id="mute" title="静音" aria-label="静音"><svg><use href="#sound"/></svg></button><button id="cam" title="切换视角" aria-label="切换视角"><svg><use href="#camera"/></svg></button><button id="resetBtn" title="重置存档" aria-label="重置存档"><svg><use href="#reset"/></svg></button></nav></header>
+<div id="padLabels"></div>
+<section id="bossHud" hidden><b>🔥 巨型红皮突变体 Boss</b><span id="bossStatus"></span><progress id="bossHealth" max="1" value="1" aria-label="Boss 生命值"></progress></section>
+<section class="mission"><div class="kicker"><i></i> 当前任务</div><b id="task"></b><p id="detail"></p></section>
+<div id="floaters"></div><output id="toast"></output>
+<footer><section class="dash"><div class="model"><span id="lv"></span><b id="model"></b></div><div class="hpRow"><span>🛡️ 装甲</span><strong id="hpText">100/100</strong></div><div class="track hpTrack"><i id="hpFill"></i></div><div class="heroRow"><span>🎯 英雄</span><strong id="heroTag">LV.1 突击步枪</strong></div><div class="load"><svg><use href="#box"/></svg>车斗载量<strong id="count"></strong></div><div class="track"><i id="fill"></i></div></section><div class="controls"><kbd>W A S D</kbd> / 方向键驾驶 <em>·</em> 拖动屏幕使用摇杆</div><aside><canvas id="map" width="160" height="160"></canvas><div><i></i><b id="area">基地安全区</b></div></aside></footer>
+<div id="stick"><i></i></div>
+<dialog id="modal"><small>CRUSHER CAMP</small><h2 id="modalTitle"></h2><p id="modalText"></p><div><button id="cancel">取消</button><button id="accept">确认</button></div></dialog>
+<script>if(location.protocol==='file:'){location.replace('./play-standalone.html');}</script>
+<script type="module" src="./src/main.js"></script></body></html>

@@ -1,0 +1,120 @@
+{
+  "windowsStart": "start.cmd launched the packaged localhost server",
+  "httpAssets": [
+    {
+      "file": "index.html",
+      "status": 200,
+      "contentType": "text/html",
+      "sha256": "d069e4d8f0a0d52d369dfc480c73cde20384940f1e8df6fbc478addb6dc496e9"
+    },
+    {
+      "file": "game/host.mjs",
+      "status": 200,
+      "contentType": "text/javascript",
+      "sha256": "a5e4042d43bbf403645281912fb6b703d77269597e0e2ac9cae525ac02f081a2"
+    },
+    {
+      "file": "game/play.css",
+      "status": 200,
+      "contentType": "text/css",
+      "sha256": "9264fbdbebd8d4ba70c1fae2b23961c4a039fdd6421e7212181bbcf5836eb37a"
+    },
+    {
+      "file": "game/sim.mjs",
+      "status": 200,
+      "contentType": "text/javascript",
+      "sha256": "38d0e91f0cd9f52f283312d3c6e6bd89da25f0cc076c361602927b8a069c1fe7"
+    },
+    {
+      "file": "levels/006.json",
+      "status": 200,
+      "contentType": "application/json",
+      "sha256": "dbf7e5689550f91775d80516c6fa1e877166769f97ee86b1a722a02afccab6fc"
+    },
+    {
+      "file": "inputs/CONFIG_APPROVED_SNAPSHOT.json",
+      "status": 200,
+      "contentType": "application/json",
+      "sha256": "90f61c67fe504c87a9a97a12175599a48a90c1f75df4ec43c38de57ec270862e"
+    },
+    {
+      "file": "inputs/CONFIG_V1_4_ADDENDUM.json",
+      "status": 200,
+      "contentType": "application/json",
+      "sha256": "2bbcbb0228fe169ea2101705b1431ed5828916d9a430deffa72e889c12d6aab5"
+    },
+    {
+      "file": "inputs/CONFIG_V1_5_ADDENDUM.json",
+      "status": 200,
+      "contentType": "application/json",
+      "sha256": "ece794e6efa2d9dd16f1d7de1c4243c65a9d549eb49a1c3b42f74a4ff670080a"
+    },
+    {
+      "file": "vendor/rapier/rapier.mjs",
+      "status": 200,
+      "contentType": "text/javascript",
+      "sha256": "bce2c762b440101ebf8cbff038a71fe1884488becd0a53b9a7c0a7e3daf13a2b"
+    },
+    {
+      "file": "vendor/three/build/three.webgpu.js",
+      "status": 200,
+      "contentType": "text/javascript",
+      "sha256": "f73f371fec18d1dd9b5fc56ecbb30147abf2ad46974b179f044daf877a5e8f7b"
+    },
+    {
+      "file": "assets/k2/hero.glb",
+      "status": 200,
+      "contentType": "model/gltf-binary",
+      "sha256": "997a6027266ba1fc5ec71d61007cc9e08473a3a4535d264e8fded1927561472f"
+    },
+    {
+      "file": "assets/k2/survivor.glb",
+      "status": 200,
+      "contentType": "model/gltf-binary",
+      "sha256": "99d852d24a8520440306b5563520cf43a55f7067d7d26548ee0a460a3d6a09f6"
+    },
+    {
+      "file": "assets/surfaces/paving.jpg",
+      "status": 200,
+      "contentType": "image/jpeg",
+      "sha256": "f561846d8ff3cc612ad5b716368d5f1484e731eb446dd65d15eea28a54883ec6"
+    }
+  ],
+  "macScript": "start.command passed POSIX shell syntax check using Git Bash on Windows",
+  "configAndLayout": "packaged host.prepare checked all three contract files over HTTP",
+  "legacyV14Draft": "normal host migration retained legacy user coordinates and loaded the movement-only action",
+  "deviceInput": {
+    "method": "Node EventTarget harness using the actual packaged bindInput",
+    "payload": [
+      "x",
+      "z"
+    ],
+    "heldTouch": {
+      "x": 0,
+      "z": 0
+    },
+    "diagonal": {
+      "x": 23170,
+      "z": -23170
+    },
+    "wasd": {
+      "x": 32767,
+      "z": 0
+    },
+    "arrow": {
+      "x": 32767,
+      "z": 0
+    },
+    "movedOrigin": {
+      "left": "312px",
+      "top": "160px"
+    },
+    "ignoredSpace": true,
+    "ignoredSecondaryPointer": true,
+    "releaseAndCancelNeutral": true
+  },
+  "browser": {
+    "status": "unverified",
+    "observed": "Chrome/Edge headless GPU child exited with 0xC0000022 (access denied) on this workstation"
+  }
+}

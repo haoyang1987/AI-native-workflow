@@ -1,0 +1,112 @@
+{
+    "session":  "01a2264b-3225-7262-a15f-51d6b54a93f5",
+    "date":  "2026-11-29T15:54:56.4082226+08:00",
+    "stage":  "SEAM_R1",
+    "hop":  2,
+    "host":  "BJQJPC-0853",
+    "runner_pid":  46108,
+    "blender_pid":  63020,
+    "port":  9876,
+    "launch_model":  "gpt-6.2-astra",
+    "launch_effort":  "ultra",
+    "launch_tier":  "default",
+    "checked_from":  "local staged inputs",
+    "inputs":  [
+                   {
+                       "id":  "film_0_26",
+                       "path":  "C:\\Users\\Administrator\\k2_replica\\K2_007A01_seam_r1\\raw\\K2_007A01_full_0-26.mp4",
+                       "expected":  "2a1c82f0b319922c5ab62d8c0ac9abb04fae84901a1ab2cfb5561d486d05c169",
+                       "actual":  "2a1c82f0b319922c5ab62d8c0ac9abb04fae84901a1ab2cfb5561d486d05c169",
+                       "match":  true,
+                       "bytes":  12183369
+                   },
+                   {
+                       "id":  "film_rg6",
+                       "path":  "C:\\Users\\Administrator\\k2_replica\\K2_007A01_seam_r1\\raw\\K2_007A01_v0_rg6_S07-S10.mp4",
+                       "expected":  "e514d241d51f56fcd4bc4c39512dc9fce7470fb4fd4d6b25b8beede0cb05a7f9",
+                       "actual":  "e514d241d51f56fcd4bc4c39512dc9fce7470fb4fd4d6b25b8beede0cb05a7f9",
+                       "match":  true,
+                       "bytes":  13369192
+                   },
+                   {
+                       "id":  "film_full_preview",
+                       "path":  "C:\\Users\\Administrator\\k2_replica\\K2_007A01_seam_r1\\raw\\K2_007A01_v0_full_preview_rg6.mp4",
+                       "expected":  "32ebe4614b250e0a014d326dc662d5b159a9d153dec7062d495d93ea5538907e",
+                       "actual":  "32ebe4614b250e0a014d326dc662d5b159a9d153dec7062d495d93ea5538907e",
+                       "match":  true,
+                       "bytes":  25551894
+                   },
+                   {
+                       "id":  "work_rg6",
+                       "path":  "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg6\\work\\K2_007A01_rerender_rg6.blend",
+                       "expected":  "604f8211f606f8e18186d7c94e66f8eee4e672e288e15c4e6c91aaf3e987ea43",
+                       "actual":  "604f8211f606f8e18186d7c94e66f8eee4e672e288e15c4e6c91aaf3e987ea43",
+                       "match":  true,
+                       "bytes":  62824843
+                   },
+                   {
+                       "id":  "work_copy",
+                       "path":  "C:\\Users\\Administrator\\k2_replica\\K2_007A01_seam_r1\\work\\K2_007A01_seam_r1.blend",
+                       "expected":  "604f8211f606f8e18186d7c94e66f8eee4e672e288e15c4e6c91aaf3e987ea43",
+                       "actual":  "604f8211f606f8e18186d7c94e66f8eee4e672e288e15c4e6c91aaf3e987ea43",
+                       "match":  true,
+                       "bytes":  62824843
+                   },
+                   {
+                       "id":  "exit_rg6",
+                       "path":  "C:\\Users\\Administrator\\k2_replica\\K2_007A01_seam_r1\\raw\\EXIT_RG6.json",
+                       "expected":  "7cb839a735a110c27f2bdf7a16c47976068e2d4f8cafe02cb70cd620f279e21c",
+                       "actual":  "7cb839a735a110c27f2bdf7a16c47976068e2d4f8cafe02cb70cd620f279e21c",
+                       "match":  true,
+                       "bytes":  15349
+                   },
+                   {
+                       "id":  "status_rg6",
+                       "path":  "C:\\Users\\Administrator\\k2_replica\\K2_007A01_seam_r1\\raw\\STATUS_RG6.md",
+                       "expected":  "f1719779435d6bb1714f0f850897a0e322efec71babaed35e9636f5a4d7d0908",
+                       "actual":  "f1719779435d6bb1714f0f850897a0e322efec71babaed35e9636f5a4d7d0908",
+                       "match":  true,
+                       "bytes":  10501
+                   },
+                   {
+                       "id":  "assembled",
+                       "path":  "C:\\Users\\Administrator\\k2_scn01\\v3e_r9_build\\K2_SCN01_assembled_v3e_r9.blend",
+                       "expected":  "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297",
+                       "actual":  "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297",
+                       "match":  true,
+                       "bytes":  706428
+                   },
+                   {
+                       "id":  "modules",
+                       "path":  "C:\\Users\\Administrator\\k2_scn01\\v3e_r9_build\\K2_SCN01_modules_v3e_r9.blend",
+                       "expected":  "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399",
+                       "actual":  "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399",
+                       "match":  true,
+                       "bytes":  545738
+                   },
+                   {
+                       "id":  "rule_agents",
+                       "path":  "C:\\Users\\Administrator\\k2_replica\\K2_007A01_seam_r1\\_rules\\AGENTS.md",
+                       "expected":  "e3f6632dcd15fd9e1424f33ef153eacaa3c877259eba537993a3ae39fd83f34b",
+                       "actual":  "e3f6632dcd15fd9e1424f33ef153eacaa3c877259eba537993a3ae39fd83f34b",
+                       "match":  true,
+                       "bytes":  32150
+                   },
+                   {
+                       "id":  "rule_k2",
+                       "path":  "C:\\Users\\Administrator\\k2_replica\\K2_007A01_seam_r1\\_rules\\K2.md",
+                       "expected":  "6e0eb753a21f6647ee2fbc77847f207b21dfcc562028434f976cd2dfc40c6505",
+                       "actual":  "6e0eb753a21f6647ee2fbc77847f207b21dfcc562028434f976cd2dfc40c6505",
+                       "match":  true,
+                       "bytes":  2884
+                   },
+                   {
+                       "id":  "dispatch",
+                       "path":  "C:\\Users\\Administrator\\k2_replica\\K2_007A01_seam_r1\\raw\\HOP2_RULING_FROM_DISPATCH.md",
+                       "expected":  "4c68cfada5a884a7c832272cbe6a1f28119b9d0c73430c9a790927360b05602c",
+                       "actual":  "4c68cfada5a884a7c832272cbe6a1f28119b9d0c73430c9a790927360b05602c",
+                       "match":  true,
+                       "bytes":  2187
+                   }
+               ]
+}

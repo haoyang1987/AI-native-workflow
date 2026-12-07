@@ -1,0 +1,24 @@
+{
+  "scope": "Windows company PC, disposable headless browser profiles in this workspace",
+  "game_browser_render": "NOT_VERIFIED",
+  "game_cdp_probe": {
+    "browser": "Chrome",
+    "error": "CDP timeout: Page.enable",
+    "rendered_game": false
+  },
+  "minimal_page_checks": [
+    {
+      "browser": "Chrome 158.0.8127.37",
+      "argument": "--headless=new --disable-gpu --dump-dom",
+      "gpu_child_exit": -1073741790,
+      "log": "GPU process isn't usable. Goodbye."
+    },
+    {
+      "browser": "Edge 158.0.4370.45",
+      "argument": "--headless=new --disable-gpu --dump-dom",
+      "gpu_child_exit": -1073741790,
+      "log": "GPU process isn't usable. Goodbye."
+    }
+  ],
+  "desktop_drag": "NOT_RUN"
+}

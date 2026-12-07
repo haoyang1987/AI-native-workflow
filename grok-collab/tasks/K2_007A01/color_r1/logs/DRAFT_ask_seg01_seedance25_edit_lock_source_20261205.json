@@ -1,0 +1,44 @@
+{
+  "draft": true,
+  "do_not_submit": true,
+  "created_at_asia_shanghai": "2026-12-05 00:59:00",
+  "purpose": "COLOR_R1 seg01 next ask draft after 4:5 ratio rejection; Jarvis must approve before any Mac ignis ask",
+  "recommended_route": "seedance-2-5 video edit; duration=-1; omit aspect_ratio/width/height; lock to 4:5 source",
+  "not_recommended": "any2video ultra-seedance-2-omni aspect_ratio=4:5 (already rejected)",
+  "session_hint": {
+    "prior_session_id": "session_31fc26f2-a277-4461-8c81-5862b093cc52",
+    "prior_canvas_id": "ff14c6be-00f0-45af-8e67-c078a59e7d49",
+    "note": "Jarvis decides continue same session vs new; this draft does not submit"
+  },
+  "machine_role": "Mac",
+  "account": "haoyang.zhao@funplus.com",
+  "tool": "ignis CLI 0.12.3",
+  "file_ids": [
+    "tQBD6Q.mp4",
+    "8RKBLo.png",
+    "GKOIy2.png",
+    "tAPVHj.png"
+  ],
+  "generation_params_intended": {
+    "model": "seedance-2-5",
+    "duration": -1,
+    "aspect_ratio": null,
+    "width": null,
+    "height": null,
+    "return_last_frame": true
+  },
+  "delivery_gate": "720x900 4:5 or same-ratio higher res, prefer 30fps; do not crop 3:4/9:16",
+  "input": {
+    "message": "$omni-video-swap\n\n【DRAFT ONLY — 2026-12-05 — DO NOT SUBMIT until Jarvis approves】\nK2_007A01 COLOR_R1 同一轮第 1 段（0.000–12.000s / 帧 0–359）。不是 COLOR_R2，不要开第 2 段。\n\n背景：2026-12-01 已用 any2video + ultra-seedance-2-omni + aspect_ratio=4:5 + width=720 + height=900 失败。接口原文：ratio not valid for model -seedance-2-0 in r2v; received \"4:5\"。禁止再发同一份 4:5 字面参数。禁止 adaptive 期望跟 4:5（上次出 834×1112 3:4，已否决）。禁止把已否决 3:4 片当 last_frame / 拼全片 / 裁成 4:5。\n\n附件（复用 file_id，勿改用否决成片）：\n- Video1 = seg01_00-12.mp4（tQBD6Q.mp4）：灰阶底片第 1 段，720×900，30 fps，360 帧，12.000s\n- Image1 = ref_hero_plaid.png（8RKBLo.png）\n- Image2 = ref_cast_roster.png（GKOIy2.png）\n- Image3 = ref_skeleton_minion.png（tAPVHj.png）\n\n【本轮画幅写法 — Seedance 2.5 编辑锁源】\n1. 不要走 unified-utils type=any2video models=[ultra-seedance-2-omni] 且 aspect_ratio=4:5。\n2. 改走 Seedance 2.5 视频编辑：model=seedance-2-5（或平台返回的 ultra-seedance-2-5-omni / generate-seedance-2-5 等价编辑入口）。\n3. duration 必须传 -1（跟随源时长）。禁止传 5/10/15 顶替编辑任务。\n4. 不要传 aspect_ratio，不要传 width/height。编辑任务硬塞 aspect_ratio 会 400。\n5. 以 @Video1 为唯一编辑母版；输出宽高比必须与源一致（源为 4:5 / 720×900）。交付核收：720×900 或同比例更高清晰度；尽量 30fps。若实出 3:4/9:16/834×1112 → 立刻停止交回，不裁不改比例。\n6. file_ids 顺序保持 [tQBD6Q.mp4, 8RKBLo.png, GKOIy2.png, tAPVHj.png]。\n7. 本 turn 只交第 1 段。先报告实测宽高、帧率、时长、file_id，确认比例合格后再结束。\n\n【替换内容】\n1. Follow @Video1 for camera path and blocking only; do not copy grey materials, blockout poses, or placeholder proportions.\n2. 用 @Image1/@Image2/@Image3 的 K2 美式卡通正式资产替换灰模；建筑比例若出现须与原 K2 美术一致。\n3. 保持场景布局、对象数量与身份、运动路径与方向、事件时间、镜头轴线完全一致。\n4. 本段纵深道路走廊，两侧不要新增大楼/基地/街区。\n5. 禁止生成文字、数字、UI、HUD、水印、字幕、按钮、Logo。\n",
+    "file_ids": [
+      "tQBD6Q.mp4",
+      "8RKBLo.png",
+      "GKOIy2.png",
+      "tAPVHj.png"
+    ]
+  },
+  "strategy_md": "logs/RATIO_STRATEGY_20261205.md",
+  "jarvis_approved_r1": true,
+  "jarvis_approved_at_asia_shanghai": "2026-12-05 01:00:00",
+  "do_not_submit_reason": "Approved route only; wait until Mac Ignis can be used without waking Haoyang, then Jarvis dispatches."
+}

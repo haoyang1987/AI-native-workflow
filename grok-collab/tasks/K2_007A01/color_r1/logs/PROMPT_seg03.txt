@@ -1,0 +1,24 @@
+$omni-video-swap
+
+K2_007A01 COLOR_R1 正式资产替换（上色），第 3/4 段。不要改已通过的布局、运动、镜头、时序和玩法因果。本段须接上第 2 段末帧，保持连续。
+
+附件约定：
+- Video1 = seg03_26-38.mp4（全灰阶底片，全片 26.000–38.000s / S07–S08，720×900，30 fps，360 帧，12.000s）
+- Image1 = ref_hero_plaid.png（K2 正式主角：格子衫）
+- Image2 = ref_cast_roster.png（K2 角色总览，只取与底片人数/身份相符者）
+- Image3 = ref_skeleton_minion.png（K2 正式骷髅小兵）
+- Image4 = ref_skeleton_boss01.png（K2 正式骷髅 BOSS 01）
+- Image5 = ref_skeleton_boss02.png（K2 正式骷髅 BOSS 02）
+- 若附有上一段 last_frame，用它做段首接续，不要跳切。
+
+硬性约束：
+1. Follow @Video1 for camera path and blocking only; do not copy grey materials, blockout poses, or placeholder proportions.
+2. 用参考图的 K2 美式卡通画风与正式资产身份替换灰模。道路中后方的巨型首领，按其在底片中的体量、站位与运动，选用更贴近轮廓的官方骷髅 BOSS 身份，不要改尺度或路线。
+3. 保持场景布局、对象数量与身份、运动路径与方向、事件时间、镜头轴线、画幅完全一致。不要新增或删除物体，不改变路线、胜负或交互状态。
+4. 本段仍是纵深道路走廊，不要新增大楼、基地或城市街区。32s（S07/S08）在本段内部，须保持连续，不要在 32s 做硬切或跳变。
+5. 文字、数字、UI、HUD、血条、水印、字幕、按钮、Logo 一律不要生成。首领上方的血条不要重绘。
+   No text, no digits, no subtitles, no watermark, no captions, no labels, no HUD, no UI overlay of any kind.
+6. 本段源时长正好 12.000s。不要再按 15s 默认切点拆开；整段一次生成。若接口 duration 只能填 5/10/15，请用 15，生成后按 12.000s 裁回，不要补长运动。
+7. 输出竖屏 9:16，尽量保持 30 fps、720×900 或同比例更高清晰度。
+
+请按 omni-video-swap 技能完成本段并交付成片。

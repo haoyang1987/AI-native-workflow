@@ -1,0 +1,182 @@
+{
+  "result": "PASS",
+  "session": "01a230bd-481b-7c31-83c9-cdb574cbe753",
+  "stage": "TECH_PLAN_007P01",
+  "evidence": [
+    {
+      "check": "H01 runner 实核为新会话，档位、阶段及工作目录一致",
+      "path": "HEADER_TECH_PLAN_007P01.json",
+      "sha256": "a565afaa6c33c76a86c50dde3e59e7b43b6cd760a9ea9f4d7bc2c8ca666bdfc4"
+    },
+    {
+      "check": "I01 启动入口字节数与 SHA-256 一致",
+      "path": "rules/START.md",
+      "sha256": "8d963941ca73786278ed445d1755b62d3ba1597bde11ecda553dd9a442a6cc93"
+    },
+    {
+      "check": "I02 公司规则（正文仅取 §6）字节数与 SHA-256 一致",
+      "path": "rules/AGENTS.md",
+      "sha256": "0545bd66bad5b5b0a911149e0fb6d83aba82540a01f0a4b4b131f2c96e6520e4"
+    },
+    {
+      "check": "I03 K2 规则字节数与 SHA-256 一致",
+      "path": "rules/K2.md",
+      "sha256": "6e0eb753a21f6647ee2fbc77847f207b21dfcc562028434f976cd2dfc40c6505"
+    },
+    {
+      "check": "I04 工作流 v3字节数与 SHA-256 一致",
+      "path": "rules/PLAYABLE_DEMO_WORKFLOW.md",
+      "sha256": "474a1539392743cde3acc6acecf0e65c27a5ed347f8b2deb339c304ef7adeabc"
+    },
+    {
+      "check": "I05 试玩通用规范（仅核文件身份）字节数与 SHA-256 一致",
+      "path": "rules/PLAYABLE_COMMON_RULES_v1.1.html",
+      "sha256": "55a9da048290a11648221d34b0e139a6e857f81c0137b478aad77fe3d72ae00a"
+    },
+    {
+      "check": "I06 本次 BRIEF字节数与 SHA-256 一致",
+      "path": "materials/BRIEF_TECH_PLAN_007P01.md",
+      "sha256": "2e7949a4f8272b65e6b2730f5bb43c2c948a87920d3cd5054f9dcfb0a16bb199"
+    },
+    {
+      "check": "I07 创意案（另核 7888 字）字节数与 SHA-256 一致",
+      "path": "materials/CREATIVE_PLAN.md",
+      "sha256": "7b75bc6a91fb7966cd6c6919eb7d429ee0c016bdfef3013f8aacb570b5463cb1"
+    },
+    {
+      "check": "I08 当前 TASK（仅取生效数值批准段）字节数与 SHA-256 一致",
+      "path": "materials/TASK.md",
+      "sha256": "0d6fb10244f10f89842d6cf7f3567bb37e809a54d007f372ad004005035289d4"
+    },
+    {
+      "check": "B01 BRIEF 两节原文完整保留，创意案与批准来源明确",
+      "path": "TECH_PLAN_007P01.md",
+      "sha256": "919ffd39dc4a3f78bd92d48324010075a43d7b061b6596f67b54d7f58acfdcc1"
+    },
+    {
+      "check": "B02 §1 已批范围与选定值逐项相符",
+      "path": "TECH_PLAN_007P01.md",
+      "sha256": "919ffd39dc4a3f78bd92d48324010075a43d7b061b6596f67b54d7f58acfdcc1"
+    },
+    {
+      "check": "B03 §1 四类不纳入项单列，具体录屏档位仍待解冻",
+      "path": "TECH_PLAN_007P01.md",
+      "sha256": "919ffd39dc4a3f78bd92d48324010075a43d7b061b6596f67b54d7f58acfdcc1"
+    },
+    {
+      "check": "B04 §3、§13 写明独立试玩、已批栈、差异交回与 Jarvis 冻结边界",
+      "path": "TECH_PLAN_007P01.md",
+      "sha256": "919ffd39dc4a3f78bd92d48324010075a43d7b061b6596f67b54d7f58acfdcc1"
+    },
+    {
+      "check": "P01 §2 具名导出、数据来源、失败即停和本地草稿",
+      "path": "TECH_PLAN_007P01.md",
+      "sha256": "919ffd39dc4a3f78bd92d48324010075a43d7b061b6596f67b54d7f58acfdcc1"
+    },
+    {
+      "check": "P02 §3 实际入口、活动及闲置路径、栈差异处理",
+      "path": "TECH_PLAN_007P01.md",
+      "sha256": "919ffd39dc4a3f78bd92d48324010075a43d7b061b6596f67b54d7f58acfdcc1"
+    },
+    {
+      "check": "P03 §4 世界坐标、七个单线节点、两翼与 Boss 入口",
+      "path": "TECH_PLAN_007P01.md",
+      "sha256": "919ffd39dc4a3f78bd92d48324010075a43d7b061b6596f67b54d7f58acfdcc1"
+    },
+    {
+      "check": "P04 §5 关键建筑、道具与单位碰撞及可见几何对照",
+      "path": "TECH_PLAN_007P01.md",
+      "sha256": "919ffd39dc4a3f78bd92d48324010075a43d7b061b6596f67b54d7f58acfdcc1"
+    },
+    {
+      "check": "P05 §6 唯一正交斜俯视跟机、投影与跟随",
+      "path": "TECH_PLAN_007P01.md",
+      "sha256": "919ffd39dc4a3f78bd92d48324010075a43d7b061b6596f67b54d7f58acfdcc1"
+    },
+    {
+      "check": "P06 §7 1/60 秒累加器、Rapier 单步、稳定状态更新",
+      "path": "TECH_PLAN_007P01.md",
+      "sha256": "919ffd39dc4a3f78bd92d48324010075a43d7b061b6596f67b54d7f58acfdcc1"
+    },
+    {
+      "check": "P07 §8 逐 tick 输入、演示接管、同核重播与定位",
+      "path": "TECH_PLAN_007P01.md",
+      "sha256": "919ffd39dc4a3f78bd92d48324010075a43d7b061b6596f67b54d7f58acfdcc1"
+    },
+    {
+      "check": "P08 §9 换肤与玩法、物理、轨迹及快照隔离",
+      "path": "TECH_PLAN_007P01.md",
+      "sha256": "919ffd39dc4a3f78bd92d48324010075a43d7b061b6596f67b54d7f58acfdcc1"
+    },
+    {
+      "check": "P09 §10 真 9:16 画布至 MP4/H.264 的规格与验法",
+      "path": "TECH_PLAN_007P01.md",
+      "sha256": "919ffd39dc4a3f78bd92d48324010075a43d7b061b6596f67b54d7f58acfdcc1"
+    },
+    {
+      "check": "P10 §11 轨迹、快照对照、实际日志、录屏与 SHA 交接契约",
+      "path": "TECH_PLAN_007P01.md",
+      "sha256": "919ffd39dc4a3f78bd92d48324010075a43d7b061b6596f67b54d7f58acfdcc1"
+    },
+    {
+      "check": "V01 §12 第 1 条写明「真可玩」的实机验法",
+      "path": "TECH_PLAN_007P01.md",
+      "sha256": "919ffd39dc4a3f78bd92d48324010075a43d7b061b6596f67b54d7f58acfdcc1"
+    },
+    {
+      "check": "V02 §12 第 2 条写明「演示同核接管」的实机验法",
+      "path": "TECH_PLAN_007P01.md",
+      "sha256": "919ffd39dc4a3f78bd92d48324010075a43d7b061b6596f67b54d7f58acfdcc1"
+    },
+    {
+      "check": "V03 §12 第 3 条写明「同操作重播一致」的实机验法",
+      "path": "TECH_PLAN_007P01.md",
+      "sha256": "919ffd39dc4a3f78bd92d48324010075a43d7b061b6596f67b54d7f58acfdcc1"
+    },
+    {
+      "check": "V04 §12 第 4 条写明「换皮不改局」的实机验法",
+      "path": "TECH_PLAN_007P01.md",
+      "sha256": "919ffd39dc4a3f78bd92d48324010075a43d7b061b6596f67b54d7f58acfdcc1"
+    },
+    {
+      "check": "V05 §12 第 5 条写明「干净 9:16 及相机」的实机验法",
+      "path": "TECH_PLAN_007P01.md",
+      "sha256": "919ffd39dc4a3f78bd92d48324010075a43d7b061b6596f67b54d7f58acfdcc1"
+    },
+    {
+      "check": "V06 §12 第 6 条写明「六类核心物件」的实机验法",
+      "path": "TECH_PLAN_007P01.md",
+      "sha256": "919ffd39dc4a3f78bd92d48324010075a43d7b061b6596f67b54d7f58acfdcc1"
+    },
+    {
+      "check": "V07 §12 第 7 条写明「首门教学及完整循环」的实机验法",
+      "path": "TECH_PLAN_007P01.md",
+      "sha256": "919ffd39dc4a3f78bd92d48324010075a43d7b061b6596f67b54d7f58acfdcc1"
+    },
+    {
+      "check": "V08 §12 第 8 条写明「前排死亡、后排前压」的实机验法",
+      "path": "TECH_PLAN_007P01.md",
+      "sha256": "919ffd39dc4a3f78bd92d48324010075a43d7b061b6596f67b54d7f58acfdcc1"
+    },
+    {
+      "check": "V09 §12 第 9 条写明「活怪不过线并有围攻」的实机验法",
+      "path": "TECH_PLAN_007P01.md",
+      "sha256": "919ffd39dc4a3f78bd92d48324010075a43d7b061b6596f67b54d7f58acfdcc1"
+    },
+    {
+      "check": "V10 §12 第 10 条写明「全场及左右翼实时追击」的实机验法",
+      "path": "TECH_PLAN_007P01.md",
+      "sha256": "919ffd39dc4a3f78bd92d48324010075a43d7b061b6596f67b54d7f58acfdcc1"
+    },
+    {
+      "check": "D01 静态复算首门、节点、编队上限、镜头投影、血线与团灭停顿",
+      "path": "STATUS_TECH_PLAN_007P01.md",
+      "sha256": "25a53f90f9915edc4c54579d38ab0aac8d8999110a3372e58cf4bbb2cf7ddf7b"
+    },
+    {
+      "check": "S01 STATUS 为简体中文严格 UTF-8、无 BOM、无 U+FFFD，记录阶段与待审边界",
+      "path": "STATUS_TECH_PLAN_007P01.md",
+      "sha256": "25a53f90f9915edc4c54579d38ab0aac8d8999110a3372e58cf4bbb2cf7ddf7b"
+    }
+  ]
+}

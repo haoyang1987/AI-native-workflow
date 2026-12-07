@@ -1,0 +1,336 @@
+{
+  "host": "Deno OffscreenCanvas；本机 GPU，包内默认 Three.js 渲染器、活动相机及视图。自动输入。",
+  "width": 576,
+  "height": 1024,
+  "backend": "WebGPUBackend",
+  "adapter": "NVIDIA GeForce RTX 3060",
+  "scenario": "rescue006",
+  "camera": {
+    "type": "OrthographicCamera",
+    "left": -5.4,
+    "right": 5.4,
+    "top": 9.6,
+    "bottom": -9.6,
+    "zoom": 1,
+    "pitch": 43
+  },
+  "hero_material": "npc_man_01_d",
+  "survivor_materials": [
+    [
+      "A-survivor",
+      "hero_civilian_1_d"
+    ],
+    [
+      "B-survivor",
+      "hero_civilian_1_d"
+    ],
+    [
+      "C-survivor",
+      "hero_civilian_1_d"
+    ]
+  ],
+  "frames": [
+    {
+      "tick": 0,
+      "file": "006-opening.png",
+      "bytes": 774512,
+      "sha256": "a174fc43e1fb286c4e7b03de6588cfc5d61f2e7948bc39946d3e1270cfc14edc",
+      "hero": {
+        "x": 0,
+        "y": 0.9380000233650208,
+        "z": 4.400000095367432
+      },
+      "body_yaw": 0,
+      "ball": {
+        "x": 1.734389066696167,
+        "y": 0.36399999260902405,
+        "z": 2.523005723953247
+      },
+      "walls": []
+    },
+    {
+      "tick": 72,
+      "file": "006-swing-a.png",
+      "bytes": 772912,
+      "sha256": "eb30f50996f6734c65baec0dc5b7cd2dc6f9ead8c6f3339f90b477e263cd1fd7",
+      "hero": {
+        "x": 0,
+        "y": 0.9380000233650208,
+        "z": 4.400000095367432
+      },
+      "body_yaw": 4.996404721177637,
+      "ball": {
+        "x": -1.1732250452041626,
+        "y": 0.8425846695899963,
+        "z": 4.951054096221924
+      },
+      "walls": []
+    },
+    {
+      "tick": 125,
+      "file": "006-swing-b.png",
+      "bytes": 775393,
+      "sha256": "b0eab3b4d95d4afd4b797d4d861ea72a5df4b405ab5c8e8730e1921b7a9e9295",
+      "hero": {
+        "x": 0,
+        "y": 0.9380000233650208,
+        "z": 4.400000095367432
+      },
+      "body_yaw": 9.113575685631782,
+      "ball": {
+        "x": -0.6159952878952026,
+        "y": 0.8144438862800598,
+        "z": 2.386697292327881
+      },
+      "walls": []
+    },
+    {
+      "tick": 1039,
+      "file": "006-b-break.png",
+      "bytes": 835024,
+      "sha256": "2a1e3d4be353dc749ee572521884f28596b4faed6ba438ec570f84f96fa7fc95",
+      "hero": {
+        "x": 0.012010328471660614,
+        "y": 0.9380000233650208,
+        "z": -8.485899925231934
+      },
+      "body_yaw": 83.35380834031383,
+      "ball": {
+        "x": 1.4738531112670898,
+        "y": 0.8521829843521118,
+        "z": -8.466470718383789
+      },
+      "walls": [
+        "A-front",
+        "A-back",
+        "B-front"
+      ]
+    },
+    {
+      "tick": 1078,
+      "file": "006-b-entry.png",
+      "bytes": 825955,
+      "sha256": "927dcdee7f123e8440d1a4731aa543aafb8166a5d832a9c39759667f7a7e1624",
+      "hero": {
+        "x": 0.012010328471660614,
+        "y": 0.9380000233650208,
+        "z": -9.94841480255127
+      },
+      "body_yaw": 86.72592950700744,
+      "ball": {
+        "x": 0.467816561460495,
+        "y": 0.942501425743103,
+        "z": -8.968034744262695
+      },
+      "walls": [
+        "A-front",
+        "A-back",
+        "B-front"
+      ]
+    }
+  ],
+  "framebuffer_format": "bgra8unorm",
+  "b_front_events": [
+    {
+      "tick": 861,
+      "kind": "weapon-contact",
+      "id": "B-front",
+      "detail": {
+        "relative_speed": 18.091754643995962,
+        "impulse_Ns": 0.5951050519943237,
+        "usable": false,
+        "point": {
+          "x": 1.9708786010742188,
+          "y": 0.9372863173484802,
+          "z": -8.81096076965332
+        }
+      }
+    },
+    {
+      "tick": 948,
+      "kind": "weapon-contact",
+      "id": "B-front",
+      "detail": {
+        "relative_speed": 6.0631593780778585,
+        "impulse_Ns": 19.256813049316406,
+        "usable": true,
+        "point": {
+          "x": 1.714245080947876,
+          "y": 1.3266743421554565,
+          "z": -8.792957305908203
+        }
+      }
+    },
+    {
+      "tick": 948,
+      "kind": "wall-cracked",
+      "id": "B-front",
+      "detail": {
+        "hits": 1,
+        "point": {
+          "x": 1.714245080947876,
+          "y": 1.3266743421554565,
+          "z": -8.792957305908203
+        }
+      }
+    },
+    {
+      "tick": 1039,
+      "kind": "weapon-contact",
+      "id": "B-front",
+      "detail": {
+        "relative_speed": 7.057960361978029,
+        "impulse_Ns": 27.529014587402344,
+        "usable": true,
+        "point": {
+          "x": 1.4843831062316895,
+          "y": 0.8792358636856079,
+          "z": -8.818137168884277
+        }
+      }
+    },
+    {
+      "tick": 1039,
+      "kind": "wall-broken",
+      "id": "B-front",
+      "detail": {
+        "hits": 2,
+        "brick_ids": [
+          "B-front/brick/1",
+          "B-front/brick/2",
+          "B-front/brick/3"
+        ],
+        "point": {
+          "x": 1.4843831062316895,
+          "y": 0.8792358636856079,
+          "z": -8.818137168884277
+        }
+      }
+    }
+  ],
+  "input_host": "构造 DOM 事件并经包内 bindInput 取样；未向交互桌面或浏览器窗口派发输入。",
+  "input_events": [
+    {
+      "tick": 0,
+      "type": "pointerdown",
+      "x": 280,
+      "y": 580,
+      "control": "scene",
+      "sample": {
+        "x": 0,
+        "z": 0,
+        "swing": 1
+      }
+    },
+    {
+      "tick": 0,
+      "type": "pointermove",
+      "x": 311,
+      "y": 580,
+      "control": "scene",
+      "sample": {
+        "x": 0,
+        "z": 0,
+        "swing": 1
+      }
+    },
+    {
+      "tick": 0,
+      "type": "pointermove",
+      "x": 280,
+      "y": 611,
+      "control": "scene",
+      "sample": {
+        "x": 0,
+        "z": 0,
+        "swing": 1
+      }
+    },
+    {
+      "tick": 0,
+      "type": "pointermove",
+      "x": 249,
+      "y": 580,
+      "control": "scene",
+      "sample": {
+        "x": 0,
+        "z": 0,
+        "swing": 1
+      }
+    },
+    {
+      "tick": 0,
+      "type": "pointermove",
+      "x": 280,
+      "y": 549,
+      "control": "scene",
+      "sample": {
+        "x": 0,
+        "z": 0,
+        "swing": 1
+      }
+    },
+    {
+      "tick": 0,
+      "type": "pointermove",
+      "x": 280,
+      "y": 580,
+      "control": "scene",
+      "sample": {
+        "x": 0,
+        "z": 0,
+        "swing": 1
+      }
+    },
+    {
+      "tick": 125,
+      "type": "pointerup",
+      "x": 280,
+      "y": 580,
+      "control": "release",
+      "sample": {
+        "x": 0,
+        "z": 0,
+        "swing": 0
+      }
+    },
+    {
+      "tick": 125,
+      "type": "pointerdown",
+      "x": 106,
+      "y": 886,
+      "control": "joystick",
+      "sample": {
+        "x": 0,
+        "z": 0,
+        "swing": 0
+      }
+    },
+    {
+      "tick": 125,
+      "type": "pointermove",
+      "x": 106,
+      "y": 824,
+      "control": "joystick",
+      "sample": {
+        "x": 0,
+        "z": -32767,
+        "swing": 1
+      }
+    },
+    {
+      "tick": 1078,
+      "type": "pointerup",
+      "x": 106,
+      "y": 824,
+      "control": "release",
+      "sample": {
+        "x": 0,
+        "z": 0,
+        "swing": 0
+      }
+    }
+  ],
+  "gpu_errors": [],
+  "ok": true
+}

@@ -1,0 +1,42 @@
+{
+  "result": "PASS",
+  "session": "01a22bd1-1015-7532-bd12-dd38c69d390f",
+  "stage": "IMPLEMENT_v1_4_EXPAND_COMBAT",
+  "evidence": [
+    {
+      "check": "正式包与双平台启动脚本",
+      "path": "006_v1.4_expand_combat_playable.zip",
+      "sha256": "ae67c3ac354a4bfab2addd6ac59a5ef0cbf9f6852886e6572d3c6a0bac5b305f"
+    },
+    {
+      "check": "ZIP 完整性、原件 SHA、冻结坐标和底座物理比对",
+      "path": "work_v1_4/package_checks.json",
+      "sha256": "4c135384d3aba0dc1e438dc14da205841fa82f7c63df76528c591bde8b31dc8a"
+    },
+    {
+      "check": "固定步破墙、伤害、Boss、救援及仓棚资源闭环",
+      "path": "work_v1_4/gameplay_checks.json",
+      "sha256": "001186fa8d897c6a2cd46d3b2727e35dc75393a55fd5575a10744f12c92faeb7"
+    },
+    {
+      "check": "固定步自检输入重播",
+      "path": "work_v1_4/gameplay_trace.json",
+      "sha256": "503a4c8e1d35554dd4e40b88a383ff1944d253d89136878888f83b5c5732bf1a"
+    },
+    {
+      "check": "本地 HTTP 启动入口、关卡数据及伤害数字场景对象",
+      "path": "work_v1_4/local_entry_and_scene.json",
+      "sha256": "b32ace97e2fd8aca4c265294caf2dad45a8c3e2d9555946d2247e950504ce987"
+    },
+    {
+      "check": "Windows 无头浏览器核验状态",
+      "path": "work_v1_4/browser_evidence/environment.json",
+      "sha256": "e200c29be48670fba0ada7a4d7ed0398d86a6a05cbf8a4dfec90cb1aaf3ff3d0"
+    },
+    {
+      "check": "分层交付状态和启动说明",
+      "path": "STATUS_IMPLEMENT_v1_4.md",
+      "sha256": "eecbb6a0b52b743240b8a6d8505b992539b5fa4ee6b1ac708fa620904daa0301"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "result": "FAIL",
+  "session": "01a231fb-04e5-7392-9b71-48b5ebe79d30",
+  "stage": "IMPL_CODEX_007P01",
+  "evidence": [
+    {
+      "check": "Offline playable HTML; opened and exercised via file URL",
+      "path": "release/K2_007P01_v1.0.html",
+      "sha256": "2a2c46c3052961fab9c17b0f77aa67e371e0a3ac934894b7ff688372384ce49e"
+    },
+    {
+      "check": "Implementation STATUS and runner root STATUS timestamp conflict",
+      "path": "handoff/STATUS_IMPL_CODEX_007P01.md",
+      "sha256": "6dda779866b97a6aefb97fd6b0f63ff721ac034d66bd2b7c85612f3fd316b827"
+    },
+    {
+      "check": "Source, configuration, playable and evidence SHA-256 manifest",
+      "path": "handoff/SHA256SUMS.txt",
+      "sha256": "38015ccf981a23e391d94ce19890cc4421ed480468dab5b8ad1db4e6204abc51"
+    },
+    {
+      "check": "Browser evidence / boss-takeover-input",
+      "path": "evidence/boss-takeover-input.json",
+      "sha256": "68a793c2b33a0bd590c7be190ecb8cb86bb9c8982377f68db5964321dfa09fb3"
+    },
+    {
+      "check": "Browser evidence / checks",
+      "path": "evidence/checks.json",
+      "sha256": "08d7f4379030a0183f0f5ffe18a3203f2ea9fe2ab569f239d2cf4bc4614053d4"
+    },
+    {
+      "check": "Browser evidence / compare",
+      "path": "evidence/compare.json",
+      "sha256": "a934808256415718d03bbdf6e6e6a5cb79177d9d3a49bbc8e37cfabcbf0141a7"
+    },
+    {
+      "check": "Browser evidence / events",
+      "path": "evidence/events.jsonl",
+      "sha256": "65e8f52f5824963e43eff148de6d8bde824b11c9600b045220b8beca3965d385"
+    },
+    {
+      "check": "Browser evidence / input",
+      "path": "evidence/input.json",
+      "sha256": "681c881756491a2c196b672946e2230583236ba92b63d2dac32a654b663c59ca"
+    },
+    {
+      "check": "Browser evidence / miss-N1-input",
+      "path": "evidence/miss-N1-input.json",
+      "sha256": "0668ce4e82f4bf566013e77ac7b3814de99deef5ecad453d9a4cd3fe12232c23"
+    },
+    {
+      "check": "Browser evidence / opening-takeover-input",
+      "path": "evidence/opening-takeover-input.json",
+      "sha256": "2b0e8334d22d0b099828beec76268b6c0956169daa571967e4955afb1dcfac8a"
+    },
+    {
+      "check": "Browser evidence / run",
+      "path": "evidence/run.json",
+      "sha256": "c820fe7416bb313c19e92ba5ab076db475d84c661d8d15beb32346822ea3c768"
+    },
+    {
+      "check": "Browser evidence / snapshots",
+      "path": "evidence/snapshots.jsonl",
+      "sha256": "c9ec710844a49fba6e9c22ebcf44b2b9544a4aea7307c79a1ec9df50724f8048"
+    },
+    {
+      "check": "Local browser inspection / entry-modes",
+      "path": "handoff/inspection/entry-modes.json",
+      "sha256": "29e974f0f9960aff8aa18b4f07477e54eecbece13c24c9524698e8da28410593"
+    },
+    {
+      "check": "Local browser inspection / live-clock-input",
+      "path": "handoff/inspection/live-clock-input.json",
+      "sha256": "68fa11a6481c661237becf145dde48e8c988fb0bc445ba042ed3c05eab4b0b05"
+    },
+    {
+      "check": "Local browser inspection / live-clock",
+      "path": "handoff/inspection/live-clock.json",
+      "sha256": "4a83aa517433e18b19d0f60a8aa5c4b95e4b3567dfa192912ef4f07325e955b7"
+    },
+    {
+      "check": "Local browser inspection / physics-proof",
+      "path": "handoff/inspection/physics-proof.json",
+      "sha256": "c649ae37a996f55fe3c5d5cd642fbe603bc6936202d00b18fe695c6a9a06f654"
+    }
+  ]
+}

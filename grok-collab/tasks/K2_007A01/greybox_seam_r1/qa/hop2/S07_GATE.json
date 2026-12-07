@@ -1,0 +1,44 @@
+{
+ "result": "PASS",
+ "stage": "S07",
+ "time": "2026-11-29T16:14:08.017949+08:00",
+ "sha256": "45915ec71b3c0eeb3de58282cc3e0cef46de44848496e1c0d5d06ede11b06709",
+ "frames": 180,
+ "review": {
+  "reviewed_s07_sha256": "45915ec71b3c0eeb3de58282cc3e0cef46de44848496e1c0d5d06ede11b06709",
+  "passed": true,
+  "scope": "新 S07 全部 180 帧静音 1.0x 小屏播放，复看两端并排图、联系表及实际播放窗口留帧",
+  "opening": "第 780 到 781 帧两侧同位置武器门均可读。尸潮前沿与小队之间保留同档空地，远端没有突现巨怪或长肢。",
+  "middle": "武器门连续收下，前排受击、后排向前，两翼收拢；巨怪从远方入画。",
+  "end": "新第 960 帧与 RG6 同时刻像素一致，至第 961 帧沿用原动作。",
+  "evidence": [
+   "qa/hop2/S07_opening_reference.png",
+   "qa/hop2/S07_seam_26s.png",
+   "qa/hop2/S07_seam_32s.png",
+   "qa/hop2/S07_contact.png",
+   "qa/hop2/S07_topview.png",
+   "qa/hop2/ffplay_s07_private_window.png",
+   "qa/hop2/S07_collision_summary.json",
+   "qa/hop2/ffplay_s07.json"
+  ]
+ },
+ "collision_hits": 0,
+ "min_clearance_m": 0.0511199607849121,
+ "wing_781_859": {
+  "left": {
+   "n": 192,
+   "mean_inward_m": 0.3764275312423706,
+   "median_inward_m": 0.2381734848022461
+  },
+  "right": {
+   "n": 202,
+   "mean_inward_m": 0.38853758632546603,
+   "median_inward_m": 0.2843894958496094
+  }
+ },
+ "active_past_party_line": 0,
+ "camera_or_lens_delta": 0,
+ "format": "H.264 / 720x900 / 30 fps / silent",
+ "playback": "ffplay 1.0x muted 288x360; 180 decoded frames",
+ "seam_at_32s_native_delta": true
+}

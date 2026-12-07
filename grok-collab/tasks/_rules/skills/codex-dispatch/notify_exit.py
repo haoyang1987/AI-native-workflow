@@ -41,14 +41,14 @@ def _load_url_and_secret() -> tuple[str, str]:
         url = (cfg / "webhook_url").read_text(encoding="utf-8").strip()
     if not secret_file:
         secret_file = str(cfg / "webhook_sender.secret")
-    secret = Path(secret_file).read_text(encoding="utf-8").strip()
+    secret = <REDACTED>"utf-8").strip()
     if not url or not secret:
         raise SystemExit("exit_notify: missing webhook url or sender secret")
     return url, secret
 
 
 def notify(task: str, result: str, path: str, dispatcher: str) -> int:
-    url, secret = _load_url_and_secret()
+    url, secret = <REDACTED>
     body = json.dumps(
         {
             "task": task,

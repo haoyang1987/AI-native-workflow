@@ -1,0 +1,27 @@
+{
+  "result": "PASS",
+  "session": "01a23725-4e8d-7a10-b407-e7a0286a2e82",
+  "stage": "IMPL_CODEX_CRUSHER_CAMP_S8",
+  "evidence": [
+    {
+      "check": "v1.2 离线单页已生成并校验",
+      "path": "final/play-standalone_v1.2.html",
+      "sha256": "6412fc2cd6a6ec10f9f49e8505e1777b1e090aca78f10d71698ff1a66e2b3133"
+    },
+    {
+      "check": "16:55 基线与锁定 SHA256 一致",
+      "path": "final/play-standalone.html",
+      "sha256": "5e5c4f7d7fccd66ff8388d5882086aa8506a5177682674c99cd43d673c3bfcc0"
+    },
+    {
+      "check": "v1.1 与锁定 SHA256 一致",
+      "path": "final/play-standalone_v1.1.html",
+      "sha256": "c15ff78a7c4b60b37a19b20cadf555b8ef62438e565f8f10e63d49ae719bf68f"
+    },
+    {
+      "check": "中文交付状态、实测和待验项",
+      "path": "_dispatch_s8_20261202/STATUS.md",
+      "sha256": "2b4ecb3cf084f2251ac5371a781e6ecadea684a53a5a567d1c1f54582370b2e0"
+    }
+  ]
+}

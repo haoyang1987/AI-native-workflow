@@ -1,0 +1,23 @@
+$omni-video-swap
+
+K2_007A01 COLOR_R1 正式资产替换（上色），第 2/4 段。不要改已通过的布局、运动、镜头、时序和玩法因果。本段须接上第 1 段末帧，保持连续。
+
+附件约定：
+- Video1 = seg02_12-26.mp4（全灰阶底片，全片 12.000–26.000s / S04–S06，720×900，30 fps，420 帧，14.000s）
+- Image1 = ref_hero_plaid.png（K2 正式主角：格子衫）
+- Image2 = ref_cast_roster.png（K2 角色总览，只取与底片人数/身份相符者，不要加未出场的机甲或闲角）
+- Image3 = ref_skeleton_minion.png（K2 正式骷髅小兵，用于尸潮）
+- 若附有第 1 段 last_frame，用它做段首接续，不要跳切。
+
+硬性约束：
+1. Follow @Video1 for camera path and blocking only; do not copy grey materials, blockout poses, or placeholder proportions.
+2. 用参考图的 K2 美式卡通画风与正式资产身份替换灰模。建筑比例若出现，须与原 K2 美术一致。
+3. 保持场景布局、对象数量与身份、运动路径与方向、事件时间、镜头轴线、画幅完全一致。不要新增或删除物体，不改变路线、胜负或交互状态。
+4. 本段仍是纵深道路走廊，灰模两侧基本没有建筑体块。不要新增大楼、基地或城市街区。
+5. 文字、数字、UI、HUD、血条、水印、字幕、按钮、Logo 一律不要生成。道路上门板/拾取装置保留几何位置与块面，不要重绘其上的文字或数字。
+   No text, no digits, no subtitles, no watermark, no captions, no labels, no HUD, no UI overlay of any kind.
+6. 本段源时长正好 14.000s。不要再按 15s 默认切点拆开；整段一次生成。若接口 duration 只能填 5/10/15，请用 15，生成后按 14.000s 裁回，不要补长运动。
+7. 本段结束于全片 26.000s，这是必须保留的段界。不要把 26s 接缝切在段中间。
+8. 输出竖屏 9:16，尽量保持 30 fps、720×900 或同比例更高清晰度。
+
+请按 omni-video-swap 技能完成本段并交付成片。

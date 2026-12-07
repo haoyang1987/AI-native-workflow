@@ -1,0 +1,14 @@
+# BRIEF · SLG_INTEL 2026-11-30 周一日报+周报（UX 派，hop=1，新口径试跑第三期周一）
+- 目标：08:45 Asia/Shanghai 前产出四份简体中文 UTF-8：RD/reports/slg_intel_20261130.md 与 _appendix.md；RD/reports/slg_weekly_20261130.md 与 _appendix.md。版式见 inputs/FORMAT_v3.md。本阶段截止 08:38 Asia/Shanghai。今日是周一，必须同时写日报和周报。
+- 执行机：公司 PC BJQJPC-0853 本轮 ListMachines 为 connected；抓取按 skill「能用现成脚本完成的，不另开模型会话」，走 box 既有管理脚本（与 11-20/11-23/11-24/11-25/11-26/11-27 回退路径相同），工作根 /workspace/tasks/SLG_INTEL/run_20261130（下称 RD）。不伪称 Codex EXIT_write。
+- 口径：浩洋 11-11 拍 POSITIONING_v1；11-13 晚改口径（日报更多创意灵感、多找可参考视频原型；日报每个工作日出、周报只周一出）。定位补记 inputs/POSITIONING_v1.1.md。本例程为「新口径试跑」，转不转常驻仍由浩洋决定。
+- 去重窗口：上次成功交件并已推送的是 2026-11-27（交件 07:15，Jarvis 已推飞书摘要卡）。今日只收 published_at 晚于 2026-11-27T07:15:00+08:00 的新内容。11-16、11-17、11-18、11-19、11-20、11-23、11-24、11-25、11-26、11-27 已入报条目一律不要再写入充数。inbox 最新为 jarvis_fyi_20261126.md（其后无新转条目），周报可引用 jarvis_fyi_20261113.md 及后续 inbox，不改写飞书结论。
+- 输入（只读，在 RD/inputs；SHA 交件前用 Python 对文件实算）：
+  - filter_rules.yaml v0.2 SHA 9280490b54f3200cddb0622ee3f7f224ed8ae03fadf66199a53e016f114fd4da（不动）
+  - sources.yaml v0.4 SHA a11456c217cf618da96340d31d043fa99b4cb5d9efc83b2a4f9239b058806b09（只含顶层指针 video_sources，不动）
+  - video_sources_v1.md SHA 90ca42796139e86b9f5056e9bb5a5a1ea468b62799794a8bbf3af6d1417f41b0（日报主扫）
+  - video_sources_scan_rules_v1.md SHA d27dc1f89cb6367827043f5158e038ccd2e0125974951c70aff476620252d58c（严格执行）
+  - FORMAT_v3.md SHA 65d05f3329dc1f7658954b362a02b3b16328ff47b29e426ef292e1a6800c5731
+- 规则：只把近 90 天有更新的源当日常扫描；TouchArcade、Homa、Voodoo、Lilith 公司频道、Kwalee、FunPlus 公司频道、Supersonic、Whiteout Survival 官方只保留防重复误核。Steam / IGN / GameTrailers / GameSpot / PC Gamer / Google Play 必须再按放置、经营、策略、生存、试玩广告筛，并核单条链接能打开。Last War、Age of Apes、Puzzles & Survival 可收视频但不要写成官方。Deconstructor of Fun 仍在 creators_disabled，PocketGamerbiz 只作背景，都不拿来凑视频原型条数。试玩广告合集频道缺口先接受，优先走 Google Ads Transparency；Meta / TikTok 广告库检索维持缺口，不要写成已能抓；Steam Next Fest 开展前不当日常源。纯商店版本变更不进日报（攒到周报）。X 上 Pocket Gamer 之类文字通稿不拿来凑数。产品原型不重复 weekly_candidates_*.md 已列产品（含 20261127 编号 94-103，重复只注编号）。「造个英雄」继续标链接待补。商店开发者名称与转述主体不一致处保持待验证，不改写飞书结论。
+- 正文：日报 6-8 条创意灵感，其中至少 3 条是可参考视频原型；不够也照发已有的并写明缺口，禁止写「今日无重点」。每条写「我们能怎么用」（对 K1/K2/NEO/孵化）。周报：开头一句话结论；2-3 条趋势判断，并给 K1/K2/NEO/孵化各自建议；竞品动态按公司到产品归类（含本周日报里的商店变更）；飞书周报/双周报只引结论挂链接、不重抓，飞书群内容未接入就写「飞书群未接入」；产品原型留产品策划判；AI 工具不超过 3 条。0 编造，事实/假设/待验证分开；数字只抄来源原值并注来源。链接先核验能打开。
+- 交付：文件落盘到 reports/ 即可，09:00 由 Jarvis 推飞书，UX 不推飞书、不发群。

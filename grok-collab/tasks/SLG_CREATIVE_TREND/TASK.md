@@ -383,3 +383,11 @@ Mac可见K1市场会话已用codex queue安全接续，turn 01a211f0-d738-7732-a
 - PDF `FINAL_INTEGRATED_REPORT.pdf` SHA256 `3cb145e83014d47e425c0068acaaf0ee7deb6cbee299928447a3269cb7072b9a`（24 页）
 - 父端已复核上述哈希，并核对 Gemini 原文 SHA256 `3677c03a55c5f3adddbadb102c9ac82aa259b058d0f240d175c71e4f1e08ccac`。数字自检文件写通过；本轮未新采集、未改 B1–B11 PARTIAL、未上传 AdClaw、未发飞书。
 - 口径与 11-25 主体报告判断对齐；新品与 Gemini 作为案例/独立意见并入，未升格为全市场占比或执行授权。
+
+## 2026-12-02 18:23 Asia/Shanghai · 总稿已本地合成（升级第 12 章，未上传）
+- 目录：`FINAL_INTEGRATED_20261202/`
+- HTML `FINAL_INTEGRATED_REPORT.html` SHA256 `b6b28b477a6a4c848ecb900123547b734562d647fe5914cab75993f516f80814`（698167 字节，完整正本，离线自包含）
+- PDF `FINAL_INTEGRATED_REPORT.pdf` SHA256 `f10071a675b38e1f198cfe454a3658028e7c3e30b5d27c6360e06071590f7d18`（873448 字节，33 页 A4；附件，WeasyPrint 生成）
+- 再次实核对照整合稿 `NEW_PRODUCT_MODULE/INTEGRATED_MODULE.md` SHA256 `9874f85536a95a9900fc45e2651a0af295a34773cb8514fe1ee0b2904e1e98c2`（26910 字节）。
+- 数字自检通过，广告窗口关键数字与 11-27 自检完全一致；B1–B11 仍为 PARTIAL。本轮未新采集、未进 Codex、未上传 AdClaw、未发飞书、未覆盖 11-25 / 11-27 目录或两份 11-25 独立稿。
+- 第 12 章已用四类结构升级原「合成取舍」：共同判断、分歧并列保留、仅 Gemini / 仅 Grok 各自待核证、缺证据不能写进结论，分开可见；两套分层未混用。

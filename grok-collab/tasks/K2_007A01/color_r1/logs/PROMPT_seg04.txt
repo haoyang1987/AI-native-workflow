@@ -1,0 +1,25 @@
+$omni-video-swap
+
+K2_007A01 COLOR_R1 正式资产替换（上色），第 4/4 段（末段）。不要改已通过的布局、运动、镜头、时序和玩法因果。本段须接上第 3 段末帧，保持连续。
+
+附件约定：
+- Video1 = seg04_38-end.mp4（全灰阶底片，全片 38.000–50.833s / S09–S10 至片尾，720×900，30 fps，385 帧，12.833s）
+- Image1 = ref_hero_plaid.png（K2 正式主角：格子衫）
+- Image2 = ref_cast_roster.png（K2 角色总览，只取与底片人数/身份相符者）
+- Image3 = ref_skeleton_minion.png（K2 正式骷髅小兵）
+- Image4 = ref_skeleton_boss01.png（K2 正式骷髅 BOSS 01）
+- Image5 = ref_skeleton_boss02.png（K2 正式骷髅 BOSS 02）
+- 若附有上一段 last_frame，用它做段首接续，不要跳切。
+- 本段后部有宣传棚/摩托车 CTA 镜头；没有单独的官方摩托车身份板，请按底片阻挡关系与 K2 美式卡通材质上色，不要另造车辆或场景布局。
+
+硬性约束：
+1. Follow @Video1 for camera path and blocking only; do not copy grey materials, blockout poses, or placeholder proportions.
+2. 用参考图的 K2 美式卡通画风与正式资产身份替换灰模。建筑比例若出现，须与原 K2 美术一致。
+3. 保持场景布局、对象数量与身份、运动路径与方向、事件时间、镜头轴线、画幅完全一致。不要新增或删除物体，不改变路线、胜负或交互状态。
+4. 48.467s 是宣传棚硬切，保留这次切镜，不要抹平。切镜前的道路段不要新增大楼或街区。
+5. 文字、数字、UI、HUD、血条、水印、字幕、按钮、Logo 一律不要生成。片尾「游戏标志」和「商店一 / 商店二」等 CTA/按钮文字不要重绘，留给合成层后叠。
+   No text, no digits, no subtitles, no watermark, no captions, no labels, no HUD, no UI overlay of any kind.
+6. 本段源时长 12.833s。不要再按 15s 默认切点拆开；整段一次生成。若接口 duration 只能填 5/10/15，请用 15，生成后按 12.833s 裁回，不要补长运动。
+7. 输出竖屏 9:16，尽量保持 30 fps、720×900 或同比例更高清晰度。
+
+请按 omni-video-swap 技能完成本段并交付成片。

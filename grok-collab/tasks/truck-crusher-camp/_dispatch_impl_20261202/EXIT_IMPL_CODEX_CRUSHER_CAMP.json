@@ -1,0 +1,33 @@
+{
+  "result": "FAIL",
+  "session": "01a236a7-859d-71d2-adee-0a6e15113491",
+  "stage": "IMPL_CODEX_CRUSHER_CAMP",
+  "evidence": [
+    {
+      "check": "新离线自包含单页，集成重播与语法检查通过",
+      "path": "final/play-standalone_v1.1.html",
+      "sha256": "c15ff78a7c4b60b37a19b20cadf555b8ef62438e565f8f10e63d49ae719bf68f"
+    },
+    {
+      "check": "16:55 基线 SHA256 与 BRIEF 一致",
+      "path": "final/play-standalone.html",
+      "sha256": "5e5c4f7d7fccd66ff8388d5882086aa8506a5177682674c99cd43d673c3bfcc0"
+    },
+    {
+      "check": "实施状态、使用入口、验收结果及实机待验项",
+      "path": "_dispatch_impl_20261202/STATUS.md",
+      "sha256": "8da6778e36ff7ee8f2770f64d85f11de8e21c56f9c1022a5ca2b0a57514d0436"
+    },
+    {
+      "check": "玩法配置与 16:55 基线内嵌配置一致",
+      "path": "final/src/config/game-config.js",
+      "sha256": "107df18f30f056f7e9fc43c5c4936046563cfe1478b474ae266cb28f7a891bf3"
+    }
+  ],
+  "runner_fail": [
+    "missing evidence: final/play-standalone_v1.1.html",
+    "missing evidence: final/play-standalone.html",
+    "missing evidence: _dispatch_impl_20261202/STATUS.md",
+    "missing evidence: final/src/config/game-config.js"
+  ]
+}

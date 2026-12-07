@@ -1,0 +1,86 @@
+body.rescue-playing {overflow:hidden;background:#192624}
+body.rescue-playing>.mast {visibility:hidden}
+.rescue-document #skins,.rescue-document #groundSkins,.rescue-document [data-tool="island"] {display:none}
+.r6-coordinate {display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.r6-coordinate input {width:7em}
+#rescue006 {
+  --paper:#eae8d9;--muted:#acb8ae;--gold:#e9be72;--rule:#46544d;
+  position:fixed;inset:0;z-index:100;color:var(--paper);color-scheme:dark;
+  font-family:Barlow,"Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+  display:flex;align-items:center;justify-content:center;gap:clamp(30px,5vw,84px);
+  background:radial-gradient(ellipse at 36% 47%,#38453c 0,#25322d 33%,#17241f 70%,#16201e);
+  user-select:none;-webkit-user-select:none;overflow:hidden;
+}
+#rescue006 * {box-sizing:border-box}
+#rescue006 h1,#rescue006 h2,#rescue006 p {margin:0}
+#rescue006 button {color:inherit;font:inherit;letter-spacing:normal;cursor:pointer}
+#rescue006 button:focus-visible {outline:2px solid var(--gold);outline-offset:3px}
+.r6-frame {height:min(100dvh,177.77778vw);aspect-ratio:9/16;flex:none;position:relative;
+  box-shadow:0 16px 80px #0d18199c,0 0 0 1px #7e8c7640;background:#303e38}
+.r6-screen,.r6-screen canvas {position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.r6-screen {overflow:hidden}
+.r6-screen canvas:focus {outline:0}
+.r6-hud {position:absolute;top:max(2.5%,env(safe-area-inset-top));left:4%;display:flex;align-items:center;
+  color:#f9f2dc;background:#192c29e6;border:1px solid #bbbd914f;border-radius:5px;
+  box-shadow:0 3px 12px #1e231f52;pointer-events:none}
+.r6-hud span {display:flex;align-items:center;gap:5px;padding:6px clamp(6px,1vw,11px);font-size:clamp(11px,1.8vh,16px)}
+.r6-hud span+span {border-left:1px solid #8ba18c5e}
+.r6-hud svg {width:16px;height:16px;color:#dfb78d}
+.r6-hud span:nth-child(2) svg {color:#ecc262}
+.r6-hud span:nth-child(3) svg {color:#a7c9b3}
+.r6-hud b,.r6-ledger b {font-variant-numeric:tabular-nums}
+.r6-joy,.r6-swing {position:absolute;bottom:6%;touch-action:none;-webkit-tap-highlight-color:transparent}
+.r6-joy {left:7%;width:23%;aspect-ratio:1;border-radius:50%;background:#1c292950;
+  border:1px solid #f2e7c782;box-shadow:inset 0 0 0 5px #e5e4c715,0 2px 10px #26362e30;cursor:grab}
+.r6-joy:active {cursor:grabbing}
+.r6-joy:after,.r6-joy:before {content:"";position:absolute;background:#eddfc6a6;pointer-events:none}
+.r6-joy:after {width:1px;top:7%;bottom:7%;left:50%}
+.r6-joy:before {height:1px;left:7%;right:7%;top:50%}
+.r6-joy i {position:absolute;left:50%;top:50%;width:38%;height:38%;transform:translate(-50%,-50%);
+  z-index:1;background:linear-gradient(145deg,#e6dfc7ca,#c8c5aaae);border:1px solid #faf3d1;
+  box-shadow:0 2px 9px #21322b8c;border-radius:50%;pointer-events:none}
+#rescue006 .r6-swing {right:8%;width:18%;aspect-ratio:1;border-radius:50%;display:grid;gap:0;align-content:center;
+  justify-items:center;border:1px solid #f0ce8bcc;background:#3e3925b8;color:#ffe6ac;box-shadow:inset 0 0 0 4px #f8d89d19}
+.r6-swing svg {width:36%;height:auto}
+.r6-swing span {font-size:clamp(9px,1.5vh,13px);font-weight:700}
+#rescue006 .r6-swing:active {background:#78582fcc}
+.r6-notice {position:absolute;top:11%;left:50%;transform:translateX(-50%);padding:7px 12px;max-width:92%;
+  width:max-content;background:#172823e8;color:#ffe4ae;border-radius:4px;font-size:13px;pointer-events:none}
+.r6-loading {position:absolute;inset:0;display:grid;place-content:center;text-align:center;
+  padding:24px;background:#25352e;color:var(--paper);font-size:15px}
+#rescue006 [hidden] {display:none!important}
+.r6-side {width:clamp(220px,23vw,290px);flex:none}
+.r6-id {color:#b9c4b7;font-size:12px;letter-spacing:.15em;display:flex;align-items:center;gap:9px}
+.r6-id strong {background:#d8b778;color:#27342c;padding:2px 7px;font:700 13px/1.2 "Courier New",monospace;letter-spacing:.08em}
+#rescue006 .r6-title h1 {font-size:clamp(35px,3.6vw,53px);font-weight:800;letter-spacing:.05em;line-height:1.22;
+  margin-top:13px;color:#f3e9d2}
+.r6-title {padding-bottom:clamp(16px,3.4vh,34px);border-bottom:1px solid var(--rule)}
+.r6-order {padding:clamp(17px,3.7vh,34px) 0 clamp(12px,2.5vh,23px)}
+#rescue006 h2 {font-size:11px;font-weight:600;letter-spacing:.16em;color:#a7b9a8;margin-bottom:10px}
+#rescue006 .r6-order p {font-size:clamp(17px,1.7vw,23px);font-weight:650;color:#eed9a9;line-height:1.52}
+.r6-ledger {display:flex;gap:clamp(18px,3vw,42px);padding-bottom:clamp(14px,3.0vh,28px);border-bottom:1px solid var(--rule)}
+.r6-ledger>div {display:grid;gap:4px}
+.r6-ledger span {color:var(--muted);font-size:12px}
+.r6-ledger b {font-weight:550;font-size:15px}
+.r6-controls {padding:clamp(15px,3vh,27px) 0;border-bottom:1px solid var(--rule)}
+#rescue006 .r6-controls p {display:flex;align-items:center;gap:9px;font-size:13px;line-height:1.65;color:#dce0d4;margin:6px 0}
+.r6-controls kbd {display:inline-flex;align-items:center;justify-content:center;min-width:49px;padding:0 5px;
+  font:600 11px/19px "Courier New","Microsoft YaHei",monospace;border:1px solid #70816e;
+  border-radius:3px;color:#e3e2cf;background:#39463c}
+#rescue006 .r6-controls .r6-help {display:block;color:var(--muted);font-size:12px;margin:10px 0 0}
+.r6-tools {display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:clamp(12px,2.4vh,22px)}
+#rescue006 .r6-tools button {border:1px solid transparent;display:flex;align-items:center;gap:7px;padding:6px 0;
+  background:transparent;color:#c3cfc0;font-size:12px;text-align:left}
+#rescue006 .r6-tools button:hover {color:var(--gold)}
+.r6-tools svg {width:16px;height:16px}
+#rescue006 .r6-menu {display:none;position:absolute;right:4%;top:2.5%;background:#1a2b25d6;
+  border:1px solid #c5cbac75;border-radius:4px;padding:3px 8px;font-size:17px}
+#rescue006.clean .r6-side,#rescue006.clean .r6-hud,#rescue006.clean .r6-joy,
+#rescue006.clean .r6-swing,#rescue006.clean .r6-notice,#rescue006.clean .r6-menu {display:none}
+@media(max-width:770px),(max-height:520px) {
+  #rescue006 {gap:0}
+  .r6-side {display:none}
+  #rescue006 .r6-menu {display:block}
+  #rescue006.menu-open .r6-side {position:absolute;display:block;right:0;top:9%;max-height:88%;
+    overflow:auto;width:min(300px,80vw);padding:20px;background:#22332af7;border:1px solid #6e7d67;box-shadow:0 8px 35px #10181191}
+}

@@ -1,57 +1,40 @@
-# 006 工作流 v2 技术说明冻结登记（当前：v1.2 + v1.3 增补）
+# 006 工作流 v2 技术说明冻结登记（当前：v1.2 + v1.3 + v1.4 + v1.5 增补 + v1.5 新坐标表）
 
-登记时间：2026-11-28 21:58（Asia/Shanghai）
-登记人：Jarvis（官方 `EXIT_TECH_PLAN_v1_3.json` 为 PASS。父端复算 EXIT、候选增补稿、资产盘点、现网 v1.2 技术说明与上一版冻结登记字节后核冻。写稿完成不等于已冻结；核冻不等于能玩或可交实拖。）
+登记时间：2026-11-30 19:05（Asia/Shanghai）
+登记人：Jarvis（浩洋于 18:14 原话要求：场景靠近视频的布局而不是上一版；操作只需单摇杆移动，铁球靠移动惯性甩起。18:20 已登记 v1.5 增补。2026-11-30 19:05 父端核收正式包后，把实现交回的新坐标表收入冻结。**不改写** v1.2 正文、v1.3 / v1.4 / v1.5 增补、创意方案、效果目标与已冻 CONFIG 快照的字节。）
 
-上一版 v1.2 登记保留在 `FREEZE_TECH_PLAN.md.bak_v1.2`（SHA256 `7cdde285fe341846e270a74371e7382751961e697be8895812d786c7999ab5c9`，7013 字节）。v1.1 / v1.0 对照备份路径不变。**v1.2 技术说明正文 `TECH_PLAN.md` 字节未改**，v1.3 作为增补与它配套阅读，不替换、不改写 v1.2 正文。实现须同时认本文件里的当前路径与 SHA256。
+上一版登记（v1.5 增补已登记、新坐标尚未冻结）保留在 `FREEZE_TECH_PLAN.md.bak_v1.5`（SHA256 `573f620538c3f3c2e7a5eebd3c30de3f6f74cf5f63fbe45fb86c389838f7125a`，6064 字节）。更早的 `FREEZE_TECH_PLAN.md.bak_v1.4` 仍为 `0a6ecf11347b47f58814760e21db9888ebfe5c2bba123f4380a094c7e1d5ff40`（8372 字节）。**v1.2 技术说明正文、v1.3 增补、v1.4 增补、v1.5 增补字节未改**，本轮只新增已核收的新坐标表。实现须同时认本文件里的当前路径与 SHA256。
 
-本轮依据：已核效果目标 `EFFECT_GOALS_v1_3.md`，以及 Jarvis 21:36 三项拍板 `EFFECT_GOALS_v1_3_DECISIONS.md`。创意方案第九章建议改值仍不得写入实现契约。
+本轮依据：浩洋 2026-11-30 18:14 拍板 `layout_inertia_v1_5/DECISIONS_v1_5.md`，以及 19:05 核收的 `COORDINATES_IMPLEMENT_v1_5.md`。创意方案第九章建议改值仍不得写入实现契约。
 
 ## 当前冻结对象
 
-不得改下列文件字节。实现会话只认这里的路径与 SHA256。
+不得改下列文件字节。实现会话只认这里的路径与 SHA256。被 v1.5 解冻或覆盖的项以 v1.5 增补与本表新坐标为准；v1.5 未列出的战斗数值、双门、半径、质量、链长和升棚/升球花费，仍认 v1.4 / v1.2 / v1.3。v1.2 第 3 节坐标与独立 swing 输入对本版不再作为不可改准绳，旧正文字节仍不改写。
 
 | 文件 | 盒上路径 | SHA256 |
 | --- | --- | --- |
-| 技术说明 v1.2（正文未改） | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/TECH_PLAN.md` | `c4b227eefd02d6edbedea0f1ce759f104f90d4aa326e464c39e06d1ac8e0cb49`（34285 字节） |
-| 技术说明增补 v1.3 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/TECH_PLAN_v1_3.md` | `4743f1c87c51a93178c316c3ce5b1e979da99671e8bdd01fc72b5952a342d4fa`（8201 字节） |
+| 技术说明 v1.2（正文未改；第 3 节坐标与独立甩球输入已被 v1.5 覆盖） | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/TECH_PLAN.md` | `c4b227eefd02d6edbedea0f1ce759f104f90d4aa326e464c39e06d1ac8e0cb49`（34285 字节） |
+| 技术说明增补 v1.3（正文未改） | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/TECH_PLAN_v1_3.md` | `4743f1c87c51a93178c316c3ce5b1e979da99671e8bdd01fc72b5952a342d4fa`（8201 字节） |
+| 技术说明增补 v1.4（拓展战斗；正文未改） | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/expand_combat_v1_4/TECH_PLAN_v1_4.md` | `3181138b0826c65d7285e591491f32584b971b95636d7e067e6b36f5f9d3f555`（5866 字节） |
+| v1.4 已批数值增补（正文未改） | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/expand_combat_v1_4/CONFIG_V1_4_ADDENDUM.json` | `2bbcbb0228fe169ea2101705b1431ed5828916d9a430deffa72e889c12d6aab5`（2938 字节） |
+| v1.4 行动表与空间表（正文未改；布局对标与操作被 v1.5 覆盖） | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/expand_combat_v1_4/LEVEL_PLAN.md` | `fc92ae043801fedf319ff4a99bec68e2d6deae3e1ac476195a49b151c477f11e`（8036 字节） |
+| v1.4 拍板记录（正文未改） | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/expand_combat_v1_4/DECISIONS_v1_4.md` | `daf889e5ab228bb7846c6bfc336f86f139ec0d49ddab9fb143c0ed25fa31355d`（1659 字节） |
+| v1.4 用词锁定（正文未改） | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/expand_combat_v1_4/WORDING.md` | `6738499bc619e3f2147094da0c6c6a5abcdd12265bc78944c10e37aeb1f3f8b8`（379 字节） |
+| 技术说明增补 v1.5（原片布局与惯性甩球） | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/layout_inertia_v1_5/TECH_PLAN_v1_5.md` | `c5dbcff4fae1b74fcfa508f553e7e2d6adff3c08f5bb31b0f6b71476840b4f51`（4019 字节） |
+| v1.5 已批契约增补 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/layout_inertia_v1_5/CONFIG_V1_5_ADDENDUM.json` | `ece794e6efa2d9dd16f1d7de1c4243c65a9d549eb49a1c3b42f74a4ff670080a`（2075 字节） |
+| v1.5 行动表与空间表补表 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/layout_inertia_v1_5/LEVEL_PLAN_v1_5.md` | `325e23329ea0bd7e75216a98cce176b5a637a514e5b021b6718a0c1274b5e38f`（1908 字节） |
+| v1.5 拍板记录 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/layout_inertia_v1_5/DECISIONS_v1_5.md` | `4630e12e26109a96eb236144f378f3d18d8e31eaa71a9fbbd54381c4a279b96e`（1598 字节） |
+| v1.5 用词锁定 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/layout_inertia_v1_5/WORDING.md` | `6738499bc619e3f2147094da0c6c6a5abcdd12265bc78944c10e37aeb1f3f8b8`（379 字节） |
+| v1.5 实现交回并已冻结的新坐标表 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/layout_inertia_v1_5/COORDINATES_IMPLEMENT_v1_5.md` | `5eb316bdb6bfaed503e6563bb5723fc1828538c0b9ac189186b52538158cc56b`（4658 字节） |
 | v1.3 资产实盘 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/K2_ASSETS_RAW_INVENTORY_v1_3.md` | `9d7199aa53e141bf6a2a09bc05529b96beed60f0f73ae2a870ed62fbedd316bf`（2192 字节） |
 | 效果目标 v1.3 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/EFFECT_GOALS_v1_3.md` | `248ebff00c7a10c21a321661983550609eb8454a44ef2e1f004e6e300b2901d7`（14960 字节） |
 | 三项拍板 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/EFFECT_GOALS_v1_3_DECISIONS.md` | `0ccf6fd5ec3105e2736a828d624127498d6aee2d424abe0d0603fc59039f3c14`（1775 字节） |
-| 创意方案 v1（效果目标；第九章两项仍只作观察） | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/CREATIVE_PLAN.md` | `931f0ae9557ff55f69cece32a6c522283f6137ab98b784dda690af881f055a6f` |
-| 已冻 CONFIG 快照 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/inputs/CONFIG_APPROVED_SNAPSHOT.json` | `90f61c67fe504c87a9a97a12175599a48a90c1f75df4ec43c38de57ec270862e` |
-| 冻结 v1.2 登记对照备份 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/FREEZE_TECH_PLAN.md.bak_v1.2` | `7cdde285fe341846e270a74371e7382751961e697be8895812d786c7999ab5c9`（7013 字节） |
-| 冻结 v1.1 对照备份 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/TECH_PLAN.md.bak_freeze_v1_1` | `e52e57141e1eb6443c59570c30ded83ef1861624f612b7ba4348500df3d17646`（31105 字节） |
-| 冻结 v1.0 对照备份 | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/TECH_PLAN.md.bak_freeze_v1` | `dff4ab1ff77a386a364d55d05719f931c5a0733a7d80183b1052dcca29ac3630`（21745 字节） |
+| 创意方案 v1（效果目标；第九章两项仍只作观察） | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/CREATIVE_PLAN.md` | `931f0ae9557ff55f69cece32a6c522283f6137ab98b784dda690af881f055a6f`（22496 字节） |
+| 已冻 CONFIG 快照（字节未改，v1.4 / v1.5 数值另见增补，不覆盖本文件） | `/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/inputs/CONFIG_APPROVED_SNAPSHOT.json` | `90f61c67fe504c87a9a97a12175599a48a90c1f75df4ec43c38de57ec270862e`（2476 字节） |
 
-写稿会话：`01a22267-cf2f-7252-b9ba-0b8edfdecee5`（实现不得 resume 此会话，也不得 resume 写稿 `01a21d0f`、失败实现 `01a21db6` / `01a21fac`、修订 `01a21e20` / `01a220d8`、实现 v1.2 hop1 `01a22165`、hop2 `01a2216d`、hop3 `01a221c5-9595-71e1-b190-5009f74b976e`）
-工作目录：`C:\Users\Administrator\codex-runs\006_workflow_v2_techplan_v1_3`
-HEADER：2026-11-28 21:46:02 Asia/Shanghai，`gpt-6.2-astra` / `ultra` / `default`，`priority_open=false`，sandbox `workspace-write`。官方 EXIT 2026-11-28 21:53:42，result=PASS，无未结 ASK，SHA256 `75c9d108686056e88583748494ba9a9b098f114fe25d906bdf4171f9ed46c9cb`（3629 字节），盒上 `write_techplan_v1_3/EXIT_TECH_PLAN_v1_3.json`。
-候选增补稿（现已安装为现网 `TECH_PLAN_v1_3.md`，含文首「待 Jarvis 核冻」原句，冻结后不改其字节）SHA256 `4743f1c87c51a93178c316c3ce5b1e979da99671e8bdd01fc72b5952a342d4fa`。
-BRIEF：盒上原件（未追加截止行）SHA256 `3336417060df7f0ddbdd2eda9cece0c63b9101c8dd0cfde140f38b43173f7653`（11606 字节）；工作目录副本（已追加截止行）SHA256 `abc02d1c55d07c83cc0a56901c1de719d7defcedf91a1d19229eaa9da274c452`（11690 字节）。EXIT 证据指向工作目录副本，父端已用 `BRIEF_WRITE_TECH_PLAN_v1_3.md.workdir_post_deadline` 复算一致，不视为改写会话原件。
+## 本轮覆盖关系（实现必须遵守）
 
-## 本轮纳入冻结的增补（相对仍有效的 v1.2）
-
-- **人带着链转**：行进方向与挥动转角分开；按住时从当前姿势累进连续转角，原地能转，边走边甩时脚点仍沿输入方向移动。髋带动躯干转向，支撑脚着地段留在原位。手臂 IK 贴到与模拟相同的唯一世界握点；关闭手臂修正后也应读得出人在转。
-- **握把发力甩开、有牵引、有份量**：发力点在握把；球离身后握把略领先球，沿行进方向做功。传力沿用 v1.2 运动学握把、八段动态链和单个动态 CCD 球，由 Rapier 求解。转圈、甩链、砸墙只对标 006 原片；指定研发录屏只作观感与完成度最低条。不引入群岛工坊 HTML、移动城堡玩法或 16:9 编辑器壳。玩法仍为单球三档。
-- **砸墙进房**：沿用已批双门（相对速度 ≥4 m/s，且同步正法向冲量合计 ≥1.15 Ns），技术方案不改门。用加强后的甩动砸开 `A-front` 实砖，再从同一破口走进 A 房。若加强甩动后实拖仍不能稳定砸开，先停报 Jarvis，不默改已批 CONFIG。
-- **默认就是 K2 角色，建筑逐件落实**：英雄和三名幸存者必须接 v0.2 K2_SKIN。本趟实盘 `k2_assets_raw` 共 893 个文件；散装 93 个 FBX 均为角色/配件，0 个 GLB/glTF；未核出可直接进包的仓棚、牌楼、可破砖墙或铺地网格。能转进包的建筑逐件替换；缺网格部位保留冻结外壳，用与 K2 协调的正式材质覆盖，不现编资产、不为贴图改已冻尺度。不等建筑凑齐再交包，交包时分列实换模型、正式材质覆盖和剩余缺口。
-
-## 仍不可改的尺度、经济账与门
-
-与 v1.2 相同，增补未改这些契约：
-
-- 墙顶与碰撞顶 2.40 m；完整石砖 0.561×0.362×0.420 m，6 皮。
-- 仓棚顶 3.00 / 3.42 / 3.84 m；牌楼梁顶 2.94 m；门洞梁下净高 2.30 m、门净宽 3.00 m。
-- 球 1/2/3 档半径 0.34 / 0.425 / 0.51 m，每档刚体总质量 2.80 kg；串联总有效约束长 2.16 m；英雄原缩放。
-- 沿用 v1.2 布局坐标、43° 正交俯角与 `camera_width=10.8`。资产适配既有包络；效果确须动镜头或坐标时只列待拍板，涉及冻结数值由浩洋批。
-- 经济账：每怪 6 币共 36 币，升球 10 / 12 币；全拆 36 砖，升棚 8 / 12 砖，容量 8 / 12 / 16。
-- 砸墙速度门 4 m/s 与冲量门 1.15 Ns 不改。创意第九章两项仍只作观察。硬约束仍为 Three.js + Rapier，不以研发编辑器为底座。
-
-## 实现门禁（由 Jarvis 控）
-
-按浩洋 2026-11-28：不要因为不影响效果的细节问题终止流程；直接交可在 Chrome／Edge 实拖的正式包，不要只交截图或短录屏就停。v1.2 登记里的解析余量和避让关系仍作布局依据，但毫米级取证或其它不影响本次交包效果的细节，不得再拿来停流程。若加强甩动后仍不能稳定砸开可破坏墙，或必须动已冻尺度／经济账／双门，先停报 Jarvis，不得在实现里自批解冻或默改 CONFIG。
-
-## 下一步
-
-可玩素材另开**新的**实现会话，优先公司 PC。默认 6.2 sol max / default，禁 priority。禁止 resume 上述任一旧会话，包括本轮写稿会话。只带本冻结对象（v1.2 正文 + v1.3 增补及上表 SHA）、效果目标与三项拍板、已冻 CONFIG。不改仍冻结的尺度、经济账与双门。发现技术说明有错则停止实现、交回修订并重新冻结。本轮核冻不能写成能玩或可交实拖；实现完成后以可运行正式包交浩洋实拖。
+- 布局坐标：按 006 原片重摆，不对标上一版（EFFECT_3）。第 3 节旧坐标与 v1.4 Boss 脚点不再作为准绳。实现交回的新坐标表已于 2026-11-30 19:05 收口后冻结，见上表 `COORDINATES_IMPLEMENT_v1_5.md`。C-boss 脚点为 (1.40, −19.18)，面朝 +Z；左侧长凳为 `base-bench-left` (−4.28, 9.55)。
+- 输入：只保留移动意图；独立甩球输入和按住驱动握把已解冻移除。
+- 战斗与经济数值、半径、质量、链长、双门、升棚升球花费仍认 v1.4 增补与旧稿，不得默改。
+- 转圈验收原话不变：身体跟着动，不能只有铁链在甩。须在只用单摇杆走位时成立。「握把发力甩开」不再作为单独操作门，改看惯性能否把球甩开并仍有份量。转圈不得挤进左侧长凳。

@@ -1,0 +1,23 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+import pathlib, sys
+p = pathlib.Path(sys.argv[1])
+b = p.read_bytes()
+t = b.decode("utf-8", errors="surrogateescape")
+print("BYTES", len(b))
+print("FFFD", t.count("�"))
+print("HAS_CHARSET", "charset=utf-8" in t.lower())
+print("TITLE_OK", "v8.3.8" in t)
+print("CURRENT_LIB", "当前库（v8.3.8）" in t)
+print("DAILY78", "灵感日报（78）" in t)
+print("DAILY_RANGE", "灵感日报去重后 78 条（2026-11-16 至 2026-12-01）" in t)
+print("DAILY01", 'id="daily-2026-12-01"' in t)
+print("DAILY30", 'id="daily-2026-11-30"' in t)
+print("ITEM01", 'id="daily-20261201-01"' in t)
+print("ITEM04", 'id="daily-20261201-04"' in t)
+print("W6_84", 'id="dir-inc-w6-84"' in t)
+print("W6_93", 'id="dir-inc-w6-93"' in t)
+print("CARDS", t.count('class="card daily-card"'))
+print("TITLE_TAG", "K2 新包装与新孵化参考原型库 · v8.3.8 · 2026-12-01" in t)
+print("CHANGELOG", 'id="changelog-v8-3-8"' in t)
+print("INC_TAB", "新孵化项目（58 + 研究 4）" in t)
