@@ -1,5 +1,7 @@
 # 环境架构
 
+2026-12-08 批准的[三引擎架构主本](architecture/tri-engine-grokbot-gemini-codex.md)定义 Grok Bot、Gemini 与 Codex 的分工。[迁移路线图](plans/2026-12-08-phase0-to-3-roadmap.md)记录已验收的本机变更与现网切流条件。以下为现行工作区和数据路由。
+
 ```text
 main（共享、受审阅）
 ├── .agents/skills/        可复用调度能力

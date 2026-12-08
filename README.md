@@ -30,6 +30,7 @@
 
 ## 仓库与进展入口
 
+- [三引擎架构主本](docs/architecture/tri-engine-grokbot-gemini-codex.md) · [100× 蓝图](docs/architecture/2026-12-08-first-principles-100x-blueprint.md) · [Phase 0 实测与后续门槛](docs/plans/2026-12-08-phase0-to-3-roadmap.md)
 - 本仓库：共享工作流、项目契约、Skill、模板和经过审阅的文本记录。
 - [AI-codex-taskboard](https://github.com/haoyang1987/AI-codex-taskboard)：独立私有看板软件仓库；候选分支和预览不等于已上线版本。
 - [Skill 卡片预览](docs/rollouts/2026-09-12-skill-catalog-cards.md)：类型分组、卡片与详情已完成预览，未作为生产版本启用。
