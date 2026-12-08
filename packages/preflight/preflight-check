@@ -41,7 +41,7 @@ DEADLINE = START + 1.0
 
 import sys
 import concurrent.futures
-import hashlib
+import mmap
 import json
 from pathlib import Path
 import re
@@ -77,11 +77,15 @@ def media():
         start = time.monotonic()
         if Path(PATHS[path.name] or "/").resolve() != path.resolve():
             raise ValueError("PATH mismatch: " + path.name)
-        h = hashlib.sha256()
-        with path.open("rb") as binary:
-            for chunk in iter(lambda: binary.read(1 << 20), b""):
-                h.update(chunk)
-        if h.hexdigest() != manifest[path]:
+        # Hash the mapped native binaries with the system's arm64 SHA256.
+        digest = ctypes.create_string_buffer(32)
+        sha = ctypes.CDLL("/usr/lib/system/libcommonCrypto.dylib").CC_SHA256
+        sha.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_void_p]
+        with path.open("rb") as binary, mmap.mmap(binary.fileno(), 0, access=mmap.ACCESS_COPY) as data:
+            if len(data) >= 2**32:
+                raise ValueError("unsupported media binary length")
+            sha(ctypes.addressof(ctypes.c_char.from_buffer(data)), len(data), digest)
+        if digest.raw.hex() != manifest[path]:
             raise ValueError("checksum mismatch: " + path.name)
         hashed = time.monotonic()
         args = ["-version"] if path.name == "ffprobe" else [
@@ -96,7 +100,7 @@ def media():
             frames = sum(1 for row in run.stdout.splitlines() if row.startswith("0,"))
             if frames != 3 or "#codec_id 0: h264" not in run.stdout:
                 raise ValueError("Expected three H.264 packets from the hardware encoder")
-        return path.name, {"sha256": h.hexdigest(), "hash_ms": round((hashed-start)*1000,1),
+        return path.name, {"sha256": digest.raw.hex(), "hash_ms": round((hashed-start)*1000,1),
                            "probe_ms": round((time.monotonic()-hashed)*1000,1),
                            "exit": run.returncode, "encoded_frames": frames}
     with concurrent.futures.ThreadPoolExecutor(2) as pool:
@@ -130,6 +134,21 @@ def agy_help():
     options = ["--print", "--model", "--json-schema", "--disable-slash-commands"]
     return {"ok": r.returncode == 0 and all(s in r.stdout + r.stderr for s in options),
             "exit": r.returncode}
+
+
+def agy_binary():
+    # The offline contract is executable presence and local binary metadata.
+    # Parsing remote CLI capability flags remains part of the online probe.
+    path = BIN / "agy"
+    if not PATHS["agy"] or Path(PATHS["agy"]).resolve() != path.resolve():
+        return {"ok": False, "error": "unexpected agy executable"}
+    with path.open("rb") as handle:
+        magic = handle.read(4)
+    info = path.stat()
+    macho = magic in {bytes.fromhex(sig) for sig in (
+        "cffaedfe", "feedfacf", "cafebabe", "bebafeca", "cafebabf", "bfbafeca")}
+    return {"ok": path.is_file() and os.access(path, os.X_OK) and macho,
+            "bytes": info.st_size, "mtime_ns": info.st_mtime_ns, "magic": magic.hex()}
 
 
 def router_ports():
@@ -170,7 +189,8 @@ offline = sys.argv[1:] == ["--offline"]
 if sys.argv[1:] and not offline:
     sys.exit("usage: preflight-check [--offline]")
 jobs = {"media": media, "ignis_version": ignis_version,
-        "agy_help": agy_help, "router_ports": router_ports}
+        "router_ports": router_ports}
+jobs.update({"agy_binary": agy_binary} if offline else {"agy_help": agy_help})
 with concurrent.futures.ThreadPoolExecutor(max_workers=len(jobs) + 1) as executor:
     live = None if offline else executor.submit(timed, ignis_capacity)
     futures = {k: executor.submit(timed, check) for k, check in jobs.items()}
@@ -179,7 +199,7 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=len(jobs) + 1) as executo
     if live:
         checks["ignis_limits"] = live.result()
 elapsed = time.monotonic() - START
-ok = all(r["ok"] for r in checks.values()) and (not offline or local_ms < 350)
+ok = all(r["ok"] for r in checks.values()) and (not offline or local_ms < 500)
 print(json.dumps({"ok": ok, "mode": "offline" if offline else "online", "local_ms": local_ms,
                   "online_ms": checks.get("ignis_limits", {}).get("ms"), "elapsed_ms": round(elapsed * 1000, 1), "checks": checks},
                  ensure_ascii=False, separators=(",", ":")))

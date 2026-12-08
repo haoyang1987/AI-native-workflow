@@ -133,11 +133,12 @@ export async function createView(canvas,spec,assets={},options={}) {
       let kind=i.asset && assets[i.asset]?'glb:'+i.asset:i.kind;
       if(i.mutated && kind==='boss')kind='mutant';
       if(i.label)labels.push(i);
+      if(i.kind==='impact-number')continue;
       if(solid.has(i.kind)){
         const sw=Math.max(.3,i.w||.5),sd=Math.max(.32,i.d||.5);
         mesh('shadow').add(x+.065,.014,z+.065,sw*1.34,1,sd*1.65,rot,white);
       }
-      const color=tint(i.color,kind==='tracer'||kind==='chain');
+      const color=tint(i.color,['tracer','chain','field','flare'].includes(kind));
       const seed=typeof i.id==='number'?i.id*1.721:x*3.3+z*.94;
       if(kind==='tracer'){
         const tx=i.x2??x,tz=i.z2??z,dx=tx-x,dz=tz-z;
@@ -164,10 +165,10 @@ export async function createView(canvas,spec,assets={},options={}) {
     gl.uniform4f(u.framing,2*c.heroBottom-1,focus,...shake);
     gl.uniform1f(u.tick,poseTick);gl.uniform1f(u.travel,travel);calls=0;
     for(const [key,p] of pools){
-      if(!p.count||key==='shadow')continue;
+      if(!p.count||key==='shadow'||key==='field')continue;
       const actor=!!p.clips;
       gl.uniform1i(u.actor,actor);
-      gl.uniform1i(u.mode,actor?2:(key==='road'||key==='ground')?3:key==='tracer'?4:0);
+      gl.uniform1i(u.mode,actor?2:key==='road'&&spec.skin?.lookdev?6:(key==='road'||key==='ground')?3:(key==='tracer'||key==='flare')?4:0);
       if(actor){
         const clip=p.clips.run || p.clips.idle;
         gl.uniformMatrix4fv(u['bones[0]'],false,clip[Math.floor(poseTick/2)%clip.length]);
@@ -177,6 +178,7 @@ export async function createView(canvas,spec,assets={},options={}) {
     }
     gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
     gl.uniform1i(u.actor,0);gl.uniform1i(u.mode,1);calls+=mesh('shadow').draw();
+    if(pools.has('field')){gl.uniform1i(u.mode,5);calls+=mesh('field').draw();}
     gl.disable(gl.DEPTH_TEST);
     calls+=drawHud(scene,c,tick,labels,shake);gl.depthMask(true);
     if(query){gl.endQuery(ext.TIME_ELAPSED_EXT);pending.push(query)}

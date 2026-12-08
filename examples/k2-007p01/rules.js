@@ -249,9 +249,12 @@ export function scene(s,spec) {
   }
   for(const n of r.nodes.slice(s.nodeIndex)) if (n.z-s.distance<10) {
     const gun=n.type==='weapon', label=gun ? (n.value===1?'MK I':'MK II') : (n.type==='add'?'+':'×')+n.value;
-    add(n.id,gun?'weapon':'gate',n.x,n.z,gun?1.5:2.4,gun?1.65:2.45,0.24,gun?c.weapon:c.gate,{label});
+    const gateColor=n.type==='multiply'?(c.powerGate||c.gate):c.gate;
+    const gateWidth=c.lookdev?3.05:2.4;
+    add(n.id,gun?'weapon':'gate',n.x,n.z,gun?1.5:gateWidth,gun?1.65:2.45,0.24,gun?c.weapon:gateColor,{label});
+    if(c.lookdev && !gun)add(n.id+'-light','field',n.x,n.z,gateWidth*.94,2.4,.1,gateColor);
   }
-  for(const h of s.heroes) add(h.id,'hero',h.x,h.z,0.62,r.heroHeight,0.52,c.hero,{weapon:s.weapon,leader:h===s.heroes[0]});
+  for(const h of s.heroes) add(h.id,'hero',h.x,h.z,c.lookdev?.82:.62,r.heroHeight,c.lookdev?.73:.52,c.hero,{weapon:s.weapon,leader:h===s.heroes[0]});
   const targetPositions=new Map(s.heroes.map(h=>[h.id,h]));
   function facing(e){
     const to=targetPositions.get(e.target);
@@ -263,8 +266,28 @@ export function scene(s,spec) {
     {rot:facing(b),mutated:b.phase==='mutated',arm:b.arm,hpRatio:b.hp/r.bossHP,hit:clamp(1-(s.tick-b.hitAt)/4,0,1)});
   for(const t of s.shots) add('t'+t.id,'tracer',t.x,t.z,0.035,0.045,0.05,c.tracer,{x2:t.x2,z2:t.z2-s.distance,y:1.15,y2:t.y2});
   for(const e of s.bones) add('d'+e.id,'debris',e.x,e.z,0.48,0.23,0.38,c.enemy,{rot:e.id%6});
-  const hud={title:spec.title,subtitle:'SQUAD '+s.heroes.length+'  /  MK '+(s.weapon+1)};
+  if(c.lookdev){
+    for(const t of s.shots){
+      const flash=1.0-(s.tick-t.born)/5;
+      add('m'+t.id,'flare',t.x,t.z-.15,1.45*flash,.02,1.12*flash,'#ff8c31',{y:1.19,rot:t.id});
+      add('f'+t.id,'flare',t.x,t.z-.15,.81*flash,.02,.72*flash,'#fffad2',{y:1.21,rot:t.id});
+    }
+    for(const e of s.bones){
+      const age=(s.tick-e.born)/22;
+      for(let i=0;i<3;i++){
+        const a=e.id+i*Math.PI*2/3,rad=.22+age*.83,st=(1-age)*.46+.03;
+        add('v'+e.id+'-'+i,'flare',e.x+Math.cos(a)*rad,e.z+Math.sin(a)*rad,st,.02,st,
+          i===1?'#ffae54':'#f05e66',{y:.3+Math.sin(age*Math.PI)*.7});
+      }
+    }
+    // One readable impact callout at a time, anchored to an actual hit.
+    const hit=s.enemies.find(e=>s.tick-e.hitAt>=0 && s.tick-e.hitAt<12);
+    if(hit)add('damage','impact-number',hit.x+.47,hit.z,.5,1,.4,c.weapon,
+      {y:.93+(s.tick-hit.hitAt)*.047,label:'−'+r.damage});
+  }
+  const hud={title:spec.title,subtitle:c.lookdev?'SQUAD  /  MK '+(s.weapon+1):'SQUAD '+s.heroes.length+'  /  MK '+(s.weapon+1),
+    commercial:c.lookdev,squad:s.heroes.length,progress:s.nodeIndex/r.nodes.length};
   if(b) hud.hp=b.hp/r.bossHP;
-  if(s.phase==='cta') hud.cta='TRY AGAIN';
+  if(s.phase==='cta') hud.cta=c.lookdev?'PLAY AGAIN':'TRY AGAIN';
   return {items,focusZ:0,travel:s.distance,hud};
 }

@@ -90,7 +90,8 @@ function monster(boss,mutated) {
   if(boss) m.gem(0,.63,.13,.16,.17,.18,mutated?'#ff563b':'#f2a860');
   return m;
 }
-function ranger() {
+function ranger(style) {
+  const bright=style==='arcade';
   const m=new Model();
   for(const s of [-1,1]){
     m.joint=s;
@@ -98,11 +99,12 @@ function ranger() {
     m.box(s*.23,.135,0,.20,.22,.25,'#2d4960');
     m.box(s*.23,.047,-.04,.23,.09,.34,dark);
   }
-  m.joint=0; m.gem(0,.65,0,.68,.40,.49,'#488d94');
+  m.joint=0; m.gem(0,.65,0,.68,.40,.49,bright?'#1484ff':'#488d94');
   m.box(0,.66,.195,.42,.29,.12,'#254b54'); m.box(0,.74,.26,.26,.035,.035,aqua);
   m.box(0,.50,0,.49,.066,.4,'#ba824d');
   m.gem(0,.886,-.01,.405,.226,.43,'#d8a678');
-  m.gem(0,.935,.018,.475,.158,.51,metal);
+  m.gem(0,.935,.018,bright?.66:.475,bright?.24:.158,bright?.71:.51,bright?'#44cfff':metal);
+  if(bright) m.box(0,.992,.10,.11,.05,.54,'#fff5bf');
   m.box(0,.907,-.21,.34,.052,.074,aqua);
   for(const s of [-1,1]){
     m.gem(s*.27,.75,0,.23,.115,.31, gold);
@@ -164,6 +166,14 @@ function sceneModule(kind) {
     m.box(0,.61,0,.97,.53,.48,'#c39044');
     for(let i=0;i<3;i++)m.box((i-1)*.29,.60,.248,.12,.50,.065,dark);
     m.box(0,.93,0,1,.075,.56,gold);
+  }else if(kind==='field'){
+    m.face([[-.5,0,0],[.5,0,0],[.5,1,0],[-.5,1,0]],'#ffffff');
+  }else if(kind==='flare'){
+    for(let i=0;i<8;i++){
+      const a=i*Math.PI/4,r=i%2?.18:.53;
+      const b=a+Math.PI/4,rb=i%2?.53:.18;
+      m.face([[0,0,0],[r*Math.cos(a),0,r*Math.sin(a)],[rb*Math.cos(b),0,rb*Math.sin(b)]],'#ffffff');
+    }
   }else if(kind==='gate'){
     for(const s of [-1,1]){
       m.box(s*.468,.47,0,.064,.94,.55,'#315464');
@@ -211,9 +221,19 @@ function sceneModule(kind) {
 }
 export function makeModel(kind,style){
   let m;
-  if(kind==='hero'||kind==='survivor')m=ranger();
+  if(kind==='hero'||kind==='survivor')m=ranger(style);
   else if(kind==='enemy'||kind==='boss'||kind==='mutant')m=monster(kind!=='enemy',kind==='mutant');
   else m=sceneModule(kind);
+  if(style==='arcade' && kind==='gate'){
+    m=new Model();
+    for(const side of [-1,1]){
+      m.box(side*.474,.50,0,.06,.96,.65,'#f9ffff');
+      m.box(side*.474,.10,0,.13,.20,.98,'#48536e');
+      m.box(side*.474,.94,0,.10,.12,.82,'#efffff');
+    }
+    m.box(0,.98,0,1,.055,.58,'#ddfaff');
+    m.box(0,.018,0,.95,.027,.7,'#ffffff');
+  }
   if(style==='frost'){
     // Alternate silhouettes inside the same physical envelope.
     m.joint=0;

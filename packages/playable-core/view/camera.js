@@ -37,7 +37,7 @@ export function overlaps(a,b) {
 export function hudLayout(scene,c) {
   const {width:w,height:h}=c, s=Math.min(w,h*.68),hud=scene.hud||{};
   const side=s*.043, inset=Math.max(h*.031,side);
-  const width=Math.min(w-2*side,s*.81), ph=s*(hud.subtitle?.113:.08);
+  const width=Math.min(w-2*side,s*(hud.commercial?.72:.81)), ph=s*(hud.commercial?.14:hud.subtitle?.113:.08);
   const bar=Number.isFinite(hud.hp)?s*.01:0;
   const headBounds=scene.items.filter(i=>i.kind==='boss'||i.kind==='hero')
     .map(i=>protectedHead(c,i,scene.focusZ||0));

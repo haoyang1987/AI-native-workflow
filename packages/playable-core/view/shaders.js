@@ -18,6 +18,7 @@ uniform mat4 bones[64];
 out vec3 N, vcolor, world;
 out vec2 tex,plane;
 out float flash;
+out vec2 fieldUV;
 void main() {
   vec3 p=pos,n=nor;
   if(actor) {
@@ -36,23 +37,30 @@ void main() {
   gl_Position=vec4(2.*world.x/camera.x+framing.z,
     framing.x+2.*(world.y*camera.w-dz*camera.z)/camera.y+framing.w,
     -(world.y*camera.z+dz*camera.w)/120.,1.);
-  N=n; vcolor=albedo*tint.rgb;tex=uv; plane=pos.xz;flash=tint.a;
+  fieldUV=vec2(pos.x+.5,pos.y); N=n; vcolor=albedo*tint.rgb;tex=uv; plane=pos.xz;flash=tint.a;
 }`;
 export const fragment=`#version 300 es
 precision highp float;
 in vec3 N,vcolor,world;
 in vec2 tex,plane;
 in float flash;
+in vec2 fieldUV;
 out vec4 outColor;
 uniform sampler2D envmap, atlas;
 uniform int mode;
-uniform float travel;
+uniform float travel,tick;
 float noise(vec2 p){return fract(sin(dot(p,vec2(53.13,28.73)))*4328.54);}
 void main(){
   if(mode==1){
     float r=dot(plane,plane)*4.;
     if(r>=1.)discard;
     outColor=vec4(.036,.083,.102,.32*(1.-smoothstep(.06,1.,r)));return;
+  }
+  if(mode==5) {
+    vec2 edge=min(fieldUV,1.-fieldUV);
+    float halo=exp(-11.*min(edge.x,edge.y));
+    float scan=pow(max(0.,cos(fieldUV.y*17.-tick*.06)),6.);
+    outColor=vec4(mix(vcolor,vec3(.97,1.,1.),halo*.82),.32+halo*.55+scan*.07);return;
   }
   if(mode==4){outColor=vec4(vcolor,1.);return;}
   vec3 n=normalize(N);
@@ -66,7 +74,8 @@ void main(){
   float rim=pow(1.-max(.0,dot(n,v)),3.);
   vec3 lit=base*(vec3(.55,.62,.68)+vec3(.71,.64,.54)*sun+env*.20)
           +rim*(vec3(.060,.105,.109)+env*.09);
-  if(mode==3) {
+  if(mode==6)lit=mix(lit,vec3(.84,.71,.57),.63);
+  if(mode==3 || mode==6) {
     vec2 tile=floor((world.xz+vec2(0,travel))*vec2(.91,1.29));
     float grain=noise(tile); vec2 f=fract((world.xz+vec2(0,travel))*vec2(.91,1.29));
     float joint=min(min(f.x,1.-f.x),min(f.y,1.-f.y));

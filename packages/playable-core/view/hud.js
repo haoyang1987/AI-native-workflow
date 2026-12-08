@@ -1,4 +1,5 @@
 import {program,attr,buffer} from './gl.js';
+import {drawCommercialHud} from './commercial-hud.js';
 import {rgb} from './geometry.js';
 import {project,hudLayout} from './camera.js';
 
@@ -29,7 +30,11 @@ export function createHud(gl) {
   gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([255,255,255,255]));
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
-  const cells=new Map();let count=0,next=1;
+  ctx.clearRect(0,0,cell,cell);ctx.fillStyle='#fff';
+  ctx.beginPath();ctx.arc(32,32,31,0,2*Math.PI);ctx.fill();
+  gl.texSubImage2D(gl.TEXTURE_2D,0,cell,0,gl.RGBA,gl.UNSIGNED_BYTE,canvas);
+  const disk=[cell/size,0,cell/size,cell/size];
+  const cells=new Map();let count=0,next=2;
   function glyph(char) {
     if(cells.has(char))return cells.get(char);
     if(next>=256)throw Error('HUD glyph atlas exhausted');
@@ -46,6 +51,10 @@ export function createHud(gl) {
     data.set([x,y,w,h,...u,...rgb(color),alpha],count++*12);
   }
   const rect=(x,y,w,h,col,a)=>sprite(x,y,w,h,white,col,a);
+  function pill(x,y,w,h,col) {
+    sprite(x,y,h,h,disk,col);sprite(x+w-h,y,h,h,disk,col);
+    if(w>h)rect(x+h/2,y,w-h,h,col);
+  }
   function text(str,x,y,h,color,align='left',max=Infinity) {
     if(!str)return;
     const chars=Array.from(String(str),glyph);
@@ -64,7 +73,16 @@ export function createHud(gl) {
       const anchor=project(c,i.x,(i.y||0)+(i.h||1)*(i.kind==='gate'?.78:1.10),i.z,scene.focusZ||0);
       if(anchor.x<0||anchor.y<0||anchor.x>w||anchor.y>h)continue;
       const x=anchor.x+shake[0]*w/2,y=anchor.y-shake[1]*h/2;
-      const labelHeight=Math.min(s*.082,Math.max(s*.024,(i.h||1)/c.spanY*h*(i.kind==='gate'?.33:.21)));
+      let labelHeight=Math.min(s*.082,Math.max(s*.024,(i.h||1)/c.spanY*h*(i.kind==='gate'?.33:.21)));
+      if(hud.commercial && i.kind==='gate'){
+        labelHeight=Math.min(s*.087,i.w/c.spanX*w*.35);
+        const labelWidth=Math.max(labelHeight*1.75,String(i.label).length*labelHeight*.67);
+        pill(x-labelWidth/2,y-labelHeight*.62,labelWidth,labelHeight*1.21,'#163559');
+      }
+      if(i.kind==='impact-number'){
+        text(i.label,x+1,y+1,s*.032,'#53223e','center',s*.12);
+        text(i.label,x,y,s*.032,'#ffed9c','center',s*.12);continue;
+      }
       if(i.kind!=='gate') {
         const bw=Math.min(w*.25,Math.max(labelHeight*1.75,String(i.label).length*labelHeight*.65));
         rect(x-bw/2,y-labelHeight*.68,bw,labelHeight*1.4,'#102631',.83);
@@ -73,7 +91,8 @@ export function createHud(gl) {
       text(i.label,x,y,labelHeight,'#fff4d5','center',s*.26);
     }
     const layout=hudLayout(scene,c);
-    if(layout.header){
+    if(hud.commercial)drawCommercialHud(layout,hud,{pill,rect,text,unit:s,tick});
+    else if(layout.header){
       const {x:margin,y:top,w:panelW,h:ph}=layout.header;
       rect(margin,top,panelW,ph,'#152a33',.94);
       rect(margin,top,s*.009,ph,'#f6bb69');
@@ -86,7 +105,7 @@ export function createHud(gl) {
         rect(r.x,r.y,r.w*hp,r.h,'#ff765f');
       }
     }
-    if(layout.ctaButton){
+    if(!hud.commercial && layout.ctaButton){
       const p=layout.ctaPanel,b=layout.ctaButton;
       rect(p.x,p.y,p.w,p.h,'#11242e',.96);
       rect(p.x,p.y,p.w,s*.006,'#e39961');
