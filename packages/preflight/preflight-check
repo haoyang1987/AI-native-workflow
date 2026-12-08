@@ -1,0 +1,186 @@
+#!/bin/sh
+""":"
+# Create a fresh probe process even when the caller used shell exec after other work.
+/usr/bin/python3 "$0" "$@"
+exit $?
+":"""
+# The JSON clock begins at the Python process birth and includes interpreter startup.
+import ctypes
+import os
+import struct
+import time
+
+
+def process_birth():
+    # Darwin proc_bsdinfo from <sys/proc_info.h>. Its final timeval is the
+    # process creation time, which includes the delay before a cold script executes.
+    layout = struct.Struct("=12I16s32s6I2Q")
+    data = ctypes.create_string_buffer(layout.size)
+    libproc = ctypes.CDLL("/usr/lib/libproc.dylib")
+    proc_pidinfo = libproc.proc_pidinfo
+    proc_pidinfo.argtypes = [ctypes.c_int, ctypes.c_int, ctypes.c_uint64,
+                             ctypes.c_void_p, ctypes.c_int]
+    PROC_PIDTBSDINFO = 3
+    size = proc_pidinfo(os.getpid(), PROC_PIDTBSDINFO, 0, data, layout.size)
+    if size != layout.size:
+        return None
+    fields = layout.unpack(data.raw)
+    if fields[3] != os.getpid():
+        return None
+    seconds, microseconds = fields[-2:]
+    return seconds + microseconds / 1_000_000
+
+
+try:
+    birth = process_birth()
+except (OSError, AttributeError):
+    birth = None
+START = time.monotonic() - max(0, time.time() - birth) if birth else time.monotonic()
+# Reserve time for cancelling the slowest probe and writing the JSON response.
+DEADLINE = START + 1.0
+
+import sys
+import concurrent.futures
+import hashlib
+import json
+from pathlib import Path
+import re
+import shutil
+import subprocess
+
+BIN = Path.home() / ".local/bin"
+REQUIRED = "node python3 ffmpeg ffprobe ignis agy codex adclaw-cli gh".split()
+PORTS = {4200, 4201, 4202, 4203, 4208, 4319}
+PATHS = {tool: shutil.which(tool) for tool in REQUIRED}
+
+
+def command(args, timeout=None):
+    remaining = timeout if timeout is not None else DEADLINE - time.monotonic()
+    if remaining <= 0:
+        raise TimeoutError
+    return subprocess.run(args, capture_output=True, text=True, timeout=remaining)
+
+
+def media():
+    manifest = {}
+    for line in (BIN / "media-tools.sha256").read_text().splitlines():
+        match = re.fullmatch(r"([0-9a-fA-F]{64}) [ *](.+)", line)
+        if not match:
+            raise ValueError("invalid checksum record")
+        target = BIN / match[2]
+        if target not in {BIN / "ffmpeg", BIN / "ffprobe"} or target in manifest:
+            raise ValueError("unexpected checksum target")
+        manifest[target] = match[1].lower()
+    if len(manifest) != 2:
+        raise ValueError("incomplete checksum manifest")
+    def verify_tool(path):
+        start = time.monotonic()
+        if Path(PATHS[path.name] or "/").resolve() != path.resolve():
+            raise ValueError("PATH mismatch: " + path.name)
+        h = hashlib.sha256()
+        with path.open("rb") as binary:
+            for chunk in iter(lambda: binary.read(1 << 20), b""):
+                h.update(chunk)
+        if h.hexdigest() != manifest[path]:
+            raise ValueError("checksum mismatch: " + path.name)
+        hashed = time.monotonic()
+        args = ["-version"] if path.name == "ffprobe" else [
+            "-nostdin", "-v", "error", "-threads", "1", "-filter_threads", "1",
+            "-f", "rawvideo", "-pixel_format", "nv12", "-video_size", "160x96",
+            "-framerate", "60", "-i", "/dev/zero", "-frames:v", "3", "-c:v",
+            "h264_videotoolbox", "-allow_sw", "0", "-realtime", "1", "-bf", "0", "-g", "1",
+            "-f", "framecrc", "-"]
+        run = command([str(path), *args])
+        frames = None
+        if path.name == "ffmpeg":
+            frames = sum(1 for row in run.stdout.splitlines() if row.startswith("0,"))
+            if frames != 3 or "#codec_id 0: h264" not in run.stdout:
+                raise ValueError("Expected three H.264 packets from the hardware encoder")
+        return path.name, {"sha256": h.hexdigest(), "hash_ms": round((hashed-start)*1000,1),
+                           "probe_ms": round((time.monotonic()-hashed)*1000,1),
+                           "exit": run.returncode, "encoded_frames": frames}
+    with concurrent.futures.ThreadPoolExecutor(2) as pool:
+        tools = dict(pool.map(verify_tool, manifest))
+    return {"ok": all(v["exit"] == 0 for v in tools.values()),
+            "sha256": {n:v["sha256"] for n,v in tools.items()}, "timings": tools,
+            "ffprobe_exit": tools["ffprobe"]["exit"], "videotoolbox_exit": tools["ffmpeg"]["exit"]}
+
+
+
+def ignis_version():
+    r = command([PATHS["ignis"], "--version"])
+    return {"ok": r.returncode == 0 and r.stdout.strip() == "0.12.5",
+            "version": r.stdout.strip()[:50]}
+
+
+def ignis_capacity():
+    r = command([PATHS["ignis"], "limits", "--json"], timeout=2.5)
+    if r.returncode:
+        return {"ok": False, "exit": r.returncode}
+    data = json.loads(r.stdout)
+    pools = {k: {f: data["pools"][k][f] for f in ("limit", "available", "in_flight")}
+             for k in ("turn", "imagine")}
+    limited = data["daily"]["limited"]
+    return {"ok": all(p["limit"] == 100 and p["available"] > 0 for p in pools.values())
+            and limited is False, "source": "live", "pools": pools, "daily_limited": limited}
+
+
+def agy_help():
+    r = command([PATHS["agy"], "--help"])
+    options = ["--print", "--model", "--json-schema", "--disable-slash-commands"]
+    return {"ok": r.returncode == 0 and all(s in r.stdout + r.stderr for s in options),
+            "exit": r.returncode}
+
+
+def router_ports():
+    r = command(["/usr/sbin/netstat", "-an", "-p", "tcp"])
+    if r.returncode:
+        return {"ok": False, "exit": r.returncode}
+    listeners = set()
+    for row in r.stdout.splitlines():
+        fields = row.split()
+        if "LISTEN" not in fields:
+            continue
+        if len(fields) < 6 or not fields[0].startswith("tcp") or fields[5] != "LISTEN":
+            return {"ok": False, "error": "unrecognized listener format"}
+        address, dot, port = fields[3].rpartition(".")
+        if not dot or not address or not port.isdigit():
+            return {"ok": False, "error": "unrecognized listener address"}
+        if int(port) in PORTS:
+            listeners.add(int(port))
+    # An unparseable or empty kernel table cannot establish absence.
+    valid = "Local Address" in r.stdout and "Foreign Address" in r.stdout
+    return {"ok": valid and not listeners, "listening": sorted(listeners)}
+
+
+def timed(check):
+    start = time.monotonic()
+    try:
+        result = check()
+    except (TimeoutError, subprocess.TimeoutExpired):
+        result = {"ok": False, "error": "deadline exceeded"}
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        result = {"ok": False, "error": type(exc).__name__}
+    result["ms"] = round((time.monotonic() - start) * 1000)
+    return result
+
+
+checks = {"launch_clock": {"ok": birth is not None}, "paths": {"ok": all(PATHS.values()), "executables": PATHS}}
+offline = sys.argv[1:] == ["--offline"]
+if sys.argv[1:] and not offline:
+    sys.exit("usage: preflight-check [--offline]")
+jobs = {"media": media, "ignis_version": ignis_version,
+        "agy_help": agy_help, "router_ports": router_ports}
+with concurrent.futures.ThreadPoolExecutor(max_workers=len(jobs) + 1) as executor:
+    live = None if offline else executor.submit(timed, ignis_capacity)
+    futures = {k: executor.submit(timed, check) for k, check in jobs.items()}
+    checks.update({k: future.result() for k, future in futures.items()})
+    local_ms = round((time.monotonic() - START) * 1000, 1)
+    if live:
+        checks["ignis_limits"] = live.result()
+elapsed = time.monotonic() - START
+ok = all(r["ok"] for r in checks.values()) and (not offline or local_ms < 350)
+print(json.dumps({"ok": ok, "mode": "offline" if offline else "online", "local_ms": local_ms,
+                  "online_ms": checks.get("ignis_limits", {}).get("ms"), "elapsed_ms": round(elapsed * 1000, 1), "checks": checks},
+                 ensure_ascii=False, separators=(",", ":")))
+sys.exit(0 if ok else 1)
