@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import {readFileSync,realpathSync} from 'node:fs';
+import {existsSync,readFileSync,realpathSync} from 'node:fs';
 import {resolve,join} from 'node:path';
 import {pathToFileURL,fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
@@ -130,7 +130,7 @@ export async function verify(dir,{specPath,htmlPath,strict=true}={}) {
   gates.offlineBudget=report.elapsed_ms<=1000;
   return {ok:Object.values(gates).every(Boolean),...report};
 }
-if(process.argv[1] && realpathSync(process.argv[1])===fileURLToPath(import.meta.url)){
+if(process.argv[1] && existsSync(process.argv[1]) && realpathSync(process.argv[1])===fileURLToPath(import.meta.url)){
   try{
     const dir=resolve(process.argv[2]||'examples/k2-007p01');
     const r=await verify(dir);

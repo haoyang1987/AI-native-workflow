@@ -56,9 +56,10 @@ export async function createView(canvas,spec,assets={},options={}) {
     preserveDrawingBuffer:!!options.preserveDrawingBuffer,powerPreference:'high-performance'});
   if(!gl)throw Error('WebGL2 unavailable');
   const shader=program(gl,vertex,fragment),drawHud=createHud(gl),env=environment(gl);
-  const names=['camera','framing','tick','actor','bones[0]','envmap','atlas','mode','travel'];
+  const names=['camera','framing','tick','actor','bones[0]','envmap','atlas','mode','travel','roadTint'];
   const u=Object.fromEntries(names.map(name=>[name,gl.getUniformLocation(shader,name)]));
-  gl.useProgram(shader);gl.uniform1i(u.envmap,0);gl.uniform1i(u.atlas,1);
+  const roadTint=spec.skin?.roadTint||spec.skin?.road?rgb(spec.skin.roadTint||spec.skin.road):[.52,.63,.66];
+  gl.useProgram(shader);gl.uniform1i(u.envmap,0);gl.uniform1i(u.atlas,1);gl.uniform3fv(u.roadTint,roadTint);
   let c=cameraFor(canvas.width,canvas.height,spec);
   const pools=new Map(),actorInfo={};
   const mesh=(kind)=>{

@@ -15,7 +15,7 @@ uniform vec4 framing; // vertical centre offset, focusZ, shakeX/Y
 uniform float tick;
 uniform bool actor;
 uniform mat4 bones[64];
-out vec3 N, vcolor, world;
+out vec3 N, vcolor, world, itint;
 out vec2 tex,plane;
 out float flash;
 out vec2 fieldUV;
@@ -37,11 +37,11 @@ void main() {
   gl_Position=vec4(2.*world.x/camera.x+framing.z,
     framing.x+2.*(world.y*camera.w-dz*camera.z)/camera.y+framing.w,
     -(world.y*camera.z+dz*camera.w)/120.,1.);
-  fieldUV=vec2(pos.x+.5,pos.y); N=n; vcolor=albedo*tint.rgb;tex=uv; plane=pos.xz;flash=tint.a;
+  fieldUV=vec2(pos.x+.5,pos.y); N=n; vcolor=albedo*tint.rgb; itint=tint.rgb; tex=uv; plane=pos.xz; flash=tint.a;
 }`;
 export const fragment=`#version 300 es
 precision highp float;
-in vec3 N,vcolor,world;
+in vec3 N,vcolor,world,itint;
 in vec2 tex,plane;
 in float flash;
 in vec2 fieldUV;
@@ -49,6 +49,7 @@ out vec4 outColor;
 uniform sampler2D envmap, atlas;
 uniform int mode;
 uniform float travel,tick;
+uniform vec3 roadTint;
 float noise(vec2 p){return fract(sin(dot(p,vec2(53.13,28.73)))*4328.54);}
 void main(){
   if(mode==1){
@@ -74,7 +75,13 @@ void main(){
   float rim=pow(1.-max(.0,dot(n,v)),3.);
   vec3 lit=base*(vec3(.55,.62,.68)+vec3(.71,.64,.54)*sun+env*.20)
           +rim*(vec3(.060,.105,.109)+env*.09);
-  if(mode==6)lit=mix(lit,vec3(.84,.71,.57),.63);
+  if(mode==6){
+    vec3 raw=clamp((itint-.48)/.52,0.,1.);
+    vec3 tone=mix(raw,roadTint,.55);
+    float peak=max(max(tone.r,tone.g),tone.b);
+    vec3 lifted=clamp(tone*clamp(.74/max(peak,.001),1.,1.55),0.,1.);
+    lit=mix(lit,lifted,.65);
+  }
   if(mode==3 || mode==6) {
     vec2 tile=floor((world.xz+vec2(0,travel))*vec2(.91,1.29));
     float grain=noise(tile); vec2 f=fract((world.xz+vec2(0,travel))*vec2(.91,1.29));
@@ -83,6 +90,7 @@ void main(){
     lit*=.96+.085*grain-.09*(1.-smoothstep(0.,max(.014,fwidth(joint)),joint));
   }
   float haze=smoothstep(2.,23.,-world.z);
-  lit=mix(lit,vec3(.52,.63,.66),haze*.14);
+  vec3 hazeColor=mix(vec3(.52,.63,.66),roadTint,.28);
+  lit=mix(lit,hazeColor,haze*.16);
   outColor=vec4(mix(lit,vec3(1.,.96,.82),clamp(flash,0.,1.)),1.);
 }`;
