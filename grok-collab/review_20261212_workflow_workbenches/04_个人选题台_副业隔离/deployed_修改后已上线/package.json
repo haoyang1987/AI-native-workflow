@@ -1,0 +1,12 @@
+{
+  "name": "side-topics",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Personal social-topic desk on Cloudflare Worker + D1",
+  "scripts": {
+    "dev": "WRANGLER_CACHE_DIR=/tmp/wrangler-cache wrangler dev --local",
+    "deploy": "bash scripts/deploy.sh",
+    "db:local": "WRANGLER_CACHE_DIR=/tmp/wrangler-cache wrangler d1 execute side-topics-db --local --file=./schema.sql",
+    "db:remote": "WRANGLER_CACHE_DIR=/tmp/wrangler-cache wrangler d1 execute side-topics-db --remote --file=./schema.sql"
+  }
+}

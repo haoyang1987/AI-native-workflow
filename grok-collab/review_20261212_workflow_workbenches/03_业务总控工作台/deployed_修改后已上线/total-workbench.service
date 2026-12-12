@@ -1,0 +1,16 @@
+[Unit]
+Description=Total workbench formal service (SQLite + API on 8789)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/total-workbench
+Environment=TWB_BIND=10.83.30.27
+Environment=TWB_PORT=8789
+ExecStart=/usr/bin/python3 %h/total-workbench/server.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

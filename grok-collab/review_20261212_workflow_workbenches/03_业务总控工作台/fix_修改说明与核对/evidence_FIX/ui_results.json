@@ -1,0 +1,182 @@
+{
+  "result": "PASS",
+  "method": "Node.js VM 执行原页面脚本与点击事件。冻结库以只读 immutable 打开，分支样本仅放在内存，所有 fetch 均由测试适配。",
+  "inputs_sha256": {
+    "app/index.html": "40b8a47d97d145ba0d4f1f37d74a705986a71420c8059ae51773ed3b692c455a",
+    "app/server.py": "e7b77e12d435a51f77a801a3f09156e5cdba286f6459ada40a1a172f561de84c",
+    "data/workbench.sqlite": "6dbd2eacc2af6c189944cd2dbfb8ef1db848078d9b1c2ddb1152a80414bfa96a",
+    "evidence_FIX/verify_ui.mjs": "ee1b4743dc3c955a0afb1d5bd2d9a666390c3470dab41146dac7f9bafc0e43fc"
+  },
+  "checks": [
+    {
+      "check": "冻结库零观测下，默认精选显示热点空态和全部当期归档",
+      "result": "PASS",
+      "details": {
+        "snapshot_date": "2026-12-10",
+        "total_items": 119,
+        "observations": 0,
+        "metric_points": 0,
+        "featured_ids": [
+          "daily-20261210-01",
+          "daily-20261210-02",
+          "daily-20261210-03",
+          "daily-20261210-04",
+          "desk-1210-ai",
+          "desk-1210-market",
+          "desk-1210-release"
+        ]
+      }
+    },
+    {
+      "check": "产品窗口按钮可往返切换，读取所选窗口的真实空榜",
+      "result": "PASS",
+      "details": [
+        {
+          "clicked": "m1",
+          "selected": "m1",
+          "observed_pack_reads": [
+            "m1"
+          ]
+        },
+        {
+          "clicked": "w1",
+          "selected": "w1",
+          "observed_pack_reads": [
+            "w1"
+          ]
+        }
+      ]
+    },
+    {
+      "check": "零素材观测仍显示归档竞品和自身对照",
+      "result": "PASS",
+      "details": {
+        "all": [
+          "ref-age",
+          "ref-kingshot",
+          "ref-lastwar",
+          "ref-rebirth",
+          "ref-tiles",
+          "ref-whiteout"
+        ],
+        "control": "ref-tiles"
+      }
+    },
+    {
+      "check": "快照日期与内嵌日期不同时，标题、星期和精选条目一起更新",
+      "result": "PASS",
+      "details": {
+        "in_memory_snapshot_date": "2027-01-04",
+        "weekday": "星期一",
+        "visible_id": "daily-20261210-01"
+      }
+    },
+    {
+      "check": "内存观测下，素材榜按切换后的窗口排除缺测并正确标注曝光",
+      "result": "PASS",
+      "details": {
+        "short_rank_links": [
+          "ref-kingshot",
+          "ref-rebirth",
+          "ref-whiteout",
+          "daily-20261210-01"
+        ],
+        "week_rank_links": [
+          "ref-lastwar",
+          "ref-kingshot",
+          "ref-rebirth",
+          "ref-whiteout",
+          "daily-20261210-01"
+        ],
+        "short_decline_pct": -40,
+        "week_lead_pct": 90
+      }
+    },
+    {
+      "check": "产品零基数单独说明，其他指标可比时按其增幅显示评分",
+      "result": "PASS",
+      "details": {
+        "nonranked": "UI-ONLY-ZERO",
+        "noncomparable_metric": "下载量",
+        "ranked": "UI-PARTIAL",
+        "scored_by": "收入",
+        "revenue_weight_pct": 100,
+        "score_pct": 50
+      }
+    },
+    {
+      "check": "素材卡将窗口末次估算曝光与增幅分别显示",
+      "result": "PASS",
+      "details": [
+        {
+          "window": "h48",
+          "id": "ref-kingshot",
+          "exposure": 60,
+          "growth": "-40.0%"
+        },
+        {
+          "window": "h48",
+          "id": "ref-rebirth",
+          "exposure": 50,
+          "growth": "-50.0%"
+        },
+        {
+          "window": "h48",
+          "id": "daily-20261210-01",
+          "exposure": 30,
+          "growth": "-70.0%"
+        },
+        {
+          "window": "w1",
+          "id": "ref-lastwar",
+          "exposure": 190,
+          "growth": "+90.0%"
+        }
+      ]
+    },
+    {
+      "check": "反馈成功后才保存，失败时保留原选择并提示未保存",
+      "result": "PASS",
+      "details": [
+        {
+          "mode": "ok",
+          "toast": "反馈已保存 · 理解一致"
+        },
+        {
+          "mode": "server_error",
+          "toast": "反馈未保存，请重试"
+        },
+        {
+          "mode": "offline",
+          "toast": "反馈未保存，请重试"
+        }
+      ]
+    },
+    {
+      "check": "空序列、单点和常量序列的 spark 输出均可渲染",
+      "result": "PASS",
+      "details": [
+        {
+          "values": [],
+          "svg": false,
+          "finite": true
+        },
+        {
+          "values": [
+            7
+          ],
+          "svg": true,
+          "finite": true
+        },
+        {
+          "values": [
+            5,
+            5
+          ],
+          "svg": true,
+          "finite": true
+        }
+      ]
+    }
+  ]
+}

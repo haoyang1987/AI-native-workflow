@@ -1,0 +1,12 @@
+PASS 单一指定邮箱策略通过，返回三个配置值
+PASS 第二页额外的 allow 策略会阻止部署
+PASS 第二页额外的 bypass 策略会阻止部署
+PASS 应用域名不匹配
+PASS 应用 ID 不匹配
+PASS 非自托管应用
+PASS 应用缺少 audience
+PASS 账户缺少团队域名
+PASS 团队域名不属于 Cloudflare Access
+PASS 缺少个人邮箱放行
+PASS 另一邮箱拥有访问权限
+PASS 分页只报告总记录数时仍检查第二页
