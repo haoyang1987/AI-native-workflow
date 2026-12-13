@@ -53,7 +53,7 @@ Sozai 项目身份只决定创意工作区，不改变 AdClaw、DataLens 或 DSP
 ## 推荐串联
 
 ```text
-Taskboard 项目议题
+项目任务的有效 BRIEF 与已批准范围
   → Codex 冻结范围、证据、四维标签和验收标准
   → 生成方向与资产板 + 秒级分镜制作执行单
   → 人工确认是否创建 Sozai Agent
@@ -73,7 +73,7 @@ Sozai 的 Agent/campaign、方案、delivery、任务和创意基因版本 ID �
 
 ## MVP 接入顺序
 
-1. 先选择 K1 或 K2 的一条已完成市场洞察议题，使用 `templates/sozai-agent-intake.md` 冻结输入、方向与资产板、秒级分镜和门禁。
+1. 先选择 K1 或 K2 的一条已完成市场洞察任务，使用 `templates/sozai-agent-intake.md` 冻结输入、方向与资产板、秒级分镜和门禁。
 2. 人工确认后，只创建一个 Sozai Agent，先走“先出方案”，不直接自动成片。
 3. 记录 Agent/campaign ID、创意源引用、方案 ID 和人工选择理由；通过方案验收后再单独确认生成。
 4. 将成片映射到 `asset-manifest.csv`，完成 QC 和编号串联；没有 `material_id` 时保持为空。
@@ -90,4 +90,4 @@ Sozai 的 Agent/campaign、方案、delivery、任务和创意基因版本 ID �
 - 获取创意基因建议、查看版本差异、人工确认和回滚；
 - 只读与写操作的权限拆分、审计日志和错误契约。
 
-没有这些接口前，Codex 只做范围冻结、Brief、只读核验、ID 账本和结果复盘；需要在网页产生写操作时逐次请求确认。
+没有这些接口前，Codex 只做范围冻结、Brief、只读核验、ID 账本和结果复盘；外部操作核对当次具体授权，已覆盖的范围不重复询问。

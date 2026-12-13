@@ -18,7 +18,7 @@ test('terminal completion is reviewable, not business acceptance; failure stays 
 test('atomic snapshot and read-only scanner use only registered attempt directories', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'worker-monitor-test-'));
   try {
-    const run = path.join(dir, '2026-09-11T050000Z-terra'); fs.mkdirSync(run);
+    const run = path.join(dir, '2026-12-13T050000Z-engineering'); fs.mkdirSync(run);
     writeSnapshot(path.join(run, 'status.json'), snap);
     fs.mkdirSync(path.join(dir, 'unrelated'));
     const before = fs.readFileSync(path.join(run, 'status.json'), 'utf8');

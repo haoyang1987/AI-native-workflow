@@ -1,4 +1,18 @@
-# 能力验收快照
+# 工作区能力与验证范围
+
+选工具时先确认项目、主机、版本、可用性与副作用。下表记录能力来源，执行回执留实际可用版本、验证日期和证据。缺失的能力只阻塞依赖它的动作。不因安装数量或旧清单宣称上线、成本下降或可跨机复现。
+
+| 能力和来源 | 适用与验证 | 副作用及替代 |
+|---|---|---|
+| [批量工具](../packages/workflow-tools/README.md) | PC / Mac，按仓库版本。2026-12-13 本地合成数据测试，具体结果随交付。 | 输入只读，输出到指定目录。纯 JSON 无需媒体工具。 |
+| [任务内作业](../packages/factoryctl/README.md) | 按任务做预检。执行身份绑定契约与输入。媒体、原生签批和受理按本机能力分别判断。 | 查询只读。恢复显式执行。任何外部生成另核动作、对象和费用。 |
+| [三引擎](architecture/tri-engine-grokbot-gemini-codex.md) | PC 主力、Mac 热备。由调用端加载版本化运行配置并核 HEADER。 | 创意服务不可用则注明缺口、转人工，禁止默换模型或绕过授权。 |
+| [按需同步](github-sync.md) | 2026-12-13 本地临时仓库验证状态与引用隔离。 | 离线状态不保证远端新鲜度。提交、推送与下发按授权。 |
+| [项目数据](project-routing.md) | 职责、范围、数据源按当前项目核验。下述历史安装版本仅供追溯。 | 只读取数，记录单源原因，禁止跨项目代查。 |
+
+## 历史验收记录
+
+以下为当时的快照，无法代替目标主机的当前验证。旧专用派发组件的原始验收见历史提交。
 
 验收日期：2026-09-03。
 
@@ -9,14 +23,9 @@
 - Ignis CLI `0.12.3`：`whoami`、`doctor`、`skills` 均成功；当前可发现 34 个平台 Skill。
 - DataLens CLI `1.0.10`：按官方 Skill 安装，`auth whoami` 成功；仅配置 CLI，Codex MCP 配置未改动。
 - GitHub：目标私有仓库管理权限与认证推送链路已验证。
-- Codex Taskboard `1.1.20`：源码固定到 release commit `5b43434d7ab7430dcc15751e832239c0d307c134`；依赖安装、类型检查、构建和测试通过（371 通过、1 跳过、0 失败）。公证的 universal macOS App 已安装到 `/Applications/Codex Taskboard.app`，Developer ID 签名与 Apple 公证验收通过；只使用本机环回服务，未配置云端或局域网入口。
-- `taskctl` 与 `manage-taskboard` Skill：已安装；命令入口现指向桌面 App 内置包装器。Taskboard 已按通用工作流、K1、K2、neo 四个项目层上下文整理，各项目 README 保存默认 Codex 绑定及对应分支/worktree 路由；AI-7 已验证“未绑定 todo → 读取项目 README → 自动认领 → 派发到既有任务”，且没有新建 Codex 会话。源码试用数据库保留为回退副本。
 
 ## 已安装但未端到端验证
 
-- Taskboard 议题专属记忆：2026-09-05 本机试用；新议题独立 memory.md/state.json、版本化评论落实记录及 AI 待验收门禁。隔离 API/CLI 双议题测试与实际演示页展示已验证，真实 Codex 执行仍待验收。已有议题、原生 Codex 记忆及签名 App 不改；详见 `docs/taskboard-issue-memory.md`。
-
-- Taskboard 项目串行队列：2026-09-05 修复同项目多议题混入同一执行轮。面板、详情、CLI、会话派发统一入队；独占项目及目标任务，持久化回执，当前议题评论定向修正。队列和服务相关回归 44/44 通过，类型检查和网页构建通过；真实 Codex 双议题端到端仍待验收，不标为已验证可运行。正式 App 未修改；安装、备份和回退见 `docs/taskboard-serial-queue.md`。
 - `personal-material-learning-loop`：结构和指令可验证；尚未用 K1/K2/neo 的真实数据完整跑一轮。
 - Ignis 素材生成：CLI/账号/Skill 发现已验证；本次未产生计费素材，也未验证下载、人工 QC 与投放承接。
 - AdClaw 各业务 Skill：同步、名称和链接已验证；未逐个执行真实业务查询。

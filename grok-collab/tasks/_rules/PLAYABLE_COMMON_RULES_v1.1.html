@@ -25,11 +25,11 @@
 <h1>网页试玩通用规范 v1.1 <span class="tag ok">浩洋批准</span></h1>
 <p class="meta">相对 v1 增量：把「对标头部观感 → Phaser 精灵管线加码」写成可验收条目（浩洋 2026-10-20 23:49）。真 3D（Three）不进本版主规范。<br>
 状态：Web 草案 → 创意过 → <strong>浩洋批准</strong>（2026-10-21，群聊「继续」）。即日起本文件为准；v1 归档保留对照。<br>
-路径：<code>/workspace/playable/PLAYABLE_COMMON_RULES_v1.1.html</code> · AGENTS.md §2</p>
+2026-12-13 适用范围更新。本页用于 Phaser 产品包，见 <a href="PRODUCTION.md">制作通则 C5/C6</a>。新玩法原型另按 <a href="PLAYABLE_DEMO_WORKFLOW.md">demo 工作流</a>。</p>
 
 <h2>0. 相对 v1 变更摘要</h2>
 <ul>
-  <li>主线引擎确认：<strong>Phaser 精灵档</strong>对标头部观感；Three 真 3D 仅「以后单条素材试点」，规格不写进本文件。</li>
+  <li>产品主线用 <strong>Phaser 精灵档</strong>对标头部观感。Three 真 3D 的规格不写进本文件。</li>
   <li>新增 §6 精灵档观感硬门（体积两档、像素门、建筑两态、img_101 色板门）；英雄默认 ≥96px；Three 在途包可卡上豁免 §6。</li>
   <li>新增 §7 美术优化版规则（CONFIG 冻），交叉引用通用 CONFIG 流程。</li>
   <li>§2 Three 表述从「可选观感实验」收紧为「非主线、本规范不展开」。</li>
@@ -41,7 +41,7 @@
   <li>产品：规则 HTML + CONFIG 表（含 counter / TTK 探针口径）</li>
   <li>创意：表达门（静音可读）</li>
   <li>Web：TECH_REQ → 公司 PC Codex 实现</li>
-  <li><span class="tag ok">一版一类变量</span>镜头 / 战斗数值 / 表达链 / 纯美术 分开改</li>
+  <li><span class="tag ok">归因实验一版一类变量</span>镜头 / 战斗数值 / 表达链 / 纯美术分开验证。同根因修复按制作通则 C4 同版核验，冻结不变。</li>
 </ol>
 
 <h2>2. 技术默认</h2>
@@ -79,7 +79,7 @@
 
 <h2>6. 精灵档观感硬门（v1.1 新增 · 可验收）</h2>
 <p class="meta">口径：对标头部放置/经营试玩的<strong>2D 精灵观感</strong>，不是灰模也不是真 3D。下列为静音门 + 出包自测默认门槛；项目任务卡可加严，不可无说明放宽。</p>
-<p class="meta"><span class="tag warn">例外</span>已在途的 Three 包（如 <code>K2_003P01</code>）<strong>不套用 §6 精灵硬门</strong>；在任务卡写明「Three 在途 / 不适用 §6」即可。新开主线包默认走 Phaser + §6。</p>
+<p class="meta"><span class="tag warn">例外</span>已在途的 Three 产品包<strong>不套用 §6 精灵硬门</strong>；在任务卡写明「Three 在途 / 不适用 §6」即可。新开产品主线包默认走 Phaser + §6。</p>
 
 <h3>6.1 体积：渠道单文件档 vs 演示包档</h3>
 <table>

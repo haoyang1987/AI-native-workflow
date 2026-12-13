@@ -48,14 +48,13 @@ test('no arbitrary CLI args, commands or model execution through phase-one wrapp
 });
 
 test('only verified development-checkout trust metadata can augment the exact worker configuration', () => {
-  const suffix = '\n[projects."/private/tmp/taskboard-worker-stage2-JTqYQo/candidate"]\ntrust_level = "trusted"\n';
+  const suffix = '\n[projects."/private/tmp/obsolete/candidate"]\ntrust_level = "trusted"\n';
   const workspace = '\n[projects."/Users/zhaohaoyang/Documents/ChatGPT/AI 工作台"]\ntrust_level = "trusted"\n';
-  assert.equal(expectedWorkerConfig(CONFIG + suffix), true);
-  assert.equal(expectedWorkerConfig(CONFIG + suffix + workspace), true);
+  assert.equal(expectedWorkerConfig(CONFIG + suffix), false);
+  assert.equal(expectedWorkerConfig(CONFIG + suffix + workspace), false);
   assert.equal(expectedWorkerConfig(CONFIG + workspace), true);
-  assert.equal(expectedWorkerConfig(CONFIG + suffix + suffix), false);
-  assert.equal(expectedWorkerConfig(CONFIG + suffix.replace('candidate', 'unknown')), false);
-  assert.equal(expectedWorkerConfig(CONFIG + suffix + '\nmodel_provider = "other"\n'), false);
-  assert.equal(expectedWorkerConfig(CONFIG.replace('read-only', 'danger-full-access') + suffix), false);
+  assert.equal(expectedWorkerConfig(CONFIG + workspace + workspace), false);
+  assert.equal(expectedWorkerConfig(CONFIG + workspace + '\nmodel_provider = "other"\n'), false);
+  assert.equal(expectedWorkerConfig(CONFIG.replace('read-only', 'danger-full-access') + workspace), false);
   assert.equal(expectedWorkerConfig(CONFIG + '\n[profiles.unsafe]\nsandbox_mode = "danger-full-access"\n'), false);
 });

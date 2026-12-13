@@ -1,23 +1,12 @@
-# AI 事项状态回写
+# 任务进展
 
-- `intake_id`:
-- `taskboard_project_id`:
-- `taskboard_issue_id`:
-- `codex_task_title`:
-- `codex_thread_id`:
-- `github_branch`:
-- `previous_status`:
-- `new_status`: `backlog | todo | in_progress | blocked | in_review | done | canceled`
-- `verified_at`:
-- `verified_from`: `taskboard | codex-task | project-branch | feishu | business-system | user-confirmation`
-- `source_of_truth_updated`: `yes | no | not-applicable`
-- `human_review_required`: `yes | no`
-- `next_action`:
-- `blocker_or_failure`:
+沿用任务编号和版本，从运行记录派生，不重复抄写。
 
-## 回写规则
+- task_ref / project_key / owner / stage
+- 本次变化与理由
+- 当前执行状态及其依据（STATUS、EXIT、ASK 或原始批准）
+- 产物、校验值和实际覆盖的验收范围
+- 未决的人工决定、暂停状态、阻塞和下一步
+- 核验时间、接手方和交付位置
 
-- 只根据实际任务回执、正式来源或用户确认更新业务状态。
-- Taskboard 是 AI 工作业务状态源；`active`、`idle`、`notLoaded` 只是 Codex 运行状态，不直接映射为业务状态。
-- 没有人工验收时，AI 产出最多进入 `in_review`，不得自动进入 `done`。
-- 回写失败或来源冲突时保留旧状态并记录原因，不静默覆盖。
+执行完成、用户接受和外部发布分别记录。待答保留原锁，未知状态先核对，不补造回执。对外发送或写入必须在当次授权内。

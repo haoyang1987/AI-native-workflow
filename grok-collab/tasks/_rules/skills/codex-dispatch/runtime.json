@@ -1,0 +1,17 @@
+{
+  "version": "2026-12-13",
+  "model": "gpt-6.3-astra",
+  "effort": "ultra",
+  "speed": "default",
+  "primary": "company_pc",
+  "standby": "mac",
+  "checkpoint_minutes": 90,
+  "checkpoint_calls": 150,
+  "deadline_fallback_minutes": 90,
+  "heartbeat_minutes": 10,
+  "stale_after_minutes": 90,
+  "waiting_ask_review_hours": 24,
+  "max_hop": 3,
+  "capacity_retry_minutes": 10,
+  "capacity_attempts": 6
+}

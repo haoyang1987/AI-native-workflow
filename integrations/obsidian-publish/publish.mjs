@@ -9,13 +9,15 @@ import { fileURLToPath } from 'node:url';
 export const VAULT = '/Users/zhaohaoyang/Library/Mobile Documents/iCloud~md~obsidian/Documents/Haoyang的知识库/个人工作台';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const STATE = path.join(ROOT, 'output/obsidian-publish-state/manifest.json');
-const ALLOWED = ['70-AI事项/议题记录/', '70-AI事项/工作流规则/', '50-重点专项/AI专项复盘/', '50-重点专项/AI专项历史/'];
+const ALLOWED = ['70-AI事项/工作流规则/', '50-重点专项/AI专项复盘/', '50-重点专项/AI专项历史/'];
+const HISTORICAL = '70-AI事项/议题记录/';
 const HOME = '50-重点专项/AI工作流专项规划和推进.md';
 export const hash = text => createHash('sha256').update(text).digest('hex');
 function stop(code) { throw new Error(code); }
-export function allowed(name) {
+export function allowed(name, previousManifest = false) {
   return !name.includes('\\') && !name.includes('\n') && !name.split('/').some(p => !p || p === '..' || p === '.')
-    && name.endsWith('.md') && (name === HOME || ALLOWED.some(prefix => name.startsWith(prefix)));
+    && name.endsWith('.md') && (name === HOME || ALLOWED.some(prefix => name.startsWith(prefix))
+      || (previousManifest && name.startsWith(HISTORICAL)));
 }
 function noLinks(target) {
   let p = path.parse(target).root;
@@ -47,7 +49,7 @@ function walk(root, rel='') {
 }
 export function prepare({source, vault=VAULT, manifest={}, reviewed={}}) {
   for(const map of [manifest,reviewed]) for(const [name,digest] of Object.entries(map)) {
-    if(!allowed(name) || !/^[a-f0-9]{64}$/.test(digest)) stop('INVALID_MANIFEST');
+    if(!allowed(name, map === manifest) || !/^[a-f0-9]{64}$/.test(digest)) stop('INVALID_MANIFEST');
   }
   const files=walk(source), entries={...manifest}, checks=[], patches=[];
   for (const name of files.sort()) {
@@ -87,7 +89,7 @@ function main() {
       }
       for(const [name,digest] of Object.entries(result.entries)) {
         // Older entries not in this batch may have been edited by the user; check only this source batch.
-        if(fs.existsSync(path.join(source,name)) && hash(fs.readFileSync(path.join(VAULT,name),'utf8'))!==digest) stop('VERIFY_FAILED');
+        if(allowed(name) && fs.existsSync(path.join(source,name)) && hash(fs.readFileSync(path.join(VAULT,name),'utf8'))!==digest) stop('VERIFY_FAILED');
       }
       noLinks(path.dirname(STATE));fs.mkdirSync(path.dirname(STATE),{recursive:true,mode:0o700});
       const next=JSON.stringify(result.entries,null,2)+'\n';
