@@ -32,22 +32,50 @@ def visual_diff(rows):
             for a,b in combinations(rows,2)}
 
 
-def audit(path):
+def audit(path, scope="full", masters=None):
     base=Path(path).resolve()
-    matrix=json.loads((base/"matrix.json").read_text())
+    matrix=json.loads((base/"matrix.json").read_text(encoding='utf-8'))
     items=matrix["items"]
     expected={(f"H{h}-{s}",r,l) for h,s,r,l in product(range(1,5),STORIES,SIZES,["EN","ZH"])}
+    if matrix.get("scope","full") != scope or (scope == "selected") != bool(masters):
+        raise ValueError("Incorrect scope or missing selected master IDs")
+    if scope == "selected":
+        if len(set(masters)) != len(masters) or not set(masters) <= {m for m,_,_ in expected}:
+            raise ValueError("Invalid master selection")
+        expected={e for e in expected if e[0] in masters}
+    elif scope == "preview":
+        expected={e for e in expected if e[1:] == ("4x5","EN")}
+    elif scope != "full":
+        raise ValueError("Unknown scope")
     actual={(i["master"],i["rig"],i["lang"]) for i in items}
+    if (actual != expected or len(items) != len(expected) or
+            len({str(Path(i["path"]).resolve()) for i in items}) != len(items) or
+            any(i["id"] != "-".join([i["master"],i["rig"],i["lang"]]) or
+                i["story"] != i["master"].split("-")[1] for i in items)):
+        raise ValueError("Matrix identity mismatch")
+    if "plan_sha256" in matrix:
+        manifest = base/"matrix-plan.json"
+        plan=json.loads(manifest.read_bytes())
+        if (digest(manifest) != matrix["plan_sha256"] or plan["scope"] != scope or
+                digest(base/"input.spec.json") != plan["spec_sha256"] or
+                {j["id"] for j in plan["jobs"]} != {i["id"] for i in items}):
+            raise ValueError("Plan or spec mismatch")
+    elif scope != "full":
+        raise ValueError("Partial output without plan")
     def valid(i):
-        q=json.loads(Path(i["qa"]).read_text())
-        v=json.loads(Path(i["verify"]).read_text())
+        q=json.loads(Path(i["qa"]).read_text(encoding='utf-8'))
+        v=json.loads(Path(i["verify"]).read_text(encoding='utf-8'))
         checks=q["checks"]
-        return (q["ok"] is True and set(checks)==CHECKS and all(j["pass"] is True for j in checks.values())
+        return (i["ok"] is True and q["ok"] is True and set(checks)==CHECKS and all(j["pass"] is True for j in checks.values())
                 and digest(i["path"])==q["sha256"]==i["sha256"] and digest(i["contact_sheet"])==q["contact_sheet_sha256"]
-                and v["ok"] is True and v["project"]=="k2-007a01-"+i["story"] and len(set(v["replay"]["stateSha"]))==1
+                and v["ok"] is True and v["project"]=="k2-007a01-"+i["story"] and len(v["replay"]["stateSha"])>=2
+                and len(set(v["replay"]["stateSha"]))==1 and digest(i["hook"]["path"])==i["hook"]["sha256"]
                 and checks["format"]["size"]==list(SIZES[i["rig"]]) and checks["cadence"]["frames"]==1200
                 and len(checks["ocr"]["samples"])==5 and all(row["pass"] for row in checks["ocr"]["samples"]))
     with ThreadPoolExecutor(4) as pool: all_valid=list(pool.map(valid,items))
+    if scope != "full":
+        return dict(ok=all(all_valid),scope=scope,specs=len(items),hash_and_qa_passed=sum(all_valid),
+                    full_matrix_audited=False, human_review="pending")
     canonical={i["master"]:i for i in items if i["rig"]=="4x5" and i["lang"]=="EN"}
     hooks={f"H{i}":region_samples(canonical[f"H{i}-rush"]["path"],[.5,1.5,2.5]) for i in range(1,5)}
     bodies={s:region_samples(canonical["H1-"+s]["path"],[14,15.5,17.5,18.5]) for s in STORIES}
@@ -55,7 +83,7 @@ def audit(path):
     for master,row in canonical.items():
         hook_proofs[master]=(row["hook"]["sha256"],row["hook"]["offset"])
         body_proofs[master]=digest(base/"bodies"/row["story"]/"4x5.mp4")
-    traces={s:json.loads((base/"bodies"/s/"4x5.mp4.json").read_text()) for s in STORIES}
+    traces={s:json.loads((base/"bodies"/s/"4x5.mp4.json").read_text(encoding='utf-8')) for s in STORIES}
     narrative={"rush": traces["rush"]["bossHP"]==0 and traces["rush"]["alive"]==30 and traces["rush"]["heroLoss"]==0,
                "close": traces["close"]["bossHP"]==8 and traces["close"]["alive"]==0,
                "rally": traces["rally"]["bossHP"]==0 and traces["rally"]["alive"]==14 and traces["rally"]["heroLoss"]==16
@@ -70,7 +98,7 @@ def audit(path):
             "hook_source_identity":hook_proofs,"body_source_identity":body_proofs}
     if (base/"READY_FOR_REVIEW.json").is_file():
         review_path=base/"reviews.json"
-        rows=json.loads(review_path.read_text()).get("items",{}) if review_path.is_file() else {}
+        rows=json.loads(review_path.read_text(encoding='utf-8')).get("items",{}) if review_path.is_file() else {}
         expected_ids={item["id"] for item in items}
         status=Counter(r.get("status","MISSING") for r in rows.values())
         missing=sorted(expected_ids-set(rows))
@@ -86,8 +114,10 @@ if __name__=="__main__":
     cli=argparse.ArgumentParser(__doc__)
     cli.add_argument("staging")
     cli.add_argument("--out",required=True,type=Path)
+    cli.add_argument("--scope",choices=["full","selected","preview"],default="full")
+    cli.add_argument("--masters",nargs="+")
     opt=cli.parse_args()
-    result=audit(opt.staging)
+    result=audit(opt.staging,opt.scope,opt.masters)
     write(opt.out,result)
-    print(json.dumps({k:result[k] for k in ("ok","hash_and_qa_passed","specs","unique_hook_story_inputs","outcomes")}))
+    print(json.dumps({k:result[k] for k in ("ok","hash_and_qa_passed","specs","unique_hook_story_inputs","outcomes","scope") if k in result}))
     raise SystemExit(0 if result["ok"] else 1)

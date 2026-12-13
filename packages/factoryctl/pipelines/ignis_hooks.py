@@ -4,10 +4,10 @@ The upgrade contract is read-only. Unknown submission outcomes never cause
 a second submission. Reconnecting only observes the saved provider task.
 """
 from concurrent.futures import ThreadPoolExecutor
-import fcntl
 import json
 import os
 from pathlib import Path
+from control import lock_file
 import re
 import subprocess
 import tempfile
@@ -37,28 +37,36 @@ def command(*args,timeout):
         body=json.loads(p.stdout)
     except ValueError:
         body={}
-    # Keep model-contract and provider error text bounded and strip temporary URLs.
-    reason=(p.stderr or str(body.get('error',''))).strip()[:450]
-    reason=re.sub(r'https?://\S+|[A-Za-z0-9_=-]{55,}','[redacted]',reason)
+    # Never record arbitrary CLI output, temporary URLs or tokens.
+    reason='provider failed' if p.returncode or body.get('error') else ''
     return p.returncode,body,reason
 
 
 def probe(directory):
     directory.mkdir(parents=True,exist_ok=True)
-    available={}
-    for model in (MODEL,'seedance-2-5-from-draft'):
-        try:
-            rc,body,reason=command('models','show',model,'--json',timeout=25)
-            available[model]={'exit':rc,'contract':body.get('model'),'error':reason}
-        except (OSError,subprocess.TimeoutExpired) as exc:
-            available[model]={'exit':None,'contract':None,'error':type(exc).__name__}
+    try:
+        rc,body,reason=command('models','show',MODEL,'--json',timeout=25)
+        available={MODEL:{'exit':rc,'contract':body.get('model') if rc==0 else None,'error':reason}}
+    except (OSError,subprocess.TimeoutExpired) as exc:
+        available={MODEL:{'exit':None,'contract':None,'error':type(exc).__name__}}
     store(directory/'contracts.json',available)
     return available
+
+
+def authorize(count):
+    from identity import charge
+    charge("ignis", MODEL, count)
+
+
+def unresolved(directory):
+    return any(json.loads(p.read_bytes())["status"] not in ("completed", "failed")
+               for p in directory.glob("H[1-4]/receipt.json"))
 
 
 def generate(directory, creative, authorization):
     if authorization!='4x4s-draft-once':
         raise ValueError('Explicit four-draft input contract required')
+    authorize(0)  # read-only contract probe or observation of a saved task ID
     directory.mkdir(parents=True,exist_ok=True)
     models=probe(directory)
     spec=models[MODEL]['contract'] or {}
@@ -77,7 +85,7 @@ def generate(directory, creative, authorization):
         work.mkdir(exist_ok=True)
         ledger=work/'receipt.json'
         with (work/'lock').open('a') as guard:
-            fcntl.flock(guard,fcntl.LOCK_EX)
+            lock_file(guard)
             if ledger.exists():
                 row=json.loads(ledger.read_bytes())
             elif not can_submit:
@@ -88,6 +96,7 @@ def generate(directory, creative, authorization):
                     seconds_requested=4,aspect='9:16',started=time.time(),status='submission_in_progress',
                     session='N/A',turn='N/A',canvas='N/A',qc='pending human review',task_id=None,
                     billed_amount=None,billing_unit=None,file_id=None,draft_task_id=None)
+                authorize(1)
                 store(ledger,row)
                 try:
                     rc,body,error=command('imagine',row['prompt'],'--model',MODEL,'--ar','9:16',

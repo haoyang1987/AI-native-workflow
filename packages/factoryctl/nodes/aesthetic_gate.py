@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Verify machine receipts, then grade the decoded pixels of one batch in isolation."""
 import argparse
-import fcntl
 import hashlib
 import json
 import secrets
@@ -10,6 +9,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 from agy_node import atomic, digest, invoke
+from control import lock_file
 
 CHECKS = {'format','cadence','bitrate','picture','audio','ocr'}
 PLAYABLE = {'replay','frustum','fuzzAndEdges','gameplay','bundle','offlineBudget'}
@@ -48,7 +48,8 @@ def prepare(rows, work):
             sheet = source_image.convert('RGB')
         labelled = Image.new('RGB', (sheet.width, sheet.height + 60), 'white')
         labelled.paste(sheet, (0,60))
-        font = ImageFont.truetype('/System/Library/Fonts/Monaco.ttf', size=30)
+        monaco = Path('/System/Library/Fonts/Monaco.ttf')
+        font = ImageFont.truetype(str(monaco), size=30) if monaco.is_file() else ImageFont.load_default(size=30)
         ImageDraw.Draw(labelled).text((8,8), name + '   CODE ' + code, font=font, fill='black')
         labelled.save(work / ('row-%02d.png' % i))
     return codes
@@ -88,7 +89,7 @@ def review(staging, verify, qa, sheets, attempt=0):
     staging.mkdir(parents=True, exist_ok=True)
     fingerprint = hashlib.sha256(json.dumps([digest(verify),[(r[0],r[2]) for r in rows]]).encode()).hexdigest()
     with (staging / '.aesthetic.lock').open('a+') as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
+        lock_file(lock)
         entry = staging / ('aesthetic-attempt-%d.json' % attempt)
         if entry.exists():
             prior = json.loads(entry.read_text())

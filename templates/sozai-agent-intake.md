@@ -4,8 +4,8 @@
 
 ## 身份
 
-- `taskboard_project_id`:
-- `taskboard_issue_id`:
+- `task_ref`:
+- `creative_spec_ref`（复用已冻概念、分镜、输入与反馈）:
 - `project_key`: `K1 | K2`
 - `sozai_project`: `KOA1 | KOA2`
 - `github_branch`:
@@ -76,6 +76,10 @@
 - 参考图只证明视觉或动作参考，不证明方向有效、素材表现或产品内真实存在。
 
 ## 人工门禁
+
+按本轮具体授权填写，未覆盖的动作不执行。
+
+- `authorization_ref` / `authorized_object` / `currency` / `cost_limit`:
 
 - [ ] 已确认创建 Sozai Agent
 - [ ] 已确认上传或引用具体素材

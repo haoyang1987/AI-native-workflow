@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 import argparse
 import tempfile
-import fcntl
 import hashlib
 import json
 from pathlib import Path
 from agy_node import atomic, invoke
+from control import lock_file
 
 
 def design(goal):
@@ -28,7 +28,7 @@ def design_once(goal, output):
     output.parent.mkdir(parents=True, exist_ok=True)
     key = hashlib.sha256(goal.encode()).hexdigest()
     with output.with_suffix(output.suffix+'.lock').open('a+') as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
+        lock_file(lock)
         if output.exists():
             existing = json.loads(output.read_text())
             if existing.get('goal_sha256') != key:

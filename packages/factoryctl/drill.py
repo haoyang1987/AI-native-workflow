@@ -57,12 +57,14 @@ def run(out, retry):
         work = Path(temp).resolve()
         runner = work/"controller"
         runner.mkdir()
-        for name in ("control.py", "lanes.py", "factoryctl", "validation.py", "admission.py", "process_identity.py", "task_contract.schema.json"):
+        for name in ("control.py", "lanes.py", "factoryctl", "identity.py", "validation.py", "admission.py", "process_identity.py", "task_contract.schema.json"):
             try:
                 os.link(HERE/name, runner/name)
             except OSError:
                 shutil.copy(HERE/name, runner/name)
         (runner/"pipelines").mkdir()
+        (work/"preflight").mkdir()
+        shutil.copy(HERE.parent/"preflight/preflight-check", work/"preflight/preflight-check")
         (runner/"pipelines/run.py").write_text(FIXTURE)
         cli = runner/"factoryctl"
         db = work/"data/factoryctl.sqlite"

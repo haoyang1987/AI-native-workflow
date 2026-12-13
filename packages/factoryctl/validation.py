@@ -23,4 +23,8 @@ def validate_schema(schema, data):
 
 def validate(contract):
     schema = json.loads(Path(__file__).with_name("task_contract.schema.json").read_text())
-    return validate_schema(schema, contract)
+    try:
+        return validate_schema(schema, contract)
+    except fastjsonschema.JsonSchemaException:
+        # Validation messages can contain the entire object or a rejected secret.
+        raise ValueError("contract does not match task_contract.schema.json") from None

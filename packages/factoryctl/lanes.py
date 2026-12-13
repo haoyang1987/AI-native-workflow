@@ -110,6 +110,7 @@ def scheduler():
 
 
 def worker(job):
+    from identity import identify
     con = connect()
     with write(con):
         row = lookup(con, job)
@@ -121,7 +122,12 @@ def worker(job):
     base = job_dir(job)
     reason, manifest_sha = "pipeline_failed", None
     rc = 1
+    local_only = False
     try:
+        info = identify(json.loads(contract))
+        if info["execution_sha256"] != row["digest"]:
+            raise ValueError("execution identity changed; inspect before resubmission")
+        local_only = not info["max_units"]
         for name in ("work", "tmp", "staging"):
             (base / name).mkdir(mode=0o700, exist_ok=True)
         contract_path = base / "contract.json"
@@ -145,6 +151,8 @@ def worker(job):
                         log.write(b"pipeline watchdog expired after one hour\n")
                         os.killpg(os.getpgrp(), signal.SIGKILL)
         if rc == 0:
+            if identify(json.loads(contract)) != info:
+                raise ValueError("execution identity changed during pipeline")
             _, _, manifest_sha = receipt(job)
         else:
             reason = f"pipeline_exit_{rc}"
@@ -152,14 +160,14 @@ def worker(job):
         rc = 1
         reason = "invalid_staging" if isinstance(exc, (ValueError, AttributeError)) else "worker_error"
         with (base / "pipeline.log").open("a") as log:
-            print(f"{type(exc).__name__}: {exc}", file=log)
-    if rc != 75 or starts > len(RETRIES):
+            print(f"{type(exc).__name__}: {reason}", file=log)
+    if rc != 75 or starts > len(RETRIES) or not local_only:
         cleanup(job)
     with write(con):
         row = lookup(con, job)
         if row["status"] not in ACTIVE or row["pid"] != os.getpid():
             return
-        if rc == 75 and starts <= len(RETRIES):
+        if rc == 75 and starts <= len(RETRIES) and local_only:
             seconds = RETRIES[starts-1]
             state, label, due = "queued", f"backoff_{seconds}s", time.time()+seconds
         elif rc == 0:

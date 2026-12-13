@@ -2,7 +2,6 @@
 import hashlib
 import json
 import os
-import re
 import subprocess
 import sys
 import tempfile
@@ -43,6 +42,8 @@ def parse_output(raw, schema):
 
 
 def invoke(model, schema_name, prompt, workspace, add_dir=None):
+    from identity import charge
+    action = {"creative_spec": "creative", "aesthetic_rubric": "aesthetic"}[schema_name]
     schema = HERE / (schema_name + '.schema.json')
     args = [str(Path.home()/'.local/bin/agy'), '-p', prompt, '--model', model,
             '--json-schema', str(schema), '--output-format', 'json',
@@ -57,6 +58,7 @@ def invoke(model, schema_name, prompt, workspace, add_dir=None):
         args.extend(['--add-dir', str(add_dir)])
     start = time.monotonic()
     receipt = dict(model=model, schema=schema.name, schema_sha256=digest(schema), api_calls=1)
+    charge(action, model)
     try:
         proc = subprocess.run(args, cwd=workspace, capture_output=True, text=True,
                               stdin=subprocess.DEVNULL, timeout=187)
@@ -67,10 +69,6 @@ def invoke(model, schema_name, prompt, workspace, add_dir=None):
             terms = ['not currently available in your location', 'location_not_eligible', 'quota', 'capacity', 'rate limit', 'timed out',
                      'deadline', 'unauthenticated', 'permission denied', 'invalid model',
                      'invalid argument', 'schema', 'not logged in']
-            def brief(message):
-                message = re.sub(r'https?://\S+|[A-Za-z0-9_-]{35,}', '[redacted]', message)
-                return ' '.join(message.split())[:600]
-            receipt['provider_detail'] = brief(proc.stderr or proc.stdout)
             category = next((term for term in terms if term in detail), 'provider returned an error')
             if category == 'not currently available in your location':
                 category = 'location_not_eligible'
@@ -82,8 +80,10 @@ def invoke(model, schema_name, prompt, workspace, add_dir=None):
                             if key.endswith('_tokens') and type(value) is int}
     except subprocess.TimeoutExpired:
         receipt['error'] = 'provider timeout'
-    except (OSError, RuntimeError, ValueError, ImportError) as exc:
-        receipt['error'] = str(exc)[:350]
+    except RuntimeError as exc:
+        receipt['error'] = str(exc)[:100]
+    except (OSError, ValueError, ImportError) as exc:
+        receipt['error'] = type(exc).__name__
     except Exception as exc:
         receipt['error'] = 'schema validation failed: ' + type(exc).__name__
     receipt['seconds'] = round(time.monotonic() - start, 3)

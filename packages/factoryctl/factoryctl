@@ -8,7 +8,8 @@ from pathlib import Path
 import signal
 import sys
 import time
-from control import ACTIVE, DB, HERE, READY, connect, event, job_dir, lookup, receipt, write
+sys.dont_write_bytecode = True
+from control import ACTIVE, DB, HERE, READY, connect, inspect_db, event, job_dir, lookup, receipt, write
 
 os.umask(0o077)
 
@@ -27,7 +28,7 @@ def strict_json(path):
         return result
     def invalid(constant):
         raise ValueError("invalid JSON number")
-    return json.loads(path.read_text(), object_pairs_hook=unique, parse_constant=invalid)
+    return json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=unique, parse_constant=invalid)
 
 
 def view(row):
@@ -52,8 +53,42 @@ def recover(con, row):
                 ensure_scheduler(con)
 
 
+def plan_or_local(args):
+    from admission import inspect_tools
+    from identity import identify
+    from validation import validate
+    import subprocess
+    contract = strict_json(args.contract)
+    validate(contract)
+    local = args.cmd == "local"
+    if local and contract["kind"] != "aggregate":
+        raise ValueError("local supports aggregate only")
+    info = identify(contract)
+    report = inspect_tools(contract, info["tools_sha256"])
+    result = dict(ok=report["ok"], identity=info, preflight=report, external_calls=0)
+    if not local or not report["ok"]:
+        return result
+    out = args.out.resolve()
+    out.mkdir(mode=0o700, parents=True, exist_ok=False)
+    tools = HERE.parent / "workflow-tools"
+    files = contract["inputs"]["files"]
+    target = out / "aggregate.json"
+    python = [sys.executable, "-B", "-X", "utf8"]
+    for command in ([tools/"workflow", "aggregate", "--out", target], [tools/"verify-batch.py", target]):
+        proc = subprocess.run([*python, *command, *files], capture_output=True)
+        if proc.returncode:
+            raise ValueError(f"{command[0].name} failed; local output incomplete")
+    if not json.loads(proc.stdout)["ok"] or identify(contract) != info:
+        raise ValueError("independent verification failed or execution identity changed")
+    (out/"shadow.json").write_bytes(proc.stdout)
+    result.update(output=str(target), sha256=hashlib.sha256(target.read_bytes()).hexdigest())
+    (out/"execution.json").write_text(compact(result)+"\n", encoding="utf-8")
+    return result
+
+
 def submit(con, args):
     from admission import preflight
+    from identity import identify, approval, reserve
     from lanes import ensure_scheduler
     import uuid
     from validation import validate
@@ -62,18 +97,20 @@ def submit(con, args):
     contract = strict_json(args.contract)
     validate(contract)
     canonical = json.dumps(contract, sort_keys=True, separators=(",", ":"), allow_nan=False)
-    digest = hashlib.sha256(canonical.encode()).hexdigest()
+    info = identify(contract)
+    digest = info["execution_sha256"]
     def existing():
         row = con.execute("SELECT * FROM jobs WHERE idem=?", (args.key,)).fetchone()
         if row and row["digest"] != digest:
-            raise ValueError("idempotency key already bound to another contract")
+            raise ValueError("idempotency key already bound to another execution")
         return row
     row = existing()
     if row:
-        recover(con, row)
         return {"job_id": row["id"], "status": row["status"], "replay": True}
+    if info["max_units"]:
+        approval(contract, info)
     started = time.monotonic()
-    ok, report = preflight(con)
+    ok, report = preflight(con, contract)
     elapsed = (time.monotonic()-started)*1000
     ok = ok and elapsed < 1000
     with write(con):
@@ -81,9 +118,12 @@ def submit(con, args):
         if row:
             return {"job_id": row["id"], "status": row["status"], "replay": True}
         job = uuid.uuid4().hex
+        if ok and info["max_units"]:
+            reserve(con, job, contract, info)
         base = job_dir(job)
         base.mkdir(mode=0o700, parents=True)
-        (base/"preflight.json").write_text(compact({"ok": ok, "wall_ms": round(elapsed,2), "probe": report})+"\n")
+        (base/"preflight.json").write_text(compact({"ok": ok, "wall_ms": round(elapsed,2),
+            "identity": info, "probe": report})+"\n", encoding="utf-8")
         state = "queued" if ok else "failed_preflight"
         con.execute("INSERT INTO jobs(id,idem,digest,contract,status,stage,created) VALUES(?,?,?,?,?,?,?)",
                     (job, args.key, digest, canonical, state, state, time.time()))
@@ -187,10 +227,9 @@ def approve(con, job, token):
 
 
 def main():
-    if len(sys.argv)==3 and sys.argv[1] in ("status","artifacts"):
-        con = connect()
+    if len(sys.argv)==3 and sys.argv[1] in ("status","artifacts") and not sys.argv[2].startswith("-"):
+        con = inspect_db()
         row = lookup(con,sys.argv[2])
-        recover(con,row)
         print(compact(artifacts(con,row) if sys.argv[1]=="artifacts" else view(row)))
         return
     if sys.argv[1:] == ["_schedule"]:
@@ -205,7 +244,12 @@ def main():
     submit_cmd = commands.add_parser("submit")
     submit_cmd.add_argument("--contract", required=True, type=Path)
     submit_cmd.add_argument("--key", required=True)
-    for name in ("status", "artifacts", "cancel", "issue-token", "approve"):
+    for name in ("plan", "local"):
+        cmd = commands.add_parser(name)
+        cmd.add_argument("--contract", required=True, type=Path)
+        if name == "local":
+            cmd.add_argument("--out", required=True, type=Path)
+    for name in ("status", "artifacts", "recover", "cancel", "issue-token", "approve"):
         cmd = commands.add_parser(name)
         cmd.add_argument("job_id")
         if name == "approve":
@@ -214,7 +258,16 @@ def main():
         elif name == "issue-token":
             cmd.add_argument("--simulate", action="store_true", help="isolated test databases only")
     args = parser.parse_args()
-    con = connect()
+    if args.cmd in ("plan", "local"):
+        result = plan_or_local(args)
+        print(compact(result))
+        return 0 if result["ok"] else 1
+    read_only = args.cmd in ("status", "artifacts")
+    if not read_only and os.name != "posix":
+        raise ValueError("worker controls require POSIX process groups; use local for aggregate")
+    if not read_only and args.cmd != "submit" and not DB.is_file():
+        raise ValueError("no existing job database")
+    con = inspect_db() if read_only else connect()
     if args.cmd == "submit":
         result = submit(con,args)
     elif args.cmd == "cancel":
@@ -225,7 +278,8 @@ def main():
         result = approve(con,args.job_id,args.token)
     else:
         row = lookup(con,args.job_id)
-        recover(con,row)
+        if args.cmd == "recover":
+            recover(con,row)
         result = artifacts(con,row) if args.cmd=="artifacts" else view(row)
     print(compact(result))
     return 1 if args.cmd=="submit" and result["status"]=="failed_preflight" else 0
@@ -236,5 +290,6 @@ if __name__ == "__main__":
         sys.exit(main() or 0)
     except Exception as exc:
         # Detailed pipeline output stays in the job directory.
-        print(compact({"error": str(exc)[:400]}))
+        message = str(exc) if isinstance(exc, (ValueError, RuntimeError)) else type(exc).__name__
+        print(compact({"error": message[:400]}))
         sys.exit(1)

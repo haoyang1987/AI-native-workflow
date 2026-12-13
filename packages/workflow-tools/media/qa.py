@@ -1,7 +1,6 @@
 """Six independent checks against a delivered MP4, including Apple Vision on decoded pixels."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
-import fcntl
 import hashlib
 import json
 import os
@@ -11,7 +10,6 @@ import subprocess
 import sys
 import unicodedata
 
-from PIL import Image, ImageDraw
 
 HERE = Path(__file__).resolve().parent
 FFMPEG = Path.home() / ".local/bin/ffmpeg"
@@ -21,7 +19,7 @@ SIZES = {"4x5": (1080, 1350), "9x16": (1080, 1920)}
 
 def write(path, value):
     tmp = path.with_suffix(".writing")
-    tmp.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n")
+    tmp.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     tmp.replace(path)
 
 
@@ -41,6 +39,7 @@ def run(args):
 
 
 def vision_tool():
+    import fcntl
     src = HERE / "vision.swift"
     cache = Path.home() / ".cache/ainw-factory/vision"
     cache.mkdir(parents=True, exist_ok=True)
@@ -126,6 +125,7 @@ def inspect(video, rig, out, samples, expected_seconds=None, regions=None):
     }
     tile_w = 320
     tile_h = round(tile_w * height / width)
+    from PIL import Image, ImageDraw
     sheet = Image.new("RGB", (tile_w*4, tile_h+32), "#102030")
     pen = ImageDraw.Draw(sheet)
     for i,t in enumerate(keys):

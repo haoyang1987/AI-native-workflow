@@ -14,6 +14,14 @@ def repair(out, aesthetic):
     with (out/".repair.lock").open("a+") as lock:
         fcntl.flock(lock,fcntl.LOCK_EX)
         summary=json.loads((out/"matrix.json").read_text())
+        if "plan_sha256" in summary:
+            manifest=out/"matrix-plan.json"
+            if (digest(manifest)!=summary["plan_sha256"] or
+                    digest(out/"input.spec.json")!=json.loads(manifest.read_bytes())["spec_sha256"]):
+                raise ValueError("Frozen inputs changed")
+            for row in summary["items"]:
+                if digest(row["hook"]["path"])!=row["hook"]["sha256"]:
+                    raise ValueError("Hook content changed")
         if not (out/"matrix-first-pass.json").exists():
             write(out/"matrix-first-pass.json",summary)
         history=summary.get("revisions",[])

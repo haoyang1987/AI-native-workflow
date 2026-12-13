@@ -1,7 +1,7 @@
 """Render 12 creative masters x two native rigs x two subtitle languages into staging."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
-from itertools import product
+from plan import build, options, DEFAULT
 import json
 import re
 from pathlib import Path
@@ -79,10 +79,11 @@ def execute(job, out, external, palette=None, body_root=None, adjustments=None):
     return item
 
 
-def main(root, hooks=None, creative=None):
+def main(root, hooks=None, creative=None, scope="full", masters=None, spec=None):
+    plan=build(scope, masters, creative, spec)
     out=Path(root).resolve()
     out.mkdir(parents=True,exist_ok=True)
-    for name in ["videos","checks","bodies","matrix.json"]:
+    for name in ["videos","checks","bodies","matrix.json","matrix-plan.json","input.spec.json"]:
         if (out/name).exists():
             raise ValueError(f"Existing production output {out/name}; use a new staging directory")
     external=json.loads(Path(hooks).read_text()) if hooks else []
@@ -106,28 +107,26 @@ def main(root, hooks=None, creative=None):
         unique.add(sha)
         row["path"]=str(p)
     hook_mode={0:"local-gameplay",4:"external"}.get(len(unique),"mixed")
-    palette=None
-    creative_status="NO_RECEIPT"
-    if creative:
-        receipt=json.loads(Path(creative).read_text())
-        creative_status=receipt["status"]
-        if creative_status=="PASS":
-            palette=receipt["result"]["lookdev"]["palette"]
-            required={"road","hero","energy_blue","energy_red","key_light","hud","cta"}
-            if set(palette)!=required or any(not re.fullmatch(r"#[a-fA-F0-9]{6}",v) for v in palette.values()):
-                raise ValueError("Invalid creative palette")
-            write(out/"creative-palette.json",palette)
+    palette=plan["palette"]
+    creative_status="PASS" if creative else "NO_RECEIPT"
+    if palette:
+        write(out/"creative-palette.json",palette)
+    staged=out/"input.spec.json"
+    staged.write_bytes(Path(spec or DEFAULT).read_bytes())
+    if digest(staged)!=plan["spec_sha256"]:
+        raise ValueError("Spec changed before staging")
+    write(out/"matrix-plan.json",plan)
     start=monotonic()
     (out/"videos").mkdir()
     vision_tool()
     with (out/"bodies.log").open("w") as log:
-        subprocess.run(["node",HERE/"bodies.mjs",out/"bodies",*(["--palette",out/"creative-palette.json"] if palette else [])],stdout=log,stderr=log,check=True)
+        subprocess.run(["node",HERE/"bodies.mjs",out/"bodies","--plan",out/"matrix-plan.json"],stdout=log,stderr=log,check=True)
     body_time=monotonic()-start
-    jobs=list(product(range(4),STORIES,SIZES,["EN","ZH"]))
+    jobs=[job["args"] for job in plan["jobs"]]
     with ThreadPoolExecutor(4) as pool:
         items=list(pool.map(lambda j:execute(j,out,external,palette),jobs))
     passed=sum(i["ok"] for i in items)
-    record={"ok":passed==48,"items":items,"creative_masters":len({i["master"] for i in items}),
+    record={"ok":passed==len(jobs),"scope":scope,"plan_sha256":digest(out/"matrix-plan.json"),"items":items,"creative_masters":len({i["master"] for i in items}),
             "distribution_specs":len(items),"first_pass":passed,"first_pass_rate":passed/len(items),
             "composition_lanes":4,"body_seconds":round(body_time,3),"wall_seconds":round(monotonic()-start,3),
             "external_hooks":external,"creative_status":creative_status,"palette":palette,"hook_seconds":3,"gameplay_seconds":17,"hook_mode":hook_mode}
@@ -141,12 +140,14 @@ if __name__=="__main__":
     cli=argparse.ArgumentParser(__doc__)
     cli.add_argument("--out",required=True)
     cli.add_argument("--hooks")
-    cli.add_argument("--creative")
+    options(cli)
     repairs=cli.add_mutually_exclusive_group()
     repairs.add_argument("--repair-failed",action="store_true")
     repairs.add_argument("--grade-edits",type=Path)
     args=cli.parse_args()
     if args.repair_failed or args.grade_edits:
+        if args.creative or args.hooks or args.spec or args.scope!="full" or args.masters:
+            cli.error("Repair only uses the existing matrix inputs")
         from repair import repair
         sys.exit(0 if repair(Path(args.out).resolve(),args.grade_edits)["ok"] else 1)
-    sys.exit(0 if main(args.out,args.hooks,args.creative)["ok"] else 1)
+    sys.exit(0 if main(args.out,args.hooks,args.creative,args.scope,args.masters,args.spec)["ok"] else 1)

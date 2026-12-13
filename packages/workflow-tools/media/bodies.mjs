@@ -15,10 +15,13 @@ const variants={
   rally:{mutatedArmorDamage:66}
 };
 const [out,mode,palettePath]=process.argv.slice(2);
-const palette=mode==="--palette"?JSON.parse(await readFile(palettePath)):null;
+const plan=mode==="--plan"?JSON.parse(await readFile(palettePath)):null;
+const palette=mode==="--palette"?JSON.parse(await readFile(palettePath)):plan?.palette;
+const input=plan?path.join(path.dirname(palettePath),'input.spec.json'):path.join(root,'examples/k2-007p01/game.spec.json');
 if (!out) throw Error('Usage: node bodies.mjs OUTPUT [probe]');
 for (const [id,tuning] of Object.entries(variants)) {
-  const spec=JSON.parse(await readFile(path.join(root,'examples/k2-007p01/game.spec.json')));
+  if(plan && !plan.body_stories.includes(id)) continue;
+  const spec=JSON.parse(await readFile(input));
   if(palette) Object.assign(spec.skin,{road:palette.road,hero:palette.hero,gate:palette.energy_blue,
     powerGate:palette.energy_red,mutated:palette.energy_red,tracer:palette.key_light});
   spec.id='k2-007a01-'+id;
@@ -52,6 +55,7 @@ for (const [id,tuning] of Object.entries(variants)) {
   if(cuts[2][1]>cuts[3][0]) throw Error('Overlapping edits');
   const bytes=await readFile(htmlPath);
   for(const [rig,height] of [['4x5',1350],['9x16',1920]]) {
+    if(plan && !plan.rigs.includes(rig)) continue;
     const dest=path.join(dir,rig+'.mp4'),start=performance.now();
     const receipt=await render(bytes,dest,{width:1080,height,rig:rig.replace('x',':'),seed:spec.seed,segments:cuts});
     await writeFile(dest+'.json',JSON.stringify({...trace,...receipt,render_seconds:(performance.now()-start)/1000},null,2));

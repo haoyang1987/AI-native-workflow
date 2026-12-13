@@ -3,11 +3,15 @@ import json
 from pathlib import Path
 import subprocess
 import time
+import argparse
 
+parser = argparse.ArgumentParser(allow_abbrev=False)
+parser.add_argument('--online', action='store_true', help='Include live Ignis limits only with authorization')
+args = parser.parse_args()
 rows = []
-for args in [["--offline"]] * 5 + [[]] * 3:
+for flags in [["--offline"]] * 5 + ([["--online"]] * 3 if args.online else []):
     start = time.perf_counter()
-    proc = subprocess.run([Path.home() / ".local/bin/preflight-check", *args],
+    proc = subprocess.run([Path.home() / ".local/bin/preflight-check", *flags],
                           capture_output=True, check=False)
     result = json.loads(proc.stdout)
     rows.append(dict(mode=result["mode"], local_ms=result["local_ms"],

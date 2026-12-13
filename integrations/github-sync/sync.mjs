@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// On-demand Git transport only. No staging, committing, scheduling or Taskboard writes.
+// Local inspection by default. Only explicit pull/push may contact a remote.
 import { spawnSync } from 'node:child_process';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -12,10 +12,11 @@ const REMOTES = [
   `ssh://git@github.com/${REPOSITORY}.git`,
 ];
 
-function exec(cwd, binary, args, allowFailure = false) {
+function exec(cwd, binary, args, allowFailure = false, localOnly = false) {
   const r = spawnSync(binary, args, {
     cwd, encoding: 'utf8', timeout: 60_000, maxBuffer: 8 * 1024 * 1024,
-    env: { ...process.env, GIT_TERMINAL_PROMPT: '0' },
+    env: { ...process.env, GIT_TERMINAL_PROMPT: '0',
+      ...(localOnly && { GIT_OPTIONAL_LOCKS: '0', GIT_NO_LAZY_FETCH: '1', GIT_ALLOW_PROTOCOL: '' }) },
   });
   // Do not echo command stderr: transport errors can contain credential-bearing URLs.
   if (r.error || (r.status !== 0 && !allowFailure)) {
@@ -43,7 +44,10 @@ export function excludedPath(path) {
 export function runSync({ cwd = process.cwd(), command = 'status', reviewedHead,
   allowedRemotes = REMOTES, checkPrivate = privateRepository } = {}) {
   if (!['status', 'pull', 'push'].includes(command)) throw new Error('只支持 status、pull、push。');
-  const git = (...args) => exec(cwd, 'git', args).out.trim();
+  const localOnly = command === 'status';
+  const inspect = (args, allowFailure = false) => exec(cwd, 'git',
+    localOnly ? ['-c', 'core.fsmonitor=false', ...args] : args, allowFailure, localOnly);
+  const git = (...args) => inspect(args).out.trim();
   const root = git('rev-parse', '--show-toplevel');
   cwd = root;
   const urls = [git('remote', 'get-url', '--all', 'origin'), git('remote', 'get-url', '--push', '--all', 'origin')];
@@ -56,28 +60,38 @@ export function runSync({ cwd = process.cwd(), command = 'status', reviewedHead,
   const ref = `refs/heads/${branch}`;
   const tracking = `refs/remotes/origin/${branch}`;
   const head = git('rev-parse', 'HEAD');
-  const dirty = () => exec(cwd, 'git', ['status', '--porcelain=v1', '-z', '--untracked-files=normal']).out.length > 0;
+  const dirty = () => inspect(['status', '--porcelain=v1', '-z', '--untracked-files=normal']).out.length > 0;
   if (command === 'pull' && dirty()) {
     throw new Error('本地有未提交或未跟踪内容，停止拉取；未 stash、覆盖、切分支或合并。');
   }
   if (command === 'push' && reviewedHead !== head) {
     throw new Error('推送必须提供已审阅的完整提交号 --reviewed-head，且与当前 HEAD 一致。');
   }
-  checkPrivate(cwd);
-  const remote = exec(cwd, 'git', ['ls-remote', '--exit-code', '--heads', 'origin', ref], true);
-  if (remote.code === 2) throw new Error('远端尚无同名分支；先确认分支用途并单独建立，脚本不自动创建。');
-  if (remote.code !== 0) throw new Error('无法核验远端分支；未同步。');
-  // Update only this remote-tracking ref. Never fetch/check out other project branches.
-  git('fetch', '--no-tags', 'origin', `+${ref}:${tracking}`);
+  if (localOnly) {
+    const cached = inspect(['show-ref', '--verify', '--quiet', tracking], true);
+    if (cached.code === 1) return {
+      repository: REPOSITORY, branch, head, remoteHead: null, remoteFresh: false,
+      ahead: null, behind: null, changedPaths: null, hasUncommittedContent: dirty(),
+      action: 'checked', note: '缺少本地跟踪引用，远端状态未知。未联网或修改引用。',
+    };
+    if (cached.code !== 0) throw new Error('无法读取本地跟踪引用。');
+  } else {
+    checkPrivate(cwd);
+    const remote = exec(cwd, 'git', ['ls-remote', '--exit-code', '--heads', 'origin', ref], true);
+    if (remote.code === 2) throw new Error('远端尚无同名分支。先确认分支用途并单独建立，脚本不自动创建。');
+    if (remote.code !== 0) throw new Error('无法核验远端分支，未同步。');
+    git('fetch', '--no-tags', 'origin', `+${ref}:${tracking}`);
+  }
   const remoteHead = git('rev-parse', tracking);
-  const [ahead, behind] = git('rev-list', '--left-right', '--count', `HEAD...${tracking}`).split(/\s+/).map(Number);
-  const changedPaths = ahead ? exec(cwd, 'git', ['diff', '--name-only', '-z', `${tracking}...HEAD`]).out.split('\0').filter(Boolean) : [];
+  const [ahead, behind] = git('rev-list', '--left-right', '--count', `${head}...${remoteHead}`).split(/\s+/).map(Number);
+  const changedPaths = ahead ? inspect(['diff', '--name-only', '-z', `${remoteHead}...${head}`]).out.split('\0').filter(Boolean) : [];
   const result = {
     repository: REPOSITORY, branch, head, remoteHead, ahead, behind,
     hasUncommittedContent: dirty(), changedPaths,
     note: '仅统计/传输 Git 提交；未提交文件不会上传。路径列表不能替代内容审阅。',
   };
-  if (command === 'status') return { ...result, action: 'checked' };
+  if (localOnly) return { ...result, action: 'checked', remoteFresh: false,
+    note: '仅与本地跟踪快照比较，未联网核验远端。路径列表不能替代内容审阅。' };
   if (ahead && behind) throw new Error('两边已有不同提交，停止同步；请核对差异，不自动合并或强推。');
   if (git('rev-parse', 'HEAD') !== head || git('branch', '--show-current') !== branch) {
     throw new Error('检查期间本地分支或提交变化，停止同步；重新检查。');

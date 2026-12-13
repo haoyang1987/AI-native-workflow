@@ -8,6 +8,7 @@ exit $?
 import ctypes
 import os
 import struct
+import sys
 import time
 
 
@@ -32,14 +33,14 @@ def process_birth():
 
 
 try:
-    birth = process_birth()
+    birth = process_birth() if sys.platform == 'darwin' else None
 except (OSError, AttributeError):
     birth = None
 START = time.monotonic() - max(0, time.time() - birth) if birth else time.monotonic()
 # Reserve time for cancelling the slowest probe and writing the JSON response.
 DEADLINE = START + 1.0
 
-import sys
+import argparse
 import concurrent.futures
 import mmap
 import json
@@ -49,7 +50,31 @@ import shutil
 import subprocess
 
 BIN = Path.home() / ".local/bin"
-REQUIRED = "node python3 ffmpeg ffprobe ignis agy codex adclaw-cli gh".split()
+cli = argparse.ArgumentParser(allow_abbrev=False)
+mode = cli.add_mutually_exclusive_group()
+mode.add_argument('--offline', action='store_true')
+mode.add_argument('--online', action='store_true', help='Explicitly request the live Ignis limit probe')
+cli.add_argument('--profile', choices=('full', 'aggregate', 'probe', 'playable', 'matrix'), default='full')
+cli.add_argument('--ignis', action='store_true')
+cli.add_argument('--agy', action='store_true')
+args = cli.parse_args()
+profile = args.profile
+offline = not args.online
+if args.online and profile != 'full':
+    cli.error('The optional online probe is only available to the full operator audit')
+if (args.ignis or args.agy) and profile != 'matrix':
+    cli.error('External dependencies must be scoped to a matrix')
+REQUIRED = {
+    'full': "node python3 ffmpeg ffprobe ignis agy codex adclaw-cli gh".split(),
+    'aggregate': [],
+    'probe': ['ffprobe'],
+    'playable': ['node'],
+    'matrix': ['node', 'ffmpeg', 'ffprobe', 'swiftc']
+}[profile]
+if args.ignis:
+    REQUIRED.append('ignis')
+if args.agy:
+    REQUIRED.append('agy')
 PORTS = {4200, 4201, 4202, 4203, 4208, 4319}
 PATHS = {tool: shutil.which(tool) for tool in REQUIRED}
 
@@ -71,21 +96,26 @@ def media():
         if target not in {BIN / "ffmpeg", BIN / "ffprobe"} or target in manifest:
             raise ValueError("unexpected checksum target")
         manifest[target] = match[1].lower()
-    if len(manifest) != 2:
+    if BIN/"ffprobe" not in manifest or (profile != "probe" and len(manifest) != 2):
         raise ValueError("incomplete checksum manifest")
     def verify_tool(path):
         start = time.monotonic()
         if Path(PATHS[path.name] or "/").resolve() != path.resolve():
             raise ValueError("PATH mismatch: " + path.name)
-        # Hash the mapped native binaries with the system's arm64 SHA256.
-        digest = ctypes.create_string_buffer(32)
-        sha = ctypes.CDLL("/usr/lib/system/libcommonCrypto.dylib").CC_SHA256
-        sha.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_void_p]
         with path.open("rb") as binary, mmap.mmap(binary.fileno(), 0, access=mmap.ACCESS_COPY) as data:
-            if len(data) >= 2**32:
-                raise ValueError("unsupported media binary length")
-            sha(ctypes.addressof(ctypes.c_char.from_buffer(data)), len(data), digest)
-        if digest.raw.hex() != manifest[path]:
+            if sys.platform == 'darwin':
+                # Hash mapped binaries using the native arm64 SHA256 implementation.
+                raw = ctypes.create_string_buffer(32)
+                sha = ctypes.CDLL("/usr/lib/system/libcommonCrypto.dylib").CC_SHA256
+                sha.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_void_p]
+                if len(data) >= 2**32:
+                    raise ValueError("unsupported media binary length")
+                sha(ctypes.addressof(ctypes.c_char.from_buffer(data)), len(data), raw)
+                digest = raw.raw.hex()
+            else:
+                import hashlib
+                digest = hashlib.sha256(data).hexdigest()
+        if digest != manifest[path]:
             raise ValueError("checksum mismatch: " + path.name)
         hashed = time.monotonic()
         args = ["-version"] if path.name == "ffprobe" else [
@@ -100,9 +130,12 @@ def media():
             frames = sum(1 for row in run.stdout.splitlines() if row.startswith("0,"))
             if frames != 3 or "#codec_id 0: h264" not in run.stdout:
                 raise ValueError("Expected three H.264 packets from the hardware encoder")
-        return path.name, {"sha256": digest.raw.hex(), "hash_ms": round((hashed-start)*1000,1),
+        return path.name, {"sha256": digest, "hash_ms": round((hashed-start)*1000,1),
                            "probe_ms": round((time.monotonic()-hashed)*1000,1),
                            "exit": run.returncode, "encoded_frames": frames}
+    if profile == 'probe':
+        _, result = verify_tool(BIN / 'ffprobe')
+        return dict(result, ok=result['exit'] == 0)
     with concurrent.futures.ThreadPoolExecutor(2) as pool:
         tools = dict(pool.map(verify_tool, manifest))
     return {"ok": all(v["exit"] == 0 for v in tools.values()),
@@ -112,6 +145,8 @@ def media():
 
 
 def ignis_version():
+    if not PATHS["ignis"] or Path(PATHS["ignis"]).resolve() != (BIN / "ignis").resolve():
+        return {"ok": False, "error": "unexpected ignis executable"}
     r = command([PATHS["ignis"], "--version"])
     return {"ok": r.returncode == 0 and r.stdout.strip() == "0.12.5",
             "version": r.stdout.strip()[:50]}
@@ -184,13 +219,39 @@ def timed(check):
     return result
 
 
-checks = {"launch_clock": {"ok": birth is not None}, "paths": {"ok": all(PATHS.values()), "executables": PATHS}}
-offline = sys.argv[1:] == ["--offline"]
-if sys.argv[1:] and not offline:
-    sys.exit("usage: preflight-check [--offline]")
-jobs = {"media": media, "ignis_version": ignis_version,
-        "router_ports": router_ports}
-jobs.update({"agy_binary": agy_binary} if offline else {"agy_help": agy_help})
+def json_tree():
+    import sqlite3
+    with sqlite3.connect(':memory:') as con:
+        row = con.execute("SELECT value FROM json_tree('[1]') WHERE type='integer'").fetchone()
+        return {'ok': row == (1,), 'sqlite': sqlite3.sqlite_version}
+
+
+def node_version():
+    result = command([PATHS["node"], "--version"])
+    version = result.stdout.strip()
+    major = re.fullmatch(r'v(\d+)\.\d+\.\d+', version)
+    return {"ok": bool(result.returncode == 0 and major and int(major[1]) >= 22),
+            "version": version if major else None}
+
+
+checks = {"paths": {"ok": all(PATHS.values()), "executables": PATHS}}
+jobs = {}
+if profile in ('aggregate', 'probe'):
+    jobs['sqlite_json'] = json_tree
+if profile in ('playable', 'matrix'):
+    jobs['node'] = node_version
+if profile == 'matrix':
+    import importlib.util
+    checks['pillow'] = {'ok': importlib.util.find_spec('PIL') is not None}
+if profile in ('full', 'matrix'):
+    checks['launch_clock'] = {'ok': birth is not None}
+    jobs['router_ports'] = router_ports
+if profile in ('full', 'matrix', 'probe'):
+    jobs['media'] = media
+if 'ignis' in REQUIRED:
+    jobs['ignis_version'] = ignis_version
+if 'agy' in REQUIRED:
+    jobs.update({"agy_binary": agy_binary} if offline else {"agy_help": agy_help})
 with concurrent.futures.ThreadPoolExecutor(max_workers=len(jobs) + 1) as executor:
     live = None if offline else executor.submit(timed, ignis_capacity)
     futures = {k: executor.submit(timed, check) for k, check in jobs.items()}
@@ -200,7 +261,7 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=len(jobs) + 1) as executo
         checks["ignis_limits"] = live.result()
 elapsed = time.monotonic() - START
 ok = all(r["ok"] for r in checks.values()) and (not offline or local_ms < 500)
-print(json.dumps({"ok": ok, "mode": "offline" if offline else "online", "local_ms": local_ms,
+print(json.dumps({"ok": ok, "profile": profile, "mode": "offline" if offline else "online", "local_ms": local_ms,
                   "online_ms": checks.get("ignis_limits", {}).get("ms"), "elapsed_ms": round(elapsed * 1000, 1), "checks": checks},
                  ensure_ascii=False, separators=(",", ":")))
 sys.exit(0 if ok else 1)

@@ -9,7 +9,7 @@ import { runSync, excludedPath } from './sync.mjs';
 function fixture(t) {
   const dir = mkdtempSync(join(tmpdir(), 'workflow-git-sync-test-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
-  const remote = join(dir, 'remote.git'), a = join(dir, 'a'), b = join(dir, 'b');
+  const remote = join(dir, 'remote.git').replaceAll('\\', '/'), a = join(dir, 'a'), b = join(dir, 'b');
   const git = (cwd, ...args) => execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
   git(dir, 'init', '--bare', '--initial-branch=main', remote);
   git(dir, 'clone', remote, a);
@@ -89,7 +89,25 @@ test('sensitive paths in intermediate history block push even if later removed',
   assert.equal(f.git(f.remote, 'rev-parse', 'main'), original);
 });
 
-test('unexpected push target, detached head and missing remote branch stop', t => {
+test('status is offline and leaves stale tracking refs, FETCH_HEAD and index unchanged', t => {
+  const f = fixture(t);
+  const oldHead = f.git(f.b, 'rev-parse', 'refs/remotes/origin/main');
+  f.sync(f.a, 'push', f.commit(f.a, 'remote-change.md'));
+  const fetchHead = join(f.b, '.git', 'FETCH_HEAD');
+  writeFileSync(fetchHead, 'unmodified\n');
+  const index = join(f.b, '.git', 'index');
+  const previous = readFileSync(index);
+  const result = runSync({ cwd: f.b, command: 'status', allowedRemotes: [f.remote],
+    checkPrivate() { assert.fail('unexpected repository service call'); } });
+  assert.equal(result.remoteFresh, false);
+  assert.equal(result.remoteHead, oldHead);
+  assert.equal(result.behind, 0);
+  assert.equal(f.git(f.b, 'rev-parse', 'refs/remotes/origin/main'), oldHead);
+  assert.equal(readFileSync(fetchHead, 'utf8'), 'unmodified\n');
+  assert.deepEqual(readFileSync(index), previous);
+});
+
+test('unexpected push target and detached HEAD stop, missing local tracking is unknown', t => {
   const f = fixture(t);
   f.git(f.a, 'remote', 'set-url', '--push', 'origin', join(f.remote, 'wrong'));
   assert.throws(() => f.sync(f.a, 'status'), /不匹配/);
@@ -97,7 +115,11 @@ test('unexpected push target, detached head and missing remote branch stop', t =
   f.git(f.a, 'checkout', '--detach');
   assert.throws(() => f.sync(f.a, 'status'), /detached/);
   f.git(f.a, 'checkout', '-b', 'codex/unregistered');
-  assert.throws(() => f.sync(f.a, 'status'), /尚无同名分支/);
+  const offline = f.sync(f.a, 'status');
+  for (const field of ['remoteHead', 'ahead', 'behind', 'changedPaths']) {
+    assert.equal(offline[field], null);
+  }
+  assert.throws(() => f.sync(f.a, 'pull'), /尚无同名分支/);
 });
 
 test('public-repository rejection happens before transferring commits', t => {

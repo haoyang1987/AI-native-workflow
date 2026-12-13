@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fixed local pipelines. Only the Gemini nodes call an external service."""
+"""Local staging pipelines. Only explicitly authorized nodes can call a provider."""
 import argparse
 import hashlib
 import html
@@ -85,9 +85,11 @@ def creative(contract, job):
         if receipt.get('schema')!='creative_spec.schema.json' or receipt.get('model')!='gemini-4-neon-xhigh':
             raise ValueError('unexpected creative receipt')
         save(dest,receipt)
-    else:
-        run([sys.executable,CTL/'nodes/creative_architect.py','--goal',contract.get('goal','K2_007A01 chibi squad and energy gates'),
+    elif 'creative' in contract.get('actions', []):
+        run([sys.executable,CTL/'nodes/creative_architect.py','--goal',contract['goal'],
              '--out',dest],allowed=(0,1))
+    else:
+        return None
     receipt=read(dest)
     if receipt['status']=='PASS':
         validate_schema(read(CTL/'nodes/creative_spec.schema.json'),receipt['result'])
@@ -102,11 +104,14 @@ def matrix(contract, job, out):
     args=[sys.executable,MEDIA/'matrix.py','--out',out]
     hooks=contract['inputs'].get('hooks')
     if contract['inputs'].get('ignis'):
-        from ignis_hooks import generate
+        from ignis_hooks import generate, unresolved
         hooks=generate(job/'ignis',read(direction)['result'] if direction else None,contract['inputs']['ignis'])
+        if unresolved(job/'ignis'):
+            raise ValueError('Ignis submission unresolved; reconcile receipts before continuing')
     if hooks:
         args+=['--hooks',hooks]
-    args+=['--creative',job/'creative.json']
+    if direction:
+        args+=['--creative',direction]
     stage('verifying','render matrix and six AV checks')
     run(args,allowed=(0,1))
     matrix=read(out/'matrix.json')
@@ -119,8 +124,12 @@ def matrix(contract, job, out):
         raise ValueError('matrix cardinality mismatch')
     if any(not read(i['qa'])['ok'] for i in items):
         raise ValueError('six hard QA checks required on every distribution')
-    stage('aesthetic_review','Gemini contact sheets')
-    reviews=review_matrix(job,items,0)
+    if 'aesthetic' in contract.get('actions', []):
+        stage('aesthetic_review','Gemini contact sheets')
+        reviews=review_matrix(job,items,0)
+    else:
+        reviews={Path(item['path']).stem: {'status':'AESTHETIC_GATE_SKIPPED',
+                 'reason':'local_only','needs_human_review':True} for item in items}
     for attempt in (1,2):
         low=[r for r in reviews.values() if r['status']=='REVISE']
         if not low:
@@ -174,8 +183,8 @@ def review_matrix(job,items,attempt):
             row=by_id.get(key,{})
             state=('REVISE' if min(row['scores'].values())<7 else 'PASS') if row else status
             reviews[key]=dict(row,status=state,receipt=str(receipt_path))
-        if status=='AESTHETIC_GATE_SKIPPED' and ('not currently available in your location' in result.get('provider_detail','').lower() or result.get('error') in (
-                'location_not_eligible','quota','unauthenticated','permission denied','not logged in')):
+        if status=='AESTHETIC_GATE_SKIPPED' and result.get('error') in (
+                'location_not_eligible','quota','unauthenticated','permission denied','not logged in','provider timeout'):
             unavailable=result['error']
     return reviews
 

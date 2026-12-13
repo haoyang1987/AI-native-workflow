@@ -1,15 +1,14 @@
-# 个人工作台镜像发布
+# 工作流规则镜像
 
-只写已约定的 AI 专项首页、复盘、历史目录与议题/规则镜像。Taskboard 和项目文件只读。
+本地暂存只读取仓内 `AGENTS.md` 及 `docs/` 下的 `operations.md`、`collaboration-pilot.md`、`task-contract.md`、`architecture/tri-engine-grokbot-gemini-codex.md`、`project-routing.md`、`github-sync.md`。原文件仍是权威来源。`workspaces.json` 仅保留历史映射，暂存和发布均不使用。脚本不采集工作区、对话、任务、账号或个人项目。
 
-## 每次刷新
+## 暂存
 
-1. 按 `integrations/obsidian-sync/README.md` 采集到本工作区 `output/` 下新的批次目录。使用已登记工作区白名单，不读取 native Codex 记忆或认证文件。`source.status=partial` 时先说明缺口，不覆盖上一次完整镜像。
-2. 将 render 输出目录设为新批次的 `vault/70-AI事项/议题记录`，`--vault-prefix` 使用 `70-AI事项/议题记录`。
-3. `node integrations/obsidian-publish/stage-rules.mjs output/<批次>/vault output/<批次>/capture/snapshot.json` 生成规则和项目README镜像。白名单为 `integrations/obsidian-publish/workspaces.json`；项目新增/迁移时先核对再调整，不能把旧映射当作当前归属。capture的 `--memory-map` 参数同样使用该文件的JSON内容。
-4. 只审阅本次生成内容与相对上次的变化。若需要周报，按 `docs/taskboard-delivery.md` 用 `apply_patch` 在暂存树中新增或更新本周复盘，以及精简首页；不改历史事实或补造业务结果。
-5. `node integrations/obsidian-publish/publish.mjs --source output/<批次>/vault` 预览数量。首次改动现有首页，需要 `--reviewed <JSON文件>` 提供用户授权后已读取的原文件SHA-256；不对未知文件自动生成授权哈希。
-6. 经授权后加 `--apply` 发布。脚本内部使用 `apply_patch`，对已登记镜像校验上次内容哈希；发现用户改动、移除、路径碰撞或symlink则停止，不覆盖。维护清单位于 `output/obsidian-publish-state/manifest.json`。
-7. 用 `obsidian vault=个人工作台` 核验页面、链接和阅读视图。跨设备iCloud同步另行验证，不把本机成功当作远端到达。
+从仓库根目录选择新批次，运行 `node integrations/obsidian-publish/stage-rules.mjs output/<批次>/vault`（替换占位符）。在 `70-AI事项/工作流规则/` 生成 7 份脱敏镜像和索引，包含源路径、原文 SHA-256。缺源、路径越界、链接或已有目标目录时停止。审阅镜像差异，只使用完整批次。
 
-脚本不删除旧页、不回写看板、不推送Git、不自动发公司汇报，也不启动模型或业务任务。未由此工具接管的文件默认拒绝覆盖；需要整理时保留原文归档后再明确审阅。批次目录是本机证据，不代表GitHub已同步。
+## 在获准访问目标库的设备上发布
+
+- `node integrations/obsidian-publish/publish.mjs --source output/<批次>/vault` 读取目标库并预览。范围限于工作流规则及既有 AI 专项首页、复盘和历史目录。旧议题记录只允许出现在既有清单中，无法作为发布输入。
+- 如需改动尚未接管的页面，先审阅现有内容，再用 `--reviewed <JSON文件>` 提供相对路径到已审阅原文 SHA-256 的映射。不得自动为未审阅页面生成授权。
+- 已获对应发布授权后才加 `--apply`。脚本用 `apply_patch` 写入，核对本批次哈希并维护 `output/obsidian-publish-state/manifest.json`。目标发生未审阅变更、已登记页面被移除或路径存在链接时停止。保留批次外清单和旧页面，不删除、不回写源文件。
+- 在目标端核对链接及阅读视图。跨设备同步需另行验证。

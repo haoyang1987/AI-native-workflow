@@ -13,6 +13,34 @@ ACTIVE = ("running", "verifying", "aesthetic_review")
 READY = ("ready_for_review", "approved")
 
 
+def lock_file(guard):
+    """The caller owns a dedicated lock file and closes it to release the lock."""
+    if os.name == "nt":
+        import msvcrt
+        guard.seek(0)
+        msvcrt.locking(guard.fileno(), msvcrt.LK_NBLCK, 1)
+    else:
+        import fcntl
+        fcntl.flock(guard, fcntl.LOCK_EX)
+
+
+def inspect_db():
+    """Never bootstrap a database, create a scheduler, or initialize WAL files."""
+    if not DB.is_file():
+        raise ValueError("no existing job database")
+    wal = Path(str(DB) + "-wal")
+    live = wal.is_file()
+    if live and not Path(str(DB) + "-shm").is_file():
+        raise ValueError("incomplete WAL state; explicit database recovery required")
+    # mode=ro alone can recreate WAL sidecars on a closed database. Never
+    # use immutable on a live WAL: it would overlook uncheckpointed records.
+    flags = "?mode=ro" if live else "?mode=ro&immutable=1"
+    con = sqlite3.connect(DB.as_uri() + flags, uri=True, isolation_level=None, timeout=2)
+    con.row_factory = sqlite3.Row
+    con.execute("PRAGMA query_only=ON")
+    return con
+
+
 def connect():
     DB.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
     con = sqlite3.connect(str(DB), timeout=5, isolation_level=None)
@@ -75,6 +103,14 @@ def job_dir(job):
     return DB.parent / "jobs" / job
 
 
+def content_sha(path):
+    h = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
 def receipt(job, check_index=True):
     staging = job_dir(job) / "staging"
     manifest = staging / "READY_FOR_REVIEW.json"
@@ -100,11 +136,7 @@ def receipt(job, check_index=True):
             path = Path(entry["path"])
             if path not in expected or path.resolve() != path or path.stat().st_size != entry["bytes"]:
                 raise ValueError("staging index metadata mismatch")
-            h = hashlib.sha256()
-            with path.open("rb") as stream:
-                for chunk in iter(lambda: stream.read(1 << 20), b""):
-                    h.update(chunk)
-            if h.hexdigest() != entry["sha256"]:
+            if content_sha(path) != entry["sha256"]:
                 raise ValueError("indexed staging content changed")
             expected.remove(path)
         if record.get("media_index"):
@@ -117,6 +149,8 @@ def receipt(job, check_index=True):
                 info = path.stat()
                 if (info.st_size, info.st_mtime_ns) != (item["bytes"], item["mtime_ns"]):
                     raise ValueError("staged media changed since verification")
+                if content_sha(path) != item.get("sha256"):
+                    raise ValueError("staged media hash mismatch")
                 seen.add(path)
             if not seen:
                 raise ValueError("empty media index")

@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const RUNS = fileURLToPath(new URL('../../output/20260911-executor-stage2/attempts/', import.meta.url));
+export const RUNS = fileURLToPath(new URL('../../output/executor-20x/attempts/', import.meta.url));
 export function writeSnapshot(file, snapshot) {
   const temp = `${file}.tmp-${process.pid}`;
   fs.writeFileSync(temp, JSON.stringify(snapshot, null, 2) + '\n', { mode: 0o600 });
@@ -24,8 +24,14 @@ export function classifySnapshot(snapshot, now = Date.now()) {
 }
 export function readRuns(directory = RUNS, now = Date.now()) {
   if (!fs.existsSync(directory)) return [];
-  return fs.readdirSync(directory, { withFileTypes: true }).filter(e => e.isDirectory() && /^[0-9TZ-]+-terra$/.test(e.name)).map(e => {
-    try { return classifySnapshot(JSON.parse(fs.readFileSync(path.join(directory, e.name, 'status.json'), 'utf8')), now); }
+  return fs.readdirSync(directory, { withFileTypes: true }).filter(e =>
+    e.isDirectory() && /^\d{4}-\d\d-\d\dT[0-9.-]+Z-[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$/.test(e.name)
+  ).map(e => {
+    try {
+      const source = path.join(directory, e.name, 'status.json');
+      if (!fs.lstatSync(source).isFile()) throw new Error('UNSAFE_STATUS');
+      return classifySnapshot(JSON.parse(fs.readFileSync(source, 'utf8')), now);
+    }
     catch { return { attemptId: e.name, state: 'unreadable', productionConnected: false }; }
   });
 }
