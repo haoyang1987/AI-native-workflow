@@ -8,12 +8,12 @@ import { createInterface } from 'node:readline/promises';
 import { pathToFileURL } from 'node:url';
 
 export function localRoots(env = process.env) {
-  const user = env.USER_ROOT || env.HOME || os.homedir();
+  const user = path.resolve(env.USER_ROOT || env.HOME || os.homedir());
   return {
     USER_ROOT: user,
-    WORKER_ROOT: env.WORKER_ROOT || path.join(user, '.local/share/ai-workbench-executor/worker-20x'),
-    DESKTOP_ROOT: env.DESKTOP_ROOT || path.join(user, '.codex'),
-    TRUSTED_WORKSPACE: env.TRUSTED_WORKSPACE || path.join(user, 'Documents/ChatGPT/AI 工作台'),
+    WORKER_ROOT: path.resolve(env.WORKER_ROOT || path.join(user, '.local/share/ai-workbench-executor/worker-20x')),
+    DESKTOP_ROOT: path.resolve(env.DESKTOP_ROOT || path.join(user, '.codex')),
+    TRUSTED_WORKSPACE: path.resolve(env.TRUSTED_WORKSPACE || path.join(user, 'Documents/ChatGPT/AI 工作台')),
   };
 }
 

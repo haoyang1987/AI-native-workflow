@@ -8,7 +8,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 export function defaultVault(env = process.env) {
-  if (env.OBSIDIAN_VAULT) return env.OBSIDIAN_VAULT;
+  if (env.OBSIDIAN_VAULT) return path.resolve(env.OBSIDIAN_VAULT);
   const home = env.HOME || os.homedir();
   return path.join(home, 'Library/Mobile Documents/iCloud~md~obsidian/Documents/Haoyang的知识库/个人工作台');
 }

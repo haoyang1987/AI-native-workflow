@@ -75,4 +75,13 @@ test('HOME keeps the original Mac worker paths and accepts env overrides', () =>
   assert.equal(overridden.WORKER_ROOT, '/tmp/worker');
   assert.equal(overridden.DESKTOP_ROOT, '/tmp/desktop');
   assert.equal(overridden.TRUSTED_WORKSPACE, '/tmp/workspace');
+  const relative = localRoots({
+    HOME: '/Users/zhaohaoyang',
+    WORKER_ROOT: './worker-state',
+    DESKTOP_ROOT: './desktop-state',
+  });
+  assert.equal(relative.WORKER_ROOT, path.resolve('./worker-state'));
+  assert.equal(relative.DESKTOP_ROOT, path.resolve('./desktop-state'));
+  assert.equal(path.isAbsolute(relative.WORKER_ROOT), true);
+  assert.equal(path.isAbsolute(relative.DESKTOP_ROOT), true);
 });

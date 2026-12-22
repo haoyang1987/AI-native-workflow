@@ -54,4 +54,5 @@ test('HOME keeps the original Mac vault path and accepts OBSIDIAN_VAULT',()=>{
     '/Users/zhaohaoyang/Library/Mobile Documents/iCloud~md~obsidian/Documents/Haoyang的知识库/个人工作台',
   );
   assert.equal(defaultVault({ HOME: '/Users/zhaohaoyang', OBSIDIAN_VAULT: '/tmp/vault' }), '/tmp/vault');
+  assert.equal(defaultVault({ HOME: '/Users/zhaohaoyang', OBSIDIAN_VAULT: './vault' }), path.resolve('./vault'));
 });
