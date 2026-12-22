@@ -7,7 +7,7 @@
 - `business_scope_rule`: `required_each_run: Global / current Legion / legacy Legion / PC / explicit other package`
 - `data_routes`: `DataLens + AdClaw cross-check when scope and definitions align`
 - `status`: `ready_scope_required`
-- `shared_baseline_commit`: `0b7fb7f`
+- `shared_baseline_commit`: `6b770b3`
 
 ## 任务职责
 
