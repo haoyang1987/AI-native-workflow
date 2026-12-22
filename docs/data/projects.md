@@ -31,6 +31,7 @@ project/<项目>/
 ├── cards/              创意单，一单一个文件
 ├── pulls/<YYYY-Www>/   每周抓数的原始导出和查询记录
 ├── weekly/<YYYY-Www>.md 周报
+├── research/<课题>/     专题研究的查询记录、汇总表和结论，课题见 docs/research/
 └── runs/               旧记录，只读追溯
 ```
 
