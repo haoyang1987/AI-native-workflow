@@ -1,0 +1,295 @@
+#!/usr/bin/env python3
+"""Local, staging-only controls for short-lived gateway connections."""
+import hashlib
+import hmac
+import json
+import os
+from pathlib import Path
+import signal
+import sys
+import time
+sys.dont_write_bytecode = True
+from control import ACTIVE, DB, HERE, READY, connect, inspect_db, event, job_dir, lookup, receipt, write
+
+os.umask(0o077)
+
+
+def compact(result):
+    return json.dumps(result, ensure_ascii=False, separators=(",", ":"))
+
+
+def strict_json(path):
+    if path.stat().st_size > 3_000_000:
+        raise ValueError("contract exceeds size limit")
+    def unique(pairs):
+        result = dict(pairs)
+        if len(result) != len(pairs):
+            raise ValueError("contract contains duplicate keys")
+        return result
+    def invalid(constant):
+        raise ValueError("invalid JSON number")
+    return json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=unique, parse_constant=invalid)
+
+
+def view(row):
+    obj = {"job_id": row["id"], "status": row["status"], "stage": row["stage"]}
+    if row["status"] in READY:
+        obj["manifest"] = f'jobs/{row["id"]}/staging/READY_FOR_REVIEW.json'
+    elif row["status"].startswith("failed"):
+        name = "preflight.json" if row["status"] == "failed_preflight" else "pipeline.log"
+        obj["log"] = f'jobs/{row["id"]}/{name}'
+    if len(compact(obj).encode()) >= 499:
+        raise ValueError("status exceeds response budget")
+    return obj
+
+
+def recover(con, row):
+    if row["status"] in ACTIVE + ("queued",) or row["pid"] or row["stage"]=="cancel_pending":
+        from process_identity import birth
+        manager = con.execute("SELECT pid,birth FROM scheduler").fetchone()
+        if not manager or birth(manager["pid"]) != manager["birth"]:
+            from lanes import ensure_scheduler
+            with write(con):
+                ensure_scheduler(con)
+
+
+def plan_or_local(args):
+    from admission import inspect_tools
+    from identity import identify
+    from validation import validate
+    import subprocess
+    contract = strict_json(args.contract)
+    validate(contract)
+    local = args.cmd == "local"
+    if local and contract["kind"] != "aggregate":
+        raise ValueError("local supports aggregate only")
+    info = identify(contract)
+    report = inspect_tools(contract, info["tools_sha256"])
+    result = dict(ok=report["ok"], identity=info, preflight=report, external_calls=0)
+    if not local or not report["ok"]:
+        return result
+    out = args.out.resolve()
+    out.mkdir(mode=0o700, parents=True, exist_ok=False)
+    tools = HERE.parent / "workflow-tools"
+    files = contract["inputs"]["files"]
+    target = out / "aggregate.json"
+    python = [sys.executable, "-B", "-X", "utf8"]
+    for command in ([tools/"workflow", "aggregate", "--out", target], [tools/"verify-batch.py", target]):
+        proc = subprocess.run([*python, *command, *files], capture_output=True)
+        if proc.returncode:
+            raise ValueError(f"{command[0].name} failed; local output incomplete")
+    if not json.loads(proc.stdout)["ok"] or identify(contract) != info:
+        raise ValueError("independent verification failed or execution identity changed")
+    (out/"shadow.json").write_bytes(proc.stdout)
+    result.update(output=str(target), sha256=hashlib.sha256(target.read_bytes()).hexdigest())
+    (out/"execution.json").write_text(compact(result)+"\n", encoding="utf-8")
+    return result
+
+
+def submit(con, args):
+    from admission import preflight
+    from identity import identify, approval, reserve
+    from lanes import ensure_scheduler
+    import uuid
+    from validation import validate
+    if not args.key.strip() or len(args.key.encode()) > 256:
+        raise ValueError("idempotency key must contain 1–256 bytes")
+    contract = strict_json(args.contract)
+    validate(contract)
+    canonical = json.dumps(contract, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    info = identify(contract)
+    digest = info["execution_sha256"]
+    def existing():
+        row = con.execute("SELECT * FROM jobs WHERE idem=?", (args.key,)).fetchone()
+        if row and row["digest"] != digest:
+            raise ValueError("idempotency key already bound to another execution")
+        return row
+    row = existing()
+    if row:
+        return {"job_id": row["id"], "status": row["status"], "replay": True}
+    if info["max_units"]:
+        approval(contract, info)
+    started = time.monotonic()
+    ok, report = preflight(con, contract)
+    elapsed = (time.monotonic()-started)*1000
+    ok = ok and elapsed < 1000
+    with write(con):
+        row = existing()
+        if row:
+            return {"job_id": row["id"], "status": row["status"], "replay": True}
+        job = uuid.uuid4().hex
+        if ok and info["max_units"]:
+            reserve(con, job, contract, info)
+        base = job_dir(job)
+        base.mkdir(mode=0o700, parents=True)
+        (base/"preflight.json").write_text(compact({"ok": ok, "wall_ms": round(elapsed,2),
+            "identity": info, "probe": report})+"\n", encoding="utf-8")
+        state = "queued" if ok else "failed_preflight"
+        con.execute("INSERT INTO jobs(id,idem,digest,contract,status,stage,created) VALUES(?,?,?,?,?,?,?)",
+                    (job, args.key, digest, canonical, state, state, time.time()))
+        event(con, job, "submitted", state)
+        if ok:
+            ensure_scheduler(con)
+    return {"job_id": job, "status": state, "replay": False}
+
+
+def artifacts(con, row):
+    if row["status"] not in READY:
+        return view(row)
+    job = row["id"]
+    manifest, gallery, digest = receipt(job, check_index=False)
+    if not hmac.compare_digest(digest, row["manifest_sha"] or ""):
+        raise ValueError("staging manifest changed")
+    result = {"job_id": job, "manifest": str(manifest), "gallery": str(gallery),
+              "manifest_bytes": manifest.stat().st_size, "sha256": digest,
+              "log": str(job_dir(job)/"pipeline.log")}
+    # A gallery may group previews in nested directories.
+    preview = next((p for p in gallery.parent.rglob("*")
+                    if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp") and p.is_file()
+                    and p.resolve().is_relative_to(gallery.parent)), None)
+    if preview:
+        result["thumbnail"] = str(preview)
+    return result
+
+
+def cancel(con, job):
+    from lanes import ensure_scheduler, signal_group
+    with write(con):
+        row = lookup(con, job)
+        if row["status"] == "cancelled":
+            return view(row)
+        if row["status"] not in ACTIVE + ("queued",):
+            raise ValueError("only queued and active jobs can be cancelled")
+        con.execute("UPDATE jobs SET status='cancelled',stage='cancel_pending',heartbeat=? WHERE id=?", (time.time(),job))
+        event(con, job, "cancelled")
+        if row["pid"]:
+            signal_group(row, signal.SIGTERM)
+        ensure_scheduler(con)
+        return view(lookup(con, job))
+
+
+def review_digest(con, job):
+    row = lookup(con, job)
+    if row["status"] != "ready_for_review":
+        raise ValueError("batch is not awaiting human review")
+    _, _, digest = receipt(job)
+    if not hmac.compare_digest(digest, row["manifest_sha"] or ""):
+        raise ValueError("staging manifest changed after verification")
+    return digest
+
+
+def issue_token(con, job, simulate):
+    import secrets
+    import subprocess
+    production = (Path.home()/".local/share/ainw-factory/factoryctl.sqlite").resolve()
+    if simulate and (DB.parent == production.parent or (production.exists() and DB.samefile(production))):
+        raise ValueError("simulated issuance requires an isolated nonproduction database directory")
+    if not sys.stdin.isatty() or not sys.stdout.isatty() or os.environ.get("SSH_CONNECTION") or os.environ.get("SSH_TTY"):
+        raise ValueError("issue-token requires a local interactive terminal")
+    review_digest(con, job)
+    print("Type the complete batch ID to issue a 10-minute staging approval token.", file=sys.stderr)
+    if input().strip() != job:
+        raise ValueError("batch confirmation did not match")
+    if not simulate:
+        helper = production.parent/"bin/owner-presence"
+        info = helper.lstat()
+        if helper.is_symlink() or info.st_uid != os.getuid() or info.st_mode & 0o022:
+            raise ValueError("untrusted device-owner authentication helper")
+        authenticated = subprocess.run([str(helper),job], stdin=subprocess.DEVNULL, timeout=125)
+        if authenticated.returncode:
+            raise ValueError("macOS device-owner authentication did not succeed")
+    token = secrets.token_urlsafe(32)
+    with write(con):
+        digest = review_digest(con, job)
+        con.execute("DELETE FROM tokens WHERE job=? OR expires<=?", (job,time.time()))
+        con.execute("INSERT INTO tokens VALUES(?,?,?,?)", (token_hash(token),job,digest,time.time()+600))
+        event(con, job, "token_issued", "isolated_simulation" if simulate else "device_owner_authenticated")
+    return {"batch_id":job, "token":token, "scope":"staging-only", "expires_in_s":600}
+
+
+def token_hash(token):
+    return hashlib.sha256(token.encode()).hexdigest()
+
+
+def approve(con, job, token):
+    if token == "-":
+        import getpass
+        token = getpass.getpass("Staging approval token: ")
+    with write(con):
+        digest = review_digest(con, job)
+        used = con.execute("DELETE FROM tokens WHERE hash=? AND job=? AND manifest_sha=? AND expires>?",
+                           (token_hash(token), job, digest, time.time())).rowcount
+        if used != 1:
+            raise ValueError("invalid or expired token")
+        con.execute("UPDATE jobs SET status='approved',stage='staging_only' WHERE id=?", (job,))
+        event(con, job, "approved", "staging_only")
+        return view(lookup(con, job))
+
+
+def main():
+    if len(sys.argv)==3 and sys.argv[1] in ("status","artifacts") and not sys.argv[2].startswith("-"):
+        con = inspect_db()
+        row = lookup(con,sys.argv[2])
+        print(compact(artifacts(con,row) if sys.argv[1]=="artifacts" else view(row)))
+        return
+    if sys.argv[1:] == ["_schedule"]:
+        from lanes import scheduler
+        return scheduler()
+    if len(sys.argv)==3 and sys.argv[1]=="_work":
+        from lanes import worker
+        return worker(sys.argv[2])
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="cmd", required=True)
+    submit_cmd = commands.add_parser("submit")
+    submit_cmd.add_argument("--contract", required=True, type=Path)
+    submit_cmd.add_argument("--key", required=True)
+    for name in ("plan", "local"):
+        cmd = commands.add_parser(name)
+        cmd.add_argument("--contract", required=True, type=Path)
+        if name == "local":
+            cmd.add_argument("--out", required=True, type=Path)
+    for name in ("status", "artifacts", "recover", "cancel", "issue-token", "approve"):
+        cmd = commands.add_parser(name)
+        cmd.add_argument("job_id")
+        if name == "approve":
+            cmd.add_argument("--token", required=True)
+            cmd.add_argument("--staging-only", action="store_true", default=True)
+        elif name == "issue-token":
+            cmd.add_argument("--simulate", action="store_true", help="isolated test databases only")
+    args = parser.parse_args()
+    if args.cmd in ("plan", "local"):
+        result = plan_or_local(args)
+        print(compact(result))
+        return 0 if result["ok"] else 1
+    read_only = args.cmd in ("status", "artifacts")
+    if not read_only and os.name != "posix":
+        raise ValueError("worker controls require POSIX process groups; use local for aggregate")
+    if not read_only and args.cmd != "submit" and not DB.is_file():
+        raise ValueError("no existing job database")
+    con = inspect_db() if read_only else connect()
+    if args.cmd == "submit":
+        result = submit(con,args)
+    elif args.cmd == "cancel":
+        result = cancel(con,args.job_id)
+    elif args.cmd == "issue-token":
+        result = issue_token(con,args.job_id,args.simulate)
+    elif args.cmd == "approve":
+        result = approve(con,args.job_id,args.token)
+    else:
+        row = lookup(con,args.job_id)
+        if args.cmd == "recover":
+            recover(con,row)
+        result = artifacts(con,row) if args.cmd=="artifacts" else view(row)
+    print(compact(result))
+    return 1 if args.cmd=="submit" and result["status"]=="failed_preflight" else 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main() or 0)
+    except Exception as exc:
+        # Detailed pipeline output stays in the job directory.
+        message = str(exc) if isinstance(exc, (ValueError, RuntimeError)) else type(exc).__name__
+        print(compact({"error": message[:400]}))
+        sys.exit(1)

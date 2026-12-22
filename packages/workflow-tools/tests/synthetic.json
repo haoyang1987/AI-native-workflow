@@ -1,0 +1,152 @@
+{
+  "synthetic": true,
+  "project_key": "K1",
+  "business_scope": "Global",
+  "experiment": {
+    "id": "fixture-01",
+    "hypothesis": "前三秒的路径提示能改善承接",
+    "control": "无提示",
+    "change": "首镜提示",
+    "criterion": "同源成熟回收与留存均改善",
+    "channel_role": "ROI",
+    "lifecycle": "成熟期"
+  },
+  "asset_variant": [
+    {
+      "material_id": "m1",
+      "master": "fixture-master",
+      "difference": "control",
+      "tag_source": "fixture",
+      "tags": {
+        "style": "A",
+        "theme": "B",
+        "combat": "C",
+        "gameplay": "D"
+      },
+      "files": [
+        "cover",
+        "mp4"
+      ]
+    },
+    {
+      "material_id": "m2",
+      "master": "fixture-master",
+      "difference": "changed",
+      "tag_source": "fixture",
+      "tags": {
+        "style": "A",
+        "theme": "B",
+        "combat": "C",
+        "gameplay": "D"
+      },
+      "files": [
+        "cover",
+        "mp4"
+      ]
+    }
+  ],
+  "deployment": [
+    {
+      "deployment_id": "d1",
+      "material_id": "m1"
+    },
+    {
+      "deployment_id": "d2",
+      "material_id": "m2"
+    }
+  ],
+  "sources": [
+    {
+      "source": "DataLens",
+      "route": "K1",
+      "evidence_ref": "synthetic:datalens",
+      "project_key": "K1",
+      "business_scope": "Global",
+      "timezone": "Asia/Shanghai",
+      "window": "2026-10-01..2026-10-02",
+      "attribution": "click 7d",
+      "definition": "synthetic-v1",
+      "currency": "USD",
+      "as_of": "2026-11-10",
+      "dimension": "deployment_id × cohort",
+      "status": "ok",
+      "truncated": false,
+      "row_count": 2,
+      "rows": [
+        {
+          "deployment_id": "d1",
+          "cohort": "2026-10-01",
+          "cost": 10,
+          "revenue_d3": 5,
+          "revenue_d30": 10,
+          "installs": 20,
+          "retained_d3": 4
+        },
+        {
+          "deployment_id": "d2",
+          "cohort": "2026-10-02",
+          "cost": 20,
+          "revenue_d3": 40,
+          "revenue_d30": 80,
+          "installs": 40,
+          "retained_d3": 8
+        }
+      ]
+    },
+    {
+      "source": "AdClaw",
+      "route": "koa",
+      "evidence_ref": "synthetic:adclaw",
+      "project_key": "K1",
+      "business_scope": "Global",
+      "timezone": "Asia/Shanghai",
+      "window": "2026-10-01..2026-10-02",
+      "attribution": "click 7d",
+      "definition": "synthetic-v1",
+      "currency": "USD",
+      "as_of": "2026-11-10",
+      "dimension": "deployment_id × cohort",
+      "status": "ok",
+      "truncated": false,
+      "row_count": 2,
+      "rows": [
+        {
+          "deployment_id": "d1",
+          "cohort": "2026-10-01",
+          "cost": 10,
+          "revenue_d3": 5,
+          "revenue_d30": 10,
+          "installs": 20,
+          "retained_d3": 4
+        },
+        {
+          "deployment_id": "d2",
+          "cohort": "2026-10-02",
+          "cost": 20,
+          "revenue_d3": 40,
+          "revenue_d30": 80,
+          "installs": 40,
+          "retained_d3": 8
+        }
+      ]
+    }
+  ],
+  "decision": {
+    "outcome": "insufficient",
+    "rationale": "合成数据仅用于验证计算，无法证明实际效果。"
+  },
+  "learning": {
+    "claim": "合成样本仅验证口径",
+    "scope": "fixture-01",
+    "counterexamples": [],
+    "evidence_refs": [
+      "synthetic:datalens",
+      "synthetic:adclaw"
+    ],
+    "confidence": "test",
+    "valid_from": "2026-11-10",
+    "review_at": "2026-12-10",
+    "superseded_by": null,
+    "usage_outcome": null
+  }
+}

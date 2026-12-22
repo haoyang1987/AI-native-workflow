@@ -1,0 +1,21 @@
+{
+  "private": true,
+  "name": "ainw-factory",
+  "type": "module",
+  "workspaces": [
+    "packages/asset-pack",
+    "packages/playable-core",
+    "packages/playable-verify",
+    "packages/video-studio"
+  ],
+  "scripts": {
+    "build": "node packages/playable-core/build.mjs",
+    "verify": "node packages/playable-verify/cli.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

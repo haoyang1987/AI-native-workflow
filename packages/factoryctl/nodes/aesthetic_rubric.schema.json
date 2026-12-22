@@ -1,0 +1,95 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "reviews": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "visual_code": {
+            "type": "string",
+            "pattern": "^[A-Z2-9]{6}$"
+          },
+          "scores": {
+            "type": "object",
+            "properties": {
+              "hook": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 10
+              },
+              "separation": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 10
+              },
+              "chibi": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 10
+              },
+              "artifact_integrity": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 10
+              },
+              "cta_hud": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 10
+              }
+            },
+            "required": [
+              "hook",
+              "separation",
+              "chibi",
+              "artifact_integrity",
+              "cta_hud"
+            ],
+            "additionalProperties": false
+          },
+          "observations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 520
+            },
+            "minItems": 2,
+            "maxItems": 5
+          },
+          "edits": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 520
+            },
+            "minItems": 0,
+            "maxItems": 5
+          }
+        },
+        "required": [
+          "id",
+          "visual_code",
+          "scores",
+          "observations",
+          "edits"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 12
+    }
+  },
+  "required": [
+    "reviews"
+  ],
+  "additionalProperties": false
+}

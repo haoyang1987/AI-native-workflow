@@ -1,0 +1,179 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "goal": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 520
+    },
+    "beats": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "beat": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 520
+          },
+          "player_action": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 520
+          },
+          "feedback": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 520
+          }
+        },
+        "required": [
+          "beat",
+          "player_action",
+          "feedback"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 3,
+      "maxItems": 5
+    },
+    "lookdev": {
+      "type": "object",
+      "properties": {
+        "palette": {
+          "type": "object",
+          "properties": {
+            "road": {
+              "type": "string",
+              "pattern": "^#[a-fA-F0-9]{6}$"
+            },
+            "hero": {
+              "type": "string",
+              "pattern": "^#[a-fA-F0-9]{6}$"
+            },
+            "energy_blue": {
+              "type": "string",
+              "pattern": "^#[a-fA-F0-9]{6}$"
+            },
+            "energy_red": {
+              "type": "string",
+              "pattern": "^#[a-fA-F0-9]{6}$"
+            },
+            "key_light": {
+              "type": "string",
+              "pattern": "^#[a-fA-F0-9]{6}$"
+            },
+            "hud": {
+              "type": "string",
+              "pattern": "^#[a-fA-F0-9]{6}$"
+            },
+            "cta": {
+              "type": "string",
+              "pattern": "^#[a-fA-F0-9]{6}$"
+            }
+          },
+          "required": [
+            "road",
+            "hero",
+            "energy_blue",
+            "energy_red",
+            "key_light",
+            "hud",
+            "cta"
+          ],
+          "additionalProperties": false
+        },
+        "lighting": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 520
+        },
+        "contrast": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 520
+        },
+        "gate": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 520
+        },
+        "hud": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 520
+        },
+        "particles": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 520
+        }
+      },
+      "required": [
+        "palette",
+        "lighting",
+        "contrast",
+        "gate",
+        "hud",
+        "particles"
+      ],
+      "additionalProperties": false
+    },
+    "hooks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^H[1-4]$"
+          },
+          "premise": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 520
+          },
+          "opening": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 520
+          },
+          "turn": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 520
+          },
+          "handoff": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 520
+          },
+          "ignis_prompt": {
+            "type": "string",
+            "minLength": 30,
+            "maxLength": 1000
+          }
+        },
+        "required": [
+          "id",
+          "premise",
+          "opening",
+          "turn",
+          "handoff",
+          "ignis_prompt"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 4,
+      "maxItems": 4
+    }
+  },
+  "required": [
+    "goal",
+    "beats",
+    "lookdev",
+    "hooks"
+  ],
+  "additionalProperties": false
+}
