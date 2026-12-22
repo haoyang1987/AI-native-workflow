@@ -1,6 +1,6 @@
 # 工作流规则镜像
 
-本地暂存只读取仓内 `AGENTS.md` 及 `docs/` 下的 `workflow.md`、`orchestration/roles.md`、`orchestration/weekly-runbook.md`、`data/projects.md`、`data/weekly-pull.md`、`data/material-matching.md`。原文件仍是权威来源。`workspaces.json` 仅保留历史映射，暂存和发布均不使用。脚本不采集工作区、对话、任务、账号或个人项目。
+本地暂存只读取仓内 `AGENTS.md` 及 `docs/` 下的 `workflow.md`、`orchestration/roles.md`、`orchestration/weekly-runbook.md`、`data/projects.md`、`data/weekly-pull.md`、`data/material-matching.md`。原文件仍是权威来源。`workspaces.json` 仅保留历史映射，路径相对 `HOME`（`~/...`），暂存和发布均不使用。脚本不采集工作区、对话、任务、账号或个人项目。发布目标库默认是 `$HOME/Library/Mobile Documents/iCloud~md~obsidian/Documents/Haoyang的知识库/个人工作台`，可用 `OBSIDIAN_VAULT` 覆盖。
 
 ## 暂存
 

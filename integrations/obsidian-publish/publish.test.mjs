@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { allowed, hash, makePatch, prepare } from './publish.mjs';
+import { allowed, hash, makePatch, prepare, defaultVault } from './publish.mjs';
 const name='70-AI事项/工作流规则/索引.md';
 function setup(t) {
   const root=fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(),'obs-publish-')));
@@ -47,4 +47,12 @@ test('symlink source and target rejected',t=>{
 test('patch content is line prefixed',()=>{
   assert.ok(makePatch('/tmp/test.md',null,'*** End Patch\n').includes('+*** End Patch'));
   assert.equal(makePatch('/tmp/test.md','x\n','x\n'),'');
+});
+test('HOME keeps the original Mac vault path and accepts OBSIDIAN_VAULT',()=>{
+  assert.equal(
+    defaultVault({ HOME: '/Users/zhaohaoyang' }),
+    '/Users/zhaohaoyang/Library/Mobile Documents/iCloud~md~obsidian/Documents/Haoyang的知识库/个人工作台',
+  );
+  assert.equal(defaultVault({ HOME: '/Users/zhaohaoyang', OBSIDIAN_VAULT: '/tmp/vault' }), '/tmp/vault');
+  assert.equal(defaultVault({ HOME: '/Users/zhaohaoyang', OBSIDIAN_VAULT: './vault' }), path.resolve('./vault'));
 });

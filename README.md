@@ -43,3 +43,7 @@ playable_reference_workflow/  竞品试玩和视频的拆解方法
 ```
 
 项目分支 `project/K1`、`project/K2`、`project/K3` 放各项目的事实、台账、创意单、抓数记录和周报。2026-12-22 之前的历史材料见[归档](docs/archive.md)。
+
+## 测试
+
+从仓库根目录运行 `npm test`。它会依次执行 `node --test`、Python 单测和 Markdown 相对链接检查。Python 单测需要 `fastjsonschema`；`packages/factoryctl/nodes/test_gate.py` 还需要 Pillow。

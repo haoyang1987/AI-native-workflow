@@ -10,7 +10,11 @@
   ],
   "scripts": {
     "build": "node packages/playable-core/build.mjs",
-    "verify": "node packages/playable-verify/cli.mjs"
+    "verify": "node packages/playable-verify/cli.mjs",
+    "test": "node scripts/run-tests.mjs",
+    "test:node": "node --test",
+    "test:python": "python3 -B -X utf8 scripts/run-python-tests.py",
+    "test:links": "node scripts/check-links.mjs"
   },
   "engines": {
     "node": ">=22"
