@@ -8,7 +8,7 @@
 - `data_routes`: `AdClaw for weekly pulls (confirmed 2026-12-22); DataLens for scale-up cross-check`
 - `status`: `active_weekly_loop`
 - `project_discovery_status`: `interview_in_progress`
-- `shared_baseline_commit`: `0b7fb7f`
+- `shared_baseline_commit`: `6b770b3`
 
 ## 任务职责
 
