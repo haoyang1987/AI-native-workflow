@@ -13,8 +13,9 @@ description: 用于 K1、K2、K3 素材工作流的周循环任务：每周用 A
 |---|---|---|
 | 抓数、回填、周报 | `docs/data/weekly-pull.md`、`docs/data/material-matching.md` | 项目分支 `pulls/<YYYY-Www>/`、`ledger.csv`、`weekly/<YYYY-Www>.md` |
 | 起草创意单 | `docs/workflow.md`、`templates/creative-card.md`；涉及方向判断时加读 `docs/reference/publishing-principles.md` | 项目分支 `cards/` |
-| 网页线制作 | `docs/lines/web-playable.md` | 成片按内部编号命名；`ledger.csv` |
-| UE 线制作 | `docs/lines/ue.md` | 模板脚本和参数进 git；成片按内部编号命名；`ledger.csv` |
+| 网页线制作 | `docs/lines/templates.md`、`docs/lines/web-playable.md` | 成片按内部编号命名；`ledger.csv` 记模板号、版本、`params_sha` |
+| UE 线制作 | `docs/lines/templates.md`、`docs/lines/ue.md` | 模板脚本和参数进 git；成片按内部编号命名；`ledger.csv` 记模板号、版本、`params_sha` |
+| 新建或升级模板 | `docs/lines/templates.md`、`templates/template-card.md` | `material-templates/<web 或 ue>/<模板号>/`；更新模板登记表 |
 | 导出提交清单 | `docs/data/material-matching.md#匹配流程` | 发给 Grok 的清单 |
 
 ## 开工前
@@ -29,6 +30,7 @@ description: 用于 K1、K2、K3 素材工作流的周循环任务：每周用 A
 - 正式编号只填叫号系统返回值。对不上标“待回填”。
 - 缺失和未成熟的数据留空，不填 0。
 - 改台账已有的值时，在 `notes` 写旧值、新值和原因。
+- 做模板变体时，构建前先用模板的 `params.schema.json` 校验参数文件。越界、或模板还不是“可用”状态却要改数值，就以 ASK 报 Grok，不自行改范围。
 
 ## 交付
 
