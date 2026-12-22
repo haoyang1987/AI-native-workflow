@@ -7,13 +7,14 @@
 - `business_scope_rule`: `required_each_run: Global / current Legion / legacy Legion / PC / explicit other package`
 - `data_routes`: `DataLens + AdClaw cross-check when scope and definitions align`
 - `status`: `ready_scope_required`
-- `shared_baseline_commit`: `d7008cbc6dab2cfba3bc94915cf1b78dbbc44ae2`
+- `shared_baseline_commit`: `0b7fb7f`
 
 ## 任务职责
 
 - 本项目固定由 K1 独立项目任务处理。
 - 只写 K1 的 `PROJECT.md` 与 `runs/`；共享能力由“通用工作流优化”任务在 `main` 维护并下发。
-- 每次运行记录 `shared_baseline_commit`；跨项目建议写入本次运行的 `personal-feedback.md`，不直接修改共享策略。
+- 合并 `main` 后更新 `shared_baseline_commit`；跨项目建议写进 `main` 的 `personal/LEARNING-CANDIDATES.md` 候选，不直接修改共享策略。
+- 记录方式按 `main` 的 `docs/data/projects.md`：`ledger.csv`、`cards/`、`pulls/<YYYY-Www>/`、`weekly/<YYYY-Www>.md`；`runs/` 只读追溯。
 
 ## 隔离规则
 
@@ -27,4 +28,12 @@
 
 - 2026-09-02 用户确认并由 AdClaw v1.0.1 交接包复核：K1 映射到 AdClaw `koa`。
 - 包体和数据范围不设默认值，每次运行在 `business_scope` 中单独确认。
-- 除上述映射外，其他项目事实仍保持未知，等待具体运行补充。
+- 2026-12-22 浩洋确认：K1 是老项目，世界观为中世纪写实；目标是在这个框架内持续找能跑赢当前主力素材的新机会。
+- 除上述事实外，其他项目事实仍保持未知，等待具体运行补充。
+
+## 测试门槛
+
+用本项目历史数据定。没定之前，周报只排名、不判输赢。
+
+| 指标 | 最低花费或展示 | 赢的线 | 依据 |
+|---|---|---|---|
