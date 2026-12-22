@@ -14,7 +14,38 @@ import unicodedata
 HERE = Path(__file__).resolve().parent
 FFMPEG = Path.home() / ".local/bin/ffmpeg"
 FFPROBE = FFMPEG.with_name("ffprobe")
-SIZES = {"4x5": (1080, 1350), "9x16": (1080, 1920)}
+# Output defaults. A template may override them with an "output" block:
+#   {"output": {"fps": 30, "sizes": {"9x16": [1080, 1920], "1x1": [1080, 1080]}}}
+DEFAULT_FPS = 60
+DEFAULT_SIZES = {"4x5": (1080, 1350), "9x16": (1080, 1920), "1x1": (1080, 1080), "16x9": (1920, 1080)}
+# The K2 007 matrix renders exactly these two rigs; verify_matrix iterates over them.
+SIZES = {rig: DEFAULT_SIZES[rig] for rig in ("4x5", "9x16")}
+
+
+def parse_size(text):
+    w, h = (int(x) for x in str(text).lower().split("x"))
+    return check_size((w, h))
+
+
+def check_size(size):
+    w, h = (int(x) for x in size)
+    if w <= 0 or h <= 0 or w % 2 or h % 2:
+        raise ValueError(f"Output size must be positive even numbers, got {w}x{h}")
+    return w, h
+
+
+def output_profile(template=None):
+    """Return {"fps", "sizes"} from a template.json or game.spec.json "output" block, else defaults."""
+    fps, sizes = DEFAULT_FPS, dict(DEFAULT_SIZES)
+    if template:
+        block = json.loads(Path(template).read_text(encoding="utf-8")).get("output") or {}
+        if "fps" in block:
+            fps = block["fps"]
+        for rig, size in (block.get("sizes") or {}).items():
+            sizes[rig] = check_size(size)
+    if type(fps) is not int or fps <= 0:
+        raise ValueError(f"Output fps must be a positive integer, got {fps!r}")
+    return {"fps": fps, "sizes": sizes}
 
 
 def write(path, value):
@@ -57,9 +88,15 @@ def norm(s):
     return "".join(c for c in unicodedata.normalize("NFKC", s).casefold() if c.isalnum())
 
 
-def inspect(video, rig, out, samples, expected_seconds=None, regions=None):
+def inspect(video, rig, out, samples, expected_seconds=None, regions=None, fps=None, size=None):
     if not samples or any(not norm(s) for s in samples.values()):
         raise ValueError("At least one timestamp and nonempty expected OCR text required")
+    fps = DEFAULT_FPS if fps is None else fps
+    if type(fps) is not int or fps <= 0:
+        raise ValueError(f"Output fps must be a positive integer, got {fps!r}")
+    if size is None and rig not in DEFAULT_SIZES:
+        raise ValueError(f"Unknown rig {rig!r}: pass an explicit size or declare it in the template")
+    width, height = check_size(size) if size is not None else DEFAULT_SIZES[rig]
     video, out = Path(video).resolve(), Path(out).resolve()
     out.mkdir(parents=True, exist_ok=True)
     probe = json.loads(run([FFPROBE, "-v", "error", "-show_format", "-show_streams", "-of", "json", video]).stdout)
@@ -68,7 +105,7 @@ def inspect(video, rig, out, samples, expected_seconds=None, regions=None):
     dur = float(v["duration"])
     if any(t < 0 or t >= dur for t in samples):
         raise ValueError(f"OCR timestamp outside video of {dur} s")
-    keys = [0, min(3, dur - 1/60), dur/2, max(0, dur - 0.5)]
+    keys = [0, min(3, dur - 1/fps), dur/2, max(0, dur - 0.5)]
     times = list(dict.fromkeys([*keys, *samples]))
     with ThreadPoolExecutor(3) as pool:
         scan = pool.submit(run, [FFMPEG, "-nostdin", "-xerror", "-nostats", "-hide_banner", "-v", "info",
@@ -82,9 +119,8 @@ def inspect(video, rig, out, samples, expected_seconds=None, regions=None):
         packets = json.loads(pts.result().stdout)["packets"]
         raw = scan.result().stderr
         reads = json.loads(read.result().stdout)
-    width, height = SIZES[rig]
     hz_num, hz_den = map(int, v["time_base"].split("/"))
-    ticks = hz_den / hz_num / 60
+    ticks = hz_den / hz_num / fps
     seq = sorted((int(p["pts"]), int(p["duration"])) for p in packets)
     rotation = [d.get("rotation", 0) for d in v.get("side_data_list", [])]
     measured = re.search(r'\{\s*"input_i"[^}]+\}', raw)
@@ -110,16 +146,17 @@ def inspect(video, rig, out, samples, expected_seconds=None, regions=None):
     checks = {
         "format": {"pass": v["codec_name"] == "h264" and "mp4" in probe["format"]["format_name"]
             and (v["width"], v["height"]) == (width, height) and v.get("sample_aspect_ratio") == "1:1"
-            and not any(rotation), "size":[v["width"], v["height"]], "codec":v["codec_name"]},
-        "cadence": {"pass": v["r_frame_rate"] == v["avg_frame_rate"] == "60/1" and dur > 0
+            and not any(rotation), "size":[v["width"], v["height"]], "expected_size":[width, height],
+            "codec":v["codec_name"]},
+        "cadence": {"pass": v["r_frame_rate"] == v["avg_frame_rate"] == f"{fps}/1" and dur > 0
             and all(p == i*ticks and d == ticks for i,(p,d) in enumerate(seq))
-            and abs(len(packets)/60 - dur) < 0.0001
+            and abs(len(packets)/fps - dur) < 0.0001
             and (expected_seconds is None or abs(dur - expected_seconds) < 0.0001),
-            "frames":len(packets), "rate": v["avg_frame_rate"], "seconds":dur},
+            "frames":len(packets), "rate": v["avg_frame_rate"], "expected_fps": fps, "seconds":dur},
         "bitrate": {"pass": int(v["bit_rate"]) >= 8_000_000, "bps": int(v["bit_rate"])},
         "picture": {"pass":not black and not freeze, "black":black, "freeze":freeze},
         "audio": {"pass": a.get("codec_name") == "aac" and a.get("sample_rate") == "48000" and a.get("channels") == 2
-            and abs(float(a.get("duration", -10))-dur) < 1/60 and lufs is not None and abs(lufs+16)<=1,
+            and abs(float(a.get("duration", -10))-dur) < 1/fps and lufs is not None and abs(lufs+16)<=1,
             "lufs":lufs, "seconds":a.get("duration"),"channels":a.get("channels")},
         "ocr": {"pass": all(e["pass"] for e in expectation), "engine":"Swift Vision accurate zh-Hans/en-US", "samples":expectation},
     }
@@ -144,11 +181,17 @@ def inspect(video, rig, out, samples, expected_seconds=None, regions=None):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(__doc__)
     ap.add_argument("--video", required=True, type=Path)
-    ap.add_argument("--rig", required=True, choices=SIZES)
+    ap.add_argument("--rig", required=True, help="9x16, 4x5, 1x1, 16x9, or a rig declared in --template")
+    ap.add_argument("--template", type=Path, help="template.json or game.spec.json with an optional output block")
+    ap.add_argument("--fps", type=int, help="override the template or default frame rate")
+    ap.add_argument("--size", help="override the output size, e.g. 1080x1920")
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--sample", action="append", required=True, help="seconds=expected text")
     ap.add_argument("--seconds", type=float)
     opt = ap.parse_args()
-    result = inspect(opt.video, opt.rig, opt.out, {float(t):s for t,s in (x.split("=",1) for x in opt.sample)},opt.seconds)
+    profile = output_profile(opt.template)
+    size = parse_size(opt.size) if opt.size else profile["sizes"].get(opt.rig)
+    result = inspect(opt.video, opt.rig, opt.out, {float(t):s for t,s in (x.split("=",1) for x in opt.sample)},
+                     opt.seconds, fps=opt.fps or profile["fps"], size=size)
     print(json.dumps({"ok":result["ok"],"qa":str((opt.out/"qa.json").resolve())}))
     sys.exit(0 if result["ok"] else 1)

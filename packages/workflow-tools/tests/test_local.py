@@ -13,6 +13,41 @@ from experiment import reconcile
 from plan import build, DEFAULT
 
 
+class OutputProfile(unittest.TestCase):
+    """Frame rate comes from the template; sizes have defaults the template can override."""
+    def test_defaults_without_template(self):
+        from qa import output_profile
+        p = output_profile()
+        self.assertEqual(p['fps'], 60)
+        self.assertEqual(p['sizes']['9x16'], (1080, 1920))
+        self.assertEqual(p['sizes']['4x5'], (1080, 1350))
+
+    def test_template_overrides_fps_and_adds_sizes(self):
+        from qa import output_profile
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)/'template.json'
+            t.write_text(json.dumps({'output': {'fps': 30, 'sizes': {'9x16': [720, 1280], '2x3': [1080, 1620]}}}),
+                         encoding='utf-8')
+            p = output_profile(t)
+            self.assertEqual(p['fps'], 30)
+            self.assertEqual(p['sizes']['9x16'], (720, 1280))
+            self.assertEqual(p['sizes']['2x3'], (1080, 1620))
+            self.assertEqual(p['sizes']['4x5'], (1080, 1350))
+
+    def test_rejects_bad_values(self):
+        from qa import output_profile, parse_size, inspect
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)/'template.json'
+            for bad in ({'fps': 0}, {'fps': 29.97}, {'sizes': {'9x16': [1079, 1920]}}):
+                t.write_text(json.dumps({'output': bad}), encoding='utf-8')
+                with self.assertRaises(ValueError):
+                    output_profile(t)
+            with self.assertRaises(ValueError):
+                parse_size('1080x1921')
+            with self.assertRaises(ValueError):
+                inspect(Path(tmp)/'x.mp4', '7x9', Path(tmp)/'out', {0.0: 'GO'})
+
+
 class Measurements(unittest.TestCase):
     def setUp(self):
         self.doc = json.loads((HERE/'synthetic.json').read_bytes())

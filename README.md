@@ -18,9 +18,10 @@
 | 每周具体做什么 | [每周操作](docs/orchestration/weekly-runbook.md) |
 | Grok 怎么接手 | [接手说明](docs/orchestration/grok-handoff.md) |
 | 两条制作线 | [网页试玩录屏线](docs/lines/web-playable.md) · [UE 线](docs/lines/ue.md) |
-| 素材模板怎么做、参数怎么预批 | [素材模板规范](docs/lines/templates.md) |
+| 素材模板怎么做、参数怎么预批 | [素材模板规范](docs/lines/templates.md) · [外部经验与渠道规格](docs/reference/template-practices.md) |
 | 数据怎么抓、编号怎么对 | [每周抓数](docs/data/weekly-pull.md) · [编号匹配](docs/data/material-matching.md) · [项目路由](docs/data/projects.md) |
 | 用了哪些 AI 能力、怎么接新的 | [能力登记表与接入](docs/orchestration/capabilities.md) |
+| 专题研究计划 | [入口兴趣到长期价值](docs/research/entry-to-value.md) |
 | 不定期评审 | [评审](docs/orchestration/review.md) |
 | 工具的已知问题 | [待办](docs/backlog.md) |
 | 为什么这样设计 | [`docs/adr/`](docs/adr/) |
@@ -30,7 +31,7 @@
 ```text
 AGENTS.md        所有 AI 共用的硬规则
 CONTEXT.md       术语
-docs/            工作流、线路、数据、统筹、参考资料、决定记录
+docs/            工作流、线路、数据、统筹、研究计划、参考资料、决定记录
 templates/       创意单、台账、周报、能力卡、项目事实
 .agents/skills/  Codex 用的技能
 personal/        浩洋确认过的长期偏好和候选
