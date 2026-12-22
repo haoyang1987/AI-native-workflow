@@ -18,7 +18,7 @@
 | 每周具体做什么 | [每周操作](docs/orchestration/weekly-runbook.md) |
 | Grok 怎么接手 | [接手说明](docs/orchestration/grok-handoff.md) |
 | 两条制作线 | [网页试玩录屏线](docs/lines/web-playable.md) · [UE 线](docs/lines/ue.md) |
-| 素材模板怎么做、参数怎么预批 | [素材模板规范](docs/lines/templates.md) |
+| 素材模板怎么做、参数怎么预批 | [素材模板规范](docs/lines/templates.md) · [外部经验与渠道规格](docs/reference/template-practices.md) |
 | 数据怎么抓、编号怎么对 | [每周抓数](docs/data/weekly-pull.md) · [编号匹配](docs/data/material-matching.md) · [项目路由](docs/data/projects.md) |
 | 用了哪些 AI 能力、怎么接新的 | [能力登记表与接入](docs/orchestration/capabilities.md) |
 | 专题研究计划 | [入口兴趣到长期价值](docs/research/entry-to-value.md) |

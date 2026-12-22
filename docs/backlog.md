@@ -20,6 +20,9 @@
 | `WEB` | `packages/workflow-tools/media/plan.py`、`matrix.py`、`bodies.mjs`、`titles.py`、`variant.mjs` | 批量出片只认 007：路径、皮肤、钩子、剧本写死在代码里 | 改为从模板目录读 `params.schema.json`、`variants/` 和说明卡里声明的皮肤、剧本、钩子 |
 | `WEB` | `examples/` | 两个样例还不是模板目录结构 | 007 迁到 `material-templates/web/T-WEB-gate-runner/`，补 `params.schema.json`、`variants/`、说明卡；同步改 `build.mjs`、`plan.py`、`variant.mjs`、`media/story/rules.js` 里的路径 |
 | `WEB` `UE` | 构建入口 | 构建前不校验参数范围 | 构建前用模板的 `params.schema.json` 校验参数文件，越界拒绝构建 |
+| `WEB` | `packages/playable-core/adapters.js`、`build.mjs:23` | 只接了 Meta、DAPI、MRAID；没有 Google 的 `ExitApi.exit()` 和 TikTok 的 `window.openAppStore()`。生成的 HTML 没写 `<head>`、`<body>` 和结束标签，也没有 `ad.orientation`，Google 会拒收 | 按渠道出封装：Google 出 ZIP 并补方向声明和完整标签，TikTok 出 ZIP 加 `config.json`。规格见[模板外部经验](reference/template-practices.md#一试玩上线各渠道封装) |
+| `WEB` | `packages/playable-core/runtime.js:16,55`、`foley.js` | 只看到按容器可见性和 `document.hidden` 停声，没看到 iOS 静音键处理；这两项是 Unity 常见拒审原因 | 真机核对锁屏、切后台、静音键三种情况，缺的补上 |
+| `WEB` | `packages/playable-verify` | 骨架规矩没有自动检查 | 加一项扫描：`rules.js` 里出现 `Date.now`、`performance.now`、`setTimeout`、`Math.random` 就报错；仿真状态用到 `sin`、`cos`、`atan2`、`hypot`、`exp`、`pow` 就提示 |
 
 ## 再修
 
