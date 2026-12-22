@@ -22,6 +22,8 @@
 | 跑在 | Mac | 公司 PC |
 | 细则 | [网页试玩录屏线](lines/web-playable.md) | [UE 线](lines/ue.md) |
 
+两条线都按[素材模板规范](lines/templates.md)做：一个模板是固定的玩法或场景骨架，做变体只填参数。
+
 默认节奏：先用网页线低成本测方向，赢了再交 UE 线做高精版，并测出画面精度到底多带来多少效果。新的制作线按[能力接入](orchestration/capabilities.md#新增一条制作线)登记后加入，规则不变。
 
 ## 每周循环
