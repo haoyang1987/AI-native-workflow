@@ -1,0 +1,34 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "T-WEB-gate-runner 参数表（示例，数值不是批准值）",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "skin": {
+      "x-layer": "L0",
+      "enum": ["ember", "frost", "sunset"]
+    },
+    "story": {
+      "x-layer": "L3",
+      "enum": ["rush", "close", "rally"]
+    },
+    "capacity": {
+      "x-layer": "L1",
+      "description": "队伍上限（人）",
+      "type": "integer",
+      "default": 30,
+      "minimum": 10,
+      "maximum": 60,
+      "x-approved": ""
+    },
+    "bossHP": {
+      "x-layer": "L1",
+      "description": "Boss 血量",
+      "type": "integer",
+      "default": 10000,
+      "minimum": 5000,
+      "maximum": 15000,
+      "x-approved": ""
+    }
+  }
+}

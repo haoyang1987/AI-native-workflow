@@ -10,6 +10,9 @@
 | `line` | WEB / UE | Codex |
 | `label_name` | 方向标签 | 抄自创意单 |
 | `card_id` | 创意单号 | 抄自创意单 |
+| `template_id` | 模板号，例 `T-WEB-gate-runner`；新建模板阶段也填 | Codex，出片时 |
+| `template_version` | 模板版本 | Codex，出片时 |
+| `params_sha` | 本条用的参数文件 SHA-256 | Codex，出片时自动 |
 | `type` | A 视频 / P 试玩 | Codex |
 | `ratio` | 9x16 / 4x5 / 1x1 | Codex |
 | `duration_s` | 时长，精确到 0.1 秒 | Codex，出片时自动 |

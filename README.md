@@ -18,6 +18,7 @@
 | 每周具体做什么 | [每周操作](docs/orchestration/weekly-runbook.md) |
 | Grok 怎么接手 | [接手说明](docs/orchestration/grok-handoff.md) |
 | 两条制作线 | [网页试玩录屏线](docs/lines/web-playable.md) · [UE 线](docs/lines/ue.md) |
+| 素材模板怎么做、参数怎么预批 | [素材模板规范](docs/lines/templates.md) |
 | 数据怎么抓、编号怎么对 | [每周抓数](docs/data/weekly-pull.md) · [编号匹配](docs/data/material-matching.md) · [项目路由](docs/data/projects.md) |
 | 用了哪些 AI 能力、怎么接新的 | [能力登记表与接入](docs/orchestration/capabilities.md) |
 | 不定期评审 | [评审](docs/orchestration/review.md) |
@@ -33,6 +34,7 @@ docs/            工作流、线路、数据、统筹、参考资料、决定记
 templates/       创意单、台账、周报、能力卡、项目事实
 .agents/skills/  Codex 用的技能
 personal/        浩洋确认过的长期偏好和候选
+material-templates/  两条线的素材模板（web/、ue/）
 packages/        制作和质检工具
 examples/        试玩样例
 integrations/    同步、发布、执行器

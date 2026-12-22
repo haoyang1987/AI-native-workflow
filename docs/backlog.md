@@ -13,6 +13,14 @@
 | `UE-QC` | `packages/workflow-tools/media/qa.py:42`、`repair.py:3` | 用了只有 Unix 才有的 `fcntl`，Windows 上质检直接报错 | 换成跨平台文件锁，或在 Windows 上用 `msvcrt.locking` |
 | `UE-QC` | `packages/video-studio/process.mjs:5`、`workflow-tools/batch.py:10`、`media/qa.py:15`、`verify-batch.py:38` | ffmpeg 路径写死为 `~/.local/bin/ffmpeg` | 先读 `FFMPEG_BIN`/`FFPROBE_BIN`，再回落到 PATH；集中到一处 |
 
+## 模板化
+
+| 标签 | 位置 | 问题 | 修法 |
+|---|---|---|---|
+| `WEB` | `packages/workflow-tools/media/plan.py`、`matrix.py`、`bodies.mjs`、`titles.py`、`variant.mjs` | 批量出片只认 007：路径、皮肤、钩子、剧本写死在代码里 | 改为从模板目录读 `params.schema.json`、`variants/` 和说明卡里声明的皮肤、剧本、钩子 |
+| `WEB` | `examples/` | 两个样例还不是模板目录结构 | 007 迁到 `material-templates/web/T-WEB-gate-runner/`，补 `params.schema.json`、`variants/`、说明卡；同步改 `build.mjs`、`plan.py`、`variant.mjs`、`media/story/rules.js` 里的路径 |
+| `WEB` `UE` | 构建入口 | 构建前不校验参数范围 | 构建前用模板的 `params.schema.json` 校验参数文件，越界拒绝构建 |
+
 ## 再修
 
 | 标签 | 位置 | 问题 | 修法 |
