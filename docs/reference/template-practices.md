@@ -51,6 +51,17 @@ Unity 列出的最常见拒审原因（按频率）：内容跑不起来；用�
 | 开了 MRQ 自带的命令行编码器，偶尔编完不退出 | MRQ 只输出 PNG 序列，由我们的 ffmpeg 编码和质检；外层脚本设总超时，超时就结束进程、记失败 | [Epic 论坛](https://forums.unrealengine.com/t/movie-render-queue-doesnt-exit-after-encode/2565772) |
 | 首次打开会编译着色器、建派生数据缓存，很慢 | 批量前先空跑一次；首次渲染用时单列，不算进效率 | [Epic 论坛](https://forums.unrealengine.com/t/recompiling-building-shaders-textures-animations-etc-first-pie-launch-every-time/2521020) |
 
+## 五、UE 做买量视频
+
+| 经验 | 对 UE 线的要求 | 来源 |
+|---|---|---|
+| 4X 竞品 Top100 里，88 条以俯看为主，80 条有地面标记，84 条能看到物资、队伍或场地变化。评审先看玩家做了什么、局面怎么变 | 灰模先锁路线、敌我距离、要保住的东西；静音复述目标、动作、结果；光照版缩到手机宽度复查；特效排接触前、峰值、消散后三帧看 | 团队《UE 素材评审手册》，`grok/collab` 分支 `grok-collab/sessions/素材内容表达及用户研究/材料/REPORT_报告正文.md`（2026-12-16） |
+| Meta 9:16（Reels、Stories、竖版 Feed）要求上 14%、下 35%、左右各 6% 不放文字、logo 和关键元素；1080×1920 上约为上 269、下 672、左右 65 像素 | 关键动作和文字放中间安全区；模板带一张只在预览时显示的安全区参考层 | [Meta 安全区汇总](https://adsuploader.com/blog/meta-ads-safe-zones) |
+| TikTok 信息流广告下方被文案、账号名、按钮遮得更多，各家测量从约 540 到 660 像素不等，且随文案长度变化 | 下方留得比 Meta 更多；以 TikTok 后台预览为准 | [TikTok 规格汇总](https://www.manypixels.co/blog/social-media-design/tiktok-ad-specs)、[Creative Milkshake](https://www.creativemilkshake.com/blog/tiktok-safe-zone) |
+| UE 做大群体的成熟做法是把动画烘到贴图（VAT）再用实例化渲染，或用 Mass 管行为、Niagara 渲染，每个单位不做成完整角色 | 军队、尸群用 VAT 实例化或 Mass、Niagara 群体方案 | [Jettelly：MassBattle](https://jettelly.com/blog/how-massbattle-runs-100-000-fighters-in-unreal-engine/)、[UE 群体方案汇总](https://vrealmatic.com/unreal-engine/crowds) |
+| 从 sRGB 图片编成 H.264 时，ffmpeg 默认转换常让颜色偏移，只写输出标记不一定生效 | 编码时显式做 sRGB → BT.709 转换，并写色彩标记；抽帧和 PNG 对比颜色 | [FFmpeg colorspace](https://trac.ffmpeg.org/wiki/colorspace)、[ASWF 编码指南](https://github.com/AcademySoftwareFoundation/EncodingGuidelines/blob/main/Quickstart.md) |
+| Fab 标准许可分个人版和专业版；只限 UE 的资产可以渲成视频商用，但要在引擎里使用 | 公司商用按专业版核对；资产文件不拿出 UE | [Fab 许可说明](https://dev.epicgames.com/documentation/fab/licenses-and-pricing-in-fab)、[Epic 论坛](https://forums.unrealengine.com/t/license/1874357) |
+
 参考：已有外包工作室用 UE 为 Belka Games 的《Train of Hope》做买量视频，见 [Sunstrike Studios 案例](https://sunstrikestudios.com/en/portfolio/game-ad-video-creative-unreal-engine-train-of-hope/)。有开源的 AI 技能在做“Python 搭关卡 + MRQ 无头渲染 + 数值校验帧”，可参考思路：[unreal-render](https://github.com/skyeyesec333/unreal-render)。
 
 内容已转述，原文以链接为准。
