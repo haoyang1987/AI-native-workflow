@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { ffmpeg, ffprobe, run } from './process.mjs';
 
-export async function inspect(file, { width, height, frames }) {
+export async function inspect(file, { width, height, frames, fps = 60 }) {
   const [meta, scan, md5] = await Promise.all([
     run(ffprobe, ['-v', 'error', '-show_format', '-show_streams', '-of', 'json', file]).result,
     run(ffmpeg, [
@@ -71,13 +71,13 @@ export async function inspect(file, { width, height, frames }) {
     },
     cadence: {
       pass:
-        video?.r_frame_rate === '60/1' &&
-        video?.avg_frame_rate === '60/1' &&
-        Math.abs(Number(video.duration) - frames / 60) < 0.001 &&
-        Math.abs(Number(metaInfo.format.duration) - frames / 60) < 0.001 &&
+        video?.r_frame_rate === `${fps}/1` &&
+        video?.avg_frame_rate === `${fps}/1` &&
+        Math.abs(Number(video.duration) - frames / fps) < 0.001 &&
+        Math.abs(Number(metaInfo.format.duration) - frames / fps) < 0.001 &&
         lines.length === frames &&
         cadence &&
-        /^#tb 0: 1\/60$/m.test(md5.out),
+        new RegExp(`^#tb 0: 1/${fps}$`, 'm').test(md5.out),
       rate: video?.avg_frame_rate,
       duration_s: Number(video?.duration),
       decoded: lines.length,
@@ -96,7 +96,7 @@ export async function inspect(file, { width, height, frames }) {
         audio?.codec_name === 'aac' &&
         Number(audio?.sample_rate) === 48000 &&
         audio.channels === 2 &&
-        Math.abs(Number(audio.duration) - frames / 60) <= 1 / 48000 &&
+        Math.abs(Number(audio.duration) - frames / fps) <= 1 / 48000 &&
         Math.abs(loudness + 16) <= 1,
       codec: audio?.codec_name,
       rate: Number(audio?.sample_rate),
