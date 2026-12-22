@@ -74,8 +74,8 @@ def main():
     if a.cmd=='av-batch':
         from concurrent.futures import ThreadPoolExecutor
         sys.path.insert(0,str(HERE/'media'))
-        from qa import inspect
-        entries=json.loads(a.manifest.read_text())
+        from qa import inspect, output_profile, parse_size
+        entries=json.loads(a.manifest.read_text(encoding='utf-8'))
         if not isinstance(entries,list) or not entries:
             raise ValueError('Expected a nonempty list of video inspection requests')
         a.out.mkdir(parents=True,exist_ok=False)
@@ -83,7 +83,11 @@ def main():
             n, entry=pair
             samples={float(t):s for t,s in entry['expected_ocr'].items()}
             dest=a.out/str(n)
-            record=inspect(entry['video'],entry['rig'],dest,samples,entry['seconds'])
+            # Optional per entry: template (template.json or game.spec.json), fps, size "WxH".
+            profile=output_profile(entry.get('template'))
+            size=parse_size(entry['size']) if entry.get('size') else profile['sizes'].get(entry['rig'])
+            record=inspect(entry['video'],entry['rig'],dest,samples,entry['seconds'],
+                           fps=entry.get('fps') or profile['fps'],size=size)
             return {'ok':record['ok'],'qa':str((dest/'qa.json').resolve())}
         with ThreadPoolExecutor(max_workers=4) as pool:
             results=list(pool.map(inspect_item,enumerate(entries)))

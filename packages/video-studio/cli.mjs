@@ -6,9 +6,29 @@ import { parseArgs } from 'node:util';
 import { render } from './render.mjs';
 import { inspect, compare } from './qa.mjs';
 
+// Output defaults. A template's game.spec.json may override them with
+// "output": {"fps": 60, "sizes": {"9x16": [1080, 1920]}}; --size overrides both.
 const shapes = { '4:5': [1080, 1350], '9:16': [1080, 1920], '1:1': [1080, 1080], '16:9': [1920, 1080] };
+const DEFAULT_FPS = 60;
+// One output frame per simulation tick: audio, edits and capture all assume 60 ticks per second.
+const SUPPORTED_FPS = 60;
 const usage =
-  'video-studio render GAME.html OUTPUT.mp4 --rig 4:5 --seed 7001 [--edl cut.json | --seconds 30] [--repeat]';
+  'video-studio render GAME.html OUTPUT.mp4 --rig 4:5 --seed 7001 [--spec game.spec.json] [--size 1080x1350] [--edl cut.json | --seconds 30] [--repeat]';
+
+function evenSize(w, h) {
+  if (!Number.isInteger(w) || !Number.isInteger(h) || w <= 0 || h <= 0 || w % 2 || h % 2)
+    throw new Error(`Output size must be positive even numbers, got ${w}x${h}`);
+  return [w, h];
+}
+
+async function outputProfile(specPath) {
+  const output = specPath ? JSON.parse(await readFile(specPath, 'utf8')).output || {} : {};
+  const fps = output.fps ?? DEFAULT_FPS;
+  if (!Number.isInteger(fps) || fps <= 0) throw new Error(`Output fps must be a positive integer, got ${fps}`);
+  const sizes = {};
+  for (const [rig, size] of Object.entries(output.sizes || {})) sizes[rig.replace(':', 'x')] = evenSize(...size);
+  return { fps, sizes };
+}
 async function main() {
   const { values, positionals: args } = parseArgs({
     allowPositionals: true,
@@ -17,6 +37,8 @@ async function main() {
       seed: { type: 'string', default: '1' },
       seconds: { type: 'string', default: '30' },
       edl: { type: 'string' },
+      spec: { type: 'string' },
+      size: { type: 'string' },
       repeat: { type: 'boolean' },
       help: { type: 'boolean' },
     },
@@ -25,14 +47,21 @@ async function main() {
     console.log(usage);
     return;
   }
-  if (args.length !== 3 || args[0] !== 'render' || !shapes[values.rig]) throw new Error(usage);
+  if (args.length !== 3 || args[0] !== 'render') throw new Error(usage);
+  const profile = await outputProfile(values.spec);
+  if (profile.fps !== SUPPORTED_FPS)
+    throw new Error(`The web line renders one frame per tick and supports ${SUPPORTED_FPS} fps only; got ${profile.fps}`);
+  const size = values.size
+    ? evenSize(...values.size.toLowerCase().split('x').map(Number))
+    : profile.sizes[values.rig.replace(':', 'x')] || shapes[values.rig];
+  if (!size) throw new Error(`Unknown rig ${values.rig}: pass --size or declare it in the spec output.sizes`);
   const html = path.resolve(args[1]),
     out = path.resolve(args[2]);
   if (path.extname(out) !== '.mp4' || path.extname(html) !== '.html') throw new Error(usage);
   const htmlBytes = await readFile(html);
   await mkdir(path.dirname(out), { recursive: true });
   const seed = Number(values.seed),
-    n = Number(values.seconds) * 60;
+    n = Number(values.seconds) * profile.fps;
   if (!Number.isInteger(seed) || seed < 0 || seed > 4294967295 || !Number.isSafeInteger(n) || n < 1)
     throw new Error('Invalid seed/duration');
   const segments = values.edl ? JSON.parse(await readFile(values.edl, 'utf8')) : [[0, n]];
@@ -43,9 +72,9 @@ async function main() {
       throw new Error('Invalid edit, expected ascending [start,end) tick intervals');
     prev = s[1];
   }
-  const [width, height] = shapes[values.rig],
+  const [width, height] = size,
     frames = segments.reduce((n, [a, b]) => n + b - a, 0);
-  const settings = { width, height, frames, rig: values.rig, seed, segments };
+  const settings = { width, height, frames, fps: profile.fps, rig: values.rig, seed, segments };
   const files = [out];
   if (values.repeat) files.push(out.slice(0, -4) + '.repeat.mp4');
   const runs = [],
