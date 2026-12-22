@@ -204,6 +204,12 @@ class Production(unittest.TestCase):
             self.assertNotEqual(subprocess.run(args, capture_output=True).returncode,0)
             self.assertNotEqual(subprocess.run(args[:6]+['--plan'], capture_output=True).returncode,0)
 
+    def test_asset_pack_runs_through_python(self):
+        # Windows cannot execute the extensionless k2-asset-pack script directly.
+        text = (TOOLS/'workflow').read_text(encoding='utf-8')
+        self.assertIn("'asset-pack':[sys.executable,str(ROOT/'packages/asset-pack/k2-asset-pack')]", text)
+        self.assertNotIn("'asset-pack':[str(ROOT/'packages/asset-pack/k2-asset-pack')]", text)
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -1,12 +1,18 @@
 #!/usr/bin/env node
 // Publish reviewed Markdown projections with apply_patch; never write source tasks.
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-export const VAULT = '/Users/zhaohaoyang/Library/Mobile Documents/iCloud~md~obsidian/Documents/Haoyang的知识库/个人工作台';
+export function defaultVault(env = process.env) {
+  if (env.OBSIDIAN_VAULT) return env.OBSIDIAN_VAULT;
+  const home = env.HOME || os.homedir();
+  return path.join(home, 'Library/Mobile Documents/iCloud~md~obsidian/Documents/Haoyang的知识库/个人工作台');
+}
+export const VAULT = defaultVault();
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const STATE = path.join(ROOT, 'output/obsidian-publish-state/manifest.json');
 const ALLOWED = ['70-AI事项/工作流规则/', '50-重点专项/AI专项复盘/', '50-重点专项/AI专项历史/'];

@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { spawn } from 'node:child_process';
@@ -6,10 +7,22 @@ import readline from 'node:readline';
 import { createInterface } from 'node:readline/promises';
 import { pathToFileURL } from 'node:url';
 
-export const WORKER_ROOT = '/Users/zhaohaoyang/.local/share/ai-workbench-executor/worker-20x';
-export const DESKTOP_ROOT = '/Users/zhaohaoyang/.codex';
+export function localRoots(env = process.env) {
+  const user = env.USER_ROOT || env.HOME || os.homedir();
+  return {
+    USER_ROOT: user,
+    WORKER_ROOT: env.WORKER_ROOT || path.join(user, '.local/share/ai-workbench-executor/worker-20x'),
+    DESKTOP_ROOT: env.DESKTOP_ROOT || path.join(user, '.codex'),
+    TRUSTED_WORKSPACE: env.TRUSTED_WORKSPACE || path.join(user, 'Documents/ChatGPT/AI 工作台'),
+  };
+}
+
+const roots = localRoots();
+export const WORKER_ROOT = roots.WORKER_ROOT;
+export const DESKTOP_ROOT = roots.DESKTOP_ROOT;
 export const BINARY = '/Applications/ChatGPT.app/Contents/Resources/codex';
-export const USER_ROOT = '/Users/zhaohaoyang';
+export const USER_ROOT = roots.USER_ROOT;
+export const TRUSTED_WORKSPACE = roots.TRUSTED_WORKSPACE;
 export const CONFIG = `# Independent phase-one worker. No API key or copied desktop config.
 forced_login_method = "chatgpt"
 cli_auth_credentials_store = "file"
@@ -33,7 +46,7 @@ export function expectedWorkerConfig(text) {
   const base = CONFIG.trimEnd();
   if (!text.startsWith(base)) return false;
   return text.slice(base.length).trim() ===
-    '[projects."/Users/zhaohaoyang/Documents/ChatGPT/AI 工作台"]\ntrust_level = "trusted"';
+    `[projects."${TRUSTED_WORKSPACE}"]\ntrust_level = "trusted"`;
 }
 
 // CODEX_HOME is used only for its documented child-process state location.

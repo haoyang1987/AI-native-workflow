@@ -50,7 +50,7 @@ def main():
         'preflight':[sys.executable, str(ROOT/'packages/preflight/preflight-check')],
         'matrix-plan':[sys.executable,str(HERE/'media/plan.py')],
         'matrix':[sys.executable,str(HERE/'media/matrix.py')],
-        'asset-pack':[str(ROOT/'packages/asset-pack/k2-asset-pack')],
+        'asset-pack':[sys.executable,str(ROOT/'packages/asset-pack/k2-asset-pack')],
         'verify':['node',str(ROOT/'packages/playable-verify/cli.mjs')],
         'studio-render':['node',str(ROOT/'packages/video-studio/cli.mjs'),'render'],
         'av-qa':[sys.executable,str(HERE/'media/qa.py')],

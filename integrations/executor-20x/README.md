@@ -4,7 +4,7 @@
 
 ## 隔离与检查
 
-沿用本机 `/Applications/ChatGPT.app/Contents/Resources/codex`，独立状态目录 `/Users/zhaohaoyang/.local/share/ai-workbench-executor/worker-20x` 权限为 0700，配置 0600，禁止整目录同步。已有环境不重复安装、登录或覆盖。配置只接受最小配置和既有工作台的精确信任项。发现临时候选目录信任或其他配置差异时先核查，脚本不会重写配置。
+沿用本机 `/Applications/ChatGPT.app/Contents/Resources/codex`，独立状态目录 `$HOME/.local/share/ai-workbench-executor/worker-20x`（可用 `WORKER_ROOT` 覆盖）权限为 0700，配置 0600，禁止整目录同步。已有环境不重复安装、登录或覆盖。配置只接受最小配置和既有工作台的精确信任项。发现临时候选目录信任或其他配置差异时先核查，脚本不会重写配置。
 
 如确需登录，用户自行在 `login-20x.command` 专用终端和官方浏览器中操作，保留当前桌面账号，不分享密码或验证码。取消时仅中止独立进程。
 
