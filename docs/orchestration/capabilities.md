@@ -30,7 +30,8 @@
 | Sozai 素材助手 | 创意发现 | 网页 | 找机会 | 只读核验过；无 CLI | 2026-09-03 |
 | UE 5.8 + Python 脚本 | 制作 | 公司 PC | 制作（UE 线） | 在用 | 2026-12-22（浩洋口述） |
 | UE 5.9 自带 MCP | 制作 | 计划装到公司 PC | 制作（UE 线探索） | 等公司 PC 升级 | 2026-12-22 |
-| `playable-core` / `playable-verify` / `video-studio` | 制作 | Mac | 制作（网页线） | 在用；仅 macOS | 2026-12-08 |
+| `playable-core` / `playable-verify` / `video-studio` | 制作 | Mac | 制作（网页线） | 在用；新 demo 默认栈（2026-12-22）；仅 macOS | 2026-12-08 |
+| Antigravity 与 Codex 两路同时实现 | 制作 | Mac、公司 PC | 制作（网页线新 demo） | 试用：再跑 3–5 轮后只留胜出的一路 | 2026-12-22 |
 | `workflow-tools` 六项 AV 检查 | 质检 | Mac；Windows 有已知问题 | 质检 | 在用 | 2026-12-08 |
 | `factoryctl` | 队列 | Mac | — | 冻结 | 2026-12-08 |
 | Blender 灰模 + Seedance 换皮 | 制作 | 公司 PC、Mac | — | 暂停，不在两条主线内 | — |
