@@ -47,11 +47,12 @@
 - [ ] 读完“先读”五份。
 - [ ] 按上表改 box `_rules/`，在 `CHANGELOG.md` 记一条，跑一次 box → `grok/collab` 同步。不要改 `main`，`main` 只走 PR。
 - [ ] 把四条“浩洋已确认”记进 box 任务卡和 `CHANGELOG.md`，并通知在做试玩的岗位：已在做的试玩保留原栈和原流程，下一个新 demo 起按新规则。
-- [ ] 建 `project/K3` 分支：从 `main` 拉出，用 `templates/PROJECT.md` 写项目事实（移动堡垒方向、无 AdClaw 映射、按 label 记录）。
-- [ ] 让 Codex 把 `main` 合进 `project/K1`、`project/K2`，并在 `project/K2/PROJECT.md` 写明“AdClaw 可用（2026-12-22 浩洋确认）”。
+- [x] 建 `project/K3` 分支，写好项目事实和空台账（2026-12-22 已完成）。
+- [x] 把 `main` 合进 `project/K1`、`project/K2`；K1 写入中世纪写实定位，K2 写明“AdClaw 可用（2026-12-22 浩洋确认）”；各建空台账（2026-12-22 已完成）。以后 `main` 有新提交时，照此合进三个项目分支，并更新 `PROJECT.md` 里的共享基线。
 - [ ] 让公司 PC 的 Codex 用 AdClaw 抓 1 条 K2 素材的完整字段（去掉账号和链接），结果写进 `docs/data/material-matching.md` 的“待补”。
 - [ ] 向浩洋要叫号命名规则，同样写进“待补”。
-- [ ] 让 Codex 在各项目分支建好 `ledger.csv`（复制 `templates/ledger.csv`），把已提交过的素材补进去。
+- [ ] 让 Codex 把已经提交过的素材补进各项目分支的 `ledger.csv`（台账已建好，目前是空的）。
+- [ ] 问浩洋：K3 素材投放时挂在哪个项目下，写进 `project/K3/PROJECT.md`。
 - [ ] 加一个每周一 10:00 的例程：按[每周操作](weekly-runbook.md)启动周循环。
 - [ ] 停用 `NEO` 相关例程和岗位派活。
 
