@@ -10,6 +10,7 @@
 | `WEB` `UE-QC` | `packages/workflow-tools/media/titles.py:57`、`gallery.py`、`repair.py`、`matrix.py`、`pipelines/run.py` 等 | 文本读写没写 `encoding='utf-8'`，中文 Windows 下字幕和页面会乱码 | 所有文本读写统一加 `encoding='utf-8'` |
 | `UE-QC` | `packages/workflow-tools/media/qa.py:42`、`repair.py:3` | 用了只有 Unix 才有的 `fcntl`，Windows 上质检直接报错 | 换成跨平台文件锁，或在 Windows 上用 `msvcrt.locking` |
 | `UE-QC` | `packages/video-studio/process.mjs:5`、`workflow-tools/batch.py:10`、`media/qa.py:15`、`verify-batch.py:38` | ffmpeg 路径写死为 `~/.local/bin/ffmpeg` | 先读 `FFMPEG_BIN`/`FFPROBE_BIN`，再回落到 PATH；集中到一处 |
+| `UE-QC` | 编码脚本 | UE 出 PNG 序列后还没有统一的编码脚本，颜色转换和色彩标记容易漏 | 写一个共用的 PNG 序列 → H.264 脚本：sRGB → BT.709 显式转换、写色彩标记、混入后期音轨 |
 
 ## 模板化
 
@@ -28,6 +29,7 @@
 | `BUILD` | `packages/factoryctl/requirements.txt` | 缺 `Pillow>=10.1` | 补上 |
 | `WEB` | `packages/playable-core/runtime.js:54` | 手玩时渲染循环里抛一次错，画面就永久卡住 | `requestAnimationFrame` 放进 `finally` |
 | `WEB` | `packages/playable-verify/cli.mjs` 墙钟门禁 | 1 秒预算、帧耗时这类门禁在慢机器上随机失败，挡住出片 | 改为只报告，不判失败 |
+| `LATER` | `packages/video-studio/render.mjs`、`audio.mjs` | 网页线每个 tick 出一帧，只支持 60 fps；模板写别的帧率会被 `cli.mjs` 直接拒绝。质检已经能读模板帧率 | 需要时按 tick 抽帧（例如 30 fps 每两个 tick 取一帧），音频仍按 tick 切，再在 Mac 上实测 |
 
 ## 只在投试玩广告时
 
@@ -43,8 +45,6 @@
 | `AD` | `packages/playable-core/build.mjs:20` | 目标 `es2020` 却用了 `.at()`、`OffscreenCanvas`，旧 iOS WebView 会崩 | 换掉 `.at(-1)`；无 `OffscreenCanvas` 时回退 |
 | `AD` | `examples/k2-007p01/rules.js:79` | 没像 006 那样固定浮点，iOS 上 bot 轨迹可能和录制时不同。录视频都在 Chromium，不受影响 | `Math.hypot` 换 `Math.sqrt`，或对状态做固定 |
 | `AD` | `packages/playable-verify/cli.mjs:91` | 渠道 SDK、外部请求的门禁只查字符串，拦不住 | 用打包产物在渠道容器替身里做契约测试 |
-| `LATER` | `packages/video-studio/render.mjs`、`audio.mjs` | 网页线每个 tick 出一帧，只支持 60 fps；模板写别的帧率会被 `cli.mjs` 直接拒绝。质检已经能读模板帧率 | 需要时按 tick 抽帧（例如 30 fps 每两个 tick 取一帧），音频仍按 tick 切，再在 Mac 上实测 |
-| `UE-QC` | 编码脚本 | UE 出 PNG 序列后还没有统一的编码脚本，颜色转换和色彩标记容易漏 | 写一个共用的 PNG 序列 → H.264 脚本：sRGB → BT.709 显式转换、写色彩标记、混入后期音轨 |
 | `LATER` | `packages/workflow-tools/workflow:50` | `asset-pack` 直接执行无扩展名脚本，Windows 不能执行 | 用 `[sys.executable, path]` |
 | `LATER` | 全仓 | 没有 CI，也没有统一测试入口 | 加一个最小 CI：`node --test`、Python 单测、链接检查 |
 | `LATER` | `integrations/*` 多处 | 写死 `/Users/<用户名>/...` 个人路径 | 改为从 `HOME` 或环境变量推导 |
