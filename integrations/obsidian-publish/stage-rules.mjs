@@ -10,12 +10,12 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const folder = '70-AI事项/工作流规则';
 const sources = [
   ['工作台项目规则', 'AGENTS.md'],
-  ['日常操作', 'docs/operations.md'],
-  ['协作分工', 'docs/collaboration-pilot.md'],
-  ['任务与记忆契约', 'docs/task-contract.md'],
-  ['三引擎架构', 'docs/architecture/tri-engine-grokbot-gemini-codex.md'],
-  ['项目路由', 'docs/project-routing.md'],
-  ['GitHub同步', 'docs/github-sync.md'],
+  ['业务工作流', 'docs/workflow.md'],
+  ['协作分工', 'docs/orchestration/roles.md'],
+  ['日常操作', 'docs/orchestration/weekly-runbook.md'],
+  ['项目路由', 'docs/data/projects.md'],
+  ['每周抓数', 'docs/data/weekly-pull.md'],
+  ['编号匹配', 'docs/data/material-matching.md'],
 ];
 
 function checkPath(root, target, mayCreate) {

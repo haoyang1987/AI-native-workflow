@@ -1,6 +1,6 @@
 # 工作流规则镜像
 
-本地暂存只读取仓内 `AGENTS.md` 及 `docs/` 下的 `operations.md`、`collaboration-pilot.md`、`task-contract.md`、`architecture/tri-engine-grokbot-gemini-codex.md`、`project-routing.md`、`github-sync.md`。原文件仍是权威来源。`workspaces.json` 仅保留历史映射，暂存和发布均不使用。脚本不采集工作区、对话、任务、账号或个人项目。
+本地暂存只读取仓内 `AGENTS.md` 及 `docs/` 下的 `workflow.md`、`orchestration/roles.md`、`orchestration/weekly-runbook.md`、`data/projects.md`、`data/weekly-pull.md`、`data/material-matching.md`。原文件仍是权威来源。`workspaces.json` 仅保留历史映射，暂存和发布均不使用。脚本不采集工作区、对话、任务、账号或个人项目。
 
 ## 暂存
 

@@ -11,7 +11,7 @@ metadata:
 
 Use only when Ignis is requested or established as this task's provider. A creative request alone does not select Ignis. This is a local adaptation; metadata identifies the imported upstream, not this edited file's checksum.
 
-Follow the current request and [workspace authorization](../../../AGENTS.md#外部动作授权). Reuse explicit scoped authorization; missing authorization pauses only the affected action. Reading this Skill does not authorize installation, upgrade, upload, generation, or replacement. Never read or expose raw credentials or temporary configuration links.
+Follow the current request and [workspace authorization](../../../AGENTS.md#硬规则). Reuse explicit scoped authorization; missing authorization pauses only the affected action. Reading this Skill does not authorize installation, upgrade, upload, generation, or replacement. Never read or expose raw credentials or temporary configuration links.
 
 ## Select the route
 

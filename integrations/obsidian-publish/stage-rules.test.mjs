@@ -10,12 +10,13 @@ import { redact } from './redact.mjs';
 function fixture(t) {
   const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'rules-only-')));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
-  fs.mkdirSync(path.join(root, 'docs/architecture'), { recursive: true });
-  const names = ['AGENTS.md','docs/operations.md','docs/collaboration-pilot.md',
-    'docs/task-contract.md','docs/architecture/tri-engine-grokbot-gemini-codex.md',
-    'docs/project-routing.md','docs/github-sync.md'];
+  fs.mkdirSync(path.join(root, 'docs/orchestration'), { recursive: true });
+  fs.mkdirSync(path.join(root, 'docs/data'), { recursive: true });
+  const names = ['AGENTS.md','docs/workflow.md','docs/orchestration/roles.md',
+    'docs/orchestration/weekly-runbook.md','docs/data/projects.md',
+    'docs/data/weekly-pull.md','docs/data/material-matching.md'];
   for (const name of names) fs.writeFileSync(path.join(root, name), '# Title\n');
-  fs.writeFileSync(path.join(root, 'AGENTS.md'), '[See](docs/task-contract.md)\n[local](http://localhost/)\n');
+  fs.writeFileSync(path.join(root, 'AGENTS.md'), '[See](docs/data/material-matching.md)\n[local](http://localhost/)\n');
   return {root, first: path.join(root,'output/a'), second: path.join(root,'output/b')};
 }
 
@@ -25,7 +26,7 @@ test('only repository inputs are needed and identical projections produce no pat
   assert.throws(() => stageRules(first, root), /EEXIST/);
   stageRules(second, root);
   const text = fs.readFileSync(path.join(first, '70-AI事项/工作流规则/工作台项目规则.md'), 'utf8');
-  assert.ok(text.includes('任务与记忆契约|See') && text.includes('REDACTED_LOOPBACK_URL'));
+  assert.ok(text.includes('编号匹配|See') && text.includes('REDACTED_LOOPBACK_URL'));
   assert.ok(!text.includes(root));
   const plan = prepare({source: second, vault: first});
   assert.equal(plan.changed, 0);
@@ -34,7 +35,7 @@ test('only repository inputs are needed and identical projections produce no pat
 test('an absent required source, symlink or escaped output cannot stage a partial batch', t => {
   const {root, first} = fixture(t);
   assert.throws(() => stageRules(path.join(root, 'outside'), root), /PATH_SCOPE/);
-  const rel = path.join(root,'docs/operations.md');
+  const rel = path.join(root,'docs/orchestration/weekly-runbook.md');
   fs.unlinkSync(rel);
   assert.throws(() => stageRules(first, root), /INVALID_PATH/);
   assert.ok(!fs.existsSync(first));

@@ -1,26 +1,40 @@
-# 项目上下文
+# <项目> 项目事实
 
-- `project_key`: `REPLACE_ME`
-- `branch`: `project/REPLACE_ME`
-- `adclaw_project`: `null`
-- `adclaw_mapping_status`: `mapping_required`
-- `business_scope_rule`: `required_each_run`
-- `data_routes`: `unresolved`
-- `status`: `mapping_required`
+放在项目分支 `project/<项目>` 根目录。只写有出处的事实，未知项写“未知”，不推测。
 
-## 任务职责
+## 基本信息
 
-- 使用与 `project_key` 对应的独立 Codex 项目任务。
-- 只写本项目的 `PROJECT.md` 与 `runs/`；共享 Skill、模板和个人规则由“通用工作流优化”任务在 `main` 维护。
-- 每次运行记录 `shared_baseline_commit`，项目反馈按 `docs/task-contract.md` 回流。
+| 项 | 内容 |
+|---|---|
+| 项目代号 | |
+| 定位 | 老项目找新机会 / 新项目找大方向 / 孵化验证 |
+| 当前在验证什么 | |
+| AdClaw | 映射名，或“无映射” |
+| 记录方式 | 正式编号 / label name |
+| 包体范围规则 | K1：每次写明 Global、当前军团包、历史军团包、PC 或其他；其他项目按实际 |
+| 负责人 | |
+| 共享基线 | 合并进来的 `main` 提交号 |
 
-## 隔离规则
+## 产品事实
 
-- 本分支只承载当前项目的事实、Session、运行记录和结论。
-- 项目路由按 `docs/project-routing.md` 解析；`adclaw_project` 未映射或数据路由被阻断时，只能做不依赖项目身份的准备。
-- 一次运行使用一个显式 Ignis Session；所有 Session/Turn/File/Canvas ID 写入对应 `runs/<run-id>/run.md`。
-- 外部写操作和可能计费的生成在每次执行前取得人工批准。
+- 核心玩法：
+- 目标用户：
+- 世界观和题材边界：
+- 素材可以承诺什么、游戏里在哪兑现：
 
-## 当前项目事实
+## 可用资产
 
-首次运行时由人工补充；未知项保留为未知，不用推断填充。
+- 可用的游戏正文素材：
+- 可用的 UE / 美术资产（资产库索引位置）：
+
+## 测试门槛
+
+用本项目历史数据定。没定之前，周报只排名、不判输赢。
+
+| 指标 | 最低花费或展示 | 赢的线 | 依据 |
+|---|---|---|---|
+
+## 变更记录
+
+| 日期 | 改了什么 | 出处 |
+|---|---|---|

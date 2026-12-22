@@ -5,7 +5,7 @@
 | 入口 | 用途 |
 |---|---|
 | aggregate、inventory、git-manifest、probe | 数值分布、文件大小与 SHA、代码版本和跟踪清单、媒体流。普通数值汇总不用于业务归因 |
-| experiment | 按[实验字典](../../docs/experiment-evidence.md)离线核对投放实例和成熟队列，不查询外部服务 |
+| experiment | 按[实验字典](../../docs/reference/experiment-evidence.md)离线核对投放实例和成熟队列，不查询外部服务 |
 | contract、preflight | 校验任务输入，按 `--offline --profile aggregate` 等实际类型预检 |
 | asset-pack、variant、verify | 编译资产、单文件试玩、重播及布局验证。执行项目脚本前核对来源和写区 |
 | matrix-plan、matrix、studio-render | 在 PC 生成范围计划。具备对应环境时再运行矩阵或单条渲染 |

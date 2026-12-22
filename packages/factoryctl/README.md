@@ -91,4 +91,4 @@ python3 packages/factoryctl/drill.py --backoff --out ~/.local/share/ainw-factory
 
 每个批准编号最多占用一次。外调前复核执行标识、批准记录、工人所有权与预算余量。先按上界预留，实付仍以账单为准。受理不明、工人中断或缺失账单均不返还额度。Ignis 的任务号、受理状态和片段保留在 `jobs/JOB_ID/ignis/H*/receipt.json`。同一对象有在途或已预留且未对账的同类动作时，换键或更换编号仍不能重发。确需另做一次时，用受信通道核过的 `reconciliations/<原作业号>.json` 记录原 `job`、`scope_sha256`、`currency`、`actual_minor` 与 `outcome`（`settled` 或零实付的 `not_accepted`）。这是既有回执的对账，不再要求同一任务重复批准。跨机器由 owner 核对原执行和受理状态，本地账本不跨机同步。暂存审批不授予外调、上传或发布权限。
 
-[实测报告](../../docs/benchmarks/2026-12-08-phase2-verification.md)
+实测报告已归档（`docs/benchmarks/2026-12-08-phase2-verification.md`，见 [`docs/archive.md`](../../docs/archive.md)）

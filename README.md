@@ -1,21 +1,42 @@
 # AI Native Workflow
 
-公司课题从当前目标和验收标准开始。Jarvis 负责全局协调，Codex 主导工程交付，Gemini 负责独立创意和审美判断。公司 PC 主力，Mac 热备。完成凭证触发通知，同一任务只运行一份。
+以 AI 为核心的游戏买量素材工作流。
+
+- **K1**（老项目，中世纪写实）：持续找能跑赢主力素材的新机会。
+- **K2、K3**（新项目）：找用户群够大、吸量够强的素材方向。K3 在验证移动堡垒玩法。
+
+两条制作线：网页试玩录屏（Mac）和 UE（公司 PC）。每周一抓上周测试数据，选方向，制作，质检，浩洋提交叫号，UA 上线。日常统筹由 Grok Bot 负责，重活交 Codex，Opus 不定期评审。
 
 ## 从哪里开始
 
-- 日常工作先看 [工作区规则](AGENTS.md)。同一目标在授权内连续推进，只打开本次所需的专业说明。操作与异常处理见 [日常操作](docs/operations.md)。
-- 跨岗协作、接续和交付见 [协作与责任](docs/collaboration-pilot.md) 及 [三引擎分工](docs/architecture/tri-engine-grokbot-gemini-codex.md)。旧交接记录只用于追溯。
-- `main` 维护共享能力，不承载项目运行。K1、K2、neo 分别在 `project/K1`、`project/K2`、`project/neo` 读自己的 `PROJECT.md` 和 `runs/`。按 [项目路由](docs/project-routing.md) 确定范围，不共享会话、素材或项目结论。
-- 修改共享基线后按 [下发契约](docs/task-contract.md#下发契约) 和 [版本交接](docs/github-sync.md) 处理。交接不传凭据、数据库、原生聊天或活动锁。
+所有 AI 先读 [`AGENTS.md`](AGENTS.md)，里面按角色列了接着读什么。术语见 [`CONTEXT.md`](CONTEXT.md)。
 
-## 需要时再读
-
-| 任务 | 入口 |
+| 想知道 | 看 |
 |---|---|
-| 选择可用工具与设备 | [能力清单](docs/capability-inventory.md) · [权限边界](docs/security-and-boundaries.md) |
-| 批量清单、校验、试玩、视频和数据复核 | [确定性工具](packages/workflow-tools/README.md) · [任务内作业](packages/factoryctl/README.md) |
-| 游戏发行、素材分析或市场机会 | [发行判断](docs/publishing-principles.md) · [项目执行](.agents/skills/personal-material-learning-loop/references/project-execution.md) |
-| 从创意走到真实效果 | [素材身份](docs/task-contract.md#素材身份契约) · [实验记录](docs/experiment-evidence.md) · [Sozai 接入](docs/sozai-integration.md) |
+| 工作流怎么跑 | [业务工作流](docs/workflow.md) |
+| 谁在哪台机器做什么 | [角色与终端](docs/orchestration/roles.md) |
+| 每周具体做什么 | [每周操作](docs/orchestration/weekly-runbook.md) |
+| Grok 怎么接手 | [接手说明](docs/orchestration/grok-handoff.md) |
+| 两条制作线 | [网页试玩录屏线](docs/lines/web-playable.md) · [UE 线](docs/lines/ue.md) |
+| 数据怎么抓、编号怎么对 | [每周抓数](docs/data/weekly-pull.md) · [编号匹配](docs/data/material-matching.md) · [项目路由](docs/data/projects.md) |
+| 用了哪些 AI 能力、怎么接新的 | [能力登记表与接入](docs/orchestration/capabilities.md) |
+| 不定期评审 | [评审](docs/orchestration/review.md) |
+| 工具的已知问题 | [待办](docs/backlog.md) |
+| 为什么这样设计 | [`docs/adr/`](docs/adr/) |
 
-研究、制作、投放、复盘可分阶段授权。可用结果和待验项分开交付。后续有对应证据时，将失败和反例一并用于下一轮选择。
+## 目录
+
+```text
+AGENTS.md        所有 AI 共用的硬规则
+CONTEXT.md       术语
+docs/            工作流、线路、数据、统筹、参考资料、决定记录
+templates/       创意单、台账、周报、能力卡、项目事实
+.agents/skills/  Codex 用的技能
+personal/        浩洋确认过的长期偏好和候选
+packages/        制作和质检工具
+examples/        试玩样例
+integrations/    同步、发布、执行器
+playable_reference_workflow/  竞品试玩和视频的拆解方法
+```
+
+项目分支 `project/K1`、`project/K2`、`project/K3` 放各项目的事实、台账、创意单、抓数记录和周报。2026-12-22 之前的历史材料见[归档](docs/archive.md)。
