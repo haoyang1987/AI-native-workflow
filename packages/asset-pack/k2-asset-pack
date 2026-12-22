@@ -1,0 +1,312 @@
+#!/usr/bin/env python3
+"""Compile one textured character to the embedded glTF 2.0 runtime profile."""
+import argparse
+import copy
+import hashlib
+import io
+import json
+import math
+import os
+from pathlib import Path
+import shutil
+import struct
+import subprocess
+import tempfile
+
+import numpy as np
+from PIL import Image
+
+N = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4, "MAT4": 16}
+DT = {5120: 'i1', 5121: 'u1', 5122: '<i2', 5123: '<u2', 5125: '<u4', 5126: '<f4'}
+TYPES = {1: "SCALAR", 2: "VEC2", 3: "VEC3", 4: "VEC4", 16: "MAT4"}
+
+
+class GLB:
+    def __init__(self, path):
+        b = path.read_bytes()
+        magic, version, size, n, chunk = struct.unpack_from('<4s4I', b)
+        if (magic, version, size, chunk) != (b'glTF', 2, len(b), 0x4e4f534a):
+            raise ValueError("Expected a binary glTF 2.0 asset")
+        self.doc = json.loads(b[20:20+n])
+        self.binary = memoryview(b)[28+n:]
+
+    def raw(self, index):
+        v = self.doc['bufferViews'][index]
+        start = v.get('byteOffset', 0)
+        return self.binary[start:start+v['byteLength']]
+
+    def array(self, index):
+        a = self.doc['accessors'][index]
+        v = self.doc['bufferViews'][a['bufferView']]
+        dtype = np.dtype(DT[a['componentType']])
+        cols = N[a['type']]
+        values = np.ndarray((a['count'], cols), dtype, self.raw(a['bufferView']),
+                            a.get('byteOffset', 0), (v.get('byteStride', cols*dtype.itemsize), dtype.itemsize))
+        if a.get('normalized'):
+            return np.maximum(-1, values.astype('f4') / np.iinfo(dtype).max)
+        return values
+
+
+class Writer:
+    def __init__(self, doc):
+        self.doc = doc
+        self.bin = bytearray()
+        doc.update(bufferViews=[], accessors=[])
+
+    def append(self, raw, **kwargs):
+        self.bin.extend(bytes((-len(self.bin)) % 4))
+        views = self.doc['bufferViews']
+        views.append(dict(buffer=0, byteOffset=len(self.bin), byteLength=len(raw), **kwargs))
+        self.bin.extend(raw)
+        return len(views) - 1
+
+    def array(self, arr, number=5126, bounds=False, norm=False, attr=False):
+        arr = np.asarray(arr, dtype=DT[number])
+        if arr.ndim == 1:
+            arr = arr[:, None]
+        data = arr
+        stride = arr.shape[1] * arr.itemsize
+        extra = {}
+        if attr and stride % 4:
+            padded = (stride+3)//4*4
+            data = np.zeros((len(arr), padded), dtype='u1')
+            data[:, :stride] = np.ascontiguousarray(arr).view('u1').reshape(len(arr), stride)
+            extra['byteStride'] = padded
+        a = dict(bufferView=self.append(data.tobytes(), **extra), componentType=number,
+                 type=TYPES[arr.shape[1]], count=len(arr))
+        if bounds:
+            a.update(min=arr.min(axis=0).tolist(), max=arr.max(axis=0).tolist())
+        if norm:
+            a['normalized'] = True
+        self.doc['accessors'].append(a)
+        return len(self.doc['accessors'])-1
+
+    def finish(self):
+        self.bin.extend(bytes((-len(self.bin)) % 4))
+        self.doc['buffers'] = [{'byteLength': len(self.bin)}]
+        header = json.dumps(self.doc, separators=(',', ':'), allow_nan=False).encode()
+        header += b' '*((-len(header)) % 4)
+        return (struct.pack('<4s4I', b'glTF', 2, 28+len(header)+len(self.bin), len(header), 0x4e4f534a)
+                + header + struct.pack('<2I', len(self.bin), 0x004e4942) + self.bin)
+
+
+def triangle_count(g):
+    return sum(len(g.array(p['indices']))//3 for m in g.doc['meshes'] for p in m['primitives'])
+
+
+def copy_motion(g, w):
+    tracks = []
+    for clip in g.doc.get('animations', []):
+        samples, channels, times = [], [], {}
+        for ch in clip['channels']:
+            path = ch['target']['path']
+            if path == 'weights':
+                continue
+            s = clip['samplers'][ch['sampler']]
+            t, vals = g.array(s['input']).ravel(), g.array(s['output'])
+            if s.get('interpolation') == 'CUBICSPLINE':
+                raise ValueError("Cubic animation requires baked linear keys")
+            keep = [0]
+            for i in range(1, len(t)-1):
+                if t[i]-t[keep[-1]] >= 1/12-1e-6:
+                    keep.append(i)
+            if len(t) > 1:
+                keep.append(len(t)-1)
+            vals = vals[keep].copy()
+            if path == 'rotation':
+                for i in range(1, len(vals)):
+                    if vals[i] @ vals[i-1] < 0:
+                        vals[i] *= -1
+            node = w.doc['nodes'][ch['target']['node']]
+            default = node.get(path, {'rotation':[0,0,0,1], 'scale':[1]*3, 'translation':[0]*3}[path])
+            if np.max(abs(vals - default)) < 1e-5:
+                continue
+            if np.max(abs(vals-vals[0])) < 1e-5:
+                keep, vals = [0], vals[:1]
+            key = t[keep].tobytes()
+            if key not in times:
+                times[key] = w.array(t[keep], bounds=True)
+            channels.append(dict(sampler=len(samples), target=ch['target']))
+            samples.append(dict(input=times[key], output=w.array(vals), interpolation='LINEAR'))
+        if channels:
+            tracks.append(dict(name=clip.get('name','motion'), channels=channels, samplers=samples))
+    return tracks
+
+
+def attach_rig(doc, w, pos, mesh_node):
+    # Build a small anatomical rig for sources supplied as a single unrigged mesh.
+    lo, hi = pos.min(axis=0), pos.max(axis=0)
+    span = hi-lo
+    mid = (lo+hi)/2
+    local = (pos[:, 1]-lo[1])/span[1]
+    x = (pos[:, 0]-mid[0])/max(span[0], .001)
+    groups = [(0, .48), (0, .68), (0, .85), (-.19,.72), (.19,.72), (-.12,.46), (.12,.46)]
+    nodes = doc['nodes']
+    first = len(nodes)
+    weights = np.zeros((len(pos),4))
+    weights[:, 0] = 1
+    ids = np.zeros((len(pos),4), dtype='u1')
+    ids[:, 0] = np.select([local>.84, (local>.47)&(x<-.215), (local>.47)&(x>.215),
+                            local>.49, (local<.44)&(x<0), local<.44],
+                           [2,3,4,1,5,6], default=0)
+    rest = np.repeat(np.eye(4)[None,:,:], len(groups), axis=0)
+    for i,(dx,hy) in enumerate(groups):
+        loc = [float(mid[0]+span[0]*dx), float(lo[1]+span[1]*hy), float(mid[2])]
+        nodes.append(dict(name=['pelvis','chest','head','arm.L','arm.R','leg.L','leg.R'][i], translation=loc))
+        rest[i,3,:3] = -np.array(loc)
+    root = next(sc for sc in doc['scenes'] if mesh_node in sc['nodes'])
+    root['nodes'].extend(range(first,first+len(groups)))
+    doc['skins'] = [dict(joints=list(range(first,first+len(groups))), inverseBindMatrices=w.array(rest.reshape(-1,16)))]
+    nodes[mesh_node]['skin'] = 0
+    ts = w.array([0,.25,.5,.75,1], bounds=True)
+    for action,amp in [('idle',.05),('run',.32)]:
+        chans, samps = [], []
+        for joint,sign in [(1,.15),(3,1),(4,-1),(5,-1),(6,1)]:
+            angles = [sign*amp*a/2 for a in [0,1,0,-1,0]]
+            out = w.array([[math.sin(a),0,0,math.cos(a)] for a in angles])
+            chans.append(dict(sampler=len(samps),target=dict(node=first+joint,path='rotation')))
+            samps.append(dict(input=ts,output=out))
+        doc.setdefault('animations',[]).append(dict(name=action,channels=chans,samplers=samps))
+    return ids, weights
+
+
+def foot_frame(pos, yaw_override):
+    """Infer facing from toe extension along the sagittal axis between the lower legs."""
+    lo, hi = pos.min(axis=0), pos.max(axis=0)
+    height = float(hi[1] - lo[1])
+    level = (pos[:, 1]-lo[1]) / height
+    foot = pos[level < .08][:, [0,2]]
+    shin = pos[(level > .12) & (level < .24)][:, [0,2]]
+    if yaw_override is not None:
+        yaw = float(yaw_override)
+    else:
+        if min(len(foot), len(shin)) < 3:
+            raise ValueError('Cannot infer facing from feet; set --yaw explicitly')
+        eigenvalues, axes = np.linalg.eigh(np.cov(shin.T))
+        if eigenvalues[1] < 1.25*eigenvalues[0]:
+            raise ValueError('Ambiguous shin separation; set --yaw explicitly')
+        front = axes[:,0]
+        # A toe projects further beyond the shin than the heel does.
+        sole = np.quantile(foot @ front, [.04,.96])
+        ankle = np.quantile(shin @ front, [.04,.96])
+        delta = sum(sole - ankle)
+        if abs(delta) < height*.004:
+            raise ValueError('Ambiguous forward direction; set --yaw explicitly')
+        front *= np.sign(delta)
+        yaw = math.degrees(-math.atan2(front[0],front[1]))
+        cardinal = round(yaw/90)*90
+        if abs(yaw-cardinal) < 4:
+            yaw = cardinal
+    anchor = (np.quantile(foot,.04,axis=0)+np.quantile(foot,.96,axis=0))/2
+    return height, [float(anchor[0]),float(lo[1]),float(anchor[1])], yaw
+
+
+def compile_actor(g, args):
+    source = g.doc
+    if len(source['meshes']) != 1 or len(source['meshes'][0]['primitives']) != 1:
+        raise ValueError("Expected one indexed textured character primitive")
+    doc = {k:copy.deepcopy(source[k]) for k in ('nodes','scenes','scene','materials','textures','images') if k in source}
+    doc.update(asset=dict(version='2.0', generator='k2-asset-pack'), extensionsUsed=['KHR_mesh_quantization'],
+               extensionsRequired=['KHR_mesh_quantization'])
+    if 'samplers' in source:
+        doc['samplers'] = source['samplers']
+    w = Writer(doc)
+    p = source['meshes'][0]['primitives'][0]
+    attrs = p['attributes']
+    pos = g.array(attrs['POSITION'])
+    signed = lambda a: np.rint(np.clip(a,-1,1)*127)
+    at = dict(POSITION=w.array(pos, bounds=True),NORMAL=w.array(signed(g.array(attrs['NORMAL'])),5120,norm=True,attr=True))
+    uv = g.array(attrs['TEXCOORD_0'])
+    at['TEXCOORD_0'] = (w.array(np.rint(uv*65535),5123,norm=True) if uv.min()>=0 and uv.max()<=1
+                         else w.array(uv))
+    tri = g.array(p['indices'])
+    primitive = dict(attributes=at, indices=w.array(tri, 5123 if tri.max()<65536 else 5125),
+                     material=p.get('material',0))
+    doc['meshes'] = [dict(primitives=[primitive])]
+    for n in doc['nodes']:
+        n.pop('weights',None)
+    if 'skins' in source:
+        doc['skins'] = copy.deepcopy(source['skins'])
+        for s in doc['skins']:
+            s['inverseBindMatrices'] = w.array(g.array(s['inverseBindMatrices']))
+        doc['animations'] = copy_motion(g,w)
+        ids, weights = g.array(attrs['JOINTS_0']), g.array(attrs['WEIGHTS_0'])
+    else:
+        mi = next(i for i,n in enumerate(doc['nodes']) if n.get('mesh') == 0)
+        ids, weights = attach_rig(doc,w,pos,mi)
+    packed = np.rint(weights*255).astype('i2')
+    packed[np.arange(len(packed)), np.argmax(packed,axis=1)] += 255-packed.sum(axis=1)
+    at['JOINTS_0'] = w.array(ids, 5121 if ids.max()<256 else 5123)
+    at['WEIGHTS_0'] = w.array(packed,5121,norm=True)
+    for i,img in enumerate(doc['images']):
+        im = Image.open(io.BytesIO(g.raw(source['images'][i]['bufferView']))).convert('RGB')
+        im.thumbnail((args.texture,args.texture), Image.Resampling.LANCZOS)
+        out = io.BytesIO()
+        im.save(out, format='JPEG', quality=args.quality, optimize=True)
+        img.clear()
+        img.update(bufferView=w.append(out.getvalue()), mimeType='image/jpeg')
+    # Skinned mesh nodes ignore their node transform per glTF. Apply a common parent
+    # to both joints and meshes. Bind POSITION is in world space for this profile.
+    height, anchor, inferred_yaw = foot_frame(pos, args.yaw)
+    s = args.height / height
+    yaw = math.radians(inferred_yaw)
+    dx,dz = -anchor[0]*s, -anchor[2]*s
+    root = dict(name='Foot origin +Z',scale=[s]*3, rotation=[0,math.sin(yaw/2),0,math.cos(yaw/2)],
+                translation=[float(math.cos(yaw)*dx+math.sin(yaw)*dz), float(-anchor[1]*s),
+                             float(-math.sin(yaw)*dx+math.cos(yaw)*dz)])
+    sc = doc['scenes'][doc.get('scene',0)]
+    root['children'] = sc['nodes']
+    sc['nodes'] = [len(doc['nodes'])]
+    doc['nodes'].append(root)
+    return w.finish(), dict(tris=len(tri)//3, joints=len(doc['skins'][0]['joints']),
+                            clips=[a['name'] for a in doc['animations']], height_m=args.height,
+                            yaw_degrees=inferred_yaw, facing_method=('override' if args.yaw is not None else 'toe/shin PCA'), source_foot=anchor, origin='feet', material_images=len(doc['images']))
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('source',type=Path)
+    p.add_argument('output',type=Path)
+    p.add_argument('--tris',type=int,default=3000)
+    p.add_argument('--max-bytes',type=int,default=149999)
+    p.add_argument('--height',type=float,default=1.75)
+    p.add_argument('--yaw',type=float,help='Override inferred yaw correction in degrees; canonical facing +Z')
+    p.add_argument('--texture',type=int,default=256)
+    p.add_argument('--quality',type=int,default=66)
+    args = p.parse_args()
+    path=args.source.resolve()
+    if args.output.resolve()==path or args.output.suffix.lower()!='.glb':
+        p.error('Output must be a separate .glb file')
+    if min(args.tris,args.max_bytes,args.texture,args.height)<=0 or not 1<=args.quality<=100:
+        p.error('Invalid geometry, size, height or image budget')
+    with tempfile.TemporaryDirectory() as tmp:
+        def convert(source, filename, budget):
+            blender=shutil.which('blender') or '/Applications/Blender.app/Contents/MacOS/Blender'
+            dest=Path(tmp)/filename
+            subprocess.run([blender,'-b','-t','2','--python-exit-code','1','-P',
+                            str(Path(__file__).resolve().with_name('simplify.py')),
+                            '--',str(source),str(dest),str(budget)],stdout=subprocess.DEVNULL,check=True)
+            return dest
+        input_glb=path if path.suffix.lower()=='.glb' else convert(path, 'source.glb', 0)
+        g=GLB(input_glb)
+        original=triangle_count(g)
+        if original>args.tris:
+            g=GLB(convert(input_glb, 'mesh.glb', args.tris))
+        raw,stats=compile_actor(g,args)
+    report=dict(source=path.name, source_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+                source_bytes=path.stat().st_size,source_tris=original,bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest(),
+                max_bytes=args.max_bytes, max_tris=args.tris, **stats)
+    report['ok']=stats['tris']<=args.tris and len(raw)<=args.max_bytes
+    print(json.dumps(report,ensure_ascii=False))
+    if not report['ok']:
+        raise SystemExit(1)
+    args.output.parent.mkdir(parents=True,exist_ok=True)
+    dest=args.output
+    for target,data in [(dest,raw),(dest.with_suffix('.json'),(json.dumps(report,indent=2)+'\n').encode())]:
+        with tempfile.NamedTemporaryFile(dir=dest.parent,delete=False) as f:
+            f.write(data)
+        os.replace(f.name,target)
+
+
+if __name__=='__main__':
+    main()

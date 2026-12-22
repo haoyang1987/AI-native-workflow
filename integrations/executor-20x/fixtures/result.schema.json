@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "properties": {
+    "rows": { "type": "integer" },
+    "sum": { "type": "integer" },
+    "marker": { "type": "string" }
+  },
+  "required": ["rows", "sum", "marker"],
+  "additionalProperties": false
+}

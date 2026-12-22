@@ -1,0 +1,17 @@
+{
+  "id":"006-rift-alley-rescue",
+  "title":"Rift Alley Rescue",
+  "seed":6006,
+  "tickHz":60,
+  "controls":{"swing":true,"hint":"Drag to move  •  Hold right to swing"},
+  "assets":["hero","survivor"],
+  "view":{"width":10.8,"pitch":43,"heroBottom":0.35},
+  "skin":{"name":"Iron Lantern","hero":"#298c9a","survivor":"#cc8560","enemy":"#d6d3bf","wall":"#9c8074","road":"#575c61","ball":"#566473","gold":"#f7b84d"},
+  "rules":{
+    "start":[0,1.18],"speed":2.25,"length":2.16,"ballRadius":[0.34,0.425,0.51],"spin":9.2,"stiffness":980,"damping":29,
+    "wallHalfWidth":3.31,"wallThickness":0.42,"wallHeight":2.4,"roof":[3.0,3.42,3.84],"heroHeight":1.966,"brickSize":[0.561,0.362,0.420],"brickPerWall":3,"coinsPerEnemy":6,
+    "ballCost":[10,12],"warehouseCost":[8,12],"capacity":[8,12,16],"pickup":0.65,"rescueRadius":1.1,
+    "base":[-1.4,3.60],"warehousePad":[-1.15,1.25],"ballPad":[3.1,4.0],"dwellTicks":42,
+    "rooms":[{"id":"A","front":-0.48,"back":-6.88},{"id":"B","front":-9,"back":-13.88},{"id":"C","front":-16,"back":-20.88}]
+  }
+}

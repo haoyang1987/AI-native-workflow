@@ -1,0 +1,25 @@
+{
+  "id": "k2-007p01",
+  "title": "Bone March",
+  "seed": 7001,
+  "tickHz": 60,
+  "controls": { "hint": "Drag to steer" },
+  "view": { "width": 14, "pitch": 52, "heroBottom": 0.32 },
+  "skin": { "name": "Sunlit Arcade", "style": "arcade", "lookdev": true, "hero": "#158dff", "enemy": "#e9ddc5", "boss": "#ccad83", "mutated": "#e05342", "gate": "#12bdff", "powerGate": "#ff5972", "weapon": "#ffba52", "road": "#d7bd99", "building": "#95877c", "tracer": "#fff1a0" },
+  "rules": {
+    "street": 9, "sidewalk": 2.5, "heroHeight": 1.75, "enemyHeight": 1.6625, "bossHeight": 6.3, "bossSpan": 4.86,
+    "march": 2, "strafe": 3, "radius": 0.24, "spacing": 0.58, "capacity": 30, "heroHP": 3,
+    "gunCycles": [24,18,15], "range": 20, "damage": 10, "enemyHP": 40, "enemySpeed": 3.6, "horde": 48,
+    "bossAt": 50, "bossHP": 10000, "healAt": 3000, "healTo": 8200, "healTicks": 36,
+    "mutatedSpeed": 5.4, "mutatedArmorDamage": 3, "swingPeriod": 48, "telegraph": 18, "activeTicks": 12, "ctaDelay": 72,
+    "nodes": [
+      { "id":"N1", "x":0, "z":6, "type":"add", "value":1 },
+      { "id":"N2", "x":0.5, "z":12, "type":"add", "value":3 },
+      { "id":"N3", "x":-0.5, "z":18, "type":"weapon", "value":1 },
+      { "id":"N4", "x":0, "z":24, "type":"add", "value":5 },
+      { "id":"N5", "x":-0.5, "z":34, "type":"multiply", "value":2 },
+      { "id":"N6", "x":0.5, "z":40, "type":"weapon", "value":2 },
+      { "id":"N7", "x":0, "z":48, "type":"multiply", "value":2 }
+    ]
+  }
+}

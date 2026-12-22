@@ -1,0 +1,47 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "inputs"],
+  "properties": {
+    "kind": {"enum": ["playable", "matrix", "aggregate"]},
+    "goal": {"type": "string", "minLength": 1, "maxLength": 4096},
+    "project": {"type": "string", "pattern": "\\S", "maxLength": 120},
+    "business_scope": {"type": "string", "pattern": "\\S", "maxLength": 512},
+    "actions": {"type": "array", "uniqueItems": true, "items": {"enum": ["creative", "aesthetic", "ignis"]}},
+    "authorization": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$"},
+    "inputs": {"type": "object"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"kind": {"const": "playable"}}},
+      "then": {"properties": {"inputs": {
+        "type": "object", "additionalProperties": false, "required": ["variant"],
+        "properties": {"variant": {"enum": ["ember", "frost", "sunset"]}}
+      }}}
+    },
+    {
+      "if": {"properties": {"kind": {"const": "matrix"}}},
+      "then": {"properties": {"inputs": {
+        "type": "object", "additionalProperties": false,
+        "not": {"required": ["hooks", "ignis"]},
+        "properties": {
+          "ignis": {"enum": ["4x4s-draft-once"]},
+          "hooks": {"$ref": "#/definitions/path"},
+          "creative": {"$ref": "#/definitions/path"}
+        }
+      }}}
+    },
+    {
+      "if": {"properties": {"kind": {"const": "aggregate"}}},
+      "then": {"properties": {"inputs": {
+        "type": "object", "additionalProperties": false, "required": ["files"],
+        "properties": {"files": {
+          "type": "array", "minItems": 1, "maxItems": 512, "uniqueItems": true,
+          "items": {"type": "string", "pattern": "^(?:/|[A-Za-z]:[\\\\/]).*\\.(?:[jJ][sS][oO][nN]|[mM][pP]4)$", "maxLength": 4096}
+        }}
+      }}}
+    }
+  ],
+  "definitions": {"path": {"type": "string", "pattern": "^(?:/|[A-Za-z]:[\\\\/])", "minLength": 2, "maxLength": 4096}}
+}
