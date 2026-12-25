@@ -26,7 +26,7 @@
 | 回填 | 提交后把正式编号对回内部编号 | 同步 |
 | 业务范围 | 一次抓数冻结的包体和数据边界；K1 必须写明 Global、军团包、PC 或其他 | 项目名、默认全量 |
 | 双源复核 | 放量决定时用 DataLens 和 AdClaw 按同一口径各查一遍再比较 | 取平均 |
-| 能力登记表 | 所有在用、试用、停用的 AI 能力和工具，见 `docs/orchestration/capabilities.md` | 能力清单、安装清单 |
+| 能力登记表 | 所有在用、试用、停用的 AI 能力和工具，见 `workflow/capabilities.md` | 能力清单、安装清单 |
 | 提供方文件引用 | Ignis 等生成服务返回的文件句柄，记为 `provider_file_ref` | file_id、material_id |
 | 学习候选 | 有项目证据、尚未经浩洋确认的跨项目经验 | 最佳实践 |
 | 晋升 | 浩洋确认后把候选写进 `personal/POLICY.md` 或共享规则 | 自动学习 |

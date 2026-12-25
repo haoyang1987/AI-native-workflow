@@ -1,6 +1,6 @@
 # 模板说明卡：<模板号>
 
-复制成 `material-templates/<web 或 ue>/<模板号>/README.md`。规范见[素材模板规范](../docs/lines/templates.md)。
+复制成 `tools/material-templates/<web 或 ue>/<模板号>/README.md`。规范见[素材模板规范](../workflow/lines/templates.md)。
 
 ## 基本信息
 
