@@ -3,7 +3,7 @@
 > 由 `/workspace/tasks/_sync_github.sh` 自动生成。规则：只收文本（md/json/txt/html/py/js/csv 等）；单个文件超过 1MB、或图片/视频/二进制，一律不进仓库，只在此登记。原文件留在 Grok box 上。
 > 任务卡里引用的 `/workspace/playable`、`/workspace/k2`、`/workspace/neo` 等路径下的文件也都不在本仓库，引用原样保留。
 
-共 44483 个。
+共 44484 个。
 
 | box 路径 | 大小（字节） | sha256 前 12 位 | 原因 |
 |---|---|---|---|
@@ -44464,6 +44464,7 @@
 | `/workspace/tasks/_notify_dedupe/UE_PIPELINE_V2_STEP1_20261225__69628368450e65b5__ASK` | 117 | `8e007d429f08` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/_notify_dedupe/creative_patterns_stage0_20261225__72a569e3bec7310e__PASS` | 132 | `5d55c0255064` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/_notify_dedupe/ue_koa_19136_truck_audio_v1_20261225__c203275b852d7fca__PASS` | 138 | `bb317b0ad418` | 图片/视频/二进制或非白名单类型 |
+| `/workspace/tasks/_notify_dedupe/ue_koa_19136_truck_audio_v4_20261225__318b8345e8b3adaf__PASS` | 138 | `2e13d0e64206` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/_notify_dedupe/ue_koa_19136_truck_final_v1_20261225__c575dda98041ad81__PARTIAL` | 141 | `4c1ee3dff43b` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/_notify_dedupe/ue_koa_19136_truck_final_v1_20261225__c575dda98041ad81__PASS` | 137 | `c857a9b0f540` | 图片/视频/二进制或非白名单类型 |
 | `/workspace/tasks/_notify_dedupe/ue_koa_19136_truck_v1_3sizes_20261225__2c50bb0fdc38f87a__PASS` | 133 | `9bf31e4ec461` | 图片/视频/二进制或非白名单类型 |
