@@ -10,7 +10,7 @@
 | `WEB` `UE-QC` | `tools/packages/workflow-tools/media/titles.py:57`、`gallery.py`、`repair.py`、`matrix.py`、`pipelines/run.py` 等 | 文本读写没写 `encoding='utf-8'`，中文 Windows 下字幕和页面会乱码 | 所有文本读写统一加 `encoding='utf-8'` |
 | `UE-QC` | `tools/packages/workflow-tools/media/qa.py:42`、`repair.py:3` | 用了只有 Unix 才有的 `fcntl`，Windows 上质检直接报错 | 换成跨平台文件锁，或在 Windows 上用 `msvcrt.locking` |
 | `UE-QC` | `tools/packages/video-studio/process.mjs:5`、`workflow-tools/batch.py:10`、`media/qa.py:15`、`verify-batch.py:38` | ffmpeg 路径写死为 `~/.local/bin/ffmpeg` | 先读 `FFMPEG_BIN`/`FFPROBE_BIN`，再回落到 PATH；集中到一处 |
-| `UE-QC` | 编码脚本 | UE 出 PNG 序列后还没有统一的编码脚本，颜色转换和色彩标记容易漏 | 写一个共用的 PNG 序列 → H.264 脚本：sRGB → BT.709 显式转换、写色彩标记、混入后期音轨 |
+| `UE-QC` | 编码脚本 | UE 出 PNG 序列后还没有统一的编码脚本，颜色转换和色彩标记容易漏 | 写一个共用的 PNG 序列 → H.264 脚本：sRGB → BT.709 显式转换、写色彩标记、混入后期音轨；读取帧级事件 CSV 自动贴音效和可选 BGM，并出分轨 WAV |
 
 ## 模板化
 
