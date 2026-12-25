@@ -8,14 +8,14 @@
 - `data_routes`: `AdClaw for weekly pulls (confirmed 2026-12-22); DataLens for scale-up cross-check`
 - `status`: `active_weekly_loop`
 - `project_discovery_status`: `interview_in_progress`
-- `shared_baseline_commit`: `6b770b3`
+- `shared_baseline_commit`: `95bebb6`
 
 ## 任务职责
 
 - 本项目固定由 K2 独立项目任务处理。
 - 只写 K2 的 `PROJECT.md` 与 `runs/`；共享能力由“通用工作流优化”任务在 `main` 维护并下发。
 - 合并 `main` 后更新 `shared_baseline_commit`；跨项目建议写进 `main` 的 `personal/LEARNING-CANDIDATES.md` 候选，不直接修改共享策略。
-- 记录方式按 `main` 的 `docs/data/projects.md`：`ledger.csv`、`cards/`、`pulls/<YYYY-Www>/`、`weekly/<YYYY-Www>.md`；`runs/` 只读追溯。
+- 记录方式按 `main` 的 `workflow/data/projects.md`：`ledger.csv`、`cards/`、`pulls/<YYYY-Www>/`、`weekly/<YYYY-Www>.md`；`runs/` 只读追溯。
 
 ## 隔离规则
 
