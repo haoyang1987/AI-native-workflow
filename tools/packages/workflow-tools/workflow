@@ -1,0 +1,155 @@
+#!/usr/bin/env python3
+"""Compound, 0-LLM operations. All products stay on the local filesystem."""
+import argparse
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+from batch import aggregate, digest, inventory, probe
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+sys.path.insert(0, str(ROOT / 'tools/packages/factoryctl'))
+
+
+def write(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + '\n', encoding='utf-8')
+    return dict(path=str(path.resolve()), bytes=path.stat().st_size)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    cmds = p.add_subparsers(dest='cmd', required=True)
+    for name in ('aggregate','inventory','probe','git-manifest'):
+        cmd = cmds.add_parser(name)
+        if name != 'git-manifest':
+            cmd.add_argument('files', nargs='+',type=Path)
+        cmd.add_argument('--out',required=True,type=Path)
+    c=cmds.add_parser('av-batch',help='Four local AV inspection lanes from explicit OCR expectations')
+    c.add_argument('manifest',type=Path)
+    c.add_argument('--out',type=Path,required=True)
+    c=cmds.add_parser('contract')
+    c.add_argument('file',type=Path)
+    c=cmds.add_parser('variant')
+    c.add_argument('variant',choices=['ember','frost','sunset','custom'])
+    c.add_argument('dir')
+    c.add_argument('--project')
+    c.add_argument('--spec')
+    c.add_argument('--plan',action='store_true')
+    c=cmds.add_parser('experiment',help='Reconcile authorized local snapshot files only')
+    c.add_argument('snapshot',type=Path)
+    c.add_argument('--out',type=Path,required=True)
+    c=cmds.add_parser('staging-pack',help='Seal a local gallery and its detail report')
+    c.add_argument('dir',type=Path)
+    c.add_argument('job_id')
+    c.add_argument('detail',type=Path)
+    c.add_argument('--review', choices=['human_required','awaiting_human'], default='awaiting_human')
+    commands={
+        'preflight':[sys.executable, str(ROOT/'tools/packages/preflight/preflight-check')],
+        'matrix-plan':[sys.executable,str(HERE/'media/plan.py')],
+        'matrix':[sys.executable,str(HERE/'media/matrix.py')],
+        'asset-pack':[sys.executable,str(ROOT/'tools/packages/asset-pack/k2-asset-pack')],
+        'verify':['node',str(ROOT/'tools/packages/playable-verify/cli.mjs')],
+        'studio-render':['node',str(ROOT/'tools/packages/video-studio/cli.mjs'),'render'],
+        'av-qa':[sys.executable,str(HERE/'media/qa.py')],
+        'gallery':[sys.executable,str(HERE/'media/gallery.py')],
+    }
+    for name in commands:
+        cmds.add_parser(name,add_help=False,help='Forward arguments to the local '+name+' tool')
+    if len(sys.argv)>1 and sys.argv[1] in commands:
+        prog=commands[sys.argv[1]]
+        sys.exit(subprocess.call(prog+sys.argv[2:]))
+    a=p.parse_args()
+    if a.cmd=='variant':
+        sys.exit(subprocess.call(['node',str(HERE/'variant.mjs'),*sys.argv[2:]]))
+    if a.cmd=='experiment':
+        from experiment import reconcile
+        raw=a.snapshot.read_bytes()
+        result=reconcile(raw)
+        with a.out.open('x',encoding='utf-8') as f:
+            json.dump(result, f, ensure_ascii=False, allow_nan=False, indent=2)
+        return dict(status=result['status'], path=str(a.out.resolve()))
+    if a.cmd=='av-batch':
+        from concurrent.futures import ThreadPoolExecutor
+        sys.path.insert(0,str(HERE/'media'))
+        from qa import inspect, output_profile, parse_size
+        entries=json.loads(a.manifest.read_text(encoding='utf-8'))
+        if not isinstance(entries,list) or not entries:
+            raise ValueError('Expected a nonempty list of video inspection requests')
+        a.out.mkdir(parents=True,exist_ok=False)
+        def inspect_item(pair):
+            n, entry=pair
+            samples={float(t):s for t,s in entry['expected_ocr'].items()}
+            dest=a.out/str(n)
+            # Optional per entry: template (template.json or game.spec.json), fps, size "WxH".
+            profile=output_profile(entry.get('template'))
+            size=parse_size(entry['size']) if entry.get('size') else profile['sizes'].get(entry['rig'])
+            record=inspect(entry['video'],entry['rig'],dest,samples,entry['seconds'],
+                           fps=entry.get('fps') or profile['fps'],size=size)
+            return {'ok':record['ok'],'qa':str((dest/'qa.json').resolve())}
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            results=list(pool.map(inspect_item,enumerate(entries)))
+        summary=write(a.out/'quality.json',{'items':results,'ok':all(r['ok'] for r in results)})
+        if not all(r['ok'] for r in results):
+            raise ValueError('AV inspection failed: '+summary['path'])
+        return summary
+    if a.cmd=='contract':
+        from validation import validate
+        validate(json.loads(a.file.read_bytes()))
+        return {'ok':True}
+    if a.cmd=='staging-pack':
+        root=a.dir.resolve()
+        if root.name!='staging' or root.parent.name!=a.job_id:
+            raise ValueError('Unexpected staging job identity')
+        gallery=root/'staging_contact_sheet.html'
+        detail=a.detail.resolve(strict=True)
+        if detail.parent!=root or not gallery.is_file() or gallery.stat().st_size>=500000:
+            raise ValueError('Missing or invalid local gallery/detail')
+        files=[gallery,detail]
+        receipt=dict(job_id=a.job_id,batch_id=a.job_id,staging_only=True,review=a.review,
+                     gallery=gallery.name,detail=detail.name)
+        if detail.name=='matrix.json':
+            videos=[]
+            record=json.loads(detail.read_bytes())
+            receipt['scope']=record.get('scope','full')
+            if not record.get('ok') or not record['items']:
+                raise ValueError('Incomplete matrix')
+            if receipt['scope'] != 'full':
+                raise ValueError('Subset results stay in their own review folder')
+            expected={(f'H{h}-{s}',r,l) for h in range(1,5) for s in ('rush','close','rally')
+                      for r in ('4x5','9x16') for l in ('EN','ZH')}
+            if len(record['items'])!=48 or {(i['master'],i['rig'],i['lang']) for i in record['items']}!=expected:
+                raise ValueError('Incomplete distribution set')
+            for item in record['items']:
+                video=Path(item['path']).resolve(strict=True)
+                relative=video.relative_to(root)
+                if not item['ok'] or digest(video)!=item['sha256']:
+                    raise ValueError('Unverified or changed media')
+                stat=video.stat()
+                videos.append(dict(path=str(relative),bytes=stat.st_size,
+                    mtime_ns=stat.st_mtime_ns,sha256=item['sha256']))
+            media_index=root/'media-index.json'
+            write(media_index,videos)
+            receipt['media_index']=media_index.name
+            files.append(media_index)
+        receipt['index']=inventory(files)
+        return write(root/'READY_FOR_REVIEW.json',receipt)
+    if a.cmd=='git-manifest':
+        value=dict(commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
+                   tracked=subprocess.check_output(['git','ls-files','-z'],cwd=ROOT,text=True).split('\0')[:-1])
+    elif a.cmd=='aggregate':
+        value=aggregate(a.files)
+    elif a.cmd=='inventory':
+        value=inventory(a.files)
+    else:
+        value=[dict(path=str(f.resolve()),**probe(f.resolve())) for f in a.files]
+    return write(a.out,value)
+
+
+if __name__=='__main__':
+    try:
+        print(json.dumps(main(),ensure_ascii=False))
+    except (TypeError,ValueError,OSError,KeyError,subprocess.SubprocessError) as e:
+        sys.exit(str(e))

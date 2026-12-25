@@ -26,15 +26,15 @@ renders/
 __pycache__/
 
 # Workflow source lives under media/. Runtime assets stay outside Git.
-!packages/workflow-tools/media/
-packages/workflow-tools/media/*
-!packages/workflow-tools/media/*.py
-!packages/workflow-tools/media/*.swift
-!packages/workflow-tools/media/*.mjs
-!packages/workflow-tools/media/*.js
-!packages/workflow-tools/media/*.json
+!tools/packages/workflow-tools/media/
+tools/packages/workflow-tools/media/*
+!tools/packages/workflow-tools/media/*.py
+!tools/packages/workflow-tools/media/*.swift
+!tools/packages/workflow-tools/media/*.mjs
+!tools/packages/workflow-tools/media/*.js
+!tools/packages/workflow-tools/media/*.json
 *.sqlite
 *.sqlite-shm
 *.sqlite-wal
-!packages/workflow-tools/media/story/
-!packages/workflow-tools/media/story/*.js
+!tools/packages/workflow-tools/media/story/
+!tools/packages/workflow-tools/media/story/*.js
