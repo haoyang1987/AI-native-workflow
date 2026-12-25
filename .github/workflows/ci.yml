@@ -22,7 +22,7 @@ jobs:
           python-version: '3.12'
       - name: Install Python test dependencies
         # Pillow is required by factoryctl node tests. Adding it to
-        # packages/factoryctl/requirements.txt is a separate backlog item.
-        run: python -m pip install -r packages/factoryctl/requirements.txt 'Pillow>=10.1'
+        # tools/packages/factoryctl/requirements.txt is a separate backlog item.
+        run: python -m pip install -r tools/packages/factoryctl/requirements.txt 'Pillow>=10.1'
       - name: Run unified tests
         run: npm test
