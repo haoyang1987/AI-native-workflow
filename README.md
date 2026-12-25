@@ -22,6 +22,107 @@
 周一抓数 → 周报 → 选方向 → 制作（WEB 网页试玩录屏 / UE）→ 质检 → 浩洋提交叫号 → UA 上线 → 下周一抓数
 ```
 
+完整流程图（角色分工、仓库边界、每周主循环、两条制作线、质检和课题反哺）：
+
+```mermaid
+flowchart TB
+  %% ===== 角色与仓库边界（图例） =====
+  subgraph LEGEND["角色与分工"]
+    direction LR
+    lH["浩洋<br/>定目标、选方向、确认、定稿<br/>提交叫号、合并 PR"]
+    lJ["Jarvis（Grok Bot）<br/>日常统筹：写任务卡、派活<br/>收结果、汇总周报"]
+    lC["Codex<br/>执行：公司 PC 做 UE 线和每周抓数<br/>Mac 做网页线"]
+    lG["Gemini 等<br/>创意案和独立评审"]
+    lK["Kiro<br/>大方案和评审"]
+    lU["UA（人）<br/>上线测试素材"]
+    lH ~~~ lJ ~~~ lC ~~~ lG ~~~ lK ~~~ lU
+  end
+  subgraph REPO["仓库边界"]
+    direction LR
+    rM["main<br/>共享规则、模板和工具"]
+    rP["project/K1 · project/K2 · project/K3<br/>项目事实、台账、创意单、抓数记录、周报和课题结果"]
+    rM ~~~ rP
+  end
+
+  %% ===== 主循环：每周工作流 =====
+  pull["① 周一抓数<br/>Codex · 公司 PC<br/>回填正式编号"]
+  report["② 周报<br/>Codex 出稿 · Jarvis 汇总给浩洋"]
+  pick["③ 选方向<br/>浩洋选"]
+  card["④ 写创意单<br/>Jarvis 起草，或派 Gemini 出创意案<br/>按创意单需要选线<br/>两样都要或说不清：两条线同题各做一版"]
+  pull --> report --> pick --> card
+
+  web["网页试玩录屏线 WEB<br/>Codex · Mac<br/>适合：真的能玩、玩法逻辑多、要大量数值变体<br/>AI 做网页试玩，脚本跑一局并录成视频"]
+
+  subgraph UE["UE 制作线 · Codex · 公司 PC"]
+    direction TB
+    spec["规格卡<br/>浩洋确认"]
+    sketch["场景示意图<br/>浩洋选定场景"]
+    layout["短试片 / layout<br/>合看风格和战斗节奏 · 浩洋认可"]
+    film["约 45 秒成片<br/>浩洋确认 · 画面锁定"]
+    audio["配音效与 BGM<br/>默认不加人声配音"]
+    sizes["三尺寸 9:16 / 16:9 / 1:1<br/>UE 原生重渲，不裁切"]
+    spec --> sketch --> layout --> film --> audio --> sizes
+  end
+
+  card -->|"WEB"| web
+  card -->|"UE"| spec
+
+  subgraph QC["质检"]
+    direction TB
+    tech["技术合格<br/>六项 AV 检查 · 不合格自动打回"]
+    expr["表达合格<br/>AI 截关键帧初筛 · 人复核，人决定"]
+    tech --> expr
+  end
+
+  web --> tech
+  sizes --> tech
+
+  submit["⑤ 提交<br/>AI 出提交清单"]
+  human["人工边界<br/>浩洋提交叫号 → UA 上线投放"]
+  nextpull["下周一抓数<br/>结果回流，进入下一轮"]
+  market["市场表现（第三层检查）<br/>CTR、IPM、CPI、3 秒播放率<br/>只有这一层定输赢<br/>投放数据回素材规律库"]
+
+  expr -->|"两层都过"| submit --> human --> nextpull --> market
+  nextpull -->|"下一周"| pull
+  expr -.->|"不合格，退回并写明哪一项没过"| card
+
+  %% ===== 课题反哺 =====
+  subgraph TOPICS["课题 · 结论写回工作流的规则、模板和创意单"]
+    direction LR
+    cp["素材规律库 · 长期，每周转<br/>反哺：K1 每周方向周报<br/>K2 创意单和模板参数"]
+    ev["入口兴趣到长期价值 · 一次性，2027-03 收尾<br/>反哺：K2 下一批素材方向"]
+    ual["UE 素材库 · 建设，分阶段<br/>反哺：UE 线选材"]
+    cp ~~~ ev ~~~ ual
+  end
+
+
+  %% 只用于排版
+  LEGEND ~~~ pull
+  market ~~~ TOPICS
+
+  classDef step fill:#dbeafe,stroke:#2563eb,color:#0f172a
+  classDef line fill:#dcfce7,stroke:#16a34a,color:#0f172a
+  classDef check fill:#fef3c7,stroke:#d97706,color:#0f172a
+  classDef human fill:#ffe4e6,stroke:#e11d48,color:#0f172a
+  classDef topic fill:#f3e8ff,stroke:#9333ea,color:#0f172a
+  classDef neutral fill:#f1f5f9,stroke:#64748b,color:#0f172a
+
+  class pull,report,card,submit,nextpull step
+  class pick,human human
+  class web,spec,sketch,layout,film,audio,sizes line
+  class tech,expr,market check
+  class cp,ev,ual topic
+  class lH,lJ,lC,lG,lK,lU,rM,rP neutral
+
+  style UE fill:#f0fdf4,stroke:#16a34a,color:#0f172a
+  style QC fill:#fffbeb,stroke:#d97706,color:#0f172a
+  style TOPICS fill:#faf5ff,stroke:#9333ea,color:#0f172a
+  style LEGEND fill:#f8fafc,stroke:#94a3b8,color:#0f172a
+  style REPO fill:#f8fafc,stroke:#94a3b8,color:#0f172a
+```
+
+图中 UE 制作线的「规格卡」是 2026-12-25 定的 UE 流程第二次修正：下一条新 UE 素材起，示意图之前先交一页规格卡给浩洋确认。
+
 | 想知道 | 看 |
 |---|---|
 | 目标、两条制作线、每周循环、三层检查、效率五个数 | [业务工作流](workflow/README.md) |
