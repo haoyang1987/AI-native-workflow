@@ -52,7 +52,7 @@ import os, sys, re, hashlib, shutil
 src, out, large_md, report, maxb = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4], int(sys.argv[5])
 TEXT_EXT = {'.md','.markdown','.json','.txt','.html','.htm','.py','.js','.mjs','.cjs','.ts','.csv','.tsv',
             '.yaml','.yml','.toml','.sh','.ps1','.css','.xml','.ini','.cfg'}
-SKIP_DIRS = {'.git','__pycache__','node_modules','tasks_snapshot'}  # runner 任务快照会自我嵌套，路径过长，不进仓库
+SKIP_DIRS = {'.git','__pycache__','node_modules','tasks_snapshot','local_only'}  # runner 任务快照会自我嵌套，路径过长，不进仓库
 large, hits, skipped_snapshots = [], [], []
 # 高置信密钥形态 -> 直接替换为 <REDACTED>
 STRONG = [

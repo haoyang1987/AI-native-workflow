@@ -1,0 +1,18 @@
+执行 BRIEF.md（阶段=PRESETS）。
+
+立刻核对：
+- 工作仓库仅限 C:\Users\Administrator\k2_008p01\AI-native-workflow
+- 起始 git HEAD 必须为 dbdf988bab2689434712e36fb5f191f524a15bff；可继续本地提交；禁止碰 phase2_pc
+- 阅读 materials/PRESET_SPEC.md 与 GEMINI_STATUS.md；按规格加预设，不要重写整份创意案，不要上传原片
+- 复用 packages/playable-core、asset-pack、playable-verify；008 在 examples/k2-008p01 上改
+
+实现要点：
+- 保留「早门扩编」「先跑打 · 巨人关」
+- 新增头部素材预设（主参考 KOA_18888U01、57889、e1023、1e201、57f6e、13d0e 机制）；标签能对应参考；13d0e 不要写成已确认官方品牌
+- 点预设：载入该起始设置并自动演示播放；演示可接管；仍可改可调项
+- 播放中形式差异可辨；不够用可最小扩展 schema/sim/HUD
+- 出 Staging/K2_008P01_v1.1.0.html，禁止覆盖 v1.0.0
+- 第八节数值未冻；审美能跑就跑，否则 AESTHETIC_GATE_SKIPPED
+- 禁止 material push / 投放 / 付费云端 / merge main / force / 删旧备份 / 改 Box AGENTS.md / 碰 phase2
+
+收尾：写 STATUS.md（中文 UTF-8）与 EXIT_PRESETS.json（evidence 含路径+全长 SHA256）。不要 sleep/wait 轮询。不要为小决策 ask；仅红线四项才 ask。

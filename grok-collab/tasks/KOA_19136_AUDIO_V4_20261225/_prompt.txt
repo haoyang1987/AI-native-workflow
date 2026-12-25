@@ -1,0 +1,8 @@
+请先完整阅读本目录 BRIEF.md，再只读查看 BRIEF 第 3 节列出的输入：V4 无声主片 review\KOA_19136U01_truck_final_v4_9x16.mp4、V4 帧级声音事件表 work\qc\final_v4\audio_events_final_v4.csv（13,858 行，直接用这张表）、V4 成片报告与关键时间表，以及 audio v1 参考目录 D:\orca\playable-studio\ue_koa_19136_truck_audio_v1_20261225\（做法、脚本、音效素材和浩洋选定的 B 版 Infraction《Space Wars》）。按 BRIEF.md 给 19136 军卡成片 V4 配音效和 BGM，交出 B（主推，《Space Wars》改编到 38.0 秒）和 C（备选高能战斗 BGM）两个 9:16 版本。
+
+浩洋看过 V4 后的原话：
+这版定稿吧
+
+只配音效和 BGM，不加人声配音。只出 9:16，不做三尺寸。高清主片视频流从 V4 无声主片 -c:v copy。不开 Unreal Engine，不碰 D:\K2_AssetLib\_queue\ue.lock，不修改 V4 目录、audio v1 目录及任何历史目录，不写 NAS，不打断公司 PC 上其他正在运行的会话或进程。
+
+结束后写白话报告 REPORT_audio_v4.md 和 review\EXIT.txt（单独一行 result=PASS / FAIL / ASK）。外层 runner 会在你退出时调用 notify_exit.py，你不用重复调用。

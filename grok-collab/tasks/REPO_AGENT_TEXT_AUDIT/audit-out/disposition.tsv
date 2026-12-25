@@ -1,0 +1,137 @@
+baseline_path	baseline_class	baseline_locators	fragments	disposition	decision	implementation_or_audit_reference
+.agents/skills/ignis-cli/SKILL.md	M	*	27	provider-boundary-open	存在可检查的提供方约束；仓内未覆盖所有 CLI、权限与计费行为。	docs/project-routing.md
+.agents/skills/ignis-cli/references/async-results.md	M	*	72	provider-boundary-open	存在可检查的提供方约束；仓内未覆盖所有 CLI、权限与计费行为。	docs/project-routing.md
+.agents/skills/ignis-cli/references/files.md	M	*	46	provider-boundary-open	存在可检查的提供方约束；仓内未覆盖所有 CLI、权限与计费行为。	docs/project-routing.md
+.agents/skills/ignis-cli/references/generation.md	M	*	48	provider-boundary-open	存在可检查的提供方约束；仓内未覆盖所有 CLI、权限与计费行为。	docs/project-routing.md
+.agents/skills/ignis-cli/references/maintenance.md	M	*	44	provider-boundary-open	存在可检查的提供方约束；仓内未覆盖所有 CLI、权限与计费行为。	docs/project-routing.md
+.agents/skills/ignis-cli/references/sessions.md	M	*	94	provider-boundary-open	存在可检查的提供方约束；仓内未覆盖所有 CLI、权限与计费行为。	docs/project-routing.md
+.agents/skills/personal-material-learning-loop/SKILL.md	M	*	16	schema-partial	可用运行记录、清单或证据校验检查部分字段；仍不能证明所有来源、业务结论和人工门禁。	scripts/context-run.py
+.agents/skills/personal-material-learning-loop/references/project-execution.md	M	*	25	schema-partial	可用运行记录、清单或证据校验检查部分字段；仍不能证明所有来源、业务结论和人工门禁。	scripts/context-run.py
+.agents/skills/personal-material-learning-loop/references/run-contract.md	M	*	44	winning-bundle-retained	B 条件作为整体达标，按基线保留三项领域来源。整包成绩不能证明单句收益，也不能证明 M 片段已自动化。	audit/context/results/scores.json
+AGENTS.md	M	*	39	branch-partial	项目提交路径有 CI 和交接门禁；事实归属以及完整操作授权仍需人工核对。	integrations/github-sync/project-scope.test.mjs
+AGENTS.md	R	12@3,14@6	2	kept-operator-or-domain	保留开工授权和仅处理本议题新要求的操作者入口，具体位置见工作区与看板工作流。	integrations/taskboard/project-serial-queue.patch
+AGENTS.md	R	12@5,14@5,14@7,14@9	4	implementation-reference	排队、状态、定向转向与迁移留给队列实现和专项用例。	integrations/taskboard/project-serial-queue.patch
+CONTEXT.md	M	*	17	schema-partial	可用运行记录、清单或证据校验检查部分字段；仍不能证明所有来源、业务结论和人工门禁。	scripts/context-run.py
+README.md	M	*	27	branch-partial	项目提交路径有 CI 和交接门禁；事实归属以及完整操作授权仍需人工核对。	integrations/github-sync/project-scope.test.mjs
+docs/adr/0001-separate-shared-and-project-tasks.md	M	*	1	branch-partial	项目提交路径有 CI 和交接门禁；事实归属以及完整操作授权仍需人工核对。	integrations/github-sync/project-scope.test.mjs
+docs/adr/0002-separate-provider-file-and-material-identities.md	M	*	1	winning-bundle-retained	B 条件作为整体达标，按基线保留三项领域来源。整包成绩不能证明单句收益，也不能证明 M 片段已自动化。	audit/context/results/scores.json
+docs/ai-initiative-weekly-review.md	M	*	14	open	基线台账有可实施的检查建议；没有逐项证明强制，不计为已完成转换。	audit/context/claims.tsv
+docs/architecture.md	M	*	28	branch-partial	项目提交路径有 CI 和交接门禁；事实归属以及完整操作授权仍需人工核对。	integrations/github-sync/project-scope.test.mjs
+docs/architecture/2026-12-08-first-principles-100x-blueprint.md	M	*	6	target-partial	实施计划含独立目标；部分接口与探针已存在，历史成效和未覆盖目标仍需测量。	packages/factoryctl/drill.py
+docs/architecture/2026-12-08-first-principles-100x-blueprint.md	R	25@1,25@5,27@1,27@2,27@3	5	implementation-reference	仿真/渲染实现细节指向源码和创意 Schema。	packages/playable-core/sim.js
+docs/architecture/2026-12-08-first-principles-100x-blueprint.md	R	25@2,25@3	2	kept-operator-or-domain	保留共享仿真及创意契约的导航。	packages/playable-core/sim.js
+docs/architecture/2026-12-08-first-principles-100x-blueprint.md	R	25@4,25@6,25@7	3	open-target	原标 R 实际含三项预算目标。保留目标并要求独立测量；本次未为三项统一新增可执行阈值。	packages/playable-core/sim.js
+docs/architecture/2026-12-08-first-principles-100x-blueprint.md	R	27@4,27@5	2	judgment	低成本草稿与升级选择属于创意判断，不按代码已覆盖计算。	packages/playable-core/sim.js
+docs/architecture/tri-engine-grokbot-gemini-codex.md	M	*	40	target-partial	实施计划含独立目标；部分接口与探针已存在，历史成效和未覆盖目标仍需测量。	packages/factoryctl/drill.py
+docs/architecture/tri-engine-grokbot-gemini-codex.md	R	11@1,11@2	2	implementation-reference	模型参数和挂载边界由实际节点调用给出。	packages/factoryctl/nodes/agy_node.py
+docs/architecture/tri-engine-grokbot-gemini-codex.md	R	11@3	1	kept-operator-or-domain	远端调用与本机工具可用性分别验收。	packages/factoryctl/nodes/agy_node.py
+docs/collaboration-pilot.md	M	*	86	open	基线台账有可实施的检查建议；没有逐项证明强制，不计为已完成转换。	audit/context/claims.tsv
+docs/github-sync.md	M	*	14	transport-partial	私库、快进、版本、敏感路径及分支边界有专项回归；内容审阅与本轮授权仍需人判断。	integrations/github-sync/sync.test.mjs
+docs/github-sync.md	R	39@1,48@5,56@3,56@4,56@5,41,44-45,53	9	kept-operator-or-domain	保留日常入口、维护窗口、人工内容审阅和分叉/新分支的处置。	integrations/github-sync/sync.test.mjs
+docs/github-sync.md	R	39@2,39@3,48@1,48@2,48@3,48@4,56@1,56@2,58	11	implementation-reference	私库检查、分支保护、逐提交路径检查和快进逻辑由同步入口及测试维护。	integrations/github-sync/sync.test.mjs
+docs/github-sync.md	R	39@4	1	historical-reworded	旧文记录作者当时的实机验证范围。本次不将该表述视为当前运行状态。	integrations/github-sync/sync.test.mjs
+docs/handoffs/2026-09-10-same-mac/NEW-ACCOUNT-PROMPT.md	M	*	15	archive-preserved	冻结证据或历史交付，基线片段仍可追溯；没有用当前实现覆盖历史审批。	docs/handoffs/2026-09-10-same-mac/NEW-ACCOUNT-PROMPT.md
+docs/handoffs/2026-09-10-same-mac/START-HERE.md	M	*	57	archive-preserved	冻结证据或历史交付，基线片段仍可追溯；没有用当前实现覆盖历史审批。	docs/handoffs/2026-09-10-same-mac/START-HERE.md
+docs/history/taskboard-issue-memory-operations.md	M	*	39	archive-preserved	冻结证据或历史交付，基线片段仍可追溯；没有用当前实现覆盖历史审批。	docs/history/taskboard-issue-memory-operations.md
+docs/model-routing-pilot-v1.md	M	*	46	policy-partial	策略选择、哈希与模型可用性受校验；业务分工和工作质量不由该检查证明。	integrations/taskboard/model-routing-pilot.mjs
+docs/model-routing-pilot-v1.md	R	*	7	live-policy-preserved	保留冻结策略副本和退出试用的操作说明。更新需与哈希及真实消费者一起验证。	integrations/taskboard/model-routing-pilot.mjs
+docs/operations.md	M	*	22	schema-partial	可用运行记录、清单或证据校验检查部分字段；仍不能证明所有来源、业务结论和人工门禁。	scripts/context-run.py
+docs/plans/2026-09-10-5x-intake-20x-execution.md	M	*	173	target-partial	实施计划含独立目标；部分接口与探针已存在，历史成效和未覆盖目标仍需测量。	packages/factoryctl/drill.py
+docs/plans/2026-12-08-phase0-to-3-roadmap.md	M	*	29	target-partial	实施计划含独立目标；部分接口与探针已存在，历史成效和未覆盖目标仍需测量。	packages/factoryctl/drill.py
+docs/project-routing.md	M	*	15	winning-bundle-retained	B 条件作为整体达标，按基线保留三项领域来源。整包成绩不能证明单句收益，也不能证明 M 片段已自动化。	audit/context/results/scores.json
+docs/reviews/20260905-ua-creative-workflow/blueprint-and-roadmap.md	M	*	87	archive-preserved	冻结证据或历史交付，基线片段仍可追溯；没有用当前实现覆盖历史审批。	docs/reviews/20260905-ua-creative-workflow/blueprint-and-roadmap.md
+docs/reviews/20260905-ua-creative-workflow/review.md	M	*	69	archive-preserved	冻结证据或历史交付，基线片段仍可追溯；没有用当前实现覆盖历史审批。	docs/reviews/20260905-ua-creative-workflow/review.md
+docs/security-and-boundaries.md	M	*	8	provider-boundary-open	存在可检查的提供方约束；仓内未覆盖所有 CLI、权限与计费行为。	docs/project-routing.md
+docs/sozai-integration.md	M	*	31	provider-boundary-open	存在可检查的提供方约束；仓内未覆盖所有 CLI、权限与计费行为。	docs/project-routing.md
+docs/task-contract.md	M	*	60	branch-partial	项目提交路径有 CI 和交接门禁；事实归属以及完整操作授权仍需人工核对。	integrations/github-sync/project-scope.test.mjs
+docs/task-contract.md	R	61@1,61@2,61@4	3	kept-operator-or-domain	保留独立下发方式、当前轮次冻结和授权试用范围。	integrations/taskboard/model-routing-pilot.mjs
+docs/task-contract.md	R	61@3	1	implementation-reference	派发字段、摘要和具体模型的转述改为策略入口。	integrations/taskboard/model-routing-pilot.mjs
+docs/taskboard-delivery.md	M	*	25	open	基线台账有可实施的检查建议；没有逐项证明强制，不计为已完成转换。	audit/context/claims.tsv
+docs/taskboard-issue-memory.md	M	*	37	board-partial	桌面回执、绑定或排队有本地入口/补丁；外部服务及 Worker V2 并非均在本仓直接执行。	integrations/taskboard/checkpoint.test.mjs
+docs/taskboard-issue-memory.md	R	25	3	implementation-reference	回执的身份字段、摘要与版本从源文件构造；正常入口有负向测试。	integrations/taskboard/checkpoint.test.mjs
+docs/taskboard-issue-memory.md	R	27-29	3	kept-operator-or-domain	保留用户须决定和填写的处理结果含义。	integrations/taskboard/checkpoint.test.mjs
+docs/taskboard-manual-dispatch.md	M	*	42	open	基线台账有可实施的检查建议；没有逐项证明强制，不计为已完成转换。	audit/context/claims.tsv
+docs/taskboard-projects/k1.md	M	*	14	board-partial	桌面回执、绑定或排队有本地入口/补丁；外部服务及 Worker V2 并非均在本仓直接执行。	integrations/taskboard/checkpoint.test.mjs
+docs/taskboard-projects/k2.md	M	*	14	board-partial	桌面回执、绑定或排队有本地入口/补丁；外部服务及 Worker V2 并非均在本仓直接执行。	integrations/taskboard/checkpoint.test.mjs
+docs/taskboard-projects/neo.md	M	*	14	board-partial	桌面回执、绑定或排队有本地入口/补丁；外部服务及 Worker V2 并非均在本仓直接执行。	integrations/taskboard/checkpoint.test.mjs
+docs/taskboard-projects/shared.md	M	*	14	board-partial	桌面回执、绑定或排队有本地入口/补丁；外部服务及 Worker V2 并非均在本仓直接执行。	integrations/taskboard/checkpoint.test.mjs
+docs/taskboard-serial-queue.md	M	*	16	board-partial	桌面回执、绑定或排队有本地入口/补丁；外部服务及 Worker V2 并非均在本仓直接执行。	integrations/taskboard/checkpoint.test.mjs
+docs/taskboard-serial-queue.md	R	13,15	3	implementation-reference	派发和定向 steering 留在已归档实现及其队列回归中。	integrations/taskboard/project-serial-queue.patch
+docs/taskboard-serial-queue.md	R	20,22	6	kept-operator-or-domain	仅向操作者交代等待、回执不确定、迁移保护和人工恢复。	integrations/taskboard/project-serial-queue.patch
+docs/taskboard-workflow.md	M	*	94	board-partial	桌面回执、绑定或排队有本地入口/补丁；外部服务及 Worker V2 并非均在本仓直接执行。	integrations/taskboard/checkpoint.test.mjs
+integrations/executor-20x/README.md	R	10@1	1	format-only	原片段为列表序号。	integrations/executor-20x/worker.test.mjs
+integrations/executor-20x/README.md	R	10@2,19@1,19@5,27@2,27@3,27@4,27@5,25,33	11	implementation-reference	命令反复解释、隔离条件与冒烟步骤见 worker、smoke 和真实入口测试。	integrations/executor-20x/worker.test.mjs
+integrations/executor-20x/README.md	R	10@3,19@2,19@3,19@4,27@1,14-16,29	11	kept-operator-or-domain	保留用户的账号选择、入口、冒烟目的和业务验证边界。	integrations/executor-20x/worker.test.mjs
+integrations/executor-20x/smoke.mjs	M	*	5	runtime-partial	片段处于调用契约或实现路径；保留运行时消费者，未将文本存在当作行为验证。	integrations/executor-20x/smoke.mjs
+integrations/executor-20x/stage2-develop.mjs	M	*	5	runtime-partial	片段处于调用契约或实现路径；保留运行时消费者，未将文本存在当作行为验证。	integrations/executor-20x/stage2-develop.mjs
+integrations/executor-20x/stage2-protocol-check.mjs	M	*	2	runtime-partial	片段处于调用契约或实现路径；保留运行时消费者，未将文本存在当作行为验证。	integrations/executor-20x/stage2-protocol-check.mjs
+integrations/executor-20x/verify-candidate-session.mjs	M	*	3	runtime-partial	片段处于调用契约或实现路径；保留运行时消费者，未将文本存在当作行为验证。	integrations/executor-20x/verify-candidate-session.mjs
+integrations/obsidian-publish/README.md	R	3@1,7@2,7@3,7@4,8@2,9@2,9@3,9@4,11@2,11@3,12@2,12@5	12	kept-operator-or-domain	给操作者留下批次路径、首次接管、真实授权和发布顺序。	integrations/obsidian-publish/publish.test.mjs
+integrations/obsidian-publish/README.md	R	3@2,9@5,11@4,12@3,12@4,15	9	implementation-reference	文件保护、内容指纹、拒绝覆盖和边界条件由实现/测试维护。	integrations/obsidian-publish/publish.test.mjs
+integrations/obsidian-publish/README.md	R	7@1,8@1,9@1,11@1	4	format-only	原片段为列表序号。	integrations/obsidian-publish/publish.test.mjs
+integrations/obsidian-sync/README.md	R	3@1,18@3,18@4,20@2,22@1,6-8,10-13,16	15	kept-operator-or-domain	保留采集与渲染示例、生产/测试命令选择以及如何处理部分结果。	integrations/obsidian-sync/test/obsidian-sync.test.mjs
+integrations/obsidian-sync/README.md	R	3@2,3@3,18@1,18@2,20@1,20@3,20@4,20@5,22@2	9	implementation-reference	字段、命令枚举、绑定校验与敏感输出逻辑委托给解析器及测试。	integrations/obsidian-sync/test/obsidian-sync.test.mjs
+integrations/taskboard/compat-1.1.22.patch	M	*	38	runtime-partial	片段处于调用契约或实现路径；保留运行时消费者，未将文本存在当作行为验证。	integrations/taskboard/compat-1.1.22.patch
+integrations/taskboard/issue-memory.patch	M	*	37	runtime-partial	片段处于调用契约或实现路径；保留运行时消费者，未将文本存在当作行为验证。	integrations/taskboard/issue-memory.patch
+integrations/taskboard/manual-immediate-dispatch.patch	M	*	15	runtime-partial	片段处于调用契约或实现路径；保留运行时消费者，未将文本存在当作行为验证。	integrations/taskboard/manual-immediate-dispatch.patch
+integrations/taskboard/project-serial-queue.patch	M	*	23	runtime-partial	片段处于调用契约或实现路径；保留运行时消费者，未将文本存在当作行为验证。	integrations/taskboard/project-serial-queue.patch
+output/20260911-executor-stage2/stage2-review-fixes.md	M	*	103	archive-preserved	冻结证据或历史交付，基线片段仍可追溯；没有用当前实现覆盖历史审批。	output/20260911-executor-stage2/stage2-review-fixes.md
+output/20260911-executor-stage2/stage2-task.md	M	*	102	archive-preserved	冻结证据或历史交付，基线片段仍可追溯；没有用当前实现覆盖历史审批。	output/20260911-executor-stage2/stage2-task.md
+output/20260911-executor-stage2/stage2-terra-continuation.md	M	*	29	archive-preserved	冻结证据或历史交付，基线片段仍可追溯；没有用当前实现覆盖历史审批。	output/20260911-executor-stage2/stage2-terra-continuation.md
+output/20260912-environment-economy/environment-economy.patch	M	*	69	archive-preserved	冻结证据或历史交付，基线片段仍可追溯；没有用当前实现覆盖历史审批。	output/20260912-environment-economy/environment-economy.patch
+output/20260912-taskboard-display-account-skills/policy.md	M	*	51	archive-preserved	冻结证据或历史交付，基线片段仍可追溯；没有用当前实现覆盖历史审批。	output/20260912-taskboard-display-account-skills/policy.md
+output/blender-skill-pilot-20260909/source/blender-asset-validation/SKILL.md	M	*	28	archive-preserved	冻结证据或历史交付，基线片段仍可追溯；没有用当前实现覆盖历史审批。	output/blender-skill-pilot-20260909/source/blender-asset-validation/SKILL.md
+output/blender-skill-pilot-20260909/source/blender-asset-validation/SKILL.md	R	*	9	archive-preserved	历史分发保留原件，不能计入本轮删去的内容。	output/blender-skill-pilot-20260909/source/blender-asset-validation/scripts/inspect_asset.py
+output/blender-skill-pilot-20260909/source/blender-asset-validation/references/quality-gates.md	M	*	6	archive-preserved	冻结证据或历史交付，基线片段仍可追溯；没有用当前实现覆盖历史审批。	output/blender-skill-pilot-20260909/source/blender-asset-validation/references/quality-gates.md
+output/blender-skill-pilot-20260909/source/blender-iterative-refinement/SKILL.md	M	*	18	archive-preserved	冻结证据或历史交付，基线片段仍可追溯；没有用当前实现覆盖历史审批。	output/blender-skill-pilot-20260909/source/blender-iterative-refinement/SKILL.md
+output/blender-skill-pilot-20260909/source/blender-modeling-workflow/SKILL.md	M	*	55	archive-preserved	冻结证据或历史交付，基线片段仍可追溯；没有用当前实现覆盖历史审批。	output/blender-skill-pilot-20260909/source/blender-modeling-workflow/SKILL.md
+output/blender-skill-pilot-20260909/source/blender-modeling-workflow/references/modeling-contract.md	M	*	66	archive-preserved	冻结证据或历史交付，基线片段仍可追溯；没有用当前实现覆盖历史审批。	output/blender-skill-pilot-20260909/source/blender-modeling-workflow/references/modeling-contract.md
+output/blender-skill-pilot-20260909/source/blender-modeling-workflow/references/staged-quality-workflow.md	M	*	7	archive-preserved	冻结证据或历史交付，基线片段仍可追溯；没有用当前实现覆盖历史审批。	output/blender-skill-pilot-20260909/source/blender-modeling-workflow/references/staged-quality-workflow.md
+packages/asset-pack/README.md	R	3@1,3@4,3@5,11@3,13@2,15@3,6-8	9	kept-operator-or-domain	保留本机依赖、两份角色的构建例、原样本观察、朝向无法推断的处置和资产位置。	packages/asset-pack/k2-asset-pack
+packages/asset-pack/README.md	R	3@2,3@3,11@1,11@2,11@4,11@5,11@6,11@7,13@1,13@3,13@4,15@1,15@2	13	implementation-reference	参数预算、变换、动画、压缩与收据字段由编译器维护。	packages/asset-pack/k2-asset-pack
+packages/factoryctl/README.md	M	*	8	runtime-partial	片段处于调用契约或实现路径；保留运行时消费者，未将文本存在当作行为验证。	packages/factoryctl/README.md
+packages/factoryctl/README.md	R	14@1,27@4,27@6,27@7,31@6,42@1,42@7,42@9,54@1,54@4,54@5,54@6,54@7,17,21-23,38-39,44,47-48	23	kept-operator-or-domain	保留输入契约、实际操作、收费模式、恢复/审批和测试入口；字段细节从 Schema 读取。	packages/factoryctl/factoryctl
+packages/factoryctl/README.md	R	14@2	1	format-only	原片段引出例子，不是规则。	packages/factoryctl/factoryctl
+packages/factoryctl/README.md	R	27@1,27@2,27@3,27@5,31@1,31@2,31@3,31@4,31@5,42@2,42@3,42@4,42@5,42@6,42@8,54@2,54@3,54@8,54@9,24,29,33	31	implementation-reference	协议、调度、准入、退避和令牌校验留在控制面代码与独立演练。	packages/factoryctl/factoryctl
+packages/factoryctl/nodes/aesthetic_gate.py	M	*	9	runtime-partial	片段处于调用契约或实现路径；保留运行时消费者，未将文本存在当作行为验证。	packages/factoryctl/nodes/aesthetic_gate.py
+packages/factoryctl/nodes/creative_architect.py	M	*	2	runtime-partial	片段处于调用契约或实现路径；保留运行时消费者，未将文本存在当作行为验证。	packages/factoryctl/nodes/creative_architect.py
+packages/playable-core/README.md	R	12@1,12@5,18@2,18@3,18@4,3,6-7	11	kept-operator-or-domain	保留构建、私有示例前置、物理接口和浏览器探针导航。	packages/playable-core/physics.d.ts
+packages/playable-core/README.md	R	12@2,12@3,12@4,12@6,18@1,10,14,16	26	implementation-reference	重复的输入轨、哈希、物理、宿主 SDK、音画采集细节由 sim.js、适配器与验证器维护。	packages/playable-core/physics.d.ts
+packages/video-studio/README.md	R	3@1,12@2,12@4,16@1,16@2,16@6,6-7	8	kept-operator-or-domain	保留一个可复用构建示例、区间语义、该种子的创意内容以及双次渲染检查。	packages/video-studio/qa.mjs
+packages/video-studio/README.md	R	3@2,3@3,12@1,12@3,12@5,16@3,16@4,16@5,8-9,14	18	implementation-reference	传输缓冲、PCM 编码和逐项 QA 次数转回 render/capture/qa 的实际入口。	packages/video-studio/qa.mjs
+packages/workflow-tools/README.md	R	3@1,3@4,17	6	kept-operator-or-domain	保留实际帮助入口、离线参数、批量用途和 benchmark 入口。	packages/workflow-tools/workflow
+packages/workflow-tools/README.md	R	3@2,3@3,7-15	11	implementation-reference	删除逐项重述 CLI 子命令的表格。	packages/workflow-tools/workflow
+packages/workflow-tools/README.md	R	5	1	format-only	原表格的表头。	packages/workflow-tools/workflow
+personal/LEARNING-CANDIDATES.md	M	*	9	open	基线台账有可实施的检查建议；没有逐项证明强制，不计为已完成转换。	audit/context/claims.tsv
+personal/POLICY.md	M	*	4	branch-partial	项目提交路径有 CI 和交接门禁；事实归属以及完整操作授权仍需人工核对。	integrations/github-sync/project-scope.test.mjs
+playable_reference_workflow/playable_ad_video_understanding_blender_seedance_workflow_v1.md	M	*	279	open	基线台账有可实施的检查建议；没有逐项证明强制，不计为已完成转换。	audit/context/claims.tsv
+playable_reference_workflow/playable_reference_dismantle_reverse_workflow_v1.md	M	*	100	open	基线台账有可实施的检查建议；没有逐项证明强制，不计为已完成转换。	audit/context/claims.tsv
+runs/issue-memory/ai-workbench/4df99453-d823-49f4-8391-cf70e1707aea/model-routing/01a08579-320a-7ba0-8d98-a7e0e52137f1/policy.md	M	*	51	archive-preserved	冻结证据或历史交付，基线片段仍可追溯；没有用当前实现覆盖历史审批。	runs/issue-memory/ai-workbench/4df99453-d823-49f4-8391-cf70e1707aea/model-routing/01a08579-320a-7ba0-8d98-a7e0e52137f1/policy.md
+runs/issue-memory/ai-workbench/4df99453-d823-49f4-8391-cf70e1707aea/model-routing/01a085ac-f05d-79e0-ad43-bf6011d45d31/policy.md	M	*	51	archive-preserved	冻结证据或历史交付，基线片段仍可追溯；没有用当前实现覆盖历史审批。	runs/issue-memory/ai-workbench/4df99453-d823-49f4-8391-cf70e1707aea/model-routing/01a085ac-f05d-79e0-ad43-bf6011d45d31/policy.md
+runs/issue-memory/ai-workbench/4df99453-d823-49f4-8391-cf70e1707aea/model-routing/01a085bf-b939-7543-abdc-5c9408d5065c/policy.md	M	*	51	archive-preserved	冻结证据或历史交付，基线片段仍可追溯；没有用当前实现覆盖历史审批。	runs/issue-memory/ai-workbench/4df99453-d823-49f4-8391-cf70e1707aea/model-routing/01a085bf-b939-7543-abdc-5c9408d5065c/policy.md
+runs/issue-memory/ai-workbench/4df99453-d823-49f4-8391-cf70e1707aea/model-routing/01a085d2-b713-7d52-9a73-713452c02d5f/policy.md	M	*	51	archive-preserved	冻结证据或历史交付，基线片段仍可追溯；没有用当前实现覆盖历史审批。	runs/issue-memory/ai-workbench/4df99453-d823-49f4-8391-cf70e1707aea/model-routing/01a085d2-b713-7d52-9a73-713452c02d5f/policy.md
+runs/issue-memory/ai-workbench/4df99453-d823-49f4-8391-cf70e1707aea/model-routing/01a085fc-13f1-7eb2-a52f-a3f40eabda33/policy.md	M	*	51	archive-preserved	冻结证据或历史交付，基线片段仍可追溯；没有用当前实现覆盖历史审批。	runs/issue-memory/ai-workbench/4df99453-d823-49f4-8391-cf70e1707aea/model-routing/01a085fc-13f1-7eb2-a52f-a3f40eabda33/policy.md
+runs/issue-memory/ai-workbench/db587bd9-bef4-42f2-8192-ccae09e03b29/baseline/AGENTS.md	M	*	50	archive-preserved	冻结证据或历史交付，基线片段仍可追溯；没有用当前实现覆盖历史审批。	runs/issue-memory/ai-workbench/db587bd9-bef4-42f2-8192-ccae09e03b29/baseline/AGENTS.md
+runs/issue-memory/ai-workbench/db587bd9-bef4-42f2-8192-ccae09e03b29/baseline/docs/task-contract.md	M	*	95	archive-preserved	冻结证据或历史交付，基线片段仍可追溯；没有用当前实现覆盖历史审批。	runs/issue-memory/ai-workbench/db587bd9-bef4-42f2-8192-ccae09e03b29/baseline/docs/task-contract.md
+runs/issue-memory/ai-workbench/db587bd9-bef4-42f2-8192-ccae09e03b29/baseline/docs/taskboard-issue-memory.md	M	*	135	archive-preserved	冻结证据或历史交付，基线片段仍可追溯；没有用当前实现覆盖历史审批。	runs/issue-memory/ai-workbench/db587bd9-bef4-42f2-8192-ccae09e03b29/baseline/docs/taskboard-issue-memory.md
+runs/issue-memory/ai-workbench/db587bd9-bef4-42f2-8192-ccae09e03b29/baseline/skill/SKILL.md	M	*	14	archive-preserved	冻结证据或历史交付，基线片段仍可追溯；没有用当前实现覆盖历史审批。	runs/issue-memory/ai-workbench/db587bd9-bef4-42f2-8192-ccae09e03b29/baseline/skill/SKILL.md
+runs/issue-memory/ai-workbench/db587bd9-bef4-42f2-8192-ccae09e03b29/baseline/skill/references/run-contract.md	M	*	44	archive-preserved	冻结证据或历史交付，基线片段仍可追溯；没有用当前实现覆盖历史审批。	runs/issue-memory/ai-workbench/db587bd9-bef4-42f2-8192-ccae09e03b29/baseline/skill/references/run-contract.md
+runs/issue-memory/ai-workbench/db587bd9-bef4-42f2-8192-ccae09e03b29/model-routing/01a095cd-cea6-7053-9911-002b2bbfc65a/policy.md	M	*	51	archive-preserved	冻结证据或历史交付，基线片段仍可追溯；没有用当前实现覆盖历史审批。	runs/issue-memory/ai-workbench/db587bd9-bef4-42f2-8192-ccae09e03b29/model-routing/01a095cd-cea6-7053-9911-002b2bbfc65a/policy.md
+templates/PROJECT.md	M	*	20	schema-partial	可用运行记录、清单或证据校验检查部分字段；仍不能证明所有来源、业务结论和人工门禁。	scripts/context-run.py
+templates/account-handoff.md	M	*	17	open	基线台账有可实施的检查建议；没有逐项证明强制，不计为已完成转换。	audit/context/claims.tsv
+templates/collaboration-intake.md	M	*	38	open	基线台账有可实施的检查建议；没有逐项证明强制，不计为已完成转换。	audit/context/claims.tsv
+templates/collaboration-review.md	M	*	31	open	基线台账有可实施的检查建议；没有逐项证明强制，不计为已完成转换。	audit/context/claims.tsv
+templates/collaboration-status-update.md	M	*	21	open	基线台账有可实施的检查建议；没有逐项证明强制，不计为已完成转换。	audit/context/claims.tsv
+templates/obsidian-ai-initiative.md	M	*	14	open	基线台账有可实施的检查建议；没有逐项证明强制，不计为已完成转换。	audit/context/claims.tsv
+templates/obsidian-plan-item.md	M	*	5	open	基线台账有可实施的检查建议；没有逐项证明强制，不计为已完成转换。	audit/context/claims.tsv
+templates/run/asset-manifest.csv	M	*	1	schema-partial	可用运行记录、清单或证据校验检查部分字段；仍不能证明所有来源、业务结论和人工门禁。	scripts/context-run.py
+templates/run/concepts.md	M	*	12	schema-partial	可用运行记录、清单或证据校验检查部分字段；仍不能证明所有来源、业务结论和人工门禁。	scripts/context-run.py
+templates/run/directions.md	M	*	3	schema-partial	可用运行记录、清单或证据校验检查部分字段；仍不能证明所有来源、业务结论和人工门禁。	scripts/context-run.py
+templates/run/insight.md	M	*	8	schema-partial	可用运行记录、清单或证据校验检查部分字段；仍不能证明所有来源、业务结论和人工门禁。	scripts/context-run.py
+templates/run/market-evidence.jsonl	M	*	1	schema-partial	可用运行记录、清单或证据校验检查部分字段；仍不能证明所有来源、业务结论和人工门禁。	scripts/context-run.py
+templates/run/personal-feedback.md	M	*	11	schema-partial	可用运行记录、清单或证据校验检查部分字段；仍不能证明所有来源、业务结论和人工门禁。	scripts/context-run.py
+templates/run/results.md	M	*	6	schema-partial	可用运行记录、清单或证据校验检查部分字段；仍不能证明所有来源、业务结论和人工门禁。	scripts/context-run.py
+templates/run/rights-ledger.csv	M	*	1	schema-partial	可用运行记录、清单或证据校验检查部分字段；仍不能证明所有来源、业务结论和人工门禁。	scripts/context-run.py
+templates/run/run.md	M	*	27	schema-partial	可用运行记录、清单或证据校验检查部分字段；仍不能证明所有来源、业务结论和人工门禁。	scripts/context-run.py
+templates/run/test-plan.md	M	*	11	schema-partial	可用运行记录、清单或证据校验检查部分字段；仍不能证明所有来源、业务结论和人工门禁。	scripts/context-run.py
+templates/sozai-agent-intake.md	M	*	95	open	基线台账有可实施的检查建议；没有逐项证明强制，不计为已完成转换。	audit/context/claims.tsv

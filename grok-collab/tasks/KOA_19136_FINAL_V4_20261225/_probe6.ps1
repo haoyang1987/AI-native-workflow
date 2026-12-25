@@ -1,0 +1,4 @@
+﻿$v3='D:\orca\playable-studio\ue_koa_19136_truck_final_v3_20261225'
+Get-ChildItem (Join-Path $v3 'work') | ForEach-Object { if ($_.PSIsContainer) { '{0,10:N1} MB  DIR  {1}' -f ((Get-ChildItem $_.FullName -Recurse -File -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum/1MB), $_.Name } else { '{0,10:N1} MB  FILE {1}' -f ($_.Length/1MB), $_.Name } }
+'refs:'; Get-ChildItem (Join-Path $v3 'refs') | ForEach-Object { if ($_.PSIsContainer) { '{0,10:N1} MB  DIR  {1}' -f ((Get-ChildItem $_.FullName -Recurse -File -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum/1MB), $_.Name } else { '{0,10:N1} MB  FILE {1}' -f ($_.Length/1MB), $_.Name } }
+'codex exec running?'; Get-CimInstance Win32_Process -Filter "Name='codex.exe'" | Select-Object ProcessId,CreationDate,CommandLine | Format-List | Out-String -Width 300

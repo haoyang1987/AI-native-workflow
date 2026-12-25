@@ -1,0 +1,84 @@
+﻿NOW: 2026-12-25T18:29:33.0727877+08:00
+runner alive: True
+codex alive: True
+{
+    "task":  "UE_PIPELINE_V2_STEP1_20261225",
+    "name":  "ue_pipeline_v2_20261225",
+    "stage":  "step1_tools_backtest",
+    "session":  "codex_exec",
+    "machine":  "company_pc BJQJPC-0853",
+    "runner_pid":  27280,
+    "codex_pid":  20844,
+    "started":  "2026-12-25T18:28:35.0206207+08:00",
+    "heartbeat":  "2026-12-25T18:28:35.0236207+08:00",
+    "state":  "running",
+    "hop":  1,
+    "model":  "gpt-6.3-astra",
+    "effort":  "ultra",
+    "speed":  "default"
+}
+UNREAL count: 0
+== err head
+OpenAI Codex v0.177.4
+--------
+workdir: D:\orca\playable-studio\ue_pipeline_v2_20261225
+model: gpt-6.3-astra
+provider: openai
+approval: never
+sandbox: danger-full-access
+reasoning effort: ultra
+reasoning summaries: none
+session id: 01a2acbe-cf5d-7da3-82dc-1954d65f0e4c
+--------
+user
+请先完整阅读本目录 BRIEF.md，以及 inputs\ 下的 TASK_流程v2落地.md、流程.md、规格卡模板.md、问题清单.md、进化看板.csv、复盘_20261225.md，然后按 BRIEF.md 完成 UE 流程 v2 第 1 步：做出四样工具（tools/ref_breakdown.py、tools/ue_check.py、tools/ai_review/、tools/build_record.py），并用 19136 等历史版本回测，把交付放到本目录 review\，最后写 review\EXIT.txt（单独一行 result=PASS / FAIL / ASK）。
+
+硬性要求：不开 Unreal Engine；19136（含 v1/v2/v3/v4、配音、三尺寸、layout、示意图）、Final06 / 19431U01、12 号的全部历史目录，以及 D:\K2_AssetLib\、原工程、NAS 只读；所有产物只写在本目录 D:\orca\playable-studio\ue_pipeline_v2_20261225\ 内。参考原片和历史目录由你在 D:\orca\playable-studio\ 下直接定位，不要对 D:\ 做全盘递归搜索。需要浩洋决策的事项压成最多 3 项。交付之后由 Gemini 评审回测报告。
+
+warning: Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.
+  user (C:\Users\Administrator\.codex\config.toml): `computer_use.windows.always_allowed_app_ids` is ignored.
+warning: Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.
+  user (C:\Users\Administrator\.codex\config.toml): `computer_use.windows.always_allowed_app_ids` is ignored.
+2026-12-25T10:28:37.800148Z ERROR codex_memories_write::phase2: Phase 2 no changes
+hook: SessionStart
+hook: SessionStart
+hook: SessionStart Completed
+hook: SessionStart Failed
+== session lines
+model: gpt-6.3-astra
+reasoning effort: ultra
+reasoning summaries: none
+session id: 01a2acbe-cf5d-7da3-82dc-1954d65f0e4c
+== err tail
+    phase=sys.argv[1]
+    assert phase in ('before','after')
+    obj=snapshot()
+    with (dest/f'protected_{phase}.json').open('x',encoding='utf8') as h: json.dump(dict(time=datetime.datetime.now().astimezone().isoformat(),directories=obj),h,ensure_ascii=False,indent=2)
+    print(len(obj),sum(map(len,obj.values())),sum(i['bytes'] for d in obj.values() for i in d.values()))
+    if phase=='after':
+        old=json.loads((dest/'protected_before.json').read_text(encoding='utf8'))['directories']
+        diff=[d for d in set(old)|set(obj) if old.get(d)"'!=obj.get(d)]
+        print('"'changed:',diff)
+        sys.exit(bool(diff))
+'@ | Set-Content tools\\protect.py -Encoding UTF8
+python -B tools\\protect.py before" in D:\orca\playable-studio\ue_pipeline_v2_20261225
+== dir
+
+Name            LastWriteTime      
+----            -------------      
+inputs          2026/12/25 18:28:28
+review          2026/12/25 18:28:28
+tools           2026/12/25 18:29:29
+work            2026/12/25 18:29:09
+BRIEF.md        2026/12/25 18:28:21
+RUNNING.lock    2026/12/25 18:28:35
+_exec.err       2026/12/25 18:29:29
+_exec.log       2026/12/25 18:28:34
+_exec_start.txt 2026/12/25 18:28:35
+_last.txt       2026/12/25 18:28:35
+_launch.ps1     2026/12/25 18:28:23
+_prompt.txt     2026/12/25 18:28:23
+_run_codex.ps1  2026/12/25 18:28:24
+
+
+

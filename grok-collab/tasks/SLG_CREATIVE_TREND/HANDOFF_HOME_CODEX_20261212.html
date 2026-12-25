@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>市场调研交接文档 · 给家里电脑 Codex 完整重跑用（2026-12-12）</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;margin:0;background:#f6f7f9;color:#1f2328;line-height:1.7}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 32px 60px;background:#fff}
+h1{font-size:26px;border-bottom:3px solid #2f5fd0;padding-bottom:10px}
+h2{font-size:21px;margin-top:36px;border-left:5px solid #2f5fd0;padding-left:10px}
+h3{font-size:17px;margin-top:24px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+th,td{border:1px solid #d8dde3;padding:6px 9px;vertical-align:top;text-align:left}
+th{background:#eef2fb}
+tr:nth-child(even) td{background:#fafbfd}
+code{background:#f1f3f5;padding:1px 5px;border-radius:4px;font-size:90%;word-break:break-all}
+pre{background:#f1f3f5;padding:10px;overflow:auto}
+blockquote{border-left:4px solid #c9d3e6;margin:10px 0;padding:4px 12px;color:#444}
+a{color:#2f5fd0}
+.tocbox{background:#f3f6fc;border:1px solid #dbe3f3;border-radius:8px;padding:8px 18px;margin:16px 0}
+.tocbox ul{margin:4px 0;padding-left:20px}
+hr{border:0;border-top:1px solid #e3e6ea;margin:28px 0}
+@media print{body{background:#fff}.wrap{padding:0}}
+</style></head><body><div class="wrap">
+<div class="tocbox"><b>目录</b></div>
+<h1 id="codex">市场调研交接文档 · 给家里电脑 Codex 完整重跑用</h1>
+<ul>
+<li>课题：SLG_CREATIVE_TREND「头部 SLG 在投素材形式与逻辑、趋势预判」（浩洋口中的「市场调研」）</li>
+<li>整理时间：2026-12-12（北京时间 / Asia/Shanghai）</li>
+<li>用途：浩洋 2026-12-12 12:14 要求「市场调研的部分，给我个交接文档，我在家里的codex上完整跑一下，包括K1市场调研那个会话的一些背景信息」。本文给一个<strong>没有本会话记忆</strong>的 Codex 用，目标是据此把这条市场调研<strong>完整重跑一遍</strong>。</li>
+<li>本文只整理已有材料和记录，不新增研究结论；引用的数字都标了出处。</li>
+</ul>
+<hr />
+<h2 id="0">0. 先取材料：家里电脑从哪里拿</h2>
+<p>家里电脑拿不到 Jarvis 工作机（box）上的 /workspace 路径。请从 GitHub 协作副本取材料：</p>
+<ul>
+<li>仓库：`haoyang1987/AI-native-workflow`（私有仓库），分支 `grok/collab`</li>
+<li>目录：`grok-collab/tasks/SLG_CREATIVE_TREND/`</li>
+<li>目录链接：https://github.com/haoyang1987/AI-native-workflow/tree/grok/collab/grok-collab/tasks/SLG_CREATIVE_TREND</li>
+<li>取法示例：`git clone -b grok/collab --single-branch &lt;仓库地址&gt;`，然后进入上面的目录。</li>
+</ul>
+<p>2026-12-12 核对结果（远端 `grok/collab` 最新提交 b27b4b0，2026-12-12 10:29 北京时间；用 GitHub API 实查）：</p>
+<table>
+<thead>
+<tr>
+<th>关键文件</th>
+<th>GitHub 上有没有</th>
+<th>可打开的链接</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12-02 总稿 HTML `FINAL_INTEGRATED_20261202/市场调研总稿_20261202.html`</td>
+<td>有（与 `FINAL_INTEGRATED_REPORT.html` 内容相同，SHA256 b6b28b47…）</td>
+<td><a href="https://github.com/haoyang1987/AI-native-workflow/blob/grok/collab/grok-collab/tasks/SLG_CREATIVE_TREND/FINAL_INTEGRATED_20261202/%E5%B8%82%E5%9C%BA%E8%B0%83%E7%A0%94%E6%80%BB%E7%A8%BF_20261202.html">打开</a></td>
+</tr>
+<tr>
+<td>12-02 总稿 PDF `市场调研总稿_20261202.pdf` / `FINAL_INTEGRATED_REPORT.pdf`（33 页）</td>
+<td><strong>没有</strong>（同步规则不收 PDF 等二进制）</td>
+<td>无。用 `PDF_TEXT.txt` 读全文</td>
+</tr>
+<tr>
+<td>12-02 总稿全文文本 `FINAL_INTEGRATED_20261202/PDF_TEXT.txt`</td>
+<td>有</td>
+<td><a href="https://github.com/haoyang1987/AI-native-workflow/blob/grok/collab/grok-collab/tasks/SLG_CREATIVE_TREND/FINAL_INTEGRATED_20261202/PDF_TEXT.txt">打开</a></td>
+</tr>
+<tr>
+<td>任务卡 `TASK.md`</td>
+<td>有，但<strong>比 box 少最后一段</strong>「2026-12-07 · 市场洞察主会话」（见本文第 3 节，内容已抄在本文里）</td>
+<td><a href="https://github.com/haoyang1987/AI-native-workflow/blob/grok/collab/grok-collab/tasks/SLG_CREATIVE_TREND/TASK.md">打开</a></td>
+</tr>
+<tr>
+<td>`BRIEF_S0.md`、`BRIEF_S1a.md`、`BRIEF_NEW_PRODUCT_MODULE.md`、`FOLLOWUP_20261123/BRIEF_FOLLOWUP_20261123.md`、各 `RESUME_<em>/BRIEF</em>.md`</td>
+<td>有</td>
+<td>见第 9 节索引</td>
+</tr>
+<tr>
+<td>开题方案 `S0/PLAN_S0_v1.4.html`</td>
+<td>有（`S0/PLAN_S0_v1.4.pdf` 没有）</td>
+<td><a href="https://github.com/haoyang1987/AI-native-workflow/blob/grok/collab/grok-collab/tasks/SLG_CREATIVE_TREND/S0/PLAN_S0_v1.4.html">打开</a></td>
+</tr>
+<tr>
+<td>S1a 产物 `S1/artifacts/`</td>
+<td>有</td>
+<td>—</td>
+</tr>
+<tr>
+<td>11-25 主体 `FINAL_20261125/FINAL_REPORT.html`、11-27 合成 `FINAL_INTEGRATED_20261127/FINAL_INTEGRATED_REPORT.html`</td>
+<td>有（PDF 没有）</td>
+<td>—</td>
+</tr>
+<tr>
+<td>新品模块 `NEW_PRODUCT_MODULE/`（含 GROK_ANALYSIS.md、GEMINI_ANALYSIS_RAW.md、INTEGRATED_MODULE.md、SOURCE_COVERAGE.md、fulltext/）</td>
+<td>基本都有；缺 `SOURCE_MATRIX.csv`、`PRODUCT_EVENT_CATALOG.csv`、raw 群消息 jsonl、截图、若干预览 PDF</td>
+<td>—</td>
+</tr>
+<tr>
+<td>竞品名单 `competitor_watchlist_v1.md/.csv`</td>
+<td>在另一目录 `grok-collab/tasks/AI_APP_LANDSCAPE/`</td>
+<td>—</td>
+</tr>
+<tr>
+<td>11-20 年度基线 v3 的证据表、11-23 Grok 独立稿</td>
+<td>在 `grok-collab/tasks/ADCLAW_REPORT_f3652357/`</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>GitHub 上<strong>缺的关键东西</strong>：所有 PDF（总稿 PDF 可由 HTML 重新导出）；原始广告视频文件（box 上也大多没回拷，留在 Mac 的研究目录）；B8、B9 的 `全部可复核榜位.csv`（B10 的 `RESUME_20261125_B10/receipt/evidence/全部可复核榜位.csv` 是总稿引用的 927 席逐行数据，GitHub 上有）。本次整理<strong>没有推送、没有改仓库</strong>。</p>
+<hr />
+<h2 id="1">1. 一页结论</h2>
+<p><strong>这是什么课题。</strong> 2026-11-12 浩洋开题：看「目前有一定体量的SLG产品在投的素材形式，以及其背后的逻辑和思考」，并据此预判未来投放素材和逻辑思路的变化。开题当天他又补了两个核心问题：一是他的体感——头部 SLG「基本上都在用AI短剧形式的素材在买量，而不重视玩法形式的创新表达」，后续会变成什么趋势；二是他在孵化和做 K2 素材时感觉广告平台算法「不太会精准的给你想要的用户了，用户越核心越精准成本越高」，这种情况下玩法素材怎么做、新项目的素材用什么形式表达。11-12 下午他又要求扩大范围到内部 55+ 名单、按竞品公司看素材策略和新品孵化策略，并指定了一张飞书监控表作为研究池主来源。11-13 他选定「S1 改用完整版开」。</p>
+<p><strong>现在停在哪。</strong>
+- 完整版原定的研究池（指定飞书主表）一直没能完整读取（当时 Mac 上本人飞书用户令牌缺失），所以完整版 S1 的去重冻结、正式采样、S2、S3 都没有按原口径跑完。
+- 后来实际做成的是一个<strong>收窄后的广告窗口</strong>：8 款产品 × 2026 年 8–10 月 × 美国 iOS × Facebook / AppLovin，48 组榜单，927 个实际榜位，其中 645 个视频榜位的主形式全部判明。这个窗口由 11-24 到 11-25 的 B1–B11 共 11 轮补齐。
+- 11-25 出了业务最终报告主体；11-25 浩洋又要求加一个独立模块「SLG新品方向与产品、发行策略」（飞书群新品播报 + UX 逐款解读，Grok 与 Gemini 各自独立分析再整合）；11-27 合成总稿；<strong>12-02 升级第 12 章后形成最终总稿</strong>（33 页）。
+- 12-02 总稿是<strong>本地合成，没有上传 AdClaw</strong>（浩洋 11-25 曾要求合成后上传 AdClaw 给一个总链接）。
+- B1–B11 每一轮的官方结论都是 <strong>PARTIAL</strong>，原因主要是缺独立 runner 验收，加上最后仍有 7 个剧情榜位的「严格同场」看不清。总稿明确写了不改口。
+- 2026-12-02 起浩洋定：市场洞察和调研由 UX agent 任课题 owner；继续用 Mac 上既有 Codex 对话「K1｜市场机会洞察」。</p>
+<p><strong>家里 Codex 重跑要达成什么。</strong> 按浩洋的原话和后续纠偏，完整回答这条课题的问题：头部 SLG 现在在投什么素材形式、背后的逻辑是什么、AI 短剧体感是否成立、算法定向变贵的情况下玩法素材怎么做和新项目素材用什么形式表达、各公司的素材策略与新品孵化/立项趋势、未来 6–12 个月会怎么变。范围以浩洋 11-13 选定的<strong>完整版</strong>为准（第 4 节），交付一份 HTML 正本（需要分享时再出 PDF）。已有的 12-02 总稿和各轮证据可以作为对照与复核材料，但重跑的目标是完整研究，不是复述总稿。哪些范围问题仍要浩洋拍板，见第 8.6 节。</p>
+<hr />
+<h2 id="2">2. 浩洋开题与后续纠偏（按时间，尽量逐字）</h2>
+<p>标注说明：写「原话」的，是任务卡或 BRIEF 里明确记为浩洋原话、带引号的文字，逐字照抄。只记了消息编号、没有引号的，写「记录转述」，不冒充原话。</p>
+<table>
+<thead>
+<tr>
+<th>日期</th>
+<th>类型</th>
+<th>内容</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-11-12 14:23</td>
+<td>原话</td>
+<td>「我想开一个研究课题，想看一下目前有一定体量的SLG产品在投的素材形式，以及其背后的逻辑和思考，来预判一下未来投放素材和逻辑思路的变化趋势」</td>
+<td>TASK.md「浩洋原话」；BRIEF_S0.md</td>
+</tr>
+<tr>
+<td>2026-11-12 14:24</td>
+<td>原话</td>
+<td>「我在Mac的codex上有一个对话，尽量在这个对话里来给codex派活，让我能看到进度」（截图指向「K1｜市场机会洞察」）</td>
+<td>TASK.md</td>
+</tr>
+<tr>
+<td>2026-11-12 14:27</td>
+<td>原话</td>
+<td>「产品列表可以参考我们内部列出来的竞品追踪名单」</td>
+<td>TASK.md</td>
+</tr>
+<tr>
+<td>2026-11-12 14:28</td>
+<td>原话</td>
+<td>「因为我体感上感觉目前在推的头部SLG产品基本上都在用AI短剧形式的素材在买量，而不重视玩法形式的创新表达，我想知道后续会变成什么趋势」</td>
+<td>TASK.md</td>
+</tr>
+<tr>
+<td>2026-11-12 14:30</td>
+<td>原话</td>
+<td>「而且我们在孵化新项目和做K2素材的过程中也感觉到，一个是广告平台的算法已经不太会精准的给你想要的用户了，用户越核心越精准成本越高，那在这样的情况下，我们要怎么做玩法素材，或者说我们在给新项目找素材方向的时候，素材要用什么形式来表达」</td>
+<td>TASK.md</td>
+</tr>
+<tr>
+<td>2026-11-12 16:05–16:06</td>
+<td>原话（对 S0 V1.3 的反馈，未批 S1）</td>
+<td>「建议扩大研究范围，内部应该有一个55+的名单，还有可以考虑按照UX的竞品公司看不同公司的素材策略，包括新品的孵化策略，以及当前在做新品的立项趋势和素材趋势，来做综合分析」</td>
+<td>TASK.md</td>
+</tr>
+<tr>
+<td>2026-11-12 16:05–16:06</td>
+<td>原话</td>
+<td>「因为有些竞对公司的新品不会在他们正式的开发者账号上去发布测试」</td>
+<td>TASK.md</td>
+</tr>
+<tr>
+<td>2026-11-12 16:13</td>
+<td>原话</td>
+<td>「https://funplus.feishu.cn/base/PCalb0fWfa2mxmshomtcxznHnNe?table=blkiGf7GzC8lSoOO 我们所有监控到的竞对公司对应产品和账号应该都在这个表里」</td>
+<td>TASK.md</td>
+</tr>
+<tr>
+<td>2026-11-13 18:56</td>
+<td>原话（选择卡回答）</td>
+<td>「S1 改用完整版开」</td>
+<td>TASK.md；BRIEF_S1a.md</td>
+</tr>
+<tr>
+<td>2026-11-18 21:23</td>
+<td>原话</td>
+<td>「市场调研、孵化、AI应用和英语站继续按照新方式来推吧」</td>
+<td>TASK.md</td>
+</tr>
+<tr>
+<td>2026-11-20</td>
+<td>记录转述（记忆）</td>
+<td>浩洋明确海外买量 SLG「素材机会」大课题：回答当前主流素材形式是什么、过去一年哪些增长/衰退/新出现、对照 K1/K2 已做过的哪些值得试但还没做过、未来可能的趋势红利在哪里；趋势须区分事实、推断和证据缺口；不是为了证明「AI 短剧加互动」预设。</td>
+<td>记忆「slg素材机会与剧情分支」；对应 11-20 主课题 v3 报告</td>
+</tr>
+<tr>
+<td>2026-11-23</td>
+<td>原话（t1266u）</td>
+<td>「你帮我控一下后续调研需求吧，就还是在codex的K1 市场机会洞察那个会话里继续，你也可以在grok上用新工作流做一版，然后和codex的新版整合一下，看会不会有不同的视角」</td>
+<td>FOLLOWUP_20261123/BRIEF_FOLLOWUP_20261123.md</td>
+</tr>
+<tr>
+<td>2026-11-23</td>
+<td>记录转述（记忆；未找到逐字原话）</td>
+<td>浩洋将第一步收窄为：先看过去一年市场做了什么、哪些成趋势、哪些只是试验，先不谈对 K1/K2 的意义；直接展示玩法类要看玩法类型分布与一年变化；结合微信公众号上的新品 SLG 监控与素材策略文章看各家新品思路；头部产品不能只看 top3，要多看并看各渠道素材策略变化。</td>
+<td>记忆「slg素材机会与剧情分支」</td>
+</tr>
+<tr>
+<td>2026-11-23 前后</td>
+<td>记录转述（t1270u、t1271u，无引号）</td>
+<td>t1270u 要看直接玩法类型分布/变化、结合微信公众号新品监控和素材策略文章看各家新品思路；t1271u 认为头部仅 Top3 不够，希望看更深与分渠道变化。</td>
+<td>RESUME_20261124/BRIEF_RESUME_20261124.md</td>
+</tr>
+<tr>
+<td>2026-11-24 18:28</td>
+<td>原话（t1312u）</td>
+<td>「市场调研继续吧」</td>
+<td>RESUME_20261124/BRIEF_RESUME_20261124.md</td>
+</tr>
+<tr>
+<td>2026-11-24 21:48</td>
+<td>记录转述（t1320u）</td>
+<td>总控须以第一性原理看待任务，持续推进直到达成目标；点名此前 PARTIAL 后「这轮先停，不自动再跑」不对。</td>
+<td>TASK.md</td>
+</tr>
+<tr>
+<td>2026-11-25 07:35</td>
+<td>记录转述</td>
+<td>浩洋问市场调研为何改了这么多轮；当时说明不是改方法，而是每轮查询上限 12、完整新片上限 20，看不完就留下一批再开下一轮。</td>
+<td>记忆「slg创意趋势调研」</td>
+</tr>
+<tr>
+<td>2026-11-25 09:08</td>
+<td>记录转述（t1329u）</td>
+<td>若已限制总任务时长为一个半小时，就不必再限制数量。据此自 B9 起取消每轮查询上限 12 和完整原片上限 20，只保留 90 分钟收束。</td>
+<td>TASK.md</td>
+</tr>
+<tr>
+<td>2026-11-25 17:00</td>
+<td>原话（t1367u）</td>
+<td>「继续吧」（补 B10 余下 7 席严格同场）</td>
+<td>TASK.md</td>
+</tr>
+<tr>
+<td>2026-11-25 下午</td>
+<td>记录转述（t1382u）</td>
+<td>要求最终易读报告；记忆另记：不再让剩余看不清的细分拖住。</td>
+<td>TASK.md；记忆</td>
+</tr>
+<tr>
+<td>2026-11-25</td>
+<td>记录转述（t1383u/t1384u/t1385u/t1386u/t1389u）</td>
+<td>指出飞书群有新品播报；要结合逐款 UX 产品侧/发行侧解读，横看方向探索、产品设计理念/立项思路与发行内容策略；确定作为市场调研报告的独立模块，不另起研究报告；允许结合其他信息来源，Gemini 与 Grok 独立分析再整合。</td>
+<td>TASK.md；BRIEF_NEW_PRODUCT_MODULE.md</td>
+</tr>
+<tr>
+<td>2026-11-25 19:05</td>
+<td>记录转述（t1390u）</td>
+<td>明确要求整体汇总到一起上传 AdClaw 给链接。</td>
+<td>TASK.md；BRIEF_NEW_PRODUCT_MODULE.md</td>
+</tr>
+<tr>
+<td>2026-12-02</td>
+<td>记录转述（t1652u）</td>
+<td>市场洞察和调研由 UX 任课题 owner。继续用浩洋 Mac 上既有 Codex 对话「K1｜市场机会洞察」（thread `01a07190-b4f6-77d1-8dae-fec4f1f4e7c0`）挖掘市场机会，不另开平行主会话、不清历史、不发无必要的启动消息。</td>
+<td>TASK.md 末段（GitHub 副本缺这一段）</td>
+</tr>
+<tr>
+<td>2026-12-12 12:14</td>
+<td>原话</td>
+<td>「市场调研的部分，给我个交接文档，我在家里的codex上完整跑一下，包括K1市场调研那个会话的一些背景信息」</td>
+<td>本次任务</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-k1">3. 「K1｜市场机会洞察」会话背景</h2>
+<ul>
+<li><strong>会话名</strong>：K1｜市场机会洞察</li>
+<li><strong>thread id</strong>：`01a07190-b4f6-77d1-8dae-fec4f1f4e7c0`</li>
+<li><strong>在哪台机器</strong>：浩洋的 MacBook Pro（HaoyangMacBook-Pro.local）。</li>
+<li><strong>为什么在这个会话里派活</strong>：浩洋 11-12 14:24 要求「尽量在这个对话里来给codex派活，让我能看到进度」。之后 S0、S1a、11-23 补研、B1–B11 都排进这同一个会话。派活方式是 Mac 上的 `codex queue --thread 01a07190-…`，不用 `codex exec resume`，不另开后台会话，不清历史。12-02 浩洋再次确认继续用这个会话。</li>
+<li><strong>家里 Codex 的情况</strong>：家里电脑是另一台机器、新环境，<strong>拿不到 Mac 上这个 thread 的历史</strong>。不要尝试打开或接续那个 thread，也不要假设能读到它。背景全部以本文和随附材料为准。是否要在家里另开会话，由浩洋决定；本文只负责把背景交代清楚。</li>
+<li><strong>Mac 上的研究目录</strong>（仅作背景，家里访问不到）：</li>
+<li>S0/S1：`~/Documents/ChatGPT/AI 工作台/research/SLG_CREATIVE_TREND/`</li>
+<li>11-20 以后：`/Users/zhaohaoyang/Documents/Codex/2026-11-19/slg-ai-slg/`（含 `annual_20261120/`、`FOLLOWUP_20261123/`、`RESUME_20261124/` 至 `RESUME_20261125_B11/`）。原片视频大多只留在这里。</li>
+</ul>
+<p><strong>执行过程如何分轮。</strong> 当时按「一个会话只做一个阶段、约 1.5 小时收尾」的规则，加上每轮的数量上限，所以拆成了很多轮：
+- S0 开题方案（V1.3，再按浩洋反馈改 V1.4）。
+- S1a 完整版第一阶段：只检验指定主表和 12 个月历史能否落地。
+- 11-19/11-20：同一 Mac 工作目录里产出主课题 v3「4X 买量素材，哪些机会值得先试」（30 款，回看 2025-11 至 2026-10），作为 11-23 补研的基线。
+- 11-23 补研（V4）+ Grok 独立稿，再对照整合。
+- 11-24 B1（有限去重补证），11-24 至 11-25 B2–B11 逐轮补榜、补判。
+- 11-25 业务报告主体 + 新品模块；11-27 合成；12-02 升级第 12 章。</p>
+<p><strong>档位实际是什么。</strong> 各轮 BRIEF 申请的是 gpt-6.2-astra / ultra / default（S1a 时写作 astra ultra），但 B1–B11 的 HEADER/EXIT 记录的<strong>实际档位都是 gpt-6.2-astra / max</strong>，速度档未披露。原因是排进原会话时继承了该会话的档位，当时的决定是「不为改档另开或中断」。11-16 S1a 截图自报「主会话 astra xhigh，独立复核 ultra」。S0 的档位记录未在任务卡中单列。</p>
+<hr />
+<h2 id="4">4. 研究问题、范围口径、研究池、分类框架、证据规则</h2>
+<h3 id="41">4.1 研究问题</h3>
+<ol>
+<li>现在有一定体量的 SLG 产品在投哪些素材形式，各自占比和变化。（BRIEF_S0）</li>
+<li>每种形式背后的投放逻辑：瞄准哪类用户、靠什么抓前 3 秒、怎么承接到真实玩法、和产品阶段的关系。（BRIEF_S0）</li>
+<li>未来 6–12 个月素材形式和投放思路会怎么变，对 K1/K2/孵化的启示。（BRIEF_S0；原写 K1/K2/NEO/孵化，NEO 后来已停）</li>
+<li>核心问题一：检验「头部 SLG 基本都在用 AI 短剧买量、不重视玩法创新表达」这个体感，再分析原因，回答「后续会变成什么」，写触发条件与反证。（11-12 14:28）</li>
+<li>核心问题二：算法定向变泛、核心用户更贵的情况下，玩法素材怎么做，新项目找素材方向时用什么形式表达。（11-12 14:30）</li>
+<li>扩大后的综合视角：按竞品公司看不同公司的素材策略、新品孵化策略、当前新品立项趋势和素材趋势；注意竞对新品可能不在正式开发者账号发布测试（马甲号）。（11-12 16:05–16:06）</li>
+<li>11-23 收窄后的第一步：先看过去一年市场做了什么、哪些成趋势、哪些只是试验；直接玩法看类型分布与变化；结合公众号新品监控和素材策略文章看各家新品思路；头部不能只看 Top3，要看更深和分渠道变化。</li>
+<li>11-25 新增独立模块「SLG新品方向与产品、发行策略」。</li>
+</ol>
+<h3 id="42">4.2 范围口径</h3>
+<p><strong>完整版（浩洋 11-13 选定，以 S0 V1.4 原文为准）</strong>：
+- 目标 10~12 个 UX 公司组；
+- 24 款量化产品 = 头部核心 H ≤10 + 公司/阶段对照 C ≤14；另有新品案例 N ≤24；最多 48 款深度研究；
+- ≤3,420 条任务（≤3,180 随机编码 + 240 案例，约 100 条深拆）；
+- 量化产品 12 个月历史：2025/11~2026/10；
+- 约 33~43 个工作日 / 260~340 人时（资源估计，不是承诺日期）；
+- 对照：最小版是目标 6 个公司组、12 款量化 + ≤6 款新品、≤900 条、头部 6 个月，S0 当时推荐先做最小版，浩洋选了完整版。</p>
+<p><strong>资格口径（V1.4 第 02 页）</strong>：A 量化产品池 = 近 90 日海外 iOS+Google Play 估算收入 ≥$300 万，或下载 ≥100 万；且近 90 日同源 ≥30 个去重素材、至少 4 周可观测、最近四周 ≥5 个。体量窗 2026/08/14~11/11，当前四周 2026/10/12~11/08。优先同来源、同国家、同渠道交集，US/DE 为起点。Tiles Survive! 和我方产品单列。</p>
+<p><strong>后来实际做成的窗口（不是完整版）</strong>：8 款 × 2026 年 8/9/10 月 × 美国 iOS × Facebook / AppLovin = 48 组；每组取有序前 20 或取到池底；45 组满 20，Viking Rise 在 AppLovin 为 15、6、6；共 927 个实际榜位。8 款为 Whiteout Survival、Kingshot、Lords Mobile: Kingdom Wars、Viking Rise、Total Battle: War Strategy、Foundation: Galactic Frontier、X-Clash: Survival Challenge、Tiles Survive!（自家对照单列）。</p>
+<h3 id="43">4.3 研究池来源</h3>
+<ul>
+<li><strong>主来源</strong>：浩洋 11-12 16:13 指定的飞书多维表格「重点厂商产品目录」：https://funplus.feishu.cn/base/PCalb0fWfa2mxmshomtcxznHnNe?table=blkiGf7GzC8lSoOO （内部表，block_id `blkiGf7GzC8lSoOO`）。它是研究池和公司/产品/账号关系的主来源，只读。</li>
+<li><strong>交叉核对</strong>：内部竞品追踪名单 `competitor_watchlist_v1`（v1.1，30 款；CSV 含自家对照、旧移出、候选共 41 行）；`competitor_list_draft`（284 款 / SLG 通用 58 行线索，当时未找到原件）。两者不得顶替主池。</li>
+<li><strong>主表读取卡点</strong>：S0 V1.4 和 S1a 时，链接可解析，但以本人用户身份读区块目录返回 `token_missing` / `need_user_authorization`，完整名单、筛选、公司/账号关联没读到，去重产品数 N 未核定。记录写明：这是用户令牌缺失，不能据此判定表权限不足。</li>
+<li><strong>新品模块来源</strong>：飞书群「SLG线上及新品监控」可见历史、UX 逐款产品/发行解读、公开商店页和开发者访谈。</li>
+</ul>
+<h3 id="44">4.4 分类框架</h3>
+<ul>
+<li><strong>S0 V1.4 主分组（互斥）</strong>：D 剧情/影视化主导；G 玩法表达主导；M 短剧+玩法混合；O 其他；U 内容未知。AI 是制作证据，短剧是内容结构：D 中 AI「已证实 / 疑似 / 未知」分开记，AI 份额给上下界。</li>
+<li><strong>后来广告窗口实际用的四类主形式（互斥，按主要表达归一类）</strong>：直接展示玩法、人物剧情、出镜讲解、场景展演。</li>
+<li><strong>直接玩法子类</strong>：资源经营／基地建造、单题解谜／规则选择、数值赛道／兵力门、塔防布阵、其他与混合、动作探索／战斗、投喂／生物成长。</li>
+<li><strong>剧情「严格同场」</strong>：看同一处境是否接到可辨认的行动与结果；分「开头局部可确认」「延续至主体」「排除或不适用」「仍看不清」。</li>
+<li><strong>结构标签（11-23 补研）</strong>：预测、同局重置、结果复盘、瓶颈解除，可多选。</li>
+<li>另区分投放载体（视频 / 独立试玩 / 静态图等）、时长。不要把主表现改名当成新玩法。</li>
+</ul>
+<h3 id="45">4.5 证据规则</h3>
+<ul>
+<li>事实、假设/推断、缺口分开写；拿不到的数据写成缺口，<strong>不编数字、不补零</strong>。</li>
+<li>素材量、曝光、SOV、时长不等于消耗、留存、回收；榜位构成不是花费。</li>
+<li>没有制作来源证据，不把剧情算作 AI；「剧情/影视化占主导」不能改写成「AI 短剧主导」。</li>
+<li>「算法不精准」是待检验的体感，不能写成已证实原因。</li>
+<li>玩法分布怎么计：每个视频按主要表达只归一类；默认按<strong>榜位等权</strong>，同一素材跨月反复上榜会重复计数；另给按文件键去重的敏感性结果（文件去重也不能完全合并异画幅、语言、跨库的近似创意）。比较组要写清：八款含自家对照；七款比较组 = 六款外部 + Foundation（Foundation 与 Tiles 都属 FunPlus）；Tiles 单列对照。</li>
+<li>Facebook 榜用 AppGrowing 对应活跃月筛选、沿用跨月累计估算曝光顺序；AppLovin 用 Sensor Tower 期内广告单元曝光份额。两种榜序不能合成一张消耗榜。</li>
+<li>广告窗口与新品模块是两层证据，分母不能合并（645 条广告视频与 188 个 2026 主帖目录项不是同一总体）。</li>
+<li>报告版式：一页结论在最前，方法放附录；交付 HTML 正本，需要分享时 PDF。</li>
+<li>不得把未公开的 FunPlus 内部数据提交给 AGG（会发往外部服务 AppGrowing）；给 Gemini 只送公开/去敏信息。</li>
+</ul>
+<hr />
+<h2 id="5">5. 过程时间线</h2>
+<table>
+<thead>
+<tr>
+<th>时间（北京时间）</th>
+<th>阶段</th>
+<th>发生了什么</th>
+<th>官方结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>11-12 14:23–14:30</td>
+<td>开题</td>
+<td>浩洋开题，指定在 Mac「K1｜市场机会洞察」派活，补产品名单、AI 短剧体感、算法定向两个核心问题</td>
+<td>—</td>
+</tr>
+<tr>
+<td>11-12 15:19</td>
+<td>S0 V1.3</td>
+<td>开题方案 V1.3：内部 30 款为唯一池，近 90 天海外收入定 Top 8</td>
+<td>EXIT success</td>
+</tr>
+<tr>
+<td>11-12 16:05–16:13</td>
+<td>纠偏</td>
+<td>浩洋要求扩大到 55+、按公司看、含新品孵化；给出飞书监控表</td>
+<td>—</td>
+</tr>
+<tr>
+<td>11-12 16:37</td>
+<td>S0 V1.4</td>
+<td>修订版：主来源定为指定飞书表；最小版/完整版两档</td>
+<td>EXIT success（11-13 核收）</td>
+</tr>
+<tr>
+<td>11-13 18:56</td>
+<td>拍板</td>
+<td>浩洋「S1 改用完整版开」</td>
+<td>—</td>
+</tr>
+<tr>
+<td>11-13 19:02</td>
+<td>S1a 派活</td>
+<td>完整版第一阶段：检验主表与 12 个月历史能否落地</td>
+<td>—</td>
+</tr>
+<tr>
+<td>11-16 17:01</td>
+<td>S1a 交付</td>
+<td>主表仍卡在用户令牌缺失，N 未核定；Kingshot 探针 52 个周起中 44 个有返回，2025/11 无返回、12 月仅 12/29 当周；建议继续暂停依赖名单的采样</td>
+<td>EXIT success（按 BRIEF，主表读不到但卡点写清可记 success）；缺 runner/HEADER/validation，<strong>不记正式独立 PASS</strong></td>
+</tr>
+<tr>
+<td>11-18</td>
+<td>核收准备</td>
+<td>产物拷回 box，SHA 全部对齐；仍缺 runner</td>
+<td>未记正式独立 PASS</td>
+</tr>
+<tr>
+<td>11-19/11-20</td>
+<td>年度基线 v3</td>
+<td>主课题「4X 买量素材，哪些机会值得先试」，30 款，2025-11 至 2026-10</td>
+<td>作为后续基线</td>
+</tr>
+<tr>
+<td>11-23</td>
+<td>补研</td>
+<td>浩洋要在原会话继续，并让 Grok 独立做一版再整合；Codex 出 V4</td>
+<td>PARTIAL（未独立 runner 验证）</td>
+</tr>
+<tr>
+<td>11-24 18:32–19:23</td>
+<td>B1 有限去重补证</td>
+<td>8 款 × 3 月 × 2 渠道 48 格；补采后 40 格有榜、27 格满 20、607 席；4 款 8、9 月 Facebook 共 8 格无同条件榜，Kingshot 10 月 Facebook 限流只拿到前三</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td>11-24 21:48</td>
+<td>继续推进</td>
+<td>浩洋要求持续推进到目标，不再 PARTIAL 后停下</td>
+<td>—</td>
+</tr>
+<tr>
+<td>11-24 22:00</td>
+<td>B2</td>
+<td>补 Kingshot 10 月 Facebook 第 4–20 位和 8 个空格；48 格全部有回执，满 20 的 38 格，818 席；剩 7 个 Facebook 前缀格；129 席未判</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td>11-24 23:47</td>
+<td>B3</td>
+<td>7 个 Facebook 前缀格取足前 20；129 席补明 38，余 91</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td>11-25 01:31</td>
+<td>B4</td>
+<td>补 Total Battle 8 月第 14、20 位和七榜 23 席；余 74 席</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td>11-25 03:22</td>
+<td>B5</td>
+<td>余 23 席</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td>11-25 05:14</td>
+<td>B6</td>
+<td>指定 23 席清零；全表仍余 72 个未判视频席</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td>11-25 07:05</td>
+<td>B7</td>
+<td>余 46 席</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td>11-25 08:48</td>
+<td>B8</td>
+<td>余 21 席（撞上原片 20 份上限）</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td>11-25 09:08</td>
+<td>浩洋定</td>
+<td>取消查询/原片数量上限，只留 90 分钟</td>
+<td>—</td>
+</tr>
+<tr>
+<td>11-25 10:39</td>
+<td>B9</td>
+<td>645 个视频席主形式全部判明；仍有 9 个玩法细分、66 个剧情严格同场待核</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td>11-25 15:01</td>
+<td>B10</td>
+<td>玩法子类补齐；66 席剧情复核后剩 7 席严格同场待核；出综合稿 SYNTHESIS</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td>11-25 17:04</td>
+<td>B11</td>
+<td>7 席 / 3 文件补证，仍全部待判；阶段收束</td>
+<td>PARTIAL</td>
+</tr>
+<tr>
+<td>11-25 19:03</td>
+<td>最终报告主体</td>
+<td>FINAL_20261125，10 页 PDF</td>
+<td>—</td>
+</tr>
+<tr>
+<td>11-25 19:03–19:05</td>
+<td>新品模块</td>
+<td>浩洋要求独立模块并合成上传 AdClaw</td>
+<td>—</td>
+</tr>
+<tr>
+<td>11-27 11:40</td>
+<td>合成总稿</td>
+<td>24 页，未上传</td>
+<td>—</td>
+</tr>
+<tr>
+<td>12-02 18:23</td>
+<td>最终总稿</td>
+<td>33 页，升级第 12 章，未上传</td>
+<td>B1–B11 仍 PARTIAL</td>
+</tr>
+<tr>
+<td>12-07</td>
+<td>规则记录</td>
+<td>市场洞察主会话与 UX owner 的规定记回本卡</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>S1a 卡住的原因</strong>：指定飞书主表链接能解析，但读取区块目录时本人用户令牌缺失，记录、筛选、公司/账号关联都没读到，研究池去重数 N 未核定；同时 12 个月历史最早两个月有缺口。按 V1.4「读不到则暂停依赖名单的采样，不换名单」，完整版正式采样没有启动。</p>
+<p><strong>B1–B11 为什么有这么多轮</strong>：B1–B8 每轮有「查询上限 12、完整原片上限 20」，一轮看不完就留下一批再开下一轮；11-25 09:08 浩洋取消数量上限后，B9 一轮就把剩余主形式判完。</p>
+<p><strong>为什么官方结论多为 PARTIAL</strong>：
+- 各轮 `independent_runner=false`：只有作者本地自检，没有适用的独立 runner 验收，所以即使本轮必做完成也记 PARTIAL（例如 B6、B9）。
+- 早期几轮还有额度用尽、仍有榜位待判。
+- B10、B11 还剩 7 席严格同场看不清。
+- 这些 PARTIAL 是历史官方结论，<strong>不能改口为 PASS</strong>。但这不等于研究内容没有结论：645 个视频席主形式已全部判明，业务总稿照常给出了结论。</p>
+<hr />
+<h2 id="6-12-02">6. 已有结论（摘自 12-02 总稿）</h2>
+<p>出处缩写：【总稿】= `FINAL_INTEGRATED_20261202/PDF_TEXT.txt`（与总稿 HTML 同内容）。</p>
+<p><strong>总稿一页结论（原意摘录）</strong>：先把规则和后果拍清楚，再判断入口许诺在游戏里能否成立；不要因为「AI 短剧很显眼」就把它当成整个市场的主流。</p>
+<h3 id="61">6.1 样本边界</h3>
+<ul>
+<li>广告窗口：8 款产品 · 2026 年 8–10 月 · 美国 iOS · Facebook / AppLovin。【总稿封面】</li>
+<li>8 款 × 3 个月 × 2 渠道 = 48 组；45 组满 20；927 个实际榜位；Facebook 480 个榜位（视频 478、静态图 2）；AppLovin 447（视频 167、独立试玩 147、全屏单元 73、横幅 60）；四主类只对 645 个视频计算。【总稿附录】</li>
+<li>新品模块：飞书源群可见历史至 2026-11-25；Gemini 独立稿基于当时 15 份公开来源。【总稿封面】</li>
+</ul>
+<h3 id="62">6.2 关键数字</h3>
+<table>
+<thead>
+<tr>
+<th>结论</th>
+<th>数字</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>八款（含自家对照）视频主形式</td>
+<td>直接玩法 439/645（68.1%）；人物剧情 124（19.2%）；出镜讲解 41（6.4%）；场景展演 41（6.4%）</td>
+<td>【总稿 01】；TASK.md B10 段</td>
+</tr>
+<tr>
+<td>七款比较组</td>
+<td>直接玩法 413/559（73.9%）；按文件键去重 212/305（69.5%）；人物剧情 92/559（16.5%）</td>
+<td>【总稿 先读这一页、01】</td>
+</tr>
+<tr>
+<td>六款外部产品</td>
+<td>直接玩法 401/480（83.5%）</td>
+<td>【总稿 01】</td>
+</tr>
+<tr>
+<td>Tiles Survive! 自家对照</td>
+<td>直接玩法 26/86（30.2%）</td>
+<td>【总稿 01】</td>
+</tr>
+<tr>
+<td>文件键</td>
+<td>八款 645 个视频榜位对应 340 个文件键；七款 559 个对应 305 个</td>
+<td>【总稿 01】</td>
+</tr>
+<tr>
+<td>月份与渠道（七款比较组，直接玩法）</td>
+<td>Facebook 8/9/10 月：103/139（74.1%）、101/139（72.7%）、103/140（73.6%）；AppLovin：43/61（70.5%）、32/42（76.2%）、31/38（81.6%）；固定六款等权后 73.9% → 77.1% → 76.7%</td>
+<td>【总稿 02、先读这一页】</td>
+</tr>
+<tr>
+<td>玩法子类（439 个玩法榜位）</td>
+<td>资源经营／基地建造 198（45.1%）；单题解谜／规则选择 92（21.0%）；数值赛道／兵力门 74（16.9%）；塔防布阵 39（8.9%）；其他与混合 32（7.3%）；动作探索／战斗 4（0.9%）；投喂／生物成长 0。前三类合计 364/439（82.9%）</td>
+<td>【总稿 04】</td>
+</tr>
+<tr>
+<td>产品差异（剧情/视频）</td>
+<td>Whiteout 0/77、Total Battle 0/75、Kingshot 25/79、Foundation 50/79、Tiles 32/86</td>
+<td>【总稿 03】</td>
+</tr>
+<tr>
+<td>剧情严格同场（124 个剧情榜位）</td>
+<td>开头局部可确认 60（48.4%）；延续至主体 10（8.1%）；排除或不适用 47（37.9%）；仍看不清 7（5.6%）；已证 70/124（56.5%），7 个全成立时上界 77/124（62.1%）</td>
+<td>【总稿 05】</td>
+</tr>
+<tr>
+<td>同场证据集中在我方产品</td>
+<td>56/70 个已证榜位来自 Foundation 与 Tiles；六款外部只有 14/42 局部成立、持续为 0</td>
+<td>【总稿 05】</td>
+</tr>
+<tr>
+<td>七款外部竞品分渠道（直接玩法）</td>
+<td>Facebook 307/418（73.4%），AppLovin 106/141（75.2%）</td>
+<td>TASK.md B10 段；B9 STATUS（12-02 总稿正文未列这组数）</td>
+</tr>
+<tr>
+<td>新品模块覆盖</td>
+<td>源群全历史 1723 条消息；2026 年逐款主帖目录 188 个名称项；已回收 58 份全文，已读 21 份，另 37 份未逐篇精读；逐款对照表为重点精读的 16 个目录实体</td>
+<td>【总稿 10、附录】</td>
+</tr>
+</tbody>
+</table>
+<h3 id="63">6.3 结论要点</h3>
+<ul>
+<li><strong>玩法仍是多数</strong>：本窗口不支持「以人物剧情为主要表达的视频占多数」。人物剧情不等于 AI，AI 采用率和实际主投消耗都不知道。【总稿】</li>
+<li><strong>变化更像产品、渠道调配，不是统一转向</strong>：Facebook 剧情下降集中于 Foundation；AppLovin 玩法比例上升但视频分母缩小。【总稿 02】</li>
+<li><strong>同是 SLG，广告策略差得很大</strong>：不能用「头部 SLG」抹平差异。【总稿 03】</li>
+<li><strong>剧情怎样接玩法</strong>：有用的是「同一处境接到可辨认的行动与结果」，不是剧情后面接画面。【总稿 05】</li>
+<li><strong>核心用户更贵</strong>：这是解释与验证框架，不是已证实的平台机制。【总稿 06】</li>
+<li><strong>新品模块</strong>：成熟长线相似，真正分化的是入口、承诺和承接；探索也会回撤，不是只往更轻、更融合单向前进。【总稿 10】</li>
+<li><strong>Gemini 独立判断</strong>：「前端强具象入口 + 后端传统城建/联盟承接」是本批最显性的探索，但远未形成统一范式。【总稿 11】</li>
+<li><strong>第 12 章</strong>：共同判断、分歧、仅一侧提出的待核证、缺证据不能写进结论，分开写；Grok 与 Gemini 各自的三种 6–12 月情景不合成一条预测。【总稿 12】</li>
+</ul>
+<h3 id="64">6.4 结论不能外推到哪里</h3>
+<ul>
+<li>只覆盖三个月、美国 iOS、Facebook / AppLovin；不代表全年、全地区或 Instagram / TikTok / AdMob。</li>
+<li>占比是榜内视频构成，不是花费；没有实际消耗、投放设置、留存和成熟回本，不能说哪类素材更赚钱。</li>
+<li>AI 工艺未逐条证明，不能给 AI 采用率。</li>
+<li>公司与账号的完整分母、我方全年素材库存映射尚缺，不能宣称我方首创或「从未做过」。</li>
+<li>完整版的公司池、全年历史与新品孵化策略普查没有在这个窗口内完成；总稿自称「现有证据的业务最终稿，不冒称全市场终局」。【总稿附录】</li>
+</ul>
+<hr />
+<h2 id="7">7. 未完成与缺口</h2>
+<ol>
+<li><strong>完整版研究池未落地</strong>：指定飞书主表当时没完整读到，N 未核定，按公司组（10~12 组）的公司视角没有按完整版做完。家里重跑时能否读到这张表，取决于家里电脑上的飞书只读访问，需实际核验，不能预设。</li>
+<li><strong>12 个月历史</strong>：S1a 时 2025/11 无返回、12 月只有 12/29 当周；全年趋势没有回答。后来的广告窗口只有 8–10 月三个月。11-20 v3 曾按季度回看 2025-11 至 2026-10 的年度原片（216 条），可以作为全年视角的已有材料。</li>
+<li><strong>新品案例 ≤24 款</strong>：没有按完整版口径做；新品模块用的是飞书群播报和 UX 解读，口径不同。</li>
+<li><strong>7 个剧情榜位严格同场仍看不清</strong>（Foundation Facebook 2026-09#7；Tiles Facebook 2026-08#17/09#14/10#14；Tiles Facebook 2026-08#18/09#16/10#16）。总稿写明：7 个全成立也只把 56.5% 推到 62.1%，不改变「主形式以玩法为主」。</li>
+<li><strong>新品模块阅读缺口</strong>：37 份已回收全文未精读；188 个 2026 主帖目录项未完成实体消歧。</li>
+<li><strong>效果数据缺失</strong>：实际消耗、分批留存、成熟回本、AI 制作工艺。</li>
+<li><strong>B1–B11 官方 PARTIAL</strong>，缺独立 runner 验收。</li>
+<li><strong>交付缺口</strong>：12-02 总稿只在本地合成，没有上传 AdClaw；浩洋 11-25 要求过上传给一个总链接。是否上传由浩洋决定。</li>
+<li><strong>原片</strong>：原始视频大多只在 Mac 研究目录，GitHub 和 box 上主要是判读表、回执和截图。</li>
+</ol>
+<hr />
+<h2 id="8">8. 家里完整重跑：建议步骤</h2>
+<p>这是给家里 Codex 的可执行研究说明。浩洋要的是「完整跑一下」，所以按完整研究来写；这里不额外加浩洋没有要求的限制。</p>
+<h3 id="81">8.1 先读哪些材料（按顺序）</h3>
+<ol>
+<li>本文。</li>
+<li>`TASK.md`：全程记录、浩洋原话、各轮核收（GitHub 副本缺 12-07 末段，内容见本文第 3 节）。</li>
+<li>`BRIEF_S0.md` → `S0/PLAN_S0_v1.4.html`：研究问题、完整版口径、分类框架、证据规则、阶段划分。</li>
+<li>`BRIEF_S1a.md` → `S1/artifacts/REPORT_S1a.html`、`GAPS_S1a.csv`、`HISTORY_SOURCES_S1a.csv`：主表与 12 个月历史的卡点和缺口。</li>
+<li>`FOLLOWUP_20261123/BRIEF_FOLLOWUP_20261123.md`、`RESUME_20261124/BRIEF_RESUME_20261124.md` 及 B2–B11 的 BRIEF：11-23 之后的范围与浩洋要求。</li>
+<li>11-20 年度基线 v3 及其证据：`grok-collab/tasks/ADCLAW_REPORT_f3652357/`（raw/report.html、independent/baseline/annual_20261120/）。</li>
+<li>`FINAL_INTEGRATED_20261202/市场调研总稿_20261202.html`（或 `PDF_TEXT.txt`）：已有结论与数字，用作对照。</li>
+<li>`BRIEF_NEW_PRODUCT_MODULE.md` → `NEW_PRODUCT_MODULE/`（SOURCE_COVERAGE.md、GROK_ANALYSIS.md、GEMINI_ANALYSIS_RAW.md、INTEGRATED_MODULE.md、fulltext/）。</li>
+<li>逐席数据：`RESUME_20261125_B10/receipt/evidence/` 下的 `全部可复核榜位.csv`、`渠道与月份.csv`、`产品合计.csv`、`文件键去重敏感性.json`。</li>
+</ol>
+<h3 id="82">8.2 确定口径</h3>
+<ul>
+<li>以浩洋 11-13 选定的完整版为范围基准（第 4.2 节），同时保留 11-23 的第一步要求：先看过去一年市场做了什么、哪些成趋势、哪些只是试验；玩法类型分布与变化；结合公众号新品与素材策略文章；头部不只看 Top3，看更深和分渠道变化。</li>
+<li>先实际核验：家里电脑能否只读访问指定飞书主表；能用哪些素材数据源（AppGrowing/AGG、Sensor Tower、AdClaw、公开广告库）；12 个月历史能否取到。读不到就写清确切卡点，请浩洋协助，不用别的名单顶替主池。</li>
+<li>如果完整版范围、时间窗或数据权限有变化，列出来请浩洋拍板（见 8.6），不要自行缩成三个月窗口。</li>
+</ul>
+<h3 id="83-v14-19">8.3 研究步骤（完整版阶段，参照 V1.4 第 19 页）</h3>
+<ol>
+<li><strong>研究池与公司映射</strong>：读指定主表，按稳定 ID 去重；表内登记的公司/产品/账号沿用 UX 业务口径；表外新发现（含马甲号）列待认领并标高/中/低置信度；30 款名单只做交叉核对。确定 H 头部、C 对照、N 新品案例。</li>
+<li><strong>历史与采样框</strong>：核 2025/11~2026/10 各月素材历史的可得性；先试标 30 条校准分类口径。</li>
+<li><strong>编码与拆解</strong>：按分类框架给每条素材记主形式、玩法子类、AI 证据、钩子、承接；保留原片链接、时码和文件键；同一素材跨月分别保留席位。</li>
+<li><strong>分析</strong>：
+   - 形式占比与 12 个月变化（产品等权，另做文件去重敏感性）；
+   - 直接玩法类型分布与变化；
+   - 分渠道、分产品、分深度（不只 Top3）的差异；
+   - 按公司看素材策略、新品孵化与立项趋势；
+   - 检验 AI 短剧体感（V1.4 第 07 页 H1–H3 的判定方式可作为参考）；
+   - 算法定向变贵背景下玩法素材与新项目表达形式（作为解释与验证框架，不当已证事实）；
+   - 新品模块：新品方向、产品设计/立项思路、发行内容策略；
+   - 未来 6–12 个月情景，每条写触发条件与反证。</li>
+<li><strong>对照已有结果</strong>：与 12-02 总稿的 8 款三个月窗口结论逐项对照；一致、不同、无法比较的分开写，并说明口径差异（窗口、样本、渠道）。</li>
+</ol>
+<h3 id="84">8.4 交付什么</h3>
+<ul>
+<li><strong>HTML 正本</strong>（离线可打开，一页结论在最前，事实/推断/建议分开，方法与明细放附录）；需要分享时再出 PDF。</li>
+<li>附数据表（研究池、逐条编码、汇总）和缺口清单，每个数字能回溯到数据表或来源。</li>
+<li>交付位置和是否上传 AdClaw 由浩洋决定。</li>
+</ul>
+<h3 id="85">8.5 写作要求（来自既有规则）</h3>
+<ul>
+<li>不编数字；缺失写缺口。</li>
+<li>报告先按产品组织，再找对应素材。</li>
+<li>每个数据点有来源；参考视频链接须已核实可打开。</li>
+<li>不把内部未公开数据提交给外部服务。</li>
+</ul>
+<h3 id="86">8.6 仍需浩洋拍板的事</h3>
+<ul>
+<li>完整版范围是否照旧（10~12 公司组、24 款量化 + ≤24 款新品、12 个月），还是按 11-23 之后实际做过的口径。</li>
+<li>指定飞书主表在家里读不到时，是否提供只读导出或恢复只读登录。</li>
+<li>新品模块是否沿用 11-25 的做法（飞书群播报 + UX 解读 + Gemini 独立意见）。</li>
+<li>最终报告是否上传 AdClaw、交付到哪里。</li>
+<li>家里是否另开会话（Mac 上的「K1｜市场机会洞察」在家里拿不到）。</li>
+</ul>
+<hr />
+<h2 id="9">9. 材料索引</h2>
+<p>GitHub 前缀：`grok-collab/tasks/SLG_CREATIVE_TREND/`（分支 `grok/collab`）。box 前缀：`/workspace/tasks/SLG_CREATIVE_TREND/`。</p>
+<table>
+<thead>
+<tr>
+<th>材料</th>
+<th>box 路径</th>
+<th>GitHub</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>本交接文档</td>
+<td>`/workspace/tasks/SLG_CREATIVE_TREND/HANDOFF_HOME_CODEX_20261212.md` / `.html`</td>
+<td>未同步</td>
+<td>本次新写，未推送</td>
+</tr>
+<tr>
+<td>任务卡</td>
+<td>`TASK.md`</td>
+<td>有（缺 12-07 末段）</td>
+<td>397 行（box）</td>
+</tr>
+<tr>
+<td>S0 派活</td>
+<td>`BRIEF_S0.md`</td>
+<td>有</td>
+<td>开题三个问题</td>
+</tr>
+<tr>
+<td>S0 V1.4 方案</td>
+<td>`S0/PLAN_S0_v1.4.html`</td>
+<td>有（PDF 无）</td>
+<td>完整版口径正本</td>
+</tr>
+<tr>
+<td>S1a 派活</td>
+<td>`BRIEF_S1a.md`</td>
+<td>有</td>
+<td></td>
+</tr>
+<tr>
+<td>S1a 产物</td>
+<td>`S1/artifacts/`</td>
+<td>有</td>
+<td>主表卡点、历史水位</td>
+</tr>
+<tr>
+<td>S1a 核收</td>
+<td>`S1/VERIFY_S1a_20261118.md`</td>
+<td>有</td>
+<td></td>
+</tr>
+<tr>
+<td>11-23 补研</td>
+<td>`FOLLOWUP_20261123/`</td>
+<td>有</td>
+<td>含 t1266u 原话</td>
+</tr>
+<tr>
+<td>11-23 补研产物</td>
+<td>`RESUME_20261124/recovered/FOLLOWUP_20261123/`</td>
+<td>有</td>
+<td>V4_DRAFT.html、EXIT</td>
+</tr>
+<tr>
+<td>B1</td>
+<td>`RESUME_20261124/`</td>
+<td>有</td>
+<td>BRIEF、collected/</td>
+</tr>
+<tr>
+<td>B2–B11</td>
+<td>`RESUME_20261124_B2/` … `RESUME_20261125_B11/`</td>
+<td>有（部分 CSV/图片/压缩包缺，见第 0 节）</td>
+<td>各轮 BRIEF、EXIT、STATUS</td>
+</tr>
+<tr>
+<td>11-25 主体报告</td>
+<td>`FINAL_20261125/FINAL_REPORT.html`</td>
+<td>有（PDF 无）</td>
+<td>前版</td>
+</tr>
+<tr>
+<td>新品模块说明</td>
+<td>`BRIEF_NEW_PRODUCT_MODULE.md`</td>
+<td>有</td>
+<td></td>
+</tr>
+<tr>
+<td>新品模块材料</td>
+<td>`NEW_PRODUCT_MODULE/`</td>
+<td>基本有</td>
+<td></td>
+</tr>
+<tr>
+<td>11-27 合成总稿</td>
+<td>`FINAL_INTEGRATED_20261127/`</td>
+<td>有（PDF 无）</td>
+<td>前版</td>
+</tr>
+<tr>
+<td><strong>12-02 最终总稿</strong></td>
+<td>`FINAL_INTEGRATED_20261202/市场调研总稿_20261202.html`、`.pdf`、`PDF_TEXT.txt`</td>
+<td>HTML 与 PDF_TEXT 有；PDF 无</td>
+<td>当前最新总稿</td>
+</tr>
+<tr>
+<td>竞品名单</td>
+<td>`/workspace/tasks/AI_APP_LANDSCAPE/competitor_watchlist_v1.md/.csv`</td>
+<td>`grok-collab/tasks/AI_APP_LANDSCAPE/` 有</td>
+<td>交叉核对用</td>
+</tr>
+<tr>
+<td>11-20 基线 v3 与 11-23 Grok 独立稿</td>
+<td>`/workspace/tasks/ADCLAW_REPORT_f3652357/`</td>
+<td>`grok-collab/tasks/ADCLAW_REPORT_f3652357/` 有（report.pdf 无）</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="10">10. 相关但不属于本课题的线</h2>
+<p>SLG_INTEL 是 SLG 日报 / 竞品监控线；2026-12-04 的「跑酷市场调研」是另一份 AdClaw 报告，都不是本课题的背景材料。</p>
+</div></body></html>

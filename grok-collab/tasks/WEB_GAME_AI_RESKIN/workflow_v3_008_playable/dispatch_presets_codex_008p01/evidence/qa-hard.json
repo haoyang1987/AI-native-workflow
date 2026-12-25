@@ -1,0 +1,2036 @@
+{
+  "project": "K2_008P01",
+  "package": "C:\\Users\\Administrator\\k2_008p01\\dispatch_presets\\Staging\\K2_008P01_v1.1.0.html",
+  "checks": {
+    "bundle": {
+      "bytes": 114356,
+      "localOnly": true,
+      "singlePage": true
+    },
+    "coreReplay": {
+      "result": "won",
+      "ticks": 1800,
+      "inputSha": "d4b259b70f8d08eb4ea1c33534b9c4e870720abb5dd59dc2bcf85015a8a115c3",
+      "routeSha": "58fb3f2c50384de557d8306c4ca19bcb0f005913dd076e008be0a7a8bfaa7d5c",
+      "eventsSha": "a746883274f0ee1d173fc7e332a182e7cb10c40dbff72a97c553438d0d3382c5",
+      "additionalSkin": "dusk",
+      "weapon": 4,
+      "kills": 38,
+      "destroyed": 5
+    },
+    "courseVariants": {
+      "gateFailure": {
+        "tick": 199,
+        "status": "lost",
+        "cause": "gate",
+        "count": 0,
+        "weapon": 1,
+        "segment": 1,
+        "progress": 11.06,
+        "kills": 0,
+        "destroyed": 0,
+        "gates": [
+          {
+            "row": 1,
+            "side": 1,
+            "choice": "−1",
+            "count": 0,
+            "tick": 199
+          }
+        ],
+        "targets": [
+          {
+            "id": 6,
+            "type": "barrel",
+            "hp": 8
+          },
+          {
+            "id": 7,
+            "type": "barrel",
+            "hp": 16
+          },
+          {
+            "id": 8,
+            "type": "barrel",
+            "hp": 24
+          },
+          {
+            "id": 9,
+            "type": "barrel",
+            "hp": 32
+          },
+          {
+            "id": 11,
+            "type": "crowd",
+            "hp": 8
+          },
+          {
+            "id": 12,
+            "type": "crowd",
+            "hp": 16
+          },
+          {
+            "id": 13,
+            "type": "tnt",
+            "hp": 6
+          },
+          {
+            "id": 14,
+            "type": "crowd",
+            "hp": 24
+          }
+        ]
+      },
+      "stageWithBoss": {
+        "tick": 1800,
+        "status": "won",
+        "cause": "finish",
+        "count": 44,
+        "weapon": 4,
+        "segment": 2,
+        "progress": 100,
+        "kills": 52,
+        "destroyed": 6,
+        "gates": [
+          {
+            "row": 1,
+            "side": 0,
+            "choice": "+3",
+            "count": 4,
+            "tick": 199
+          },
+          {
+            "row": 2,
+            "side": 1,
+            "choice": "×2",
+            "count": 8,
+            "tick": 521
+          },
+          {
+            "row": 3,
+            "side": 0,
+            "choice": "+5",
+            "count": 13,
+            "tick": 843
+          },
+          {
+            "row": 4,
+            "side": 1,
+            "choice": "×3",
+            "count": 39,
+            "tick": 1165
+          },
+          {
+            "row": 5,
+            "side": 0,
+            "choice": "+5",
+            "count": 44,
+            "tick": 1487
+          }
+        ],
+        "targets": [
+          {
+            "id": 6,
+            "type": "tnt",
+            "hp": 0
+          },
+          {
+            "id": 8,
+            "type": "barrel",
+            "hp": 0
+          },
+          {
+            "id": 9,
+            "type": "barrel",
+            "hp": 0
+          },
+          {
+            "id": 10,
+            "type": "barrel",
+            "hp": 0
+          },
+          {
+            "id": 11,
+            "type": "barrel",
+            "hp": 0
+          },
+          {
+            "id": 13,
+            "type": "crowd",
+            "hp": 1
+          },
+          {
+            "id": 14,
+            "type": "crowd",
+            "hp": 0
+          },
+          {
+            "id": 15,
+            "type": "tnt",
+            "hp": 0
+          },
+          {
+            "id": 16,
+            "type": "crowd",
+            "hp": 15
+          },
+          {
+            "id": 20,
+            "type": "boss",
+            "hp": 0
+          }
+        ]
+      }
+    },
+    "spaceAndContacts": {
+      "crossings": [
+        {
+          "axis": -1,
+          "tick": 120,
+          "count": 6,
+          "side": 0
+        },
+        {
+          "axis": 0,
+          "tick": 120,
+          "count": 4,
+          "side": 1
+        },
+        {
+          "axis": 1,
+          "tick": 120,
+          "count": 4,
+          "side": 1
+        }
+      ],
+      "barrelDamage": [
+        1,
+        0
+      ],
+      "bossWarning": {
+        "x": -1.4697637795275593,
+        "z": 91.02250000000058,
+        "radius": 1.29,
+        "start": 1514,
+        "end": 1583
+      },
+      "dodgedAt": [
+        1.85,
+        91.02250000000089
+      ],
+      "struckAt": [
+        -1.4697637795275593,
+        91.02250000000089
+      ],
+      "end": 87.94
+    },
+    "presetCourses": {
+      "P0": {
+        "startCount": 1,
+        "gates": [
+          [
+            "+3",
+            "+1"
+          ],
+          [
+            "+1",
+            "+4"
+          ],
+          [
+            "+5"
+          ],
+          [
+            "+1",
+            "+4"
+          ],
+          [
+            "+3",
+            "+1"
+          ]
+        ],
+        "firstVolley": 1,
+        "peakVolley": 7,
+        "bossHitTick": null,
+        "firstWarningTick": null,
+        "fanTick": null,
+        "supplyCrossing": null,
+        "enemyTotal": 48,
+        "frameTick": 154,
+        "end": {
+          "tick": 1800,
+          "status": "won",
+          "cause": "finish",
+          "count": 20,
+          "weapon": 4,
+          "segment": 1,
+          "progress": 100,
+          "kills": 38,
+          "destroyed": 5,
+          "gates": [
+            {
+              "row": 1,
+              "side": 0,
+              "choice": "+3",
+              "count": 4,
+              "tick": 199
+            },
+            {
+              "row": 2,
+              "side": 1,
+              "choice": "+4",
+              "count": 8,
+              "tick": 521
+            },
+            {
+              "row": 3,
+              "side": 0,
+              "choice": "+5",
+              "count": 13,
+              "tick": 843
+            },
+            {
+              "row": 4,
+              "side": 1,
+              "choice": "+4",
+              "count": 17,
+              "tick": 1165
+            },
+            {
+              "row": 5,
+              "side": 0,
+              "choice": "+3",
+              "count": 20,
+              "tick": 1487
+            }
+          ],
+          "targets": [
+            {
+              "id": 6,
+              "type": "barrel",
+              "hp": 0
+            },
+            {
+              "id": 7,
+              "type": "barrel",
+              "hp": 0
+            },
+            {
+              "id": 8,
+              "type": "barrel",
+              "hp": 0
+            },
+            {
+              "id": 9,
+              "type": "barrel",
+              "hp": 0
+            },
+            {
+              "id": 11,
+              "type": "crowd",
+              "hp": 1
+            },
+            {
+              "id": 12,
+              "type": "crowd",
+              "hp": 0
+            },
+            {
+              "id": 13,
+              "type": "tnt",
+              "hp": 0
+            },
+            {
+              "id": 14,
+              "type": "crowd",
+              "hp": 9
+            }
+          ]
+        }
+      },
+      "P1": {
+        "startCount": 1,
+        "gates": [
+          [
+            "+3",
+            "−1"
+          ],
+          [
+            "−2",
+            "+4"
+          ],
+          [
+            "+5"
+          ],
+          [
+            "−4",
+            "+4"
+          ],
+          [
+            "+3",
+            "−5"
+          ]
+        ],
+        "firstVolley": 1,
+        "peakVolley": 7,
+        "bossHitTick": 1983,
+        "firstWarningTick": 1994,
+        "fanTick": null,
+        "supplyCrossing": null,
+        "enemyTotal": 48,
+        "frameTick": 1995,
+        "end": {
+          "tick": 2334,
+          "status": "won",
+          "cause": "finish",
+          "count": 20,
+          "weapon": 4,
+          "segment": 1,
+          "progress": 100,
+          "kills": 31,
+          "destroyed": 6,
+          "gates": [
+            {
+              "row": 1,
+              "side": 0,
+              "choice": "+3",
+              "count": 4,
+              "tick": 540
+            },
+            {
+              "row": 2,
+              "side": 1,
+              "choice": "+4",
+              "count": 8,
+              "tick": 897
+            },
+            {
+              "row": 3,
+              "side": 0,
+              "choice": "+5",
+              "count": 13,
+              "tick": 1254
+            },
+            {
+              "row": 4,
+              "side": 1,
+              "choice": "+4",
+              "count": 17,
+              "tick": 1611
+            },
+            {
+              "row": 5,
+              "side": 0,
+              "choice": "+3",
+              "count": 20,
+              "tick": 1967
+            }
+          ],
+          "targets": [
+            {
+              "id": 6,
+              "type": "tnt",
+              "hp": 0
+            },
+            {
+              "id": 8,
+              "type": "barrel",
+              "hp": 0
+            },
+            {
+              "id": 9,
+              "type": "barrel",
+              "hp": 0
+            },
+            {
+              "id": 10,
+              "type": "barrel",
+              "hp": 0
+            },
+            {
+              "id": 11,
+              "type": "barrel",
+              "hp": 0
+            },
+            {
+              "id": 13,
+              "type": "crowd",
+              "hp": 8
+            },
+            {
+              "id": 14,
+              "type": "crowd",
+              "hp": 0
+            },
+            {
+              "id": 15,
+              "type": "tnt",
+              "hp": 0
+            },
+            {
+              "id": 16,
+              "type": "crowd",
+              "hp": 9
+            },
+            {
+              "id": 19,
+              "type": "boss",
+              "hp": 0
+            }
+          ]
+        }
+      },
+      "P2": {
+        "startCount": 1,
+        "gates": [
+          [
+            "+1",
+            "−1"
+          ],
+          [
+            "−2",
+            "−1"
+          ],
+          [
+            "+1",
+            "−3"
+          ],
+          [
+            "+5"
+          ],
+          [
+            "+3",
+            "−5"
+          ],
+          [
+            "−6",
+            "+4"
+          ]
+        ],
+        "firstVolley": 1,
+        "peakVolley": 7,
+        "bossHitTick": 1981,
+        "firstWarningTick": 1994,
+        "fanTick": null,
+        "supplyCrossing": null,
+        "enemyTotal": 48,
+        "frameTick": 1157,
+        "end": {
+          "tick": 2192,
+          "status": "lost",
+          "cause": "boss",
+          "count": 0,
+          "weapon": 4,
+          "segment": 1,
+          "progress": 94.81,
+          "kills": 39,
+          "destroyed": 6,
+          "gates": [
+            {
+              "row": 1,
+              "side": 0,
+              "choice": "+1",
+              "count": 2,
+              "tick": 841
+            },
+            {
+              "row": 2,
+              "side": 1,
+              "choice": "−1",
+              "count": 1,
+              "tick": 961
+            },
+            {
+              "row": 3,
+              "side": 0,
+              "choice": "+1",
+              "count": 2,
+              "tick": 1081
+            },
+            {
+              "row": 4,
+              "side": 0,
+              "choice": "+5",
+              "count": 7,
+              "tick": 1201
+            },
+            {
+              "row": 5,
+              "side": 0,
+              "choice": "+3",
+              "count": 10,
+              "tick": 1584
+            },
+            {
+              "row": 6,
+              "side": 1,
+              "choice": "+4",
+              "count": 13,
+              "tick": 1967
+            }
+          ],
+          "targets": [
+            {
+              "id": 7,
+              "type": "tnt",
+              "hp": 0
+            },
+            {
+              "id": 9,
+              "type": "barrel",
+              "hp": 0
+            },
+            {
+              "id": 10,
+              "type": "barrel",
+              "hp": 0
+            },
+            {
+              "id": 11,
+              "type": "barrel",
+              "hp": 0
+            },
+            {
+              "id": 12,
+              "type": "barrel",
+              "hp": 0
+            },
+            {
+              "id": 14,
+              "type": "crowd",
+              "hp": 7
+            },
+            {
+              "id": 15,
+              "type": "crowd",
+              "hp": 0
+            },
+            {
+              "id": 16,
+              "type": "tnt",
+              "hp": 0
+            },
+            {
+              "id": 17,
+              "type": "crowd",
+              "hp": 2
+            },
+            {
+              "id": 20,
+              "type": "boss",
+              "hp": 572
+            }
+          ]
+        }
+      },
+      "P3": {
+        "startCount": 3,
+        "gates": [
+          [
+            "+1",
+            "+3"
+          ],
+          [
+            "+1",
+            "+4"
+          ],
+          [
+            "+5"
+          ],
+          [
+            "+1",
+            "+4"
+          ],
+          [
+            "+1"
+          ]
+        ],
+        "firstVolley": 3,
+        "peakVolley": 7,
+        "bossHitTick": 1503,
+        "firstWarningTick": 1514,
+        "fanTick": null,
+        "supplyCrossing": {
+          "row": 5,
+          "side": 0,
+          "choice": "+1",
+          "count": 18,
+          "tick": 1627,
+          "bossHp": 260,
+          "bossMax": 420
+        },
+        "enemyTotal": 156,
+        "frameTick": 1591,
+        "end": {
+          "tick": 1896,
+          "status": "won",
+          "cause": "finish",
+          "count": 18,
+          "weapon": 4,
+          "segment": 1,
+          "progress": 100,
+          "kills": 139,
+          "destroyed": 5,
+          "gates": [
+            {
+              "row": 1,
+              "side": 0,
+              "choice": "+1",
+              "count": 4,
+              "tick": 301
+            },
+            {
+              "row": 2,
+              "side": 1,
+              "choice": "+4",
+              "count": 8,
+              "tick": 597
+            },
+            {
+              "row": 3,
+              "side": 0,
+              "choice": "+5",
+              "count": 13,
+              "tick": 894
+            },
+            {
+              "row": 4,
+              "side": 1,
+              "choice": "+4",
+              "count": 17,
+              "tick": 1191
+            },
+            {
+              "row": 5,
+              "side": 0,
+              "choice": "+1",
+              "count": 18,
+              "tick": 1627
+            }
+          ],
+          "targets": [
+            {
+              "id": 6,
+              "type": "barrel",
+              "hp": 0
+            },
+            {
+              "id": 7,
+              "type": "barrel",
+              "hp": 0
+            },
+            {
+              "id": 8,
+              "type": "barrel",
+              "hp": 0
+            },
+            {
+              "id": 9,
+              "type": "barrel",
+              "hp": 0
+            },
+            {
+              "id": 11,
+              "type": "crowd",
+              "hp": 17
+            },
+            {
+              "id": 12,
+              "type": "crowd",
+              "hp": 0
+            },
+            {
+              "id": 13,
+              "type": "crowd",
+              "hp": 0
+            },
+            {
+              "id": 14,
+              "type": "tnt",
+              "hp": 0
+            },
+            {
+              "id": 15,
+              "type": "crowd",
+              "hp": 0
+            },
+            {
+              "id": 18,
+              "type": "boss",
+              "hp": 0
+            }
+          ]
+        }
+      },
+      "P4": {
+        "startCount": 4,
+        "gates": [
+          [
+            "+3",
+            "−1"
+          ],
+          [
+            "÷2",
+            "×2"
+          ],
+          [
+            "+6",
+            "−3"
+          ],
+          [
+            "+5"
+          ],
+          [
+            "+3",
+            "−5"
+          ],
+          [
+            "×7",
+            "−5",
+            "−2",
+            "+4"
+          ]
+        ],
+        "firstVolley": 4,
+        "peakVolley": 7,
+        "bossHitTick": null,
+        "firstWarningTick": null,
+        "fanTick": 378,
+        "supplyCrossing": null,
+        "enemyTotal": 120,
+        "frameTick": 2038,
+        "end": {
+          "tick": 2160,
+          "status": "won",
+          "cause": "finish",
+          "count": 196,
+          "weapon": 4,
+          "segment": 1,
+          "progress": 100,
+          "kills": 120,
+          "destroyed": 5,
+          "gates": [
+            {
+              "row": 1,
+              "side": 0,
+              "choice": "+3",
+              "count": 7,
+              "tick": 241
+            },
+            {
+              "row": 2,
+              "side": 1,
+              "choice": "×2",
+              "count": 14,
+              "tick": 562
+            },
+            {
+              "row": 3,
+              "side": 0,
+              "choice": "+6",
+              "count": 20,
+              "tick": 883
+            },
+            {
+              "row": 4,
+              "side": 0,
+              "choice": "+5",
+              "count": 25,
+              "tick": 1205
+            },
+            {
+              "row": 5,
+              "side": 0,
+              "choice": "+3",
+              "count": 28,
+              "tick": 1526
+            },
+            {
+              "row": 6,
+              "side": 0,
+              "choice": "×7",
+              "count": 196,
+              "tick": 2082
+            }
+          ],
+          "targets": [
+            {
+              "id": 7,
+              "type": "barrel",
+              "hp": 0
+            },
+            {
+              "id": 8,
+              "type": "barrel",
+              "hp": 0
+            },
+            {
+              "id": 9,
+              "type": "barrel",
+              "hp": 0
+            },
+            {
+              "id": 10,
+              "type": "barrel",
+              "hp": 0
+            },
+            {
+              "id": 12,
+              "type": "crowd",
+              "hp": 0
+            },
+            {
+              "id": 13,
+              "type": "crowd",
+              "hp": 0
+            },
+            {
+              "id": 14,
+              "type": "crowd",
+              "hp": 0
+            },
+            {
+              "id": 15,
+              "type": "tnt",
+              "hp": 0
+            },
+            {
+              "id": 16,
+              "type": "crowd",
+              "hp": 0
+            }
+          ]
+        }
+      },
+      "P5": {
+        "startCount": 3,
+        "gates": [
+          [
+            "+1"
+          ],
+          [
+            "+1",
+            "+4"
+          ],
+          [
+            "+1"
+          ],
+          [
+            "+5"
+          ],
+          [
+            "+1"
+          ],
+          [
+            "+1",
+            "+4"
+          ],
+          [
+            "+1"
+          ]
+        ],
+        "firstVolley": 3,
+        "peakVolley": 7,
+        "bossHitTick": null,
+        "firstWarningTick": null,
+        "fanTick": null,
+        "supplyCrossing": null,
+        "enemyTotal": 204,
+        "frameTick": 894,
+        "end": {
+          "tick": 1920,
+          "status": "won",
+          "cause": "finish",
+          "count": 20,
+          "weapon": 4,
+          "segment": 1,
+          "progress": 100,
+          "kills": 106,
+          "destroyed": 5,
+          "gates": [
+            {
+              "row": 1,
+              "side": 0,
+              "choice": "+1",
+              "count": 4,
+              "tick": 181
+            },
+            {
+              "row": 2,
+              "side": 1,
+              "choice": "+4",
+              "count": 8,
+              "tick": 418
+            },
+            {
+              "row": 3,
+              "side": 0,
+              "choice": "+1",
+              "count": 9,
+              "tick": 656
+            },
+            {
+              "row": 4,
+              "side": 0,
+              "choice": "+5",
+              "count": 14,
+              "tick": 894
+            },
+            {
+              "row": 5,
+              "side": 0,
+              "choice": "+1",
+              "count": 15,
+              "tick": 1132
+            },
+            {
+              "row": 6,
+              "side": 1,
+              "choice": "+4",
+              "count": 19,
+              "tick": 1370
+            },
+            {
+              "row": 7,
+              "side": 0,
+              "choice": "+1",
+              "count": 20,
+              "tick": 1607
+            }
+          ],
+          "targets": [
+            {
+              "id": 8,
+              "type": "barrel",
+              "hp": 0
+            },
+            {
+              "id": 9,
+              "type": "barrel",
+              "hp": 0
+            },
+            {
+              "id": 10,
+              "type": "barrel",
+              "hp": 0
+            },
+            {
+              "id": 11,
+              "type": "barrel",
+              "hp": 0
+            },
+            {
+              "id": 13,
+              "type": "crowd",
+              "hp": 14
+            },
+            {
+              "id": 14,
+              "type": "crowd",
+              "hp": 18
+            },
+            {
+              "id": 15,
+              "type": "crowd",
+              "hp": 11
+            },
+            {
+              "id": 16,
+              "type": "tnt",
+              "hp": 0
+            },
+            {
+              "id": 17,
+              "type": "crowd",
+              "hp": 11
+            },
+            {
+              "id": 18,
+              "type": "crowd",
+              "hp": 44
+            }
+          ]
+        }
+      },
+      "P6": {
+        "startCount": 3,
+        "gates": [
+          [
+            "+3",
+            "+1"
+          ],
+          [
+            "+1",
+            "+4"
+          ],
+          [
+            "+6",
+            "+1"
+          ],
+          [
+            "+5"
+          ],
+          [
+            "+5",
+            "+2"
+          ],
+          [
+            "+2",
+            "+7"
+          ],
+          [
+            "+11",
+            "+2"
+          ]
+        ],
+        "firstVolley": 3,
+        "peakVolley": 7,
+        "bossHitTick": null,
+        "firstWarningTick": null,
+        "fanTick": null,
+        "supplyCrossing": null,
+        "enemyTotal": 125,
+        "frameTick": 1194,
+        "end": {
+          "tick": 2160,
+          "status": "won",
+          "cause": "finish",
+          "count": 44,
+          "weapon": 4,
+          "segment": 2,
+          "progress": 100,
+          "kills": 118,
+          "destroyed": 5,
+          "gates": [
+            {
+              "row": 1,
+              "side": 0,
+              "choice": "+3",
+              "count": 6,
+              "tick": 301
+            },
+            {
+              "row": 2,
+              "side": 1,
+              "choice": "+4",
+              "count": 10,
+              "tick": 558
+            },
+            {
+              "row": 3,
+              "side": 0,
+              "choice": "+6",
+              "count": 16,
+              "tick": 816
+            },
+            {
+              "row": 4,
+              "side": 0,
+              "choice": "+5",
+              "count": 21,
+              "tick": 1074
+            },
+            {
+              "row": 5,
+              "side": 0,
+              "choice": "+5",
+              "count": 26,
+              "tick": 1332
+            },
+            {
+              "row": 6,
+              "side": 1,
+              "choice": "+7",
+              "count": 33,
+              "tick": 1590
+            },
+            {
+              "row": 7,
+              "side": 0,
+              "choice": "+11",
+              "count": 44,
+              "tick": 1847
+            }
+          ],
+          "targets": [
+            {
+              "id": 8,
+              "type": "barrel",
+              "hp": 0
+            },
+            {
+              "id": 9,
+              "type": "barrel",
+              "hp": 0
+            },
+            {
+              "id": 10,
+              "type": "barrel",
+              "hp": 0
+            },
+            {
+              "id": 11,
+              "type": "barrel",
+              "hp": 0
+            },
+            {
+              "id": 13,
+              "type": "crowd",
+              "hp": 0
+            },
+            {
+              "id": 14,
+              "type": "crowd",
+              "hp": 7
+            },
+            {
+              "id": 15,
+              "type": "crowd",
+              "hp": 0
+            },
+            {
+              "id": 16,
+              "type": "tnt",
+              "hp": 0
+            },
+            {
+              "id": 17,
+              "type": "crowd",
+              "hp": 0
+            }
+          ]
+        }
+      },
+      "P7": {
+        "startCount": 1,
+        "gates": [
+          [
+            "+6",
+            "−3"
+          ],
+          [
+            "−10",
+            "+4"
+          ],
+          [
+            "+4",
+            "−23"
+          ],
+          [
+            "−21",
+            "+4"
+          ],
+          [
+            "+4",
+            "−3"
+          ]
+        ],
+        "firstVolley": 1,
+        "peakVolley": 7,
+        "bossHitTick": null,
+        "firstWarningTick": null,
+        "fanTick": null,
+        "supplyCrossing": null,
+        "enemyTotal": 112,
+        "frameTick": 820,
+        "end": {
+          "tick": 864,
+          "status": "lost",
+          "cause": "gate",
+          "count": 0,
+          "weapon": 4,
+          "segment": 1,
+          "progress": 48,
+          "kills": 25,
+          "destroyed": 3,
+          "gates": [
+            {
+              "row": 1,
+              "side": 0,
+              "choice": "+6",
+              "count": 7,
+              "tick": 241
+            },
+            {
+              "row": 2,
+              "side": 1,
+              "choice": "+4",
+              "count": 11,
+              "tick": 552
+            },
+            {
+              "row": 3,
+              "side": 1,
+              "choice": "−23",
+              "count": 0,
+              "tick": 864
+            }
+          ],
+          "targets": [
+            {
+              "id": 6,
+              "type": "barrel",
+              "hp": 0
+            },
+            {
+              "id": 7,
+              "type": "barrel",
+              "hp": 0
+            },
+            {
+              "id": 8,
+              "type": "barrel",
+              "hp": 0
+            },
+            {
+              "id": 9,
+              "type": "barrel",
+              "hp": 32
+            },
+            {
+              "id": 10,
+              "type": "barrel",
+              "hp": 40
+            },
+            {
+              "id": 12,
+              "type": "crowd",
+              "hp": 0
+            },
+            {
+              "id": 13,
+              "type": "crowd",
+              "hp": 8
+            },
+            {
+              "id": 14,
+              "type": "crowd",
+              "hp": 34
+            },
+            {
+              "id": 15,
+              "type": "tnt",
+              "hp": 8
+            },
+            {
+              "id": 16,
+              "type": "crowd",
+              "hp": 45
+            }
+          ]
+        }
+      }
+    },
+    "offlineDesktop": {
+      "protocol": "file:",
+      "title": "潮岸突围 · Coastline Rush",
+      "width": 810,
+      "height": 1440,
+      "display": [
+        470,
+        835.546875
+      ],
+      "colors": 1301,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+    },
+    "liveClock": {
+      "before": [
+        0,
+        0,
+        0
+      ],
+      "after": [
+        9,
+        1.6110023877346211,
+        0.5175000000000001
+      ]
+    },
+    "liveTouch": {
+      "viewport": [
+        390,
+        844
+      ],
+      "after": [
+        11,
+        -1.8140461115801558,
+        0.6325000000000001
+      ],
+      "released": true
+    },
+    "touchTakeover": {
+      "viewport": [
+        390,
+        844
+      ],
+      "worldBefore": [
+        32,
+        -1.4697596473082462,
+        1.8400000000000016
+      ],
+      "worldAfter": [
+        56,
+        2.73,
+        3.220000000000004
+      ],
+      "inputCount": 56,
+      "inputSha": "8530b226385609f880640a2f687b73a2dee24af6c84f5db5d0868a181494f0b0",
+      "replayMatchesNode": true,
+      "stickReleased": true
+    },
+    "browserDefaultLoop": {
+      "end": {
+        "tick": 1800,
+        "status": "won",
+        "cause": "finish",
+        "count": 20,
+        "weapon": 4,
+        "segment": 1,
+        "progress": 100,
+        "kills": 38,
+        "destroyed": 5,
+        "gates": [
+          {
+            "row": 1,
+            "side": 0,
+            "choice": "+3",
+            "count": 4,
+            "tick": 199
+          },
+          {
+            "row": 2,
+            "side": 1,
+            "choice": "+4",
+            "count": 8,
+            "tick": 521
+          },
+          {
+            "row": 3,
+            "side": 0,
+            "choice": "+5",
+            "count": 13,
+            "tick": 843
+          },
+          {
+            "row": 4,
+            "side": 1,
+            "choice": "+4",
+            "count": 17,
+            "tick": 1165
+          },
+          {
+            "row": 5,
+            "side": 0,
+            "choice": "+3",
+            "count": 20,
+            "tick": 1487
+          }
+        ],
+        "targets": [
+          {
+            "id": 6,
+            "type": "barrel",
+            "hp": 0
+          },
+          {
+            "id": 7,
+            "type": "barrel",
+            "hp": 0
+          },
+          {
+            "id": 8,
+            "type": "barrel",
+            "hp": 0
+          },
+          {
+            "id": 9,
+            "type": "barrel",
+            "hp": 0
+          },
+          {
+            "id": 11,
+            "type": "crowd",
+            "hp": 1
+          },
+          {
+            "id": 12,
+            "type": "crowd",
+            "hp": 0
+          },
+          {
+            "id": 13,
+            "type": "tnt",
+            "hp": 0
+          },
+          {
+            "id": 14,
+            "type": "crowd",
+            "hp": 9
+          }
+        ]
+      },
+      "seekTick": 990,
+      "inputSha": "d4b259b70f8d08eb4ea1c33534b9c4e870720abb5dd59dc2bcf85015a8a115c3"
+    },
+    "skinReplay": {
+      "tick": 990,
+      "sameSummary": true,
+      "differentPixels": true
+    },
+    "browserBoss": {
+      "atTick": 1514,
+      "loss": {
+        "tick": 1583,
+        "status": "lost",
+        "cause": "boss",
+        "count": 0,
+        "weapon": 2,
+        "segment": 1,
+        "progress": 87.94,
+        "kills": 0,
+        "destroyed": 0,
+        "gates": [
+          {
+            "row": 1,
+            "side": 0,
+            "choice": "+3",
+            "count": 13,
+            "tick": 199
+          },
+          {
+            "row": 2,
+            "side": 1,
+            "choice": "+4",
+            "count": 17,
+            "tick": 521
+          },
+          {
+            "row": 3,
+            "side": 0,
+            "choice": "+5",
+            "count": 21,
+            "tick": 843
+          },
+          {
+            "row": 4,
+            "side": 1,
+            "choice": "+4",
+            "count": 25,
+            "tick": 1165
+          },
+          {
+            "row": 5,
+            "side": 0,
+            "choice": "+3",
+            "count": 28,
+            "tick": 1487
+          }
+        ],
+        "targets": [
+          {
+            "id": 6,
+            "type": "barrel",
+            "hp": 8
+          },
+          {
+            "id": 8,
+            "type": "crowd",
+            "hp": 8
+          },
+          {
+            "id": 9,
+            "type": "tnt",
+            "hp": 4
+          },
+          {
+            "id": 10,
+            "type": "boss",
+            "hp": 420
+          }
+        ]
+      }
+    },
+    "panel": {
+      "controls": [
+        "startCount",
+        "firstGate",
+        "duration",
+        "roadWidth",
+        "gateRows",
+        "gateMode",
+        "gateLayout",
+        "gateScale",
+        "openingHook",
+        "barrels",
+        "barrelHp",
+        "waves",
+        "crowdScale",
+        "enemySpeed",
+        "obstacles",
+        "upgrades",
+        "weaponCap",
+        "attackScale",
+        "autoFire",
+        "fanFire",
+        "runSpeed",
+        "turnSpeed",
+        "inertia",
+        "forwardControl",
+        "twoStage",
+        "stageAt",
+        "stageBoost",
+        "boss",
+        "bossHp",
+        "bossWarning",
+        "ending",
+        "skin",
+        "camera",
+        "visualCap",
+        "showHint",
+        "showEnemyTotal",
+        "demoStyle",
+        "showProgress"
+      ],
+      "applied": {
+        "startCount": 7,
+        "boss": true
+      }
+    },
+    "highLevelIntents": {
+      "tick": 48,
+      "leftX": -1.4886020356640135,
+      "rightX": 1.0951185848509863,
+      "inputSha": "a0df3e23741bc99cc497648636e9b76fc8d2c77c2d2c20e1080518dcda5cdf2a",
+      "sameSummary": true
+    },
+    "recording": {
+      "decoder": "ffprobe -count_frames",
+      "samples": [
+        {
+          "bytes": 185417,
+          "type": "video/mp4",
+          "settings": true,
+          "startTick": 4,
+          "endTick": 16,
+          "summary": {
+            "tick": 16,
+            "status": "running",
+            "cause": "",
+            "count": 7,
+            "weapon": 1,
+            "segment": 1,
+            "progress": 0.89,
+            "kills": 0,
+            "destroyed": 0,
+            "gates": [],
+            "targets": [
+              {
+                "id": 6,
+                "type": "barrel",
+                "hp": 8
+              },
+              {
+                "id": 8,
+                "type": "crowd",
+                "hp": 8
+              },
+              {
+                "id": 9,
+                "type": "tnt",
+                "hp": 4
+              },
+              {
+                "id": 10,
+                "type": "boss",
+                "hp": 420
+              }
+            ]
+          },
+          "replayLength": 16,
+          "video": {
+            "codec_name": "h264",
+            "width": 810,
+            "height": 1440,
+            "duration": "0.200000",
+            "nb_read_frames": "6"
+          },
+          "sha256": "5d2ceb310004192373fa5aafeadbdc69834c807a5d0e4749e581ef9f2292867c",
+          "decoderExit": 0,
+          "decoderError": ""
+        },
+        {
+          "bytes": 579637,
+          "type": "video/mp4",
+          "settings": true,
+          "startTick": 4,
+          "endTick": 64,
+          "summary": {
+            "tick": 64,
+            "status": "running",
+            "cause": "",
+            "count": 7,
+            "weapon": 1,
+            "segment": 1,
+            "progress": 3.56,
+            "kills": 0,
+            "destroyed": 0,
+            "gates": [],
+            "targets": [
+              {
+                "id": 6,
+                "type": "barrel",
+                "hp": 8
+              },
+              {
+                "id": 8,
+                "type": "crowd",
+                "hp": 8
+              },
+              {
+                "id": 9,
+                "type": "tnt",
+                "hp": 4
+              },
+              {
+                "id": 10,
+                "type": "boss",
+                "hp": 420
+              }
+            ]
+          },
+          "replayLength": 64,
+          "video": {
+            "codec_name": "h264",
+            "width": 810,
+            "height": 1440,
+            "duration": "1.000000",
+            "nb_read_frames": "30"
+          },
+          "sha256": "fd58d4809027491bcf7d4d64818224c0a7ac2695cac6a793aaf20d53c8cd7dc4",
+          "decoderExit": 0,
+          "decoderError": ""
+        }
+      ]
+    },
+    "presetButtons": [
+      {
+        "id": "P0",
+        "label": "早门扩编默认母版",
+        "autoTicks": [
+          0,
+          5
+        ],
+        "takeoverTick": 6,
+        "dragX": [
+          -1.0047032329720877,
+          -0.21310618030031522
+        ],
+        "selected": "P0",
+        "editedStartCount": [
+          1,
+          2
+        ],
+        "restartedAt": 0,
+        "keyframeTick": 154,
+        "browserTerminal": "won"
+      },
+      {
+        "id": "P1",
+        "label": "先跑打 · 巨人关巨人关母版",
+        "autoTicks": [
+          0,
+          5
+        ],
+        "takeoverTick": 6,
+        "dragX": [
+          0,
+          1.0047032329720877
+        ],
+        "selected": "P1",
+        "editedStartCount": [
+          1,
+          2
+        ],
+        "restartedAt": 0,
+        "keyframeTick": 1995,
+        "browserTerminal": "won"
+      },
+      {
+        "id": "P2",
+        "label": "潮岸单街主参考 · KOA_18888U01",
+        "autoTicks": [
+          0,
+          5
+        ],
+        "takeoverTick": 6,
+        "dragX": [
+          0,
+          1.0047032329720877
+        ],
+        "selected": "P2",
+        "editedStartCount": [
+          1,
+          2
+        ],
+        "restartedAt": 0,
+        "keyframeTick": 1157,
+        "browserTerminal": "lost"
+      },
+      {
+        "id": "P3",
+        "label": "过门火力覆盖57889",
+        "autoTicks": [
+          0,
+          5
+        ],
+        "takeoverTick": 6,
+        "dragX": [
+          -0.3718753655609107,
+          0.6094838757587044
+        ],
+        "selected": "P3",
+        "editedStartCount": [
+          3,
+          4
+        ],
+        "restartedAt": 0,
+        "keyframeTick": 1591,
+        "browserTerminal": "won"
+      },
+      {
+        "id": "P4",
+        "label": "覆盖后多门尾e1023",
+        "autoTicks": [
+          0,
+          5
+        ],
+        "takeoverTick": 6,
+        "dragX": [
+          -1.0047032329720877,
+          -0.21310618030031522
+        ],
+        "selected": "P4",
+        "editedStartCount": [
+          4,
+          5
+        ],
+        "restartedAt": 0,
+        "keyframeTick": 2038,
+        "tailChoices": [
+          "×7",
+          "−5",
+          "−2",
+          "+4"
+        ],
+        "browserTerminal": "won"
+      },
+      {
+        "id": "P5",
+        "label": "敌方计数下降1e201",
+        "autoTicks": [
+          0,
+          5
+        ],
+        "takeoverTick": 6,
+        "dragX": [
+          -1.0047032329720877,
+          -0.21310618030031522
+        ],
+        "selected": "P5",
+        "editedStartCount": [
+          3,
+          4
+        ],
+        "restartedAt": 0,
+        "keyframeTick": 894,
+        "visibleEnemyCounts": [
+          204,
+          165
+        ],
+        "browserTerminal": "won"
+      },
+      {
+        "id": "P6",
+        "label": "二段切关再提升57f6e",
+        "autoTicks": [
+          0,
+          5
+        ],
+        "takeoverTick": 8,
+        "dragX": [
+          -0.4211406890077378,
+          0.39570098303795787
+        ],
+        "selected": "P6",
+        "editedStartCount": [
+          3,
+          4
+        ],
+        "restartedAt": 0,
+        "keyframeTick": 1194,
+        "browserTerminal": "won"
+      },
+      {
+        "id": "P7",
+        "label": "选错的代价13d0e · 品牌待验证",
+        "autoTicks": [
+          0,
+          4
+        ],
+        "takeoverTick": 7,
+        "dragX": [
+          -1.1990400846751397,
+          -0.20082066897323836
+        ],
+        "selected": "P7",
+        "editedStartCount": [
+          1,
+          2
+        ],
+        "restartedAt": 0,
+        "keyframeTick": 820,
+        "browserTerminal": "lost",
+        "manualGateFork": [
+          {
+            "before": [
+              808,
+              1.4368729444565065,
+              46.45999999999954,
+              9
+            ],
+            "crossed": {
+              "row": 3,
+              "side": 0,
+              "choice": "+4",
+              "count": 13,
+              "tick": 864
+            }
+          },
+          {
+            "before": [
+              808,
+              1.4368729444565065,
+              46.45999999999954,
+              9
+            ],
+            "crossed": {
+              "row": 3,
+              "side": 1,
+              "choice": "−23",
+              "count": 0,
+              "tick": 864
+            }
+          }
+        ]
+      }
+    ],
+    "browserDiagnostics": {
+      "uncaught": [],
+      "externalRequests": []
+    }
+  },
+  "frames": [
+    {
+      "path": "C:\\Users\\Administrator\\k2_008p01\\dispatch_presets\\evidence\\qa-desktop.png",
+      "width": 1280,
+      "height": 900,
+      "sha256": "99d85dd6718787ce3d8c70c96d3f7f343ad12f7fe054ef04b6fa801f6268e6f2"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\k2_008p01\\dispatch_presets\\evidence\\qa-opening.png",
+      "width": 810,
+      "height": 1440,
+      "sha256": "8cc696fe5038b51c5d8a18361907dc8f49e55927fa5ca99c7c550e0c6c781669"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\k2_008p01\\dispatch_presets\\evidence\\qa-touch-drag.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "baec77cfaa6dcce77638c1f3a2dc04734bd39d12648e238e3a832466e737a752"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\k2_008p01\\dispatch_presets\\evidence\\qa-midgame.png",
+      "width": 810,
+      "height": 1440,
+      "sha256": "418b56de5c37f73a9d927c76180783d68da600b91c70c3a09da52c8bb7adaa12"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\k2_008p01\\dispatch_presets\\evidence\\qa-finish.png",
+      "width": 810,
+      "height": 1440,
+      "sha256": "70794ab772ab5f755bb113f9306a14ca5e1b6c53c7a7150ccd93313bc76e64d9"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\k2_008p01\\dispatch_presets\\evidence\\qa-boss-warning.png",
+      "width": 810,
+      "height": 1440,
+      "sha256": "c4b2feced8459f6b0b18746d2746ab2d43b4f3e7f8f80272c2b2c266764bd1c0"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\k2_008p01\\dispatch_presets\\evidence\\qa-retry.png",
+      "width": 810,
+      "height": 1440,
+      "sha256": "171f3be9330660ed66872f13078894ad5140e1af113418ec38a5d6a23fb750d0"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\k2_008p01\\dispatch_presets\\evidence\\qa-settings.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "4db99f539a8bf26c9426089629c1604c8fecee792d57570dfa295e542e199aef"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\k2_008p01\\dispatch_presets\\evidence\\qa-preset-P0.png",
+      "width": 810,
+      "height": 1440,
+      "sha256": "5a7beb2dda5ef8715405957313991595ce28d23521f62806ec50322925ef0c6e"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\k2_008p01\\dispatch_presets\\evidence\\qa-preset-P1.png",
+      "width": 810,
+      "height": 1440,
+      "sha256": "8fd4f69bcd38c49e02e616e9ca60b9216ac2e7f31ae1b6a781ec8d5a5815b212"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\k2_008p01\\dispatch_presets\\evidence\\qa-preset-P2.png",
+      "width": 810,
+      "height": 1440,
+      "sha256": "73f13f9bc2023b84be87d37dfe9d609e4e1ba2fa7a368759769e7c8b34f83f1d"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\k2_008p01\\dispatch_presets\\evidence\\qa-preset-P2-retry.png",
+      "width": 810,
+      "height": 1440,
+      "sha256": "99a47c07bc5944816671eabd9b67ce52960fe498bd919e407afc0fbd24d0014b"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\k2_008p01\\dispatch_presets\\evidence\\qa-preset-P3.png",
+      "width": 810,
+      "height": 1440,
+      "sha256": "176522a4d47b13f1f02bc245c9b7bbb961f5e94f82a8bfdb8400fcccd1603ffe"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\k2_008p01\\dispatch_presets\\evidence\\qa-preset-P4.png",
+      "width": 810,
+      "height": 1440,
+      "sha256": "0db26e6b55bfff2229f70b2ca8fb004ff725920a76811ca8775483295d168d89"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\k2_008p01\\dispatch_presets\\evidence\\qa-preset-P5.png",
+      "width": 810,
+      "height": 1440,
+      "sha256": "dc267dd280ea58e3d23db5e4c55f4cae1fbe0afe6037abecf463b0a3f8db9f86"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\k2_008p01\\dispatch_presets\\evidence\\qa-preset-P6.png",
+      "width": 810,
+      "height": 1440,
+      "sha256": "c0b11f6d8677178a9e9eb6862f3d5304cffae77136a147fb8dd9588c380f0b3b"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\k2_008p01\\dispatch_presets\\evidence\\qa-preset-P7.png",
+      "width": 810,
+      "height": 1440,
+      "sha256": "1b8f1e144b5d311dc196041ee5e17f24e545d8a5d316a91b283826dfa302cb2d"
+    }
+  ],
+  "sha256": "c211ab215f040cafcd5587ba21a9a5e8fbe0ff3a31081022022a4f9f8119a295",
+  "result": "PASS"
+}

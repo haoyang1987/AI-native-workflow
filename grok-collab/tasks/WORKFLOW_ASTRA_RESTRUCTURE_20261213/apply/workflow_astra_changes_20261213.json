@@ -1,0 +1,1340 @@
+{
+  "baseline": "b5015be44d693f981dae133d677fcdf3520fcba0",
+  "roots": {
+    "repo": "D:\\orca\\AI-native-workflow",
+    "rules_box": "C:\\Users\\Administrator\\workflow_astra_restructure_20261213\\apply_src\\rules_box"
+  },
+  "counts": {
+    "repo": {
+      "M": 57,
+      "D": 41,
+      "A": 13
+    },
+    "rules_box": {
+      "M": 16,
+      "A": 5
+    }
+  },
+  "reference": {
+    "deliverables/workflow_astra_restructure_20261213.html": "480d55b9865536bda642e26f5ccd1f2d9df5e820fefc8d61dd48a98dc4c880f2",
+    "deliverables/workflow_astra_restructure_20261213.md": "10c7a11d41ba211005bea539fca53b4e46c2501b1ef55c75db73b45fe4a364ab"
+  },
+  "groups": [
+    {
+      "group": "入口与分工",
+      "recommendation": "§01、§02 第 01–03、08–09、11–15、17 条",
+      "change": "盒子入口按四层资料导航。授权内允许同一 Codex 连续交付，Jarvis 管主本，按任务选能力，owner 跟进结果。"
+    },
+    {
+      "group": "制作与专业判断",
+      "recommendation": "§02 第 04–07、14、17 条、§03",
+      "change": "抽出共用制作要求，按意图加载。常规由 Codex 冻结、实现、验证，指定对照才双路。首版布局、逐帧、实拖与人工终验保留。"
+    },
+    {
+      "group": "执行与回执",
+      "recommendation": "§02 第 01–03、08–11、14–15 条、§03",
+      "change": "只维护一份模型和设备配置。增加离线校验、同版复用、待答锁与通知防重判定。区分会话整理、运行锁和截止。"
+    },
+    {
+      "group": "主卡与拍板",
+      "recommendation": "§02 第 08–09、13–15、17 条",
+      "change": "执行者只交变化与证据，Jarvis 写 TASK 和 BRIEF。汇总字段不再触发派发。"
+    },
+    {
+      "group": "试行文本",
+      "recommendation": "§02 第 12 条",
+      "change": "已采纳内容归入对应正文，原文件改为历史指针，完整试行记录逐字节归档。"
+    },
+    {
+      "group": "共享入口与授权",
+      "recommendation": "§01、§02 第 01–04、08–09、13–17 条、§04",
+      "change": "移除口令、自动领题、旧型号注入、强制议题记忆及固定并发。保留隔离、审批、分工和十条发行先验。"
+    },
+    {
+      "group": "按阶段交付与版本范围",
+      "recommendation": "§02 第 08、14–17 条、§03–04",
+      "change": "版本只下发到获准目标，项目事实不跨项目。协作、能力查验和周报改用当前主本与已验证增量。"
+    },
+    {
+      "group": "实验与复盘",
+      "recommendation": "§02 第 07、14、17 条、§03、§05 阶段 2",
+      "change": "从假设追到变体、投放、观察、决策和候选经验。离线核对同口径数据，分开失败、未成熟与冲突。"
+    },
+    {
+      "group": "看板专属文件",
+      "recommendation": "§02 第 01、13 条、§04",
+      "change": "报告逐项列出的 20 个集成文件、5 份说明、4 份绑定移出活动目录，逐字节副本在 evidence/apply/retired/。"
+    },
+    {
+      "group": "旧模型策略归档",
+      "recommendation": "§02 第 01、12–13 条、§04",
+      "change": "撤出默认读取，完整保留原文，归档页增加历史说明。单列，不计入 29 项。"
+    },
+    {
+      "group": "清理看板专属依赖",
+      "recommendation": "§04 依赖 ③④",
+      "change": "移出 8 个旧启停、试用与监控文件及 3 个采集文件。原件在 evidence/apply/retired-integrations/。仅处理本地源码。"
+    },
+    {
+      "group": "保留通用集成",
+      "recommendation": "§02 第 01、13–15 条、§04 依赖 ①③④",
+      "change": "规则镜像改用当前七份仓内文件，保留独立脱敏。通用执行器解除旧路径依赖，独立冒烟检查显式核对型号和强度。"
+    },
+    {
+      "group": "只读 Git 查询",
+      "recommendation": "§03、§04、§05 阶段 0",
+      "change": "status 只读本地跟踪快照，不发起 fetch。保留同步工具和历史状态排除测试。"
+    },
+    {
+      "group": "作业身份、预检与恢复",
+      "recommendation": "§02 第 09–11、14–15 条、§03、§05 阶段 0–1",
+      "change": "拆开查询和恢复。按作业选依赖，以内容、代码、规格和工具标识执行。增加 PC 纯本地汇总，强化暂存验收。"
+    },
+    {
+      "group": "外调与账本",
+      "recommendation": "§02 第 10、14、17 条、§03、§05 阶段 0–1",
+      "change": "默认本地，按动作检查项目、对象、计价上限和批准范围。固定生产账本，受理不明先对账。"
+    },
+    {
+      "group": "规格、分批生产与复核",
+      "recommendation": "§02 第 04–07、10、14、17 条、§03、§05 阶段 2–3",
+      "change": "支持显式项目和基础规格，分开预览、入选母版和全量。标出机器消费与需人工审阅的字段，按范围检查证据。含入口、使用说明和合成测试。"
+    },
+    {
+      "group": "完成后单次测量",
+      "recommendation": "§02 第 15 条、§03、§05 阶段 4",
+      "change": "收到已有作业通知后一次读取持久事件，分开排队和审批间隔。测量不提交作业、不轮询。"
+    }
+  ],
+  "files": [
+    {
+      "root": "repo",
+      "path": "AGENTS.md",
+      "action": "M",
+      "group": "共享入口与授权",
+      "recommendation": "§01、§02 第 01–04、08–09、13–17 条、§04",
+      "before_sha256": "64301dedeb271a4d18bf902e9443c989a4dbe5d537f3f7b96050d4a5585d5234",
+      "after_sha256": "4b52694fafb37a6c5b6626a8f56da0f1b9b3c6d0bb72e19e2c767613ff018381"
+    },
+    {
+      "root": "repo",
+      "path": "README.md",
+      "action": "M",
+      "group": "共享入口与授权",
+      "recommendation": "§01、§02 第 01–04、08–09、13–17 条、§04",
+      "before_sha256": "aedf288b38cf92d5fe7bbfade08b1f42493b41f3212a42abb6cfd7c6779f969a",
+      "after_sha256": "0cf6b7a61ea5f32a228acf12971676bc73eb36b6b9221616d7d8242c921b8071"
+    },
+    {
+      "root": "repo",
+      "path": "docs/ai-initiative-weekly-review.md",
+      "action": "M",
+      "group": "按阶段交付与版本范围",
+      "recommendation": "§02 第 08、14–17 条、§03–04",
+      "before_sha256": "e475b10f474de1901705d316c0d0181d0f0e258b1febfc5b73c5cf6029216d5a",
+      "after_sha256": "b8f91b06584f51777cea92206374ee1120120b10d8c7939a1c9da094df602fe3"
+    },
+    {
+      "root": "repo",
+      "path": "docs/architecture.md",
+      "action": "M",
+      "group": "共享入口与授权",
+      "recommendation": "§01、§02 第 01–04、08–09、13–17 条、§04",
+      "before_sha256": "7f0a3b11b26566f78e6dce2b69ff81d168bea3b120cebe9d73df972b4ba3564e",
+      "after_sha256": "3fd7b09e7b440b7c5b98aae2968e7aeef311bf547abb8793ddf9977f9852f377"
+    },
+    {
+      "root": "repo",
+      "path": "docs/architecture/tri-engine-grokbot-gemini-codex.md",
+      "action": "M",
+      "group": "共享入口与授权",
+      "recommendation": "§01、§02 第 01–04、08–09、13–17 条、§04",
+      "before_sha256": "b87cf19d25ed35d028a44f6193dca500ff7f87d9463f8d263b7381fdd4f7596e",
+      "after_sha256": "a788ff83ee0fa88d6998035d9121987e3979d15004ea2c667733e8486325bfde"
+    },
+    {
+      "root": "repo",
+      "path": "docs/capability-inventory.md",
+      "action": "M",
+      "group": "按阶段交付与版本范围",
+      "recommendation": "§02 第 08、14–17 条、§03–04",
+      "before_sha256": "98fc129fc5d00b582d9e5b841497fb67167a8f545811371cbc690af47439c8e1",
+      "after_sha256": "4aee64d7da500b7b1664330f0f34495ac7667bc02319e99898ce4cea88c7abf8"
+    },
+    {
+      "root": "repo",
+      "path": "docs/collaboration-pilot.md",
+      "action": "M",
+      "group": "共享入口与授权",
+      "recommendation": "§01、§02 第 01–04、08–09、13–17 条、§04",
+      "before_sha256": "c87bcafc9375568abb04cb4feb84cfb16af15ce3ded0877d7db434373833fbf9",
+      "after_sha256": "4162b1d3480fa6a2205d68f0722753e4c547bdd7240145e5a0336238af750015"
+    },
+    {
+      "root": "repo",
+      "path": "docs/github-sync.md",
+      "action": "M",
+      "group": "按阶段交付与版本范围",
+      "recommendation": "§02 第 08、14–17 条、§03–04",
+      "before_sha256": "8de4e1a4e88b14c995efe9b65013c84f595ca4c1a792bc68034a96ffb63aa06b",
+      "after_sha256": "6e010d93abb1b2677634d2b7d378e6a3a1242970f7dcf632bd289315d3c7d9d6"
+    },
+    {
+      "root": "repo",
+      "path": "docs/model-routing-pilot-v1.md",
+      "action": "D",
+      "group": "旧模型策略归档",
+      "recommendation": "§02 第 01、12–13 条、§04",
+      "before_sha256": "d2b7307b31aa2524406205f8fd6f9b57bc579b403b8d9b3b4c390becfe2326d3",
+      "after_sha256": null,
+      "recovery": "evidence/apply/before.zip#repo/docs/model-routing-pilot-v1.md"
+    },
+    {
+      "root": "repo",
+      "path": "docs/operations.md",
+      "action": "M",
+      "group": "按阶段交付与版本范围",
+      "recommendation": "§02 第 08、14–17 条、§03–04",
+      "before_sha256": "5807e1fd76940c1807181778897001c9e2b001f3fbb9ec08059e0bffd226ceb4",
+      "after_sha256": "d0e2de7f028297dbc4c152bc5fe3a9518c5c7a542152c9f627639a773590116d"
+    },
+    {
+      "root": "repo",
+      "path": "docs/sozai-integration.md",
+      "action": "M",
+      "group": "按阶段交付与版本范围",
+      "recommendation": "§02 第 08、14–17 条、§03–04",
+      "before_sha256": "692aa714a7969d188275691b4b3693767b962452f154ad353904a365686ea87e",
+      "after_sha256": "d2b146518c65e19259d2f2eb7aa6542fcfacfccae3581ec183df5594193401bc"
+    },
+    {
+      "root": "repo",
+      "path": "docs/task-contract.md",
+      "action": "M",
+      "group": "按阶段交付与版本范围",
+      "recommendation": "§02 第 08、14–17 条、§03–04",
+      "before_sha256": "cf28fddc63e430ec23957b6adb0b09ad32fb45bc888b6cb43f4e4f9ee5755d5c",
+      "after_sha256": "824e2e521aa8f31feecda222b28a46ec9119bcb0874cd93a35fcf992384e7490"
+    },
+    {
+      "root": "repo",
+      "path": "docs/taskboard-delivery.md",
+      "action": "D",
+      "group": "看板专属文件",
+      "recommendation": "§02 第 01、13 条、§04",
+      "before_sha256": "7dabee4e83bf02d6740941b0165f50e9194b3603a084791a352afb9994b5aa84",
+      "after_sha256": null,
+      "recovery": "evidence/apply/retired/docs/taskboard-delivery.md"
+    },
+    {
+      "root": "repo",
+      "path": "docs/taskboard-issue-memory.md",
+      "action": "D",
+      "group": "看板专属文件",
+      "recommendation": "§02 第 01、13 条、§04",
+      "before_sha256": "5ec76df646585d74850b13207bee5cd1cba2522bfc9bf8e2b1270bcb7a6afdce",
+      "after_sha256": null,
+      "recovery": "evidence/apply/retired/docs/taskboard-issue-memory.md"
+    },
+    {
+      "root": "repo",
+      "path": "docs/taskboard-manual-dispatch.md",
+      "action": "D",
+      "group": "看板专属文件",
+      "recommendation": "§02 第 01、13 条、§04",
+      "before_sha256": "928132f563ac9b8ce1f2afdb6c3e522532d6a80c4ba38891525b660ac63976f3",
+      "after_sha256": null,
+      "recovery": "evidence/apply/retired/docs/taskboard-manual-dispatch.md"
+    },
+    {
+      "root": "repo",
+      "path": "docs/taskboard-projects/k1.md",
+      "action": "D",
+      "group": "看板专属文件",
+      "recommendation": "§02 第 01、13 条、§04",
+      "before_sha256": "6f01dab733d4adc9366d159fcea0237aa64f6b82e11466e2e90e1a0a292f5642",
+      "after_sha256": null,
+      "recovery": "evidence/apply/retired/docs/taskboard-projects/k1.md"
+    },
+    {
+      "root": "repo",
+      "path": "docs/taskboard-projects/k2.md",
+      "action": "D",
+      "group": "看板专属文件",
+      "recommendation": "§02 第 01、13 条、§04",
+      "before_sha256": "61feef531b90e33c225cd3f4a61db64ab859c1abf102303434acf01cd26a2ccc",
+      "after_sha256": null,
+      "recovery": "evidence/apply/retired/docs/taskboard-projects/k2.md"
+    },
+    {
+      "root": "repo",
+      "path": "docs/taskboard-projects/neo.md",
+      "action": "D",
+      "group": "看板专属文件",
+      "recommendation": "§02 第 01、13 条、§04",
+      "before_sha256": "0f34d45801683dd47c83462b662bbd2154b3834be7f4799cf80cb7835356832a",
+      "after_sha256": null,
+      "recovery": "evidence/apply/retired/docs/taskboard-projects/neo.md"
+    },
+    {
+      "root": "repo",
+      "path": "docs/taskboard-projects/shared.md",
+      "action": "D",
+      "group": "看板专属文件",
+      "recommendation": "§02 第 01、13 条、§04",
+      "before_sha256": "7af3802f0d2e154d914906de791b42d3583eabe9f45bf715ab5c3a48e7e739e4",
+      "after_sha256": null,
+      "recovery": "evidence/apply/retired/docs/taskboard-projects/shared.md"
+    },
+    {
+      "root": "repo",
+      "path": "docs/taskboard-serial-queue.md",
+      "action": "D",
+      "group": "看板专属文件",
+      "recommendation": "§02 第 01、13 条、§04",
+      "before_sha256": "6c430c3bb99c2aff28a295bc0d99d753e58b8deb7ba5a39d4a37661f69aa6ed7",
+      "after_sha256": null,
+      "recovery": "evidence/apply/retired/docs/taskboard-serial-queue.md"
+    },
+    {
+      "root": "repo",
+      "path": "docs/taskboard-workflow.md",
+      "action": "D",
+      "group": "看板专属文件",
+      "recommendation": "§02 第 01、13 条、§04",
+      "before_sha256": "ac8f0206b8f0ad0b34702b8beb148de75a0aec805de254e4134fff628a2f710a",
+      "after_sha256": null,
+      "recovery": "evidence/apply/retired/docs/taskboard-workflow.md"
+    },
+    {
+      "root": "repo",
+      "path": "integrations/executor-20x/README.md",
+      "action": "M",
+      "group": "保留通用集成",
+      "recommendation": "§02 第 01、13–15 条、§04 依赖 ①③④",
+      "before_sha256": "6063a02480479d61507c79545bdeb23243632e868f8d9742e09ca133b97e1d63",
+      "after_sha256": "b9414c0da2cf4cbbdbdbf2b2e87497c9998349dcb1477611a171dcbd8245cb66"
+    },
+    {
+      "root": "repo",
+      "path": "integrations/executor-20x/activate-production.mjs",
+      "action": "D",
+      "group": "清理看板专属依赖",
+      "recommendation": "§04 依赖 ③④",
+      "before_sha256": "072a7f5f0a00cfbe0245c81e51175c8cb2b09064fe6b35ffa820bc368135dae8",
+      "after_sha256": null,
+      "recovery": "evidence/apply/retired-integrations/executor-20x/activate-production.mjs"
+    },
+    {
+      "root": "repo",
+      "path": "integrations/executor-20x/finish-production-activation.mjs",
+      "action": "D",
+      "group": "清理看板专属依赖",
+      "recommendation": "§04 依赖 ③④",
+      "before_sha256": "9f23a2dab75d02bfe9efeb8c4eeac33be9fa5c87aa40bb851a1c3e0f87e9ad9a",
+      "after_sha256": null,
+      "recovery": "evidence/apply/retired-integrations/executor-20x/finish-production-activation.mjs"
+    },
+    {
+      "root": "repo",
+      "path": "integrations/executor-20x/finish-service-restore.mjs",
+      "action": "D",
+      "group": "清理看板专属依赖",
+      "recommendation": "§04 依赖 ③④",
+      "before_sha256": "e7830508c82a84224462761e736ba5e414dc739324de7a511270c48d7827b71d",
+      "after_sha256": null,
+      "recovery": "evidence/apply/retired-integrations/executor-20x/finish-service-restore.mjs"
+    },
+    {
+      "root": "repo",
+      "path": "integrations/executor-20x/restore-production.mjs",
+      "action": "D",
+      "group": "清理看板专属依赖",
+      "recommendation": "§04 依赖 ③④",
+      "before_sha256": "db4415ad8905a2f6d6f8b69f599512c086fe42804e9ce52209f1f878d76b02d6",
+      "after_sha256": null,
+      "recovery": "evidence/apply/retired-integrations/executor-20x/restore-production.mjs"
+    },
+    {
+      "root": "repo",
+      "path": "integrations/executor-20x/run-monitor.mjs",
+      "action": "M",
+      "group": "保留通用集成",
+      "recommendation": "§02 第 01、13–15 条、§04 依赖 ①③④",
+      "before_sha256": "998012b62779880173209f1ce1eca35f8322e470f76f1949f222733133d2dc5e",
+      "after_sha256": "2685f431aa6da84fbf28f7c1d810d16d8889ad765977be1ed48fd0be3f83f05a"
+    },
+    {
+      "root": "repo",
+      "path": "integrations/executor-20x/run-monitor.test.mjs",
+      "action": "M",
+      "group": "保留通用集成",
+      "recommendation": "§02 第 01、13–15 条、§04 依赖 ①③④",
+      "before_sha256": "6bb480a90f849109452ed6fa77eae4d2d4a45d1612f4b401255bd90cbf2f92bc",
+      "after_sha256": "2459320d27d6d2deeffb8c3e9a299c70ad87bfcfee9d8674ccde2ec490a8c092"
+    },
+    {
+      "root": "repo",
+      "path": "integrations/executor-20x/smoke.mjs",
+      "action": "M",
+      "group": "保留通用集成",
+      "recommendation": "§02 第 01、13–15 条、§04 依赖 ①③④",
+      "before_sha256": "d2ece109c871fcc1e0ceb0303846887f9d18da2ea01009ea2ec59bcba6c97997",
+      "after_sha256": "6be7601b6f77e4dd2693499eb4c3ca2130927082478c8e8e9e130a2e2d849dfb"
+    },
+    {
+      "root": "repo",
+      "path": "integrations/executor-20x/stage2-develop.mjs",
+      "action": "D",
+      "group": "清理看板专属依赖",
+      "recommendation": "§04 依赖 ③④",
+      "before_sha256": "c3e7fc02bcae123af043b3c01f6ea5d7439575b336c41ddb64045a92b28b3ee8",
+      "after_sha256": null,
+      "recovery": "evidence/apply/retired-integrations/executor-20x/stage2-develop.mjs"
+    },
+    {
+      "root": "repo",
+      "path": "integrations/executor-20x/stage2-monitored.mjs",
+      "action": "D",
+      "group": "清理看板专属依赖",
+      "recommendation": "§04 依赖 ③④",
+      "before_sha256": "cc382a8292885ed7031d89132d4436285b0f0e4b42a30b9065967e6f81547639",
+      "after_sha256": null,
+      "recovery": "evidence/apply/retired-integrations/executor-20x/stage2-monitored.mjs"
+    },
+    {
+      "root": "repo",
+      "path": "integrations/executor-20x/stage2-protocol-check.mjs",
+      "action": "D",
+      "group": "清理看板专属依赖",
+      "recommendation": "§04 依赖 ③④",
+      "before_sha256": "7f205747db3d3dc8a75bdecfed85b026ea56f53d922e9d574ead05508b91cd1d",
+      "after_sha256": null,
+      "recovery": "evidence/apply/retired-integrations/executor-20x/stage2-protocol-check.mjs"
+    },
+    {
+      "root": "repo",
+      "path": "integrations/executor-20x/verify-candidate-session.mjs",
+      "action": "D",
+      "group": "清理看板专属依赖",
+      "recommendation": "§04 依赖 ③④",
+      "before_sha256": "b13e35a2e24aaaf01540a920a0e7fe805cd36d8fd3fcbc1389c74de73dc11f2d",
+      "after_sha256": null,
+      "recovery": "evidence/apply/retired-integrations/executor-20x/verify-candidate-session.mjs"
+    },
+    {
+      "root": "repo",
+      "path": "integrations/executor-20x/worker.mjs",
+      "action": "M",
+      "group": "保留通用集成",
+      "recommendation": "§02 第 01、13–15 条、§04 依赖 ①③④",
+      "before_sha256": "9559cfcc50be52a2fd9aff6f103340a24f51034a47baa76d98b1dd669a37c680",
+      "after_sha256": "4b2f5fc2871e87589ae7dfe5bb9dfcb79a7dddb485d092a7ce73e80cf8de4ca3"
+    },
+    {
+      "root": "repo",
+      "path": "integrations/executor-20x/worker.test.mjs",
+      "action": "M",
+      "group": "保留通用集成",
+      "recommendation": "§02 第 01、13–15 条、§04 依赖 ①③④",
+      "before_sha256": "e28259971c60275452298366abbb00d52e3f2bb57540af4931c3a3c1e667c000",
+      "after_sha256": "aadf90abaaf7edca88d2619a6a6c978860162fdf28476bcc7140576fe1161d06"
+    },
+    {
+      "root": "repo",
+      "path": "integrations/github-sync/sync.mjs",
+      "action": "M",
+      "group": "只读 Git 查询",
+      "recommendation": "§03、§04、§05 阶段 0",
+      "before_sha256": "1c51a15b482f89f35f0fee6caee06db3d29bf1b66ac8319d146540b86f89e7d3",
+      "after_sha256": "5d186af33f47c97b4a94fc9beb05dc2510d421785ea0fe2afe6db73336b899ef"
+    },
+    {
+      "root": "repo",
+      "path": "integrations/github-sync/sync.test.mjs",
+      "action": "M",
+      "group": "只读 Git 查询",
+      "recommendation": "§03、§04、§05 阶段 0",
+      "before_sha256": "1dedb1ba489e4e96cb93098b17a4ad629a8bb3774204540fe1ab925e77a5ea01",
+      "after_sha256": "ecdd1752a34c6cb35e49ebf8cfa9e7a281d7d4a9856c2d23699f359c8e187d30"
+    },
+    {
+      "root": "repo",
+      "path": "integrations/obsidian-publish/README.md",
+      "action": "M",
+      "group": "保留通用集成",
+      "recommendation": "§02 第 01、13–15 条、§04 依赖 ①③④",
+      "before_sha256": "a65bfec8de359102eb524d72d2a234323dc4713ec3a6e11d8703a938fc19b0c9",
+      "after_sha256": "a1c4106ad0fba09bb98b276c346970d574d9a0035fb6e76100148bf1c87b7e21"
+    },
+    {
+      "root": "repo",
+      "path": "integrations/obsidian-publish/publish.mjs",
+      "action": "M",
+      "group": "保留通用集成",
+      "recommendation": "§02 第 01、13–15 条、§04 依赖 ①③④",
+      "before_sha256": "98cef4e1a54e84b291e312f4d1231eda94c858738f3f61d9d01e01360e8ec30b",
+      "after_sha256": "ea18f2cf4112223a1e0a28d32c0a09e84d3af4ffb92c110c7dca33d17d769553"
+    },
+    {
+      "root": "repo",
+      "path": "integrations/obsidian-publish/publish.test.mjs",
+      "action": "M",
+      "group": "保留通用集成",
+      "recommendation": "§02 第 01、13–15 条、§04 依赖 ①③④",
+      "before_sha256": "a63ac625c213f502d3a180003f2426b383d1ce2710ee477b68833e5d1deaad92",
+      "after_sha256": "56dc596451c2b477af4f5f1ee0d8ddddbd2e03b0c6ead574486deb15b854bb6d"
+    },
+    {
+      "root": "repo",
+      "path": "integrations/obsidian-publish/stage-rules.mjs",
+      "action": "M",
+      "group": "保留通用集成",
+      "recommendation": "§02 第 01、13–15 条、§04 依赖 ①③④",
+      "before_sha256": "1a480304942b5a4bc3fa81c7161f694883c22574680a2b3b29214825615d96ff",
+      "after_sha256": "5d115fcbe7edab4fc940fe96f1dedae0f094d37ee49f9b22becd8adfcb03fd90"
+    },
+    {
+      "root": "repo",
+      "path": "integrations/obsidian-sync/README.md",
+      "action": "D",
+      "group": "清理看板专属依赖",
+      "recommendation": "§04 依赖 ③④",
+      "before_sha256": "e3e6601145337292eae92d331d339be60c042041e1accc754f44b558a380138a",
+      "after_sha256": null,
+      "recovery": "evidence/apply/retired-integrations/obsidian-sync/README.md"
+    },
+    {
+      "root": "repo",
+      "path": "integrations/obsidian-sync/obsidian-sync.mjs",
+      "action": "D",
+      "group": "清理看板专属依赖",
+      "recommendation": "§04 依赖 ③④",
+      "before_sha256": "11891d878fa1542ffb02964fa5c501c354ff98ea12229efac9254fb116527b7d",
+      "after_sha256": null,
+      "recovery": "evidence/apply/retired-integrations/obsidian-sync/obsidian-sync.mjs"
+    },
+    {
+      "root": "repo",
+      "path": "integrations/obsidian-sync/test/obsidian-sync.test.mjs",
+      "action": "D",
+      "group": "清理看板专属依赖",
+      "recommendation": "§04 依赖 ③④",
+      "before_sha256": "2b0072cc67b2efda886e8b10e069845308aaa3f857255db196c838b046af64b2",
+      "after_sha256": null,
+      "recovery": "evidence/apply/retired-integrations/obsidian-sync/test/obsidian-sync.test.mjs"
+    },
+    {
+      "root": "repo",
+      "path": "integrations/taskboard/build-compat.mjs",
+      "action": "D",
+      "group": "看板专属文件",
+      "recommendation": "§02 第 01、13 条、§04",
+      "before_sha256": "873b893fe193c67b478e0e2c60865e39c913b3dbf563f66330ece61c9fa4eec7",
+      "after_sha256": null,
+      "recovery": "evidence/apply/retired/integrations/taskboard/build-compat.mjs"
+    },
+    {
+      "root": "repo",
+      "path": "integrations/taskboard/compat-1.1.22.patch",
+      "action": "D",
+      "group": "看板专属文件",
+      "recommendation": "§02 第 01、13 条、§04",
+      "before_sha256": "6091889f312bb2a9efce3b3a9ae748d8b1d4b5ad27ea0252c23eb887dcabd107",
+      "after_sha256": null,
+      "recovery": "evidence/apply/retired/integrations/taskboard/compat-1.1.22.patch"
+    },
+    {
+      "root": "repo",
+      "path": "integrations/taskboard/flock_supervisor.py",
+      "action": "D",
+      "group": "看板专属文件",
+      "recommendation": "§02 第 01、13 条、§04",
+      "before_sha256": "dce9d654c45d74fec297b5825a3c2918dbff46cc6076c7ce0f7f93af962ef3a4",
+      "after_sha256": null,
+      "recovery": "evidence/apply/retired/integrations/taskboard/flock_supervisor.py"
+    },
+    {
+      "root": "repo",
+      "path": "integrations/taskboard/issue-memory-worktree-routing.patch",
+      "action": "D",
+      "group": "看板专属文件",
+      "recommendation": "§02 第 01、13 条、§04",
+      "before_sha256": "fe56cb80941c869231dd388b09189718db4ab54165b6e9bbf1a93b69e7fbe3a9",
+      "after_sha256": null,
+      "recovery": "evidence/apply/retired/integrations/taskboard/issue-memory-worktree-routing.patch"
+    },
+    {
+      "root": "repo",
+      "path": "integrations/taskboard/issue-memory.patch",
+      "action": "D",
+      "group": "看板专属文件",
+      "recommendation": "§02 第 01、13 条、§04",
+      "before_sha256": "30fb8c7f0821090b46e49adc8a9c747e9f3346f7254dc97bc442f988c6837d1e",
+      "after_sha256": null,
+      "recovery": "evidence/apply/retired/integrations/taskboard/issue-memory.patch"
+    },
+    {
+      "root": "repo",
+      "path": "integrations/taskboard/manual-immediate-dispatch.patch",
+      "action": "D",
+      "group": "看板专属文件",
+      "recommendation": "§02 第 01、13 条、§04",
+      "before_sha256": "e660a8a99f3cc1053d00607d29c6f39935f075efa94fa3d2ed7cf4390caf3e38",
+      "after_sha256": null,
+      "recovery": "evidence/apply/retired/integrations/taskboard/manual-immediate-dispatch.patch"
+    },
+    {
+      "root": "repo",
+      "path": "integrations/taskboard/model-routing-pilot.json",
+      "action": "D",
+      "group": "看板专属文件",
+      "recommendation": "§02 第 01、13 条、§04",
+      "before_sha256": "5dbcef2bf8369a32c82946ac3cbd668bf0ae3d365cf4e5153c2cfb2134b882f5",
+      "after_sha256": null,
+      "recovery": "evidence/apply/retired/integrations/taskboard/model-routing-pilot.json"
+    },
+    {
+      "root": "repo",
+      "path": "integrations/taskboard/model-routing-pilot.mjs",
+      "action": "D",
+      "group": "看板专属文件",
+      "recommendation": "§02 第 01、13 条、§04",
+      "before_sha256": "8b3ca98e6cbb8df561097e9a56d0377f218e2a2240fb5073635bcde7882418bf",
+      "after_sha256": null,
+      "recovery": "evidence/apply/retired/integrations/taskboard/model-routing-pilot.mjs"
+    },
+    {
+      "root": "repo",
+      "path": "integrations/taskboard/model-routing-pilot.patch",
+      "action": "D",
+      "group": "看板专属文件",
+      "recommendation": "§02 第 01、13 条、§04",
+      "before_sha256": "04e9f2b4fb8f90412d302de9f28120c0f0a3e4ae2284e1facc05a22833c6c73a",
+      "after_sha256": null,
+      "recovery": "evidence/apply/retired/integrations/taskboard/model-routing-pilot.patch"
+    },
+    {
+      "root": "repo",
+      "path": "integrations/taskboard/model-routing-pilot.test.mjs",
+      "action": "D",
+      "group": "看板专属文件",
+      "recommendation": "§02 第 01、13 条、§04",
+      "before_sha256": "fe00d9f01dae662d2c531ed3a11e2bf62a2a6d86141ed261d536256e714147c9",
+      "after_sha256": null,
+      "recovery": "evidence/apply/retired/integrations/taskboard/model-routing-pilot.test.mjs"
+    },
+    {
+      "root": "repo",
+      "path": "integrations/taskboard/project-serial-queue.patch",
+      "action": "D",
+      "group": "看板专属文件",
+      "recommendation": "§02 第 01、13 条、§04",
+      "before_sha256": "c6061bcf0ae7283e817d4924765e0ea4f54cc581a61158ada88d3c71d56d8187",
+      "after_sha256": null,
+      "recovery": "evidence/apply/retired/integrations/taskboard/project-serial-queue.patch"
+    },
+    {
+      "root": "repo",
+      "path": "integrations/taskboard/prompt-comments.mjs",
+      "action": "D",
+      "group": "看板专属文件",
+      "recommendation": "§02 第 01、13 条、§04",
+      "before_sha256": "7e61ea37ae3175ff9b2c0a426ce81a0a59dc72810c9ba8de40f44d6b3db25bc3",
+      "after_sha256": null,
+      "recovery": "evidence/apply/retired/integrations/taskboard/prompt-comments.mjs"
+    },
+    {
+      "root": "repo",
+      "path": "integrations/taskboard/prompt-comments.test.mjs",
+      "action": "D",
+      "group": "看板专属文件",
+      "recommendation": "§02 第 01、13 条、§04",
+      "before_sha256": "5eba8055de3e8c9b293aa46b59b55de583eada48b00cc819193b158342a2000d",
+      "after_sha256": null,
+      "recovery": "evidence/apply/retired/integrations/taskboard/prompt-comments.test.mjs"
+    },
+    {
+      "root": "repo",
+      "path": "integrations/taskboard/test_flock_supervisor.py",
+      "action": "D",
+      "group": "看板专属文件",
+      "recommendation": "§02 第 01、13 条、§04",
+      "before_sha256": "9052bad24cd1ca41b71f6d8652375fe5d22019a446d1ce6b0f4f34a7e4d2b097",
+      "after_sha256": null,
+      "recovery": "evidence/apply/retired/integrations/taskboard/test_flock_supervisor.py"
+    },
+    {
+      "root": "repo",
+      "path": "integrations/taskboard/trial-runtime.mjs",
+      "action": "D",
+      "group": "看板专属文件",
+      "recommendation": "§02 第 01、13 条、§04",
+      "before_sha256": "6e24d1484d1992574f26d214726704010017eb1c32719439c317ac8ccb0c1385",
+      "after_sha256": null,
+      "recovery": "evidence/apply/retired/integrations/taskboard/trial-runtime.mjs"
+    },
+    {
+      "root": "repo",
+      "path": "integrations/taskboard/upgrade-compat.test.mjs",
+      "action": "D",
+      "group": "看板专属文件",
+      "recommendation": "§02 第 01、13 条、§04",
+      "before_sha256": "3f09a667d78941e475c2b2dad6c13bd0112dd05c4122391f7051d637aa7ab392",
+      "after_sha256": null,
+      "recovery": "evidence/apply/retired/integrations/taskboard/upgrade-compat.test.mjs"
+    },
+    {
+      "root": "repo",
+      "path": "integrations/taskboard/verify-compat.mjs",
+      "action": "D",
+      "group": "看板专属文件",
+      "recommendation": "§02 第 01、13 条、§04",
+      "before_sha256": "d7210621d2247c4969d40be20b1b1ad39abc46f1532321f1a89b3c4147ec8916",
+      "after_sha256": null,
+      "recovery": "evidence/apply/retired/integrations/taskboard/verify-compat.mjs"
+    },
+    {
+      "root": "repo",
+      "path": "integrations/taskboard/verify-compat.test.mjs",
+      "action": "D",
+      "group": "看板专属文件",
+      "recommendation": "§02 第 01、13 条、§04",
+      "before_sha256": "3cf4df9a9e10a591315dd3399a51b0c8654c2ab487d6dd568f70e87b4145f020",
+      "after_sha256": null,
+      "recovery": "evidence/apply/retired/integrations/taskboard/verify-compat.test.mjs"
+    },
+    {
+      "root": "repo",
+      "path": "integrations/taskboard/启动试用版.command",
+      "action": "D",
+      "group": "看板专属文件",
+      "recommendation": "§02 第 01、13 条、§04",
+      "before_sha256": "cea91f363533e9463fe4a50a1966c6a2d7654f8f0cd696b4c9bbf394cfaf6e7a",
+      "after_sha256": null,
+      "recovery": "evidence/apply/retired/integrations/taskboard/启动试用版.command"
+    },
+    {
+      "root": "repo",
+      "path": "integrations/taskboard/恢复正式版.command",
+      "action": "D",
+      "group": "看板专属文件",
+      "recommendation": "§02 第 01、13 条、§04",
+      "before_sha256": "a7d63a18df579b588ae763a59343ec687f9b8c29ee5404c5eb245e67d477d15f",
+      "after_sha256": null,
+      "recovery": "evidence/apply/retired/integrations/taskboard/恢复正式版.command"
+    },
+    {
+      "root": "repo",
+      "path": "packages/factoryctl/README.md",
+      "action": "M",
+      "group": "作业身份、预检与恢复",
+      "recommendation": "§02 第 09–11、14–15 条、§03、§05 阶段 0–1",
+      "before_sha256": "ac0222efc0c54f0962326898cd9e32ec993f1c21849915b1b7e8a129640a2dc3",
+      "after_sha256": "85161b1d1d89b3b688a83bf2c1b6985df1a796319bd649f6384194de9d1822d3"
+    },
+    {
+      "root": "repo",
+      "path": "packages/factoryctl/admission.py",
+      "action": "M",
+      "group": "作业身份、预检与恢复",
+      "recommendation": "§02 第 09–11、14–15 条、§03、§05 阶段 0–1",
+      "before_sha256": "6beac07c9e4d7fea78fc48d4917ac118674678825a9a2c1892af4080102b6864",
+      "after_sha256": "415d6779ec8bb24bb413a36390b28f57c663fab80b4007d14707c3b1f8ab0b87"
+    },
+    {
+      "root": "repo",
+      "path": "packages/factoryctl/control.py",
+      "action": "M",
+      "group": "作业身份、预检与恢复",
+      "recommendation": "§02 第 09–11、14–15 条、§03、§05 阶段 0–1",
+      "before_sha256": "eabfe21b4a19435a1c32bae2b2b3ee4cd39a0a879c835314fc1d729e5fe50a6d",
+      "after_sha256": "2f4ec26e02c018ebc5dd717af9ebd06551285df6d760313dcb70562a67eff3bb"
+    },
+    {
+      "root": "repo",
+      "path": "packages/factoryctl/drill.py",
+      "action": "M",
+      "group": "作业身份、预检与恢复",
+      "recommendation": "§02 第 09–11、14–15 条、§03、§05 阶段 0–1",
+      "before_sha256": "e7f552756bd791702b481fb86c73be73ed32e59b3c5484ca1154fb416fa3c4c4",
+      "after_sha256": "1630a75507b3b2a831c428adaa0073881301101ed6ecaa87c86025e6bd3da9cb"
+    },
+    {
+      "root": "repo",
+      "path": "packages/factoryctl/factoryctl",
+      "action": "M",
+      "group": "作业身份、预检与恢复",
+      "recommendation": "§02 第 09–11、14–15 条、§03、§05 阶段 0–1",
+      "before_sha256": "1cc2ab5f9b5a3e4170cfc90ec82ef0d6e54970bb0d64b8703a338a6df914fc53",
+      "after_sha256": "c3c46a259fb4f2876cff0caa1c68db20507b0eb3fbb13c5227d17a71c0b8312c"
+    },
+    {
+      "root": "repo",
+      "path": "packages/factoryctl/lanes.py",
+      "action": "M",
+      "group": "作业身份、预检与恢复",
+      "recommendation": "§02 第 09–11、14–15 条、§03、§05 阶段 0–1",
+      "before_sha256": "9fba370c0436cb92f60f38e1d849363c7f94cfb7f0f08d92dcf6174f43be3ca4",
+      "after_sha256": "c1b415114732f9f70dc75de0c677e67d69d6c7c9ee19c92f41cb74f68a8852bd"
+    },
+    {
+      "root": "repo",
+      "path": "packages/factoryctl/nodes/aesthetic_gate.py",
+      "action": "M",
+      "group": "外调与账本",
+      "recommendation": "§02 第 10、14、17 条、§03、§05 阶段 0–1",
+      "before_sha256": "d540dbfef1e2e0a4d863c6e518ed996a9aa9d625449fe51f727f79485a598d99",
+      "after_sha256": "5df04f02fc995abcdd0902f06cc304b2e399c987baa1452632f9cd0fb4b1c65c"
+    },
+    {
+      "root": "repo",
+      "path": "packages/factoryctl/nodes/agy_node.py",
+      "action": "M",
+      "group": "外调与账本",
+      "recommendation": "§02 第 10、14、17 条、§03、§05 阶段 0–1",
+      "before_sha256": "f7a52a2769d141fd0e926a2bb6f1be62781f11762771179c96b27132c5127dca",
+      "after_sha256": "66f80c259b67eb76e678bcc5bafd14a5a216fd5e7a37c65ced6413fb2ac0c6f2"
+    },
+    {
+      "root": "repo",
+      "path": "packages/factoryctl/nodes/creative_architect.py",
+      "action": "M",
+      "group": "外调与账本",
+      "recommendation": "§02 第 10、14、17 条、§03、§05 阶段 0–1",
+      "before_sha256": "166c265dc1d4064cd2b2980540242ad13a68beb4ba80351dbd83f188c7fd1199",
+      "after_sha256": "005e80fb727a807fa2151b48e2df18c033ce43b6a405ea7fe412deedbd6a73e8"
+    },
+    {
+      "root": "repo",
+      "path": "packages/factoryctl/pipelines/ignis_hooks.py",
+      "action": "M",
+      "group": "外调与账本",
+      "recommendation": "§02 第 10、14、17 条、§03、§05 阶段 0–1",
+      "before_sha256": "acb9d2b519a619450827fffaa7a48d89ce6f97de3834e3532cbc6aaf724527ee",
+      "after_sha256": "9c36483a526c4e82f95a9d3f98073bf704012892569378eb822724a379b4f568"
+    },
+    {
+      "root": "repo",
+      "path": "packages/factoryctl/pipelines/run.py",
+      "action": "M",
+      "group": "外调与账本",
+      "recommendation": "§02 第 10、14、17 条、§03、§05 阶段 0–1",
+      "before_sha256": "14a28ae26d2c7f3df96524f84941b15400c6873249346e3e15a5a5e5d37fc352",
+      "after_sha256": "33a84abb50d84e3225b5a623349b73d2b38c8e92b89c8972dec8685dad794429"
+    },
+    {
+      "root": "repo",
+      "path": "packages/factoryctl/pipelines/test_ignis_hooks.py",
+      "action": "M",
+      "group": "外调与账本",
+      "recommendation": "§02 第 10、14、17 条、§03、§05 阶段 0–1",
+      "before_sha256": "031bc88b798c0006efec58e1251e5b71b4c5d1a2641a826240d9eb30ea1a32a4",
+      "after_sha256": "1380ccc2be16368b1a1a49abd9678e6fd35aac6236da1e6e39bb5d66f2c69277"
+    },
+    {
+      "root": "repo",
+      "path": "packages/factoryctl/task_contract.schema.json",
+      "action": "M",
+      "group": "外调与账本",
+      "recommendation": "§02 第 10、14、17 条、§03、§05 阶段 0–1",
+      "before_sha256": "13908ca48aad63ecc599da6bd488552d60694b3e01329f98df262ac6246edb13",
+      "after_sha256": "f485b16cfbc103c108bf4121a6c65387e5ac03c544925b20a1fee26fc8b82594"
+    },
+    {
+      "root": "repo",
+      "path": "packages/factoryctl/validation.py",
+      "action": "M",
+      "group": "作业身份、预检与恢复",
+      "recommendation": "§02 第 09–11、14–15 条、§03、§05 阶段 0–1",
+      "before_sha256": "d5206407f8d474e409130b4aadb5c540f9bdbf21e96dd15a8a8e679dc5068e9b",
+      "after_sha256": "bba0502548f3b5ac51918bb679bc8fd4a2b5a907028f101dfe1548e5acfbebe0"
+    },
+    {
+      "root": "repo",
+      "path": "packages/preflight/measure.py",
+      "action": "M",
+      "group": "作业身份、预检与恢复",
+      "recommendation": "§02 第 09–11、14–15 条、§03、§05 阶段 0–1",
+      "before_sha256": "df87b397307d27170d6ed07ec905c71db50bc09ff1a50e89ccb6368dfa624688",
+      "after_sha256": "61f3951f7c274ce853391f35883e211146c6498056b217456d54430f5091c941"
+    },
+    {
+      "root": "repo",
+      "path": "packages/preflight/preflight-check",
+      "action": "M",
+      "group": "作业身份、预检与恢复",
+      "recommendation": "§02 第 09–11、14–15 条、§03、§05 阶段 0–1",
+      "before_sha256": "6300ede77708fb4f18aa35c23e81fe5d741737b908ce1b2ae898b505bef8a0e9",
+      "after_sha256": "b876e93284078bd22cd273a5e9b3b889bf9e55fe9aef93c57a383f5efa51c1ae"
+    },
+    {
+      "root": "repo",
+      "path": "packages/workflow-tools/README.md",
+      "action": "M",
+      "group": "规格、分批生产与复核",
+      "recommendation": "§02 第 04–07、10、14、17 条、§03、§05 阶段 2–3",
+      "before_sha256": "86d2336280a37aaeb83de113f996416ab06fc0773a32d6a9f8785295fc2cba76",
+      "after_sha256": "1fd5cfd763be28a5c1affb2c1855d16a086f69ee0fa699d25d074c2f3d386e2b"
+    },
+    {
+      "root": "repo",
+      "path": "packages/workflow-tools/benchmark.py",
+      "action": "M",
+      "group": "完成后单次测量",
+      "recommendation": "§02 第 15 条、§03、§05 阶段 4",
+      "before_sha256": "e3bd61aeab1650baad276ba20eee714d6c58f64ffd9772672cb4b8403690cd53",
+      "after_sha256": "2707f89752ede305c755be494cff92da028e132bc0a80c3ae65a776866b5af49"
+    },
+    {
+      "root": "repo",
+      "path": "packages/workflow-tools/media/bodies.mjs",
+      "action": "M",
+      "group": "规格、分批生产与复核",
+      "recommendation": "§02 第 04–07、10、14、17 条、§03、§05 阶段 2–3",
+      "before_sha256": "e4817c8f5c2c1882729f9143112d290d81a9df869c1dd28aa8ee2090e713fcb4",
+      "after_sha256": "d07dc7eaef0c116cb807ed1dcc6fb3672ca6e5a38e13927a65dba7c2ad77a6ff"
+    },
+    {
+      "root": "repo",
+      "path": "packages/workflow-tools/media/matrix.py",
+      "action": "M",
+      "group": "规格、分批生产与复核",
+      "recommendation": "§02 第 04–07、10、14、17 条、§03、§05 阶段 2–3",
+      "before_sha256": "5fa02636126a8fa44bbccbfe945c27947f397618358a6041a10cbae4935a7352",
+      "after_sha256": "a946f2edaca73995fbc4aade9f7b961d43745ceb233b19eb66dec9891b5d7ca2"
+    },
+    {
+      "root": "repo",
+      "path": "packages/workflow-tools/media/qa.py",
+      "action": "M",
+      "group": "规格、分批生产与复核",
+      "recommendation": "§02 第 04–07、10、14、17 条、§03、§05 阶段 2–3",
+      "before_sha256": "d351d93f1a5d99eb7bf304e3e832b05a7e67b6f232145b958505518f2c225c17",
+      "after_sha256": "ac42ee65d2cdc51f85d3868fef2b7ee8acc2e92f276231c3c22fe7ea18da9cff"
+    },
+    {
+      "root": "repo",
+      "path": "packages/workflow-tools/media/repair.py",
+      "action": "M",
+      "group": "规格、分批生产与复核",
+      "recommendation": "§02 第 04–07、10、14、17 条、§03、§05 阶段 2–3",
+      "before_sha256": "c1597f279bf40f7ecdd1aa9b31516f69a0b5a1ad786d87cd04d22c15d9bcff9c",
+      "after_sha256": "16908dab5ff19f2d9f0e6b41ffa156f3ece01d1a6ec27d6abb35f596758653ed"
+    },
+    {
+      "root": "repo",
+      "path": "packages/workflow-tools/media/verify_matrix.py",
+      "action": "M",
+      "group": "规格、分批生产与复核",
+      "recommendation": "§02 第 04–07、10、14、17 条、§03、§05 阶段 2–3",
+      "before_sha256": "2578aefba71c88f06cd8c880b808dfb1c3c7f3aef8c77e3ae31b2dcacc2d4d42",
+      "after_sha256": "294924dbf151939c66d879b3d5cc95ea938d645810af25a330d36b6e08876603"
+    },
+    {
+      "root": "repo",
+      "path": "packages/workflow-tools/variant.mjs",
+      "action": "M",
+      "group": "规格、分批生产与复核",
+      "recommendation": "§02 第 04–07、10、14、17 条、§03、§05 阶段 2–3",
+      "before_sha256": "3dbc9e23b9b20adf0d4f33740f398d2eef2a6ab9027760764848b7eaf5768e62",
+      "after_sha256": "e90368c0484b35f69554800b00a635eed85c6a2f0ce433d5bf3b39861122facb"
+    },
+    {
+      "root": "repo",
+      "path": "packages/workflow-tools/workflow",
+      "action": "M",
+      "group": "规格、分批生产与复核",
+      "recommendation": "§02 第 04–07、10、14、17 条、§03、§05 阶段 2–3",
+      "before_sha256": "ccb6d6dd1f694bfa8d4d19407cb5d266e5e3a07e23f5e82bace359e7a4fd0494",
+      "after_sha256": "7993edcdc3d1dc14451d909b0c9d753ef9a2010ebc9218d0011b4631d09ab47e"
+    },
+    {
+      "root": "repo",
+      "path": "templates/account-handoff.md",
+      "action": "M",
+      "group": "按阶段交付与版本范围",
+      "recommendation": "§02 第 08、14–17 条、§03–04",
+      "before_sha256": "0162d54f458bd7a2182c04734bfa4e4fa7f424ede3826b88ee3ef6f3ff3a7938",
+      "after_sha256": "70b58c64e429b5915ffc043dcad6cef649799e8e57602288e2c66442df7112ba"
+    },
+    {
+      "root": "repo",
+      "path": "templates/collaboration-intake.md",
+      "action": "M",
+      "group": "按阶段交付与版本范围",
+      "recommendation": "§02 第 08、14–17 条、§03–04",
+      "before_sha256": "eb88a4ed8b2ef02d961f44a8be1940d5cca6a3aaeb295e58d6e1db4911d742f6",
+      "after_sha256": "b32b7bc21b8a006162e14a0f9ac4d8ee82508e1a4892f5ef75bbc77e61a0b5ca"
+    },
+    {
+      "root": "repo",
+      "path": "templates/collaboration-review.md",
+      "action": "M",
+      "group": "按阶段交付与版本范围",
+      "recommendation": "§02 第 08、14–17 条、§03–04",
+      "before_sha256": "99a0e39495ef1391baa11a91c779607b7bc9c179a7c53b332790b2cf4496245f",
+      "after_sha256": "026a99ff3ec6357800cc24dd4f888e304240e7a7894c71bae87b1824e18241e7"
+    },
+    {
+      "root": "repo",
+      "path": "templates/collaboration-status-update.md",
+      "action": "M",
+      "group": "按阶段交付与版本范围",
+      "recommendation": "§02 第 08、14–17 条、§03–04",
+      "before_sha256": "e6cbbcb130e38b77f9c111c652d6f78aed65c8e712bc6a19c65850fb2be9fffb",
+      "after_sha256": "b2bbc914e966de219966e174958d3b4c4307a38fe73ff5eb65722d0aa2ec4ef6"
+    },
+    {
+      "root": "repo",
+      "path": "templates/run/insight.md",
+      "action": "M",
+      "group": "实验与复盘",
+      "recommendation": "§02 第 07、14、17 条、§03、§05 阶段 2",
+      "before_sha256": "e95dc3acd5a3d1ee1fdccc81961542cce7df690f4badb723ab32d11e7e4efe6b",
+      "after_sha256": "270a53a7d5336910e7ae6b83465e50498fc1e6ca25ba18b232778903dd1ddac9"
+    },
+    {
+      "root": "repo",
+      "path": "templates/run/results.md",
+      "action": "M",
+      "group": "实验与复盘",
+      "recommendation": "§02 第 07、14、17 条、§03、§05 阶段 2",
+      "before_sha256": "bfea779a83097b5d5ffd9b200cc1fada184dc9b1c8422cd8c6b78d5507e6877f",
+      "after_sha256": "38b83c56b1ebb3923bc4365f6473d7c905bfb59b03ba57eafe6bf82cce419009"
+    },
+    {
+      "root": "repo",
+      "path": "templates/run/run.md",
+      "action": "M",
+      "group": "实验与复盘",
+      "recommendation": "§02 第 07、14、17 条、§03、§05 阶段 2",
+      "before_sha256": "4e0919973267e51a1d32eb0ce1ecb948447394cbc40ebe6f11d30ab11d34b6a4",
+      "after_sha256": "9b693ead1acba7482cea8e5725915c43812af8c6a7f01f6f854b1500d976ff0f"
+    },
+    {
+      "root": "repo",
+      "path": "templates/run/test-plan.md",
+      "action": "M",
+      "group": "实验与复盘",
+      "recommendation": "§02 第 07、14、17 条、§03、§05 阶段 2",
+      "before_sha256": "08a07be8a34b4e3f7010ab6fc461949768ae6bc4ec6226af4d0a84e9c4313f3d",
+      "after_sha256": "0c5cba5c8991c8165272056d3e36b4734602d6d2f40a0ac84c97254f706cc6ce"
+    },
+    {
+      "root": "repo",
+      "path": "templates/sozai-agent-intake.md",
+      "action": "M",
+      "group": "按阶段交付与版本范围",
+      "recommendation": "§02 第 08、14–17 条、§03–04",
+      "before_sha256": "8f6dc9faa8da628a318b1dd234ed7c7db8c8ce595de25e06a8709113351b5779",
+      "after_sha256": "4b927cfdc2fab18bbeff258806dee412c9eb9c964917810840a9b126d6d541c7"
+    },
+    {
+      "root": "repo",
+      "path": "docs/experiment-evidence.md",
+      "action": "A",
+      "group": "实验与复盘",
+      "recommendation": "§02 第 07、14、17 条、§03、§05 阶段 2",
+      "before_sha256": null,
+      "after_sha256": "fdcf73a8c52d9fe4751125c977eaca5f6fcb9f6ae456951766ad1aba0988c01f"
+    },
+    {
+      "root": "repo",
+      "path": "docs/history/model-routing-pilot-v1.md",
+      "action": "A",
+      "group": "旧模型策略归档",
+      "recommendation": "§02 第 01、12–13 条、§04",
+      "before_sha256": null,
+      "after_sha256": "fd8c6b76d29f6d0231f6e85395bbb3426b790df00e7a85d60d7eb82d8fb1b224"
+    },
+    {
+      "root": "repo",
+      "path": "docs/publishing-principles.md",
+      "action": "A",
+      "group": "共享入口与授权",
+      "recommendation": "§01、§02 第 01–04、08–09、13–17 条、§04",
+      "before_sha256": null,
+      "after_sha256": "678b3500a03e2c7d4be1723e0006f3891fcb4eeb4da121933bf88ac1cd6a46bf"
+    },
+    {
+      "root": "repo",
+      "path": "integrations/executor-20x/smoke.test.mjs",
+      "action": "A",
+      "group": "保留通用集成",
+      "recommendation": "§02 第 01、13–15 条、§04 依赖 ①③④",
+      "before_sha256": null,
+      "after_sha256": "a81d584c9495ed1d4703b9e0a1ab209f2e98f08bfc6fb80c7618d553abd5944e"
+    },
+    {
+      "root": "repo",
+      "path": "integrations/obsidian-publish/redact.mjs",
+      "action": "A",
+      "group": "保留通用集成",
+      "recommendation": "§02 第 01、13–15 条、§04 依赖 ①③④",
+      "before_sha256": null,
+      "after_sha256": "ad1190d40144052358bd86aa29fd37dd8106b2e4855f721eaf6198dcb8b81008"
+    },
+    {
+      "root": "repo",
+      "path": "integrations/obsidian-publish/stage-rules.test.mjs",
+      "action": "A",
+      "group": "保留通用集成",
+      "recommendation": "§02 第 01、13–15 条、§04 依赖 ①③④",
+      "before_sha256": null,
+      "after_sha256": "16b62b3f37f9d03c9bc7a8157971ed9f1aa06448f55853fd22b3ded63be2c8ff"
+    },
+    {
+      "root": "repo",
+      "path": "packages/factoryctl/identity.py",
+      "action": "A",
+      "group": "外调与账本",
+      "recommendation": "§02 第 10、14、17 条、§03、§05 阶段 0–1",
+      "before_sha256": null,
+      "after_sha256": "179c3be768bd01f80aa7e222987adc0e932ab30e38d5dee3455be1fac162df68"
+    },
+    {
+      "root": "repo",
+      "path": "packages/factoryctl/test_execution.py",
+      "action": "A",
+      "group": "作业身份、预检与恢复",
+      "recommendation": "§02 第 09–11、14–15 条、§03、§05 阶段 0–1",
+      "before_sha256": null,
+      "after_sha256": "785eea6bca0b33a040a322baa1ab33afdedef7a0fa5f4e6dd3f67a6ee7493d3e"
+    },
+    {
+      "root": "repo",
+      "path": "packages/preflight/README.md",
+      "action": "A",
+      "group": "作业身份、预检与恢复",
+      "recommendation": "§02 第 09–11、14–15 条、§03、§05 阶段 0–1",
+      "before_sha256": null,
+      "after_sha256": "be120ff90ec7bb8d878c1317470e9bc4122d149d8c1892063f960459e66f7e9a"
+    },
+    {
+      "root": "repo",
+      "path": "packages/workflow-tools/experiment.py",
+      "action": "A",
+      "group": "实验与复盘",
+      "recommendation": "§02 第 07、14、17 条、§03、§05 阶段 2",
+      "before_sha256": null,
+      "after_sha256": "51f69e0b3a27f52251660f41ac3f28ef5986c2dfdd3f4f52da1723510b0f9317"
+    },
+    {
+      "root": "repo",
+      "path": "packages/workflow-tools/media/plan.py",
+      "action": "A",
+      "group": "规格、分批生产与复核",
+      "recommendation": "§02 第 04–07、10、14、17 条、§03、§05 阶段 2–3",
+      "before_sha256": null,
+      "after_sha256": "625b2ba7870f324b09918bf0fd41113d1f16b7d9c68431f0e5492d8797d1e60d"
+    },
+    {
+      "root": "repo",
+      "path": "packages/workflow-tools/tests/synthetic.json",
+      "action": "A",
+      "group": "实验与复盘",
+      "recommendation": "§02 第 07、14、17 条、§03、§05 阶段 2",
+      "before_sha256": null,
+      "after_sha256": "bf751e8531893af74c29400b6e2bca39c492829b69f07f9393813335a50f83ef"
+    },
+    {
+      "root": "repo",
+      "path": "packages/workflow-tools/tests/test_local.py",
+      "action": "A",
+      "group": "规格、分批生产与复核",
+      "recommendation": "§02 第 04–07、10、14、17 条、§03、§05 阶段 2–3",
+      "before_sha256": null,
+      "after_sha256": "1e80053567d1981ff705d271921ef98357b050dc2e5f877e9c7f83122caaddae"
+    },
+    {
+      "root": "rules_box",
+      "path": "AGENTS.md",
+      "action": "M",
+      "group": "入口与分工",
+      "recommendation": "§01、§02 第 01–03、08–09、11–15、17 条",
+      "before_sha256": "e9de024be2dd8955c6673be903170a786776b05123eb6641e1eb0b11a4c6fde4",
+      "after_sha256": "57f462910e73849ad6c45cc5cab7aef9b85a3b5bf9233c9445b8612611e66b73"
+    },
+    {
+      "root": "rules_box",
+      "path": "archive/TRIAL_20261118.md",
+      "action": "A",
+      "group": "试行文本",
+      "recommendation": "§02 第 12 条",
+      "before_sha256": null,
+      "after_sha256": "aaf4cd66fe44e664c3ca55658004a2a798a09aafe6629cac17ff2c37610b60e7"
+    },
+    {
+      "root": "rules_box",
+      "path": "CHANGELOG.md",
+      "action": "M",
+      "group": "入口与分工",
+      "recommendation": "§01、§02 第 01–03、08–09、11–15、17 条",
+      "before_sha256": "412a56f426fa0d1cfb8b1a1b9ccef5ce7d928c3158f0b17d90489bf6d7f373b3",
+      "after_sha256": "b731a61fca9fe2ed7b616431cacb70fa075b4314a8237bc84301e553486f330f"
+    },
+    {
+      "root": "rules_box",
+      "path": "K2.md",
+      "action": "M",
+      "group": "制作与专业判断",
+      "recommendation": "§02 第 04–07、14、17 条、§03",
+      "before_sha256": "6e0eb753a21f6647ee2fbc77847f207b21dfcc562028434f976cd2dfc40c6505",
+      "after_sha256": "b8f112096031f1a94be7390e90b7ec2a8c0b946516248af791e222120eeadcc2"
+    },
+    {
+      "root": "rules_box",
+      "path": "NEO.md",
+      "action": "M",
+      "group": "制作与专业判断",
+      "recommendation": "§02 第 04–07、14、17 条、§03",
+      "before_sha256": "3b97c08c39ca65e590383871d8055ce3bf504ad4271097cdd2a8a8f04d020f1a",
+      "after_sha256": "8786cd68ffb75e50db327ed970d974b810e76a7e5b1d3ec7b0e3b0936864db19"
+    },
+    {
+      "root": "rules_box",
+      "path": "PLAYABLE_COMMON_RULES_v1.1.html",
+      "action": "M",
+      "group": "制作与专业判断",
+      "recommendation": "§02 第 04–07、14、17 条、§03",
+      "before_sha256": "55a9da048290a11648221d34b0e139a6e857f81c0137b478aad77fe3d72ae00a",
+      "after_sha256": "6c8fd44ce44f680d4998c403ea3935b7b75e1db956dff7bf948fb2c2e48f3d10"
+    },
+    {
+      "root": "rules_box",
+      "path": "PLAYABLE_DEMO_WORKFLOW.md",
+      "action": "M",
+      "group": "制作与专业判断",
+      "recommendation": "§02 第 04–07、14、17 条、§03",
+      "before_sha256": "c189f77b80bb3507d0aad4608299d4bb181fd648901a302f23b57e0d69035846",
+      "after_sha256": "c9f25cb88d3deb4fea3be89e3527152ec5e822d7bd4607b82cb2f7dcd4833cb1"
+    },
+    {
+      "root": "rules_box",
+      "path": "PRODUCTION.md",
+      "action": "A",
+      "group": "制作与专业判断",
+      "recommendation": "§02 第 04–07、14、17 条、§03",
+      "before_sha256": null,
+      "after_sha256": "88e478bb6d70302532be02255f9119b61714ab9c2f641c808bf4fa3df4e97c26"
+    },
+    {
+      "root": "rules_box",
+      "path": "README.md",
+      "action": "M",
+      "group": "入口与分工",
+      "recommendation": "§01、§02 第 01–03、08–09、11–15、17 条",
+      "before_sha256": "a06bfc31f679aecd36a0cbb6a46b8e12e3006e53043489f6943639bda0aad3f1",
+      "after_sha256": "94bd5699e395b707133a4a63e5ecffaaf4b2d4edecbdc4a71093d1d6dac00ace"
+    },
+    {
+      "root": "rules_box",
+      "path": "skills/blender-greybox-delivery/SKILL.md",
+      "action": "M",
+      "group": "制作与专业判断",
+      "recommendation": "§02 第 04–07、14、17 条、§03",
+      "before_sha256": "e33af2a4fa7441e30ad2fb15f8691abc033ddaff962a5c2e48c918288158f16e",
+      "after_sha256": "c3ccfa7b67e908bfd9ffe9dbc08efeeb45728156731f39fa75f1c327196c9bde"
+    },
+    {
+      "root": "rules_box",
+      "path": "skills/codex-dispatch/handoff.py",
+      "action": "A",
+      "group": "执行与回执",
+      "recommendation": "§02 第 01–03、08–11、14–15 条、§03",
+      "before_sha256": null,
+      "after_sha256": "1dd6784d1e9844b814864e733fc55b32b3e6c5926b3383fdb8c39dcb3a3b6f3f"
+    },
+    {
+      "root": "rules_box",
+      "path": "skills/codex-dispatch/runtime.json",
+      "action": "A",
+      "group": "执行与回执",
+      "recommendation": "§02 第 01–03、08–11、14–15 条、§03",
+      "before_sha256": null,
+      "after_sha256": "deb4366b63e6c2c8e2d5e6cc69e4195ce3422e276ded73f91aec029fb668f62d"
+    },
+    {
+      "root": "rules_box",
+      "path": "skills/codex-dispatch/SKILL.md",
+      "action": "M",
+      "group": "执行与回执",
+      "recommendation": "§02 第 01–03、08–11、14–15 条、§03",
+      "before_sha256": "c634f5bd4beacfaeeba914dd22ac8139cde738845e66fd7d794032a8af919f95",
+      "after_sha256": "0d4eea6ab543f6b5c1a444430ed41de82bfed798863387e29ca34fad367b2e47"
+    },
+    {
+      "root": "rules_box",
+      "path": "skills/codex-dispatch/verify_receipt.py",
+      "action": "A",
+      "group": "执行与回执",
+      "recommendation": "§02 第 01–03、08–11、14–15 条、§03",
+      "before_sha256": null,
+      "after_sha256": "433bf4720be7fe8e65f32a14602e41d82d7d1a2421a3acf0b65460f25ff50bb1"
+    },
+    {
+      "root": "rules_box",
+      "path": "skills/haoyang-decision-card/SKILL.md",
+      "action": "M",
+      "group": "主卡与拍板",
+      "recommendation": "§02 第 08–09、13–15、17 条",
+      "before_sha256": "614814be44acab8a5ca6a62ec7e8cce9dc53c215c8ff6902876afb8f9afbcf77",
+      "after_sha256": "8c742026d5b42598022bc33c93d6a8ea276cfb066bd4e11c21000f7dab39b2ac"
+    },
+    {
+      "root": "rules_box",
+      "path": "skills/layout-first/SKILL.md",
+      "action": "M",
+      "group": "制作与专业判断",
+      "recommendation": "§02 第 04–07、14、17 条、§03",
+      "before_sha256": "3c6d2c67d4564d6e59520d1537e8bc8a7e3e9c3d4550625c3a078fa901747463",
+      "after_sha256": "59574561612e3ac80d668e03ed3734472e2dd91f777c7b7f55faffc600c49917"
+    },
+    {
+      "root": "rules_box",
+      "path": "skills/phaser-playable-release/SKILL.md",
+      "action": "M",
+      "group": "制作与专业判断",
+      "recommendation": "§02 第 04–07、14、17 条、§03",
+      "before_sha256": "9ad1d2cf78adcdb94d2280e7e12400d89234272c5ea331ab199c31af6cc81676",
+      "after_sha256": "b7e3f5fcaa6f328d2ee1a353baef23fcdc6cb82f3018720cd98a7ab5da5d3243"
+    },
+    {
+      "root": "rules_box",
+      "path": "skills/task-card-sync/SKILL.md",
+      "action": "M",
+      "group": "主卡与拍板",
+      "recommendation": "§02 第 08–09、13–15、17 条",
+      "before_sha256": "92faf350f5e915457eb370df120a97a81488e4fb193206beedb637af3f0d03f8",
+      "after_sha256": "8f38384fb52999593f2c0ae21c6155f905da74d9e52eed2884f09234a5a7777a"
+    },
+    {
+      "root": "rules_box",
+      "path": "skills/video-gate-review/SKILL.md",
+      "action": "M",
+      "group": "制作与专业判断",
+      "recommendation": "§02 第 04–07、14、17 条、§03",
+      "before_sha256": "b9e48cf3778a8459f293508c73b54e8330fff854240c6e9f5f89d90b9105e9e6",
+      "after_sha256": "49399f8dc4ddd783ce46aedf673a00224180d77488fe0212ce6d5a224abfe3e4"
+    },
+    {
+      "root": "rules_box",
+      "path": "START.md",
+      "action": "M",
+      "group": "入口与分工",
+      "recommendation": "§01、§02 第 01–03、08–09、11–15、17 条",
+      "before_sha256": "8d963941ca73786278ed445d1755b62d3ba1597bde11ecda553dd9a442a6cc93",
+      "after_sha256": "ebcd6d10b1945d62077f872e5fa534c26a429eee18c176139590231e50bb1bc2"
+    },
+    {
+      "root": "rules_box",
+      "path": "TRIAL_20261118.md",
+      "action": "M",
+      "group": "试行文本",
+      "recommendation": "§02 第 12 条",
+      "before_sha256": "aaf4cd66fe44e664c3ca55658004a2a798a09aafe6629cac17ff2c37610b60e7",
+      "after_sha256": "c14e69f49d064e7f7db4d5820180db8af70ab8d12a3f345426a649a718b8ab72"
+    }
+  ]
+}

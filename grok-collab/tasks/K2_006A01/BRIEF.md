@@ -2,7 +2,7 @@
 - 日期：2026-11-11（北京时间）；hop=1；派活：素材制作（Grok）；执行：公司 PC BJQJPC-0853 Codex
 - 档位：gpt-6-astra，reasoning effort=ultra，speed=default（priority 禁开）——视觉判断+动线/镜头（AGENTS §6.1 第 3 条）
 - 工程目录 W=`C:\Users\Administrator\k2_replica\K2_006A01_greybox_g1`
-- 流程 skill：`codex-dispatch`、`blender-greybox-delivery`；复刻细则以 GitHub `haoyang1987/AI-native-workflow` main `playable_reference_workflow/playable_ad_video_understanding_blender_seedance_workflow_v1.md` 为准（只给路径，不抄原文）。本阶段止于 G5，不开 Seedance。
+- 流程 skill：`codex-dispatch`、`blender-greybox-delivery`；复刻细则以 GitHub `haoyang1987/AI-native-workflow` main `reference/playable-reference/playable_ad_video_understanding_blender_seedance_workflow_v1.md` 为准（只给路径，不抄原文）。本阶段止于 G5，不开 Seedance。
 
 ## 1. 目标一句话
 按已批准的 layout_r1 分镜，在母版复制件上做出 K2_006A01 第一段灰模（L7，0–9s，S01–S03）：英雄抡单头链球砸穿骷髅占据的街区屋子救幸存者。本阶段交出可播灰模片 + 穿插=0 + 俯视动线，不改母版、不成片。

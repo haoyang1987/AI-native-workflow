@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>可玩创意工作台整体方案｜双路整合</title>
+<style>
+:root { color-scheme: light; --fg:#1a1a1a; --muted:#5a5a5a; --line:#e5e5e5; --bg:#fafafa; --card:#fff; --accent:#0b5fff; }
+* { box-sizing: border-box; }
+body { margin:0; font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans CJK SC",sans-serif; color:var(--fg); background:var(--bg); }
+main { max-width:920px; margin:0 auto; padding:32px 20px 64px; }
+header { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:24px 28px; margin-bottom:20px; }
+.eyebrow { margin:0 0 8px; color:var(--accent); font-size:13px; font-weight:600; letter-spacing:.02em; }
+h1 { margin:0 0 8px; font-size:28px; line-height:1.25; }
+.sub { margin:0 0 12px; color:var(--muted); }
+.meta { margin:0; font-size:13px; color:var(--muted); }
+section { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:22px 28px; margin-bottom:16px; }
+h2 { margin:0 0 12px; font-size:20px; }
+h3 { margin:18px 0 8px; font-size:16px; }
+p, li { margin:0 0 10px; }
+ul, ol { margin:0 0 10px; padding-left:1.3em; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:0.9em; background:#f3f4f6; padding:1px 5px; border-radius:4px; word-break:break-all; }
+table { width:100%; border-collapse:collapse; margin:12px 0; font-size:13.5px; }
+th, td { border:1px solid var(--line); padding:10px 12px; text-align:left; vertical-align:top; }
+th { background:#f5f7fb; }
+.note { background:#fff8e6; border:1px solid #f0e0a8; border-radius:8px; padding:10px 12px; color:#5a4a10; }
+footer { color:var(--muted); font-size:13px; padding:8px 4px; }
+a { color:var(--accent); }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <p class="eyebrow">JAR-32 · 可玩创意工作台整体方案 · 双路整合</p>
+  <h1>可玩创意工作台整体方案</h1>
+  <p class="sub">双路整合评估｜评估本身不是实现授权，也不改现网创意库、不发布、不开工通用编辑器或服务器。</p>
+  <p class="meta">评估成稿：2026-11-26（Asia/Shanghai）｜库条目补记 + HTML 封装：2026-12-07 21:31 Asia/Shanghai｜仅落盘，未发浩洋、未发群、未上传 AdClaw</p>
+</header>
+
+<section>
+  <h2>材料与档位</h2>
+  <ul>
+    <li><strong>Codex</strong>：gpt-6.2-astra / ultra / default，2026-11-25 15:27 完成。原稿 <code>RECEIPT_CODEX_20261125/CODEX_REVIEW.md</code>，SHA256 <code>d335412cc2995e6326f93575fbd3ba9911cb5f302b5a5763497bebd3956f6c91</code>。仅去敏共同输入，未看另一路。</li>
+    <li><strong>Gemini</strong>：更深入的分析 / 4 Neon（当时最高可用；4 Carbon 锁定，未付费、未降档）+ 思考档「高 / 超级详尽」。会话 <a href="https://gemini.google.com/app/eec30ddfa95bcf69">gemini.google.com/app/eec30ddfa95bcf69</a>，2026-11-26 15:47 提交、15:51 完成。原稿 <code>RECEIPT_GEMINI_20261126_retry/GEMINI_RAW.txt</code>，SHA256 <code>c4ec4e87769478e94e7e0f38c98c4b6411f4c16632a11e076e84f14bfb4a84bd</code>。同一去敏提示，未看 Codex / Saltline，未传公司资产。说明：2026-11-25 首跑会话加载失败无原稿；本整合依据的是 2026-11-26 补跑原文。</li>
+    <li><strong>共同输入</strong> SHA256：<code>e196e8791e0ade9c40349321af16097c3ab70ceafcae0c491400b3b72b12f657</code>。</li>
+    <li><strong>Saltline 方法并入</strong>：浩洋 t1481u 批准，见 <code>SALTLINE_FOLDIN_20261126.md</code>（SHA256 <code>b2d1cce8dd7ee880c3ca2066d8b20ba36663f52dadeff1946509abb1a39a843c</code>）。这是评估完成之后的增补，不在两路原文里。</li>
+  </ul>
+</section>
+
+<section>
+  <h2>评估之后的事实（两路成稿时尚未写入）</h2>
+  <p>两路共同输入仍写「v0.2 正在 Mac 试装」。之后已发生：v0.2 K2 角色试装已交浩洋实拖；浩洋认可整体物理并授权 v0.3「打房救人、收资源回基地升级」；正式核验因公司 PC 浏览器出画面前 GPU 崩溃 FAIL，正在同机排查，不得称 v0.3 已能玩。创意库侧已有可玩条目规格草稿，未改现网。整合路线按这些后发生的事实收口，不回溯改两路原文。</p>
+  <p class="note">注（2026-12-07 封装时）：本评估定稿后，工作流与试玩课题又有后续进展（如 006 后续版本、007/008、试玩 demo 工作流 v3、轰鸣营地等）。那些是<strong>另案实现与授权</strong>；库内条目见下表登记。本稿仍是「要不要做成通用平台」的评估，不是实现授权。</p>
+</section>
+
+<section>
+  <h2>结论（采纳的最小路线）</h2>
+  <p>值得继续用 006 做小步验证，<strong>暂缓通用平台和服务器投入</strong>。工作台的价值不在「做出可玩小游戏」，而在把「同一套已验证玩法，换装、改拍、交片」的时间和交接成本压低。</p>
+  <p>近路只做三件事：</p>
+  <ol>
+    <li>先让 006 v0.3 在桌面浏览器里能玩，并留下可审阅的清洁 9:16；</li>
+    <li>完成一次「只改一处再交片」的复改，记下工时和返工；</li>
+    <li>环境仍是程序几何时，按已批准的 Saltline 方法另开一小步提高观感，不和玩法改动混在一轮。</li>
+  </ol>
+  <p>创意库继续用现有库收可玩条目，用轻量关联串起「假设 → 版本 → 成片」，不另做在线生产 IDE。</p>
+  <p>第二个不同机制案例、团队服务器、通用编辑器，都留到 006 的复改和交接跑通之后，按实测再开。Sozai 的能力差异两边都标明待验证，先不作为立项依据。</p>
+</section>
+
+<section>
+  <h2>共同意见</h2>
+  <ul>
+    <li>方向值得小步验证，不值得现在做成重型制作平台或通用编辑器。</li>
+    <li>真正要比的是第二版和交接：另一人能否找回上次可拍状态，改一处并交片；首版两条路都可能做出来。</li>
+    <li>与「创意库 + 独立 Codex」相比，增量应收在：可复用的输入/重播/录屏底座、参数化复拍，以及假设—版本—成片的可回查关联。</li>
+    <li>最值得保留：手动与脚本同一套物理输入、中途可接管、固定步长重播、清洁 9:16 输出；用代码接本地资产，不承诺通用编辑器和全自动图生精确 3D。</li>
+    <li>部署先本地验证，跨人后再共享记录与授权资产引用，集中渲染只在占机或排队成为持续瓶颈后评估。公司资产不默认传外部 AI。</li>
+    <li>小改走 Codex 单线；只有新方向或会改变玩法的分歧才双跑。真资产成片由人看，不把外部 Gemini 当画面终审。</li>
+  </ul>
+</section>
+
+<section>
+  <h2>关键分歧与取舍</h2>
+  <h3>1. 006 之后要不要马上做第二个不同机制案例</h3>
+  <p>Gemini 建议 006 真资产样片后立即用一个机制不同的第二案例（它写的是「007」）检验底座能否复用。Codex 建议先在 006 上完成一次复改，再验证未参与实现的同事能否独立交片，通过后再选不同机制的小案例。<strong>采纳 Codex 的顺序。</strong> 006 v0.3 还不能玩，先把这一条线的能玩、复改、交接跑通；过早开第二条玩法线会分散机器和验收。Gemini 所说的跨机制复用，作为 006 交接跑通之后的下一道门，现在不开工。也注意：现有课题「K2 007」灰模成片与可玩条目「K2_007P01」不要混名；库内已并列登记的多条可玩（见下表）是<strong>分线母版</strong>，不等于批准通用平台。</p>
+  <h3>2. 创意库关联做到多深</h3>
+  <p>Gemini 建议四实体（参考、假设卡、原型快照指针、变体成片）并在导出时自动写 <code>.meta.json</code>。Codex 认为首版一张关联表即可。<strong>先用现有可玩条目规格和一张关联表</strong>（参考/假设/包版本/录屏/结论），等 006 能稳定出完整录屏再考虑自动元数据，避免先改库页面。</p>
+  <h3>3. 停止或改向的收口</h3>
+  <p>两边都同意：若复改仍要原作者手修，或资产适配吃掉收益，就不要平台化。Gemini 还给出两条改向：策划几乎不能自己操作时，降级为代码模板和本地录制脚本；若价值只在已验证玩法的批量换皮，就收窄为换皮录屏工具，不和创意探索前端重度耦合。<strong>这两条改向予以保留</strong>，作为以后的判断选项，不是现在要选的。</p>
+</section>
+
+<section>
+  <h2>Saltline 方法（已批准并入）</h2>
+  <p><strong>并入：</strong>程序环境用生成规则提高材质、光照和氛围；给实现侧准备可自测的测试台（截图、关键状态、性能），支持在授权范围内自己迭代；数据表、生成函数、测试台三层分工。</p>
+  <p><strong>不并入：</strong>不搬 Saltline 或「几猫」源码（授权不明）；不把 K2 角色换皮和成片改成全程序生成；不因此开工通用编辑器或服务器；不把作者自述的耗时和费用当可复现承诺；不插入当前 v0.3 排查。</p>
+  <p>这与 Gemini 指出的「真角色 + 程序环境容易割裂」相符，也与 Codex「先把想拍的动作拍清楚」相符：环境观感是可选增强，等能玩之后单独试。</p>
+</section>
+
+<section>
+  <h2>建议的分期（现在只执行已授权部分）</h2>
+  <table>
+    <thead><tr><th>阶段</th><th>做什么</th><th>不做什么</th></tr></thead>
+    <tbody>
+      <tr><td>当前（已授权）</td><td>公司 PC 排查 006 v0.3 出画面问题，修好后只重做核验；能玩后再交浩洋实拖、再录完整 9:16</td><td>不重开制作、不改已批数值、不出包冒充能玩</td></tr>
+      <tr><td>短期</td><td>一次「只改一处再交片」的复改；记下工时；可玩条目按已有规格准备，不改现网直至点头；能玩之后单独试程序环境观感</td><td>不开第二机制案例当「平台立项」、不部署服务器、不改创意库页面抢先上可玩页签</td></tr>
+      <tr><td>下一步（需新的证据）</td><td>未参与实现的同事按同一简报找回并修改已认可版本；再考虑跨机制小案例的底座复用是否省工</td><td>未证明交接与省工之前，不建多用户后端或渲染队列</td></tr>
+      <tr><td>远期</td><td>有重复使用记录后，再评估共享资产、批量录屏和团队服务</td><td>不以远期愿景倒逼首版范围</td></tr>
+    </tbody>
+  </table>
+  <p><strong>继续条件：</strong>能稳定复拍，第二人能独立交片，双方认可的质量下整轮复改比现行流程省工。<strong>收缩：</strong>收益只在这一条玩法内，就保留为该玩法的拍摄模板。<strong>停止平台化：</strong>反复仍要原作者手修，或资产返工持续抵消收益；若主要收益只在找回参考和版本，就优先改善创意库关联。</p>
+</section>
+
+<section>
+  <h2>试玩 demo 库内具体条目（2026-12-07 补记）</h2>
+  <p>本评估的近路仍是「创意库继续用现有库收可玩条目」，<strong>不另起新库、不另做在线生产 IDE</strong>。浩洋 2026-12-07 21:31 Asia/Shanghai 确认：K2_008P01「数字门跑酷」也算试玩 demo 库课题里的任务，作为库里的一条可验证母版，不只是单独做一包。下列四条<strong>并列入库、分线维护，不要混线</strong>（玩法、包路径、录屏脚本与验收各自独立）。本表是库条目登记，<strong>不是</strong>把评估改写成「已批准开工通用平台」；评估本身仍不是实现授权，也不改现网创意库页面。</p>
+  <table>
+    <thead>
+      <tr><th>库条目</th><th>编号 / 名称</th><th>机制线（勿混）</th><th>当前状态（事实）</th><th>在库中的角色</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>006</td>
+        <td>裂巷救援 / 链球救援系列</td>
+        <td>链球物理 + 打房救人循环</td>
+        <td>多版试玩包已归档（含已交实拖包）；评估原定「复改与交接」验证主线仍以本条为窄场景样本</td>
+        <td>首条窄场景验证母版；换装 / 复拍 / 交接成本的对照基准</td>
+      </tr>
+      <tr>
+        <td>007</td>
+        <td>K2_007P01</td>
+        <td>后撤射击 / 门站推进（与 006 不同机制）</td>
+        <td>正式包已生成并已交浩洋实拖，<strong>不是定稿</strong></td>
+        <td>库内第二条可玩条目；用于跨机制可玩包沉淀，<strong>不</strong>与 006 玩法或资产混线</td>
+      </tr>
+      <tr>
+        <td>轰鸣营地</td>
+        <td>Crusher Camp / 轰鸣营地</td>
+        <td>夹碎卡车营地（独立题材与操控）</td>
+        <td>v1.2 已交浩洋实拖，<strong>不是定稿</strong>；录制框架另案</td>
+        <td>库内独立可玩 / 录屏母版条目；与 006/007/008 分线</td>
+      </tr>
+      <tr>
+        <td>008</td>
+        <td>K2_008P01「数字门跑酷」</td>
+        <td>数字门跑酷（独立机制）</td>
+        <td>Gemini 创意 BRIEF 已交创意策划出案；<strong>尚无正式包</strong>；本轮未附录屏脚本 / 参考片，先做<strong>可配置母版 + 自动录制接口</strong>（页面可调打怪节奏、数值、操控、速度等），脚本补上再接；禁止臆造分镜</td>
+        <td>库内下一条可验证母版：验证「可调设置 → 批量出试玩广告 / 玩法录屏变体」；<strong>归入试玩 demo 库课题，不是与库无关的单独项目</strong></td>
+      </tr>
+    </tbody>
+  </table>
+  <ol>
+    <li><strong>同库、分线</strong>：都进组内创意库 / 试玩 demo 库的可玩条目，但 006≠007≠轰鸣营地≠008，评审、包名、CONFIG、录屏脚本不得串用。</li>
+    <li><strong>008 本轮范围</strong>：可配置母版与录制接口优先；录屏脚本待浩洋补或书面确认后再接。实现机按课题指定为 Mac Codex，但派发时机另按机控批准规则，不在本评估里授权立刻开工。</li>
+    <li><strong>与上文「第二机制案例」取舍的关系</strong>：评估仍采纳「先把单条复改 / 交接跑通再谈平台化」的顺序；008 入库是浩洋确认的<strong>库条目扩展</strong>（多母版并存），不等于批准「通用编辑器 / 团队服务器 / 把四条揉成一个平台」。跨条目底座复用是否省工，仍待各条能玩与复拍后按实测判断。</li>
+  </ol>
+</section>
+
+<section>
+  <h2>需浩洋决定的项</h2>
+  <p>现在没有必须另作的选择。整合已按上面的顺序收口；008 已按他确认登记为试玩 demo 库内条目。若要求改成「把四条揉进通用编辑器 / 团队服务器」或「006 刚能玩就以平台立项同时开多机制底座」，再另议。</p>
+</section>
+
+<footer>
+  <p>源 Markdown：<code>INTEGRATED.md</code>（SHA256 见 STATUS.md）｜本稿为同文 HTML 封装，便于直接交浩洋阅读。</p>
+</footer>
+
+</main>
+</body>
+</html>

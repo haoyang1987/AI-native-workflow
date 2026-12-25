@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+import os, json, uuid, urllib.request, urllib.error
+from pathlib import Path
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+CHAT = "oc_760b3871f16e21e7dd67592a5ebfa99c"
+B = "https://open.feishu.cn/open-apis"
+OUT = Path("/workspace/tasks/SLG_INTEL/push_20261221/feishu_send.json")
+DAILY = "https://adclaw.funplus.com.cn/creativeplus/html_report/755b24da-ec2c-4bd6-acca-669952a69382/v1.html"
+WEEKLY = "https://adclaw.funplus.com.cn/creativeplus/html_report/f50d56d3-495c-44a9-982f-5657aa2f5bd7/v1.html"
+LIB = "https://adclaw.funplus.com.cn/creativeplus/html_report/96329208-b516-4445-82cb-d0f5285c2b0e/v20.html"
+DAILY_BODY = Path("/workspace/tasks/SLG_INTEL/push_20261221/card_body_daily.md").read_text(encoding="utf-8")
+WEEKLY_BODY = Path("/workspace/tasks/SLG_INTEL/push_20261221/card_body_weekly.md").read_text(encoding="utf-8")
+
+def req(method, path, data=None, token=<REDACTED>
+    h = {"Content-Type": "application/json; charset=utf-8"}
+    if token:
+        h["Authorization"] = "Bearer " + token
+    r = urllib.request.Request(
+        B + path,
+        data=json.dumps(data, ensure_ascii=False).encode() if data is not None else None,
+        headers=h,
+        method=method,
+    )
+    try:
+        return json.load(urllib.request.urlopen(r, timeout=60))
+    except urllib.error.HTTPError as e:
+        return json.loads(e.read() or b"{}")
+
+def token():
+    r = req("POST", "/auth/v3/tenant_access_token/internal", {
+        "app_id": os.environ["FEISHU_APP_ID"],
+        "app_secret": <REDACTED>"FEISHU_APP_SECRET"],
+    })
+    if "tenant_access_token" not in r:
+        raise SystemExit("token failed: " + json.dumps(r, ensure_ascii=False)[:1000])
+    return r["tenant_access_token"]
+
+def send_card(tok, title, body, buttons):
+    elements = [{"tag": "markdown", "content": body}]
+    for i, b in enumerate(buttons):
+        elements.append({
+            "tag": "button",
+            "text": {"tag": "plain_text", "content": b["text"]},
+            "type": "primary" if i == 0 else "default",
+            "behaviors": [{"type": "open_url", "default_url": b["url"]}],
+        })
+    card = {
+        "schema": "2.0",
+        "header": {"title": {"tag": "plain_text", "content": title}, "template": "blue"},
+        "body": {"elements": elements},
+    }
+    r = req("POST", "/im/v1/messages?receive_id_type=chat_id", {
+        "receive_id": CHAT,
+        "msg_type": "interactive",
+        "content": json.dumps(card, ensure_ascii=False),
+        "uuid": str(uuid.uuid4()),
+    }, token=tok)
+    print("card", title, r.get("code"), r.get("msg"), (r.get("data") or {}).get("message_id"))
+    if r.get("code") != 0:
+        print(json.dumps(r, ensure_ascii=False)[:2000])
+        raise SystemExit(1)
+    return (r.get("data") or {}).get("message_id")
+
+if __name__ == "__main__":
+    if OUT.exists():
+        raise SystemExit("REFUSE: feishu_send.json already exists")
+    tok = token()
+    now = datetime.now(ZoneInfo("Asia/Shanghai")).strftime("%Y-%m-%d %H:%M Asia/Shanghai")
+    daily_id = send_card(tok, "SLG 灵感日报 12-21", DAILY_BODY, [
+        {"text": "打开完整报告", "url": DAILY},
+        {"text": "打开创意库", "url": LIB},
+    ])
+    weekly_id = send_card(tok, "SLG 市场周报 12-21", WEEKLY_BODY, [
+        {"text": "打开完整报告", "url": WEEKLY},
+    ])
+    out = {
+        "daily_message_id": daily_id,
+        "weekly_message_id": weekly_id,
+        "daily_url": DAILY,
+        "weekly_url": WEEKLY,
+        "library_url": LIB,
+        "daily_id": "755b24da-ec2c-4bd6-acca-669952a69382",
+        "daily_version": 1,
+        "weekly_id": "f50d56d3-495c-44a9-982f-5657aa2f5bd7",
+        "weekly_version": 1,
+        "upload_failed": False,
+        "library_published": True,
+        "library_id": "96329208-b516-4445-82cb-d0f5285c2b0e",
+        "library_version": 20,
+        "library_content_version": "v8.3.25",
+        "md_sha256": "e0ff26bea403e82292f65f28776ad60bd5656a20eb58b11b99c3c082985f2fd3",
+        "html_sha256": "2b29d826c729200c4974c8df533b924aa9167e66f1e46bc2ca2e7c3e7570cf50",
+        "weekly_md_sha256": "3a6e34ddce18f20f8acc6e6eff56765363245f627bf93c2934a20d19a8ca582e",
+        "weekly_html_sha256": "2f4007319b6e7f5585f5ecd81741c4378d15a7e0a4aa78600c4086e8427cc1ce",
+        "library_local_sha256": "efa8538a1d78feb10f8c914557809bb89aa9070d3422aa7537d024986d94714a",
+        "library_local_bytes": 1902776,
+        "library_deployed_sha256": "be1f2a15d7a504f57f067620beff46035dd71d9a3d10e25af4d5bb001e9ab863",
+        "library_deployed_bytes": 1902788,
+        "library_sha_equal": False,
+        "library_fffd": 6,
+        "library_visible_daily": "153/153",
+        "pushed_at": now,
+    }
+    OUT.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(out, ensure_ascii=False, indent=2))

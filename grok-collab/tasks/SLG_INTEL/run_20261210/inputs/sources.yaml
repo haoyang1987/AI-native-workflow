@@ -1,0 +1,23 @@
+version: 0.4   # 2026-11-13 Jarvis：video_prototype 主清单改为 config/video_sources_v1.md（已核验 39）；频道行不写入本文件
+# P0 免登录源；enabled: trial 仍为试跑口径（11-11 至 11-13 已跑完，11-16 起按新筛选出，是否转常驻仍等浩洋另说）
+watchlist: /workspace/tasks/AI_APP_LANDSCAPE/competitor_watchlist_v1.csv   # ≤30 款；Tiles Survive! 作对照组；日报不再用商店补丁撑正文
+creators: /workspace/tasks/AI_APP_LANDSCAPE/creator_sources_v1.csv        # P0 免登录档；采集时优先视频，不只读标题
+video_sources: /workspace/tasks/SLG_INTEL/config/video_sources_v1.md     # sha256 90ca42796139e86b9f5056e9bb5a5a1ea468b62799794a8bbf3af6d1417f41b0；日报主扫这份
+sources:
+  video_prototype:   {enabled: trial, login: false, machine: 公司PC, note: "日报主源。清单见上方 video_sources。要可点开的视频或试玩，每条必须带链接并核验能打开。只把近 90 天有更新的源当日常扫描；久未更新的保留在清单里防重复误核，不作日更。Steam/IGN 等综合频道必须再按放置/经营/策略/生存/试玩广告筛。Last War、Age of Apes、Puzzles & Survival 可收视频但不得写成官方。Deconstructor of Fun 仍在 creators_disabled，不拿来凑视频原型条数。新频道须核真实存在，不编。"}
+  creator_play:      {enabled: trial, login: false, machine: 公司PC, note: "YouTube RSS / X / 已核频道；优先收带视频的新玩法和素材钩子，不把纯文字行业通稿凑进日报。Bilibili P0 能公开读就读。"}
+  store_public:      {enabled: trial, login: false, machine: 公司PC, note: "日报只收商店预告片或能当灵感的新玩法展示；版本号/活动变更攒到周一周报，按公司与产品归类。"}
+  steam_public:      {enabled: trial, login: false, machine: 公司PC, note: "公开页预告与实玩，聚焦放置/经营/策略/可迁到孵化或 K2 的玩法；读不到就标缺口，不编。Steam Next Fest 当前只有 2027-02 预告页、没有可扫 Demo 列表，在开展前不要当日常源。"}
+  sensortower_public: {enabled: trial, login: false, machine: 公司PC, note: "公开博客/榜单；结论进周报。若有可看的素材或试玩案例，可单条进日报。"}
+  x_public:          {enabled: trial, login: false, machine: 公司PC, note: "账号清单仍待补；有可看视频或素材再进日报。"}
+  industry_news:     {enabled: trial, login: false, machine: 公司PC, note: "RSS 列表待补，不编；纯通稿不进日报。"}
+  github:            {enabled: false, login: false, machine: 公司PC, note: "GitHub 宽搜停用（POSITIONING_v1 A）"}
+  feishu_internal:   {enabled: trial, login: feishu_existing, machine: Jarvis, note: "只读已有定期材料；飞书结论进周报引用，不重抓。群名未齐的维持缺口。"}
+  datalens_creative: {enabled: trial, login: existing, machine: 公司PC, note: "每周；周报引用结论。"}
+  ad_library_public: {enabled: trial, login: false, machine: 公司PC, note: "能抓到带视频的在投素材就进日报；抓不了改手动并标缺口，不编。飞书已有的周盘点只引用不重抓。试玩广告合集频道仍缺，优先走 Google Ads Transparency 落地页（已能打开）；Meta Ad Library 本机 403、TikTok 广告库检索未读到，先标缺口。"}
+creators_disabled:
+  - "TapTap 安卓预约榜"     # https://www.taptap.cn/top/reserve
+  - "Apk Gaming"           # YouTube UCkeDo2NpXfi-PW3Kw2O745w
+  - "Deconstructor of Fun" # YouTube UCbJdp9rI3sDhVzKKZkWDZuw
+# 收入、榜单、在投素材周盘点：引用飞书周报，不自己抓（POSITIONING_v1 §四，周报沿用）
+  # P1（未开）：adclaw-cli sensortower、小红书、UX Insights、agg、own_perf

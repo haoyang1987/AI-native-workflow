@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>UE 资产库 skill 说明</title>
+<style>
+body{font-family:-apple-system,"Microsoft YaHei",sans-serif;max-width:980px;margin:24px auto;padding:0 16px;color:#222;line-height:1.65}
+h1{font-size:24px}h2{font-size:19px;margin-top:28px;border-left:4px solid #3b6fd8;padding-left:8px}
+.box{background:#f3f6fc;border:1px solid #d5dff2;border-radius:8px;padding:12px 16px}
+.warn{background:#fff6e5;border:1px solid #f0d9a6;border-radius:8px;padding:12px 16px}
+table{border-collapse:collapse;width:100%;margin:8px 0}th,td{border:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top}th{background:#f5f5f5}
+td.n,th.n{text-align:right}code{background:#f2f2f2;padding:1px 4px;border-radius:3px;font-size:13px}
+.small{color:#666;font-size:13px}
+</style></head><body>
+<h1>UE 美术特效资产库：skill 做好了</h1>
+<p class="small">2026-12-15 23:08（北京时间）· 公司 PC · D:\orca\playable-studio\ue_asset_skill_20261215\</p>
+
+<div class="box">
+<p><b>结论</b></p>
+<ul>
+<li><b>skill 现在能按脚本自己选材和搭配。</b>它从索引里挑角色、动作、骨骼、场景、道具、贴图与材质、界面与字体、特效，动作会核对骨骼是否和角色一致，并列出哪个动作配哪个角色。</li>
+<li><b>索引 110 条</b>，全部是梳理时标为「已在副本核对，可直接选用」的条目，按八类登记。</li>
+<li><b>场景缺口：</b>能直接换的地编只有 16728 仓库救援场景 1 个。脚本如果要换成别的地编，skill 会直接报「场景缺口」，不会拿仓库换个色调来顶替。</li>
+<li><b>选材检查：</b>用现有 12933 三套脚本各跑了一次只选材，每套 22 项全部选中，没有缺口，选中的资产和之前的选材记录逐项相同。另外用 4 个「要换地编」的测试脚本检查，都正确报出了场景缺口。</li>
+</ul>
+</div>
+
+<h2>索引里有什么</h2>
+<table>
+<tr><th>类别</th><th class="n">可直接选用</th><th>里面是什么</th></tr>
+<tr><td>角色</td><td class="n">6</td><td>警长、生还者、蓝衣小兵、盾兵、机甲骷髅、雪糕筒骷髅</td></tr>
+<tr><td>动作</td><td class="n">48</td><td>各角色的跑、走、攻击、怒吼、死亡等，含 2 条本地姿势轨道（队长步态、队员跟随与求救）</td></tr>
+<tr><td>骨骼</td><td class="n">5</td><td>上面这些角色对应的 5 套骨骼</td></tr>
+<tr><td>场景</td><td class="n">1</td><td>16728 仓库救援场景</td></tr>
+<tr><td>道具</td><td class="n">8</td><td>医疗补给箱、木箱、货箱、铁桶、托盘、路障、金币等</td></tr>
+<tr><td>贴图与材质</td><td class="n">4</td><td>警长服装材质和贴图、机甲材质、红色圆血条图</td></tr>
+<tr><td>界面与字体</td><td class="n">6</td><td>血条、数字界面、中文黑体字体</td></tr>
+<tr><td>特效</td><td class="n">32</td><td>升级、光柱指引、护盾、爆炸、烟尘、旋风、星星眩晕等</td></tr>
+<tr><th>合计</th><th class="n">110</th><td>108 条来自 16728 副本，加 2 条本地姿势轨道</td></tr>
+</table>
+<p>每条都写了它是什么、来源工程、文件位置、骨骼、预览和状态。有 7 条没有预览图（4 个界面、1 个血条贴图、1 个字体文件、1 套骨骼），不影响选用。</p>
+<p>索引只收「已在副本核对，可直接选用」的条目。梳理里其余的 33,175 条（只登记、未确认或有缺口）不在索引里。</p>
+
+<h2>skill 怎么按脚本选</h2>
+<ul>
+<li>读脚本，把里面的美术和特效要求拆成一条条需求，按类别和标签去索引里找，偏好的条件用来排序，禁用的条件会排除。</li>
+<li>动作必须指定给哪个角色，骨骼对不上就不选。</li>
+<li>节奏、镜头、动线留在脚本里。就算脚本把它们写成需求，skill 也只记下来，不从资产库里选。</li>
+<li>结果给出选中清单、搭配关系（动作配哪个角色、角色用哪套骨骼）、缺口和场景说明，同时出一份白话清单。</li>
+</ul>
+
+<h2>场景缺口</h2>
+<div class="warn">
+<p>你要求 12933 验证用<b>不同的地编场景</b>，不是只换色调。现在能直接选用的地编只有 <b>16728 仓库救援场景</b>。</p>
+<p>其他地编候选有 14 个，都还没在 UE 里打开核对，所以没有放进可直接选用：</p>
+<ul>
+<li>已复制到 16728 副本、但没打开核对的 5 个：办公室、商店室内、小镇、Polygon 小镇、BattleRoyale。</li>
+<li>在别的工程里、只登记了位置的 9 个：医院地编、废弃医院、工业区、废土城市、户外探索等。</li>
+</ul>
+<p>要补上这个缺口，需要先在副本里打开这些候选地编，看画面、确认能用，再收进索引。</p>
+</div>
+
+<h2>选材检查结果</h2>
+<p>只做选材，没有启动 UE，没有重新出布局图和效果图，没有做成片。之前交给你的 12933 图没有改动。</p>
+<table>
+<tr><th>检查</th><th>结果</th></tr>
+<tr><td>12933 A 暖沙救援</td><td>选中 22 项，缺口 0。场景：16728 仓库救援场景。道具：医疗补给箱、木箱。与之前选材逐项相同。</td></tr>
+<tr><td>12933 B 极夜接应</td><td>选中 22 项，缺口 0。场景：16728 仓库救援场景。道具：托盘、路障。与之前选材逐项相同。</td></tr>
+<tr><td>12933 C 紫晶裂隙</td><td>选中 22 项，缺口 0。场景：16728 仓库救援场景。道具：铁桶、货箱。与之前选材逐项相同。</td></tr>
+<tr><td>场景改成「小镇」「医院」「办公室」</td><td>都报场景缺口，没有拿仓库代替。</td></tr>
+<tr><td>场景仍写仓库，但声明要换不同地编</td><td>报场景缺口，没有拿仓库代替。</td></tr>
+<tr><td>把节奏、镜头、动线写成需求</td><td>记为留在脚本，不从库里选。</td></tr>
+<tr><td>界面与字体、贴图与材质</td><td>能按新类别选中（血条界面、红色圆血条图、字体）。</td></tr>
+</table>
+<p class="small">说明：现有三套 12933 脚本本身写的场景需求就是「仓库、救援、通道」，所以这次只能说明 skill 能按脚本选材，不能当作不同地编的验证。这三套仍然不算你要的验证。</p>
+
+<h2>这次改了什么</h2>
+<ul>
+<li>旧 skill 写于架构确认之前。改之前已把旧版备份到 <code>skills\_改前备份_20261215_skill按梳理重建\</code>。</li>
+<li>按梳理明细重建了索引，类别改用八类。</li>
+<li>改了选材程序，加上场景缺口判断和「节奏、镜头、动线留在脚本」的处理。</li>
+<li>原库 D:\K2_AssetLib\、原工程、原压缩包没动，没写 NAS。</li>
+</ul>
+
+<h2>文件在哪</h2>
+<table>
+<tr><td>skill</td><td><code>D:\orca\playable-studio\ue_asset_skill_20261215\skills\k2-ue-assets\</code></td></tr>
+<tr><td>索引</td><td><code>...\skills\k2-ue-assets\references\catalog.csv</code>（110 条）</td></tr>
+<tr><td>地编候选（不能直接选用）</td><td><code>...\skills\k2-ue-assets\references\scene_candidates.csv</code>（14 个）</td></tr>
+<tr><td>skill 说明</td><td><code>D:\orca\playable-studio\ue_asset_skill_20261215\skill说明.md</code></td></tr>
+<tr><td>选材检查结果</td><td><code>D:\orca\playable-studio\ue_asset_skill_20261215\evidence\skill_rebuild_20261215\</code></td></tr>
+</table>
+
+<h2>还没完成</h2>
+<ul>
+<li>候选地编还没打开核对，不同地编的 12933 验证还做不了。</li>
+<li>这次只验证了选材，没有用新索引重新出图。</li>
+<li>第 3 件视频理解对比还没开始。</li>
+</ul>
+</body></html>

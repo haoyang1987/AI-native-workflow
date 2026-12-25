@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Astra 工作流重构评审 · 全文复核版 · 2026.12.13</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#122e34;--sub:#465e60;--muted:#536968;--green:#006a5d;--edge:#d3ded9;--paper:#fafaf6;--pale:#e9f1ed;--rust:#a74424;--line:#98b3a9;--spark:#c9f289;--mono:ui-monospace,Consolas,"Microsoft YaHei",monospace}
+html{scroll-padding-top:78px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.78 "Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button,a{font:inherit;cursor:pointer;color:inherit}
+button{border:0;background:none}
+a{text-decoration:none}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #ca682b;outline-offset:4px}
+a:hover,summary:hover{color:var(--green)}
+p{margin:0 0 1em}
+strong,b{font-weight:700}
+h1,h2,h3,h4{margin:0;line-height:1.35;letter-spacing:-.025em;text-wrap:balance}
+code,.technical{font: .92em/1.55 var(--mono);color:#225852;overflow-wrap:anywhere;background:var(--pale);border-radius:3px;padding:.07em .24em}
+.wrap{width:min(1120px,89%);margin-inline:auto}
+.mast{background:#0e3236;color:white}
+.brand,.edition,.navin,.tools,.filterbar,.endline,.toplink{display:flex;align-items:center}
+.brand,.navin,.endline,.filterbar{justify-content:space-between}
+.brand{padding:21px 0 20px;border-bottom:1px solid #ffffff35;font-size:14px;font-weight:700;letter-spacing:.1em}
+.sig{display:flex;align-items:center;gap:12px}
+.mark{display:inline-flex;gap:4px;align-items:flex-end;transform:skewX(-19deg);height:22px;margin-left:3px}
+.mark i{background:var(--spark);width:6px;height:22px}
+.mark i:nth-child(2){height:16px}.mark i:last-child{height:10px}
+.edition{font:13px var(--mono);gap:17px;color:#cbdfda;letter-spacing:.06em}
+.edition span{border:1px solid #ffffff40;padding:5px 10px;border-radius:3px}
+.hero{display:grid;grid-template-columns:1fr 288px;gap:60px;align-items:center;padding:51px 0 50px}
+.eyebrow,.folio,.numeric{font:600 13px/1.4 var(--mono);letter-spacing:.07em;color:var(--green)}
+.eyebrow{color:var(--spark);margin-bottom:15px;letter-spacing:.035em}
+h1{font-size:clamp(36px,4.15vw,60px);font-weight:700;letter-spacing:-.045em}
+.hero p{font-size:17px;color:#d6e6e0;margin:15px 0 0;max-width:42em;line-height:1.82}
+.sidebar{padding:4px 0 5px 30px;border-left:1px solid #ffffff42}
+.sidebar a{display:block;color:var(--spark);font-weight:bold;font-size:17px}
+.stat{display:flex;align-items:baseline;gap:12px;margin:1px 0}
+.stat b{font:500 64px/1.2 Georgia,serif;letter-spacing:-.025em}
+.stat span{color:#dae7e3;font-size:15px}
+.sidebar small{color:#bccfc9;display:block;line-height:1.6;margin-top:2px}
+nav{background:#fcfdf9f7;border-bottom:1px solid var(--edge);position:sticky;top:0;z-index:5;backdrop-filter:blur(8px)}
+.navin{min-height:58px;gap:18px}
+.toc,.tools{display:flex;align-items:center;gap:24px}
+.toc a{padding:17px 0 14px;display:block;border-bottom:3px solid transparent;font-weight:600;font-size:14px;white-space:nowrap}
+.toc a.active,.toc a:hover{color:var(--green);border-bottom-color:var(--green)}
+.tools{gap:19px;color:var(--muted);font-size:13px}
+.tools button{padding:4px 0;font-weight:600;white-space:nowrap}
+.tools button:hover{color:var(--green)}
+.js-only{display:none}.js .js-only{display:flex}
+.decision{padding:35px 0 44px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;margin:20px 0 24px}
+.decision .steps{margin-top:0}
+.step{border-top:2px solid #52877a;padding-top:12px}
+.step h4{font-size:18px;margin:7px 0 9px}
+.step p,.step div.txt{font-size:15px;color:var(--sub);line-height:1.72;margin:0}
+.note{background:#edf2e9;padding:17px 22px 18px;border-left:3px solid var(--green);font-size:15px;margin:22px 0;color:#334f4a}
+.note strong{display:block;line-height:1.5;color:var(--ink);font-size:16px;margin:0 0 4px}
+.decision .note{margin:0;background:#f5efe3;color:#645337;border-color:#b06a30}
+.decision .note strong{color:#78441e;display:inline-block;margin:0 16px 0 0}
+.chapter{display:grid;grid-template-columns:170px minmax(0,1fr);column-gap:35px;padding:50px 0 55px;border-top:1px solid var(--line);align-items:start}
+.rail{align-self:stretch}
+.rail>div{position:sticky;top:92px}
+.folio{color:var(--green);border-top:3px solid var(--green);padding-top:11px;display:inline-block;min-width:66px}
+.rail h4{margin-top:8px;font-size:16px}
+.up{display:block;margin-top:18px;font-size:13px;color:var(--muted)}
+h2{font-size:clamp(26px,2.35vw,34px);margin:-5px 0 14px}
+.lead{font-size:17px;color:#365352;line-height:1.82;max-width:52em;margin:0 0 22px}
+h3{font-size:21px;margin:36px 0 14px}
+article{min-width:0;overflow-wrap:anywhere}
+article>:last-child{margin-bottom:0}
+.source{font-size:12.5px;color:var(--muted);margin:9px 0 21px;line-height:1.65}
+.source:before{content:"依据";display:inline;font-weight:bold;margin-right:8px;color:#3b6457}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px;margin:16px 0}
+th,td{text-align:left;vertical-align:top;padding:13px 16px;line-height:1.73}
+thead{background:#e2ece7}
+th{font-size:14px;color:#214f47;font-weight:700}
+td{border-bottom:1px solid var(--edge);color:#2d4949}
+td:first-child{color:var(--ink)}
+tbody tr:hover{background:#f1f5f0}
+td code{background:transparent;padding:0;font-size:.92em}
+td strong+br+code{font-size:.84em}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:22px 0;margin:26px 0 18px;border-top:1px solid var(--edge);border-bottom:1px solid var(--edge)}
+.metric b{display:block;font:500 38px/1.2 Georgia,serif;color:var(--green);font-variant-numeric:tabular-nums}
+.metric span{font-size:13px;color:var(--muted)}
+.filterbar{gap:10px;flex-wrap:wrap;margin:25px 0 12px}
+.filters{display:flex;gap:5px;flex-wrap:wrap}
+.filters button{border:1px solid var(--edge);background:white;border-radius:4px;font-size:14px;min-height:36px;padding:4px 13px;color:var(--sub)}
+.filters button[aria-pressed=true]{background:#144942;color:#fff;border-color:#144942}
+.filters button:hover{border-color:var(--green)}
+.filterbar output{font-size:13px;color:var(--muted)}
+.audit{border-top:1px solid var(--line)}
+.rule{display:grid;grid-template-columns:1.05fr 1.1fr;gap:10px 30px;padding:21px 1px;border-bottom:1px solid var(--edge)}
+.rule[hidden]{display:none}
+.rule h4{grid-column:1/-1;display:flex;align-items:baseline;gap:12px;font-size:17.5px;line-height:1.5}
+.tag{display:inline-flex;padding:2px 9px;border-radius:4px;letter-spacing:.05em;white-space:nowrap;font-size:13px}
+.tag.改写{background:#e2eceb;color:#075c55}
+.tag.删除{background:#f9e7df;color:#a13b1b}
+.tag.归档{background:#e9e7f3;color:#4b4279}
+.tag.保留{background:#e4eed9;color:#375e22}
+.rid{font:14px var(--mono);color:var(--muted)}
+.before,.after{font-size:15px;line-height:1.79}
+.before{color:#4d6060}
+.after{color:#153d37;border-left:2px solid #adccbf;padding-left:16px}
+.rule .source{grid-column:1/-1;margin:0}
+.before small,.after small{font-weight:bold;font-size:13px;margin-right:7px;color:var(--green)}
+.before small{color:#536766}
+.path{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:#123c3d;border-radius:5px;overflow:hidden;margin:20px 0}
+.node{position:relative;padding:19px 13px 19px 20px}
+.node+.node:before{content:"›";font:25px/1 Arial;color:#a3c6bc;position:absolute;top:44%;left:-5px}
+.node b,.node span,.node em{display:block}
+.node em{font:14px var(--mono);color:var(--spark)}
+.node b{color:white;font-size:16px;margin:6px 0 0}
+.node span{font-size:13px;color:#d8e5e1}
+.entries{list-style:none;margin:0;padding:0}
+.entries li{margin:15px 0;line-height:1.8;font-size:15.5px}
+.entries strong{margin-right:12px;color:var(--green)}
+.example{border:1px solid #bdcdc6;background:#f3f6ef;margin:18px 0 16px;padding:22px 24px}
+.example h4{font-size:17px;color:#1b5148;margin:0 0 15px}
+.pair{display:grid;grid-template-columns:83px 1fr;gap:14px;font-size:15px;padding:9px 0;border-top:1px solid #d6e2d9}
+.pair b{color:#305e50}
+details{border:1px solid #b8ccc2;background:#f2f6ef;margin:18px 0}
+summary{cursor:pointer;font-size:15px;font-weight:700;padding:14px 18px}
+.filegrid{padding:2px 18px 18px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.filegrid h4{font:600 14px var(--mono);margin:6px 0 9px}
+.filegrid code{font-size:13px;display:block;background:none;line-height:1.85}
+.endline{border-top:1px solid var(--edge);padding:24px 0 34px;gap:20px;color:var(--muted);font-size:13px}
+@media(max-width:1040px){.chapter{grid-template-columns:116px minmax(0,1fr);gap:22px}.toc{gap:16px}.tools{gap:12px}.hero{gap:36px;grid-template-columns:1fr 240px}.node{padding:15px 9px 15px 14px}.node b{font-size:14px}.node span{font-size:12px}.steps{gap:22px}.wrap{width:92%}}
+@media(max-width:850px){.chapter{display:block;padding:36px 0}.rail>div{position:static;display:flex;align-items:center;gap:13px;margin-bottom:15px}.folio{padding:0;border:0;min-width:auto}.rail h4{font-size:14px;margin:0;color:var(--green)}.up{display:none}.hero{grid-template-columns:1fr;gap:24px;padding:34px 0}.sidebar{padding:14px 0 0;border-left:0;border-top:1px solid #ffffff35;display:flex;align-items:center;gap:15px;flex-wrap:wrap}.stat b{font-size:32px}.sidebar a{font-size:15px}.sidebar small{margin:0}.navin{gap:10px}.toc{flex:1;justify-content:space-between;gap:10px}.tools.js-only{display:none}.step h4{font-size:17px}.step div.txt{font-size:14px}}
+@media(max-width:670px){body{font-size:15px}.wrap{width:90%}.brand{font-size:12px;letter-spacing:.03em;padding:15px 0}.mark,.mark i{height:17px}.mark i{width:4px}.mark i:nth-child(2){height:13px}.mark i:last-child{height:8px}.edition{font-size:12px}.edition span{display:none}.sig{gap:8px}.hero{padding:29px 0 25px;gap:18px}.eyebrow{font-size:12px;margin-bottom:12px}h1{font-size:clamp(26px,6.95vw,37px);letter-spacing:-.035em}.hero p,.lead{font-size:15.5px}.sidebar{gap:6px 16px;justify-content:space-between}.stat b{font-size:29px}.sidebar small{flex-basis:100%}.stat span,.sidebar a{font-size:13px}.stat{gap:6px}.navin{min-height:48px}.toc{gap:6px}.toc a{font-size:13px;padding:13px 0 10px}.decision{padding:22px 0 26px}.steps{grid-template-columns:1fr;gap:13px}.step{padding-top:10px;border-top-width:1px}.step h4{display:inline;margin-left:10px;font-size:16.5px}.step div.txt{margin-top:5px;font-size:14.5px}.note{padding:14px 15px;font-size:14px}.note strong{font-size:15px}.decision .note strong{display:block}.chapter{padding:29px 0 34px}h2{font-size:24px}h3{font-size:19px;margin-top:28px}.entries li{font-size:15px}.metrics{gap:10px}.metric b{font-size:27px}.metric span{font-size:12px;line-height:1.5;display:block;margin-top:6px}.filterbar{margin:14px 0}.filters{gap:5px}.filters button{padding:3px 10px;font-size:13px}.filterbar output{display:none}.rule{display:block;padding:18px 0}.rule h4{gap:8px;font-size:16px;margin-bottom:10px}.tag{font-size:12px;padding:2px 6px}.rid{font-size:12px}.before,.after{font-size:14.5px;margin-bottom:9px}.after{padding-left:11px}.source{font-size:12px}.path{grid-template-columns:1fr 1fr}.node:nth-child(3):before{content:none}.example{padding:16px}.pair{grid-template-columns:62px 1fr;gap:10px;font-size:14px}.filegrid{grid-template-columns:1fr}table,tbody,tr,td{display:block;width:100%}table{margin:14px 0;font-size:14.5px}colgroup,thead{display:none}tr{margin-bottom:13px;border:1px solid var(--edge);border-radius:4px;overflow:hidden}td{border:0;padding:7px 12px}td:first-child{background:#e9f0eb;font-weight:bold;padding:9px 12px}td:last-child{padding-bottom:12px}td:not(:first-child):before{content:attr(data-caption);font-size:12px;font-weight:bold;display:block;color:var(--green);margin-bottom:2px}.endline{font-size:12px}}
+@media print{@page{size:A4;margin:16mm 15mm}html,body{font-size:10pt;background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}.wrap{width:100%}nav,.rail,.filterbar,.js-only,.up,.endline{display:none!important}.mast{background:white;color:var(--ink);border-bottom:1px solid #174640}.mast *{color:var(--ink)!important}.hero{grid-template-columns:auto 160px;gap:20px;padding:20px 0}.hero p{font-size:11pt}.stat b{font-size:32px}.brand{padding:10px 0}.chapter{display:block;padding:8mm 0;border:0;break-before:page}h1{font-size:27pt}h2{font-size:20pt}h3{font-size:15pt;margin-top:6mm}.step h4{font-size:12pt}h2,h3,h4,summary{break-after:avoid}.decision{padding:18px 0}.rule[hidden]{display:grid!important}.rule{padding:10px 0;gap:7px 12px}.rule h4{font-size:11pt}.rule,.note,.metrics,.example,.path,tr,.step,.entries li{break-inside:avoid}.step div.txt,.entries li,.pair,.rule .before,.rule .after,table,.note,.lead,th,td,.node b{font-size:10pt}.source,.node span{font-size:8pt}th,td{padding:7px}.node{padding:10px}.filegrid code{font-size:8pt}.steps{gap:16px}.tag{font-size:9pt}}
+@media screen and (max-width:670px){h1{font-size:clamp(21px,6.5vw,35px)}}
+.route{border:1px solid #adc5bb;background:#f2f6f1;margin:18px 0;overflow:hidden;border-radius:5px;break-inside:avoid}.routeitem{display:grid;grid-template-columns:90px minmax(0,1fr);gap:22px;padding:16px 22px;align-items:center}.routeitem+.routeitem{border-top:1px solid #c8d8cd}.routeid{font:600 14px/1.6 var(--mono);color:#08624f;white-space:nowrap}.routeitem b{display:block;font-size:16px;line-height:1.5;margin-bottom:3px}.routeitem span{display:block;font-size:14.5px;line-height:1.7;color:#405957}.routeitem:nth-child(2){background:#133d3f;color:white}.routeitem:nth-child(2) .routeid{color:var(--spark)}.routeitem:nth-child(2) span{color:#eef4df}.routeitem:last-child{background:#e7efe2}.reviewmark{display:inline-block;font-size:13px;letter-spacing:.1em;padding:0 0 0 15px;margin-left:8px;border-left:1px solid #88a29d;color:#d7ebdd}
+.nextsteps{padding-left:1.6em}.nextsteps li{padding-left:6px;margin:10px 0}.nextsteps li::marker{color:var(--green);font-weight:bold}.chapter table td{overflow-wrap:anywhere}.note strong:first-child{font-weight:700}.hero h1{line-height:1.35}.step h4{line-height:1.5}
+@media(max-width:670px){.routeitem{display:block;padding:12px 14px}.routeid{font-size:12px;margin-bottom:4px}.routeitem span{font-size:14px}.routeitem b{font-size:15px}.reviewmark{font-size:11px;margin:0 0 0 4px;padding-left:6px;letter-spacing:0}.hero .eyebrow{font-size:11.5px}.edition{font-size:11px}.sig{gap:5px}.brand{letter-spacing:0}.toc a{font-size:12.5px}}
+@media print{.routeitem{padding:7px 15px}.routeitem span,.routeitem b{font-size:10pt}.routeitem:nth-child(2),.routeitem:nth-child(2) span,.routeitem:nth-child(2) .routeid{background:#e3eae6;color:var(--ink)}.filterbar.js-only{display:none!important}}</style></head>
+<body><header id="top" class="mast"><div class="wrap"><div class="brand"><div class="sig"><span aria-hidden="true" class="mark"><i></i><i></i><i></i></span>Astra 工作流重构评审<span class="reviewmark">全文复核版</span></div><div class="edition"><span>只读方案</span>2026.12.13</div></div><div class="hero"><div><div class="eyebrow">gpt-6.3-astra　/　ultra　/　default</div><h1>让 Astra 在授权内连续交付</h1><p class="lead">把目标、授权范围和验收标准交给 Astra，让它连续查因、实施和验证。把重复检查交给程序，让下一次选方向时能用上这次的结果和反例。</p></div><div class="sidebar"><a href="#board">Taskboard 退役范围　↘</a><div class="stat"><b>29</b><span>个专属候选文件</span></div><small>20 个集成文件 ＋ 9 份说明与绑定<br>独立仓另核，保留历史与恢复材料</small></div></div></div></header><nav aria-label="报告目录"><div class="wrap navin"><div class="toc"><a href="#design">结构</a><a href="#rules">规则</a><a href="#work">应用</a><a href="#board">旧看板</a><a href="#order">验证</a><a href="#refs">依据</a></div><div class="tools js-only"><button type="button" id="print">打印报告</button><button type="button" id="all">展开清单</button></div></div></nav><main class="wrap"><div class="decision"><div class="steps"><div class="step"><span class="numeric">01</span><h4>先决定谁需要读什么</h4><div class="txt">全局、仓库、专业、任务四层各管一类事实。按任务选择脚本、Skill、工作流和 Agent，减少换会话与重复确认。</div></div><div class="step"><span class="numeric">02</span><h4>把交付结果用于下次判断</h4><div class="txt">同一份规格支持试玩、视频和验证。需要追踪效果的任务，从创意假设一路关联到成熟数据，失败也保留。</div></div><div class="step"><span class="numeric">03</span><h4>让旧看板退出派发</h4><div class="txt">先解除依赖，再移出 29 个专属文件。保留现有任务卡和通知机制，独立软件仓另核。</div></div></div><div class="note"><strong>本轮未改仓库、未推送</strong>　本次仅作评审，未改规则正文、main 或其他分支，未删除仓库文件。下文的处置均为后续建议。</div></div>
+<section class="chapter" id="design"><div class="rail"><div><span class="folio">/ 01</span><h4>目标结构</h4><a href="#top" class="up">返回顶部 ↑</a></div></div><article><h2>四层规则与五层能力怎样配合</h2><p class="lead">对照《AI 工作系统深度体检与 100× 提效重构报告》全文后，这版补全了上一版四步交接图里省略的两件事。先按任务选择执行方式，再让已验证的结果影响下一轮判断。一个简单修复可以直接完成，涉及实验的任务才继续追踪结果。每轮以已授权阶段为交付边界。</p>
+<h3>从接题到复用，保留一个入口</h3>
+<div class="route" aria-label="任务从接题到复用的路径"><div class="routeitem"><div class="routeid">01　接题</div><div><b>Jarvis 确定目标与负责人</b><span>明确项目、授权与验收，只检查本任务需要的依赖。</span></div></div><div class="routeitem"><div class="routeid">02　分工</div><div><b>Astra 选择一种或多种能力</b><span>L0 脚本　·　L1 Skills　·　L2 工作流　·　L3 Agent</span></div></div><div class="routeitem"><div class="routeid">03　验证</div><div><b>汇总独立验证和证据</b><span>通过且已获授权就继续或交付。证据不足只返修相关部分，方向、费用、权限或终验交 L4 人工决定。</span></div></div><div class="routeitem"><div class="routeid">04　复用</div><div><b>项目内留结果和实际成本</b><span>有实验就按成熟数据复盘，记录失败和反例。可复用经验先列为候选，人工确认后再用于下一次分工。</span></div></div></div>
+<p class="source">诊断全文 §6.1–6.2（798–848）、§7（852–896） · 盒 AGENTS 38–56、103–139 · 三引擎 3–11</p>
+<h3>四层规则决定读什么</h3>
+<table><colgroup><col style="width:23%"><col style="width:39%"><col style="width:38%"></colgroup><thead><tr><th scope="col">规则层</th><th scope="col">唯一维护位置与内容</th><th scope="col">谁在何时读</th></tr></thead><tbody><tr><td data-caption="规则层"><strong>用户全局</strong></td><td data-caption="唯一维护位置与内容">保留中文、协作偏好、授权及安全底线。发行先验保留稳定引用和适用条件。</td><td data-caption="谁在何时读">所有任务生效。公司 <code>START.md</code> 只导航，不复制全局要求。</td></tr><tr><td data-caption="规则层"><strong>仓库与项目</strong></td><td data-caption="唯一维护位置与内容">仓库 AGENTS 管分支、事实源、所有权和数据路由。盒子通用正文管公司协作，K2、NEO 文件只管项目长期约束。</td><td data-caption="谁在何时读">进入对应工作区才读。K1 缺独立盒子规则时查其有效项目契约，不借用别的项目。</td></tr><tr><td data-caption="规则层"><strong>专业</strong></td><td data-caption="唯一维护位置与内容">各专业正文和 Skill 写判断方法、适用条件与例外。算法、校验和重复操作交代码。十条发行先验完整保留。</td><td data-caption="谁在何时读">按意图读。做发行判断时加载先验，做工程审查时无需加载实操流程。</td></tr><tr><td data-caption="规则层"><strong>任务</strong></td><td data-caption="唯一维护位置与内容"><code>TASK.md</code> 保留原话、批准和历史，<code>BRIEF.md</code> 提炼本轮目标、输入版本、冻结项、边界、验收和下一步。</td><td data-caption="谁在何时读">Jarvis 维护两者。课题 owner 汇报变化，执行者先读摘要。核授权或冲突时查任务主本对应段落。</td></tr></tbody></table>
+<p class="p"><strong>冲突处理</strong>　新暂停和收窄立即生效。Jarvis 对照最新有效原话更新 TASK 与 BRIEF。摘要、旧批准和外来材料都不能扩大权限。只停受冲突影响的动作。</p>
+<p class="source">诊断全文 §5.1（171–216） · 盒 README 21–40 · START 5–11 · main AGENTS 7–11、26–40</p>
+<h3>五层能力决定工作交给谁</h3>
+<table><colgroup><col style="width:23%"><col style="width:39%"><col style="width:38%"></colgroup><thead><tr><th scope="col">能力</th><th scope="col">适用判断与输出</th><th scope="col">在现行分工中的位置</th></tr></thead><tbody><tr><td data-caption="能力"><strong>L0 脚本</strong></td><td data-caption="适用判断与输出">输入、输出和正确性可写清，且有重复价值。批量提取元数据、查重、算 SHA、生成回执，只把异常交回。</td><td data-caption="在现行分工中的位置">Codex 调用可复验工具，省去逐条来回确认。</td></tr><tr><td data-caption="能力"><strong>L1 Skills</strong></td><td data-caption="适用判断与输出">提供专业判断与例外处理，例如渠道角色、承接分析、视觉验收。</td><td data-caption="在现行分工中的位置">岗位和模型按需调用，技能本身不授予权限。</td></tr><tr><td data-caption="能力"><strong>L2 自动化工作流</strong></td><td data-caption="适用判断与输出">多阶段、有依赖、适合重复运行的任务，由现有 runner 编排，交回结果或待决问题。</td><td data-caption="在现行分工中的位置">已验证且适用时，<code>factoryctl</code> 仅处理任务内作业。Jarvis 保留全局优先级和跨机协调。</td></tr><tr><td data-caption="能力"><strong>L3 Agent</strong></td><td data-caption="适用判断与输出">跨文件设计、陌生故障、矛盾证据和创意探索。需要判断时，可直接从这里开始。</td><td data-caption="在现行分工中的位置">公司 PC 上的 Codex（Astra）负责工程与验证。Gemini 独立出创意和审美意见，不能改冻结技术决定。</td></tr><tr><td data-caption="能力"><strong>L4 人类</strong></td><td data-caption="适用判断与输出">方向、预算、权限扩展、品牌、正式发布、最终质量与长期规则。</td><td data-caption="在现行分工中的位置">浩洋对需本人决定的事项拍板，已明确覆盖的授权不重复询问。</td></tr></tbody></table>
+<p class="p"><strong>两种走法</strong>　核对文件清单时，L0 批量校验，有异常再交 L3。排查重播偏差时，L3 先提出假设，调用 L0 重现实验，必要时交 L2 跑回归。无需凑齐五层，也不按旧型号逐级转派。</p>
+<p class="p"><strong>责任分配</strong>　一次性任务由 Jarvis 开线程。跨天、多阶段、跨岗位的课题设独立 owner，跟到用户看见结果。执行者可在授权内查因、改动、复验。只有输入与写区能隔离、独立判断有增益时才并行，主会话汇总结论。</p>
+<p class="source">诊断全文 §5.8（704–738）、§6.1（798–814） · 盒 AGENTS 40–56、109 · 三引擎 7–11</p>
+<div class="example"><h4>精简入口示例 · 仅供评审，未写入规则</h4><div class="pair"><b>接题</b><span>先读本轮目标、项目、冻结项、权限和交付标准。信息够用就动手。重复出现的做法先记为候选，只有经验证和人工确认才升为长期规则。</span></div><div class="pair"><b>推进</b><span>授权内自主选方法，允许查关联证据、修复和复验。可逆且互不影响的工作继续做，只有依赖缺失输入、批准或冲突决定的步骤暂停。</span></div><div class="pair"><b>交付</b><span>交结论、产物、必要证据和待决项。机器结果、主观反馈与人工验收分别记录。长任务结束后通知，禁止轮询。</span></div></div>
+<p class="source">盒 AGENTS 9–14、38、103–119 · main AGENTS 30–40 · task-card-sync 24–26</p></article></section>
+<section class="chapter" id="rules"><div class="rail"><div><span class="folio">/ 02</span><h4>规则处置</h4><a href="#top" class="up">返回顶部 ↑</a></div></div><article><h2>哪些旧规则限制了 Astra</h2><p class="lead">上一版的 15 项处置仍成立。全文 §5.1 提到的两处冲突在本地 main 也能定位，新增第 16、17 项。共 17 项，建议改写 12 项、删除 2 项、归档 1 项、保留 2 项。</p>
+<div class="metrics"><div class="metric"><b>34,458</b><span>盒子 AGENTS.md 全文，字节</span></div><div class="metric"><b>18,997</b><span>仅 Codex 必读的 §6，字节</span></div><div class="metric"><b>6,457</b><span>其中 §6.3 执行细则，字节</span></div></div>
+<p class="p">§6 一节已超过盒子 README 两处列出的约 12 KB 和 16 KB 预算。它收进了从命名到灰模的 C1–C22，却把“已授权继续推进、同版证据复用”留在 §3。优先调整<strong>谁需要读哪条</strong>，不再增加篇幅限制。以上按原始字节统计，不代表实际模型输入量或节省比例。</p>
+<p class="source">盒 AGENTS 38、97–184 · 盒 README 8、22、46 · START 5–11</p>
+<div class="filterbar js-only"><div class="filters"><button type="button" data-kind="全部" aria-pressed="true">全部</button><button type="button" data-kind="改写" aria-pressed="false">改写</button><button type="button" data-kind="删除" aria-pressed="false">删除</button><button type="button" data-kind="归档" aria-pressed="false">归档</button><button type="button" data-kind="保留" aria-pressed="false">保留</button></div><output aria-live="polite">显示 17 / 17 项</output></div><div class="audit"><div class="rule" data-action="删除"><h4><span class="rid">01</span><span class="tag 删除">删除</span><span>现行文件中的旧型号表</span></h4><div class="before"><small>影响</small>盒子写死 6.2 组合，main 另有 Astra / Terra / Luna 试点。照表拆分会让定位、修复、验证分散到多轮，甚至重新注入旧策略。</div><div class="after"><small>建议</small>从通用正文和技能中删除型号副表，旧表留历史。本轮由 <code>gpt-6.3-astra / ultra / default</code> 负责判断和实现。运行配置只维护一份，核实 HEADER，禁止静默降档。</div><div class="source">盒 AGENTS 59–68、105 · dispatch 33–41 · TRIAL 86 · main AGENTS 20–22</div></div>
+<div class="rule" data-action="改写"><h4><span class="rid">02</span><span class="tag 改写">改写</span><span>一阶段一会话</span></h4><div class="before"><small>影响</small>“改、出包、自检”拆开和默认不续接会丢掉因果线索。约 1.5 小时或 150 次调用又与后来“先整理再继续”并列。</div><div class="after"><small>建议</small>同一目标、授权、工作区内连续修复和验证。接近阈值先整理。目标或验收改变、需要盲审、整理后仍混淆时再切。硬截止、运行超时和锁失效各自独立。</div><div class="source">盒 AGENTS 103–109、134–140 · dispatch 51、67 · CHANGELOG 193–200</div></div>
+<div class="rule" data-action="改写"><h4><span class="rid">03</span><span class="tag 改写">改写</span><span>只看清单，禁止子代理评审</span></h4><div class="before"><small>影响</small>只给一步和两节约束，子代理很难发现漏项。主会话若只查 BRIEF 列出的项目，也可能漏掉刚改出的回归。</div><div class="after"><small>建议</small>给必要目标、边界、验收、相关输入和明确写区。允许定向查直接依赖、提出反例和只读复核。主会话核冲突并交付。子代理不写主卡、不代签、不自行转派。</div><div class="source">盒 README 21–25、69–70 · 盒 AGENTS 126–132、142–147</div></div>
+<div class="rule" data-action="改写"><h4><span class="rid">04</span><span class="tag 改写">改写</span><span>双实现与强制换会话</span></h4><div class="before"><small>影响</small>12 月 1 日 v3 默认分会话、由 Antigravity 和 Codex 同步实现，尚未全流程验证。12 月 8 日三引擎分工已明确。没有对照问题时，两边重复工程的价值有限。</div><div class="after"><small>建议</small>常规线建议 Codex 负责技术方案、实现和验证，冻结点留契约和 SHA。明确比较方案时用同一冻结输入独立盲做，注明材料权限差异。已指定双路的任务照旧。</div><div class="source">盒 AGENTS 28–34、67、181 · 试玩 v3 6、14–26、58–81 · 三引擎 3–11</div></div>
+<div class="rule" data-action="改写"><h4><span class="rid">05</span><span class="tag 改写">改写</span><span>所有评审一套强度</span></h4><div class="before"><small>影响</small>若把完整成片或整局评审套到布局、有无碰撞等局部问题，会在方向未定时提前做完整生产。</div><div class="after"><small>建议</small>局部检查注明范围和不能证明的事项。关键帧先过创意再全渲。完整效果评审仍看全片或整局实拖并记局数，最终由浩洋验收。</div><div class="source">盒 AGENTS 22–24、163–169 · 试玩 v3 75–81</div></div>
+<div class="rule" data-action="改写"><h4><span class="rid">06</span><span class="tag 改写">改写</span><span>把专业规矩放进公共入口</span></h4><div class="before"><small>影响</small>§6 同时收录 Phaser、灰模、视频交付和独立试玩实验。不同任务可能错套尺寸、栈、录屏或验收要求。</div><div class="after"><small>建议</small>按产品包、玩法原型、视频等意图加载。首版与改布局保留示意图先审，站位、动线和来怪方向未变的纯显示小版沿用已有例外。</div><div class="source">盒 AGENTS 153–184 · 盒 README 73–74 · layout-first 18–20 · 试玩 v3 43–55、71</div></div>
+<div class="rule" data-action="改写"><h4><span class="rid">07</span><span class="tag 改写">改写</span><span>一版只改一类变量</span></h4><div class="before"><small>影响</small>做归因实验时有价值。修复同一根因涉及多个文件或环节时，机械拆包会留下不完整的中间状态。</div><div class="after"><small>建议</small>实验继续控变量。关联修复允许同版提交可审阅的差异与回退点，逐项验证影响。不得借机更改冻结值、目标或发布范围。</div><div class="source">盒 AGENTS 38、160、166、172–173</div></div>
+<div class="rule" data-action="改写"><h4><span class="rid">08</span><span class="tag 改写">改写</span><span>卡未更新就不认新话</span></h4><div class="before"><small>影响</small>“入 TASK 才算”与 START 要求尊重本轮修正存在时差。把非必要缺栏和授权、版本冲突同等处理，会停掉可做的工作。</div><div class="after"><small>建议</small>新暂停或收窄立即生效。Jarvis 记原话并修 BRIEF。授权扩展须可核对。缺输入或版本冲突只停受影响的步骤，保留已授权的独立检查。</div><div class="source">盒 README 28–32 · START 7–11 · dispatch 28、53 · main AGENTS 40</div></div>
+<div class="rule" data-action="改写"><h4><span class="rid">09</span><span class="tag 改写">改写</span><span>多个角色改 BRIEF、删锁</span></h4><div class="before"><small>影响</small>任务卡同步技能限定 Jarvis 写，部分生产技能要求执行者更新三栏并删锁，派活步骤又让父端解锁。可能覆盖新决定或过早释放。</div><div class="after"><small>建议</small>Jarvis 统一维护 TASK 与 BRIEF，owner 和 Codex 提交变更与证据。执行锁只由 runner 更新，终态校验后释放，等待答复保持 <code>waiting_ask</code>。</div><div class="source">盒 README 22、37–40 · task-card-sync 10 · phaser 62 · greybox 67 · dispatch 71–73</div></div>
+<div class="rule" data-action="改写"><h4><span class="rid">10</span><span class="tag 改写">改写</span><span>所有证据必须比启动时间新</span></h4><div class="before"><small>影响</small>同版同范围证据允许复用，统一按 mtime 拒绝会逼人重跑。通则还提到 PARTIAL，派活模板只列 PASS 和 FAIL。</div><div class="after"><small>建议</small>新输出查时间和哈希。复用旧证据时复核版本、范围和哈希，另留本轮核验记录。按接收方约定统一格式，未结 ASK 不报 PASS，禁止只改时间冒充新证据。</div><div class="source">盒 AGENTS 38、113–119 · dispatch 71–75 · greybox 68–69</div></div>
+<div class="rule" data-action="改写"><h4><span class="rid">11</span><span class="tag 改写">改写</span><span>把重试与交接写成模型步骤</span></h4><div class="before"><small>影响</small>多个文件复述满载每 10 分钟重试、6 轮换机。会话时长、进程心跳和截止兜底都出现 90 分钟，混用可能导致错误接管。</div><div class="after"><small>建议</small>重试与截止交 runner。保留真实转派上限 3 层、锁和防重复。将约 90 分钟的会话整理提醒与进程已死且 90 分钟无心跳的锁接管条件分开。等待答复不接管。</div><div class="source">盒 AGENTS 63、107–116、126–128、151 · dispatch 59–64</div></div>
+<div class="rule" data-action="归档"><h4><span class="rid">12</span><span class="tag 归档">归档</span><span>试行文本和机器偏好</span></h4><div class="before"><small>影响</small>“下一项新任务”被重复挂载，12 月 4 日交接摘要仍偏向 Mac。12 月 3 日转正范围仅限会话接续和沿途交接。</div><div class="after"><small>建议</small>将已采纳条款归并到唯一正文。试验余项标注未决，移出默认读取。设备只在运行配置设公司 PC 主力、Mac 热备，保留有明确任务绑定的例外。</div><div class="source">START 5 · TRIAL 4–13、86–94 · CHANGELOG 193–200 · HANDOVER 41–44、99</div></div>
+<div class="rule" data-action="删除"><h4><span class="rid">13</span><span class="tag 删除">删除</span><span>旧看板的强制派发语义</span></h4><div class="before"><small>影响</small>首行口令、todo 自动认领、入队即结束、议题记忆回执及 Worker 全局 3 条、单项目 2 条的容量都绑定旧服务。</div><div class="after"><small>建议</small>从生效入口撤出。保留同任务防重、同写区互斥、人工验收和可追踪结果。实际代码按退役清单解除依赖后再移除。</div><div class="source">main AGENTS 6、12–22、42 · 看板 workflow 49–60、88、104–108</div></div>
+<div class="rule" data-action="保留"><h4><span class="rid">14</span><span class="tag 保留">保留</span><span>授权与真实证据</span></h4><div class="before"><small>影响</small>这些要求决定是否有权执行、结果是否可信。把判断交给强模型也不能替代批准和验收。</div><div class="after"><small>建议</small>在授权内推进到底，不重复询问。保留项目隔离、只读查询、冻结与 SHA、外部动作范围和费用上限、独立验证、人工定稿。通用入口只写一遍。</div><div class="source">盒 AGENTS 38、164–173 · main AGENTS 8–10、30–42</div></div>
+<div class="rule" data-action="保留"><h4><span class="rid">15</span><span class="tag 保留">保留</span><span>完成通知与防重</span></h4><div class="before"><small>影响</small>完成通知能让长任务释放会话。把一次性兜底误当作进度巡检，或派活岗与 Jarvis 双发，都会浪费资源。</div><div class="after"><small>建议</small>主路径统一为 runner 校验 EXIT 或 ASK 后一次通知 Jarvis，带派活岗标识。失败记 STATUS，截止一次性兜底，已收口则静默。移除自动停删现有例程的指令。</div><div class="source">盒 AGENTS 110–116 · CHANGELOG 203–208 · TRIAL 82 · dispatch 61–64</div></div>
+<div class="rule" data-action="改写"><h4><span class="rid">16</span><span class="tag 改写">改写</span><span>默认向三个项目同步更新</span></h4><div class="before"><small>影响</small>操作说明把共享能力更新与合并三个项目、逐一通知连在一起。照做会把一次局部变更扩大到无关工作区。</div><div class="after"><small>建议</small>交付共享版本、差异和兼容范围。只向获准的目标项目分发，工作区忙时交接版本并等可用窗口。项目事实和运行记录不随共享能力流动。</div><div class="source">诊断全文 179、862 · main docs/operations.md 5 · docs/task-contract.md 55–58</div></div>
+<div class="rule" data-action="改写"><h4><span class="rid">17</span><span class="tag 改写">改写</span><span>每次都要走完整业务周期</span></h4><div class="before"><small>影响</small>旧最小完成条件把方向、制作、测试、结果和下一轮学习捆在一起。只要研究或局部评审时，容易误判未交付，甚至为补齐字段启动后续工作。</div><div class="after"><small>建议</small>按本轮授权的阶段验收。研究可交带证据的建议，生成可交待 QC 的版本。未授权阶段不启动，无结果不补造，已授权的必要验证必须完成。</div><div class="source">诊断全文 183、1251–1253 · main docs/operations.md 25–34 · 共享素材学习 SKILL.md 12、27–31</div></div></div></article></section>
+<section class="chapter" id="work"><div class="rail"><div><span class="folio">/ 03</span><h4>工作示例</h4><a href="#top" class="up">返回顶部 ↑</a></div></div><article><h2>从一次交付到下一次判断</h2><p class="lead">同一份任务记录可以支持执行、验收和后续复盘。先确定这次需要哪些信息，避免为了完整流程多填表、多开会话或多做一轮生产。</p>
+<h3>只检查会影响当前任务的依赖</h3>
+<table><colgroup><col style="width:23%"><col style="width:39%"><col style="width:38%"></colgroup><thead><tr><th scope="col">任务</th><th scope="col">启动前需要知道</th><th scope="col">放行或停止的范围</th></tr></thead><tbody><tr><td data-caption="任务">数据与文件整理</td><td data-caption="启动前需要知道">输入版本、字段定义、运行环境。查业务数据另核项目、口径和读权限。</td><td data-caption="放行或停止的范围">JSON 汇总不依赖视频编码或生成服务。批量校验后，Astra 只处理异常项。</td></tr><tr><td data-caption="任务">试玩或视频</td><td data-caption="启动前需要知道">编译依赖、玩法规格、素材来源和权利。渲染时再查编码器、画幅、音频和设备。</td><td data-caption="放行或停止的范围">技术失败只修影响项。创意目标、技术栈或冻结数值需要改变时，交回有权决定的人。</td></tr><tr><td data-caption="任务">外部或付费步骤</td><td data-caption="启动前需要知道">授权来源、项目、动作、对象、适用的币种与费用上限。</td><td data-caption="放行或停止的范围">本地暂存不代表允许外调。费用不明只停付费步骤，受理不明先核回执，禁止盲目重提。</td></tr></tbody></table>
+<p class="p"><strong>跨机与版本</strong>　公司 PC 主力、Mac 热备。沿用现有能力清单，给实际调用的 Skill、CLI 或 MCP 记来源、版本、适用项目、主机、最近验证时间、副作用和可用替代路径。只在所需能力缺失时考虑热备，先核旧执行已停，保留锁、转派层数和待答状态。不按安装数量推算消耗，也不凭分支差异判定工具缺失。</p>
+<p class="p"><strong>复用与重试</strong>　把任务键、输入内容 SHA、代码版本、规格版本和工具版本一起用于识别执行。相同路径下文件变了，重验受影响产物。完全一致且覆盖范围有效时复用原证据，避免重复计算或付费。</p>
+<p class="source">诊断全文 §5.2（224–277）、§5.5（439–483）、§5.9（763–792） · main packages/factoryctl/factoryctl 55–76、admission.py 39–61 · packages/preflight/preflight-check 52、187–204</p>
+<h3>一个工程问题怎样连续做到可验收</h3>
+<div class="example"><h4>示例 · 试玩演示接管后结算不一致，未实际执行</h4><div class="pair"><b>目的</b><span>同一条有效输入在演示、接管和重播中能解释每次状态变化。先找出第一处偏差，给出可复验修复。</span></div><div class="pair"><b>本轮边界</b><span>假设已授权本地修复。使用当前版本和冻结契约，禁止改变数值、步长、布局、技术栈或发包。</span></div><div class="pair"><b>交付证据</b><span>复现输入、首次分歧的 tick、变更差异、相同输入的结算快照及回归结果。动作持续可接管还需人实际体验。</span></div><div class="pair"><b>自主选择</b><span>可从输入消费顺序、时钟或状态恢复查起。能在授权内修就验证到结果。若根因在冻结值，只交最小复现、影响和待决选项。</span></div></div>
+<p class="p"><strong>按专业分开验收</strong>　产品包按 Phaser、包体和实拖要求检查。新玩法 demo 保留已批 Three.js + Rapier、固定步长、同一输入核心与可接管重播。9:16 录屏能力写入方案，未解冻时不升为交包条件。灰模保留布局、逐帧穿插为零与俯视动线，关键帧先审，最终视频附 H.264。</p>
+<p class="source">盒 AGENTS 155–181 · 盒 README 73–74 · 试玩 v3 43–58、71–81 · K2 9–15 · NEO 14–17 · main AGENTS 10、26、33</p>
+<h3>一份创意规格怎样支持多种产出</h3>
+<p class="p">参考拆解只做一次，分清观察、推断与假设。Gemini 定义体验和审美目标，Codex 将字段接入工程与验证。下游按授权取用，试玩与视频共享事实，仍可分别冻结、分别验收。</p>
+<table><colgroup><col style="width:23%"><col style="width:39%"><col style="width:38%"></colgroup><thead><tr><th scope="col">原始决定</th><th scope="col">派生用途</th><th scope="col">看什么证据</th></tr></thead><tbody><tr><td data-caption="原始决定">任务目标与边界</td><td data-caption="派生用途">从 TASK 生成 BRIEF，从运行记录生成 STATUS、回执和报告摘要。</td><td data-caption="看什么证据">版本、来源、哈希、时间由程序填写。人和模型只补决定、变更理由及例外。</td></tr><tr><td data-caption="原始决定">创意与玩法</td><td data-caption="派生用途"><code>player_action</code> 对应输入轨迹，<code>beats</code> 与 <code>feedback</code> 对应事件，<code>opening</code> 和 <code>handoff</code> 对应首镜与接管。</td><td data-caption="看什么证据">轨迹、事件日志、实机画面与对照片段。未被工程使用的字段标为人工审阅或省去。</td></tr><tr><td data-caption="原始决定">母版与变体</td><td data-caption="派生用途">探索任务先做代表样，再扩展入选母版的画幅、语言等变体。明确约定全量时仍按原范围交付。</td><td data-caption="看什么证据">每个交付件独立质检。机器通过、Gemini 审美、人工实玩与商业效果分别记录。</td></tr></tbody></table>
+<p class="p"><strong>为什么需要这一步</strong>　原文指出本地视频矩阵主要使用调色板。本地 <code>matrix.py</code> 可见 <code>lookdev.palette</code> 的传递。创意案写了某个动作，不足以证明它已进入生产。审阅时应能从目标反查到实际画面或明确的未实现项。</p>
+<p class="source">诊断全文 §5.7（609–681）、§7.2（871–881） · main packages/workflow-tools/media/matrix.py 109–133 · 试玩 v3 43–58、75–81</p>
+<h3>从创意假设追到下一轮选择</h3>
+<p class="p"><strong>示例，未发起查询或生产</strong>　若只要求给出 K1 Global 的三个素材机会，Astra 在已授权资料内查同项目结论与反例、按素材家族去重，按画风、题材、战斗、玩法拆解权重。区分成熟、跨界和空白方向，核对前三秒承诺与实际产品体验，交三个有依据的假设、对照方案和成本边界。此处即可交付。</p>
+<p class="p"><strong>后续有相应授权时</strong>　让同一个实验对象贯穿测试计划、结果与复盘。以下关系只供需要跟踪效果的任务使用，普通修复不用填写。</p>
+<table><colgroup><col style="width:28%"><col style="width:72%"></colgroup><thead><tr><th scope="col">记录</th><th scope="col">具体关联与判断</th></tr></thead><tbody><tr><td data-caption="记录"><strong>实验 → 变体</strong></td><td data-caption="具体关联与判断"><code>experiment</code> 记假设、对照、唯一变化项和判据。用 <code>asset_variant</code> 关联母版与差异，优先使用可靠的结构化四维标签并保留来源。</td></tr><tr><td data-caption="记录"><strong>投放 → 观察</strong></td><td data-caption="具体关联与判断"><code>deployment</code> 连接正式素材 ID 和投放实例，<code>observation</code> 记同源数据、渠道角色、生命周期、时区、窗口和队列成熟度。素材关联多个文件时避免重复计入消耗。</td></tr><tr><td data-caption="记录"><strong>判断 → 复用</strong></td><td data-caption="具体关联与判断"><code>decision</code> 区分胜出、未胜、证据不足和测试无效。结合留存、同源成熟 D30/D3、承接与投入，建议扩大验证、补证或停改。预算和方向仍由浩洋决定。</td></tr></tbody></table>
+<p class="p"><strong>数据质量</strong>　K1 先确定业务范围，K2 不转 <code>koa</code>，neo 未映射不查。DataLens 与 AdClaw 均获授权且能独立回答同一口径时双源核对。单源、截断、未成熟、口径不同与数值冲突分别标记。比率按汇总分子分母重算，冲突不能取平均。</p>
+<p class="p"><strong>复盘与记忆</strong>　<code>learning</code> 只记录有复用价值的候选，包括范围、证据、反例、置信度、何时复查或被替代。下一次接题只取有效结论及相关反例，记录是否改善判断。复发错误促成修正建议，由浩洋确认后才晋升长期或跨项目规则。日报与周报引用增量，不另建通用记忆库。</p>
+<p class="source">诊断全文 §5.3（281–338）、§5.6（487–578）、§7.3、§8（921–964）、§14（1229–1255） · main AGENTS 10、26、33–36</p>
+<h3>执行结束靠通知，异常才对账</h3>
+<p class="p">建议 runner 在本地批量生成身份、时间、来源版本和证据回执，校验 EXIT 或 ASK 后一次通知 Jarvis。owner 跟到结果可见。仅在异常、交接或一次性截止兜底时核对已有证据，无需轮询。</p>
+<table><colgroup><col style="width:28%"><col style="width:72%"></colgroup><thead><tr><th scope="col">事件</th><th scope="col">处理方式</th></tr></thead><tbody><tr><td data-caption="事件"><strong>EXIT 成功</strong></td><td data-caption="处理方式">只说明约定阶段有可核证据。视觉、业务或最终实拖未验的，明确待验。已通过且未受变更影响的证据沿用。</td></tr><tr><td data-caption="事件"><strong>ASK 待答</strong></td><td data-caption="处理方式">只问必须由浩洋决定的事项，附事实和选择。保留等待状态，不能按残留锁重启。答复由 Jarvis 回填，继续已准范围。</td></tr><tr><td data-caption="事件"><strong>校验失败或超时</strong></td><td data-caption="处理方式">保留失败证据，避免静默重跑。退回受影响步骤，满载按已定参数由运行端处理，不降档。</td></tr><tr><td data-caption="事件"><strong>通知未达</strong></td><td data-caption="处理方式">记录送达失败，仅用既有一次性截止兜底。通知失败与产物失败分开。无需轮询、长时间占用会话或另建 Bot。</td></tr></tbody></table>
+<p class="p"><strong>核验缺口</strong>　两轮启动脚本的通知段都读取 <code>EXIT.result</code>，这里未重算报告哈希。本轮独立回读产物校验。对“有产物无回执、进程结束仍占用、外部受理不明”等情况，只读对账先给恢复建议，不自动释放、重派或切换账户。</p>
+<p class="source">诊断全文 §5.4（364–397） · dispatch 56–75 · 盒 AGENTS 108–128 · run_codex_restructure.ps1 133–140 · run_codex_fullref.ps1 40–47</p></article></section>
+<section class="chapter" id="board"><div class="rail"><div><span class="folio">/ 04</span><h4>退役评估</h4><a href="#top" class="up">返回顶部 ↑</a></div></div><article><h2>拆除旧 Taskboard 的派发链</h2><p class="lead">按浩洋 20:26 的决定及本轮重申，建议取消旧看板的派发和状态职责。原文 §5.4 提议切换前保留唯一派发权，这一条不沿用。沿用的是防止双派、回执自动生成和异常对账的要求。</p>
+<div class="note"><strong>范围按功能划分</strong>　本地 main 追踪的专属候选共 29 个文件。这个数字不含需局部修改的共享文件、历史记录或独立软件仓。该提交的 <code>.github/workflows/</code> 下没有跟踪文件，<code>packages/</code> 下没有同名包。这里的工作流指任务看板集成。</div>
+<h3>旧职责如何交接</h3>
+<table><colgroup><col style="width:28%"><col style="width:72%"></colgroup><thead><tr><th scope="col">旧做法</th><th scope="col">退役后的安排</th></tr></thead><tbody><tr><td data-caption="旧做法">项目绑定、拖卡、首行口令</td><td data-caption="退役后的安排">Jarvis 按实际意图和项目契约分配。明确工作请求可以直接开工，仅讨论方案时只交方案。无需先建看板议题。</td></tr><tr><td data-caption="旧做法">排队、占位、状态列</td><td data-caption="退役后的安排">Jarvis 协调资源，owner 推进课题。runner 锁负责执行互斥，STATUS 记运行证据，TASK 记进展、决定和阻塞。保留同任务防重与同路径单写。</td></tr><tr><td data-caption="旧做法">评论、议题 memory 与回执</td><td data-caption="退役后的安排">新修正由 Jarvis 按来源和版本写 TASK，BRIEF 只留有效范围。原始历史、运行证据和已有回执保持可追溯，不为旧卡造新状态。</td></tr><tr><td data-caption="旧做法">in_review、done 和复盘</td><td data-caption="退役后的安排">EXIT 或 ASK 唤醒收口。人工验收决定业务完成，飞书原有组织审批照旧。需要的只读视图只消费摘要，不再反向触发执行。</td></tr></tbody></table>
+<p class="p"><strong>系统分工</strong>　Jarvis 管全局。现有 runner 和适用的任务内执行工具承接作业。GitHub 只留版本化代码、规则与审阅后的证据，飞书继续承担组织事项与正式审批，Obsidian 如仍有需要只作只读检索和增量复盘。不新增 Bot、替代看板或第二套调度器。</p>
+<p class="source">诊断全文 §5.4（344–413）、§6.2（846–848） · 盒 AGENTS 40–45、110–116 · 三引擎 3–11、27–32 · 用户最新指令</p>
+<h3>从活动目录移出的 29 个文件</h3>
+<table><colgroup><col style="width:28%"><col style="width:72%"></colgroup><thead><tr><th scope="col">对象</th><th scope="col">建议处置及理由</th></tr></thead><tbody><tr><td data-caption="对象"><strong>20 个集成文件</strong><br><code>integrations/taskboard/</code></td><td data-caption="建议处置及理由">解除调用后建议从当前树删除该目录，连同专属测试退役。包含兼容构建与验证、6 份补丁、flock 监督、评论拼装、模型试点、试用运行时、启动和恢复脚本。先确保旧版恢复材料可取用。</td></tr><tr><td data-caption="对象"><strong>5 份专属说明</strong><br><code>docs/taskboard-*.md</code></td><td data-caption="建议处置及理由">workflow、serial-queue、issue-memory、delivery 移出使用入口。将简洁交付、项目隔离、证据追溯并入通用契约。manual-dispatch 第 3 行已标注被取代，归档为历史，不恢复直发。</td></tr><tr><td data-caption="对象"><strong>4 份绑定</strong><br><code>docs/taskboard-projects/</code></td><td data-caption="建议处置及理由">撤出 k1、k2、neo、shared 中的看板 ID、默认会话与主机绑定。先对照 <code>PROJECT.md</code> 和 <code>docs/project-routing.md</code> 留住项目、分支与数据范围，避免旧绑定替代当前事实。</td></tr></tbody></table>
+<details id="files"><summary>展开逐文件清单 · 29 个候选</summary><div class="filegrid"><div class="files"><h4>integrations/taskboard/</h4><code>build-compat.mjs</code><code>compat-1.1.22.patch</code><code>flock_supervisor.py</code><code>issue-memory-worktree-routing.patch</code><code>issue-memory.patch</code><code>manual-immediate-dispatch.patch</code><code>model-routing-pilot.json</code><code>model-routing-pilot.mjs</code><code>model-routing-pilot.patch</code><code>model-routing-pilot.test.mjs</code><code>project-serial-queue.patch</code><code>prompt-comments.mjs</code><code>prompt-comments.test.mjs</code><code>test_flock_supervisor.py</code><code>trial-runtime.mjs</code><code>upgrade-compat.test.mjs</code><code>verify-compat.mjs</code><code>verify-compat.test.mjs</code><code>启动试用版.command</code><code>恢复正式版.command</code></div><div class="files"><h4>docs/</h4><code>taskboard-delivery.md</code><code>taskboard-issue-memory.md</code><code>taskboard-manual-dispatch.md</code><code>taskboard-projects/k1.md</code><code>taskboard-projects/k2.md</code><code>taskboard-projects/neo.md</code><code>taskboard-projects/shared.md</code><code>taskboard-serial-queue.md</code><code>taskboard-workflow.md</code></div></div></details>
+<p class="source">main @ b5015be 的 git ls-tree · LOCATED 3–25 · 看板 manual-dispatch 3 · workflow 49–60、88、100–108 · issue-memory 7–9 · delivery 34–41</p>
+<h3>共享入口只改相关段落</h3>
+<table><colgroup><col style="width:23%"><col style="width:39%"><col style="width:38%"></colgroup><thead><tr><th scope="col">文件</th><th scope="col">删除或改写</th><th scope="col">保留</th></tr></thead><tbody><tr><td data-caption="文件"><code>README.md</code><br>3–5、22–37</td><td data-caption="删除或改写">撤日常看板入口、等待认领、口令、安装回退和独立仓导航。改指 Jarvis、项目契约与现行交付位置。</td><td data-caption="保留">分支分工、版本化经验回流、数据库和敏感信息不随 Git 同步。</td></tr><tr><td data-caption="文件"><code>AGENTS.md</code><br>6、12–22、26、42</td><td data-caption="删除或改写">删自动建卡、入队即停、板容量、议题记忆回执与模型试点。将混写的限制按适用范围拆开。</td><td data-caption="保留">项目和工作区隔离、同口径双源、真实证据、外部授权和人工验收。</td></tr><tr><td data-caption="文件"><code>docs/</code> 下的工作台说明</td><td data-caption="删除或改写">改 <code>task-contract.md</code> 20–22、36、61，<code>collaboration-pilot.md</code> 54–65、85、149，<code>operations.md</code> 38–44 中的唯一状态源和派发流程。</td><td data-caption="保留">项目身份、飞书组织事项归属、只读投影与审批边界。历史结论保留原时点。</td></tr><tr><td data-caption="文件"><code>docs/</code> 下的关联说明</td><td data-caption="删除或改写">核 <code>architecture.md</code> 26、三引擎 30、<code>github-sync.md</code> 9、22、<code>capability-inventory.md</code> 12–19、<code>sozai-integration.md</code> 56、<code>ai-initiative-weekly-review.md</code> 24、43。移除当前入口与旧服务前提。</td><td data-caption="保留">三引擎分工、防双派和重连目标。历史启用记录留档，周报如仍需使用应换来源。</td></tr><tr><td data-caption="文件"><code>templates/</code> 下的 5 份模板</td><td data-caption="删除或改写"><code>account-handoff</code>、<code>collaboration-intake</code>、<code>collaboration-review</code>、<code>collaboration-status-update</code>、<code>sozai-agent-intake</code> 去掉强制填板、绑定或看板状态。</td><td data-caption="保留">目标、项目、责任人、证据、决定、下一步。按实际使用范围删字段，不整目录删。</td></tr></tbody></table>
+<h3>先处理四处依赖，避免文件删了、调用还在</h3>
+<ul class="entries"><li><strong>① 规则镜像会直接读文件</strong>　<code>integrations/obsidian-publish/stage-rules.mjs</code> 6、14–20、43–45、51–60 固定读取四份看板文档和模型试点说明，还导入另一目录的 <code>redact</code>。先替换清单、去掉看板快照输入并保留脱敏函数。否则缺文件或断导入会使镜像构建中断。</li><li><strong>② 旧模型策略会校验内容</strong>　<code>integrations/taskboard/model-routing-pilot.json</code> 3–8 配置旧策略，<code>.mjs</code> 11–24、54–55 检查策略 ID、旧模型与 SHA 后注入。配置存在不证明正在调用。先撤注入和引用，再归档 <code>docs/model-routing-pilot-v1.md</code>，不要只改单个型号。</li><li><strong>③ 看板投影有独立数据源</strong>　<code>integrations/obsidian-sync/obsidian-sync.mjs</code> 11、151–163、211 使用 <code>taskctl</code> 和旧状态源。退役采集及专属测试，保留被复用的脱敏和通用发布能力。历史投影标时间，不能当数据库备份。</li><li><strong>④ Mac 启停与执行器耦合</strong>　<code>integrations/executor-20x/</code> 的 <code>activate-production</code>、<code>restore-production</code>、<code>finish-*</code>、<code>stage2-*</code> 涉及 launcher、候选目录或数据库，<code>worker.mjs</code> 37 还带旧路径。先核实际调用方，再移除旧看板专属逻辑及对应测试。保留通用 worker、隔离检查与可恢复材料。</li></ul>
+<p class="p"><code>integrations/github-sync/sync.mjs</code> 2、40 涉及通用 Git 同步和历史状态排除。保留它和对应防护测试。文件里出现过看板词汇只能证明存在引用，不能证明有活跃任务。</p>
+<h3>独立仓另核，现有资料不支持直接删库</h3>
+<div class="note"><strong>haoyang1987/AI-codex-taskboard</strong>　这是独立私有软件仓。材料标注本机未克隆该仓，本轮未访问远端。建议先退出日常使用，核清仍在用的部署、分支和发行版、外部调用、未结任务及唯一证据，确认可恢复后优先只读归档。若仍有依赖，只保留必要恢复能力。永久删库、删分支和清数据均不纳入本方案的默认动作。</div>
+<ul class="entries"><li><strong>保留历史</strong>　<code>docs/rollouts/*taskboard*</code> 和 <code>output/</code> 内路径含 taskboard 的跟踪文件各 6 个。保留它们、<code>docs/history/</code>、旧交接与基线、Git 历史、已有议题记忆和用户批准。历史链接可指向固定版本，不再作为操作指南。</li><li><strong>保留协作</strong>　盒子 <code>/workspace/tasks</code>、<code>grok-collab/</code>、飞书总看板、指挥台、现有 Grok daemon 和定时例程均不随旧看板退役变更。盒子 AGENTS 第 10 行的 <code>taskboard:</code> 是只读汇总字段，未核消费者前保留。</li><li><strong>保留本机数据和共享能力</strong>　不连带卸载 App、清 SQLite、删附件、移除本机 Skill、改项目分支或清 <code>runs/</code>。保留 <code>packages/</code>、通用 Skill、模板、<code>playable_reference_workflow/</code> 与现有通知机制。</li></ul>
+<p class="source">main README 3、33–35 · LOCATED 16–27 · 盒 AGENTS 10、54、85 · main docs/operations.md 38–44 · trial-runtime.mjs 9–16、130–142 · SYNC_BOUNDARY 40</p>
+<h3>将来获准后，按依赖顺序处理</h3>
+<ol class="nextsteps"><li><strong>先保全旧任务，再停止新增派发</strong>　核实旧入口、机器、执行器和投影是否仍有调用。若有在途、待答或待验收任务，保留原编号、版本、状态、原话与证据，逐项确认唯一接手人。停止新入队后让在途自然结束或明确移交，不重放旧任务。</li><li><strong>移除引用，随后撤专属文件</strong>　先替换镜像清单、旧策略注入和工作台入口，核验运行依赖与恢复材料。再移出 29 个专属文件，归档试点说明。独立仓另核。采用可回退的分批变更，若发现遗漏，用原版本恢复相应文件及引用，不覆盖活库、不恢复双派。</li></ol></article></section>
+<section class="chapter" id="order"><div class="rail"><div><span class="folio">/ 05</span><h4>实施建议</h4><a href="#top" class="up">返回顶部 ↑</a></div></div><article><h2>先做什么，怎样判断有效</h2><p class="lead">若后续只做一批改动，优先让 Astra 能放心查证、少做重复操作、只返修失败部分。看板退役可独立安排，不依赖新平台或完整实验数据库。本轮没有启动这些改造。</p>
+<h3>先解决两个可能扩大动作范围的问题</h3>
+<p class="p"><strong>查询与恢复分开</strong>　本地 <code>main</code> 中，<code>factoryctl status</code> 和 <code>artifacts</code> 会走 <code>recover</code>，特定条件下可能唤起调度。<code>github-sync status</code> 在返回前会 fetch 更新跟踪引用。建议将纯读检查独立出来，显式恢复才允许改变状态。本轮仅阅读代码，没有运行这些入口。</p>
+<p class="p"><strong>暂存与付费分开</strong>　<code>--staging-only</code> 说明批准的本地范围。检查到的生成规格限制了模式和数量，凭它不能证明已绑定本次授权与预算。建议实际外调前由程序核实动作、对象、币种和预算余量，费用未知时只暂停该步骤。没有证据表明已发生违规扣费。</p>
+<p class="source">诊断全文 §5.5（425–455） · main packages/factoryctl/factoryctl 45–52、189–195、228–229 · integrations/github-sync/sync.mjs 67–80 · task_contract.schema.json 3–42 · pipelines/ignis_hooks.py 59–116</p>
+<h3>采用原文的先后关系，按改动范围验收</h3>
+<table><colgroup><col style="width:23%"><col style="width:39%"><col style="width:38%"></colgroup><thead><tr><th scope="col">原文阶段</th><th scope="col">在现有工作流里的建议</th><th scope="col">可检查的结果</th></tr></thead><tbody><tr><td data-caption="原文阶段"><strong>0 可恢复基线</strong></td><td data-caption="在现有工作流里的建议">对拟改对象确认归属、备份与恢复路径。区分查看、恢复和外部操作。</td><td data-caption="可检查的结果">纯读不改变任务、数据库或 Git 引用，受影响内容可恢复。</td></tr><tr><td data-caption="原文阶段"><strong>1 入口与执行</strong></td><td data-caption="在现有工作流里的建议">在盒子权威源精简入口和写权限。main 的通用条款单独维护。批量做清单、回执、按需预检，记录耗时和返工。</td><td data-caption="可检查的结果">同一批准范围不重复问。缺媒体依赖不影响 JSON 任务。镜像更新不会带回旧规则。</td></tr><tr><td data-caption="原文阶段"><strong>2 业务反馈</strong></td><td data-caption="在现有工作流里的建议">优先用合成样本验证指标字典、双源回执和实验关系，含失败与无效测试。</td><td data-caption="可检查的结果">消耗不重复，未成熟不下回收结论，任一结论都能找回原始证据。</td></tr><tr><td data-caption="原文阶段"><strong>3 规格驱动生产</strong></td><td data-caption="在现有工作流里的建议">以任务规格代替固定样例，验证创意字段、代表样、增量生产和重播。</td><td data-caption="可检查的结果">改一项能识别受影响版本。技术、审美、实玩和市场结论分开。</td></tr><tr><td data-caption="原文阶段"><strong>4 评估是否切换</strong></td><td data-caption="在现有工作流里的建议">同输入比较新旧处理方式，检查中断、恢复、跨机和人工审批。</td><td data-caption="可检查的结果">依据实测决定取舍。固定排期、收益数字和切换动作不随方案生效。</td></tr></tbody></table>
+<p class="p">这里的阶段对应诊断全文第十二节。三引擎文档中的同名阶段另有验收范围，两者不能互相证明已完成。盒子单向覆盖协作镜像，若将来只改镜像，下一轮同步可能把旧文带回来。</p>
+<h3>用现有任务验证改动是否有用</h3>
+<table><colgroup><col style="width:28%"><col style="width:72%"></colgroup><thead><tr><th scope="col">验收场景</th><th scope="col">能证明建议有效的现象</th></tr></thead><tbody><tr><td data-caption="验收场景">普通修复与跨岗课题</td><td data-caption="能证明建议有效的现象">小改在同一授权内查因、修复、自检、交付。跨天课题仍有 owner，任务变更不丢失。没有多开同任务或重复索要批准。</td></tr><tr><td data-caption="验收场景">冻结值与中途纠偏</td><td data-caption="能证明建议有效的现象">模拟暂停和待批。相关动作及时停止，其他已授权检查可继续。待答锁不被误接管，恢复后读到新决定。</td></tr><tr><td data-caption="验收场景">旧看板退役后的路径</td><td data-caption="能证明建议有效的现象">在隔离样本上走一次接题、工程验证、成功通知和一次失败或 ASK。没有面板、口令、旧回执或旧策略参与。用户能找到结果且不会收到两次通知。</td></tr><tr><td data-caption="验收场景">仓库与恢复</td><td data-caption="能证明建议有效的现象">活动文档无失效链接，保留的镜像及执行器不再依赖退役文件。测试覆盖共享脱敏与隔离。核对未结事项和唯一历史可恢复，保留历史词条无需追求零命中。</td></tr></tbody></table>
+<p class="p"><strong>如何衡量</strong>　可选数据、试玩、视频、竞品和交接各 3 个可比样本，另以 10 项历史任务比较规则或调度策略。固定输入、工作量、资源、标准和预算。只在评估变更时做配对验证，不给每单增加必跑清单。</p>
+<p class="p">分开记录排队、模型等待、本地计算、人工操作、往返、首遍通过率、返工、实际用量与可变费用。以同等质量下验收通过的产出和有效决策为分母核算成本，同一创意的分发规格不重复计作创意。原文的 100×、工时节省、金额和比例均不能作为当前收益。</p>
+<p class="source">诊断全文 §4（93–165）、§9–13（968–1225）、§15（1259–1286） · CHANGELOG 124–125、193–208 · SYNC_BOUNDARY 5、28、40</p></article></section>
+<section class="chapter" id="refs"><div class="rail"><div><span class="folio">/ 06</span><h4>全文复核</h4><a href="#top" class="up">返回顶部 ↑</a></div></div><article><h2>本次修订与证据边界</h2><p class="lead">本次对照浩洋指定的《AI 工作系统深度体检与 100× 提效重构报告》V1.0 全文第 1–15 节。取其结构用于当前工作流。现行分工、设备优先级、模型要求和旧看板去留按浩洋最新指令判断。</p>
+<h3>从上一版到本次复核</h3>
+<table><colgroup><col style="width:28%"><col style="width:72%"></colgroup><thead><tr><th scope="col">全文参考</th><th scope="col">取舍与修订</th></tr></thead><tbody><tr><td data-caption="全文参考"><strong>采用</strong> · §5.1、§6、§7</td><td data-caption="取舍与修订">补足用户全局层，分开四层规则与五层能力。把线性交接改成按需分工、独立验证、必要决策与结果复用。新增默认跨项目分发、强求全周期交付两项审查。</td></tr><tr><td data-caption="全文参考"><strong>按当前协作调整</strong> · §5.2–5.3、§5.5–5.9、§8–10、§14</td><td data-caption="取舍与修订">新增按需预检、回执与恢复、规格复用、实验关系和知识失效。公司 PC 主力、Mac 热备。用 <code>gpt-6.3-astra / ultra</code> 负责判断与实现，简单确定性工作交代码，保留专业创意与人审。</td></tr><tr><td data-caption="全文参考"><strong>不沿用</strong> · §5.4、§5.8、§11–13、§15</td><td data-caption="取舍与修订">不保留旧看板唯一派发权，不恢复旧型号分档，不以原文中的设备快照覆盖本机核验。不把工期、成本情景、历史数据或建议授权视为本次承诺。</td></tr></tbody></table>
+<h3>证据的适用范围</h3>
+<p class="p">诊断全文第 40、56、770–792 行描述其审计环境及工作区。上一轮与这次复核在公司 PC 的 <code>D:\orca\AI-native-workflow</code> 均读到 <code>main @ b5015be</code>。原文中的局部工作区描述只适用于其审计现场。能读取源码也不能证明线上部署、Mac 工具、付费账单或业务效果。</p>
+<p class="p">盒子执行文本、协作镜像和 main 分开使用。OVERVIEW 记录规则镜像更新于 12 月 4 日，全量任务镜像停在 11 月 29 日。ROUTINES 名单截至 11 月 27 日。任务状态以盒子各任务主本为准，未据快照判定实例仍在运行。</p>
+<table><colgroup><col style="width:28%"><col style="width:72%"></colgroup><thead><tr><th scope="col">简称</th><th scope="col">核验入口与用途</th></tr></thead><tbody><tr><td data-caption="简称">盒 / START / 试玩 v3</td><td data-caption="核验入口与用途"><code>materials/05_目前工作流_规则现行文本/rules_box_现行/</code>。AGENTS、README、START、CHANGELOG、PLAYABLE_DEMO_WORKFLOW、TRIAL_20261118、K2、NEO。根目录同名四份拷贝只计一次。</td></tr><tr><td data-caption="简称">dispatch / phaser / greybox</td><td data-caption="核验入口与用途">盒子 <code>skills/</code> 下的 <code>codex-dispatch</code>、<code>phaser-playable-release</code>、<code>blender-greybox-delivery</code>、<code>task-card-sync</code>、<code>layout-first</code> 等 SKILL.md 相关条文，作为审查材料。</td></tr><tr><td data-caption="简称">协作文档</td><td data-caption="核验入口与用途">同级 <code>grok-collab_协作文档/</code> 中 OVERVIEW、HANDOVER、MEMORY、SYNC_BOUNDARY、ROUTINES、CLEANUP_MAP。用于识别在途快照、写权、通知和镜像边界。</td></tr><tr><td data-caption="简称">main AGENTS / 三引擎</td><td data-caption="核验入口与用途">同级 <code>main分支_工作流文档_只读副本/</code> 的 <code>main_AGENTS.md</code>、<code>main_commit.txt</code> 与 <code>tri-engine-grokbot-gemini-codex.md</code>。本地 <code>D:\orca\AI-native-workflow</code> 的 HEAD 为 <code>b5015be44d693f981dae133d677fcdf3520fcba0</code>。</td></tr><tr><td data-caption="简称">看板 / LOCATED</td><td data-caption="核验入口与用途"><code>materials/taskboard_inventory/</code> 定位说明、5 份流程文档、4 份项目绑定，对照本地 Git 跟踪清单、README 和相关引用。只做静态核验，不运行集成脚本。</td></tr><tr><td data-caption="简称">诊断全文</td><td data-caption="核验入口与用途"><code>materials/REFERENCE_20261213_诊断并重构_AI工作系统_全文.md</code>，2026-12-13 只读诊断版 V1.0。报告中的“诊断全文”行号均指此文件。</td></tr><tr><td data-caption="简称">本轮运行</td><td data-caption="核验入口与用途"><code>logs/codex_restructure_fullref_try.log</code> 会话头记录 <code>gpt-6.3-astra / ultra</code>，执行脚本为 <code>run_codex_fullref.ps1</code>。</td></tr></tbody></table>
+<div class="note"><strong>本轮未改仓库、未推送</strong>　未改现行规则、GitHub 仓库、分支或 main，未 force push。未触碰 Grok daemon、既有任务目录与例程，未建 Bot、未操作个人项目、未输出凭据。仅在本评审工作区生成报告和验收记录。</div></article></section></main><footer class="wrap endline"><span>2026.12.13　·　全文复核版　/　仅供决策</span><a href="#top">返回顶部 ↑</a></footer>
+<script>(()=>{
+const $=s=>document.querySelector(s), collect=s=>Array.from(document.querySelectorAll(s));
+const files=$('#files'), expand=$('#all'),filters=collect('[data-kind]'), items=collect('[data-action]');
+filters.forEach(b=>b.addEventListener('click',()=>{
+ filters.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+ items.forEach(x=>x.hidden=b.dataset.kind!=='全部'&&b.dataset.kind!==x.dataset.action);
+ $('output').textContent='显示 '+items.filter(x=>!x.hidden).length+' / '+items.length+' 项';
+}));
+let oldOpen=false;
+window.addEventListener('beforeprint',()=>{oldOpen=files.open;files.open=true});
+window.addEventListener('afterprint',()=>files.open=oldOpen);
+$('#print').onclick=()=>window.print();
+expand.onclick=()=>{files.open=!files.open;files.scrollIntoView({block:'start'})};
+files.ontoggle=()=>expand.textContent=files.open?'收起清单':'展开清单';
+const chapters=collect('.chapter'),nav=collect('.toc a');
+function current(){
+ const index=chapters.reduce((p,e,i)=>e.getBoundingClientRect().top<135?i:p,-1);
+ nav.forEach((a,i)=>a.classList.toggle('active',index===i));
+}
+window.addEventListener('scroll',current,{passive:true});
+document.documentElement.classList.add('js');current();
+})();</script>
+</body></html>

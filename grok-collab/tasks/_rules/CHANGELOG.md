@@ -227,3 +227,77 @@
 - 04–07、14、17　原 §6.3 专业部分按 C 编号迁至 PRODUCTION 与对应技能。Phaser 产品与原型分流。demo v4 默认同一 Codex 会话完成技术冻结、实现和复核，指定对照才双路。归因实验控制变量，关联修复可同版。保留项目要求，未确认的单线经验不直接升层。
 - 12　原试用约定移入 archive/TRIAL_20261118.md。仅 12 月 3 日确认的接续和沿途交接转正。其余不因归档获得授权。
 - 13、16　TASK 汇总字段保留只读兼容，不触发派活。按版本与授权交接，禁止自动跨项目分发。未运行同步、通知、外部作业或机器切换。
+
+## 2026-12-22 Asia/Shanghai · 按 main 接手说明整理 box 运维规则
+
+依据：浩洋 2026-12-22 13:44「从今天起你负责 AI 素材工作流的日常统筹……业务规则以 main 为准，你的 box 规则只留派活、飞书、群聊、额度这些运维内容」；main `docs/orchestration/grok-handoff.md`「box 规则怎么改」。
+
+四条规则调整，浩洋 2026-12-22 13:47 在拍板卡上对四条都选了建议方案（与 main `docs/adr/0005-four-rule-adjustments.md` 一致）。生效范围：从下一个新任务起，已在做的试玩保留原栈和原流程。
+1. 录屏试玩：看完整成片即可定稿，上线的试玩广告仍要实拖。（§2.1）
+2. 布局示意图：只在新玩法、新场景时先出。（C11、layout-first）
+3. 双路实现：再跑 3 到 5 轮，每轮记胜出方，之后只留一路。（§2.3、C22）
+4. 默认栈：新 demo 用 `packages/playable-core`，已在做的保留原栈。（C5、C6、PLAYABLE_DEMO_WORKFLOW）
+
+- 各文件开头加「业务规则以 GitHub main 为准」。
+- `AGENTS.md`：保留 §0、§1、§3/C14、§3.1、§4、§5/C19、§6、C8/C9、C15；§0 业务规则升层目标改为 main，经 PR 由浩洋合并；§2.1 按第 1 条改写；§4 补 C17 保留、C16 标暂停、终端分工（网页线 Mac、UE 线和抓数公司 PC、家里 PC 不派活）；新增 §6.1，BRIEF 加创意单号、label、线路三栏。
+- `PRODUCTION.md`：改为旧 C 编号索引。C1–C3 指向 main `docs/data/material-matching.md#内部编号`；C4、C7、C10、C13 指向 WEB 线制作规矩；C5、C6 指向 WEB 线技术栈；C11 指向两份线路说明；C18 指向 UE 线模板化；C21 指向工作流三层检查；C22 指向 WEB 线；C16、C20 标暂停；C8、C9、C12、C14、C15、C17、C19 保留在 box。
+- `PLAYABLE_DEMO_WORKFLOW.md`：默认栈改为 `packages/playable-core`；双路改为限时对照 3–5 轮；布局示意图按第 2 条；录屏试玩定稿按第 1 条。
+- `skills/layout-first`：适用范围收窄为新玩法、新场景。
+- `skills/phaser-playable-release`、`skills/video-gate-review`、`skills/task-card-sync`：业务条文改为指向 main；Phaser 出包技能注明只用于保留 Phaser 原栈的在做试玩。
+- `skills/blender-greybox-delivery`：标暂停，原文保留。
+- `K2.md`：保留编号、试玩摇杆；灰模口径标暂停；其余内容原文存 `archive/K2_other_sections_before_20261222.md`。
+- `NEO.md`：neo 已结束，移到 `archive/NEO.md`，原文不改。
+- `START.md`、`README.md`：改为先读 main，旧编号表指向制作通则索引。
+- 本次只改 box，未 git commit，未同步 grok/collab，未改 main。整理前的 `_rules/` 全文备份在 box `/workspace/orchestration_handoff_20261222/rules_before/`。`PLAYABLE_COMMON_RULES_v1.1.html`（Phaser 在途产品包规范，含“定稿必须实拖”）未改。
+
+## 2026-12-22 Asia/Shanghai · 补记素材模板规范的参数范围预批
+
+依据：main `6b770b3` 合并素材模板规范；main `docs/orchestration/grok-handoff.md` 将 C10、C15 标为浩洋已确认；main `docs/lines/templates.md`「参数范围预批」写明 2026-12-22 浩洋批准。
+
+- `AGENTS.md` C15 加一句：模板预批范围内的数值改动不算“改数值”，Jarvis 可直接放行；越界仍报浩洋。只有“可用”模板适用。2026-12-22 之前已冻结 CONFIG 的在做试玩不适用。
+- `PRODUCTION.md` C10 改为指向网页线制作规矩，并指向模板规范的参数范围预批。
+- 未改 main，未同步 grok/collab。
+
+## 2026-12-22 14:26 Asia/Shanghai · 浩洋定 K3 素材先不挂靠项目
+
+浩洋原话：「K3素材先不挂靠在项目下」。
+
+- K3 素材继续按 label name 记录和汇总，不挂到 K1、K2 或其他项目下。
+- `project/K3` 的 `PROJECT.md` 里“投放时挂在哪个项目下：未知，待浩洋确认”尚未改。项目分支的写入没有在这里执行。
+- 叫号命名规则：浩洋 14:20 说算通用的。NAS 文件名可见格式为 `KOA_<编号><类型><变体>_<画幅>_<语言>_<三位代码>_<日期>_<制作方>_<描述>`。有没有可自由填写的字段仍未确认。
+
+## 2026-12-25 00:05 Asia/Shanghai · 统一完成通知出口（浩洋 2026-12-24 23:25；00:03 改口：本对话通知）
+
+浩洋原话要点：所有执行方做完走同一通知出口；Codex 会话用 config.toml 的 notify，只在看到本轮 EXIT 时才发；收到通知后马上更新任务卡并在 Jarvis 与浩洋的本对话里通知他；截止兜底只留一次，删掉定时查看例程；公司 PC 与 Mac 各派 2 分钟测试（测试结果待跑）。
+
+### 机器侧
+- 公司 PC / Mac 的 `~/.config/codex-dispatch/` 新增 `notify_dispatch.py`（会话 notify 包装）、`notify_done.py`（Orca/Gemini/手工人出口）、`forward_cmd.json`（保留原 computer-use）；更新 `notify_exit.py`（`_notify_dispatch.sent` 去重）。
+- 两台 `~/.codex/config.toml` 的 `notify` 改为调用包装程序；原 computer-use 路径写入 `forward_cmd.json`。备份：公司 PC `config.toml.bak_20261225_000551`，Mac `config.toml.bak_20261225_000446`。
+- runner 仍直接调 `notify_exit.py`，与会话侧靠同一去重键避免双发。
+- Orca：经 Codex 的窗格已由会话 notify 覆盖；独立收尾用 `notify_done.py`，BRIEF 写明。Gemini（`agy`）无结束钩子，派活 BRIEF 要求结束时调用 `notify_done.py`。家里 PC 不改。
+
+### 规则侧（box 运维，未推 GitHub）
+- `skills/codex-dispatch/SKILL.md` §5、`AGENTS.md` §6：统一出口、去重、只在本轮 EXIT 时发、截止兜底一次、不定时查看；收尾改为更新任务卡并在本对话通知浩洋（按 00:03 改口，不写飞书私聊）。
+
+### 测试
+- 2026-12-25 00:22 起，公司 PC 和 Mac 各直接启动一个不经 runner 的 Codex 会话做约 2 分钟测试，用来验证会话 notify。
+- 公司 PC：00:22:10 启动，00:22:26 写出 review/EXIT.txt（result=PASS），notify_dispatch.log 在 00:22:31 记录 notify_exit rc=0、http 200。
+- Mac：00:22:12 启动，review/EXIT.txt 为 result=PASS，notify_dispatch.log 在 00:22:34 记录 notify_exit rc=0、http 200。
+- 两台都在结束文件写出后约 5 到 8 秒把通知送到了通知入口。但 Jarvis 这边没有被这两次通知叫醒，浩洋在本对话里 1 分钟内没有收到完成消息。按「1 分钟内本对话收到完成通知才算通过」，这次测试未通过。断点在通知送达入口之后、转到本对话之前。
+
+未跑 `_sync_github.sh`（会推送，先不跑）。例程改动由 Jarvis 主会话处理，本轮未碰例程、未发飞书。
+
+### R2 改造与重测（2026-12-25 12:09–12:17 Asia/Shanghai）
+- 浩洋 12:09 确认三点修改：「Codex 完成后通知」（id `codex`）投递改为 `app_chat` 直接发本对话（任务名放最前面、每个任务单独一条，不再绕 WakeParent）；核对改短为轻量化检查（只核 EXIT 存在、本轮写出、结果一致后即发消息，任务卡与兜底暂停延后）；例程侧加 `/workspace/tasks/_notify_dedupe/` 原子去重锁防止 runner 与会话双发。
+- R2 测试（两台各 `codex exec` 约 2 分钟，不经 runner）：
+  - Mac（`NOTIFY_TEST_MAC_R2_20261225`）：12:13:39 启动 → 12:15:39.8 写出 `review/EXIT.txt`（PASS）→ 12:15:50 通知 http 200 → 12:15:59.3 例程建立去重锁（+19.5 秒）。
+  - 公司 PC（`NOTIFY_TEST_OFFICE_R2_20261225`）：12:13:50.8 启动 → 12:15:56.5 写出 `review/EXIT.txt`（PASS）→ 12:16:01 通知 http 200 → 12:16:14.5 例程建立去重锁（+18 秒）。
+- 每台仅 1 条通知和 1 个去重锁，无重复；两条完成消息均于 12:17 自动送达本对话（EXIT 后约 1 分 05 秒–1 分 20 秒）。12:20 浩洋确认「这个通知的时效性可以，就这样吧」，验收通过。核查当前启用例程，已无固定间隔定时查进度的例程。
+
+## 2026-12-25 18:44 Asia/Shanghai · main 按「工作流 + 课题」重排（PR #12）后改 box 路径
+
+依据：浩洋 2026-12-25 t2234u「把 box _rules/、在途任务卡和 BRIEF 里指向 main 的旧路径改成新路径，包括 C12 的复刻路径和今天发你的素材规律库指令」。PR #12 只搬家，规则内容没变。
+
+- `_rules/` 现行文件（AGENTS、K2、START、README、PRODUCTION、PLAYABLE_DEMO_WORKFLOW、skills 下 blender-greybox-delivery / layout-first / phaser-playable-release / video-gate-review）里的旧路径改为新路径：`docs/workflow.md` → `workflow/README.md`；`docs/orchestration/` → `workflow/`；`docs/lines/`、`docs/data/` → `workflow/lines/`、`workflow/data/`；`docs/adr/` → `decisions/`；C12 复刻路径 `playable_reference_workflow/` → `reference/playable-reference/`；`packages/playable-core`、`packages/video-studio` → `tools/packages/...`。
+- 在途任务卡和 BRIEF：`CREATIVE_PATTERNS_20261225`（TASK、STAGE0_BRIEF；计划副本加路径说明，原文不改）、`ENTRY_TO_VALUE_20261222`（TASK、BRIEF_P0、BRIEF_P1 补现路径说明）、`K2_006A01/BRIEF.md`（C12 复刻路径）、`UE_EFFECT_LIBRARY_20261215/流程.md`（素材规律库路径）。浩洋原话引用保留原文。
+- `_rules/archive/`、本文件历史条目、各任务目录里的派活规则快照和计划原文副本不改，只作追溯。

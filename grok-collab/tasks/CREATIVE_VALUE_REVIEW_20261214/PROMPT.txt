@@ -1,0 +1,57 @@
+你是 Codex。在公司 PC 本任务目录内完成评审。模型与推理强度由 runner 固定为 gpt-6.3-astra / ultra；不要自行改档。
+
+## 浩洋原话
+
+1. 「用codex 6.3 astra ultra再评审一下我们之前收集的所有创意灵感，评估一下这些创意对我们业务的实际价值吧，我觉得现在在工作台里看到的这些对我的帮助有限」
+2. 「然后让codex给出后续创意和信息收集筛选的规则调整建议」
+3. 「还有把我们所有的信息源都给他」
+
+## 课题定位
+
+这些创意灵感是给 FunPlus 发行/创意工作用的，主要项目：
+- K1：中世纪写实向传统 SLG
+- K2：玩法库向
+- 孵化：新方向验证
+
+目的：判断已收集创意对业务的实际价值（浩洋觉得工作台里现在看到的帮助有限）；并据此提出后续创意与信息收集、筛选规则该怎么调整。同时审阅我们全部信息源配置（在用/试用/停用），看源侧是否导致「看起来很多、用起来帮助有限」。
+
+个人选题台属于副业，与 FunPlus 隔离，不要纳入本次业务创意评审。
+
+## 最终目标（做成什么样）
+
+交付一份评审（优先 HTML，结论前置；可同时保留 markdown 原稿），须包含：
+
+1. **已收集创意的实际业务价值评估**  
+   - 以可核对的方式逐条或按分组评估：能用于哪条业务（K1 / K2 / 孵化 / 其他）、能怎么用、价值高低及依据。  
+   - 主集：inputs/creatives/daily_items_v8_3_19.json（120 条）。  
+   - 并集补齐：inputs/creatives/workbench_items.json（119=116 灵感+3 资讯）、workbench_aihot_20261210_data.json（110）。范围说明见 SCOPE.md 与 UNION_SUMMARY.json。  
+   - 行业资讯与纯灵感分开写，不要混进灵感结论。  
+   - 创意库 HTML（本地 k2_ref_library_v8_3_19.html）可作呈现与话题切片上下文；部署副本有编码损坏，不要当正文源。
+
+2. **为什么工作台呈现帮助有限**  
+   - 基于材料事实与你的判断分开写清：内容本身、筛选、归组、字段（why/how）、源结构、呈现方式等各占多少。
+
+3. **后续创意与信息收集、筛选规则的调整建议**  
+   - 针对 filter_rules、sources、video_sources、创作者/竞品清单、日报 FORMAT/POSITIONING 等给出具体建议。  
+   - 结合 inputs/sources/SOURCE_INVENTORY.md 与原文：哪些源该加强、降权、停用、补清单、改扫描规则。  
+   - **只写建议**：不要改现行规则文件、不要改线上工作台、不要改创意库、不要上传、不要发飞书。
+
+## 约束
+
+- 事实与判断分开。不编造未给出的投放数据或 ROI。材料里没有的数据不要当成已验证事实。
+- 不要静默缩小范围：必须覆盖并集，而不是只评工作台 116 条。
+- 信息源材料已全部放入 inputs/sources/；请阅读 SOURCE_INVENTORY.md 及原文后再给源侧建议。
+- 交付写到本任务目录 deliverables/：至少一份 HTML（结论前置），可选 .md 原稿。
+- 结束时写 EXIT.json：result=PASS 或 FAIL，session（本会话）、stage=creative_value_review，evidence 含主要交付文件相对路径与 sha256。
+- 同步更新 STATUS.md。
+
+## 输入目录（相对本任务根）
+
+- SCOPE.md
+- inputs/creatives/（daily JSON、workbench sqlite/json、库 HTML、UNION_SUMMARY、PUBLISH/INGEST）
+- inputs/sources/（SOURCE_INVENTORY + sources.yaml + video_sources* + creator/watchlist）
+- inputs/rules/（filter_rules、FORMAT_v3、POSITIONING_v1.1、TASK、PLAN）
+- inputs/reports_sample/（最近日报/周报样本 + 全量文件名索引）
+- inputs/COPY_MANIFEST.json
+
+工作目录就是本任务根目录。直接开始评审与写作。

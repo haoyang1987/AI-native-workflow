@@ -32,11 +32,15 @@ metadata:
 
 ## 5. 完成后一次通知
 
-runner 校验 EXIT 或 ASK 后，以任务、阶段、该次执行和结果事件为键，在现有运行记录中原子登记已尝试，再由本机 `notify_exit.py` 一次通知 Jarvis。只带任务编号、文件路径、结果与派活岗名。重复事件不再发，岗位不另发。通知地址与凭据只在执行机本地。通知失败或送达不明记 STATUS，不改产物结论，不循环重发。
+所有执行方（runner、Codex 会话、Orca、Gemini）做完都走同一出口：本机 `~/.config/codex-dispatch/notify_exit.py`（Windows 为 `%USERPROFILE%\.config\codex-dispatch\`）。只带任务编号、文件路径、结果与派活岗名。地址与凭据只在执行机本地，不入库。
+
+- **runner**：校验 EXIT 或 ASK 后调用 `notify_exit.py`。以任务、阶段、该次执行和结果事件为键去重；`notify_exit.py` 在任务目录写 `_notify_dispatch.sent`，同一 `task|path|mtime|result` 只发一次。
+- **Codex 会话**：`config.toml` 的 `notify` 指向包装程序 `notify_dispatch.py`。每轮结束先原样转调原来的 computer-use 客户端（`forward_cmd.json`），再仅当本轮任务目录存在新鲜 EXIT/ASK（`review/EXIT.txt`、`EXIT.txt`、`RESULT.md` 或 `ASK*.json`，且 mtime 不早于 `_exec_start.txt` / `RUNNING.lock` 的开始时间）时才调用 `notify_exit.py`。无本轮 EXIT 不发。异常只写 `notify_dispatch.log`，不让 Codex 报错。
+- **Orca / Gemini**：无可靠自动挂载时，结束时显式调用 `notify_done.py --root <任务目录> --task <编号> --dispatcher <Orca|Gemini>`；派活 BRIEF 须写明。经 Codex 跑的 Orca 窗格已由会话 `notify` 覆盖。
+- **收尾**：Jarvis 收到完成通知后马上更新任务卡，并在与浩洋的本对话里通知他。截止兜底只留一次（取 BRIEF 截止，缺省自 HEADER_OK 起按 `deadline_fallback_minutes`）；禁止定时查看进度的例程。通知失败或送达不明记 STATUS，不改产物结论，不循环重发。
 
 [handoff.py](handoff.py) 提供离线判定。`matches_launch` 对照配置、HEADER、速度和会话。`needs_reconciliation` 仅提示核对残留。`plan_event` 接收锁快照、可信启动标识（`task/stage/session/started/machine/pid`）、已核归属和专业条件的校验结果、已尝试事件键集合，返回拟持锁、等待或释放及是否应通知。一次执行的待答和终态各有唯一键。重新受理须留新启动记录。函数不写锁也不发送。runner 仍须在同一事务内复核锁归属、条件更新和登记唯一事件，只有登记成功方可通知。
 
-只用一个截止兜底，取 BRIEF 的截止，缺省自 HEADER_OK 起按 `deadline_fallback_minutes` 计算。已有收口则静默，漏通知则凭已有回执收口，未见结果一次报 Jarvis。禁止新建周期看守，不改动现有例程。进程超时或异常退出先补失败回执，再走同一通知路径。
 
 ## 6. 回执与校验
 

@@ -1,0 +1,28 @@
+PHASE2_PC_XPLAT only. Tier: gpt-6.2-astra, reasoning effort ultra, speed default. hop=1. New session; do not resume.
+
+Roots:
+- D = C:\Users\Administrator\phase2_pc\dispatch (BRIEF / STATUS / EXIT / evidence / runner files)
+- R = C:\Users\Administrator\phase2_pc\AI-native-workflow (code worktree; HEAD must stay based on f97a01c038caee91d89f2ba3be7a4284d8e2cd0e)
+
+Authority: read D\BRIEF.md fully first. Rules: D\_rules\AGENTS.md section 6 only. Do NOT read TASK.md or previous session history unless BRIEF explicitly points to a section. Follow codex-dispatch EXIT machine gate as summarized in BRIEF.
+
+All human-facing text (STATUS.md) MUST be Simplified Chinese (UTF-8). Code, paths, SHA, JSON keys stay as is.
+
+SCOPE (this session only)
+1) Encoder probe: adapt away from Apple VideoToolbox. Actually probe encode with h264_nvenc / h264_qsv / libx264 on this PC (hardware first if it really encodes; else libx264). Do not hardcode third-party app ffmpeg paths. Update preflight and video encode selection paths as needed.
+2) Local OCR on PC replacing Apple/Swift Vision. Choose an offline-capable local solution; record what you chose and measured results.
+3) Cross-platform one-time human approval token replacing macOS LocalAuthentication. Keep one-time, human-issued, default staging-only. No backdoor that bypasses human approval. No real ad publish.
+4) Run preflight-check and factoryctl e2e: submit / status / artifacts / approve / cancel. Same idempotency key must not start twice. approve uses test token only; never call adclaw-cli material push.
+5) Do NOT push GitHub, do not change main, do not force. Local commits on the feature branch only if needed. Do NOT start Phase 3. Do NOT edit rule mains. Do NOT do Mac Phase 0 cleanup.
+
+HARD GATES
+- Before edits: verify git -C R rev-parse HEAD == f97a01c038caee91d89f2ba3be7a4284d8e2cd0e (or a descendant local commit you just made on the same branch). If unexpected foreign HEAD, STOP FAIL.
+- Evidence for each of the three adaptations + preflight + factoryctl e2e must be real files under D\evidence\ with SHA256 listed in EXIT. No fake PASS.
+- Write D\STATUS.md (Chinese UTF-8) with facts / assumptions / unverified separated.
+- Write D\EXIT_XPLAT.json LAST once as legal JSON UTF-8 no BOM:
+  {"result":"PASS"|"FAIL","session":"<your real session id from HEADER>","stage":"XPLAT","evidence":[{"check":"...","path":"<absolute>","sha256":"<full lowercase>"}...]}
+  Required evidence checks at minimum: encoder_probe, ocr_local, approval_token, preflight_check, factoryctl_submit_status, factoryctl_artifacts, factoryctl_approve_test_token, factoryctl_cancel_or_idempotency, STATUS.md
+- Then run: powershell -NoProfile -ExecutionPolicy Bypass -File D\validate_exit.ps1 -Root D -Phase XPLAT -SessionStart <exact time from D\logs\SESSION_XPLAT_START.txt>
+- If validator FAIL, leave honest FAIL. If need 浩洋 decision, end with ```ask``` JSON per AGENTS §6.1 rule 7 and result FAIL reason waiting_ask.
+
+Do not sleep/wait/poll inside the session for external wakeups. Work until EXIT is written.

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SLG 日报×创意库整合样稿 v0 · 2026-12-10</title>
+<style>
+:root {
+  --bg:#0f1419; --card:#1a222c; --card2:#222c38; --line:#2e3a48;
+  --text:#e7eef6; --muted:#93a4b5; --accent:#5bbcff; --good:#3ecf8e;
+  --warn:#f0b429; --bad:#f07178; --chip:#243040;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Noto Sans CJK SC",sans-serif;
+  background:var(--bg); color:var(--text); line-height:1.55;
+}
+.wrap { max-width:980px; margin:0 auto; padding:24px 18px 64px; }
+.banner {
+  background:linear-gradient(120deg,#1d3a55,#243528); border:1px solid #3a5a7a;
+  border-radius:12px; padding:14px 16px; margin-bottom:18px; color:#d7e8ff;
+}
+.banner strong { color:#fff; }
+h1 { font-size:1.45rem; margin:0 0 8px; }
+h2 { font-size:1.15rem; margin:28px 0 10px; border-bottom:1px solid var(--line); padding-bottom:6px; }
+h3 { font-size:1.02rem; margin:0 0 8px; }
+.lead { color:var(--muted); margin:0 0 16px; }
+.concl {
+  background:var(--card); border-left:4px solid var(--accent); border-radius:8px;
+  padding:14px 16px; margin:12px 0 20px;
+}
+.grid { display:grid; gap:12px; }
+.event {
+  background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px;
+}
+.event.rank1 { border-color:#3a7a5a; box-shadow:0 0 0 1px rgba(62,207,142,.15); }
+.meta { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 10px; }
+.chip {
+  background:var(--chip); color:var(--muted); font-size:.78rem; padding:3px 8px;
+  border-radius:999px; border:1px solid var(--line);
+}
+.chip.good { color:var(--good); border-color:#2f6a4e; }
+.chip.warn { color:var(--warn); border-color:#7a6230; }
+.chip.bad { color:var(--bad); border-color:#7a3a40; }
+.chip.accent { color:var(--accent); border-color:#3a6080; }
+.kv { display:grid; grid-template-columns:92px 1fr; gap:4px 10px; font-size:.92rem; margin:8px 0; }
+.kv b { color:var(--muted); font-weight:600; }
+.evidence { background:var(--card2); border-radius:8px; padding:10px 12px; margin-top:10px; }
+.evidence table { width:100%; border-collapse:collapse; font-size:.86rem; }
+.evidence th, .evidence td { text-align:left; padding:6px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+.evidence th { color:var(--muted); font-weight:600; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+@media (max-width:720px) { .two { grid-template-columns:1fr; } .kv { grid-template-columns:1fr; } }
+.box { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+.box ul { margin:8px 0 0; padding-left:1.1em; }
+.box li { margin:4px 0; }
+.scorebar { display:flex; gap:8px; flex-wrap:wrap; margin:6px 0 2px; }
+.score {
+  background:#15202b; border:1px solid var(--line); border-radius:8px; padding:6px 8px; font-size:.8rem; min-width:72px;
+}
+.score em { display:block; color:var(--muted); font-style:normal; font-size:.72rem; }
+.muted { color:var(--muted); }
+.diag-item { margin:0 0 10px; padding-bottom:10px; border-bottom:1px dashed var(--line); }
+.diag-item:last-child { border-bottom:0; margin:0; padding:0; }
+code { background:#15202b; padding:1px 5px; border-radius:4px; font-size:.85em; }
+.foot { margin-top:28px; color:var(--muted); font-size:.82rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="banner">
+    <strong>改版样稿 · 未替换线上</strong>
+    — 本页只用本地已有日报/库条目重排，演示「事件优先 + 双次打分 + 聚簇」。不部署 AdClaw、不改创意库线上页、不发飞书。
+    线上日报仍是 2026-12-10 四条平铺；创意库仍是 v8.3.16 / 官方 v11。
+  </div>
+
+  <h1>SLG 灵感日报 × 创意库 · 整合阅读样稿 v0</h1>
+  <p class="lead">样本窗口：2026-12-02～12-10 真实入库条目（来自 <code>daily_items_v8_3_16.json</code>）。结论前置。</p>
+
+  <div class="concl">
+    <strong>结论：</strong>浩洋觉得没头绪，不是因为条目太少，而是<strong>日报和库在重复同一份「按日平铺的灵感卡」</strong>——打开看不到「现在该跟哪少数事件」，每条又停在「交给创意策划对照实玩…仍待看片确认」，没有决策出口。
+    改造抓手不是新开 AIHOT 站，而是：<strong>先聚成事件 → 双次打分决定升降级 → 库按事件/方向沉淀</strong>；校准集目前<strong>不存在</strong>，不能假装 SelectBench 已完成。
+  </div>
+
+  <h2>1. 诊断（用真实条目说明）</h2>
+  <div class="box">
+    <div class="diag-item">
+      <strong>① 打开先看到「条」，看不到「事」</strong><br/>
+      今天日报正文 4 条并列：Million Orcs / Oddguard / Hopfall / Victory Banner。其中前两条其实该并进两个机制事件，后两条只有单源。旧版式强迫读者自己做聚簇。库侧把 110 条按日追加在「灵感日报」分区，和日报同构，所以「入库」没有增加决策信息。
+    </div>
+    <div class="diag-item">
+      <strong>② 「能怎么用」大量对冲，发挥价值被自己写没了</strong><br/>
+      110 条里约 37 条含「仍待看片确认」，42 条含「不要把…写成我方要加」，85 条交给创意策划对照。例：<em>「渔村→围墙建塔→吹号→兽人潮…能否被看成一条可见推进；…仍待看片确认。」</em>
+      读完仍不知道今天要不要做分镜、谁验收、跟哪张方向卡对齐。
+    </div>
+    <div class="diag-item">
+      <strong>③ 分数停在附录，库里丢失；且只有单次打分</strong><br/>
+      12-10 附录给 Million Orcs、Oddguard 打了 10 分 S，但 <code>daily_items</code> 字段没有 D1–D5，库卡片也不展示。同时 110 条 <code>board</code> 全是「不需要」——没有浩洋/策划标注样本，无法做 SelectBench 校准。单次五维容易把「有视频的 PC 实玩」抬成 S，却分不出「多源新起量」和「单源好看」。
+    </div>
+    <div class="diag-item">
+      <strong>④ 信源结构偏了，却被版式掩盖</strong><br/>
+      近期正文几乎全是 YouTube PC 策略实玩；日报自己也写「试玩广告库仍是缺口」。聚簇后会更刺眼：真正多源加厚的是「建城→浪潮」表达参考，不是移动 SLG 起量原片——这应标成<strong>表达迁移</strong>，而不是看起来像买量情报雷达。
+    </div>
+    <div class="diag-item">
+      <strong>⑤ 方向卡与日报两张皮</strong><br/>
+      库里已有「参考方向卡」（如 K2「数值成长表达：从单兵到完整小队」），但日报入库条目不挂 <code>direction_id</code>，读者无法从今日事件跳到可复用方向，也无法反向看到某方向最近被哪些线索加厚。
+    </div>
+  </div>
+
+  <h2>2. 整合后角色与阅读路径</h2>
+  <div class="two">
+    <div class="box">
+      <h3>日报还剩什么</h3>
+      <ul>
+        <li><strong>只推「值得跟的少数事件」</strong>（目标 1–3 条事件，不是 6–8 条平铺灵感）。</li>
+        <li>每条事件必须答：产品/玩法是什么、为何现在看（独立来源数 + 是否新出现）、我们怎么用、挂 K1/K2/孵化哪条线。</li>
+        <li>单源高分线索降为「观察」，写在折叠区，不占头条。</li>
+        <li>飞书卡片只留事件标题 + 一句用法 + HTML 链接。</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>创意库还剩什么</h3>
+      <ul>
+        <li><strong>事件页</strong>：合并多日、多源证据，保留首次/最近出现时间。</li>
+        <li><strong>方向卡</strong>：稳定方法论；事件引用 <code>direction_id</code>，不把日报卡再堆一层。</li>
+        <li>灵感原卡降为事件的证据行（可检索），默认视图不再是「按日 110 张」。 </li>
+        <li>孵化候选/测试追踪模块保持独立，不被日报淹没。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="box" style="margin-top:12px">
+    <h3>读者先看什么</h3>
+    <ol>
+      <li>打开日报 HTML → 只看「今日值得跟」区（本样稿第 3 节）。</li>
+      <li>需要背景 → 点进事件证据表（多源合并）。</li>
+      <li>要沉淀/复用 → 创意库事件页或对应方向卡（本样稿用文字模拟挂载）。</li>
+      <li>要制作 → 仅当双次打分过线且用法不再含「仍待看片」对冲，或浩洋拍板升级。</li>
+    </ol>
+  </div>
+
+  <h2>3. 今日值得跟（用真实条目重排）</h2>
+  <p class="muted">对比：旧 12-10 日报把 4 条原型并列；本样稿收成 1 个值得跟事件 + 1 个机制族观察 + 单源降级。</p>
+  <div class="grid">
+
+    <section class="event rank1" id="evt-build-defend-wave">
+      <div class="meta"><span class="chip accent">事件 1</span>
+    <span class="chip good">值得跟（事件级）</span>
+    <span class="chip">K2 新包装 · 孵化防守表达</span>
+    <span class="chip">PassB 4/6</span></div>
+      <h3>建城布防 → 迎战浪潮 / 昼夜承压</h3>
+      <div class="kv">
+        <b>是什么</b><div>玩法节拍（非单一产品）：准备期筑墙/装塔/建经济 → 触发防守 → 浪潮或夜袭铺开。代表作品含《A Million Orcs》《Steel Core》《The King Is Watching: Legends》。</div>
+        <b>为何现在</b><div>3 天内 3 个独立 YouTube 频道/作品反复出现同一可见节拍：先经营或筑防，再迎来一波可被一眼读懂的冲击。不是同一条视频复读。</div>
+        <b>怎么用</b><div>K2 / 孵化：只抽「准备→吹号或入夜→浪潮铺满画面」的买量可读性；做 15–30s 分镜草案，验证观众能否在 3 秒内分清两阶段。不搬神力、龙骑、回合制格子或传奇统治者设定。</div>
+        <b>双次门</b><div>双次：PassA 过（S）+ PassB 中等 → 进「值得跟」，但标「待看片确认」不得直接开制作。</div>
+        <b>PassA</b><div class="muted">各线索附录均为 S（10/10 或 8–10），但库里丢掉了分数，读者看不见为何入选。</div>
+      </div>
+      <div class="scorebar">
+        <div class="score"><em>PassB · 新出现 N</em><strong>2/2</strong></div>
+        <div class="score"><em>PassB · 清晰度 C</em><strong>1/2</strong></div>
+        <div class="score"><em>PassB · 渠道贴合 F</em><strong>1/2</strong></div>
+        <div class="score"><em>独立来源</em><strong>4 条线索</strong></div>
+      </div>
+      <p class="muted" style="margin:6px 0 0;font-size:.84rem">新出现：三日三源；清晰度被「仍待看片确认」拖住；渠道为 PC 实玩可迁移，非移动广告原片。</p>
+      <div class="evidence">
+        <strong>合并证据（旧日报里的分散条目）</strong>
+        <table>
+          <thead><tr><th>日期</th><th>原标题</th><th>课题</th><th>链接</th><th>来源</th></tr></thead>
+          <tbody><tr><td>2026-12-10</td><td>先把渔村建成要塞，再吹号迎战铺满整片地的兽人潮</td><td>K2,孵化</td><td><a href="https://www.youtube.com/watch?v=6HV6TXt_RlI" target="_blank" rel="noopener">城堡建造实玩</a> · <a href="https://store.steampowered.com/app/5144820/" target="_blank" rel="noopener">Steam 页</a></td><td class='muted'>Splattercatgaming 发布《A Million Orcs》实玩（城堡建造实玩；Steam 页）</td></tr><tr><td>2026-12-08</td><td>白天修基地装机甲，夜里守住采矿前哨</td><td>K2,孵化</td><td><a href="https://www.youtube.com/watch?v=Hse-6s50NN4" target="_blank" rel="noopener">机甲基地实玩</a> · <a href="https://store.steampowered.com/app/4749570/" target="_blank" rel="noopener">Steam 页</a></td><td class='muted'>Splattercatgaming 发布《Steel Core》实玩（机甲基地实玩；Steam 页）</td></tr><tr><td>2026-12-09</td><td>用蘑菇塔把王国筑成打不垮的真菌要塞</td><td>K2,孵化</td><td><a href="https://store.steampowered.com/app/2753900/" target="_blank" rel="noopener">Steam 页</a> · <a href="https://www.youtube.com/watch?v=tQuOUxE0UiA" target="_blank" rel="noopener">蘑菇王国实玩</a> · <a href="https://store.steampowered.com/app/5603320/" target="_blank" rel="noopener">The King is Watching: Crowns of Legends</a></td><td class='muted'>Wanderbots 发布《The King Is Watching: Legends》实玩（Steam 页；蘑菇王国实</td></tr><tr><td>2026-12-02</td><td>用埃及包装，把白天把领地往外推、夜里威胁再过来再讲一遍</td><td>K1,孵化</td><td><a href="https://www.youtube.com/watch?v=P1vO4661AKs" target="_blank" rel="noopener">埃及领地实玩</a> · <a href="https://store.steampowered.com/app/4742120/Kingdom_Two_Crowns_Pharaoh_Lands/" target="_blank" rel="noopener">DLC 商店页</a></td><td class='muted'>Wanderbots 发布《Kingdom: Pharaoh Lands》实玩；说明把它写成《Kingdom Two C</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="event" id="evt-td-merge-build">
+      <div class="meta"><span class="chip accent">事件 2</span>
+    <span class="chip warn">观察加厚（同机制族）</span>
+    <span class="chip">孵化</span>
+    <span class="chip">PassB 3/6</span></div>
+      <h3>塔防构筑：城块生长 / 战斗中合并强化</h3>
+      <div class="kv">
+        <b>是什么</b><div>六角或城块扩张 + 塔/炮组合；Oddguard 额外有战斗中合并强化或换位。</div>
+        <b>为何现在</b><div>同频道 Wanderbots 在 12-03 与 12-10 各报一条可迁移的塔防构筑节拍；对象不同（Cannon Keep / Oddguard），机制族相近，旧日报按「不同游戏」拆成两条，库里也平铺，读不出「这是同一方向在加厚」。</div>
+        <b>怎么用</b><div>孵化：对照两段实玩，抽「扩张可见 → 组合防御挡住下一波」；Oddguard 的合并只作可选强化反馈，不写进我方必做功能。</div>
+        <b>双次门</b><div>双次：PassA 过 + PassB 偏低 → 不单独占「今日头条」，并入机制族观察。</div>
+        <b>PassA</b><div class="muted">两条在各自日报均为正文/S 级。</div>
+      </div>
+      <div class="scorebar">
+        <div class="score"><em>PassB · 新出现 N</em><strong>1/2</strong></div>
+        <div class="score"><em>PassB · 清晰度 C</em><strong>1/2</strong></div>
+        <div class="score"><em>PassB · 渠道贴合 F</em><strong>1/2</strong></div>
+        <div class="score"><em>独立来源</em><strong>2 条线索</strong></div>
+      </div>
+      <p class="muted" style="margin:6px 0 0;font-size:.84rem">相对事件1新意略弱（同作者连续报塔防）；仍缺移动端原片。</p>
+      <div class="evidence">
+        <strong>合并证据（旧日报里的分散条目）</strong>
+        <table>
+          <thead><tr><th>日期</th><th>原标题</th><th>课题</th><th>链接</th><th>来源</th></tr></thead>
+          <tbody><tr><td>2026-12-10</td><td>在六角格地图上扩张，战斗中把塔合并来强化或换位</td><td>K2,孵化</td><td><a href="https://www.youtube.com/watch?v=39bvuVhRf4g" target="_blank" rel="noopener">塔防试玩实玩</a> · <a href="https://store.steampowered.com/app/5338980/" target="_blank" rel="noopener">Steam 页</a></td><td class='muted'>Wanderbots 发布《Oddguard》试玩版实玩（塔防试玩实玩；Steam 页）</td></tr><tr><td>2026-12-03</td><td>一块块把城建起来，再用组合炮挡住一波机甲</td><td>孵化</td><td><a href="https://www.youtube.com/watch?v=A-mHgeZsdbg" target="_blank" rel="noopener">塔防城建实玩</a> · <a href="https://store.steampowered.com/app/3755200/" target="_blank" rel="noopener">Steam 页</a></td><td class='muted'>Wanderbots 发布《Cannon Keep》实玩（塔防城建实玩；Steam 页）</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="event" id="evt-single-weak">
+      <div class="meta"><span class="chip accent">事件 3</span>
+    <span class="chip warn">单源观察</span>
+    <span class="chip">孵化（观察） / K1（Victory Banner 视角表达，弱）</span>
+    <span class="chip">PassB 2/6</span></div>
+      <h3>今日单点线索（未形成多源事件）</h3>
+      <div class="kv">
+        <b>是什么</b><div>Hopfall：打赢腐化单位→收编；Victory Banner：RTS 鸟瞰 ↔ 第三人称切换。</div>
+        <b>为何现在</b><div>Hopfall（收编单位）、Victory Banner（双视角）各只有 1 个独立来源，按聚簇规则不够「事件热度」。旧日报仍把它们与事件级线索并列成 4 条，稀释重点。</div>
+        <b>怎么用</b><div>暂不进「值得跟」。入库挂在「单源观察」；若 48h 内出现第二独立来源（商店预告+另一实玩，或广告库同钩子）再升级。</div>
+        <b>双次门</b><div>双次：PassA 高但 PassB 低 → 降级为观察，避免「满分却没法用」。</div>
+        <b>PassA</b><div class="muted">附录仍标 S/高分——这正是问题：单次五维分偏高，缺少「独立来源热度」维。</div>
+      </div>
+      <div class="scorebar">
+        <div class="score"><em>PassB · 新出现 N</em><strong>1/2</strong></div>
+        <div class="score"><em>PassB · 清晰度 C</em><strong>1/2</strong></div>
+        <div class="score"><em>PassB · 渠道贴合 F</em><strong>0/2</strong></div>
+        <div class="score"><em>独立来源</em><strong>2 条线索</strong></div>
+      </div>
+      <p class="muted" style="margin:6px 0 0;font-size:.84rem">新，但清晰度与渠道贴合不足；Victory Banner 题材偏离移动 SLG。</p>
+      <div class="evidence">
+        <strong>合并证据（旧日报里的分散条目）</strong>
+        <table>
+          <thead><tr><th>日期</th><th>原标题</th><th>课题</th><th>链接</th><th>来源</th></tr></thead>
+          <tbody><tr><td>2026-12-10</td><td>打赢被腐化的青蛙，把它收进队伍，再找队伍协同</td><td>孵化</td><td><a href="https://www.youtube.com/watch?v=jyKb8q4VGbE" target="_blank" rel="noopener">青蛙自动战斗首玩</a> · <a href="https://store.steampowered.com/app/3456640/" target="_blank" rel="noopener">Steam 页</a></td><td class='muted'>Retromation 发布《Hopfall》首玩（青蛙自动战斗首玩；Steam 页）</td></tr><tr><td>2026-12-10</td><td>鸟瞰指挥整支小队，也能切到第三人称亲自操控一个士兵</td><td>K1,孵化</td><td><a href="https://www.youtube.com/watch?v=NJEstUwjG7Q" target="_blank" rel="noopener">抢先体验发售日预告</a></td><td class='muted'>GameTrailers 发布《Victory Banner》官方抢先体验发售日预告</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+
+  <h2>4. 三套机制落到字段 / 规则</h2>
+  <div class="box">
+    <h3>① 两次独立打分（现在就能半落地）</h3>
+    <ul>
+      <li><strong>PassA（已有）</strong>：沿用 <code>filter_rules.yaml</code> D1–D5 → 级 S/A/B/C。改动：分数必须写入条目字段 <code>score_a:{d1..d5,total,grade}</code>，并进入库卡片；不得只留在 appendix.md。</li>
+      <li><strong>PassB（新增，独立会话/独立提示词，禁止读 PassA 结果）</strong> 三维 0–2：
+        <code>N_new_signal</code>（相对库内 14 天是否新机制族）、
+        <code>C_action_clarity</code>（用法是否可执行：禁止仅靠「对照实玩/仍待看片/不要把」）、
+        <code>F_channel_fit</code>（移动 SLG 广告/试玩/商店卖点=2；可迁移 PC 实玩=1；弱相关=0）。
+      </li>
+      <li><strong>合成规则（可执行）</strong>：
+        值得跟 = PassA∈{{S,A}} 且 PassB合计≥4 且 独立来源数≥2；
+        观察 = PassA 过但 PassB&lt;4 或 独立来源=1；
+        分歧旗标 = |PassA归一化 - PassB归一化|≥0.4 → 人工看一眼。
+      </li>
+      <li><strong>已能用现有数据做的</strong>：PassA 回填最近附录；按标题/机制关键词做弱聚簇；统计「仍待看片」「不要把」作为 C 维自动降分。</li>
+      <li><strong>还不能假装完成的</strong>：PassB 的真人校准；广告库/商店卖点自动进源（仍是缺口）。</li>
+    </ul>
+    <h3>② 案例校准 SelectBench（尚未具备）</h3>
+    <ul>
+      <li>需要：100–200 条<strong>已核对</strong>案例，每条至少有：机制族标签、是否该进「值得跟」、课题线、正/负标签来源（浩洋反馈 / 创意策划已用过 / 明确拒收）。</li>
+      <li>现状：库内 110 条 <code>board=不需要</code>；飞书反馈扫描近期 <code>hits: []</code>；没有独立标注集。附录拒收行可作<strong>负样本种子</strong>（约每日数条），但正样本几乎空。</li>
+      <li>起步建议（需浩洋点头后才执行）：从方向卡已引用原型 + 他曾说「已用过/理解一致」的线索抽 30 条做种子，再补 70 条他快速点选；未满 100 条前，校准分只显示「未校准」，不自动改门槛。</li>
+    </ul>
+    <h3>③ 按独立来源事件聚簇（样稿已演示）</h3>
+    <ul>
+      <li>字段：<code>event_id</code>、<code>mechanic_family</code>、<code>first_seen</code>、<code>last_seen</code>、<code>independent_sources[]</code>（频道/商店/广告库域名去重）、<code>source_count_48h</code>、<code>direction_id</code>（可空）。</li>
+      <li>规则：同机制族 + 7 天窗；同一 YouTube 视频只计 1 源；「同游戏续集实玩」合并为证据行，不新开事件（已有 cluster.window_days=7）。</li>
+      <li>升级：48h 内独立来源≥2 且 Pass 门过 → 标「新起量/加厚」；本样稿事件1用 3 日 3 作品演示加厚，不是严格 48h——上线规则可先用 7 天窗，48h 作加粗标记。</li>
+    </ul>
+  </div>
+
+  <h2>5. 旧版 vs 本样稿（同一天）</h2>
+  <div class="two">
+    <div class="box">
+      <h3>旧 12-10 日报</h3>
+      <ul>
+        <li>4 条原型平铺，均「拍板：不需要」</li>
+        <li>开头承认不够 6 条，但仍并列展示</li>
+        <li>分数在附录，正文看不见</li>
+        <li>与 12-08/12-09 的同类防守节拍不合并</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>本样稿</h3>
+      <ul>
+        <li>1 条值得跟事件（建城→浪潮）</li>
+        <li>1 条机制族观察（塔防构筑）</li>
+        <li>2 条单源降级，避免冲淡</li>
+        <li>每条可见 PassB 与多源证据表</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>6. 明确未做</h2>
+  <div class="box">
+    <ul>
+      <li>未改线上日报，未 update 创意库，未发飞书，未改例程。</li>
+      <li>未部署 AdClaw；未把编码损坏的线上副本当源。</li>
+      <li>未改标签词表 / 方向名；未覆盖 v8.3.16 源文件。</li>
+      <li>PassB 分数为样稿演示规则试算，<strong>不是</strong>已校准生产分。</li>
+    </ul>
+  </div>
+
+  <p class="foot">本地样稿路径见目录 README。生成时间 2026-12-10 Asia/Shanghai。数据源：SLG_INTEL 日报附录 + K2_REF_LIBRARY v8.3.16 daily_items。</p>
+</div>
+</body>
+</html>

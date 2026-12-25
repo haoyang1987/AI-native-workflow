@@ -1,0 +1,18 @@
+执行 BRIEF_IMPL_CODEX_008P01.md（同目录 BRIEF.md）。阶段=IMPL。
+
+立刻核对：
+- 工作仓库仅限 C:\Users\Administrator\k2_008p01\AI-native-workflow
+- git HEAD 起始基线须为 f97a01c038caee91d89f2ba3be7a4284d8e2cd0e；可在此树上本地提交 008 实现，但不要碰 phase2_pc 那棵树
+- materials/CREATIVE_PLAN.md / .html SHA 与 BRIEF 一致；创意已定，禁止重写创意、禁止再开 Gemini 创意
+- 复用 packages/playable-core、asset-pack、playable-verify；008 玩法新做，不是 ember/frost/sunset 换皮
+
+实现要点：
+- 形式：第三人称高机位直线街道向前跑射、数字门、武器/ATTACK UP 第二轴；巨人/失败尾钩等为开关
+- 摇杆随触点浮现，玩家始终完整摇杆控制；页面可调设置
+- 物理默认 Tier-0 确定性 2.5D；不强制 Three.js+Rapier；视觉/物理分离、固定步长、可接管可重播
+- 第八节数值未冻：可调默认 + 交付说明标明未冻
+- 【脚本待补】只留录制接口，不编造分镜
+- 硬 QA 后审美门能跑就跑，否则 STATUS 写 AESTHETIC_GATE_SKIPPED
+- 终点本机 Staging 可运行正式包；禁止 material push / 投放写入 / 付费云端 / merge main / force / 删旧备份 / 改 Box AGENTS.md
+
+收尾：写 STATUS.md（中文 UTF-8）与 EXIT_IMPL.json（evidence 含路径+全长 SHA256）。不要 sleep/wait 轮询。不要为小决策 ask；仅红线四项才 ask。

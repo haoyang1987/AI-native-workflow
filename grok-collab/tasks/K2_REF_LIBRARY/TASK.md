@@ -1,5 +1,5 @@
 # K2_REF_LIBRARY · K2 新包装 × 新孵化 参考原型库
-- 当前版本：本地源 v8.3.19（2026-12-14 09:35）；当前入口官方回执 version 14，部署副本编码有损，不能按干净入库计。v6（2026-11-10）是交接时的起点，不是现行版本。
+- 当前版本：本地源 v8.3.25（2026-12-21 09:14）；当前入口官方回执 version 20，部署副本与源 SHA 不一致、U+FFFD 6，不能按干净入库计。v6（2026-11-10）是交接时的起点，不是现行版本。
 - 内容：K2 5 方向/15 视频；新孵化 10 方向/26 视频；研究区 4 卡（11-09）
 - 交接说明：HANDOFF.md（维护原则：事实/推断分栏、保留 localStorage 键 k2IncubationReferenceVideoMarksV1 与导出字段、NEO 不混入）
 - 负责人：2026-11-26 起内容 owner 为创意策划；可玩素材负责把试玩 demo、录屏与可玩变体作为库内条目接入；产品策划负责方向筛选与学习门槛。改版实现仍交 Web前端开发或 Codex。Jarvis 不再日常维护，只在 owner 推审或跨课题收口时落卡与把门。
@@ -474,3 +474,98 @@
 - **SHA 不一致**：源 a67f4400…（1,659,696），回读 42181dbe…（1,660,020），U+FFFD **162** 处（v8.3.18 发布时为 156 处），不能按字节一致宣称已干净入库。损坏落在部分 data-search 与正文文本；data-project 三种取值与源一致。
 - **当前库入口（官方 version 14，编码有损）**：https://adclaw.funplus.com.cn/creativeplus/html_report/96329208-b516-4445-82cb-d0f5285c2b0e/v14.html
 - 明细见 v8_3_19/。
+
+## 2026-12-15 09:21 Asia/Shanghai · 灵感日报入库 v8.3.20 并发布到当前入口
+- 以已发布的本地干净源 v8.3.19（sha256 a67f440066ad314932962b911038c0677def83e4ebfbd387f770416e8bf8397c）为基底，将 12-15 日报 6 条全部去重为新条目并入，本地源更新为 v8.3.20，去重后共 126 条（历史 3 条 11-18/11-17 去重仍保留），未改原有孵化事实（含 W6 84–93、W8 104–113、W9 114–123 候选；W7 仍未入库），未新开库。
+- 本地源：v8_3_20/K2_新包装与新孵化_参考原型库_v8.3.20_2026-12-15.html（同步副本 k2_ref_library_v8_3_20.html），sha256 f69a4410744eef25e27d1496f0c6e31e837e98bbb2815d6daef0e5dc7467a130（1,686,652 bytes，U+FFFD=0）。
+- 对当前入口 96329208-b516-4445-82cb-d0f5285c2b0e 执行 adclaw-cli report update --if-version 14 一次成功。官方回执 version 15、html_url https://adclaw.funplus.com.cn/creativeplus/html_report/96329208-b516-4445-82cb-d0f5285c2b0e/v15.html ，content_bytes 1686994，updated_at 2026-12-15 09:17:28 +08。未写旧报告 7cb15bca / c7ff5ea9 / cd50d25e。
+- 部署副本点击：日报页签第一次命中「灵感日报（126）」；课题/日期筛选在视口内；K1 筛出 37 条；日期 12-15 为 6 条、12-14 为 6 条且落入视口；往返新孵化（78 + 研究 4；W9 10 张可见）后再回日报，可见 126 条，K2 5 张可见；脚本错误 0。部署副本脚本 node --check 通过。
+- **SHA 不一致**：源 f69a4410…（1,686,652），回读 906aa6cd…（1,686,994），U+FFFD **171** 处（v8.3.19 发布时为 162 处），不能按字节一致宣称已干净入库。57 个字符各被换成 3 个 U+FFFD：正文文本 40、data-search 13、脚本字符串 3、data-project 1。
+- **当前库入口（官方 version 15，编码有损）**：https://adclaw.funplus.com.cn/creativeplus/html_report/96329208-b516-4445-82cb-d0f5285c2b0e/v15.html
+- 明细见 v8_3_20/。
+
+## 2026-12-16 09:34 Asia/Shanghai · 灵感日报入库 v8.3.21 并发布到当前入口
+- 以已发布的本地干净源 v8.3.20（sha256 f69a4410744eef25e27d1496f0c6e31e837e98bbb2815d6daef0e5dc7467a130）为基底，将 12-16 日报 6 条全部去重为新条目并入，本地源更新为 v8.3.21，去重后共 132 条（历史 3 条 11-18/11-17 去重仍保留），未改原有孵化事实（含 W6 84–93、W8 104–113、W9 114–123 候选；W7 仍未入库），未新开库。
+- 本地源：v8_3_21/K2_新包装与新孵化_参考原型库_v8.3.21_2026-12-16.html（同步副本 k2_ref_library_v8_3_21.html），sha256 d5ed6cf1d0ea322d0bad9ff4ee382ca2611888b18185852a4f71389ec0a9b41f（1,712,195 bytes，U+FFFD=0）。
+- 对当前入口 96329208-b516-4445-82cb-d0f5285c2b0e 执行 adclaw-cli report update --if-version 15 一次成功。官方回执 version 16、html_url https://adclaw.funplus.com.cn/creativeplus/html_report/96329208-b516-4445-82cb-d0f5285c2b0e/v16.html ，content_bytes 1712511，updated_at 2026-12-16 09:33:13 +08。未写旧报告 7cb15bca / c7ff5ea9 / cd50d25e。
+- 部署副本点击：日报页签第一次命中「灵感日报（132）」；K1 筛出 39 条；日期 12-16 为 6 条、12-15 为 6 条且落入视口；往返新孵化后再回日报，可见 132 条，K2 5 张可见；脚本错误 0。部署副本脚本 node --check 通过。
+- **SHA 不一致**：源 d5ed6cf1…（1,712,195），回读 0a6667ab…（1,712,511），U+FFFD **158** 处（v8.3.20 发布时为 171 处），不能按字节一致宣称已干净入库。12-16 新卡 6 张 U+FFFD 均为 0。
+- **当前库入口（官方 version 16，编码有损）**：https://adclaw.funplus.com.cn/creativeplus/html_report/96329208-b516-4445-82cb-d0f5285c2b0e/v16.html
+- 明细见 v8_3_21/。
+
+## 2026-12-17 09:22 Asia/Shanghai · 灵感日报入库 v8.3.22 并发布到当前入口
+- 以已发布的本地干净源 v8.3.21（sha256 d5ed6cf1d0ea322d0bad9ff4ee382ca2611888b18185852a4f71389ec0a9b41f）为基底，将 12-17 日报 7 条全部去重为新条目并入，本地源更新为 v8.3.22，去重后共 139 条（历史 3 条 11-18/11-17 去重仍保留），未改原有孵化事实（含 W6 84–93、W8 104–113、W9 114–123 候选；W7 仍未入库），未新开库。
+- 本地源：v8_3_22/K2_新包装与新孵化_参考原型库_v8.3.22_2026-12-17.html（同步副本 k2_ref_library_v8_3_22.html），sha256 88a09616edb56d098121ded0bd964062f7bd64c35803d42998a62e9356a59b48（1,741,727 bytes，U+FFFD=0）。
+- 对当前入口 96329208-b516-4445-82cb-d0f5285c2b0e 执行 adclaw-cli report update --if-version 16 一次成功。官方回执 version 17、html_url https://adclaw.funplus.com.cn/creativeplus/html_report/96329208-b516-4445-82cb-d0f5285c2b0e/v17.html ，content_bytes 1742141，updated_at 2026-12-17 09:15:38 +08。未写旧报告 7cb15bca / c7ff5ea9 / cd50d25e。
+- 部署副本点击：日报页签第一次命中「灵感日报（139）」；K1 筛出 40 条；日期 12-17 为 7 条、12-16 为 6 条且落入视口；往返新孵化后再回日报，可见 139 条，K2 5 张可见；脚本错误 0。部署副本脚本 node --check 通过。
+- **SHA 不一致**：源 88a09616…（1,741,727），回读 c94e1a66…（1,742,141），U+FFFD **207** 处（v8.3.21 发布时为 158 处），不能按字节一致宣称已干净入库。69 个字符各被换成 3 个 U+FFFD。12-17 新卡中第 1 张 data-search「高」、第 7 张详情「法」各 3 个 U+FFFD，其余 5 张为 0。
+- **当前库入口（官方 version 17，编码有损）**：https://adclaw.funplus.com.cn/creativeplus/html_report/96329208-b516-4445-82cb-d0f5285c2b0e/v17.html
+- 明细见 v8_3_22/。
+
+## 2026-12-18 09:34 Asia/Shanghai · 灵感日报入库 v8.3.23 并发布到当前入口
+- 以本地干净源 v8.3.22（sha256 88a09616edb56d098121ded0bd964062f7bd64c35803d42998a62e9356a59b48）为基底，将 12-18 日报 7 条全部去重为新条目并入，本地源更新为 v8.3.23，去重后共 146 条（历史 3 条 11-18/11-17 去重仍保留），未改原有孵化事实（含 W6 84–93、W8 104–113、W9 114–123 候选；W7 仍未入库），未新开库。
+- 本地源：v8_3_23/K2_新包装与新孵化_参考原型库_v8.3.23_2026-12-18.html（同步副本 k2_ref_library_v8_3_23.html），sha256 a18d8e691e34cb7588a13ef722e62c7bf70801df9932c6d74db8fffa7a00a4fa（1,774,170 bytes，U+FFFD=0）。
+- 对当前入口 96329208-b516-4445-82cb-d0f5285c2b0e 执行 adclaw-cli report update --if-version 17 一次成功。官方回执 version 18、html_url https://adclaw.funplus.com.cn/creativeplus/html_report/96329208-b516-4445-82cb-d0f5285c2b0e/v18.html ，content_bytes 1774170，updated_at 2026-12-18 09:33:25 +08。未写旧报告 7cb15bca / c7ff5ea9 / cd50d25e。
+- 部署副本回读 sha256 与源一致，U+FFFD 0（12-17 发布 v8.3.22 时为 207）；脚本 node --check 通过。点击：日报页签「灵感日报（146）」146/146；K1 43 条；日期 12-18 为 7 条、12-17 为 7 条且落入视口；往返新孵化后再回日报 146 条，K2 5 张可见；脚本错误 0。
+- **当前库入口（官方 version 18，与源一致）**：https://adclaw.funplus.com.cn/creativeplus/html_report/96329208-b516-4445-82cb-d0f5285c2b0e/v18.html
+- 明细见 v8_3_23/。
+
+## 2026-12-18 周五例程 · 并入 W10 候选 v8.3.24（待 Jarvis 更新报告）
+- 基底：本地干净源 v8.3.23（sha256 a18d8e691e34cb7588a13ef722e62c7bf70801df9932c6d74db8fffa7a00a4fa，1,774,170 bytes，12-18 09:34 发布；未覆盖）。
+- 增量：把本周孵化例程 10 条新候选（124–133，待定·切割切片/加工成型；下一轮大类待定）并入模块一孵化分区，不另起页面。初始状态一律「候选」。出处链接、量级、证据级按 /workspace/incubation/weekly_candidates_20261218.md 原文，不编。
+- W9（114–123）产品初筛建议（2026-12-11，w9_product_ql_for_ux_20261211.md，初筛建议非定稿）此前未上页：本版按 W5 页面写法更新 W9 卡状态与学习门槛——保留 114/115/119；保留·对照 116/118/120/122/123（飞书 L 录「保留」）；待定 121；已剔除 117（按 W5 惯例移入折叠列表，不进卡片区）。W6/W8 页面仍为候选，本版不动；W7 94–103 仍未入库，本版不补。
+- 页签计数：新孵化项目（78 + 研究 4）→（88 + 研究 4）；跳转增加 W10；保留视频标记「已排除」筛选与 localStorage key k2IncubationReferenceVideoMarksV1；已排除按钮（class="mark-btn"）267→294（+30 条 W10 测片，−3 条 117 测片随卡移出卡片区）；灵感日报仍为 146 条。
+- UX 优先级只作筛选建议：W10 主推 P0 = 125/124/126，P1 = 127/128/129，P2 = 130–133，不是产品或创意拍板。词表/命名规则未冻结，不新造字段。
+- 本地源：v8_3_24/K2_新包装与新孵化_参考原型库_v8.3.24_2026-12-18.html（同步副本 k2_ref_library_v8_3_24.html，字节一致），sha256 5f0af8107c90c0603ff2f6d79f1293c1737d7aa000257bb233f236cfd778544f（1873036 bytes，U+FFFD=0）。脚本 node --check 通过。本地点击核验 lib_check/local_v8_3_24_hit.json：W10 方向卡 10/10 可见且均为候选，W10 测片 30/30 带「已排除」；点 W10 测片「已排除」后 localStorage 只写入 k2IncubationReferenceVideoMarksV1；跳转 W10 落入视口；脚本错误 0。
+- 飞书原型库：新页签 VNoVyQ「W10 待定·切割切片·加工成型」，W10 页签 A5:AE14 与原型库 4f1f16!A125:AE134 已写入并回读一致（620 格差异 0）；W9 L/Q 按 12-11 产品录表稿补写到 l4Pek0 与 4f1f16 第 115–124 行并回读一致；revision 364 → 372。
+- **UX 不上传、不新建 AdClaw 报告。** 请 Jarvis 对当前入口 96329208-b516-4445-82cb-d0f5285c2b0e 执行 report update --if-version 18；不要写已退役的 7cb15bca / c7ff5ea9 / cd50d25e（例程原文写的 7cb15bca-102d-4bb7-9bac-bd558eceaf01 已退役）。
+- EXIT：v8_3_24/EXIT_v8_3_24_20261218.md（路径与 SHA 由上级一对一发给 Jarvis 核）。
+- **2026-12-18 10:49 Jarvis 发布回执**：已对当前入口 `96329208-b516-4445-82cb-d0f5285c2b0e` 执行 `adclaw-cli report update --if-version 18` 成功（官方 `version 19`，`updated_at 2026-12-18T10:49:19.324+08:00`，`content_bytes 1873036`）；线上回读 `https://adclaw.funplus.com.cn/creativeplus/html_report/96329208-b516-4445-82cb-d0f5285c2b0e/v19.html` 核验 `bytes=1873036`、`sha256=5f0af8107c90c0603ff2f6d79f1293c1737d7aa000257bb233f236cfd778544f`（与本地源一致）、`U+FFFD=0`；未触碰已退役 `7cb15bca / c7ff5ea9 / cd50d25e`。
+
+## 2026-12-21 09:14 Asia/Shanghai · 灵感日报入库 v8.3.25 并发布到当前入口
+- 以本地干净源 v8.3.24（sha256 5f0af8107c90c0603ff2f6d79f1293c1737d7aa000257bb233f236cfd778544f，12-18 10:49 发布为官方 version 19，含 W10 候选）为基底，将 12-21 日报 7 条全部去重为新条目并入，本地源更新为 v8.3.25，去重后共 153 条（历史 3 条去重仍保留）；原有 146 张日报卡逐字未变；未改原有孵化事实（W6、W8、W9 产品初筛状态、W10 124–133 候选保留；W7 仍未入库），未新开库。
+- 本地源：v8_3_25/K2_新包装与新孵化_参考原型库_v8.3.25_2026-12-21.html（同步副本 k2_ref_library_v8_3_25.html），sha256 efa8538a1d78feb10f8c914557809bb89aa9070d3422aa7537d024986d94714a（1,902,776 bytes，U+FFFD=0）。
+- 对当前入口 96329208-b516-4445-82cb-d0f5285c2b0e 执行 adclaw-cli report update --if-version 19 一次成功。官方回执 version 20、html_url https://adclaw.funplus.com.cn/creativeplus/html_report/96329208-b516-4445-82cb-d0f5285c2b0e/v20.html ，content_bytes 1902788，updated_at 2026-12-21 09:12:28 +08。未写旧报告 7cb15bca / c7ff5ea9 / cd50d25e。
+- 部署副本回读 sha256 be1f2a15d7a504f57f067620beff46035dd71d9a3d10e25af4d5bb001e9ab863（1,902,788 bytes），与源不一致，U+FFFD 6：变更日志「当前入口」的「口」，12-11 第 3 张日报卡展开详情末尾句号；部署副本脚本 node --check 通过。点击：日报页签「灵感日报（153）」153/153；K1 47 条；日期 12-21 为 7 条、12-18 为 7 条且落入视口；新孵化（88 + 研究 4）往返后回日报 153 条；K2 5 张可见；脚本错误 0。
+- **当前库入口（官方 version 20）**：https://adclaw.funplus.com.cn/creativeplus/html_report/96329208-b516-4445-82cb-d0f5285c2b0e/v20.html
+- 明细见 v8_3_25/。
+
+## 2026-12-22 09:54 Asia/Shanghai · 灵感日报入库 v8.3.26 本地已生成，发布未完成
+- 以本地干净源 v8.3.25（sha256 efa8538a1d78feb10f8c914557809bb89aa9070d3422aa7537d024986d94714a）为基底，将 12-22 日报 8 条全部去重为新条目并入，本地源更新为 v8.3.26，去重后共 161 条（历史 3 条去重仍保留）；原有 153 张日报卡逐字未变；未改原有孵化事实，未新开库。
+- 本地源：v8_3_26/K2_新包装与新孵化_参考原型库_v8.3.26_2026-12-22.html（同步副本 k2_ref_library_v8_3_26.html），sha256 0f7765b9145f605b1163c78cda9a0e7218d30812eff0d339e0e9c2483f36f18e（1,938,766 bytes，U+FFFD=0）。结构校验与 node --check 通过。
+- 拟对当前入口 96329208-b516-4445-82cb-d0f5285c2b0e 执行 adclaw-cli report update --if-version 20。该更新被自动审核拦截：审核认为这次改动落在与例程原文所写当前入口不同的报告上。审批卡过期无人应答，更新未执行。复查无 update 回执，线上仍为 version 20、标题 v8.3.25、content_bytes 1902788。未写旧报告 7cb15bca / c7ff5ea9 / cd50d25e。
+- 因未发布，没有部署副本可回读或点击验证。不能称已入库。
+- **当前库入口仍为（官方 version 20）**：https://adclaw.funplus.com.cn/creativeplus/html_report/96329208-b516-4445-82cb-d0f5285c2b0e/v20.html
+
+## 2026-12-23 09:15 Asia/Shanghai · 灵感日报入库 v8.3.27 并发布到当前入口
+- 以本地干净源 v8.3.26（sha256 0f7765b9145f605b1163c78cda9a0e7218d30812eff0d339e0e9c2483f36f18e，12-22 本地并入但未发布）为基底，将 12-23 日报 5 条全部去重为新条目并入，本地源更新为 v8.3.27，去重后共 166 条（含 12-22 的 8 条；历史 3 条去重仍保留）；原有 161 张日报卡逐字未变；未改原有孵化事实（W6、W8、W9 产品初筛状态、W10 124–133 候选保留；W7 仍未入库），未新开库。
+- 本地源：v8_3_27/K2_新包装与新孵化_参考原型库_v8.3.27_2026-12-23.html（同步副本 k2_ref_library_v8_3_27.html），sha256 3706591bdcf30616ea573e0e9d126aea52e6a9e3eb1d29e66a049a6f2784216d（1,962,814 bytes，U+FFFD=0）。结构校验与 node --check 通过。
+- 对当前入口 96329208-b516-4445-82cb-d0f5285c2b0e 执行 adclaw-cli report update --if-version 20 一次成功。官方回执 version 21、html_url https://adclaw.funplus.com.cn/creativeplus/html_report/96329208-b516-4445-82cb-d0f5285c2b0e/v21.html ，content_bytes 1962820，updated_at 2026-12-23 09:13:16.263 +08。未写旧报告 7cb15bca / c7ff5ea9 / cd50d25e。12-22 未发布的 8 条随本版一并上线。
+- 部署副本回读 sha256 3ae9d48b606b0adc9f28f7e2c91a6a8200547e1d1d6a4931b69fc7bab1a3fd59（1,962,820 bytes），与源不一致，U+FFFD 3：v8.3.27 变更日志「W10 124–133 候选」的「候」；日报卡无乱码。部署副本脚本 node --check 通过。点击：日报页签「灵感日报（166）」166/166；K1 49 条；日期 12-23 为 5 条、12-22 为 8 条、12-21 为 7 条且落入视口；新孵化（88 + 研究 4）往返后回日报 166 条；K2 5 张可见；脚本错误 0。
+- **当前库入口（官方 version 21）**：https://adclaw.funplus.com.cn/creativeplus/html_report/96329208-b516-4445-82cb-d0f5285c2b0e/v21.html
+- 明细见 v8_3_27/。
+
+## 2026-12-24 09:16 Asia/Shanghai · 灵感日报入库 v8.3.28 并发布到当前入口
+- 以本地干净源 v8.3.27（sha256 3706591bdcf30616ea573e0e9d126aea52e6a9e3eb1d29e66a049a6f2784216d）为基底，将 12-24 日报 6 条全部去重为新条目并入，本地源更新为 v8.3.28，去重后共 172 条（12-24 为 6 条；历史 3 条去重仍保留）；原有 166 张日报卡逐字未变；未改原有孵化事实，未新开库。
+- 本地源：v8_3_28/K2_新包装与新孵化_参考原型库_v8.3.28_2026-12-24.html（同步副本 k2_ref_library_v8_3_28.html），sha256 6567366dcc149fc1a2f9faab60a7a8cc6a6fb6bae6468fbea96a2aaa799aabcf（1,991,913 bytes，U+FFFD=0）。结构校验与 node --check 通过。
+- 对当前入口 96329208-b516-4445-82cb-d0f5285c2b0e 执行 adclaw-cli report update --if-version 21 一次成功。官方回执 version 22、html_url https://adclaw.funplus.com.cn/creativeplus/html_report/96329208-b516-4445-82cb-d0f5285c2b0e/v22.html ，content_bytes 1991923，updated_at 2026-12-24 09:12:13.652 +08。未写旧报告 7cb15bca / c7ff5ea9 / cd50d25e。
+- 部署副本回读 sha256 d210cbdb76800825fba1723b53d2717c8fd5c65015e11fd93e91b34031ccf5ac（1,991,923 bytes），与源不一致，U+FFFD 5：daily-20261222-03 的间隔号「·」2 个替换符，daily-20261218-06 日期后的全角空格 3 个替换符。今天 6 条无乱码。部署副本脚本 node --check 通过。点击：日报页签「灵感日报（172）」172/172；K1 50 条；日期 12-24 为 6 条、12-23 为 5 条、12-22 为 8 条且落入视口；新孵化（88 + 研究 4）往返后回日报 172 条；K2 5 张可见；脚本错误 0。
+- **当前库入口（官方 version 22）**：https://adclaw.funplus.com.cn/creativeplus/html_report/96329208-b516-4445-82cb-d0f5285c2b0e/v22.html
+- 明细见 v8_3_28/。
+
+## 2026-12-25 09:12 Asia/Shanghai · 灵感日报入库 v8.3.29 并发布到当前入口
+- 以本地干净源 v8.3.28（sha256 6567366dcc149fc1a2f9faab60a7a8cc6a6fb6bae6468fbea96a2aaa799aabcf）为基底，将 12-25 日报 4 条全部去重为新条目并入，本地源更新为 v8.3.29，去重后共 176 条（历史 3 条去重仍保留）；原有 172 张日报卡逐字未变；未改原有孵化事实，未新开库。
+- 本地源：v8_3_29/K2_新包装与新孵化_参考原型库_v8.3.29_2026-12-25.html（同步副本 k2_ref_library_v8_3_29.html），sha256 679fd0b3391b1d9cb8a407277bee4d7b051d9126193a5414e7710217f7e1da0e（2,011,951 bytes，U+FFFD=0）。脚本 node --check 通过。
+- 当前入口 96329208-b516-4445-82cb-d0f5285c2b0e 执行 report update --if-version 22 成功，官方 version 23，html_url https://adclaw.funplus.com.cn/creativeplus/html_report/96329208-b516-4445-82cb-d0f5285c2b0e/v23.html，content_bytes 2011957，updated_at 2026-12-25T09:11:00.453+08:00。未写已退役 7cb15bca / c7ff5ea9 / cd50d25e。
+- 部署副本 deployed_v23.html sha256 38ac678f638538abc8c44a429ed13838a3b531d8cb69b940156d753cfa380a7f（2,011,957 字节），与本地源不一致，U+FFFD 3：旧资料 evidence_note「源清单证据等级：B」中的「据」变成 3 个替换符。12-25 的 4 条及全部日报卡 U+FFFD 0。
+- 部署副本点击验证：日报页签「灵感日报（176）」，176/176，「能怎么用」与链接 176/176；K1 筛出 50，全部课题回到 176；日期 12-25 为 4 条且落入视口；往返新孵化（88 + 研究 4）后再回日报 176，K2 5 张可见；脚本错误 0。因部署副本有 1 处旧资料编码损坏，不按字节一致宣称干净入库。
+
+
+
+## 2026-12-25 周五例程 · 并入 W11 候选 v8.3.30（待 Jarvis 更新报告）
+- 增量：把本周孵化例程 10 条新候选（134–143，待定·组装拼接/零件合体；下一轮大类待定）并入模块一孵化分区，不另起页面。初始状态一律「候选」。基底为本地干净源 v8.3.29（sha256 679fd0b3391b1d9cb8a407277bee4d7b051d9126193a5414e7710217f7e1da0e），未覆盖旧版。
+- 本地源：v8_3_30/K2_新包装与新孵化_参考原型库_v8.3.30_2026-12-25.html，sha256 a28fdb2716dc087a25bc2affda239f50ff1b7244b47b010b0f620297c6fa3511（2115690 bytes，U+FFFD=0）。
+- EXIT：v8_3_30/EXIT_v8_3_30_20261225.md，sha256 1ea461b50953ab2c7e9d20094a442562b62eb712145b4382f69578793960e939。请 Jarvis 对当前入口 96329208-b516-4445-82cb-d0f5285c2b0e 执行 report update --if-version 23。UX 不上传。例程原文 7cb15bca 已退役。
+- 飞书：新页签 nfwj1N「W11 待定·组装拼接·零件合体」，原型库 4f1f16 第 135–144 行，回读差异 0，revision 378。
+- W10 124–133 产品初筛仍未写入飞书 L/Q，页面仍为候选。本轮未改。
+- 保留视频标记「已排除」与 localStorage key k2IncubationReferenceVideoMarksV1。词表未冻结，不新造字段。

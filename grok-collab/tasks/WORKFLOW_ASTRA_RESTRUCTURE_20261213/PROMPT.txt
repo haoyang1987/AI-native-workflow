@@ -1,0 +1,38 @@
+浩洋意图（原样）：
+
+我只是希望我们之前的agent相关规则不要限制新模型的发挥才做了这次评审。请基于我们当前的工作流，针对新模型的能力做一次整体梳理、结构优化，以及精简。然后可以考虑把GitHub里之前那套task board的工作流删掉了，我们现在不需要那套了——请评估删除范围：删哪些、留哪些，并说明理由。
+
+约束（本轮授权边界，不是额外业务门禁）：
+- 这是梳理和方案，不是授权落地改造。
+- 不要删除、改写或推送 GitHub 上的 task board 工作流或任何分支。
+- 不要改现行规则正文、不要改 main、不要 force push。
+- 公司 PC 上不动现有 Grok daemon、任务目录和定时例程，不建新 Bot，不涉及个人项目。
+- 不打印凭据。
+
+现行工作流事实来源（供阅读，不是限制你怎么想）：
+1. 本工作区 materials/05_目前工作流_规则现行文本/ — 区分 grok-collab 协作文档、main 分支只读副本、盒子 rules 现行文本。
+2. materials/ 下的 AGENTS.md、PLAYABLE_DEMO_WORKFLOW.md、START.md、CHANGELOG.md — 盒子现行规则拷贝。
+3. materials/taskboard_inventory/ — Taskboard 定位与相关文档；公司 PC 上完整 main 仓在 D:\\orca\\AI-native-workflow（main @ b5015be），可只读查阅 integrations/taskboard、docs/taskboard-*、README。
+4. 现行协作：Jarvis 全局控制平面；Gemini 创意与审美；Codex 工程与确定性生产；默认主力公司 PC Codex，Mac 热备。课题 owner 制；完成靠通知不靠轮询。
+5. 模型：本会话应为 gpt-6.3-astra，推理强度 ultra。请按该能力水平做结构优化建议，不要把策略退回旧分档（Terra/Luna 或仅 6.2）来迁就旧规则。
+6. 旧 agent 规则不要限制新模型发挥——标出哪些规则在限制发挥、建议怎样重新组织结构并精简。
+
+交付物：
+- 优先一份 HTML 报告，路径：本工作区 deliverables/workflow_astra_restructure_20261213.html
+- 可选同内容 Markdown 旁路：deliverables/workflow_astra_restructure_20261213.md
+- 写 STATUS.md（中文 UTF-8）说明读了哪些材料、结论要点、HTML 路径与 SHA256
+- 写 EXIT.json：{"result":"PASS|FAIL","session":"<id>","stage":"restructure_review","evidence":[{"check":"html_report","path":"...","sha256":"..."}]}
+- 完成后不要 sleep/wait/poll。
+
+报告至少覆盖：
+A. 哪些旧 agent 规则在限制新模型发挥（条目 + 为何限制 + 建议处置：保留/改写/归档/删除）
+B. 针对 6.3 Astra ultra 的工作流结构优化与精简方案（目标结构、分层、谁读什么）
+C. GitHub 旧 task board 工作流删除范围建议（本仓 integrations/docs/README 引用 vs 独立仓 AI-codex-taskboard；删哪些、留哪些、依赖与风险）
+D. 明确「本轮未改仓库、未推送」
+
+
+补充参考（浩洋 20:28；只作参考，不是必须照做的方案，也不因此加额外限制）：
+- materials/REFERENCE_20261213_深度体检_规则架构.md
+  摘自 2026-12-13《AI 工作系统深度体检与 100× 提效重构报告》中与规则架构相关的部分（5.1 规则四层、6.1 五层能力、6.2 整体架构、第 7 节淘汰/合并/保留，以及 5.4 对 Taskboard 的原建议）。
+  注意：浩洋 20:26 已说 GitHub 里之前那套 task board 工作流现在不需要了、可以考虑删掉——以后来的这句为准；报告里保留 Taskboard 的建议只作对照，不要据此保住它。
+  报告自称只读、建议均未执行；其中节省小时和金额是假设情景。

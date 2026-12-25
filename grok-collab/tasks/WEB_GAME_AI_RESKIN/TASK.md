@@ -787,3 +787,5 @@ HEADER_OK 截止为 10:08:04 Asia/Shanghai，现已过点。已请制作线立�
 006 试玩制作线至此归档：不再迭代、不再重开实现会话、不再把已发包重发给浩洋。已发各包只读保留，原件不得覆盖。Astra Ultra 包 `006_v1.5_astra_ultra_playable.zip` SHA256 `44778cf3297f5924ab0f17b992fc12df104cc224f0cdc1e9661cfe2c98203a6c`（11,174,651）及此前 v1.5 / v1.4 / 对照包 / EFFECT_3 均不删除。不要把 006 的冻结数值、坐标或会话带到 007。
 
 新流程与 007 试玩另见 `_rules/PLAYABLE_DEMO_WORKFLOW.md`（v3）与 `workflow_v3_007_playable/`。
+
+2026-12-07 规则去重：上述归档状态与「不再迭代、不再重发、不把冻结值带到新任务」的限制以本卡为准，不再写入 AGENTS.md / 工作流主本。

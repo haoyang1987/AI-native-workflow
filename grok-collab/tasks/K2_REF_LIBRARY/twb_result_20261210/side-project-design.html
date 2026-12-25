@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>社媒选题工作台 · 副业前后端设计说明</title>
+<style>
+:root{--ink:#2e302c;--sub:#62655d;--accent:#754434;--rule:#dcdcd1;--cream:#f6f5ed;--paper:#fffef9;--mono:"IBM Plex Mono",Consolas,monospace;--sans:Inter,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:18px}body{margin:0;background:#eeeee6;color:var(--ink);font:15px/1.8 var(--sans)}a{color:inherit}a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}main{width:min(1040px,100%);margin:0 auto;background:var(--paper);padding:36px clamp(18px,5vw,75px) 62px;min-height:100vh;border-inline:1px solid var(--rule)}header{padding:0 0 24px;border-top:4px solid var(--accent);border-bottom:1px solid var(--rule)}.mast{display:flex;align-items:center;justify-content:space-between;color:var(--sub);font:11px/1.5 var(--mono);letter-spacing:.06em;padding:10px 0 27px}.mast strong{color:var(--accent);font-weight:650}h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,4vw,46px);line-height:1.35;letter-spacing:-.05em}.subtitle{color:var(--accent);font-size:16px;margin-top:3px;font-weight:650}.intro{font-size:16px;color:#4b5248;margin-top:16px;max-width:735px}.contents{display:flex;gap:13px 22px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--rule);font-size:12px;color:var(--sub)}.contents a{color:var(--accent);text-decoration:none}.contents a:hover{text-decoration:underline}section{padding:27px 0 0}h2{font-size:23px;letter-spacing:-.035em;margin-bottom:8px}h3{font-size:15px}section>p,.card p,.example p{color:#4f584e;margin:6px 0 9px}table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13px}td,th{border-bottom:1px solid var(--rule);padding:9px 10px;text-align:left;vertical-align:top}thead th{background:#f1f0e7;color:#575b52;font-size:12px}tbody th{min-width:115px;font-weight:650}td{color:#4d554c}.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:13px}.card{background:var(--cream);border:1px solid var(--rule);border-radius:7px;padding:12px}.card b{font:600 11px var(--mono);color:var(--accent)}.card h3{margin:4px 0}.card p{font-size:12.5px;line-height:1.75}.note,.example{background:#f5f1e5;border-left:3px solid #a67c51;border-radius:0 5px 5px 0;padding:12px 15px;color:#5d5141;font-size:13px;margin:14px 0}.example h3{font-size:16px}.example p:last-child{margin-bottom:0}ul,ol{margin:9px 0;padding-left:22px}li{padding:2px 0;color:#4f584e}code{font:12px/1.5 var(--mono);color:#634839;overflow-wrap:anywhere}.pair{display:grid;grid-template-columns:1fr 1fr;gap:13px}.pair .card{background:#f6f6ef}.pair li{font-size:13px}footer{margin-top:28px;padding-top:12px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;color:var(--sub);font-size:11px}@media(max-width:650px){main{padding-top:20px}.flow,.pair{grid-template-columns:1fr 1fr}.pair{grid-template-columns:1fr}td,th{padding:6px 4px}tbody th{min-width:74px}table{font-size:12px}.contents{gap:8px 13px}}@media print{body,main{background:white}main{width:100%;padding:0;border:0}.contents{display:none}section{padding-top:16px}.card,.note,.example,tr{break-inside:avoid}h2,h3{break-after:avoid}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body><main>
+<header><div class="mast"><strong>PERSONAL RESEARCH / DESIGN NOTE</strong><span>2026.12.10</span></div><h1>社媒选题工作台</h1><p class="subtitle">副业前后端设计说明</p><p class="intro">从小红书等社交媒体里找出读者反复遇到的问题，把值得亲自验证的角度整理成下一篇选题。交付阶段为架构与交互设计。</p></header>
+<nav class="contents" aria-label="文档目录"><a href="#front">页面与阅读</a><a href="#back">采集与加工</a><a href="#rank">热度与选题</a><a href="#contract">接口衔接</a><a href="#isolation">物理隔离</a><a href="#acceptance">验收情境</a></nav>
+<section id="front"><h2>打开后怎样选题</h2><p>首页先看跨账号反复出现的主题，再按时间读当天精选。读者点开一个选题，能看到原帖、受众问题、可尝试的切入角度，以及还需要自己补拍或核实的素材。</p>
+<table><thead><tr><th>前端页面</th><th>阅读内容与操作</th></tr></thead><tbody>
+<tr><th>精选 / 全部动态</th><td>精选按赛道、平台、问题类型筛选。全部动态保留原始线索、重复来源、待核验条目和检索入口。</td></tr>
+<tr><th>热点榜</th><td>支持近 48 小时与近 7 天。按主题或对标账号浏览，展开查看独立作者数、不同发布时间以及可取得的互动增量。</td></tr>
+<tr><th>日报</th><td>左侧选日期，中间读一条主选题和备选方向，右侧跳到读者问题、证据和待验证角度。证据不足时允许当日留空。</td></tr>
+<tr><th>对标主题 / 收藏</th><td>按主题关联账号与原帖，追踪重复提问。收藏保留选题版本、证据链接和个人判断，便于回看已用角度。</td></tr>
+<tr><th>信源与设置</th><td>维护个人信源、手动投喂链接、检查缺失字段与最近采集结果。配置变更记录到个人审计日志。</td></tr>
+</tbody></table>
+<p>卡片主体由「谁在问什么、为什么值得看、我能怎样切入」组成。底部沿用理解一致 / 不一致 / 换方向 / 已用过四项，反馈写入个人服务。</p></section>
+<section id="back"><h2>后端的四段处理</h2><div class="flow">
+<div class="card"><b>01</b><h3>接收线索</h3><p>从个人投喂链接、本人导出或获授权的公开源取得标题、平台、作者标识与时间。记录抓取时点和出处。</p></div>
+<div class="card"><b>02</b><h3>归组与计数</h3><p>先按平台内容 ID 或规范链接去重，再按同一受众问题聚类。转载保留溯源，同一作者在同一主题下只计一次。</p></div>
+<div class="card"><b>03</b><h3>筛选与编辑</h3><p>把原帖证据交给个人侧模型，生成摘要、选题角度及待验证项。人工可修正归组。模型不可用时保留原链和规则初筛。</p></div>
+<div class="card"><b>04</b><h3>编排与反馈</h3><p>按窗口生成热点榜，并冻结日报版本。四项反馈与版本、主题关联，下期压低已用角度，保留原有证据与热度历史。</p></div></div>
+<p>采集器、处理任务和只读页面接口分开。按平台与条目幂等写入，重试失败任务时沿用同一观测键。来源失效或公开字段缺失时保留上次成功观测并标注日期，手动投喂可继续使用。</p></section>
+<section id="rank"><h2>热度与写作价值分别判断</h2><p>初版榜单先按窗口内独立原作者数，再按最近一半窗口新增的独立作者数排序。二者相同，在同一平台、同一观测跨度内用可核验的互动增量打破平局，缺数据时按最新原帖时间排序。跨平台只汇总独立来源，保留平台分布。</p>
+<p>选择当日推荐时，编辑判断读者问题是否明确、是否具备原创拍摄或体验条件，以及能否提出与现有内容有差异的回答。只有原链或只有一次计数时，标注「单条线索」或「缺增量」再交给人工选用。</p>
+<div class="example"><h3>一张选题卡的内容示例</h3><p><strong>示意赛道</strong>　租房收纳。两位虚构作者分别提到浴室挂架掉落和退租留印，第三个链接是其中一帖的转载。</p><p><strong>读者问题</strong>　免打孔挂架用一周后，还能无痕取下吗？</p><p><strong>切入角度</strong>　选两种自有挂架，在同一种墙面记录安装、七天承重和拆除痕迹。文案结构从自己拍到的结果出发。</p><p><strong>证据与状态</strong>　两个独立来源、一次转载。互动增量缺失。完成自测前留作备选，所有数量仅用于说明归组规则。</p></div></section>
+<section id="contract"><h2>前后端怎样衔接</h2><table><thead><tr><th>拟定接口</th><th>输入与返回</th></tr></thead><tbody>
+<tr><th><code>POST /intake</code></th><td>输入平台、链接与可选说明。返回个人线索 ID、重复命中和核验状态。不可读取的原帖可保留链接。</td></tr>
+<tr><th><code>GET /feed</code><br><code>GET /topics/{id}</code></th><td>按主题、平台、精选状态与游标取列表。详情提供读者问题、摘要、切入角度、出处、原帖时间、观测时间及缺口。</td></tr>
+<tr><th><code>GET /trends</code><br><code>GET /issues/{date}</code></th><td>榜单按窗口与分组返回排序依据、观测点。日报返回当天冻结的选题版本、版面和原链，通过版本 ID 复现往期。</td></tr>
+<tr><th><code>PUT /feedback/{id}</code><br><code>PUT /saved/{id}</code></th><td>按个人身份与选题 ID 更新反馈、收藏。重复提交同一选择保持同一结果。</td></tr>
+</tbody></table><div class="note">数据在个人侧依次保留来源记录、主题与观测、选题版本和个人判断。外链跳回原平台，只有已获授权且确有必要的内容才进入个人存储。</div></section>
+<section id="isolation"><h2>副业的独立运行边界</h2><div class="pair"><div class="card"><h3>部署与身份</h3><ul><li>独立个人仓库、构建产物、主机、域名与部署凭据。</li><li>个人账号登录，凭据和模型密钥置于独立个人密钥库；服务费用由个人配置约束。</li><li>前端只连接个人 API，网络出口仅面向已配置的个人信源与服务。</li></ul></div><div class="card"><h3>数据与内容</h3><ul><li>数据库、对象存储、队列、日志和备份都使用独立个人资源。</li><li>种子数据来自个人手动输入或独立公开来源。公司素材、账号、内网 API、飞书/DataLens 及项目数据均排除在接入范围外。</li><li>学习归档继续留在个人 Obsidian。选题台没有学习栏目、笔记索引和仓库连接器。</li></ul></div></div><p>可复用的是导航关系、卡片字段含义与四段处理逻辑。个人侧从空库和自己的信源配置启动；本次交付物仅为这份设计说明。</p></section>
+<section id="acceptance"><h2>后续实现的验收情境</h2><ol><li>重复投喂同一原帖，索引只有一个条目。投喂跨账号转载，来源可以追溯，独立作者计数保持正确。</li><li>切换 48 小时与 7 天，同一选题显示各自窗口内的证据。缺少点赞、评论或收藏增量时，界面显示缺口。</li><li>标记「已用过」后，下期精选压低重复角度，往期日报仍能还原当时的依据。</li><li>仅提供个人凭据和个人网络即可跑通投喂、聚类、出刊与反馈。移除全部公司访问条件后，以上流程仍可完成。</li></ol></section>
+<footer><span>副业前后端设计说明</span><span>设计稿 · 独立个人环境</span></footer>
+</main></body></html>

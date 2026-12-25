@@ -1,0 +1,43 @@
+{
+  "result": "PASS",
+  "session": "slg20261222_fetch",
+  "stage": "fetch",
+  "evidence": [
+    {
+      "check": "抓取汇总",
+      "path": "/workspace/tasks/SLG_INTEL/run_20261222/work/fetch_summary.md",
+      "sha256": "3ccff9bf6ebf8bb8641e2d704f9f68c8bf64f93fb3d1392d809f109eaf2023a0"
+    },
+    {
+      "check": "视频主源原始条目",
+      "path": "/workspace/tasks/SLG_INTEL/run_20261222/work/raw/video_prototype/20261222.jsonl",
+      "sha256": "8144001d10eb484d90d1e6dd3ae93ae3f3d8d69559a539eb3c11bb87b2afe8ec"
+    },
+    {
+      "check": "商店原始条目",
+      "path": "/workspace/tasks/SLG_INTEL/run_20261222/work/raw/store_public/20261222.jsonl",
+      "sha256": "42e90545207c7f30b3ec4c1d3ce1f56857fcf4c772f51e58a75478ef67300360"
+    },
+    {
+      "check": "字段及规则校验",
+      "path": "/workspace/tasks/SLG_INTEL/run_20261222/work/fetch_validation.json",
+      "sha256": "858db6b5b67c0bba6c2276d7f1f828d3d551e33db53b06513bc5b2ec1d301d4b"
+    },
+    {
+      "check": "视频 RSS 扫描台账",
+      "path": "/workspace/tasks/SLG_INTEL/run_20261222/work/raw/video_prototype/20261222.scan.json",
+      "sha256": "9feca0bf7686614782ee9415900818cdfa7f1cc291fa299541fe44669749c75c"
+    },
+    {
+      "check": "商店覆盖台账",
+      "path": "/workspace/tasks/SLG_INTEL/run_20261222/work/raw/store_public/20261222.coverage.json",
+      "sha256": "e9420baebc806352e7fa62175438fe55df4ed71fd97a37e953b33fb517f53545"
+    },
+    {
+      "check": "冻结输入摘要",
+      "path": "/workspace/tasks/SLG_INTEL/run_20261222/work/input_hashes.json",
+      "sha256": "25bc3b9108cf2d0ebf11e744ced6c8dff01e6b4b0ec78e17219dee86e8091a0d"
+    }
+  ],
+  "notes": "执行本地时间 2026-12-22T07:07:18+08:00；阶段 A 已处理 17 个源，视频原型候选 8 条，GP 相对昨日变化 13 款；源级缺口见汇总。全部规则和字段检查通过。"
+}
