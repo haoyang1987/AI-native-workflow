@@ -11,12 +11,12 @@ description: 用于 K1、K2、K3 素材工作流的周循环任务：每周用 A
 
 | 本次要做 | 读 | 写到 |
 |---|---|---|
-| 抓数、回填、周报 | `docs/data/weekly-pull.md`、`docs/data/material-matching.md` | 项目分支 `pulls/<YYYY-Www>/`、`ledger.csv`、`weekly/<YYYY-Www>.md` |
-| 起草创意单 | `docs/workflow.md`、`templates/creative-card.md`；涉及方向判断时加读 `docs/reference/publishing-principles.md` | 项目分支 `cards/` |
-| 网页线制作 | `docs/lines/templates.md`、`docs/lines/web-playable.md` | 成片按内部编号命名；`ledger.csv` 记模板号、版本、`params_sha` |
-| UE 线制作 | `docs/lines/templates.md`、`docs/lines/ue.md` | 模板脚本和参数进 git；成片按内部编号命名；`ledger.csv` 记模板号、版本、`params_sha` |
-| 新建或升级模板 | `docs/lines/templates.md`、`templates/template-card.md` | `material-templates/<web 或 ue>/<模板号>/`；更新模板登记表 |
-| 导出提交清单 | `docs/data/material-matching.md#匹配流程` | 发给 Grok 的清单 |
+| 抓数、回填、周报 | `workflow/data/weekly-pull.md`、`workflow/data/material-matching.md` | 项目分支 `pulls/<YYYY-Www>/`、`ledger.csv`、`weekly/<YYYY-Www>.md` |
+| 起草创意单 | `workflow/README.md`、`templates/creative-card.md`；涉及方向判断时加读 `reference/publishing-principles.md` | 项目分支 `cards/` |
+| 网页线制作 | `workflow/lines/templates.md`、`workflow/lines/web-playable.md` | 成片按内部编号命名；`ledger.csv` 记模板号、版本、`params_sha` |
+| UE 线制作 | `workflow/lines/templates.md`、`workflow/lines/ue.md` | 模板脚本和参数进 git；成片按内部编号命名；`ledger.csv` 记模板号、版本、`params_sha` |
+| 新建或升级模板 | `workflow/lines/templates.md`、`templates/template-card.md` | `tools/material-templates/<web 或 ue>/<模板号>/`；更新模板登记表 |
+| 导出提交清单 | `workflow/data/material-matching.md#匹配流程` | 发给 Grok 的清单 |
 
 ## 开工前
 

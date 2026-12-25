@@ -3,14 +3,18 @@
   "name": "ainw-factory",
   "type": "module",
   "workspaces": [
-    "packages/asset-pack",
-    "packages/playable-core",
-    "packages/playable-verify",
-    "packages/video-studio"
+    "tools/packages/asset-pack",
+    "tools/packages/playable-core",
+    "tools/packages/playable-verify",
+    "tools/packages/video-studio"
   ],
   "scripts": {
-    "build": "node packages/playable-core/build.mjs",
-    "verify": "node packages/playable-verify/cli.mjs"
+    "build": "node tools/packages/playable-core/build.mjs",
+    "verify": "node tools/packages/playable-verify/cli.mjs",
+    "test": "node tools/scripts/run-tests.mjs",
+    "test:node": "node --test",
+    "test:python": "python3 -B -X utf8 tools/scripts/run-python-tests.py",
+    "test:links": "node tools/scripts/check-links.mjs"
   },
   "engines": {
     "node": ">=22"
