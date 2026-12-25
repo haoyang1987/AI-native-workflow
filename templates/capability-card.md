@@ -1,6 +1,6 @@
 # 能力卡：<名称>
 
-接入新能力时填写，结论登记进[能力登记表](../docs/orchestration/capabilities.md)。
+接入新能力时填写，结论登记进[能力登记表](../workflow/capabilities.md)。
 
 | 项 | 内容 |
 |---|---|

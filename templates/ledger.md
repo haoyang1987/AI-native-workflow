@@ -4,7 +4,7 @@
 
 | 字段 | 含义 | 谁、什么时候填 |
 |---|---|---|
-| `internal_id` | 内部编号，见[编号规则](../docs/data/material-matching.md#内部编号) | Codex，出片时 |
+| `internal_id` | 内部编号，见[编号规则](../workflow/data/material-matching.md#内部编号) | Codex，出片时 |
 | `short_code` | 短码 `AI-<项目>-<四位流水号>` | Codex，出片时 |
 | `project` | K1 / K2 / K3 | Codex |
 | `line` | WEB / UE | Codex |
