@@ -1,0 +1,861 @@
+{
+  "project": "K2",
+  "week": "2026-W52",
+  "cli": "adclaw-cli query funplus-data --file <file.sql> --json",
+  "queries": [
+    {
+      "name": "schema_labels",
+      "sql": "SELECT * FROM rs_dw.ad_tech.v_k2_material_label_list LIMIT 0",
+      "ok": true,
+      "started_at": "2026-12-28T10:18:55+08:00",
+      "finished_at": "2026-12-28T10:18:57+08:00",
+      "success": true,
+      "row_count": 0,
+      "total_row_count": 0,
+      "limit": 2000,
+      "has_more": false,
+      "truncated": false,
+      "rows": []
+    },
+    {
+      "name": "schema_roi",
+      "sql": "SELECT * FROM rs_dw.ad_tech.v_k2_agg_fpid_material_roi LIMIT 0",
+      "ok": true,
+      "started_at": "2026-12-28T10:18:55+08:00",
+      "finished_at": "2026-12-28T10:18:57+08:00",
+      "success": true,
+      "row_count": 0,
+      "total_row_count": 0,
+      "limit": 2000,
+      "has_more": false,
+      "truncated": false,
+      "rows": []
+    },
+    {
+      "name": "coverage",
+      "sql": "SELECT DISTINCT source_group, source, os, attr_window, data_source\nFROM rs_dw.ad_tech.v_k2_agg_fpid_material_roi\nWHERE gamecode = 'k2' AND install_date >= DATE '2026-12-21' AND install_date < DATE '2026-12-28'\nORDER BY 1, 2, 3, 4, 5 LIMIT 1000",
+      "ok": true,
+      "started_at": "2026-12-28T10:19:06+08:00",
+      "finished_at": "2026-12-28T10:19:07+08:00",
+      "success": true,
+      "row_count": 1,
+      "total_row_count": 1,
+      "limit": 1000,
+      "has_more": false,
+      "truncated": false,
+      "columns": [
+        "source_group",
+        "source",
+        "os",
+        "attr_window",
+        "data_source"
+      ],
+      "rows": [
+        [
+          "Test SourceGroup",
+          "CreativeTest FB",
+          "Android",
+          "D7",
+          "BI"
+        ]
+      ]
+    },
+    {
+      "name": "volume",
+      "sql": "SELECT install_date, count(*) AS view_rows, count(DISTINCT material_id) AS ids, count(DISTINCT country) AS countries,\n count(DISTINCT CASE WHEN material_id IS NOT NULL AND TRIM(material_id) NOT IN ('','--','NULL') THEN material_id END) AS identified_ids,\n count(DISTINCT CASE WHEN ad_start_date >= DATE '2026-12-21' THEN material_id END) AS started_ids\nFROM rs_dw.ad_tech.v_k2_agg_fpid_material_roi\nWHERE gamecode = 'k2' AND install_date >= DATE '2026-12-21' AND install_date < DATE '2026-12-28'\nGROUP BY install_date ORDER BY 1 LIMIT 7",
+      "ok": true,
+      "started_at": "2026-12-28T10:19:07+08:00",
+      "finished_at": "2026-12-28T10:19:09+08:00",
+      "success": true,
+      "row_count": 7,
+      "total_row_count": 7,
+      "limit": 7,
+      "has_more": false,
+      "truncated": false,
+      "columns": [
+        "install_date",
+        "view_rows",
+        "ids",
+        "countries",
+        "identified_ids",
+        "started_ids"
+      ]
+    },
+    {
+      "name": "schema_fb",
+      "sql": "SELECT * FROM rs_dw.ad_tech.v_k2_agg_facebook_ext LIMIT 0",
+      "started_at": "2026-12-28T10:19:22+08:00",
+      "finished_at": "2026-12-28T10:19:23+08:00",
+      "ok": true,
+      "success": false,
+      "phase": "authorization",
+      "error": "PermissionError: SQL 包含未授权表 rs_dw.ad_tech.v_k2_agg_facebook_ext",
+      "row_count": null,
+      "truncated": null,
+      "has_more": null
+    },
+    {
+      "name": "scope_stats",
+      "sql": "WITH w AS (\n SELECT material_id, COUNT(DISTINCT country) AS geo, MIN(ad_start_date) AS first_start, MAX(ad_start_date) AS last_start,\n MIN(first_entry_date) AS first_entry, MAX(first_entry_date) AS last_entry, MIN(install_date) AS observed_from, MAX(install_date) AS observed_to,\n CONCAT_WS('|', SORT_ARRAY(COLLECT_SET(material_type))) AS kinds, SUM(cost) AS spend, SUM(impressions) AS imp,\n SUM(click) AS clicks, SUM(new_installs_c) AS inst\n FROM rs_dw.ad_tech.v_k2_agg_fpid_material_roi WHERE gamecode = 'k2' AND install_date >= DATE '2026-12-21' AND install_date < DATE '2026-12-28' GROUP BY material_id\n), labels AS (\n SELECT MATERIAL_ID, COUNT(DISTINCT LABEL_NAME) AS label_count,\n CONCAT_WS('|', SORT_ARRAY(COLLECT_SET(CASE WHEN UPPER(TRIM(LABEL_NAME)) LIKE 'K2-%' THEN LABEL_NAME END))) AS directions,\n MAX(CASE WHEN UPPER(TRIM(LABEL_NAME)) LIKE 'K3-%' OR UPPER(TRIM(LABEL_NAME))='K3' THEN 1 ELSE 0 END) AS excluded\n FROM rs_dw.ad_tech.v_k2_material_label_list GROUP BY MATERIAL_ID\n)\nSELECT w.*, labels.label_count, labels.directions, labels.excluded FROM w LEFT JOIN labels ON w.material_id=labels.MATERIAL_ID\nORDER BY 1 LIMIT 1000",
+      "ok": true,
+      "started_at": "2026-12-28T10:19:22+08:00",
+      "finished_at": "2026-12-28T10:19:24+08:00",
+      "success": true,
+      "row_count": 67,
+      "total_row_count": 67,
+      "limit": 1000,
+      "has_more": false,
+      "truncated": false,
+      "columns": [
+        "material_id",
+        "geo",
+        "first_start",
+        "last_start",
+        "first_entry",
+        "last_entry",
+        "observed_from",
+        "observed_to",
+        "kinds",
+        "spend",
+        "imp",
+        "clicks",
+        "inst",
+        "label_count",
+        "directions",
+        "excluded"
+      ]
+    },
+    {
+      "name": "shape",
+      "sql": "SELECT category, material_type, asset_type, COUNT(*) AS view_rows, COUNT(DISTINCT material_id) AS ids, COUNT(DISTINCT country) AS countries, COUNT(DISTINCT campaign_id) AS campaigns, MIN(ad_start_date) AS earliest, MAX(ad_start_date) AS latest, SUM(cost) AS cost, SUM(impressions) AS imp, SUM(new_installs_c) AS inst, COUNT(DISTINCT CASE WHEN country IS NULL OR country IN ('','--','NULL') THEN material_id END) AS no_geo\nFROM rs_dw.ad_tech.v_k2_agg_fpid_material_roi WHERE gamecode = 'k2' AND install_date >= DATE '2026-12-21' AND install_date < DATE '2026-12-28'\nGROUP BY category, material_type, asset_type ORDER BY 1,2,3 LIMIT 500",
+      "ok": true,
+      "started_at": "2026-12-28T10:19:23+08:00",
+      "finished_at": "2026-12-28T10:19:25+08:00",
+      "success": true,
+      "row_count": 10,
+      "total_row_count": 10,
+      "limit": 500,
+      "has_more": false,
+      "truncated": false,
+      "columns": [
+        "category",
+        "material_type",
+        "asset_type",
+        "view_rows",
+        "ids",
+        "countries",
+        "campaigns",
+        "earliest",
+        "latest",
+        "cost",
+        "imp",
+        "inst",
+        "no_geo"
+      ]
+    },
+    {
+      "name": "raw_21_23",
+      "sql": "WITH excluded AS (\n  SELECT DISTINCT MATERIAL_ID FROM rs_dw.ad_tech.v_k2_material_label_list\n  WHERE UPPER(TRIM(LABEL_NAME)) = 'K3' OR UPPER(TRIM(LABEL_NAME)) LIKE 'K3-%'\n)\nSELECT r.gamecode, r.install_date, r.source_group, r.source, r.os, r.country, r.attr_window,\n       r.material_id, r.material_type, r.ad_start_date, r.category,\n       r.cost, r.impressions, r.click, r.new_installs_c,\n       CASE WHEN r.install_date <= DATE '2026-12-26' THEN r.d1_new_installs END AS d1_new_installs,\n       CASE WHEN r.install_date <= DATE '2026-12-26' THEN r.d1_retained END AS d1_retained,\n       CASE WHEN r.install_date <= DATE '2026-12-24' THEN r.d3_new_installs END AS d3_new_installs,\n       CASE WHEN r.install_date <= DATE '2026-12-24' THEN r.d3_retained END AS d3_retained,\n       CASE WHEN r.install_date <= DATE '2026-12-24' THEN r.d3_revenue_c END AS d3_revenue_c\nFROM rs_dw.ad_tech.v_k2_agg_fpid_material_roi r\nLEFT ANTI JOIN excluded x ON x.MATERIAL_ID = r.material_id\nWHERE r.gamecode = 'k2' AND r.install_date >= DATE '2026-12-21' AND r.install_date < DATE '2026-12-24'\nORDER BY 2, 8, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20\nLIMIT 2000",
+      "ok": true,
+      "started_at": "2026-12-28T10:19:56+08:00",
+      "finished_at": "2026-12-28T10:20:00+08:00",
+      "success": true,
+      "row_count": 673,
+      "total_row_count": 673,
+      "limit": 2000,
+      "has_more": false,
+      "truncated": false,
+      "columns": [
+        "gamecode",
+        "install_date",
+        "source_group",
+        "source",
+        "os",
+        "country",
+        "attr_window",
+        "material_id",
+        "material_type",
+        "ad_start_date",
+        "category",
+        "cost",
+        "impressions",
+        "click",
+        "new_installs_c",
+        "d1_new_installs",
+        "d1_retained",
+        "d3_new_installs",
+        "d3_retained",
+        "d3_revenue_c"
+      ],
+      "csv": "raw.csv"
+    },
+    {
+      "name": "raw_24_24",
+      "sql": "WITH excluded AS (\n  SELECT DISTINCT MATERIAL_ID FROM rs_dw.ad_tech.v_k2_material_label_list\n  WHERE UPPER(TRIM(LABEL_NAME)) = 'K3' OR UPPER(TRIM(LABEL_NAME)) LIKE 'K3-%'\n)\nSELECT r.gamecode, r.install_date, r.source_group, r.source, r.os, r.country, r.attr_window,\n       r.material_id, r.material_type, r.ad_start_date, r.category,\n       r.cost, r.impressions, r.click, r.new_installs_c,\n       CASE WHEN r.install_date <= DATE '2026-12-26' THEN r.d1_new_installs END AS d1_new_installs,\n       CASE WHEN r.install_date <= DATE '2026-12-26' THEN r.d1_retained END AS d1_retained,\n       CASE WHEN r.install_date <= DATE '2026-12-24' THEN r.d3_new_installs END AS d3_new_installs,\n       CASE WHEN r.install_date <= DATE '2026-12-24' THEN r.d3_retained END AS d3_retained,\n       CASE WHEN r.install_date <= DATE '2026-12-24' THEN r.d3_revenue_c END AS d3_revenue_c\nFROM rs_dw.ad_tech.v_k2_agg_fpid_material_roi r\nLEFT ANTI JOIN excluded x ON x.MATERIAL_ID = r.material_id\nWHERE r.gamecode = 'k2' AND r.install_date >= DATE '2026-12-24' AND r.install_date < DATE '2026-12-25'\nORDER BY 2, 8, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20\nLIMIT 2000",
+      "ok": true,
+      "started_at": "2026-12-28T10:20:00+08:00",
+      "finished_at": "2026-12-28T10:20:03+08:00",
+      "success": true,
+      "row_count": 1022,
+      "total_row_count": 1022,
+      "limit": 2000,
+      "has_more": false,
+      "truncated": false,
+      "columns": [
+        "gamecode",
+        "install_date",
+        "source_group",
+        "source",
+        "os",
+        "country",
+        "attr_window",
+        "material_id",
+        "material_type",
+        "ad_start_date",
+        "category",
+        "cost",
+        "impressions",
+        "click",
+        "new_installs_c",
+        "d1_new_installs",
+        "d1_retained",
+        "d3_new_installs",
+        "d3_retained",
+        "d3_revenue_c"
+      ],
+      "csv": "raw.csv"
+    },
+    {
+      "name": "raw_25_25",
+      "sql": "WITH excluded AS (\n  SELECT DISTINCT MATERIAL_ID FROM rs_dw.ad_tech.v_k2_material_label_list\n  WHERE UPPER(TRIM(LABEL_NAME)) = 'K3' OR UPPER(TRIM(LABEL_NAME)) LIKE 'K3-%'\n)\nSELECT r.gamecode, r.install_date, r.source_group, r.source, r.os, r.country, r.attr_window,\n       r.material_id, r.material_type, r.ad_start_date, r.category,\n       r.cost, r.impressions, r.click, r.new_installs_c,\n       CASE WHEN r.install_date <= DATE '2026-12-26' THEN r.d1_new_installs END AS d1_new_installs,\n       CASE WHEN r.install_date <= DATE '2026-12-26' THEN r.d1_retained END AS d1_retained,\n       CASE WHEN r.install_date <= DATE '2026-12-24' THEN r.d3_new_installs END AS d3_new_installs,\n       CASE WHEN r.install_date <= DATE '2026-12-24' THEN r.d3_retained END AS d3_retained,\n       CASE WHEN r.install_date <= DATE '2026-12-24' THEN r.d3_revenue_c END AS d3_revenue_c\nFROM rs_dw.ad_tech.v_k2_agg_fpid_material_roi r\nLEFT ANTI JOIN excluded x ON x.MATERIAL_ID = r.material_id\nWHERE r.gamecode = 'k2' AND r.install_date >= DATE '2026-12-25' AND r.install_date < DATE '2026-12-26'\nORDER BY 2, 8, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20\nLIMIT 2000",
+      "ok": true,
+      "started_at": "2026-12-28T10:20:00+08:00",
+      "finished_at": "2026-12-28T10:20:03+08:00",
+      "success": true,
+      "row_count": 1148,
+      "total_row_count": 1148,
+      "limit": 2000,
+      "has_more": false,
+      "truncated": false,
+      "columns": [
+        "gamecode",
+        "install_date",
+        "source_group",
+        "source",
+        "os",
+        "country",
+        "attr_window",
+        "material_id",
+        "material_type",
+        "ad_start_date",
+        "category",
+        "cost",
+        "impressions",
+        "click",
+        "new_installs_c",
+        "d1_new_installs",
+        "d1_retained",
+        "d3_new_installs",
+        "d3_retained",
+        "d3_revenue_c"
+      ],
+      "csv": "raw.csv"
+    },
+    {
+      "name": "raw_26_27",
+      "sql": "WITH excluded AS (\n  SELECT DISTINCT MATERIAL_ID FROM rs_dw.ad_tech.v_k2_material_label_list\n  WHERE UPPER(TRIM(LABEL_NAME)) = 'K3' OR UPPER(TRIM(LABEL_NAME)) LIKE 'K3-%'\n)\nSELECT r.gamecode, r.install_date, r.source_group, r.source, r.os, r.country, r.attr_window,\n       r.material_id, r.material_type, r.ad_start_date, r.category,\n       r.cost, r.impressions, r.click, r.new_installs_c,\n       CASE WHEN r.install_date <= DATE '2026-12-26' THEN r.d1_new_installs END AS d1_new_installs,\n       CASE WHEN r.install_date <= DATE '2026-12-26' THEN r.d1_retained END AS d1_retained,\n       CASE WHEN r.install_date <= DATE '2026-12-24' THEN r.d3_new_installs END AS d3_new_installs,\n       CASE WHEN r.install_date <= DATE '2026-12-24' THEN r.d3_retained END AS d3_retained,\n       CASE WHEN r.install_date <= DATE '2026-12-24' THEN r.d3_revenue_c END AS d3_revenue_c\nFROM rs_dw.ad_tech.v_k2_agg_fpid_material_roi r\nLEFT ANTI JOIN excluded x ON x.MATERIAL_ID = r.material_id\nWHERE r.gamecode = 'k2' AND r.install_date >= DATE '2026-12-26' AND r.install_date < DATE '2026-12-28'\nORDER BY 2, 8, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20\nLIMIT 2000",
+      "ok": true,
+      "started_at": "2026-12-28T10:20:03+08:00",
+      "finished_at": "2026-12-28T10:20:07+08:00",
+      "success": true,
+      "row_count": 1356,
+      "total_row_count": 1356,
+      "limit": 2000,
+      "has_more": false,
+      "truncated": false,
+      "columns": [
+        "gamecode",
+        "install_date",
+        "source_group",
+        "source",
+        "os",
+        "country",
+        "attr_window",
+        "material_id",
+        "material_type",
+        "ad_start_date",
+        "category",
+        "cost",
+        "impressions",
+        "click",
+        "new_installs_c",
+        "d1_new_installs",
+        "d1_retained",
+        "d3_new_installs",
+        "d3_retained",
+        "d3_revenue_c"
+      ],
+      "csv": "raw.csv"
+    },
+    {
+      "name": "days",
+      "sql": "SELECT install_date, current_timezone() AS session_tz, COUNT(*) AS n,\nCOUNT(DISTINCT material_id) AS ids, COUNT(DISTINCT country) AS regions,\nCOUNT(CASE WHEN category='cost' THEN 1 END) AS cost_rows,\nCOUNT(CASE WHEN category='kpi' THEN 1 END) AS kpi_rows,\nSUM(CASE WHEN category='cost' THEN cost END) AS reported_cost,\nSUM(CASE WHEN category='cost' THEN impressions END) AS reported_impressions,\nSUM(CASE WHEN category='cost' THEN click END) AS reported_clicks,\nSUM(CASE WHEN category='kpi' THEN new_installs_c END) AS reported_installs\nFROM rs_dw.ad_tech.v_k2_agg_fpid_material_roi\nWHERE gamecode = 'k2' AND install_date >= DATE '2026-12-21' AND install_date < DATE '2026-12-28'\nGROUP BY install_date ORDER BY install_date LIMIT 10",
+      "ok": true,
+      "started_at": "2026-12-28T10:20:38+08:00",
+      "finished_at": "2026-12-28T10:20:41+08:00",
+      "success": true,
+      "row_count": 7,
+      "total_row_count": 7,
+      "limit": 10,
+      "has_more": false,
+      "truncated": false,
+      "columns": [
+        "install_date",
+        "session_tz",
+        "n",
+        "ids",
+        "regions",
+        "cost_rows",
+        "kpi_rows",
+        "reported_cost",
+        "reported_impressions",
+        "reported_clicks",
+        "reported_installs"
+      ],
+      "rows": [
+        [
+          "2026-12-21",
+          "Etc/UTC",
+          42,
+          27,
+          6,
+          0,
+          42,
+          null,
+          null,
+          null,
+          41
+        ],
+        [
+          "2026-12-22",
+          "Etc/UTC",
+          15,
+          11,
+          7,
+          0,
+          15,
+          null,
+          null,
+          null,
+          13
+        ],
+        [
+          "2026-12-23",
+          "Etc/UTC",
+          616,
+          40,
+          21,
+          211,
+          405,
+          "1672.4837",
+          243222,
+          3476,
+          1169
+        ],
+        [
+          "2026-12-24",
+          "Etc/UTC",
+          1022,
+          29,
+          33,
+          323,
+          699,
+          "8962.6836",
+          538940,
+          5193,
+          1884
+        ],
+        [
+          "2026-12-25",
+          "Etc/UTC",
+          1148,
+          28,
+          50,
+          261,
+          887,
+          "29863.8749",
+          1491806,
+          11141,
+          3766
+        ],
+        [
+          "2026-12-26",
+          "Etc/UTC",
+          1066,
+          29,
+          37,
+          249,
+          817,
+          "22993.7339",
+          1295664,
+          9736,
+          3313
+        ],
+        [
+          "2026-12-27",
+          "Etc/UTC",
+          290,
+          20,
+          10,
+          0,
+          290,
+          null,
+          null,
+          null,
+          351
+        ]
+      ]
+    },
+    {
+      "name": "labels",
+      "sql": "WITH w AS (\n SELECT DISTINCT material_id FROM rs_dw.ad_tech.v_k2_agg_fpid_material_roi\n WHERE gamecode = 'k2' AND install_date >= DATE '2026-12-21' AND install_date < DATE '2026-12-28'\n)\nSELECT w.material_id, COUNT(DISTINCT ll.LABEL_NAME) AS labels_found,\n CONCAT_WS(' | ', SORT_ARRAY(COLLECT_SET(CASE WHEN TRIM(ll.LABEL_NAME) LIKE 'K2-%' THEN ll.LABEL_NAME END))) AS direction_names,\n COUNT(DISTINCT CASE WHEN UPPER(TRIM(ll.LABEL_NAME)) LIKE 'K3-%' OR UPPER(TRIM(ll.LABEL_NAME)) = 'K3' THEN ll.LABEL_NAME END) AS excluded_labels\nFROM w LEFT JOIN rs_dw.ad_tech.v_k2_material_label_list ll ON w.material_id=ll.MATERIAL_ID\nGROUP BY w.material_id ORDER BY w.material_id LIMIT 1000",
+      "ok": true,
+      "started_at": "2026-12-28T10:20:41+08:00",
+      "finished_at": "2026-12-28T10:20:43+08:00",
+      "success": true,
+      "row_count": 67,
+      "total_row_count": 67,
+      "limit": 1000,
+      "has_more": false,
+      "truncated": false,
+      "columns": [
+        "material_id",
+        "labels_found",
+        "direction_names",
+        "excluded_labels"
+      ],
+      "rows": [
+        [
+          "KOA_12384A03",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_12933A01",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_12933A05",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_12933A06",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_13627A01",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_13692A01",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_14286A06",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_14286A07",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_14532A03",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_16204U01",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_16245U01",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_16701A02",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_17301A01",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_17597U01",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_18010A02",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_18133A01",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_18196A01",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_18238A02",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_18239A01",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_18267U01",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_18311A03",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_18356A01",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_18356A02",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_18359A01",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_18486A01",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_18497A01",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_18517A03",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_18517B01",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_18518A02",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_18518B01",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_18549A03",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_18549B01",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_18672U01",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_18709U01",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_18722G01",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_18723U01",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_18762U01",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_18764U01",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_18887G01",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_18905U01",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_18963U01",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_18966U01",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_19089U01",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_19107U01",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_19109U01",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_19136U01",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_19138C01",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_19151U01",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_19152U01",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_19153U01",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_19172B01",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_19178U01",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_19186U01",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_19187U01",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_19272U01",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_19273U01",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_19297U01",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_19298U01",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_19299S01",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_19301S01",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_19302S01",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_19304S01",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_19305S01",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_19306S01",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_19307S01",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_19309S01",
+          0,
+          "",
+          0
+        ],
+        [
+          "KOA_19351A01",
+          0,
+          "",
+          0
+        ]
+      ]
+    },
+    {
+      "name": "bound_labels",
+      "sql": "WITH w AS (\n SELECT DISTINCT material_id FROM rs_dw.ad_tech.v_k2_agg_fpid_material_roi\n WHERE gamecode = 'k2' AND install_date >= DATE '2026-12-21' AND install_date < DATE '2026-12-28'\n)\nSELECT b.material_id, t.name AS tag_name\nFROM w JOIN rs_dw.ad_tech.v_k2_creativeplus_material_tag_bind b ON w.material_id=b.material_id\nJOIN rs_dw.ad_tech.v_k2_creativeplus_material_tag t ON b.tag_id=t.id\nWHERE b.is_deleted='0' AND t.is_deleted='0' AND t.biz_group='K2'\nAND (UPPER(TRIM(t.name)) LIKE 'K2-%' OR UPPER(TRIM(t.name)) LIKE 'K3-%' OR UPPER(TRIM(t.name))='K3')\nGROUP BY b.material_id,t.name ORDER BY 1,2 LIMIT 1000",
+      "ok": true,
+      "started_at": "2026-12-28T10:21:46+08:00",
+      "finished_at": "2026-12-28T10:21:48+08:00",
+      "success": true,
+      "row_count": 0,
+      "total_row_count": 0,
+      "limit": 1000,
+      "has_more": false,
+      "truncated": false,
+      "columns": [
+        "material_id",
+        "tag_name"
+      ],
+      "rows": []
+    }
+  ]
+}
