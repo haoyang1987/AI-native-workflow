@@ -144,6 +144,7 @@ flowchart TB
 | [素材规律库](topics/creative-patterns/README.md) | 长期，每周转 | 哪些内容和画面特征，与投放数据关联高 | 计划已合并，阶段 0（词典 v1.1）待派 | K1 每周方向周报；K2 创意单和模板参数 |
 | [入口兴趣到长期价值](topics/entry-to-value/README.md) | 一次性，2027-03 收尾 | 哪些素材表达拉来的人，留得住、肯付费 | 已做历史对照，下一轮实验未启动 | K2 下一批素材方向 |
 | [UE 素材库](topics/ue-asset-library/README.md) | 建设，分阶段 | 公司 UE 资产怎么按整套选材、自动入库、再共享给创意团队 | 方案已定（2026-12-23），从阶段 0 起 | UE 线选材 |
+| [自主研究系统](topics/research-lab/README.md) | 长期，每周转 | 持续整理全量信息源、自主深研并定期沉淀可验证结论 | 计划待合并，第 1 周（信息源与问题清单）启动（2026-12-29） | `knowledge/` 知识包、每周研究周报、月度深度报告 |
 
 不用公司数据的课题（SLG 市场雷达、扩圈方向、副业等）放在 [research-hub](https://github.com/haoyang1987/research-hub)。
 
