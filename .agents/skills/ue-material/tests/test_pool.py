@@ -37,11 +37,11 @@ class PoolTest(unittest.TestCase):
     def pool_data(self):
         return json.loads(self.pool.read_text(encoding="utf-8"))
 
-    def ledger_row(self, key="K2-20261223-01"):
+    def ledger_row(self, key="K2-20261223-DEMO-01"):
         data = json.loads(self.ledger.read_text(encoding="utf-8"))
         return next(r for r in data["records"] if r["asset_id"] == key)
 
-    def usage(self, asset_id="K2-20261223-01", name="usage.json"):
+    def usage(self, asset_id="K2-20261223-DEMO-01", name="usage.json"):
         rec = log.load_json(SKILL / "usage_log_template.json")
         rec = dict(rec, member_alias="artist", date="2026-12-29", asset_id=asset_id, project=asset_id.split("-")[0])
         rec.pop("_comment", None)
@@ -70,8 +70,8 @@ class PoolTest(unittest.TestCase):
 
     def test_assign_names_by_koa_rule_and_backfills(self):
         self.cli("pool", "import", "19351A01", "19351A02")
-        usage = self.usage("K2-20261223-01_v2_9x16_EN")
-        out = json.loads(self.cli("pool", "assign", "--asset-id", "K2-20261223-01_v2_9x16_EN",
+        usage = self.usage("K2-20261223-DEMO-01_v2_9x16_EN")
+        out = json.loads(self.cli("pool", "assign", "--asset-id", "K2-20261223-DEMO-01_v2_9x16_EN",
                                   "--usage-log", usage, "--json", *FULL))
         self.assertEqual(out["material_id"], "19351A01")
         self.assertEqual(out["files"], {
@@ -81,26 +81,26 @@ class PoolTest(unittest.TestCase):
         self.assertTrue(out["name_complete"])
         row = self.ledger_row()
         self.assertEqual((row["material_number"], row["material_id"]), ("19351", "19351A01"))
-        self.assertEqual(row["variants"], ["K2-20261223-01_v2_9x16_EN"])
+        self.assertEqual(row["variants"], ["K2-20261223-DEMO-01_v2_9x16_EN"])
         rec = json.loads(usage.read_text(encoding="utf-8"))
         self.assertEqual(rec["material_id"], "19351A01")
         self.assertFalse(log.validate(log.normalize(rec, {})))
         # 重复执行同一绑定不再取新号，且不把完整文件名降级
-        again = json.loads(self.cli("pool", "assign", "--asset-id", "K2-20261223-01", "--json"))
+        again = json.loads(self.cli("pool", "assign", "--asset-id", "K2-20261223-DEMO-01", "--json"))
         self.assertTrue(again["reused"])
         self.assertEqual(again["files"]["9x16"], "KOA_19351A01_916_EN_ZHY^WW_20261207_FP_突围.mp4")
         self.assertEqual(self.pool_data()["entries"][1]["status"], "available")
 
     def test_language_suffix_and_multiple_variants_under_one_asset(self):
         self.cli("pool", "import", "19351A01", "19351A02", "19351A03")
-        self.assertEqual(ledger.base_id("K2-20261223-01_v2_9x16_EN"), "K2-20261223-01")
-        self.cli("record", "ledger", "--asset-id", "K2-20261223-01_v2_9x16_EN", "--ledger", self.ledger)
+        self.assertEqual(ledger.base_id("K2-20261223-DEMO-01_v2_9x16_EN"), "K2-20261223-DEMO-01")
+        self.cli("record", "ledger", "--asset-id", "K2-20261223-DEMO-01_v2_9x16_EN", "--ledger", self.ledger)
         usage = self.usage()
-        self.cli("pool", "assign", "--asset-id", "K2-20261223-01", "--usage-log", usage, *FULL)
-        jp = json.loads(self.cli("pool", "assign", "--asset-id", "K2-20261223-01_JP", "--usage-log", usage, "--json", *FULL))
+        self.cli("pool", "assign", "--asset-id", "K2-20261223-DEMO-01", "--usage-log", usage, *FULL)
+        jp = json.loads(self.cli("pool", "assign", "--asset-id", "K2-20261223-DEMO-01_JP", "--usage-log", usage, "--json", *FULL))
         self.assertEqual((jp["material_id"], jp["language"]), ("19351A02", "JP"))
         self.assertEqual(jp["files"]["16x9"], "KOA_19351A02_169_JP_ZHY^WW_20261207_FP_突围.mp4")
-        b = json.loads(self.cli("pool", "assign", "--asset-id", "K2-20261223-01", "--variant", "B",
+        b = json.loads(self.cli("pool", "assign", "--asset-id", "K2-20261223-DEMO-01", "--variant", "B",
                                 "--usage-log", usage, "--json"))
         self.assertEqual(b["material_id"], "19351A03")
         self.assertFalse(b["name_complete"])
@@ -113,33 +113,33 @@ class PoolTest(unittest.TestCase):
         self.assertFalse(log.validate(log.normalize(rec, {})))
 
     def test_double_assignment_and_manual_fill_are_refused(self):
-        self.cli("pool", "import", "19351A01", "19351A02")
-        self.cli("pool", "assign", "--asset-id", "K2-20261223-01")
-        self.assertIn("不能重复分配", self.cli("pool", "assign", "--asset-id", "K2-20261229-02", "--id", "19351A01", rc=2))
-        self.assertIn("不在号池", self.cli("pool", "assign", "--asset-id", "K2-20261229-02", "--id", "19999A01", rc=2))
-        self.assertIn("不手工填写", self.cli("record", "ledger", "--asset-id", "K2-20261223-01",
-                                            "--ledger", self.ledger, "--material-id", "19351A02", rc=2))
-        dry = json.loads(self.cli("pool", "assign", "--asset-id", "K2-20261229-02", "--dry-run", "--json"))
-        self.assertEqual(dry["material_id"], "19351A02")
+        self.cli("pool", "import", "00001A01", "00001A02")
+        self.cli("pool", "assign", "--asset-id", "K2-20261223-DEMO-01")
+        self.assertIn("不能重复分配", self.cli("pool", "assign", "--asset-id", "K2-20261229-DEMO-02", "--id", "00001A01", rc=2))
+        self.assertIn("不在号池", self.cli("pool", "assign", "--asset-id", "K2-20261229-DEMO-02", "--id", "00002A01", rc=2))
+        self.assertIn("不手工填写", self.cli("record", "ledger", "--asset-id", "K2-20261223-DEMO-01",
+                                            "--ledger", self.ledger, "--material-id", "00001A02", rc=2))
+        dry = json.loads(self.cli("pool", "assign", "--asset-id", "K2-20261229-DEMO-02", "--dry-run", "--json"))
+        self.assertEqual(dry["material_id"], "00001A02")
         self.assertEqual(self.pool_data()["entries"][1]["status"], "available")
-        self.cli("pool", "assign", "--asset-id", "K2-20261229-02")
-        self.assertIn("没有可用", self.cli("pool", "assign", "--asset-id", "K2-20261229-03", rc=2))
+        self.cli("pool", "assign", "--asset-id", "K2-20261229-DEMO-02")
+        self.assertIn("没有可用", self.cli("pool", "assign", "--asset-id", "K2-20261229-DEMO-03", rc=2))
 
     def test_release_and_void_keep_history(self):
-        self.cli("pool", "import", "19351A01", "19351A02")
+        self.cli("pool", "import", "00001A01", "00001A02")
         usage = self.usage()
-        self.cli("pool", "assign", "--asset-id", "K2-20261223-01", "--usage-log", usage)
-        self.assertIn("无需释放", self.cli("pool", "release", "--id", "19351A02", "--reason", "x", rc=2))
-        self.cli("pool", "release", "--id", "19351A01", "--reason", "成片取消", "--usage-log", usage)
+        self.cli("pool", "assign", "--asset-id", "K2-20261223-DEMO-01", "--usage-log", usage)
+        self.assertIn("无需释放", self.cli("pool", "release", "--id", "00001A02", "--reason", "x", rc=2))
+        self.cli("pool", "release", "--id", "00001A01", "--reason", "成片取消", "--usage-log", usage)
         entries = {e["material_id"]: e for e in self.pool_data()["entries"]}
-        self.assertEqual(entries["19351A01"]["status"], "available")
-        self.assertEqual([h["action"] for h in entries["19351A01"]["history"]], ["import", "assign", "release"])
+        self.assertEqual(entries["00001A01"]["status"], "available")
+        self.assertEqual([h["action"] for h in entries["00001A01"]["history"]], ["import", "assign", "release"])
         row = self.ledger_row()
         self.assertIsNone(row["material_id"])
         self.assertEqual(row["official"][0]["status"], "released")
         self.assertEqual(json.loads(usage.read_text(encoding="utf-8"))["material_id"], "")
-        self.cli("pool", "void", "--id", "19351A01", "--reason", "号码作废")
-        self.assertIn("已作废", self.cli("pool", "assign", "--asset-id", "K2-20261229-02", "--id", "19351A01", rc=2))
+        self.cli("pool", "void", "--id", "00001A01", "--reason", "号码作废")
+        self.assertIn("已作废", self.cli("pool", "assign", "--asset-id", "K2-20261229-DEMO-02", "--id", "00001A01", rc=2))
         data = json.loads(self.cli("pool", "list", "--json"))
         self.assertEqual(data["counts"], {"available": 1, "assigned": 0, "void": 1})
 
@@ -149,23 +149,23 @@ class PoolTest(unittest.TestCase):
         finals.mkdir()
         for name in ("final_9x16.mp4", "final_16x9.mp4", "final_1x1.mp4"):
             (finals / name).write_bytes(b"video-" + name.encode())
-        self.cli("pool", "assign", "--asset-id", "K2-20261223-01", "--rename-dir", finals, *FULL)
+        self.cli("pool", "assign", "--asset-id", "K2-20261223-DEMO-01", "--rename-dir", finals, *FULL)
         folder = finals / "19431U01"
         self.assertEqual(sorted(p.name for p in folder.iterdir()), [
             "KOA_19431U01_11_EN_ZHY^WW_20261207_FP_突围.mp4",
             "KOA_19431U01_169_EN_ZHY^WW_20261207_FP_突围.mp4",
             "KOA_19431U01_916_EN_ZHY^WW_20261207_FP_突围.mp4"])
         self.assertTrue((finals / "final_9x16.mp4").exists())
-        self.assertIn("不覆盖", self.cli("pool", "assign", "--asset-id", "K2-20261223-01", "--rename-dir", finals, rc=2))
+        self.assertIn("不覆盖", self.cli("pool", "assign", "--asset-id", "K2-20261223-DEMO-01", "--rename-dir", finals, rc=2))
 
     def test_usage_log_rejects_made_up_material_id_and_accepts_language_suffix(self):
-        rec = json.loads(self.usage("K2-20261223-01_EN").read_text(encoding="utf-8"))
+        rec = json.loads(self.usage("K2-20261223-DEMO-01_EN").read_text(encoding="utf-8"))
         self.assertFalse(log.validate(log.normalize(rec, {})))
         self.assertTrue(log.validate(log.normalize(dict(rec, material_id="hand-filled"), {})))
         self.assertFalse(log.validate(log.normalize(dict(rec, material_id="19431U01"), {})))
 
     def test_doctor_reports_pool_and_unified_version(self):
-        self.assertEqual(VERSION, "0.4.1")
+        self.assertEqual(VERSION, "0.4.2")
         self.assertEqual(doctor.version_check(SKILL / "SKILL.md")[0], "PASS")
         rows = {item: (status, detail) for status, item, detail in doctor.run(
             json.loads(self.config.read_text(encoding="utf-8")), self.config, "test", None)}
@@ -210,30 +210,73 @@ if __name__ == "__main__":
 
 
 class NumericPoolTest(PoolTest):
+    def test_producer_is_required_and_part_of_binding(self):
+        from ue_mat_lib import pool, record
+        old = "K2-20300101-01"
+        first = "K2-20300101-A1-01"
+        second = "K2-20300101-B2-01"
+        variant = first + "_v2_9x16_ARB"
+        self.assertEqual(ledger.split_id(variant), (first, "ARB"))
+        self.assertEqual(record.build(variant, [], project="K2")[1]["asset_id"], variant)
+        for bad in (old, "K2-20300101--01", "K2-20300101-A_1-01", "K2-20300101-A1-1",
+                    first + "_EN_JP", first + "_XX", first + "_v1_v2", first + "_JP_9x16"):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                ledger.split_id(bad)
+            with self.assertRaises(record.RecordError):
+                record.build(bad, [])
+
+        self.cli("pool", "import", "00001", "00002", "00003")
+        before = self.pool.read_bytes()
+        self.assertIn("制作人代号", self.cli("pool", "assign", "--asset-id", old, "--type", "U", rc=2))
+        self.assertIn("制作人代号", self.cli("record", "ledger", "--asset-id", old, rc=2))
+        self.assertEqual(self.pool.read_bytes(), before)
+        self.assertFalse(self.ledger.exists())
+
+        legacy = dict(asset_id=old, variants=[old + "_EN"])
+        self.ledger.write_text(json.dumps(dict(schema=ledger.SCHEMA, records=[legacy])), encoding="utf-8")
+        usage = self.root / "mixed.jsonl"
+        usage.write_text("".join(json.dumps(dict(asset_id=k)) + "\n" for k in (old, first, second)),
+                         encoding="utf-8")
+        def assign(key, *extra):
+            return json.loads(self.cli("pool", "assign", "--asset-id", key, "--type", "U", "--json", *extra))
+
+        a = assign(variant, "--usage-log", usage)
+        b = assign(second + "_ARB")
+        self.assertEqual((a["language"], b["language"]), ("ARB", "ARB"))
+        self.assertNotEqual(a["material_id"], b["material_id"])
+        self.assertEqual(self.ledger_row(old), legacy)
+        rows = [json.loads(line) for line in usage.read_text(encoding="utf-8").splitlines()]
+        self.assertEqual([r.get("material_id") for r in rows], [None, a["material_id"], None])
+        self.assertEqual(assign(variant, "--language", "JP")["language"], "JP")
+        cfg = {"material_id_pool_path": str(self.pool)}
+        self.assertEqual(len(pool.assigned_for(cfg, first)[1]), 2)
+        self.assertEqual([e["language"] for e in pool.assigned_for(cfg, variant)[1]], ["ARB"])
+        self.assertEqual([e["language"] for e in pool.assigned_for(cfg, variant, language="JP")[1]], ["JP"])
+
     def test_numeric_import_requires_confirmed_type(self):
         out = self.cli("pool", "import", "19431", "19432", "19351A01", "PROJ_00001U01")
         self.assertIn("19431", out)
         before = self.pool.read_bytes()
-        msg = self.cli("pool", "assign", "--asset-id", "K2-20261223-01", rc=2)
+        msg = self.cli("pool", "assign", "--asset-id", "K2-20261223-DEMO-01", rc=2)
         self.assertIn("必须确认素材类型", msg)
         self.assertIn("U AI拟真的玩法", msg)
         self.assertIn("不要替制作人猜类型", msg)
         self.assertEqual(self.pool.read_bytes(), before)
-        self.assertIn("不能作为素材类型字母", self.cli("pool", "assign", "--asset-id", "K2-20261223-01", "--type", "X", rc=2))
-        self.assertIn("不在字典内", self.cli("pool", "assign", "--asset-id", "K2-20261223-01", "--type", "I", rc=2))
+        self.assertIn("不能作为素材类型字母", self.cli("pool", "assign", "--asset-id", "K2-20261223-DEMO-01", "--type", "X", rc=2))
+        self.assertIn("不在字典内", self.cli("pool", "assign", "--asset-id", "K2-20261223-DEMO-01", "--type", "I", rc=2))
         self.assertEqual(self.pool.read_bytes(), before)
 
     def test_type_and_version_compose_official_id(self):
         self.cli("pool", "import", "19431")
-        out = json.loads(self.cli("pool", "assign", "--asset-id", "K2-20261223-01", "--type", "U", "--version-no", "01",
+        out = json.loads(self.cli("pool", "assign", "--asset-id", "K2-20261223-DEMO-01", "--type", "U", "--version-no", "01",
                                   "--project", "PROJ", "--creator", "CREATOR", "--date", "20261229",
                                   "--producer", "VENDOR", "--description", "TAG1^TAG2", "--json"))
         self.assertEqual(out["material_id"], "19431U01")
         self.assertEqual(out["files"]["9x16"], "PROJ_19431U01_916_EN_CREATOR_20261229_VENDOR_TAG1^TAG2.mp4")
-        again = json.loads(self.cli("pool", "assign", "--asset-id", "K2-20261223-01", "--json"))
+        again = json.loads(self.cli("pool", "assign", "--asset-id", "K2-20261223-DEMO-01", "--json"))
         self.assertTrue(again["reused"])
         self.assertEqual(again["material_id"], "19431U01")
-        nxt = json.loads(self.cli("pool", "assign", "--asset-id", "K2-20261223-01", "--type", "U",
+        nxt = json.loads(self.cli("pool", "assign", "--asset-id", "K2-20261223-DEMO-01", "--type", "U",
                                   "--version-no", "02", "--json"))
         self.assertEqual(nxt["material_id"], "19431U02")
         row = self.ledger_row()
@@ -245,23 +288,23 @@ class NumericPoolTest(PoolTest):
 
     def test_pa_template_pixel_size_and_language_whitelist(self):
         self.cli("pool", "import", "19432", "19433")
-        pa = json.loads(self.cli("pool", "assign", "--asset-id", "K2-20261229-02", "--type", "P",
-                                 "--channel", "Applovin", "--language", "ARB", "--project", "PROJ",
+        pa = json.loads(self.cli("pool", "assign", "--asset-id", "K2-20261229-DEMO-02", "--type", "P",
+                                 "--channel", "Applovin", "--date", "20261229", "--language", "ARB", "--project", "PROJ",
                                  "--creator", "AA^BB", "--producer", "VENDOR", "--description", "TAG1^TAG2", "--json"))
         self.assertEqual(pa["material_id"], "19432P01")
         self.assertEqual(pa["files"]["pa"], "PROJ_19432P01_ARB_AA^BB_20261229_VENDOR_Applovin_TAG1^TAG2")
-        pix = json.loads(self.cli("pool", "assign", "--asset-id", "K2-20261229-03", "--type", "A",
+        pix = json.loads(self.cli("pool", "assign", "--asset-id", "K2-20261229-DEMO-03", "--type", "A",
                                   "--language", "CN", "--ratio", "19201080", "--ratio", "480480",
                                   "--size-style", "pixel", "--json"))
         self.assertEqual(pix["files"]["16x9"], "KOA_19433A01_19201080_CN.mp4")
         self.assertEqual(pix["files"]["1x1"], "KOA_19433A01_480480_CN.mp4")
-        self.assertIn("语言不在白名单", self.cli("pool", "assign", "--asset-id", "K2-20261229-04", "--language", "XX", rc=2))
+        self.assertIn("语言不在白名单", self.cli("pool", "assign", "--asset-id", "K2-20261229-DEMO-04", "--language", "XX", rc=2))
 
     def test_existing_suffixed_id_keeps_its_type(self):
         self.cli("pool", "import", "19351A01")
-        out = json.loads(self.cli("pool", "assign", "--asset-id", "K2-20261223-01", "--json"))
+        out = json.loads(self.cli("pool", "assign", "--asset-id", "K2-20261223-DEMO-01", "--json"))
         self.assertEqual(out["material_id"], "19351A01")
-        self.assertIn("不一致", self.cli("pool", "assign", "--asset-id", "K2-20261223-01", "--type", "U", rc=2))
+        self.assertIn("不一致", self.cli("pool", "assign", "--asset-id", "K2-20261223-DEMO-01", "--type", "U", rc=2))
 
 
 class PrefixedTypeImportTest(PoolTest):
@@ -271,11 +314,11 @@ class PrefixedTypeImportTest(PoolTest):
         entries = {e["material_id"]: e for e in self.pool_data()["entries"]}
         self.assertEqual(entries["19011"]["material_type"], "U")
         self.assertEqual(entries["19012"]["status"], "available")
-        msg = self.cli("pool", "assign", "--asset-id", "K2-20261229-01", rc=2)
+        msg = self.cli("pool", "assign", "--asset-id", "K2-20261229-DEMO-01", rc=2)
         self.assertIn("预先登记的素材类型是 U - AI拟真的玩法", msg)
         self.assertIn("UE管线/AI管线常用", msg)
         self.assertIn("E 商店图", msg)
-        confirmed = json.loads(self.cli("pool", "assign", "--asset-id", "K2-20261229-01", "--type", "U", "--json"))
+        confirmed = json.loads(self.cli("pool", "assign", "--asset-id", "K2-20261229-DEMO-01", "--type", "U", "--json"))
         self.assertEqual(confirmed["material_id"], "19011U01")
-        override = json.loads(self.cli("pool", "assign", "--asset-id", "K2-20261229-02", "--type", "A", "--json"))
+        override = json.loads(self.cli("pool", "assign", "--asset-id", "K2-20261229-DEMO-02", "--type", "A", "--json"))
         self.assertEqual(override["material_id"], "19012A01")

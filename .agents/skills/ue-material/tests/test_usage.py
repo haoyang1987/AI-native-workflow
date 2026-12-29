@@ -21,7 +21,7 @@ HOST = "https://" + ".".join(("github", "com"))
 
 def sample():
     rec = log.load_json(SKILL / "usage_log_template.json")
-    return dict(rec, member_alias="Artist", date="2026-12-29", asset_id="K2-20261229-01")
+    return dict(rec, member_alias="Artist", date="2026-12-29", asset_id="K2-20261229-DEMO-01")
 
 
 def result(code=0, stdout="", stderr=""):
@@ -87,7 +87,8 @@ class UsageLogTest(unittest.TestCase):
         for bad in ({"schema_version": 1}, {"tested_hypothesis": ""}, {"material_id": "hand-filled"},
                     {"qc_rule_ids": ["unknown"]}, {"ai_rule_ids": "CP-02"}, {"confirmation_nodes": []},
                     {"referenced_rule_ids": ["UE-1"]}, {"asset_id": "../bad"}, {"project": "K1"},
-                    {"asset_id": "K2-20260229-01"}):
+                    {"asset_id": "K2-20260229-DEMO-01"}, {"asset_id": "K2-20300101-DEMO-01_JP_EN"},
+                    {"asset_id": "K2-20300101-DEMO-01_XX"}):
             with self.subTest(bad=bad):
                 self.assertTrue(log.validate(log.normalize(dict(sample(), **bad), {})))
         for bad in ({"reason_category": "未知"}, {"selected_suggestions": ["未给出的建议"]},
@@ -96,6 +97,19 @@ class UsageLogTest(unittest.TestCase):
             data["confirmation_nodes"][0].update(bad)
             with self.subTest(bad=bad):
                 self.assertTrue(log.validate(log.normalize(data, {})))
+
+    def test_historical_ids_are_preserved_but_new_submissions_require_a_producer(self):
+        old = dict(sample(), asset_id="K2-20300101-01_JP")
+        self.write(self.draft, old)
+        self.assertEqual(next(log.checked_logs(self.draft))["asset_id"], old["asset_id"])
+        self.assertTrue(log.check_draft(old, {})[1])
+        self.assertFalse(log.check_draft(dict(old, asset_id="K2-20300101-DEMO-01_v2_9x16_ARB"), {})[1])
+        v1 = {k: v for k, v in old.items() if k in log.V1_FIELDS}
+        self.write(self.draft, v1)
+        with contextlib.redirect_stdout(io.StringIO()), patch.object(log, "push_record") as push:
+            self.assertEqual(log.main(["--check", "--input", str(self.draft)]), 0)
+            self.assertEqual(log.main(["--push", "--input", str(self.draft)]), 1)
+            push.assert_not_called()
 
     def test_secret_or_amount_stops_before_preview_and_write(self):
         out = self.root / "checked.json"
@@ -209,7 +223,7 @@ class PublishTest(unittest.TestCase):
 
     def test_sync_confines_commit_to_one_sanitized_file(self):
         rec = log.normalize(dict(sample(), extra_private_notes="local-only"), {})
-        rel = "usage-logs/Artist/2026-12-29_K2-20261229-01.json"
+        rel = "usage-logs/Artist/2026-12-29_K2-20261229-DEMO-01.json"
 
         def fake_git(args, cwd, check=True):
             if args[:2] == ["remote", "get-url"]:

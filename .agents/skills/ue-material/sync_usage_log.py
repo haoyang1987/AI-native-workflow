@@ -219,7 +219,17 @@ def string_list(value):
     return isinstance(value, list) and all(isinstance(x, str) and x.strip() for x in value)
 
 
-def validate_v2(rec):
+def validate_asset_id(rec, *, historical=False):
+    try:
+        identifier = base_id(rec.get("asset_id"), allow_legacy=historical)
+    except ValueError as e:
+        return [str(e)]
+    if identifier.partition("-")[0] != rec.get("project"):
+        return ["asset_id 的项目前缀须与 project 一致"]
+    return []
+
+
+def validate_v2(rec, *, historical=False):
     errs = []
     if rec.get("schema_version") != 2:
         errs.append("含确认节点或规则字段时 schema_version 必须为 2")
@@ -232,12 +242,7 @@ def validate_v2(rec):
             errs.append("material_ids 必须是正式编号数组，例如 19351A01")
         elif mid and mid not in ids:
             errs.append("material_ids 应包含 material_id")
-    try:
-        identifier = base_id(re.sub(r"_[A-Z]{2}\Z", "", rec.get("asset_id") or ""))
-        if identifier.partition("-")[0] != rec.get("project"):
-            errs.append("asset_id 的项目前缀须与 project 一致")
-    except ValueError:
-        errs.append("asset_id 请使用有效的项目-立项日期-两位序号，可带轮次、画幅和语言后缀")
+    errs.extend(validate_asset_id(rec, historical=historical))
     if not isinstance(rec.get("tested_hypothesis"), str) or not rec["tested_hypothesis"].strip():
         errs.append("tested_hypothesis 须填写本次验证的假设")
     for key in ("referenced_rule_ids", "qc_rule_ids", "ai_rule_ids"):
@@ -271,7 +276,7 @@ def validate_v2(rec):
     return errs
 
 
-def validate(rec, cfg=None):
+def validate(rec, cfg=None, *, historical=False):
     errs = []
     for k in ("member_alias", "asset_id"):
         v = rec.get(k) or ""
@@ -294,7 +299,7 @@ def validate(rec, cfg=None):
     if minutes is not None and (not isinstance(minutes, (int, float)) or not math.isfinite(minutes)):
         errs.append("duration_minutes 必须是有限数字")
     if any(k in rec for k in V2_FIELDS) or str(rec.get("schema_version", 1)) != "1":
-        errs.extend(validate_v2(rec))
+        errs.extend(validate_v2(rec, historical=historical))
         # 只核对本次新提交。历史周报不依赖当前版本的知识包。
         if not errs and cfg is not None:
             try:
@@ -355,7 +360,7 @@ def check_draft(data, cfg, historical=False):
     hits = desensitize_check({k: data[k] for k in FIELDS if k in data})
     rec = normalize(data, cfg)
     hits.extend(desensitize_check(rec))
-    return rec, validate(rec, None if historical else cfg), list(dict.fromkeys(hits))
+    return rec, validate(rec, None if historical else cfg, historical=historical), list(dict.fromkeys(hits))
 
 
 def git(args, cwd=None, check=True):
@@ -526,6 +531,9 @@ def main(argv=None):
         die("没有输入：请提供 --input 或命令行字段")
 
     rec, errs, hits = check_draft(data, cfg)
+    # 旧 v1 仍可本地校验和汇总，不能借旧格式绕过新提交的编号检查。
+    if not a.check and str(rec.get("schema_version", 1)) == "1":
+        errs.extend(validate_asset_id(rec))
 
     if errs or hits:
         print("未通过检查，不会写入或推送。")

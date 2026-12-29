@@ -396,7 +396,7 @@ def build_parser():
         p.add_argument("--non-interactive", action="store_true", default=argparse.SUPPRESS, help="不在终端里提问")
         p.set_defaults(func=lambda a, m=mode: cmd_install(a, m))
 
-    p = sub.add_parser("doctor", help="环境体检", description="逐项检查 Python、配置、NAS 只读源、缩略图映射和共享状态表、本机临时解压目录和外部工具。有 FAIL 时退出码 1。")
+    p = sub.add_parser("doctor", help="环境体检", description="逐项检查团队包版本、知识包、Python、配置、NAS 只读源、缩略图映射和共享状态表、本机临时解压目录和外部工具。有 FAIL 时退出码 1。")
     add_config_arg(p)
     p.add_argument("--nas-readonly-source", help="覆盖配置里的 nas_readonly_source")
     p.add_argument("--nas-writable-index-root", help="缩略图映射和共享状态表目录，不存资产")
@@ -460,7 +460,7 @@ def build_parser():
     rsub = r.add_subparsers(dest="action", metavar="<build|ledger>", required=True)
     p = rsub.add_parser("build", help="生成制作档案", description="按轮次目录生成标准制作档案和证据文件。")
     add_config_arg(p)
-    p.add_argument("--asset-id", required=True, help="素材编号，叫号前用两段式内部编号")
+    p.add_argument("--asset-id", required=True, help=ledger.ASSET_HELP)
     p.add_argument("--round", action="append", help="轮次，格式 阶段=目录，可重复，按先后顺序")
     p.add_argument("--rounds-manifest", help="轮次清单 JSON：[{\"stage\": ..., \"dir\": ...}]")
     p.add_argument("--spec-card", help="规格卡文件")

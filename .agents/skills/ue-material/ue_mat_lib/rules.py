@@ -11,18 +11,22 @@ HEADING = re.compile(r"^### ((?:UE|CP)-[0-9]{2,})[ \t]+(.+)$", re.M)
 REFERENCE = re.compile(r"(?<![a-zA-Z0-9_-])(?:UE|CP)-[0-9]+(?![a-zA-Z0-9_-])")
 
 
-def catalog(cfg, explicit=None):
-    repo = pick(None, cfg, "repo_root")
+def knowledge_dir(cfg, explicit=None):
+    """安装目录内的副本和解压包均优先于另一个版本的工作流仓库。"""
     if explicit:
-        folder = Path(explicit).expanduser()
-    elif (HERE / "knowledge").is_dir():
-        folder = HERE / "knowledge"
-    elif (HERE.parent.parent.parent / "knowledge").is_dir():
-        folder = HERE.parent.parent.parent / "knowledge"
-    elif repo:
-        folder = Path(repo).expanduser() / "knowledge"
-    else:
-        raise FileNotFoundError("找不到知识包，请配置 repo_root 或指定 --knowledge 目录")
+        return Path(explicit).expanduser()
+    for root in (HERE, HERE.parent.parent.parent):
+        # 若同一包只剩流程文档，也应报告损坏，避免悄悄切换到其他版本。
+        if (root / "knowledge").is_dir() or (root / "workflow/lines/ue.md").is_file():
+            return root / "knowledge"
+    repo = pick(None, cfg, "repo_root")
+    if repo:
+        return Path(repo).expanduser() / "knowledge"
+    raise FileNotFoundError("找不到知识包，请重新安装完整团队包或配置 repo_root")
+
+
+def catalog(cfg, explicit=None):
+    folder = knowledge_dir(cfg, explicit)
     result = {}
     for name in FILES:
         entries = HEADING.findall((folder / name).read_text(encoding="utf-8-sig"))

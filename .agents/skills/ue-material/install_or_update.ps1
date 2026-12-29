@@ -4,7 +4,7 @@
 .DESCRIPTION
   只认团队包的版本。默认使用本地包，或用 -Ref 指定对应的仓库发布引用，
   复制到本机 Codex skills 目录（默认 %USERPROFILE%\.agents\skills\ue-material）。
-  已有的 local.config.json 会保留，不会被覆盖。
+  同时安装知识包和 UE 说明。首次安装优先使用随包配置，更新保留本机配置。
   也可以用 -SourceDir 指定已经拿到的团队包目录，从本地安装。
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File .\install_or_update.ps1
@@ -46,7 +46,7 @@ try {
         $tmp = Join-Path ([IO.Path]::GetTempPath()) ("ue-material-" + [guid]::NewGuid().ToString("N"))
         git clone --quiet --depth 1 --branch $Ref --filter=blob:none --sparse $RepoUrl $tmp
         if ($LASTEXITCODE -ne 0) { throw "下载仓库失败。" }
-        git -C $tmp sparse-checkout set ".agents/skills/$SkillName"
+        git -C $tmp sparse-checkout set ".agents/skills/$SkillName" knowledge workflow/lines topics/ue-asset-library
         if ($LASTEXITCODE -ne 0) { throw "读取 skill 目录失败。" }
         $src = Join-Path $tmp ".agents\skills\$SkillName"
     }
@@ -64,22 +64,50 @@ try {
         -not (Select-String -LiteralPath $cli -Pattern ('^VERSION = "' + [regex]::Escape($version) + '"$') -Encoding UTF8)) {
         throw "skill 与 CLI 版本缺失或不一致，请按团队包重新更新。"
     }
-    $before = Get-SkillVersion $Dest
-    $saved = $null
-    if (Test-Path $LocalConfig) {
-        $saved = Join-Path ([IO.Path]::GetTempPath()) ("local.config." + [guid]::NewGuid().ToString("N") + ".json")
-        Copy-Item -LiteralPath $LocalConfig -Destination $saved -Force
+    # 从解压包、仓库或已安装的独立副本定位同版资料。写入前先检查完整性。
+    $src = (Get-Item -LiteralPath $src).FullName
+    $docs = $src
+    if (-not (Test-Path -LiteralPath (Join-Path $src "knowledge"))) {
+        $docs = Split-Path -Parent $src
+        if ((Split-Path -Leaf $docs) -eq "skills" -and (Split-Path -Leaf (Split-Path -Parent $docs)) -eq ".agents") {
+            $docs = Split-Path -Parent (Split-Path -Parent $docs)
+        }
     }
+    $files = @(
+        "knowledge/README.md", "knowledge/creative-playbook.md", "knowledge/ue-production-lessons.md",
+        "knowledge/project-snapshots/K1.md", "knowledge/project-snapshots/K2.md", "knowledge/project-snapshots/K3.md",
+        "workflow/lines/ue.md", "workflow/lines/ue-spec-card.md", "workflow/lines/ue-ai-review.md",
+        "topics/ue-asset-library/README.md"
+    )
+    foreach ($file in $files) {
+        if (-not (Test-Path -LiteralPath (Join-Path $docs $file) -PathType Leaf)) {
+            throw "缺少 $file，请从完整团队包安装。"
+        }
+    }
+    $before = Get-SkillVersion $Dest
 
     New-Item -ItemType Directory -Force -Path $Dest | Out-Null
-    Get-ChildItem -LiteralPath $src -Force | Where-Object { $_.Name -ne "local.config.json" -and $_.Name -ne "__pycache__" } | ForEach-Object {
+    Get-ChildItem -LiteralPath $src -Force | Where-Object { $_.Name -notin @("local.config.json", "__pycache__", "knowledge", "workflow", "topics") } | ForEach-Object {
         Copy-Item -LiteralPath $_.FullName -Destination $Dest -Recurse -Force
     }
+    # 所有资料留在本 skill 内，不在用户主目录建仓库目录或影响其他 skill。
+    foreach ($file in $files) {
+        $target = Join-Path $Dest $file
+        New-Item -ItemType Directory -Force -Path (Split-Path -Parent $target) | Out-Null
+        Copy-Item -LiteralPath (Join-Path $docs $file) -Destination $target -Force
+    }
+    foreach ($file in @("SKILL.md", "workflow/lines/ue.md")) {
+        $target = (Get-Item -LiteralPath (Join-Path $Dest $file)).FullName
+        $text = [IO.File]::ReadAllText($target)
+        $text = $text.Replace("](../../../", "](").Replace("](../../.agents/skills/$SkillName/", "](../../")
+        [IO.File]::WriteAllText($target, $text, [Text.UTF8Encoding]::new($false))
+    }
 
-    if ($saved) {
-        Copy-Item -LiteralPath $saved -Destination $LocalConfig -Force
-        Remove-Item -LiteralPath $saved -Force
+    if (Test-Path -LiteralPath $LocalConfig) {
         Write-Host "已保留原有 local.config.json。"
+    } elseif (Test-Path -LiteralPath (Join-Path $src "local.config.json") -PathType Leaf) {
+        Copy-Item -LiteralPath (Join-Path $src "local.config.json") -Destination $LocalConfig
+        Write-Host "首次安装：已复制团队包 local.config.json，请核对本机设置。"
     } elseif (Test-Path (Join-Path $Dest "config.example.json")) {
         Copy-Item -LiteralPath (Join-Path $Dest "config.example.json") -Destination $LocalConfig
         Write-Host "首次安装：已用 config.example.json 生成 local.config.json，请按本机情况填写。"

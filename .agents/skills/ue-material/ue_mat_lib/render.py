@@ -9,6 +9,7 @@ from datetime import datetime
 from pathlib import Path
 
 from .config import pick
+from .ledger import ASSET_HELP
 from .local import atomic_json, local_path
 
 
@@ -24,9 +25,9 @@ def add_arguments(parser):
     parser.add_argument("--size", action="append", default=[], help="覆盖单个分辨率，例如 9x16=720x1280，可重复")
     parser.add_argument("--dry-run", action="store_true", help="只校验项目文件、相机清单和尺寸，打印计划，不启动 UE")
     parser.add_argument("--from-pool", action="store_true", help="按正式号池里已分配给该内部编号的正式编号，给出 KOA 正式文件名")
-    parser.add_argument("--asset-id", help="内部编号，配合 --from-pool 使用")
+    parser.add_argument("--asset-id", help=ASSET_HELP + "，配合 --from-pool 使用")
     parser.add_argument("--variant", help="投放变体标记，配合 --from-pool 使用")
-    parser.add_argument("--language", help="语言，配合 --from-pool 使用")
+    parser.add_argument("--language", help="配合 --from-pool 使用，默认按编号末尾语言筛选，无后缀时列出全部语言")
     parser.add_argument("--pool", help="本机正式号池 JSON，配合 --from-pool 使用")
 
 
