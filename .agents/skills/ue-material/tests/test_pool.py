@@ -183,3 +183,58 @@ class PoolTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class NumericPoolTest(PoolTest):
+    def test_numeric_import_requires_confirmed_type(self):
+        out = self.cli("pool", "import", "19431", "19432", "19351A01", "PROJ_00001U01")
+        self.assertIn("19431", out)
+        before = self.pool.read_bytes()
+        msg = self.cli("pool", "assign", "--asset-id", "K2-20261223-01", rc=2)
+        self.assertIn("必须确认素材类型", msg)
+        self.assertIn("U AI拟真的玩法", msg)
+        self.assertIn("不要替制作人猜类型", msg)
+        self.assertEqual(self.pool.read_bytes(), before)
+        self.assertIn("不能作为素材类型字母", self.cli("pool", "assign", "--asset-id", "K2-20261223-01", "--type", "X", rc=2))
+        self.assertIn("不在字典内", self.cli("pool", "assign", "--asset-id", "K2-20261223-01", "--type", "I", rc=2))
+        self.assertEqual(self.pool.read_bytes(), before)
+
+    def test_type_and_version_compose_official_id(self):
+        self.cli("pool", "import", "19431")
+        out = json.loads(self.cli("pool", "assign", "--asset-id", "K2-20261223-01", "--type", "U", "--version-no", "01",
+                                  "--project", "PROJ", "--creator", "CREATOR", "--date", "20261229",
+                                  "--producer", "VENDOR", "--description", "TAG1^TAG2", "--json"))
+        self.assertEqual(out["material_id"], "19431U01")
+        self.assertEqual(out["files"]["9x16"], "PROJ_19431U01_916_EN_CREATOR_20261229_VENDOR_TAG1^TAG2.mp4")
+        again = json.loads(self.cli("pool", "assign", "--asset-id", "K2-20261223-01", "--json"))
+        self.assertTrue(again["reused"])
+        self.assertEqual(again["material_id"], "19431U01")
+        nxt = json.loads(self.cli("pool", "assign", "--asset-id", "K2-20261223-01", "--type", "U",
+                                  "--version-no", "02", "--json"))
+        self.assertEqual(nxt["material_id"], "19431U02")
+        row = self.ledger_row()
+        self.assertEqual([o["material_id"] for o in row["official"]], ["19431U01", "19431U02"])
+        self.cli("pool", "release", "--id", "19431U02", "--reason", "迭代取消")
+        versions = {v["material_id"]: v["status"] for v in self.pool_data()["entries"][0]["versions"]}
+        self.assertEqual(versions["19431U02"], "released")
+        self.assertEqual(versions["19431U01"], "assigned")
+
+    def test_pa_template_pixel_size_and_language_whitelist(self):
+        self.cli("pool", "import", "19432", "19433")
+        pa = json.loads(self.cli("pool", "assign", "--asset-id", "K2-20261229-02", "--type", "P",
+                                 "--channel", "Applovin", "--language", "ARB", "--project", "PROJ",
+                                 "--creator", "AA^BB", "--producer", "VENDOR", "--description", "TAG1^TAG2", "--json"))
+        self.assertEqual(pa["material_id"], "19432P01")
+        self.assertEqual(pa["files"]["pa"], "PROJ_19432P01_ARB_AA^BB_20261229_VENDOR_Applovin_TAG1^TAG2")
+        pix = json.loads(self.cli("pool", "assign", "--asset-id", "K2-20261229-03", "--type", "A",
+                                  "--language", "CN", "--ratio", "19201080", "--ratio", "480480",
+                                  "--size-style", "pixel", "--json"))
+        self.assertEqual(pix["files"]["16x9"], "KOA_19433A01_19201080_CN.mp4")
+        self.assertEqual(pix["files"]["1x1"], "KOA_19433A01_480480_CN.mp4")
+        self.assertIn("语言不在白名单", self.cli("pool", "assign", "--asset-id", "K2-20261229-04", "--language", "XX", rc=2))
+
+    def test_existing_suffixed_id_keeps_its_type(self):
+        self.cli("pool", "import", "19351A01")
+        out = json.loads(self.cli("pool", "assign", "--asset-id", "K2-20261223-01", "--json"))
+        self.assertEqual(out["material_id"], "19351A01")
+        self.assertIn("不一致", self.cli("pool", "assign", "--asset-id", "K2-20261223-01", "--type", "U", rc=2))

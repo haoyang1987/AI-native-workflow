@@ -18,13 +18,28 @@ from .local import atomic_json, local_path
 
 SCHEMA = "ue-mat-material-pool/v1"
 STATUSES = ("available", "assigned", "void")
+# 素材类型字母字典（单字母，位于纯数字编号和两位版本号之间）。X 是指定拼接字符，禁止作为类型字母。
+TYPE_LETTERS = {
+    "A": "UE原创", "B": "UE剪辑/二创", "C": "竞品素材测试", "D": "迭代", "E": "常规测试",
+    "F": "AI混剪", "G": "AI素材", "H": "CG", "J": "录屏剪辑", "K": "KOL/口播",
+    "M": "常规口播", "N": "PV", "P": "Playable素材", "Q": "AI短剧", "R": "AI制作的PA",
+    "S": "撒网测试", "T": "玩法测试/贴片", "U": "AI拟真的玩法", "V": "图片", "Z": "真人",
+}
+COMMON_TYPES = ("U", "A", "G", "B", "F")
+PA_TYPES = ("P", "R")
+NUMBER_ONLY = re.compile(r"[0-9]{4,6}")
 # KOA 正式成片文件名：KOA_<编号><类型><变体>_<画幅>_<语言>_<制作者缩写>_<日期>_<制作方>_<描述>
 # 画幅写成去掉 x 的数字：9x16 -> 916，16x9 -> 169，1x1 -> 11，4x5 -> 45。
 RATIO_CODES = {"9x16": "916", "16x9": "169", "1x1": "11", "4x5": "45"}
 DEFAULT_RATIOS = ("9x16", "16x9", "1x1")
 DEFAULT_LANGUAGE = "EN"
 PREFIX = "KOA"
-LANG = re.compile(r"[A-Z]{2}")
+LANG = re.compile(r"[A-Z]{2,3}")
+LANGUAGES = ("EN", "ZH", "CN", "KR", "JP", "RU", "TW", "DE", "FR", "ES",
+             "PL", "TR", "AR", "LD", "ARB", "PT", "TH", "IT", "VN", "AE")
+PIXEL_SIZES = {
+    "10801920": "9x16", "19201080": "16x9", "10801080": "1x1", "480480": "1x1",
+}
 TOKEN = re.compile(r"[A-Za-z0-9^]+")
 EXT = re.compile(r"\.[A-Za-z0-9]{2,4}\Z")
 BAD_NAME = re.compile(r'[\\/:*?"<>|\s]')
@@ -44,11 +59,17 @@ def add_arguments(parser, action):
         parser.add_argument("--id", dest="material_id", help="指定使用的正式编号，默认取号池里最早导入且未使用的一个")
         parser.add_argument("--variant", help="同一内部编号下的投放变体标记，例如 A、B；默认按语言区分")
         parser.add_argument("--language", help="语言，两位大写，例如 EN、JP；默认取内部编号的语言后缀，否则 EN")
-        parser.add_argument("--ratio", action="append", default=[], choices=sorted(RATIO_CODES),
-                            help="要命名的画幅，可重复；默认 9x16、16x9、1x1")
+        parser.add_argument("--ratio", action="append", default=[],
+                            help="要命名的画幅，可重复；可用 9x16、16x9、1x1、4x5，或比例简称 916、169、11、45，或像素尺寸如 10801920、19201080。默认 9x16、16x9、1x1")
+        parser.add_argument("--size-style", choices=("ratio", "pixel"), default="ratio",
+                            help="文件名尺寸段写法：ratio 用比例简称（默认），pixel 用像素尺寸")
         parser.add_argument("--creator", help="制作者缩写，可写成 创意^制作 形式")
         parser.add_argument("--date", help="日期 YYYYMMDD，默认今天")
-        parser.add_argument("--producer", help="制作方代码，例如 FP")
+        parser.add_argument("--producer", help="外包商简称")
+        parser.add_argument("--type", dest="type_letter", help="制作人确认的素材类型字母，例如 U、A、G；纯数字编号必须提供，不替制作人猜")
+        parser.add_argument("--version-no", default=None, help="两位版本号，默认 01；同一数字编号的迭代用 02、03 管理")
+        parser.add_argument("--channel", help="PA 素材（类型 P 或 R）的渠道")
+        parser.add_argument("--project", help="文件名开头的项目代码，默认 KOA")
         parser.add_argument("--description", help="描述，例如 突围")
         parser.add_argument("--ledger", help="本机台账 JSON，默认取 ledger_path")
         parser.add_argument("--usage-log", action="append", default=[], help="要回填 material_id 的使用记录 JSON，可重复")
@@ -82,7 +103,7 @@ def load(path):
     for e in data["entries"]:
         if not isinstance(e, dict) or e.get("status") not in STATUSES or not isinstance(e.get("history"), list):
             raise ValueError("号池记录结构异常，拒绝覆盖：" + str(path))
-        ledger.material_parts(e.get("material_id"))
+        check_pool_key(e.get("material_id"))
         if e["material_id"] in seen:
             raise ValueError("号池正式编号重复：" + e["material_id"])
         seen.add(e["material_id"])
@@ -101,15 +122,41 @@ def now():
 
 
 # ---------------------------------------------------------------- 编号解析
+def check_type(letter):
+    letter = (letter or "").strip().upper()
+    if letter == "X":
+        raise ValueError("X 是指定拼接字符，不能作为素材类型字母")
+    if letter not in TYPE_LETTERS:
+        raise ValueError("素材类型字母不在字典内：%s。\n%s" % (letter or "（空）", type_hint()))
+    return letter
+
+
+def type_hint():
+    common = "、".join("%s %s" % (k, TYPE_LETTERS[k]) for k in COMMON_TYPES)
+    full = "、".join("%s %s" % (k, v) for k, v in TYPE_LETTERS.items())
+    return ("请先向制作人确认素材类型字母，再带 --type <字母> 重新执行；不要替制作人猜类型。\n"
+            "常用：" + common + "\n完整字典：" + full + "\nX 禁止作为类型字母。")
+
+
+def check_pool_key(value):
+    if isinstance(value, str) and NUMBER_ONLY.fullmatch(value):
+        return value
+    number, mid = ledger.material_parts(value)
+    check_type(mid[len(number)])
+    return value
+
+
 def normalize_id(token):
-    """接受 19351A01、KOA_19351A01 或完整 KOA 文件名，返回正式编号。"""
+    """接受纯数字编号 19431、19351A01、带项目前缀的编号或完整正式文件名，返回号池编号。"""
     t = str(token).strip().strip('"').strip("'")
     t = EXT.sub("", t)
-    if t.upper().startswith(PREFIX + "_"):
-        t = t[len(PREFIX) + 1:]
-    t = t.split("_", 1)[0].upper()
-    ledger.material_parts(t)
-    return t
+    parts = t.split("_")
+    if len(parts) > 1 and not parts[0][:1].isdigit():
+        t = parts[1]
+    else:
+        t = parts[0]
+    t = t.upper()
+    return check_pool_key(t)
 
 
 def parse_tokens(text, csv_mode=False):
@@ -154,22 +201,73 @@ def naming_fields(args, cfg):
         raise ValueError("日期应为 YYYYMMDD：" + date)
     datetime.strptime(date, "%Y%m%d")
     fields["date"] = date
-    for key in ("creator", "producer"):
-        if fields[key] and not TOKEN.fullmatch(fields[key]):
+    for key, conf in (("channel", "material_name_channel"), ("project", "material_name_project")):
+        value = getattr(args, key, None) or pick(None, cfg, conf)
+        fields[key] = str(value).strip() if value else None
+    fields["project"] = (fields["project"] or PREFIX).upper()
+    for key in ("creator", "producer", "channel", "project", "description"):
+        if fields[key] and key != "description" and not TOKEN.fullmatch(fields[key]):
             raise ValueError(key + " 只能含字母、数字和 ^：" + fields[key])
     if fields["description"] and BAD_NAME.search(fields["description"]):
         raise ValueError("描述不能含空格或文件名禁用字符：" + fields["description"])
     return fields
 
 
-def official_names(material_id, ratios, language, fields):
+PIXEL_OF = {"9x16": "10801920", "16x9": "19201080", "1x1": "10801080", "4x5": "10801350"}
+CODE_TO_RATIO = {v: k for k, v in RATIO_CODES.items()}
+
+
+def normalize_ratios(values):
+    out = []
+    for raw in values:
+        token = raw.strip()
+        low = token.lower()
+        if low in RATIO_CODES:
+            ratio = low
+        elif token in CODE_TO_RATIO:
+            ratio = CODE_TO_RATIO[token]
+        elif token in PIXEL_SIZES:
+            ratio = PIXEL_SIZES[token]
+        else:
+            raise ValueError("无法识别的尺寸：%s。可用 9x16、16x9、1x1、4x5，比例简称 916、169、11、45，或像素尺寸 10801920、19201080、10801080、480480" % raw)
+        if ratio not in out:
+            out.append(ratio)
+    return out
+
+
+def size_token(ratio, style, raw_values):
+    if style == "pixel":
+        for raw in raw_values:
+            if raw.strip() in PIXEL_SIZES and PIXEL_SIZES[raw.strip()] == ratio:
+                return raw.strip()
+        return PIXEL_OF[ratio]
+    return RATIO_CODES[ratio]
+
+
+def official_names(material_id, ratios, language, fields, type_letter=None, size_style="ratio", raw_values=()):
+    """图片/视频：[项目]_[编号][类型][版本号]_[尺寸]_[语言]_[创意人]_[时间]_[外包商简称]_[游戏标签]
+    PA（类型 P/R）：[项目]_[编号][类型][版本号]_[语言]_[创意人]_[时间]_[外包商简称]_[渠道]_[游戏标签]
+    """
+    project = fields.get("project") or PREFIX
+    if type_letter in PA_TYPES:
+        tail = [fields.get("creator"), fields["date"], fields.get("producer"), fields.get("channel"), fields.get("description")]
+        complete = all(tail)
+        parts_tail = [p for p in tail if p] if complete else []
+        name = "_".join([project, material_id, language, *parts_tail])
+        return {"pa": name}, complete
     tail = [fields.get("creator"), fields["date"], fields.get("producer"), fields.get("description")]
     complete = all(tail)
     parts_tail = [p for p in tail if p] if complete else []
+    ext = ".jpg" if type_letter == "V" else ".mp4"
     names = {}
     for ratio in ratios:
-        names[ratio] = "_".join([PREFIX, material_id, RATIO_CODES[ratio], language, *parts_tail]) + ".mp4"
+        names[ratio] = "_".join([project, material_id, size_token(ratio, size_style, raw_values), language, *parts_tail]) + ext
     return names, complete
+
+
+def name_is_complete(name):
+    stem = EXT.sub("", name)
+    return len(stem.split("_")) >= 8
 
 
 def missing_tail(fields):
@@ -299,14 +397,14 @@ def do_import(args, cfg, path):
             duplicate.append(mid)
             continue
         existing.add(mid)
-        number, _ = ledger.material_parts(mid)
+        number = mid if NUMBER_ONLY.fullmatch(mid) else ledger.material_parts(mid)[0]
         data["entries"].append(dict(material_id=mid, material_number=number, status="available", asset_id=None,
                                     variant=None, language=None, files={}, assigned_at=None,
                                     history=[dict(at=now(), action="import")]))
         added.append(mid)
     invalid = [t for t in invalid if t.strip().lower() not in ("material_id", "material_number", "id", "正式编号")]
     if invalid:
-        raise ValueError("以下编号不符合正式编号格式（作品编号+类型字母+两位变体号），整批未导入：" + "、".join(invalid))
+        raise ValueError("以下编号不符合正式编号格式（纯数字编号，或 编号+类型字母+两位版本号），整批未导入：" + "、".join(invalid))
     if added and not args.dry_run:
         atomic_json(path, data)
     c = counts(data)
@@ -325,9 +423,12 @@ def do_list(args, cfg, path):
     lines = ["号池 %s：可用 %d，已分配 %d，已作废 %d" % (path, c["available"], c["assigned"], c["void"])]
     for e in entries:
         bind = ""
-        if e["status"] == "assigned":
+        if e["status"] == "assigned" and not NUMBER_ONLY.fullmatch(e["material_id"]):
             bind = " -> %s（变体 %s，语言 %s）" % (e.get("asset_id"), e.get("variant") or "-", e.get("language") or "-")
         lines.append("%s  %s%s" % (e["material_id"], e["status"], bind))
+        for v in e.get("versions", []):
+            lines.append("  %s  %s -> %s（变体 %s，语言 %s）" % (
+                v["material_id"], v.get("status"), v.get("asset_id") or "-", v.get("variant") or "-", v.get("language") or "-"))
     emit(args, dict(pool=str(path), counts=c, entries=entries), lines)
     return 0
 
@@ -335,62 +436,155 @@ def do_list(args, cfg, path):
 def _binding(args):
     key, lang_suffix = ledger.split_id(args.asset_id)
     language = (args.language or lang_suffix or DEFAULT_LANGUAGE).upper()
-    if not LANG.fullmatch(language):
-        raise ValueError("语言应为两位大写字母，例如 EN、JP：" + language)
+    if language not in LANGUAGES:
+        raise ValueError("语言不在白名单内：%s。可用：%s" % (language, "、".join(LANGUAGES)))
     variant = args.variant.strip() if args.variant else None
     if variant and not re.fullmatch(r"[A-Za-z0-9_-]{1,16}", variant):
         raise ValueError("变体标记只能含字母、数字、下划线和连字符：" + variant)
     return key, variant, language
 
 
+def _version_no(args):
+    value = args.version_no if args.version_no is not None else "01"
+    if not re.fullmatch(r"[0-9]{2}", value) or value == "00":
+        raise ValueError("版本号应为两位数字，例如 01、02：" + str(value))
+    return value
+
+
+def _type_of(material_id):
+    if NUMBER_ONLY.fullmatch(material_id):
+        return None
+    number, _ = ledger.material_parts(material_id)
+    return material_id[len(number)]
+
+
+def _active_versions(entry):
+    return [v for v in entry.get("versions", []) if v.get("status") == "assigned"]
+
+
+def _same_slot(rec, key, slot, language):
+    return rec.get("asset_id") == key and (rec.get("variant") or "") == slot and rec.get("language") == language
+
+
 def do_assign(args, cfg, path):
     key, variant, language = _binding(args)
-    ratios = list(dict.fromkeys(args.ratio)) or list(DEFAULT_RATIOS)
+    ratios = normalize_ratios(args.ratio) or list(DEFAULT_RATIOS)
     fields = naming_fields(args, cfg)
     led_path = ledger.ledger_path(args.ledger, cfg)
     usage = _usage_paths(args.usage_log, cfg)
     data = load(path)
     slot = variant if variant is not None else ""
+    want_type = check_type(args.type_letter) if args.type_letter else None
+    version_no = _version_no(args)
 
     entry = None
+    composed = None
     if args.material_id:
         mid = normalize_id(args.material_id)
         entry = next((e for e in data["entries"] if e["material_id"] == mid), None)
+        if entry is None and not NUMBER_ONLY.fullmatch(mid):
+            # 指定了拼好的正式编号时，也允许号池里只有对应的纯数字编号。
+            number, _ = ledger.material_parts(mid)
+            entry = next((e for e in data["entries"] if e["material_id"] == number), None)
+            composed = mid
         if entry is None:
             raise ValueError("正式编号 %s 不在号池里，请先导入制作人申领的编号" % mid)
-        if entry["status"] == "void":
-            raise ValueError("正式编号 %s 已作废，不能使用" % mid)
-        if entry["status"] == "assigned" and not (
-                entry.get("asset_id") == key and (entry.get("variant") or "") == slot and entry.get("language") == language):
-            raise ValueError("正式编号 %s 已分配给 %s（变体 %s，语言 %s），不能重复分配" % (
-                mid, entry.get("asset_id"), entry.get("variant") or "-", entry.get("language") or "-"))
     else:
-        entry = next((e for e in data["entries"] if e["status"] == "assigned" and e.get("asset_id") == key
-                      and (e.get("variant") or "") == slot and e.get("language") == language), None)
+        entry = next((e for e in data["entries"] if e["status"] == "assigned" and not NUMBER_ONLY.fullmatch(e["material_id"])
+                      and _same_slot(e, key, slot, language)), None)
+        if entry is None:
+            for e in data["entries"]:
+                if NUMBER_ONLY.fullmatch(e["material_id"]) and any(_same_slot(v, key, slot, language) for v in _active_versions(e)):
+                    entry = e
+                    break
         if entry is None:
             entry = next((e for e in data["entries"] if e["status"] == "available"), None)
         if entry is None:
             raise ValueError("号池里没有可用的正式编号，请制作人再批量申领一批后导入")
-    mid = entry["material_id"]
-    reused = entry["status"] == "assigned"
-    names, complete = official_names(mid, ratios, language, fields)
+    if entry["status"] == "void":
+        raise ValueError("正式编号 %s 已作废，不能使用" % entry["material_id"])
+
+    numeric = bool(NUMBER_ONLY.fullmatch(entry["material_id"]))
+    version_rec = None
+    if numeric:
+        versions = entry.setdefault("versions", [])
+        if composed:
+            number, _ = ledger.material_parts(composed)
+            want_type = want_type or _type_of(composed)
+            version_no = composed[-2:]
+        existing = next((v for v in _active_versions(entry) if _same_slot(v, key, slot, language)
+                         and (args.version_no is None and composed is None or v.get("version_no") == version_no)), None)
+        if existing is None and args.version_no is None and composed is None:
+            existing = next((v for v in _active_versions(entry) if _same_slot(v, key, slot, language)), None)
+        if existing is not None:
+            version_rec = existing
+            mid = existing["material_id"]
+            type_letter = _type_of(mid)
+            if want_type and want_type != type_letter:
+                raise ValueError("正式编号 %s 的类型字母是 %s，与传入的 --type %s 不一致" % (mid, type_letter, want_type))
+            reused = True
+        else:
+            if not want_type:
+                raise ValueError("号池编号 %s 是纯数字编号，最终成片命名前必须确认素材类型。\n%s" % (entry["material_id"], type_hint()))
+            mid = entry["material_id"] + want_type + version_no
+            type_letter = want_type
+            clash = next((v for v in versions if v["material_id"] == mid and v.get("status") == "assigned"), None)
+            if clash is not None:
+                raise ValueError("正式编号 %s 已分配给 %s（变体 %s，语言 %s），不能重复分配" % (
+                    mid, clash.get("asset_id"), clash.get("variant") or "-", clash.get("language") or "-"))
+            reused = False
+    else:
+        mid = entry["material_id"]
+        type_letter = _type_of(mid)
+        if composed and composed != mid:
+            raise ValueError("正式编号 %s 与号池里的 %s 不一致" % (composed, mid))
+        if want_type and want_type != type_letter:
+            raise ValueError("正式编号 %s 已带类型字母 %s，与传入的 --type %s 不一致" % (mid, type_letter, want_type))
+        if args.version_no and mid[-2:] != version_no:
+            raise ValueError("正式编号 %s 已带版本号 %s，与传入的 --version-no %s 不一致" % (mid, mid[-2:], version_no))
+        if entry["status"] == "assigned" and not _same_slot(entry, key, slot, language):
+            raise ValueError("正式编号 %s 已分配给 %s（变体 %s，语言 %s），不能重复分配" % (
+                mid, entry.get("asset_id"), entry.get("variant") or "-", entry.get("language") or "-"))
+        reused = entry["status"] == "assigned"
+
+    names, complete = official_names(mid, ratios, language, fields, type_letter, getattr(args, "size_style", "ratio"), args.ratio)
+    holder = version_rec if version_rec is not None else entry
     if reused and not complete:
-        old_files = entry.get("files") or {}
-        if any(len(v[:-4].split("_")) > 4 for v in old_files.values()):
-            names = dict(names, **{k: v for k, v in old_files.items() if k in names})
+        old_files = holder.get("files") or {}
+        if any(name_is_complete(v) for v in old_files.values()):
+            names = dict(names, **{k: v for k, v in old_files.items() if k in names or not names})
+            if type_letter in PA_TYPES and old_files.get("pa"):
+                names = {"pa": old_files["pa"]}
             complete = True
     check_usage(usage, key, mid)
-    copies = plan_copies(args, cfg, mid, names, ratios)
+    copies = None if type_letter in PA_TYPES else plan_copies(args, cfg, mid, names, ratios)
+    if type_letter in PA_TYPES and (args.rename_dir or args.source):
+        raise ValueError("PA 素材不按三尺寸复制命名")
 
-    if not reused:
-        entry.update(status="assigned", asset_id=key, variant=variant, language=language, files=names, assigned_at=now())
-        entry["history"].append(dict(at=now(), action="assign", asset_id=args.asset_id, variant=variant, language=language))
+    stamp = now()
+    if numeric:
+        if not reused:
+            version_rec = dict(material_id=mid, type=type_letter, version_no=mid[-2:], status="assigned",
+                               asset_id=key, variant=variant, language=language, files=names, assigned_at=stamp)
+            entry["versions"].append(version_rec)
+            entry["history"].append(dict(at=stamp, action="assign", material_id=mid, type=type_letter,
+                                        asset_id=args.asset_id, variant=variant, language=language))
+        else:
+            version_rec["files"] = dict(version_rec.get("files") or {}, **names)
+        entry["status"] = "assigned" if _active_versions(entry) else entry["status"]
+        assigned_at = version_rec.get("assigned_at")
     else:
-        entry["files"] = dict(entry.get("files") or {}, **names)
-    number, _ = ledger.material_parts(mid)
+        if not reused:
+            entry.update(status="assigned", asset_id=key, variant=variant, language=language, files=names, assigned_at=stamp)
+            entry["history"].append(dict(at=stamp, action="assign", asset_id=args.asset_id, variant=variant, language=language))
+        else:
+            entry["files"] = dict(entry.get("files") or {}, **names)
+        assigned_at = entry.get("assigned_at")
+    number = entry["material_number"]
     official = dict(variant=variant, language=language, material_number=number, material_id=mid, files=names,
-                    folder=mid, assigned_at=entry.get("assigned_at"), status="assigned")
+                    folder=mid, assigned_at=assigned_at, status="assigned")
 
+    ledger.bind_official(led_path, args.asset_id, official, dry_run=True)
     if not args.dry_run:
         atomic_json(path, data)
     with ledger.writing(led_path) if not args.dry_run else _noop():
@@ -408,21 +602,25 @@ def do_assign(args, cfg, path):
         copied = [str(dst) for _, _, dst in plan]
 
     c = counts(data)
-    lines = ["正式编号 %s %s %s（变体 %s，语言 %s）" % (mid, "已分配给" if not reused else "此前已分配给", key,
-                                                    variant or "-", language),
+    lines = ["正式编号 %s %s %s（变体 %s，语言 %s，类型 %s %s）" % (
+                 mid, "已分配给" if not reused else "此前已分配给", key, variant or "-", language,
+                 type_letter, TYPE_LETTERS.get(type_letter, "")),
              "号池 %s%s：可用 %d，已分配 %d，已作废 %d" % (path, "（dry-run，未写入）" if args.dry_run else "",
                                                     c["available"], c["assigned"], c["void"]),
              "归档文件夹：%s/" % mid]
-    lines += ["  %s  %s" % (ratio, names[ratio]) for ratio in ratios]
+    lines += ["  %s  %s" % (ratio, name) for ratio, name in names.items()]
     if not complete:
-        lines.append("提示：文件名暂未带 " + "、".join(missing_tail(fields)) + "，补齐后才是完整 KOA 正式文件名。")
+        need = missing_tail(fields)
+        if type_letter in PA_TYPES and not fields.get("channel"):
+            need.append("渠道 --channel")
+        lines.append("提示：文件名暂未带 " + "、".join(need) + "，补齐后才是完整正式文件名。")
     lines.append("台账 %s：%s" % (led_path, "dry-run 未写入" if args.dry_run else "已回填"))
     if usage:
         lines.append("使用记录：%s" % ("dry-run 未写入" if args.dry_run else "已回填 " + "、".join(str(p) for p in usage)))
     if copied:
         lines.append(("dry-run 将复制：" if args.dry_run else "已复制：") + "、".join(copied))
     emit(args, dict(material_id=mid, material_number=number, asset_id=key, variant=variant, language=language,
-                    files=names, folder=mid, name_complete=complete, reused=reused, dry_run=args.dry_run,
+                    type=type_letter, files=names, folder=mid, name_complete=complete, reused=reused, dry_run=args.dry_run,
                     ledger=str(led_path), ledger_record=row, usage_logs=[str(p) for p in usage], copied=copied,
                     counts=c), lines)
     return 0
@@ -442,23 +640,70 @@ def do_close(args, cfg, path, action):
     usage = _usage_paths(args.usage_log, cfg)
     data = load(path)
     entry = next((e for e in data["entries"] if e["material_id"] == mid), None)
+    version_rec = None
+    if entry is None and not NUMBER_ONLY.fullmatch(mid):
+        number, _ = ledger.material_parts(mid)
+        entry = next((e for e in data["entries"] if e["material_id"] == number), None)
+        if entry is not None:
+            version_rec = next((v for v in entry.get("versions", []) if v["material_id"] == mid), None)
+            if version_rec is None:
+                raise ValueError("正式编号 %s 不在号池里" % mid)
     if entry is None:
         raise ValueError("正式编号 %s 不在号池里" % mid)
     if entry["status"] == "void":
         raise ValueError("正式编号 %s 已作废" % mid)
-    if action == "release" and entry["status"] != "assigned":
-        raise ValueError("正式编号 %s 尚未分配，无需释放；不再使用请用 void 作废" % mid)
-    before = dict(asset_id=entry.get("asset_id"), variant=entry.get("variant"), language=entry.get("language"))
-    new_status = "available" if action == "release" else "void"
-    entry["history"].append(dict(at=now(), action=action, reason=args.reason, previous=before,
-                                 previous_status=entry["status"]))
-    entry.update(status=new_status, asset_id=None, variant=None, language=None, files={}, assigned_at=None)
+
+    numeric_parent = NUMBER_ONLY.fullmatch(entry["material_id"]) and version_rec is None and mid == entry["material_id"]
+    if numeric_parent and action == "release":
+        active = _active_versions(entry)
+        if len(active) != 1:
+            raise ValueError("纯数字编号 %s 下有 %d 个已分配版本，请用拼好的正式编号指定要释放的那一个" % (mid, len(active)))
+        version_rec = active[0]
+        mid = version_rec["material_id"]
+
+    if version_rec is not None:
+        if version_rec.get("status") == "void":
+            raise ValueError("正式编号 %s 已作废" % mid)
+        if action == "release" and version_rec.get("status") != "assigned":
+            raise ValueError("正式编号 %s 尚未分配，无需释放" % mid)
+        before = dict(asset_id=version_rec.get("asset_id"), variant=version_rec.get("variant"), language=version_rec.get("language"))
+        new_status = "released" if action == "release" else "void"
+        entry["history"].append(dict(at=now(), action=action, reason=args.reason, material_id=mid, previous=before,
+                                     previous_status=version_rec.get("status")))
+        version_rec.update(status="released" if action == "release" else "void", asset_id=None, variant=None,
+                           language=None, files={})
+        if action == "void" and not _active_versions(entry):
+            entry["status"] = "void"
+        elif not _active_versions(entry):
+            entry["status"] = "available"
+        ledger_id = mid
+    else:
+        if numeric_parent and action == "void":
+            before = dict(asset_id=None, variant=None, language=None)
+            for v in entry.get("versions", []):
+                if v.get("status") == "assigned":
+                    v["status"] = "void"
+            entry["history"].append(dict(at=now(), action=action, reason=args.reason, previous=before,
+                                         previous_status=entry["status"]))
+            entry["status"] = "void"
+            ledger_id = None
+            new_status = "void"
+        else:
+            if action == "release" and entry["status"] != "assigned":
+                raise ValueError("正式编号 %s 尚未分配，无需释放；不再使用请用 void 作废" % mid)
+            before = dict(asset_id=entry.get("asset_id"), variant=entry.get("variant"), language=entry.get("language"))
+            new_status = "available" if action == "release" else "void"
+            entry["history"].append(dict(at=now(), action=action, reason=args.reason, previous=before,
+                                         previous_status=entry["status"]))
+            entry.update(status=new_status, asset_id=None, variant=None, language=None, files={}, assigned_at=None)
+            ledger_id = mid
+
     if not args.dry_run:
         atomic_json(path, data)
-    if before["asset_id"]:
+    if ledger_id and before["asset_id"]:
         with ledger.writing(led_path) if not args.dry_run else _noop():
-            ledger.mark_official(led_path, mid, "released" if action == "release" else "void", dry_run=args.dry_run)
-    cleared = clear_usage(usage, mid, args.dry_run)
+            ledger.mark_official(led_path, ledger_id, "released" if action == "release" else "void", dry_run=args.dry_run)
+    cleared = clear_usage(usage, ledger_id or mid, args.dry_run) if (ledger_id or mid) else []
     c = counts(data)
     emit(args, dict(material_id=mid, status=new_status, previous=before, counts=c, usage_cleared=cleared,
                     dry_run=args.dry_run),
@@ -491,6 +736,10 @@ def assigned_for(cfg, asset_id, variant=None, language=None, explicit_pool=None)
     path = pool_path(explicit_pool, cfg)
     data = load(path)
     hits = [e for e in data["entries"] if e["status"] == "assigned" and e.get("asset_id") == key]
+    for e in data["entries"]:
+        for v in e.get("versions", []):
+            if v.get("status") == "assigned" and v.get("asset_id") == key:
+                hits.append(v)
     if variant is not None:
         hits = [e for e in hits if (e.get("variant") or "") == variant]
     if language:

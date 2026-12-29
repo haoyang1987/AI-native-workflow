@@ -13,7 +13,7 @@ SCHEMA = "ue-mat-ledger/v1"
 # 项目-YYYYMMDD-两位序号，可附轮次、画幅，最后可附两位大写语言后缀（如 _EN）。
 ASSET = re.compile(r"(?P<base>[^\W_]+(?:_[^\W_]+)*-(?P<date>[0-9]{8})-[0-9]{2})"
                    r"(?P<suffix>(?:_(?:v[1-9][0-9]*|[1-9][0-9]*x[1-9][0-9]*)){0,2})"
-                   r"(?:_(?P<lang>[A-Z]{2}))?")
+                   r"(?:_(?P<lang>[A-Z]{2,3}))?")
 # 叫号系统正式编号：作品编号 + 类型字母 + 两位变体号，例如 19351A01、19431U01。
 MATERIAL = re.compile(r"(?P<number>[0-9]{4,6})(?P<kind>[A-Z])(?P<variant>[0-9]{2})")
 OFFICIAL_FIELDS = ("variant", "language", "material_number", "material_id", "files", "folder",
@@ -152,8 +152,13 @@ def bind_official(path, asset_id, entry, dry_run=False):
     current = next((o for o in official if o.get("variant") == entry.get("variant")
                     and o.get("language") == entry.get("language") and o.get("status", "assigned") == "assigned"), None)
     if current is not None and current["material_id"] != entry["material_id"]:
-        raise ValueError("台账里 %s 的变体 %s/%s 已绑定正式编号 %s，请先释放" % (
-            key, entry.get("variant") or "-", entry.get("language") or "-", current["material_id"]))
+        # 同一数字编号的迭代用两位版本号区分，例如 19431U01 与 19431U02，可以同时记在同一变体下。
+        def stem(mid):
+            return mid[:-2] if len(mid) > 2 else mid
+        if not (stem(current["material_id"]) == stem(entry["material_id"]) and current["material_id"][-2:].isdigit() and entry["material_id"][-2:].isdigit()):
+            raise ValueError("台账里 %s 的变体 %s/%s 已绑定正式编号 %s，请先释放" % (
+                key, entry.get("variant") or "-", entry.get("language") or "-", current["material_id"]))
+        current = None
     if current is None:
         official.append(dict(entry))
     else:
