@@ -29,8 +29,13 @@ skill 版本：`0.1.0`
 | 制作档案 | `ue-mat record build --asset-id <素材编号> --round 示意图=<目录> --round layout=<目录> --round 成片=<目录> --spec-card <规格卡> --qc-report <自动检查报告> --ai-review <AI 看片结果>` |
 | 使用记录脱敏预览 | `ue-mat log check --input <本条素材的记录草稿.json>` |
 | 使用记录推送 | 制作人确认预览后：`ue-mat log sync --input <本条素材的记录草稿.json>` |
+| 选景时查 NAS 压缩包索引 | `ue-mat asset index` 建或增量刷新索引，`ue-mat asset list` 按编号、关键字、类型查包。索引只存在本机，不进公开仓库 |
+| 按需从 NAS 拉取素材包 | `ue-mat asset pull`。只读拷贝选中的那一个包，解压到本机临时目录 `local_temp_project_dir`，绝不往 NAS 解压。先用预演看选包和空间，再正式拉取 |
+| 做完清理临时副本 | `ue-mat asset clean`。先预演列出删除范围，核对后正式清理。只删本工具登记过的临时目录 |
+| 三尺寸导出 | `ue-mat render sizes`。定稿工程里预先放好三画幅相机 `CAM_9x16`、`CAM_16x9`、`CAM_1x1`，按各画幅相机原生重渲，不靠裁切。先预演检查相机清单，正式导出后仍要看片确认构图 |
+| 台账回填 | `ue-mat record ledger`。叫号前登记两段式内部编号，正式叫号后把系统返回的编号回填到同一条记录，不另造第二套号 |
 
-NAS 压缩包索引、按需拷贝、三尺寸导出和台账回填还没有收进 `ue-mat`，这几步暂时仍按原来的做法。
+以上固定步骤都已收进 `ue-mat`。同事照旧用白话跟 Codex 沟通即可，由 Codex 在背后调用。
 
 ## 开工前读知识包
 

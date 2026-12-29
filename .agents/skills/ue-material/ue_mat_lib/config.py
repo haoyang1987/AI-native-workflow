@@ -203,10 +203,6 @@ def save_config_value(path, key, value):
         with open(HERE / "config.example.json", "r", encoding="utf-8-sig") as f:
             data = json.load(f)
     data[key] = value
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_name(path.name + ".tmp")
-    with open(tmp, "w", encoding="utf-8", newline="\n") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
-        f.write("\n")
-    os.replace(str(tmp), str(path))
+    from .local import atomic_json
+    atomic_json(path, data)
     return path

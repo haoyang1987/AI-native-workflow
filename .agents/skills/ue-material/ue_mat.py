@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ue-mat：UE 素材生产流程统一命令行（P0）。
+"""ue-mat：UE 素材生产流程统一命令行（P1）。
 
 同事仍然只对 Codex 说白话；Codex 按 ue-material skill 决定下一步，遇到固定步骤时调用 ue-mat。
 仅使用 Python 3 标准库。所有本机和内网路径从 local.config.json 读取。
@@ -10,12 +10,15 @@ import os
 import shutil
 import subprocess
 import sys
+import zipfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 from ue_mat_lib import VERSION, config as C, doctor, qc, record  # noqa: E402
+from ue_mat_lib import assets, storage, ledger, render  # noqa: E402
+from ue_mat_lib.local import local_path  # noqa: E402
 
 VENDOR = HERE / "vendor"
 
@@ -281,39 +284,74 @@ def cmd_record(a):
     return 0
 
 
-# ---------------------------------------------------------------- P1 stubs
-P1 = {
-    ("asset", "index"): "扫描 NAS 只读源里的 KOA 工程压缩包，建立压缩包与场景、角色套件的对应索引。浩洋已定：先建 KOA 压缩包索引，再接按需拷贝。",
-    ("asset", "list"): "按索引列出可用的场景和角色套件，只读，不解压。",
-    ("asset", "pull"): "把选中的单套场景或角色压缩包只读拷到本机，解压到 local_temp_project_dir（每个制作人按自己电脑剩余空间大的本地盘填写），并登记临时目录。绝不往 NAS 解压。",
-    ("asset", "clean"): "只清理本工具登记过的本机临时目录，不碰 NAS、原工程和未登记目录。",
-    ("render", "sizes"): "读取定稿工程里预先放好的三画幅相机，在 UE 里按横版、方版、竖版原生重渲，不靠裁切；各尺寸沿用同一条音轨。",
-    ("record", "ledger"): "台账回填：把正式叫号后系统返回的 material_number / material_id 回填到同一条两段式 asset_id 台账记录，不另造第二套正式号。",
-}
+# ---------------------------------------------------------------- P1
+def p1_temp(a, cfg, cfg_path, cfg_err):
+    value = a.temp_dir or C.pick(None, cfg, "local_temp_project_dir")
+    ask = not value and not a.dry_run and not a.non_interactive and sys.stdin and sys.stdin.isatty()
+    for _ in range(3 if ask else 1):
+        if ask:
+            try:
+                value = input(TEMP_PROMPT + " ").strip()
+            except EOFError:
+                break
+            if not value:
+                continue
+        if not value:
+            break
+        try:
+            base = local_path(value, cfg)
+            ok, reason = C.validate_temp_dir(value, cfg)
+            if not ok:
+                raise ValueError(reason)
+            if a.action == "pull" and a.source:
+                local_path(base, dict(cfg, nas_readonly_source=a.source))
+            if a.action == "pull" and (a.temp_dir or ask) and not a.dry_run:
+                target = local_path(cfg_path or C.default_config_target(a.config), cfg)
+                if a.source:
+                    local_path(target, dict(cfg, nas_readonly_source=a.source))
+                if str(base) != cfg.get("local_temp_project_dir"):
+                    C.save_config_value(target, "local_temp_project_dir", str(base))
+                    print("已写入本机临时解压目录：" + str(base))
+            return base
+        except ValueError as exc:
+            if not ask:
+                raise
+            print(exc)
+    if cfg_err:
+        print("配置提示：" + cfg_err)
+    print("请先问制作人：临时解压放在本机哪个本地盘目录？拿到路径后传 --temp-dir，不能选 NAS 或网络盘。")
+    return None
 
 
 def cmd_p1(a):
-    if getattr(a, "group", None) == "asset":
-        cfg, cfg_path, _, cfg_err = get_cfg(a)
-        if getattr(a, "temp_dir", None) or C.is_placeholder(cfg.get("local_temp_project_dir")):
-            rc, _, _ = ensure_temp_dir(a, cfg, cfg_path, cfg_err)
-            if rc:
-                return rc
-    key = (a.group, getattr(a, "action", None) or "sizes" if a.group == "render" else getattr(a, "action", None))
-    if a.group == "render":
-        key = ("render", "sizes")
-    if a.group == "record":
-        key = ("record", "ledger")
-    desc = P1.get(key, "")
-    print("ue-mat %s：P1 尚未实现。" % " ".join(k for k in key if k))
-    if desc:
-        print("计划：" + desc)
-    print("当前版本 %s 只实现 P0：install / update / doctor / log check / log sync / qc check / record build。" % VERSION)
-    return 4
+    cfg, cfg_path, _, cfg_err = get_cfg(a)
+    try:
+        if cfg_err and (cfg_path or a.action not in ("pull", "clean")):
+            raise ValueError(cfg_err)
+        if a.command == "record":
+            return ledger.run(a, cfg)
+        if a.command == "render":
+            return render.run(a, cfg)
+        if a.action == "index":
+            return assets.refresh(a, cfg)
+        if a.action == "list":
+            return assets.query(a, cfg)
+        base = p1_temp(a, cfg, cfg_path, cfg_err)
+        if base is None:
+            return TEMP_SETUP_EXIT
+        return (storage.pull if a.action == "pull" else storage.clean)(a, cfg, base)
+    except (ValueError, OSError, KeyError, zipfile.BadZipFile, RuntimeError, subprocess.SubprocessError) as exc:
+        return err(str(exc))
+
+
+def p1_options(p):
+    p.add_argument("--config", default=argparse.SUPPRESS, help="本机配置 local.config.json 路径")
+    p.add_argument("--non-interactive", action="store_true", default=argparse.SUPPRESS)
+    p.set_defaults(func=cmd_p1)
 
 
 def build_parser():
-    ap = argparse.ArgumentParser(prog="ue-mat", description="UE 素材生产流程统一命令行（P0）。路径从 local.config.json 读取。")
+    ap = argparse.ArgumentParser(prog="ue-mat", description="UE 素材生产流程统一命令行（P1）。路径从 local.config.json 读取。")
     ap.add_argument("--version", action="version", version="ue-mat " + VERSION)
     add_config_arg(ap)
     ap.add_argument("--temp-dir", help="本机临时解压工程目录。首次运行未配置时由 Codex 询问制作人后传入；校验为本机盘后写入 local.config.json")
@@ -396,28 +434,26 @@ def build_parser():
     p.add_argument("--out-dir", help="输出目录；默认 配置 output_root/<素材编号>/制作档案")
     p.set_defaults(func=cmd_record)
 
-    p = rsub.add_parser("ledger", help="[P1 未实现] 台账回填", description=P1[("record", "ledger")])
-    add_config_arg(p)
-    p.add_argument("--asset-id")
-    p.add_argument("--material-id")
-    p.set_defaults(func=cmd_p1, group="record")
+    p = rsub.add_parser("ledger", help="登记内部编号，回填正式号")
+    p1_options(p)
+    ledger.add_arguments(p)
 
-    s = sub.add_parser("asset", help="[P1 未实现] KOA 压缩包索引与按需拷贝",
-                       description="P1：先建 KOA 压缩包索引，再接按需拷贝。临时解压只放本机 local_temp_project_dir，绝不往 NAS 解压；清理只删本工具登记的目录。")
-    ssub = s.add_subparsers(dest="action", metavar="<index|list|pull|clean>", required=True)
-    for act in ("index", "list", "pull", "clean"):
-        p = ssub.add_parser(act, help="[P1 未实现] " + P1[("asset", act)], description=P1[("asset", act)])
-        add_config_arg(p)
-        p.add_argument("--kit", help="套件编号（P1）")
-        p.add_argument("--temp-dir", default=argparse.SUPPRESS, help="本机临时解压工程目录（P1 使用）")
-        p.set_defaults(func=cmd_p1, group="asset")
+    s = sub.add_parser("asset", help="KOA 只读索引与本机按需拷贝")
+    ssub = s.add_subparsers(dest="action", required=True)
+    for act, text in (("index", "建立或刷新本机索引"), ("list", "按编号、类型和线索查询"),
+                      ("pull", "复制单个包到本机并解压登记"), ("clean", "按登记清理未改动的本机副本")):
+        p = ssub.add_parser(act, help=text, description=text)
+        p1_options(p)
+        if act in ("pull", "clean"):
+            p.add_argument("--temp-dir", default=argparse.SUPPRESS, help="本机临时解压根目录")
+        assets.add_arguments(p, act)
 
-    rd = sub.add_parser("render", help="[P1 未实现] 三尺寸导出", description=P1[("render", "sizes")])
-    rdsub = rd.add_subparsers(dest="action", metavar="<sizes>", required=True)
-    p = rdsub.add_parser("sizes", help="[P1 未实现] 三尺寸原生重渲", description=P1[("render", "sizes")])
-    add_config_arg(p)
-    p.add_argument("--project-dir", help="定稿工程目录（P1）")
-    p.set_defaults(func=cmd_p1, group="render")
+    rd = sub.add_parser("render", help="定稿工程三尺寸原生导出")
+    rdsub = rd.add_subparsers(dest="action", required=True)
+    p = rdsub.add_parser("sizes", help="校验 70_CAM，使用三台相机分别原生重渲")
+    p1_options(p)
+    render.add_arguments(p)
+
     def walk(parser):
         for act in parser._actions:
             if isinstance(act, argparse._SubParsersAction):

@@ -163,10 +163,15 @@ def run(cfg, cfg_path, cfg_source, cfg_err, overrides=None):
             rar = exe
             break
     if not rar and os.name == "nt":
-        for cand in (r"C:\Program Files\WinRAR\WinRAR.exe", r"C:\Program Files\WinRAR\Rar.exe",
-                     r"C:\Program Files (x86)\WinRAR\WinRAR.exe"):
-            if Path(cand).exists():
-                rar = cand
+        for root in ("ProgramFiles", "ProgramFiles(x86)"):
+            if not os.environ.get(root):
+                continue
+            for name in ("WinRAR.exe", "Rar.exe"):
+                cand = Path(os.environ[root]) / "WinRAR" / name
+                if cand.is_file():
+                    rar = str(cand)
+                    break
+            if rar:
                 break
     add(OK if rar else WARN, "WinRAR", rar if rar else "未找到 WinRAR / rar / unrar（P1 解压 rar 工程包时需要）")
 
