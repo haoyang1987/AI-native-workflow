@@ -23,6 +23,11 @@ def add_arguments(parser):
     parser.add_argument("--output-root", "--out-dir", help="本机归档根目录，默认读 output_root")
     parser.add_argument("--size", action="append", default=[], help="覆盖单个分辨率，例如 9x16=720x1280，可重复")
     parser.add_argument("--dry-run", action="store_true", help="只校验项目文件、相机清单和尺寸，打印计划，不启动 UE")
+    parser.add_argument("--from-pool", action="store_true", help="按正式号池里已分配给该内部编号的正式编号，给出 KOA 正式文件名")
+    parser.add_argument("--asset-id", help="内部编号，配合 --from-pool 使用")
+    parser.add_argument("--variant", help="投放变体标记，配合 --from-pool 使用")
+    parser.add_argument("--language", help="语言，配合 --from-pool 使用")
+    parser.add_argument("--pool", help="本机正式号池 JSON，配合 --from-pool 使用")
 
 
 def _sizes(values):
@@ -105,8 +110,29 @@ def _verify_frames(plan, count):
                 raise ValueError("PNG 文件头或画幅不符合计划 " + str(file))
 
 
+def _pool_names(args, cfg):
+    from . import pool
+    if not args.asset_id:
+        raise ValueError("--from-pool 需要 --asset-id")
+    path, hits = pool.assigned_for(cfg, args.asset_id, args.variant, args.language, args.pool)
+    if not hits:
+        raise ValueError("正式号池 %s 里没有分配给 %s 的正式编号，请先运行 ue-mat pool assign" % (path, args.asset_id))
+    return hits
+
+
+def _print_official(hits):
+    for e in hits:
+        print("正式编号 %s（%s，变体 %s，语言 %s）归档文件夹 %s/" % (
+            e["material_id"], e.get("asset_id"), e.get("variant") or "-", e.get("language") or "-", e["material_id"]))
+        for ratio, name in (e.get("files") or {}).items():
+            print("  %s  %s" % (ratio, name))
+
+
 def run(args, cfg):
     sizes = _sizes(args.size)
+    official = _pool_names(args, cfg) if getattr(args, "from_pool", False) else None
+    if official is None and (getattr(args, "asset_id", None) or getattr(args, "pool", None)):
+        raise ValueError("--asset-id 和 --pool 需要配合 --from-pool 使用")
     project, level, sequences = _project(args, cfg)
     output = pick(args.output_root, cfg, "output_root")
     if not output:
@@ -144,6 +170,8 @@ def run(args, cfg):
     print(line, flush=True)
     if args.dry_run:
         print("dry-run 只核对清单名称、文件和分辨率。未启动 UE，未验证实际关卡绑定，未写入输出。")
+        if official:
+            _print_official(official)
         return 0
 
     archive.mkdir(parents=True, exist_ok=False)
@@ -162,4 +190,6 @@ def run(args, cfg):
         print("错误：" + str(exc), file=sys.stderr)
         return 1
     print("三画幅原生 PNG 序列已归档 " + str(archive))
+    if official:
+        _print_official(official)
     return 0

@@ -1,0 +1,185 @@
+"""正式号池回归：导入去重、原子取号、防重复分配、KOA 命名、多变体与语言后缀回填。"""
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+SKILL = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(SKILL))
+from ue_mat_lib import VERSION, doctor, ledger  # noqa: E402
+
+import sync_usage_log as log  # noqa: E402
+
+FULL = ["--creator", "ZHY^WW", "--date", "20261207", "--producer", "FP", "--description", "突围"]
+
+
+class PoolTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.pool = self.root / "material_id_pool.json"
+        self.ledger = self.root / "ledger.json"
+        self.config = self.root / "local.config.json"
+        self.config.write_text(json.dumps(dict(ledger_path=str(self.ledger), material_id_pool_path=str(self.pool))),
+                               encoding="utf-8")
+
+    def cli(self, *args, rc=0, stdin=None):
+        env = dict(os.environ, PYTHONUTF8="1", UE_MAT_CONFIG=str(self.config), PYTHONDONTWRITEBYTECODE="1")
+        p = subprocess.run([sys.executable, "-B", str(SKILL / "ue_mat.py"), *map(str, args)], cwd=self.root,
+                           env=env, capture_output=True, encoding="utf-8", input=stdin)
+        self.assertEqual(p.returncode, rc, p.stdout + p.stderr)
+        return p.stdout if not rc else p.stdout + p.stderr
+
+    def pool_data(self):
+        return json.loads(self.pool.read_text(encoding="utf-8"))
+
+    def ledger_row(self, key="K2-20261223-01"):
+        data = json.loads(self.ledger.read_text(encoding="utf-8"))
+        return next(r for r in data["records"] if r["asset_id"] == key)
+
+    def usage(self, asset_id="K2-20261223-01", name="usage.json"):
+        rec = log.load_json(SKILL / "usage_log_template.json")
+        rec = dict(rec, member_alias="artist", date="2026-12-29", asset_id=asset_id, project=asset_id.split("-")[0])
+        rec.pop("_comment", None)
+        path = self.root / name
+        path.write_text(json.dumps(rec, ensure_ascii=False), encoding="utf-8")
+        return path
+
+    def test_import_dedupe_formats_and_invalid_batch(self):
+        csv_file = self.root / "ids.csv"
+        csv_file.write_text("material_id\n19351A01\nKOA_19351A02\n"
+                            "KOA_19351A01_916_EN_ZHY^WW_20261207_FP_突围.mp4\n", encoding="utf-8")
+        out = self.cli("pool", "import", "--file", csv_file)
+        self.assertIn("新增：19351A01、19351A02", out)
+        self.assertIn("重复跳过：19351A01", out)
+        out = self.cli("pool", "import", stdin="19431U01\n19351A02\n")
+        self.assertIn("新增：19431U01", out)
+        before = self.pool.read_bytes()
+        self.assertIn("整批未导入", self.cli("pool", "import", "19500A01", "bad-id", rc=2))
+        self.assertEqual(self.pool.read_bytes(), before)
+        self.cli("pool", "import", "19600A01", "--dry-run")
+        self.assertEqual(self.pool.read_bytes(), before)
+        data = json.loads(self.cli("pool", "status", "--json"))
+        self.assertEqual(data["counts"], {"available": 3, "assigned": 0, "void": 0})
+        self.pool.with_name(self.pool.name + ".lock").touch()
+        self.assertIn("被锁定", self.cli("pool", "import", "19700A01", rc=2))
+
+    def test_assign_names_by_koa_rule_and_backfills(self):
+        self.cli("pool", "import", "19351A01", "19351A02")
+        usage = self.usage("K2-20261223-01_v2_9x16_EN")
+        out = json.loads(self.cli("pool", "assign", "--asset-id", "K2-20261223-01_v2_9x16_EN",
+                                  "--usage-log", usage, "--json", *FULL))
+        self.assertEqual(out["material_id"], "19351A01")
+        self.assertEqual(out["files"], {
+            "9x16": "KOA_19351A01_916_EN_ZHY^WW_20261207_FP_突围.mp4",
+            "16x9": "KOA_19351A01_169_EN_ZHY^WW_20261207_FP_突围.mp4",
+            "1x1": "KOA_19351A01_11_EN_ZHY^WW_20261207_FP_突围.mp4"})
+        self.assertTrue(out["name_complete"])
+        row = self.ledger_row()
+        self.assertEqual((row["material_number"], row["material_id"]), ("19351", "19351A01"))
+        self.assertEqual(row["variants"], ["K2-20261223-01_v2_9x16_EN"])
+        rec = json.loads(usage.read_text(encoding="utf-8"))
+        self.assertEqual(rec["material_id"], "19351A01")
+        self.assertFalse(log.validate(log.normalize(rec, {})))
+        # 重复执行同一绑定不再取新号，且不把完整文件名降级
+        again = json.loads(self.cli("pool", "assign", "--asset-id", "K2-20261223-01", "--json"))
+        self.assertTrue(again["reused"])
+        self.assertEqual(again["files"]["9x16"], "KOA_19351A01_916_EN_ZHY^WW_20261207_FP_突围.mp4")
+        self.assertEqual(self.pool_data()["entries"][1]["status"], "available")
+
+    def test_language_suffix_and_multiple_variants_under_one_asset(self):
+        self.cli("pool", "import", "19351A01", "19351A02", "19351A03")
+        self.assertEqual(ledger.base_id("K2-20261223-01_v2_9x16_EN"), "K2-20261223-01")
+        self.cli("record", "ledger", "--asset-id", "K2-20261223-01_v2_9x16_EN", "--ledger", self.ledger)
+        usage = self.usage()
+        self.cli("pool", "assign", "--asset-id", "K2-20261223-01", "--usage-log", usage, *FULL)
+        jp = json.loads(self.cli("pool", "assign", "--asset-id", "K2-20261223-01_JP", "--usage-log", usage, "--json", *FULL))
+        self.assertEqual((jp["material_id"], jp["language"]), ("19351A02", "JP"))
+        self.assertEqual(jp["files"]["16x9"], "KOA_19351A02_169_JP_ZHY^WW_20261207_FP_突围.mp4")
+        b = json.loads(self.cli("pool", "assign", "--asset-id", "K2-20261223-01", "--variant", "B",
+                                "--usage-log", usage, "--json"))
+        self.assertEqual(b["material_id"], "19351A03")
+        self.assertFalse(b["name_complete"])
+        row = self.ledger_row()
+        self.assertEqual(row["material_id"], "19351A01")
+        self.assertEqual([o["material_id"] for o in row["official"]], ["19351A01", "19351A02", "19351A03"])
+        rec = json.loads(usage.read_text(encoding="utf-8"))
+        self.assertEqual(rec["material_id"], "19351A01")
+        self.assertEqual(rec["material_ids"], ["19351A01", "19351A02", "19351A03"])
+        self.assertFalse(log.validate(log.normalize(rec, {})))
+
+    def test_double_assignment_and_manual_fill_are_refused(self):
+        self.cli("pool", "import", "19351A01", "19351A02")
+        self.cli("pool", "assign", "--asset-id", "K2-20261223-01")
+        self.assertIn("不能重复分配", self.cli("pool", "assign", "--asset-id", "K2-20261229-02", "--id", "19351A01", rc=2))
+        self.assertIn("不在号池", self.cli("pool", "assign", "--asset-id", "K2-20261229-02", "--id", "19999A01", rc=2))
+        self.assertIn("不手工填写", self.cli("record", "ledger", "--asset-id", "K2-20261223-01",
+                                            "--ledger", self.ledger, "--material-id", "19351A02", rc=2))
+        dry = json.loads(self.cli("pool", "assign", "--asset-id", "K2-20261229-02", "--dry-run", "--json"))
+        self.assertEqual(dry["material_id"], "19351A02")
+        self.assertEqual(self.pool_data()["entries"][1]["status"], "available")
+        self.cli("pool", "assign", "--asset-id", "K2-20261229-02")
+        self.assertIn("没有可用", self.cli("pool", "assign", "--asset-id", "K2-20261229-03", rc=2))
+
+    def test_release_and_void_keep_history(self):
+        self.cli("pool", "import", "19351A01", "19351A02")
+        usage = self.usage()
+        self.cli("pool", "assign", "--asset-id", "K2-20261223-01", "--usage-log", usage)
+        self.assertIn("无需释放", self.cli("pool", "release", "--id", "19351A02", "--reason", "x", rc=2))
+        self.cli("pool", "release", "--id", "19351A01", "--reason", "成片取消", "--usage-log", usage)
+        entries = {e["material_id"]: e for e in self.pool_data()["entries"]}
+        self.assertEqual(entries["19351A01"]["status"], "available")
+        self.assertEqual([h["action"] for h in entries["19351A01"]["history"]], ["import", "assign", "release"])
+        row = self.ledger_row()
+        self.assertIsNone(row["material_id"])
+        self.assertEqual(row["official"][0]["status"], "released")
+        self.assertEqual(json.loads(usage.read_text(encoding="utf-8"))["material_id"], "")
+        self.cli("pool", "void", "--id", "19351A01", "--reason", "号码作废")
+        self.assertIn("已作废", self.cli("pool", "assign", "--asset-id", "K2-20261229-02", "--id", "19351A01", rc=2))
+        data = json.loads(self.cli("pool", "list", "--json"))
+        self.assertEqual(data["counts"], {"available": 1, "assigned": 0, "void": 1})
+
+    def test_rename_final_videos_into_material_folder(self):
+        self.cli("pool", "import", "19431U01")
+        finals = self.root / "finals"
+        finals.mkdir()
+        for name in ("final_9x16.mp4", "final_16x9.mp4", "final_1x1.mp4"):
+            (finals / name).write_bytes(b"video-" + name.encode())
+        self.cli("pool", "assign", "--asset-id", "K2-20261223-01", "--rename-dir", finals, *FULL)
+        folder = finals / "19431U01"
+        self.assertEqual(sorted(p.name for p in folder.iterdir()), [
+            "KOA_19431U01_11_EN_ZHY^WW_20261207_FP_突围.mp4",
+            "KOA_19431U01_169_EN_ZHY^WW_20261207_FP_突围.mp4",
+            "KOA_19431U01_916_EN_ZHY^WW_20261207_FP_突围.mp4"])
+        self.assertTrue((finals / "final_9x16.mp4").exists())
+        self.assertIn("不覆盖", self.cli("pool", "assign", "--asset-id", "K2-20261223-01", "--rename-dir", finals, rc=2))
+
+    def test_usage_log_rejects_made_up_material_id_and_accepts_language_suffix(self):
+        rec = json.loads(self.usage("K2-20261223-01_EN").read_text(encoding="utf-8"))
+        self.assertFalse(log.validate(log.normalize(rec, {})))
+        self.assertTrue(log.validate(log.normalize(dict(rec, material_id="hand-filled"), {})))
+        self.assertFalse(log.validate(log.normalize(dict(rec, material_id="19431U01"), {})))
+
+    def test_doctor_reports_pool_and_unified_version(self):
+        self.assertEqual(VERSION, "0.4.0")
+        self.assertEqual(doctor.version_check(SKILL / "SKILL.md")[0], "PASS")
+        rows = {item: (status, detail) for status, item, detail in doctor.run(
+            json.loads(self.config.read_text(encoding="utf-8")), self.config, "test", None)}
+        self.assertIn("尚未建立", rows["正式号池"][1])
+        self.cli("pool", "import", "19351A01")
+        rows = {item: (status, detail) for status, item, detail in doctor.run(
+            json.loads(self.config.read_text(encoding="utf-8")), self.config, "test", None)}
+        self.assertEqual(rows["正式号池"][0], "OK")
+        self.assertIn("可用 1", rows["正式号池"][1])
+        self.pool.write_text("{}", encoding="utf-8")
+        rows = {item: (status, detail) for status, item, detail in doctor.run(
+            json.loads(self.config.read_text(encoding="utf-8")), self.config, "test", None)}
+        self.assertEqual(rows["正式号池"][0], "FAIL")
+
+
+if __name__ == "__main__":
+    unittest.main()
