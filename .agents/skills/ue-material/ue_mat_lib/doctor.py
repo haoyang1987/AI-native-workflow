@@ -1,0 +1,195 @@
+"""ue-mat doctor：环境体检。逐项输出 OK / WARN / FAIL。"""
+import json
+import os
+import platform
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+from . import config as C
+
+OK, WARN, FAIL = "OK", "WARN", "FAIL"
+
+
+def _is_network_path(p):
+    s = str(p)
+    if s.startswith("\\\\") or s.startswith("//"):
+        return True
+    if os.name == "nt" and len(s) >= 2 and s[1] == ":":
+        try:
+            import ctypes
+            drive = s[:2] + "\\"
+            # DRIVE_REMOTE = 4
+            return ctypes.windll.kernel32.GetDriveTypeW(drive) == 4
+        except Exception:
+            return False
+    return False
+
+
+def _free_gb(p):
+    try:
+        probe = Path(p)
+        while not probe.exists() and probe.parent != probe:
+            probe = probe.parent
+        return shutil.disk_usage(str(probe)).free / (1024 ** 3)
+    except OSError:
+        return None
+
+
+def _tool_version(cmd, args):
+    exe = shutil.which(cmd)
+    if not exe:
+        return None, None
+    try:
+        p = subprocess.run([exe] + args, capture_output=True, text=True, timeout=20, encoding="utf-8", errors="replace")
+        line = ((p.stdout or "") + (p.stderr or "")).strip().splitlines()
+        return exe, (line[0].strip() if line else "")
+    except (OSError, subprocess.SubprocessError):
+        return exe, ""
+
+
+def run(cfg, cfg_path, cfg_source, cfg_err, overrides=None):
+    overrides = overrides or {}
+    rows = []
+
+    def add(status, item, detail):
+        rows.append((status, item, detail))
+
+    v = sys.version_info
+    add(OK if v >= (3, 9) else FAIL, "Python 版本", "%d.%d.%d（需要 3.9 及以上）" % (v.major, v.minor, v.micro))
+    add(OK, "操作系统", "%s %s" % (platform.system(), platform.release()))
+
+    if cfg_err:
+        add(FAIL, "配置文件", cfg_err)
+    elif cfg_path is None:
+        add(FAIL, "配置文件", "没有找到 local.config.json。可用 --config 或环境变量 UE_MAT_CONFIG 指定，或从 config.example.json 复制后填写。")
+    else:
+        add(OK, "配置文件", "%s（来自%s）" % (cfg_path, cfg_source))
+
+    if cfg_path is not None and not cfg_err:
+        for key, (label, required) in C.KNOWN_KEYS.items():
+            if key in ("usage_logs_branch", "usage_logs_remote", "skill_version"):
+                continue
+            val = overrides.get(key) or cfg.get(key)
+            if key not in cfg and not overrides.get(key):
+                add(FAIL if required else WARN, "配置项 " + key, "缺少（%s）" % label)
+            elif C.is_placeholder(val):
+                add(FAIL if required else WARN, "配置项 " + key, "还是占位符，未填写（%s）" % label)
+            else:
+                add(OK, "配置项 " + key, "已填写（%s）" % label)
+
+    def path_check(key, label, mode):
+        val = overrides.get(key) or C.pick(None, cfg, key)
+        if not val:
+            add(FAIL, label, "未配置 " + key)
+            return None
+        p = Path(val).expanduser()
+        if not p.exists():
+            add(FAIL, label, "路径不可达：" + str(p))
+            return p
+        if mode == "read":
+            readable = os.access(str(p), os.R_OK)
+            add(OK if readable else FAIL, label, ("可读：" if readable else "存在但不可读：") + str(p))
+        else:
+            add(OK, label, "可达：" + str(p))
+        return p
+
+    ro = path_check("nas_readonly_source", "NAS 只读资产源", "read")
+    if ro is not None and ro.is_dir():
+        try:
+            n = sum(1 for _ in ro.iterdir())
+            add(OK, "NAS 只读资产源目录项", "%d 项（只读检查，未写入）" % n)
+        except OSError as e:
+            add(FAIL, "NAS 只读资产源目录项", "无法列出：" + str(e))
+
+    wr = overrides.get("nas_writable_index_root") or C.pick(None, cfg, "nas_writable_index_root")
+    if not wr:
+        add(FAIL, "NAS 可写资产库区", "未配置 nas_writable_index_root")
+    else:
+        p = Path(wr).expanduser()
+        if p.exists():
+            add(OK, "NAS 可写资产库区", "可达：" + str(p))
+        elif p.parent.exists():
+            add(WARN, "NAS 可写资产库区", "目录尚不存在，上级目录可达：" + str(p))
+        else:
+            add(FAIL, "NAS 可写资产库区", "路径不可达：" + str(p))
+
+    tmp = overrides.get("local_temp_project_dir") or C.pick(None, cfg, "local_temp_project_dir")
+    if not tmp:
+        add(FAIL, "本机临时解压目录", "未配置 local_temp_project_dir。请填本机剩余空间大的本地盘目录，不要填 NAS。")
+    else:
+        p = Path(tmp).expanduser()
+        if _is_network_path(p) or (ro is not None and _under(p, ro)) or (wr and _under(p, Path(wr))):
+            add(FAIL, "本机临时解压目录", "指向网络盘或 NAS，禁止往 NAS 解压：" + str(p))
+        elif p.exists() and p.is_dir():
+            writable = os.access(str(p), os.W_OK)
+            free = _free_gb(p)
+            msg = "%s，剩余 %.1f GB" % (p, free) if free is not None else str(p)
+            if not writable:
+                add(FAIL, "本机临时解压目录", "不可写：" + msg)
+            elif free is not None and free < 60:
+                add(WARN, "本机临时解压目录", "可写，但剩余空间偏小（单个工程包可能超过 50 GB）：" + msg)
+            else:
+                add(OK, "本机临时解压目录", "可写：" + msg)
+        elif p.parent.exists():
+            free = _free_gb(p)
+            add(WARN, "本机临时解压目录", "目录尚不存在，上级目录可达，使用前需创建：%s%s" % (
+                p, "，剩余 %.1f GB" % free if free is not None else ""))
+        else:
+            add(FAIL, "本机临时解压目录", "路径不可达：" + str(p))
+
+    ue = C.pick(None, cfg, "ue_editor_path")
+    if not ue:
+        add(WARN, "UE 编辑器", "未配置 ue_editor_path")
+    else:
+        add(OK if Path(ue).expanduser().exists() else WARN, "UE 编辑器", str(ue) + ("" if Path(ue).expanduser().exists() else "（路径不存在）"))
+
+    exe, ver = _tool_version("git", ["--version"])
+    add(OK if exe else FAIL, "git", ver if exe else "未找到 git（更新 skill、同步使用记录需要）")
+
+    seven = None
+    for name in ("7z", "7za", "7zz"):
+        exe, ver = _tool_version(name, [])
+        if exe:
+            seven = (exe, ver)
+            break
+    add(OK if seven else WARN, "7z", (seven[0] + " " + seven[1]).strip() if seven else "未找到 7z（P1 解压 KOA 工程包需要）")
+
+    rar = None
+    for name in ("WinRAR", "winrar", "Rar", "rar", "unrar", "UnRAR"):
+        exe, ver = _tool_version(name, [])
+        if exe:
+            rar = exe
+            break
+    if not rar and os.name == "nt":
+        for cand in (r"C:\Program Files\WinRAR\WinRAR.exe", r"C:\Program Files\WinRAR\Rar.exe",
+                     r"C:\Program Files (x86)\WinRAR\WinRAR.exe"):
+            if Path(cand).exists():
+                rar = cand
+                break
+    add(OK if rar else WARN, "WinRAR", rar if rar else "未找到 WinRAR / rar / unrar（P1 解压 rar 工程包时需要）")
+
+    ps = shutil.which("powershell") or shutil.which("pwsh")
+    add(OK if ps else WARN, "PowerShell", ps if ps else "未找到 PowerShell（Windows 上安装和更新 skill 需要）")
+
+    return rows
+
+
+def _under(child, parent):
+    try:
+        c = os.path.normcase(os.path.abspath(str(child)))
+        p = os.path.normcase(os.path.abspath(str(parent)))
+        return c == p or c.startswith(p.rstrip("\\/") + os.sep)
+    except (OSError, ValueError):
+        return False
+
+
+def format_rows(rows):
+    width = max(len(r[1]) for r in rows) if rows else 0
+    lines = ["[%s] %s：%s" % (s, item.ljust(width), detail) for s, item, detail in rows]
+    n_fail = sum(1 for r in rows if r[0] == FAIL)
+    n_warn = sum(1 for r in rows if r[0] == WARN)
+    lines.append("")
+    lines.append("体检结果：OK %d，WARN %d，FAIL %d" % (len(rows) - n_fail - n_warn, n_warn, n_fail))
+    return "\n".join(lines), n_fail, n_warn

@@ -1,11 +1,20 @@
 {
+  "_comment": "ue-mat 本机配置模板。复制为 local.config.json 后按本机情况填写。local.config.json 不入库。尖括号占位符表示未填写。所有本机和内网路径只写在 local.config.json 里。",
   "member_alias": "<your_alias>",
   "ue_editor_path": "<ue_editor_path>",
   "asset_library_root": "<asset_library_root>",
   "asset_share_url": "<asset_share_url_if_any>",
+  "nas_readonly_source": "<nas_readonly_source_path>",
+  "nas_readonly_note": "公司 NAS 只读资产源，按素材编号存放工程压缩包。只读，禁止写入、删除或改名。具体地址由负责人在安装时告知，只填进 local.config.json。",
+  "nas_writable_index_root": "<nas_writable_index_root>",
+  "nas_writable_note": "NAS 上唯一允许写入资产库和日志的目录。和只读源不是同一个位置。",
+  "local_temp_project_dir": "<local_temp_project_dir>",
+  "local_temp_project_note": "按需拷贝的单套场景和角色只解压到本机临时目录。首次执行时由制作人选一次自己电脑上剩余空间大的本地盘目录，之后直接复用。必须是本机磁盘，绝不往 NAS 解压。做完只清理 ue-mat 自己登记的临时目录。",
   "output_root": "<output_root>",
   "repo_root": "<repo_root>",
   "usage_logs_branch": "ue-usage-logs",
   "usage_logs_remote": "origin",
-  "skill_version": "0.1.0"
+  "skill_version": "0.1.0",
+  "skill_install_dir": "<skill_install_dir_optional_default_user_skills_dir>",
+  "ue_mat_version": "0.1.0-p0"
 }
