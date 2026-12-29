@@ -5,17 +5,17 @@ description: 团队成员在自己电脑上用 Codex 和 UE 制作 UE 视频素�
 
 # UE 素材制作（团队版）
 
-skill 版本：`0.1.0`
+skill 版本：`0.3.0`
 
-业务规则以仓库 `main` 的 [UE 线](../../../workflow/lines/ue.md) 和 [UE 规格卡模板](../../../workflow/lines/ue-spec-card.md) 为准。本文件只写团队成员照着做的顺序和硬规则。
+**只认团队包的版本。** 唯一版本源为 `ue_mat_lib/__init__.py` 的 `VERSION`。上方展示行随包同步，`doctor` 与自动测试核对两者。保持公开仓库，真实路径只在本机配置和内部说明里使用。制作流程见 [UE 线](../../../workflow/lines/ue.md) 和 [UE 规格卡模板](../../../workflow/lines/ue-spec-card.md)。每条素材由制作人负责，过程改动自行确认，不加抽查节点。
 
 ## 开工前
 
 1. 读本机配置 `local.config.json`（和本文件在同一目录）。它不入库，由 `config.example.json` 复制后填写。里面有本机 UE 路径、资产库位置、输出目录、制作人代号、仓库克隆目录和使用记录分支。
 2. **所有本机和内网路径一律从 `local.config.json` 读取。** 不要把内网地址、NAS 路径、Share Creators 链接写进仓库、提交说明或使用记录。
 3. 缺配置或缺路径时先停下来问，不要猜路径，也不要改用别的目录。
-4. 确认素材编号：叫号前用内部编号 `<项目>-<立项日期>-<两位序号>`，例如 `K2-20261229-01`。轮次和画幅只加 `_v2`、`_9x16` 这类后缀。正式叫号后回填系统返回的编号，不另造第二套号。
-5. 只读资产源和可写索引区从 `local.config.json` 读取。索引查 NAS 只读源。开工时只把选中的单套场景和角色按需只读拷到本机临时工程，做完清理临时副本。不要写入 NAS 只读源。NAS 上只允许往配置里的可写资产库目录写资产库和日志。
+4. 确认素材编号：叫号前用内部编号 `<项目>-<立项日期>-<两位序号>`，例如 `K2-20261229-01`。轮次和画幅只加 `_v2`、`_9x16` 这类后缀。`material_id` 留空，等正式叫号 skill 自动回填，不手工对数。
+5. 资产只在 NAS。每人申请 `nas_readonly_source` 对应项目场景、角色、工程包目录的列举和读取权限，获批后直接用。另申请 `nas_writable_index_root` 的缩略图映射读取和共享状态表读写权限，该目录不存资产或日志。【待浩洋确认：NAS 权限审批人与申请入口】
 6. 首次执行时，如果 `local.config.json` 里的 `local_temp_project_dir` 没有配置或仍是占位符，先问制作人：临时解压工程放在自己电脑上哪个剩余空间大的本地盘目录？不要选 NAS 或网络盘，绝不往 NAS 解压。拿到路径后交给 `ue-mat`（安装、更新或体检时带上这个本机目录）。`ue-mat` 会校验它是本机盘，写进 `local.config.json`，以后直接复用，不再询问。`ue-mat` 提示需要先配置这个目录时，按这一条询问制作人，不要自己猜路径。
 
 ## 固定步骤交给 ue-mat
@@ -25,22 +25,22 @@ skill 版本：`0.1.0`
 | 固定步骤 | 交给 |
 | --- | --- |
 | 安装、更新 | `ue-mat install`、`ue-mat update`。仍由原安装脚本执行，已有 `local.config.json` 不会被覆盖。装好或更新后跑一次 `ue-mat doctor`，把不通过的项告诉制作人 |
-| 示意图、layout、成片的自动检查 | `ue-mat qc check --run-dir <本轮导出目录> --report-dir <本轮报告目录>`。导出目录按统一规范放逐帧、事件、规格和资产清单。有不通过项，或有数据不足，都不算通过，把这些项交给制作人看。AI 看片不变 |
+| 示意图、layout、成片的自动检查 | `ue-mat qc check --run-dir <本轮导出目录> --report-dir <本轮报告目录>`。导出目录按统一规范放逐帧、事件、规格和资产清单。有不通过项，或有数据不足，都不算通过，把这些项交给制作人看。AI 看片分工见下文 |
 | 制作档案 | `ue-mat record build --asset-id <素材编号> --round 示意图=<目录> --round layout=<目录> --round 成片=<目录> --spec-card <规格卡> --qc-report <自动检查报告> --ai-review <AI 看片结果>` |
 | 使用记录脱敏预览 | `ue-mat log check --input <本条素材的记录草稿.json>` |
 | 使用记录推送 | 制作人确认预览后：`ue-mat log sync --input <本条素材的记录草稿.json>` |
-| 选景时查 NAS 压缩包索引 | `ue-mat asset index` 建或增量刷新索引，`ue-mat asset list` 按编号、关键字、类型查包。索引只存在本机，不进公开仓库 |
+| 选景时查 NAS 压缩包索引 | `ue-mat asset index` 建或增量刷新索引，`ue-mat asset list` 按编号、关键字、类型查包，复用已核验状态。用 `ue-mat asset status list / get / set` 查缺项或登记结果，见[共享状态表](../../../topics/ue-asset-library/README.md)。索引只存在本机，不进公开仓库 |
 | 按需从 NAS 拉取素材包 | `ue-mat asset pull`。只读拷贝选中的那一个包，解压到本机临时目录 `local_temp_project_dir`，绝不往 NAS 解压。先用预演看选包和空间，再正式拉取 |
 | 做完清理临时副本 | `ue-mat asset clean`。先预演列出删除范围，核对后正式清理。只删本工具登记过的临时目录 |
 | 三尺寸导出 | `ue-mat render sizes`。定稿工程里预先放好三画幅相机 `CAM_9x16`、`CAM_16x9`、`CAM_1x1`，按各画幅相机原生重渲，不靠裁切。先预演检查相机清单，正式导出后仍要看片确认构图 |
-| 台账回填 | `ue-mat record ledger`。叫号前登记两段式内部编号，正式叫号后把系统返回的编号回填到同一条记录，不另造第二套号 |
+| 台账登记 | `ue-mat record ledger` 只登记内部编号和变体，正式号字段预留 |
 
 以上固定步骤都已收进 `ue-mat`。同事照旧用白话跟 Codex 沟通即可，由 Codex 在背后调用。
 
 ## 开工前读知识包
 
-- 开工前读仓库 `main` 的 `knowledge/creative-playbook.md`（创意规则，编号 `CP-xx`）、`knowledge/ue-production-lessons.md`（UE 制作规则和踩坑，编号 `UE-xx`），以及对应项目的快照 `knowledge/project-snapshots/<项目>.md`。
-- 填规格卡时写上「本次引用规律 ID」和「本次验证假设」，一条素材只测一个变量。引用的规律要和本条素材的项目、玩法对得上。
+- 开工前读与团队包对应的 `knowledge/creative-playbook.md`（创意规则，编号 `CP-xx`）、`knowledge/ue-production-lessons.md`（UE 制作规则和踩坑，编号 `UE-xx`），以及对应项目的快照 `knowledge/project-snapshots/<项目>.md`。
+- 填规格卡时写上「本次引用规律 ID」和「本次验证假设」，一条素材只测一个变量。用 `ue-mat rule fill --input 草稿.md --out 规格卡.md` 给每处编号自动带上知识包标题原文，再用 `ue-mat rule check --input 规格卡.md` 校验。示例为 `CP-02：让观众能说出「做了什么、哪件事因此变得可行」`。安装在仓库外时配置 `repo_root` 或传 `--knowledge`。
 - 收尾写使用记录时，顺带写一句引用的规律好不好用、为什么。不写投放金额和内部链接。
 
 ## 制作步骤
@@ -58,7 +58,7 @@ skill 版本：`0.1.0`
 | 9. 制作档案与使用记录 | 用 `ue-mat record build` 写制作档案，再用 `ue-mat log check` / `ue-mat log sync` 同步一份使用记录，见下文 | 不新增确认 |
 
 - 示意图和 layout 前的自动检查、AI 看片是制作自查，不额外增加确认环节。同一步自查退回最多 3 次，还不过就带着问题由制作人自行判断是否继续。
-- AI 看片用能直接看视频的模型。意见只整理成建议清单，由制作人自行勾选要改哪几条。
+- AI 看片多半只看抽帧，只负责构图、可读性和节奏。按[看片模板](../../../workflow/lines/ue-ai-review.md)逐条写规则编号、时码、证据与建议，制作人自行勾选。开火同步、受击反馈、打击感全部交给 `ue-mat qc` [事件检查](../../../workflow/lines/ue.md#事件检查和问题编号)，AI 不代判。每个检查问题都要带规则编号。
 - 构图、颜色、位置这类小改，先出关键帧或低清短片，确认后再正式渲染。
 
 ## 硬规则
@@ -96,11 +96,13 @@ skill 版本：`0.1.0`
 2. 生成使用记录。先用 `ue-mat log check --input <本条素材的记录草稿.json>` 做脱敏检查并预览，不写入、不推送。
 3. 制作人确认预览没问题后，再用 `ue-mat log sync --input <本条素材的记录草稿.json>` 推送到使用记录分支。
 
-- 记录只写：制作人代号、日期、项目、素材编号、做到哪一步、用到的资产类型和编号、各步轮数、耗时、检查结果、通过 / 返工 / 放弃、卡点和一条经验。
-- 不写内网地址、NAS 或 Share Creators 路径、IP、密钥、投放金额和内部表格链接。脚本发现这些内容会拒绝写入，按提示删掉后再跑。
-- 推送时用临时工作区切到使用记录分支，只提交自己目录下的这一份记录，不改变当前工作目录所在的分支。
-- 推送失败时保留本地记录文件，说明失败原因，不要改推到别的分支。
+- 用 [v2 模板](usage_log_template.json) 记内部编号、总耗时与各步轮数、卡点、结果、引用的 `referenced_rule_ids` 和 `tested_hypothesis`。旧 v1 记录可直接校验和汇总。
+- 每个实际确认节点在 `confirmation_nodes` 里记阶段、AI 建议清单、制作人勾选的原建议、实际参数变化（`param`、`old_value`、`new_value`）和原因（构图 / 节奏 / 资产 / 动作 / 特效 / 声音 / 其他）。没有建议或改动填空数组。
+- 从自动报告取 `qc_rule_ids`，从看片记录取 `ai_rule_ids`，每个问题计一次。公开记录不含任何内网地址、路径、内部表格、金额、密钥或原始明细。
+- `log sync` 默认直推 `ue-usage-logs`。无写权限时用 gh 自动 Fork、推个人分支、向上游 `ue-usage-logs` 提 PR。缺 gh 或未登录时按打印的提交号与命令手动完成，不合并。网络或冲突错误先保留本地草稿。两路预演分别加 `--dry-run --route direct`、`--dry-run --route fork`，都不联网。
+- `ue-mat log weekly-summary --input usage-logs --week 2026-W53 --feedback 反馈.csv --out 周报.md` 从本地记录和反馈导出统计每个规则编号的频次，附最多 3 条 skill 修订建议。未提供反馈文件时标缺失。
+- 试点记首条成片耗时、每步返工轮数、卡点数、制作人打分。正式叫号 skill 接入后再增加「投放结果对同期」。
 
 ## 安装与更新
 
-安装用 `ue-mat install`，更新用 `ue-mat update`。它们调用原来的 `install_or_update.ps1`，从仓库 `main` 取最新的本 skill，放到本机 Codex skills 目录。已有的 `local.config.json` 会保留，不会被覆盖。首次执行时如果还没配置本机临时解压目录，先按「开工前」第 6 条问制作人。装好或更新后跑一次 `ue-mat doctor`。
+从解压的团队包运行 `ue-mat install` 或 `ue-mat update`，也可用 `--source-dir` 指定团队包目录。已有 `local.config.json` 保留。首次执行先按开工前第 6 条配置临时目录。更新后跑 `ue-mat doctor`，版本不一致按团队包重新更新，别单独替换脚本。

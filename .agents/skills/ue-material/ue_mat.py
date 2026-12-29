@@ -5,6 +5,7 @@
 仅使用 Python 3 标准库。所有本机和内网路径从 local.config.json 读取。
 """
 import argparse
+from contextlib import redirect_stdout
 import json
 import os
 import shutil
@@ -17,7 +18,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 from ue_mat_lib import VERSION, config as C, doctor, qc, record  # noqa: E402
-from ue_mat_lib import assets, storage, ledger, render  # noqa: E402
+from ue_mat_lib import asset_status, assets, storage, ledger, render, rules  # noqa: E402
 from ue_mat_lib.local import local_path  # noqa: E402
 
 VENDOR = HERE / "vendor"
@@ -35,7 +36,7 @@ def err(msg, code=2):
 
 
 def add_config_arg(p):
-    p.add_argument("--config", help="本机配置 local.config.json 路径（也可用环境变量 UE_MAT_CONFIG）")
+    p.add_argument("--config", default=argparse.SUPPRESS, help="本机配置 local.config.json 路径（也可用环境变量 UE_MAT_CONFIG）")
 
 
 def get_cfg(a):
@@ -120,8 +121,8 @@ def find_installer(explicit):
     if explicit:
         p = Path(explicit).expanduser()
         return p if p.is_file() else None
-    cands = [VENDOR / "install_or_update.ps1",
-             HERE / "install_or_update.ps1",
+    cands = [HERE / "install_or_update.ps1",
+             VENDOR / "install_or_update.ps1",
              Path.home() / ".agents" / "skills" / "ue-material" / "install_or_update.ps1"]
     for p in cands:
         if p.is_file():
@@ -136,8 +137,12 @@ def cmd_install(a, mode):
     cfg, cfg_path, _, cfg_err = get_cfg(a)
     ps = a.powershell or shutil.which("powershell") or shutil.which("pwsh") or "powershell"
     cmd = [ps, "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(script)]
+    if not a.source_dir and not a.ref:
+        if a.repo_url:
+            return err("请指定团队包对应的 --ref 或 --source-dir")
+        a.source_dir = HERE
     if a.source_dir:
-        cmd += ["-SourceDir", str(Path(a.source_dir).expanduser())]
+        cmd += ["-SourceDir", str(Path(a.source_dir).expanduser().resolve())]
     else:
         if a.repo_url:
             cmd += ["-RepoUrl", a.repo_url]
@@ -178,7 +183,8 @@ def cmd_install(a, mode):
 def cmd_doctor(a):
     cfg, cfg_path, cfg_source, cfg_err = get_cfg(a)
     if getattr(a, "temp_dir", None) or C.is_placeholder(cfg.get("local_temp_project_dir")):
-        rc, cfg, cfg_path = ensure_temp_dir(a, cfg, cfg_path, cfg_err)
+        with redirect_stdout(sys.stderr if a.json else sys.stdout):
+            rc, cfg, cfg_path = ensure_temp_dir(a, cfg, cfg_path, cfg_err)
         if rc == 2:
             return rc
         if rc == 0:
@@ -199,24 +205,35 @@ def cmd_doctor(a):
 
 # ---------------------------------------------------------------- log
 def cmd_log(a, mode):
-    script = VENDOR / "sync_usage_log.py"
+    script = HERE / "sync_usage_log.py"
     if not script.is_file():
-        script = HERE / "sync_usage_log.py"
+        script = VENDOR / "sync_usage_log.py"
     if not script.is_file():
         return err("找不到 sync_usage_log.py（应和 ue_mat.py 在同一目录，或在 vendor/ 下）")
     cfg, cfg_path, _, cfg_err = get_cfg(a)
+    if cfg_err:
+        return err(cfg_err)
     cmd = [sys.executable, str(script)]
-    if cfg_path and not cfg_err:
+    if cfg_path:
         cmd += ["--config", str(cfg_path)]
     if a.input:
         cmd += ["--input", a.input]
     if a.out:
         cmd += ["--out", a.out]
+    if mode == "weekly-summary":
+        cmd.append("--weekly-summary")
+        if a.week:
+            cmd += ["--week", a.week]
+        if a.feedback:
+            cmd += ["--feedback", a.feedback]
+        return subprocess.run(cmd).returncode
+    if mode == "sync":
+        cmd += ["--route", a.route]
     for k in a.fields or []:
         if k != "--":
             cmd.append(k)
     if mode == "check":
-        cmd.append("--dry-run")
+        cmd.append("--check")
     elif a.dry_run:
         cmd.append("--dry-run")
     else:
@@ -224,13 +241,13 @@ def cmd_log(a, mode):
         if a.replace:
             cmd.append("--replace")
     if mode == "check":
-        print("ue-mat log check：只做字段校验和脱敏扫描，不写入、不推送。")
+        print("ue-mat log check：只做字段校验和脱敏扫描，指定 --out 才另存本地，不推送。")
     elif a.dry_run:
         print("ue-mat log sync --dry-run：校验并预览，不推送。")
     else:
         print("ue-mat log sync：校验通过后推送到使用记录分支。推送前应先让制作人看过脱敏预览。")
     if a.show_command:
-        print("命令：" + subprocess.list2cmdline(cmd))
+        print("命令：" + subprocess.list2cmdline(cmd[:2]) + "（省略路径和记录字段）")
     sys.stdout.flush()
     p = subprocess.run(cmd)
     return p.returncode
@@ -332,6 +349,8 @@ def cmd_p1(a):
             return ledger.run(a, cfg)
         if a.command == "render":
             return render.run(a, cfg)
+        if a.action == "status":
+            return asset_status.run(a, cfg)
         if a.action == "index":
             return assets.refresh(a, cfg)
         if a.action == "list":
@@ -354,6 +373,7 @@ def build_parser():
     ap = argparse.ArgumentParser(prog="ue-mat", description="UE 素材生产流程统一命令行（P1）。路径从 local.config.json 读取。")
     ap.add_argument("--version", action="version", version="ue-mat " + VERSION)
     add_config_arg(ap)
+    ap.set_defaults(config=None)
     ap.add_argument("--temp-dir", help="本机临时解压工程目录。首次运行未配置时由 Codex 询问制作人后传入；校验为本机盘后写入 local.config.json")
     ap.add_argument("--non-interactive", action="store_true", help="不在终端里提问，未配置时直接提示并用退出码 5 返回")
     sub = ap.add_subparsers(dest="command", metavar="<命令>")
@@ -366,26 +386,33 @@ def build_parser():
         p.add_argument("--source-dir", help="本地团队包目录（对应安装脚本 -SourceDir）")
         p.add_argument("--dest-root", help="skill 安装根目录（对应 -DestRoot，默认用户目录下 .agents/skills）")
         p.add_argument("--repo-url", help="仓库地址（对应 -RepoUrl，默认安装脚本内置值）")
-        p.add_argument("--ref", help="分支（对应 -Ref，默认 main）")
-        p.add_argument("--installer", help="install_or_update.ps1 路径，默认用随包 vendor 副本")
+        p.add_argument("--ref", help="团队包指定的发布引用，默认使用本地包")
+        p.add_argument("--installer", help="install_or_update.ps1 路径，优先用同目录脚本，兼容 vendor 副本")
         p.add_argument("--powershell", help="PowerShell 可执行文件，默认 powershell 或 pwsh")
         p.add_argument("--temp-dir", default=argparse.SUPPRESS, help="本机临时解压工程目录，校验为本机盘后写入 local.config.json")
         p.add_argument("--non-interactive", action="store_true", default=argparse.SUPPRESS, help="不在终端里提问")
         p.set_defaults(func=lambda a, m=mode: cmd_install(a, m))
 
-    p = sub.add_parser("doctor", help="环境体检", description="逐项检查 Python、配置、NAS 只读源、可写区、本机临时解压目录和外部工具。有 FAIL 时退出码 1。")
+    p = sub.add_parser("doctor", help="环境体检", description="逐项检查 Python、配置、NAS 只读源、缩略图映射和共享状态表、本机临时解压目录和外部工具。有 FAIL 时退出码 1。")
     add_config_arg(p)
     p.add_argument("--nas-readonly-source", help="覆盖配置里的 nas_readonly_source")
-    p.add_argument("--nas-writable-index-root", help="覆盖配置里的 nas_writable_index_root")
+    p.add_argument("--nas-writable-index-root", help="缩略图映射和共享状态表目录，不存资产")
     p.add_argument("--temp-dir", "--local-temp-project-dir", dest="temp_dir", default=argparse.SUPPRESS,
                    help="本机临时解压工程目录；未配置时校验为本机盘后写入 local.config.json")
     p.add_argument("--non-interactive", action="store_true", default=argparse.SUPPRESS, help="不在终端里提问")
     p.add_argument("--json", action="store_true", help="以 JSON 输出")
     p.set_defaults(func=cmd_doctor)
 
+    rules.add_parser(sub)
     lg = sub.add_parser("log", help="使用记录脱敏检查与同步", description="收口 sync_usage_log.py。")
-    lsub = lg.add_subparsers(dest="action", metavar="<check|sync>", required=True)
-    for mode, text in (("check", "只做字段校验和脱敏扫描，不写入、不推送"),
+    lsub = lg.add_subparsers(dest="action", required=True)
+    p = lsub.add_parser("weekly-summary", help="按规则编号汇总一周使用记录与本地问题反馈")
+    p.add_argument("--input", required=True, help="usage-logs 目录或单份使用记录 JSON")
+    p.add_argument("--week", help="ISO 周，例如 2026-W53，默认本周")
+    p.add_argument("--feedback", help="本地反馈导出 CSV 或 JSON 数组，含创建时间、问题、步骤、严重度")
+    p.add_argument("--out", help="本地 Markdown 简报，默认仅打印")
+    p.set_defaults(func=lambda a: cmd_log(a, "weekly-summary"))
+    for mode, text in (("check", "只做字段校验和脱敏扫描，不推送"),
                        ("sync", "校验通过后推送到使用记录分支；加 --dry-run 只预览")):
         p = lsub.add_parser(mode, help=text, description=text)
         add_config_arg(p)
@@ -393,8 +420,10 @@ def build_parser():
         p.add_argument("--out", help="把整理后的记录另存到本地文件")
         if mode == "sync":
             p.add_argument("--dry-run", action="store_true", help="只校验和预览，不推送")
+            p.add_argument("--route", choices=("auto", "direct", "fork"), default="auto",
+                           help="默认先直推，无写权限时转为 Fork 提 PR；可单独指定路径")
             p.add_argument("--replace", action="store_true", help="远端已有同名记录时允许覆盖")
-        p.add_argument("--show-command", action="store_true", help="打印实际调用的命令")
+        p.add_argument("--show-command", action="store_true", help="显示调用的脚本，隐藏记录内容")
         p.add_argument("fields", nargs=argparse.REMAINDER, help="透传给 sync_usage_log.py 的字段参数，如 --outcome pass")
         p.set_defaults(func=lambda a, m=mode: cmd_log(a, m))
 
@@ -428,18 +457,21 @@ def build_parser():
     p.add_argument("--qc-report", action="append", help="自动检查报告（qc check 的 JSON 或 Markdown），可重复")
     p.add_argument("--ai-review", action="append", help="AI 看片结果文件，可重复")
     p.add_argument("--artifacts-dir", action="append", help="产物目录，可重复")
-    p.add_argument("--material-id", help="正式叫号后的编号，可选")
+    p.add_argument("--material-id", help="预留，等正式叫号 skill 自动回填，不手工填写")
     p.add_argument("--project", help="项目，如 K2")
     p.add_argument("--notes", help="备注")
     p.add_argument("--out-dir", help="输出目录；默认 配置 output_root/<素材编号>/制作档案")
     p.set_defaults(func=cmd_record)
 
-    p = rsub.add_parser("ledger", help="登记内部编号，回填正式号")
+    p = rsub.add_parser("ledger", help="登记内部编号，预留正式号")
     p1_options(p)
     ledger.add_arguments(p)
 
-    s = sub.add_parser("asset", help="KOA 只读索引与本机按需拷贝")
+    s = sub.add_parser("asset", help="NAS 资产只读索引、共享核验状态与本机临时副本")
     ssub = s.add_subparsers(dest="action", required=True)
+    status = ssub.add_parser("status", help="查询或更新套件共享核验状态")
+    p1_options(status)
+    asset_status.add_arguments(status)
     for act, text in (("index", "建立或刷新本机索引"), ("list", "按编号、类型和线索查询"),
                       ("pull", "复制单个包到本机并解压登记"), ("clean", "按登记清理未改动的本机副本")):
         p = ssub.add_parser(act, help=text, description=text)

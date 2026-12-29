@@ -37,7 +37,7 @@
 | C15 Jarvis 拍板边界 | 保留，加一句：模板预批范围内的数值改动不算“改数值”，Jarvis 可直接放行；越界仍报浩洋 | box + [素材模板规范](lines/templates.md#参数范围预批) |
 | C17 出图交 Codex | 保留 | box |
 | C16、C20 Blender 灰模 | 暂停：Blender + Seedance 不在两条主线内 | 能力登记表标“暂停” |
-| C18 公司 PC 资产库 | 移到 UE 线说明 | [`UE`](lines/ue.md#模板化) |
+| C18 NAS 资产与共享状态表 | 移到 UE 线说明 | [`UE`](lines/ue.md#模板化) |
 | C21 视频附 H.264 | 并入技术检查 | [工作流](README.md#三层检查) |
 | `K2.md` 编号、试玩摇杆 | 保留 | box |
 | `K2.md` 灰模口径 | 随 Blender 暂停 | box 标暂停 |

@@ -5,12 +5,15 @@
 
 目录约定（--run-dir 指向导出目录，文件名可用参数覆盖）：
   frames.json / 逐帧.json        逐帧：{"fps": 30, "n": 帧数, "frames": [...]} 或逐帧数组，或 CSV
-  events.json / 事件.json        事件：{"segments": [...], "gates": [...], "unhit": .., "tail_frames": .., "ai": {...}}
-  spec.json   / 规格.json        规格：{"combat_end": .., "waves": [[起, 止不含], ...], ...}
+  events.json / 事件.json        事件：{"shots": [...], "segments": [...], "gates": [...], "unhit": .., "tail_frames": .., "ai": {...}}
+  spec.json   / 规格.json        规格：{"max_feedback_frames": .., "combat_end": .., "waves": [[起, 止不含], ...], ...}
   assets.json / 资产清单.json    资产清单：{"scales": [...], "building_meshes": [...], ...}
   qc_input.json / normalized.json 已规范化的单个 JSON（存在时优先作为底稿，其余文件覆盖同名键）
 
-判定逻辑完全来自 qc_rules.measure，未改动。
+shots 每枪记录唯一 shot_id、shooter、fire_frame、attack_frame、muzzle_frame、
+tracer_frame 和 hits 数组（未命中填 []）。每个目标记录 target、hit_frame、
+feedback 数组（reaction/flash/spark）、feedback_frame、death_frame（未死亡填 null）。
+帧号从 0 起。无射击片仅在规格声明 shooting=false 且逐帧和逐枪均为零时豁免射击项。
 """
 import csv
 import json
@@ -25,12 +28,13 @@ SPEC_NAMES = ["spec.json", "规格.json"]
 ASSET_NAMES = ["assets.json", "资产清单.json", "asset_inventory.json"]
 NORMALIZED_NAMES = ["qc_input.json", "normalized.json"]
 
-TOP_KEYS = ("name", "fps", "n", "segments", "gates", "gate_balance_errors", "tail_frames",
+TOP_KEYS = ("name", "fps", "n", "shots", "segments", "gates", "gate_balance_errors", "tail_frames",
             "unhit", "shrink_exits", "ai", "source")
 
 
 class QcInputError(Exception):
-    pass
+    def __init__(self, message):
+        super().__init__("UE-20：" + message)
 
 
 def _read_json(path):
@@ -222,12 +226,14 @@ def render_markdown(d, checks, counts, loaded):
              "输入文件：", ""]
     for k, p in loaded.items():
         lines.append("- %s：`%s`" % (k, p))
-    lines += ["", "| 编号 | 问题 | 状态 | 证据 | 仍缺 | 清单默认 |", "| --- | --- | --- | --- | --- | --- |"]
+    if counts.get(qc_rules.NOT_APPLICABLE):
+        lines += ["", "无射击，N/A %d 项，不计入通过数。" % counts[qc_rules.NOT_APPLICABLE]]
+    lines += ["", "| 编号 | 规则 | 问题 | 状态 | 证据 | 仍缺 | 清单默认 |", "| --- | --- | --- | --- | --- | --- | --- |"]
     esc = lambda s: str(s if s is not None else "").replace("|", "&#124;").replace("\n", " ")
     for t in checks:
-        lines.append("|" + "|".join(esc(x) for x in (t["id"], t["title"], t["status"], t["evidence"], t["missing"], t["threshold"])) + "|")
-    fails = [t["id"] for t in checks if t["status"] == "FAIL"]
-    miss = [t["id"] for t in checks if t["status"] == UNKNOWN]
+        lines.append("|" + "|".join(esc(x) for x in (t["id"], t["rule_id"], t["title"], t["status"], t["evidence"], t["missing"], t["threshold"])) + "|")
+    fails = [t["id"] + "/" + t["rule_id"] for t in checks if t["status"] == "FAIL"]
+    miss = [t["id"] + "/" + t["rule_id"] for t in checks if t["status"] == UNKNOWN]
     lines += ["", "不通过：" + ("、".join(fails) if fails else "无"),
               "数据不足：" + ("、".join(miss) if miss else "无"), ""]
     return "\n".join(lines)
@@ -246,6 +252,7 @@ def run_check(d, loaded, out_json=None, out_md=None, report_dir=None):
         "source": d.get("source", {}),
         "spec": d.get("spec", {}),
         "checks": checks,
+        "qc_rule_ids": [t["rule_id"] for t in checks if t["status"] == "FAIL" and t["id"] != "Q03"],
     }
     md = render_markdown(d, checks, counts, loaded)
     written = []

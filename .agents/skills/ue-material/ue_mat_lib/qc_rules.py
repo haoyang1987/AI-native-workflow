@@ -1,17 +1,23 @@
-"""Evaluate normalized per-frame measurements. Unknown evidence never passes.
-
-从 UE 流程自动检查工具的判定模块原样抽离：判定逻辑未改，只把问题清单从固定文件改为内置副本（可用外部清单覆盖）。
-"""
+"""逐帧、事件与资产证据检查。数据不足不放行，Q 编号用于兼容历史报告。"""
+from collections import Counter
+import math
 import re
 import statistics as st
 
 
 UNKNOWN='数据不足'
+NOT_APPLICABLE = 'N/A'
 
+# Q 是具体测项，规则原文统一在 knowledge/。不同测项可以命中同一条规则。
+RULE_IDS = {
+    'Q01': 'UE-23', 'Q02': 'UE-23', 'Q03': 'UE-23', 'Q04': 'UE-23', 'Q05': 'UE-23',
+    'Q06': 'CP-04', 'Q07': 'UE-23', 'Q08': 'UE-17', 'Q09': 'UE-16', 'Q10': 'UE-24',
+    'Q11': 'UE-23', 'Q12': 'UE-17', 'Q14': 'CP-04', 'Q15': 'CP-04', 'Q16': 'CP-04',
+    'Q18': 'UE-25', 'Q19': 'UE-15', 'Q20': 'UE-15', 'Q21': 'UE-13', 'Q22': 'UE-13',
+    'Q23': 'UE-14', 'Q24': 'UE-06', 'Q28': 'UE-16', 'Q29': 'UE-15', 'Q30': 'UE-15',
+}
 
-# 问题清单（脚本检查项）内置副本，来源：UE 素材历史问题清单 2026-12-25 首版。
-# 只收录「怎么查」含“脚本”的条目和 Q03；Q13、Q17、Q25–Q27 只由 AI 看片判断，不在这里。
-# 可用 --questions 指定外部问题清单 Markdown 覆盖，便于清单更新后不改代码。
+# 历史问题清单保留原编号，Q28–30 为新增事件检查。外部清单可覆盖对应行的描述。
 BUILTIN_QUESTIONS = {
     'Q01': ('敌我双方同步前后移动', '未中弹敌人倒退帧 0；我方不随敌方一起倒退'),
     'Q02': ('敌人站桩不动', '每段在原片 ±20% 内'),
@@ -35,6 +41,9 @@ BUILTIN_QUESTIONS = {
     'Q22': ('用引擎基础几何体拼建筑', '0 个'),
     'Q23': ('整批染色、混外来低模包', '0 个'),
     'Q24': ('藏掉大半原地图、用 2D 后期补画', '2D 后期 0；原图对象按规格卡保留'),
+    'Q28': ('开火同步', '逐帧枪数一致，攻击动作、枪口火光、弹道起点与开火同帧'),
+    'Q29': ('受击反馈', '每次命中都有受击动作、闪光或火花中的至少一项'),
+    'Q30': ('打击感（事件时序）', '开火 ≤ 命中 ≤ 反馈 ≤ 死亡起始（如有），反馈及死亡相对命中不超规格容差'),
 }
 
 _QUESTIONS_FILE = None
@@ -54,10 +63,12 @@ def questions():
             if line.startswith('| Q'):
                 k, title, _, check, default = map(str.strip, line.strip('|').split('|'))
                 if '脚本' in check or k == 'Q03':
+                    if k not in RULE_IDS:
+                        raise ValueError('未登记脚本测项及规则编号：' + k)
                     rows[k] = (title, default)
     if not rows:
         raise ValueError('问题清单里没有找到脚本检查项：' + str(_QUESTIONS_FILE))
-    return rows
+    return {**BUILTIN_QUESTIONS, **rows}
 
 
 def longest(flags):
@@ -74,9 +85,110 @@ def gap_text(flags,offset=0):
     return f'{n} 帧 F{start+offset}–{start+offset+n-1}' if n else '0 帧'
 
 
+def _count(value):
+    return type(value) is int and value >= 0
+
+
+def _identifier(value):
+    return _count(value) or (isinstance(value, str) and bool(value.strip()))
+
+
+def _combat_events(shots, frames, spec, setq):
+    """按枪关联动作与弹道，按该枪的每个目标关联命中与反馈，避免相邻枪相互抵消。"""
+    if not isinstance(shots, list) or not shots:
+        for n in (28, 29, 30):
+            setq(n, None, '', '缺逐枪 shots 事件表')
+        return
+
+    errors = {28: [], 29: [], 30: []}
+    missing = {}
+    limit = spec.get('max_feedback_frames')
+    if not _count(limit):
+        missing[30] = '缺非负整数 spec.max_feedback_frames'
+    if not frames or not all(_count(f.get('fire')) for f in frames):
+        missing[28] = '缺连续逐帧 fire 非负整数计数'
+    if spec.get('shooting') is False:
+        errors[28].append('规格声明无射击却有开火事件')
+
+    def frame(value):
+        return _count(value) and value < len(frames)
+
+    seen = set()
+    fired = Counter()
+    hits = 0
+    fire_fields = ('fire_frame', 'attack_frame', 'muzzle_frame', 'tracer_frame')
+    for i, shot in enumerate(shots):
+        label = f'shots[{i}]'
+        if not isinstance(shot, dict):
+            for n in errors:
+                missing.setdefault(n, label + ' 应为对象')
+            continue
+        sid = shot.get('shot_id')
+        if not _identifier(sid) or not _identifier(shot.get('shooter')):
+            missing.setdefault(28, label + ' 缺 shot_id 或 shooter')
+        elif sid in seen:
+            errors[28].append(label + ' shot_id 重复')
+        else:
+            seen.add(sid)
+        fire = shot.get('fire_frame')
+        if frame(fire):
+            fired[fire] += 1
+        times = [shot.get(k) for k in fire_fields]
+        if not all(map(frame, times)):
+            missing.setdefault(28, label + ' 缺有效帧号 ' + '/'.join(k for k in fire_fields if not frame(shot.get(k))))
+        elif len(set(times)) != 1:
+            errors[28].append(f'{label} 开火/动作/火光/弹道帧 {times}')
+
+        targets = shot.get('hits')
+        if not isinstance(targets, list):
+            for n in (29, 30):
+                missing.setdefault(n, label + ' 缺 hits 数组，未命中填空数组')
+            continue
+        for j, hit in enumerate(targets):
+            where = f'{label}.hits[{j}]'
+            if not isinstance(hit, dict) or not _identifier(hit.get('target')) or not frame(hit.get('hit_frame')):
+                for n in (29, 30):
+                    missing.setdefault(n, where + ' 缺 target 或有效 hit_frame')
+                continue
+            hits += 1
+            at = hit['hit_frame']
+            feedback = hit.get('feedback')
+            if not isinstance(feedback, list) or any(k not in ('reaction', 'flash', 'spark') for k in feedback):
+                missing.setdefault(29, where + ' 需要 feedback 数组，支持 reaction/flash/spark')
+                missing.setdefault(30, where + ' 缺可核对的受击反馈')
+            elif not feedback:
+                errors[29].append(f'{where} F{at} 无受击反馈')
+                missing.setdefault(30, where + ' 无反馈可核对时间')
+            response = hit.get('feedback_frame')
+            death = hit.get('death_frame')
+            if (not frame(fire) or not frame(response) or 'death_frame' not in hit
+                    or (death is not None and not frame(death))):
+                missing.setdefault(30, where + ' 缺有效 fire_frame/feedback_frame/death_frame，未击杀 death_frame 填 null')
+                continue
+            last = response if death is None else death
+            if not fire <= at <= response <= last or (_count(limit) and last - at > limit):
+                errors[30].append(f'{where} 开火/命中/反馈/死亡帧 {fire}/{at}/{response}/{death}')
+
+    if 28 not in missing:
+        for f in frames:
+            actual = fired[f['f']]
+            if actual != f['fire']:
+                errors[28].append(f'F{f["f"]} 事件 {actual} 枪，逐帧 {f["fire"]} 枪')
+    if not hits:
+        for n in (29, 30):
+            missing.setdefault(n, '没有可核验的命中')
+    for n, issues in errors.items():
+        metric = f'{len(shots)} 枪' if n == 28 else f'{hits} 次命中'
+        if n == 30 and _count(limit):
+            metric += f'，容差 {limit} 帧'
+        if issues:
+            metric += f'，{len(issues)} 处异常。' + '，'.join(issues[:3])
+        setq(n, True if issues else None if n in missing else False, metric, missing.get(n, ''))
+
+
 def measure(d):
     titles=questions()
-    out={q:dict(id=q,title=t,threshold=cut,status=UNKNOWN,evidence='',missing=d.get('error','无可用输入'))
+    out={q:dict(id=q,rule_id=RULE_IDS[q],title=t,threshold=cut,status=UNKNOWN,evidence='',missing=d.get('error','无可用输入'))
          for q,(t,cut) in titles.items()}
     def setq(n,failed,evidence,missing=''):
         out[f'Q{n:02}'].update(status=UNKNOWN if failed is None else 'FAIL' if failed else 'PASS',
@@ -88,19 +200,27 @@ def measure(d):
     fps=d.get('fps')
     assets=d.get('assets',{})
     seg=d.get('segments',[])
-    if frames and (len(frames)!=d.get('n') or any(x.get('f')!=i for i,x in enumerate(frames)) or not fps or fps<=0):
+    if not isinstance(spec, dict) or not isinstance(ai, dict) or not isinstance(assets, dict):
+        raise ValueError('UE-20：spec、ai、assets 必须是对象')
+    if 'shooting' in spec and type(spec['shooting']) is not bool:
+        raise ValueError('UE-20：spec.shooting 必须是布尔值')
+    if type(fps) not in (int, float) or not math.isfinite(fps) or fps <= 0:
+        fps = None
+    if (not isinstance(frames, list) or not _count(d.get('n')) or len(frames) != d['n'] or fps is None
+            or any(not isinstance(x, dict) or type(x.get('f')) is not int or x['f'] != i for i, x in enumerate(frames))):
         frames=[]
         for item in out.values():
             item['missing']='帧数、帧号或 fps 不完整'
     def has(*cols):
-        return bool(frames) and all(all(x.get(k)!=None for k in cols) for x in frames)
+        return bool(frames) and all(all(_count(x.get(k)) if k in ('fire', 'empty_attack')
+                                        else x.get(k) is not None for k in cols) for x in frames)
     def sumcol(c):
         return sum(x[c] for x in frames)
     def nums(c):
         return [x['f'] for x in frames if x[c]>0]
     full=f'F0–{len(frames)-1}'
     end=spec.get('combat_end',0)
-    combat=frames[:end] if 0<end<=len(frames) else []
+    combat=frames[:end] if _count(end) and 0<end<=len(frames) else []
 
     if has('red_back','blue_back'):
         red=nums('red_back')
@@ -179,7 +299,9 @@ def measure(d):
     else:
         setq(7,None,'','缺逐枪及相邻位置')
     waves=spec.get('waves')
-    if has('fire') and combat and waves is not None and all(0<=a<b<=len(combat) for a,b in waves):
+    if (has('fire') and combat and isinstance(waves, list)
+            and all(isinstance(w, (list, tuple)) and len(w) == 2 and all(map(_count, w))
+                    and w[0] < w[1] <= len(combat) for w in waves)):
         bad=False
         details=[]
         rest=[x['fire']==0 for x in combat]
@@ -258,7 +380,7 @@ def measure(d):
             f'前两秒 {len(contrast)} 帧，车身与两侧亮度差均值 {st.fmean(contrast):.2f}/255','缺 AI 识别时刻，亮度只作线索')
     else:
         setq(16,None,'','缺亮度差和 AI 识别时刻')
-    if d.get('tail_frames')!=None and fps and d.get('n'):
+    if _count(d.get('tail_frames')) and fps and _count(d.get('n')) and d['n'] > 0:
         hold=d['tail_frames']/fps
         cut=spec.get('min_hold_s')
         setq(18,hold<cut if cut!=None else None,
@@ -284,7 +406,7 @@ def measure(d):
     global_ok=assets.get('global_scale')!=None and baseline!=None
     no_violation(21,unequal or (global_ok and abs(assets['global_scale']-baseline)>1e-5),
              bool(scales) and global_ok,
-             f'抽查 {assets.get("sampled_scales",len(scales))} 个缩放，不等比 {unequal}，全局 {assets.get("global_scale","未知")}/{baseline if baseline!=None else "无基准"}',
+             f'检查 {assets.get("sampled_scales",len(scales))} 个缩放，不等比 {unequal}，全局 {assets.get("global_scale","未知")}/{baseline if baseline!=None else "无基准"}',
              '缺全局比例基准及实测值或全量模型缩放')
     buildings=assets.get('building_meshes')
     basic=[m for m in buildings or [] if '/engine/basicshapes/' in m.lower()]
@@ -309,6 +431,15 @@ def measure(d):
     no_violation(24,post or (known and actual<required),known and post!=None,
        '原图保留 '+str(actual if actual!=None else '未知')+'，后期补画 '+str(post if post!=None else '未知'),
        '缺原图保留约定、最终可见数或后期操作记录')
+    shots = d.get('shots')
+    if spec.get('shooting') is False and shots == [] and has('fire') and not sumcol('fire'):
+        # 仍检查 Q09 的空播动作。仅凭事件缺失，不能推定为无射击片。
+        for n in (7, 8, 12, 14, 20, 28, 29, 30):
+            out[f'Q{n:02}'].update(status=NOT_APPLICABLE, evidence='规格明确无射击，逐帧和逐枪均为零', missing='')
+    else:
+        _combat_events(shots, frames, spec, setq)
+        if spec.get('shooting') is False and has('fire') and sumcol('fire'):
+            setq(28, True, '规格明确无射击，逐帧却有开火')
     if 'error' in d:
         for row in out.values():
             row.update(status=UNKNOWN,missing=d['error'])

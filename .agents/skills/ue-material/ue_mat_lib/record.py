@@ -120,7 +120,7 @@ def make(stage, title, path):
     return record
 
 
-def collect_feedback(r, f, cited, reviewer="浩洋"):
+def collect_feedback(r, f, cited, reviewer="制作人"):
     lines = read(f).splitlines()
     for i, line in enumerate(lines):
         lead = " ".join(lines[max(0, i - 3):i])
@@ -182,6 +182,7 @@ def parse_rounds(tokens_, manifest=None):
         seen.add(d)
         r = make(stage, title or d.name, d)
         collect_feedback(r, d / "BRIEF.md", cited)
+        collect_feedback(r, d / "BRIEF.md", cited, reviewer="浩洋")  # 兼容旧档案的明确引文
         rows.append(r)
     return rows
 
@@ -221,11 +222,11 @@ def qc_section(path):
         lines = ["报告：`%s`" % p, "",
                  "结论：%s。PASS %s，FAIL %s，数据不足 %s。" % (obj.get("verdict", MISSING), counts.get("PASS", "?"),
                                                         counts.get("FAIL", "?"), counts.get("数据不足", "?")), ""]
-        bad = [c for c in obj.get("checks", []) if c.get("status") != "PASS"]
+        bad = [c for c in obj.get("checks", []) if c.get("status") not in ("PASS", "N/A")]
         if bad:
-            lines += ["| 编号 | 问题 | 状态 | 证据或仍缺 |", "| --- | --- | --- | --- |"]
+            lines += ["| 规则 | 检查项 | 问题 | 状态 | 证据或仍缺 |", "| --- | --- | --- | --- | --- |"]
             for c in bad:
-                lines.append("|" + "|".join(esc(x) for x in (c.get("id"), c.get("title"), c.get("status"),
+                lines.append("|" + "|".join(esc(x) for x in (c.get("rule_id", MISSING), c.get("id"), c.get("title"), c.get("status"),
                                                              c.get("evidence") or c.get("missing"))) + "|")
         else:
             lines.append("全部脚本检查项通过。")
@@ -236,6 +237,8 @@ def qc_section(path):
 
 def build(asset_id, rounds, spec_card=None, qc_reports=None, ai_reviews=None, artifacts=None,
           material_id=None, project=None, notes=None):
+    if material_id:
+        raise RecordError("material_id 仅预留，等正式叫号 skill 自动回填，不手工填写")
     if not ASSET_ID_RE.match(asset_id or ""):
         raise RecordError("素材编号缺失或含不允许的字符：" + repr(asset_id))
     counts = Counter(r["stage"] for r in rounds)
