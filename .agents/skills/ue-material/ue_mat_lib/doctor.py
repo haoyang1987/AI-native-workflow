@@ -63,6 +63,33 @@ def version_check(path):
     return ("PASS" if ok else FAIL, "skill 与 CLI 版本一致性", detail)
 
 
+def pool_rows(cfg, add):
+    """正式号池：路径须为本机路径；已有号池文件须能读取且结构正确。未建号池不算问题。"""
+    from . import ledger, pool
+    from .local import local_path
+    try:
+        path = pool.pool_path(None, cfg)
+    except (ValueError, OSError) as exc:
+        add(WARN, "正式号池", "路径不可用：%s" % exc)
+        return
+    if not path.exists():
+        add(OK, "正式号池", "尚未建立，导入正式编号时会创建：" + str(path))
+        return
+    try:
+        data = pool.load(path)
+    except (ValueError, OSError) as exc:
+        add(FAIL, "正式号池", "无法读取：%s" % exc)
+        return
+    c = pool.counts(data)
+    add(OK, "正式号池", "%s：可用 %d，已分配 %d，已作废 %d" % (path, c["available"], c["assigned"], c["void"]))
+    try:
+        led = ledger.ledger_path(None, cfg)
+        if led.exists():
+            ledger.load(led)
+    except (ValueError, OSError) as exc:
+        add(WARN, "本机台账", "无法读取：%s" % exc)
+
+
 def run(cfg, cfg_path, cfg_source, cfg_err, overrides=None):
     overrides = overrides or {}
     rows = [version_check(C.HERE / "SKILL.md")]
@@ -190,6 +217,8 @@ def run(cfg, cfg_path, cfg_source, cfg_err, overrides=None):
             if rar:
                 break
     add(OK if rar else WARN, "WinRAR", rar if rar else "未找到 WinRAR / rar / unrar（P1 解压 rar 工程包时需要）")
+
+    pool_rows(cfg, add)
 
     ps = shutil.which("powershell") or shutil.which("pwsh")
     add(OK if ps else WARN, "PowerShell", ps if ps else "未找到 PowerShell（Windows 上安装和更新 skill 需要）")

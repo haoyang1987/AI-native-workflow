@@ -26,7 +26,7 @@ if Path(__file__).resolve().parent.name == "vendor":
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from ue_mat_lib import VERSION, rules
-from ue_mat_lib.ledger import base_id
+from ue_mat_lib.ledger import MATERIAL, base_id
 from ue_mat_lib.usage_weekly import weekly_summary
 
 V1_FIELDS = [
@@ -36,6 +36,7 @@ V1_FIELDS = [
 ]
 LIST_FIELDS = ("referenced_rule_ids", "confirmation_nodes", "qc_rule_ids", "ai_rule_ids")
 V2_FIELDS = ["material_id", "tested_hypothesis", *LIST_FIELDS]
+OPTIONAL_V2_FIELDS = ["material_ids"]
 FIELDS = V1_FIELDS + ["schema_version"] + V2_FIELDS
 REASONS = {"构图", "节奏", "资产", "动作", "特效", "声音", "其他"}
 UPSTREAM = "haoyang1987/AI-native-workflow"
@@ -168,6 +169,8 @@ def normalize(data, cfg):
     for k in FIELDS:
         if k in data and data[k] not in (None, ""):
             rec[k] = data[k]
+    if "material_ids" in data:
+        rec["material_ids"] = data["material_ids"]
     rec.setdefault("member_alias", cfg.get("member_alias", ""))
     rec.setdefault("date", datetime.date.today().isoformat())
     rec.setdefault("skill_version", VERSION)
@@ -197,13 +200,19 @@ def normalize(data, cfg):
     version = data.get("schema_version", 2)
     rec["schema_version"] = 2 if str(version) == "2" else version
     rec.setdefault("material_id", "")
+    if rec.get("material_id") is None:
+        rec["material_id"] = ""
     for key in LIST_FIELDS:
         if isinstance(rec.get(key), str):
             try:
                 rec[key] = json.loads(rec[key])
             except ValueError:
                 pass  # validate_v2 会指出具体字段
-    return {k: rec.get(k) for k in FIELDS}
+    out = {k: rec.get(k) for k in FIELDS}
+    # 同一内部编号有多个投放变体时，pool assign 把其余正式编号记在 material_ids。
+    if "material_ids" in rec:
+        out["material_ids"] = rec["material_ids"]
+    return out
 
 
 def string_list(value):
@@ -214,8 +223,15 @@ def validate_v2(rec):
     errs = []
     if rec.get("schema_version") != 2:
         errs.append("含确认节点或规则字段时 schema_version 必须为 2")
-    if rec.get("material_id") not in ("", None):
-        errs.append("material_id 留空，等正式叫号 skill 自动回填")
+    mid = rec.get("material_id")
+    if mid not in ("", None) and not MATERIAL.fullmatch(str(mid)):
+        errs.append("material_id 留空，或填正式号池回填的正式编号（例如 19351A01），不手工编造")
+    if "material_ids" in rec:
+        ids = rec["material_ids"]
+        if not isinstance(ids, list) or not all(isinstance(i, str) and MATERIAL.fullmatch(i) for i in ids):
+            errs.append("material_ids 必须是正式编号数组，例如 19351A01")
+        elif mid and mid not in ids:
+            errs.append("material_ids 应包含 material_id")
     try:
         identifier = base_id(re.sub(r"_[A-Z]{2}\Z", "", rec.get("asset_id") or ""))
         if identifier.partition("-")[0] != rec.get("project"):

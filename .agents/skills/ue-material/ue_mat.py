@@ -18,7 +18,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 from ue_mat_lib import VERSION, config as C, doctor, qc, record  # noqa: E402
-from ue_mat_lib import asset_status, assets, storage, ledger, render, rules  # noqa: E402
+from ue_mat_lib import asset_status, assets, storage, ledger, pool, render, rules  # noqa: E402
 from ue_mat_lib.local import local_path  # noqa: E402
 
 VENDOR = HERE / "vendor"
@@ -347,6 +347,8 @@ def cmd_p1(a):
             raise ValueError(cfg_err)
         if a.command == "record":
             return ledger.run(a, cfg)
+        if a.command == "pool":
+            return pool.run(a, cfg)
         if a.command == "render":
             return render.run(a, cfg)
         if a.action == "status":
@@ -479,6 +481,18 @@ def build_parser():
         if act in ("pull", "clean"):
             p.add_argument("--temp-dir", default=argparse.SUPPRESS, help="本机临时解压根目录")
         assets.add_arguments(p, act)
+
+    pl = sub.add_parser("pool", help="正式号池：导入、查看、取号命名、释放和作废")
+    plsub = pl.add_subparsers(dest="action", required=True)
+    for act, text in (("import", "批量导入制作人在叫号系统申领的正式编号"),
+                      ("list", "查看号池：可用、已分配、已作废"),
+                      ("status", "同 list"),
+                      ("assign", "取号并按 KOA 规则命名三尺寸成片，回填台账和使用记录"),
+                      ("release", "释放已分配但未使用的正式编号，回到可用"),
+                      ("void", "作废不再使用的正式编号，保留历史")):
+        p = plsub.add_parser(act, help=text, description=text)
+        p1_options(p)
+        pool.add_arguments(p, act)
 
     rd = sub.add_parser("render", help="定稿工程三尺寸原生导出")
     rdsub = rd.add_subparsers(dest="action", required=True)
