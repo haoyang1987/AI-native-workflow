@@ -295,6 +295,36 @@ class NumericPoolTest(PoolTest):
         self.cli("log", "check", "--input", usage)
         self.cli("log", "sync", "--dry-run", "--input", usage)
 
+    def test_explicit_ledger_follows_legacy_work_through_export(self):
+        key = "K2-20300101-01"
+        other = self.root / "in-progress.json"
+        other.write_text(json.dumps(dict(schema=ledger.SCHEMA, records=[
+            dict(asset_id=key, variants=[])])), encoding="utf-8")
+        self.cli("pool", "import", "00001")
+        usage = self.usage(key)
+        args = ("--asset-id", key, "--ledger", other)
+        result = json.loads(self.cli("pool", "assign", *args, "--type", "U",
+                                     "--usage-log", usage, "--json"))
+        self.cli("log", "check", "--input", usage, "--ledger", other)
+        self.cli("log", "sync", "--dry-run", "--input", usage, "--ledger", other)
+        content = self.root / "Content"
+        content.mkdir()
+        (self.root / "Demo.uproject").write_text('{"FileVersion":3}', encoding="utf-8")
+        (content / "Map.umap").write_bytes(b"fixture")
+        cameras = {}
+        for aspect in ("9x16", "16x9", "1x1"):
+            cameras["70_CAM/CAM_" + aspect] = "/Game/Seq" + aspect
+            (content / ("Seq" + aspect + ".uasset")).write_bytes(b"fixture")
+        (self.root / "ue_mat_cameras.json").write_text(
+            json.dumps(dict(map="/Game/Map", cameras=cameras)), encoding="utf-8")
+        out = self.root / "export"
+        text = self.cli("render", "sizes", "--dry-run", "--from-pool", *args,
+                        "--project-dir", self.root, "--output-root", out)
+        self.assertIn(result["material_id"], text)
+        self.cli("record", "build", *args, "--round", "layout=" + str(content), "--out-dir", out)
+        self.assertTrue((out / (key + "_制作档案.md")).is_file())
+        self.assertFalse(self.ledger.exists())
+
     def test_numeric_import_requires_confirmed_type(self):
         out = self.cli("pool", "import", "19431", "19432", "19351A01", "PROJ_00001U01")
         self.assertIn("19431", out)

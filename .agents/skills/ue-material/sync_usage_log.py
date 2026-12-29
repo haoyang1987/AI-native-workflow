@@ -489,6 +489,7 @@ def checked_logs(path):
 def main(argv=None):
     ap = argparse.ArgumentParser(description="整理并同步 UE 素材使用记录")
     ap.add_argument("--config", help="local.config.json 路径")
+    ap.add_argument("--ledger", help="核对已登记旧编号的本机台账，默认读 ledger_path")
     ap.add_argument("--input", help="记录草稿（JSON 或 Markdown/文本）")
     ap.add_argument("--out", help="把整理后的记录另存到这个本地文件")
     ap.add_argument("--week", help="ISO 周，例如 2026-W53，默认本周")
@@ -523,6 +524,8 @@ def main(argv=None):
         cfg = load_json(a.config)
         if not isinstance(cfg, dict):
             die("配置文件顶层必须为对象")
+    if a.ledger:
+        cfg["ledger_path"] = a.ledger
     data = read_draft(a.input) if a.input else {}
     for k in FIELDS:
         v = getattr(a, k)
@@ -533,7 +536,7 @@ def main(argv=None):
 
     rec, errs, hits = check_draft(data, cfg)
     # 旧 v1 仍可本地校验和汇总，不能借旧格式绕过新提交的编号检查。
-    if (not a.check or a.out) and str(rec.get("schema_version", 1)) == "1":
+    if not a.check and str(rec.get("schema_version", 1)) == "1":
         errs.extend(validate_asset_id(rec, cfg))
 
     if errs or hits:

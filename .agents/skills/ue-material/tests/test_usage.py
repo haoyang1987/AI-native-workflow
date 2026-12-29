@@ -112,6 +112,9 @@ class UsageLogTest(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()), patch.object(log, "push_record") as push:
             args = ["--input", str(self.draft), "--config", str(config)]
             self.assertEqual(log.main(["--check", *args]), 0)
+            preview = self.root / "legacy-preview.json"
+            self.assertEqual(log.main(["--check", "--out", str(preview), *args]), 0)
+            self.assertEqual(log.load_json(preview)["asset_id"], old["asset_id"])
             self.assertEqual(log.main(["--push", *args]), 1)
             push.assert_not_called()
 
