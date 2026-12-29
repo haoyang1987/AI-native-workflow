@@ -1,0 +1,1 @@
+function vu(){ns?.stop(),Jc=!1,Pe("playZone").hidden=!0,Pe("marchZone").hidden=!0,Pe("editor").hidden=!1,Pe("groundSkins").disabled=Pe("skins").disabled=Pe("files").disabled=Pe("save").disabled=Pe("docName").disabled=!1,Pe("play").innerHTML='<span aria-hidden="true">▶</span> 试玩关卡',Cr()}

@@ -1,0 +1,184 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>B7 市场调研 · 画线解谜与同场承接</title><style>/* Local-only editorial reports. Each report embeds this stylesheet. */
+:root {
+  --ink: #172d32; --muted: #4d6269; --line: #d5dfe2; --sheet: #fff;
+  --soft: #f0f5f5; --accent: #006f70; --accent-soft: #e2f1ec;
+  --cover: #17373c; --cover-ink: #f8fbf5; --cover-muted: #d5e5e0;
+  --data-accent: #8ed2b7; --story-accent: #f1b78a; --unknown: #b4c2cb;
+  --inset: clamp(1.12rem, 5vw, 4.4rem);
+  font-family: "Instrument Sans", "PingFang SC", -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+  font-size: 100%; color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 4.2rem; scroll-behavior: smooth; }
+body { margin: 0; background: #edf1f1; color: var(--ink); font-size: 1.02rem; line-height: 1.74; }
+.story {
+  --ink: #312b39; --muted: #645d68; --line: #dfd9df; --soft: #f6f3f6;
+  --accent: #754653; --accent-soft: #f4e8e5; --cover: #392f3c; --cover-muted: #ece0e5;
+}
+main { max-width: 1240px; margin-inline: auto; background: var(--sheet); }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .19em; overflow-wrap: anywhere; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid #b97726; outline-offset: 3px; }
+.skip { position: fixed; top: -100px; left: 1rem; z-index: 10; padding: .5rem .8rem; background: white; }
+.skip:focus { top: .75rem; }
+header { background: var(--cover); color: var(--cover-ink); padding: 1.25rem var(--inset) 2.2rem; }
+.mast { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-bottom: .8rem; border-bottom: 1px solid #ffffff42; }
+.mast .k { font-size: .92rem; font-weight: 650; letter-spacing: .06em; }
+.mast time { font-size: .87rem; color: var(--cover-muted); font-variant-numeric: tabular-nums; }
+.cover { display: grid; grid-template-columns: minmax(0,1.48fr) minmax(285px,1fr); align-items: center; gap: clamp(1.5rem,4vw,4.3rem); padding-top: 1.7rem; }
+h1,h2,h3,h4,p,figure { margin: 0; }
+h1 { max-width: 17em; font: 710 clamp(2.15rem,4.05vw,3.65rem)/1.22 "Songti SC","STSong","Noto Serif CJK SC",serif; letter-spacing: -.026em; text-wrap: balance; }
+h1 span { display: block; }
+.cover > div > p { margin-top: .8rem; color: var(--cover-muted); line-height: 1.68; font-size: 1.04rem; }
+.cover-chart,.cover-film { padding-left: 1.25rem; border-left: 1px solid #ffffff38; }
+.cover-chart figcaption,.cover-film figcaption { color: var(--cover-ink); margin: 0 0 .65rem; font-size: .97rem; font-weight: 650; }
+.snap { display: grid; gap: .42rem; }
+.snap-row { display: grid; grid-template-columns: 6.3em 1fr 3em; gap: .6rem; align-items: center; font-size: .86rem; color: var(--cover-muted); }
+.snap-row b { color: white; font-size: .96rem; font-variant-numeric: tabular-nums; text-align: right; }
+.snap-row small { font-size: .8rem; font-weight: normal; }
+.track { background: #ffffff1e; height: .55rem; }
+.track i { display: block; height: 100%; }
+.mechanic { background: var(--data-accent); } .scene { background: var(--story-accent); } .rest { background: var(--unknown); }
+.cover-chart p { margin: .65rem 0 0; font-size: .83rem; color: var(--cover-muted); }
+.cover-film figcaption { display: flex; justify-content: space-between; gap: .3rem; }
+.cover-film figcaption span { color: var(--cover-muted); font-size: .83rem; font-weight: 400; }
+.strip { display: grid; grid-template-columns: repeat(3,1fr); gap: .45rem; text-decoration: none; color: var(--cover-ink); }
+.strip .cut { position: relative; overflow: hidden; aspect-ratio: 96 / 172; max-height: 8.6rem; width: min(100%,4.8rem); }
+.cut img { position: absolute; width: 911.46%; max-width: none; left: var(--cut); top: -11.05%; }
+.strip b,.strip span { display: block; font-size: .79rem; line-height: 1.45; }
+.strip b { color: #f8d5bc; margin-top: .28rem; font-variant-numeric: tabular-nums; }
+nav { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .72rem var(--inset); background: #fffffff5; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: thin; }
+nav a { white-space: nowrap; color: var(--ink); font-size: .88rem; font-weight: 590; text-decoration: none; }
+nav a:last-child { color: var(--accent); border-left: 1px solid var(--line); padding-left: 1rem; }
+nav a:hover { text-decoration: underline; }
+section { padding: clamp(1.65rem,3.6vw,3.1rem) var(--inset); border-bottom: 1px solid var(--line); }
+h2 { font-size: clamp(1.55rem,2.65vw,2.25rem); letter-spacing: -.035em; line-height: 1.32; margin-bottom: .96rem; text-wrap: balance; }
+h3 { font-size: 1.22rem; margin: 1.65rem 0 .5rem; line-height: 1.45; }
+h4 { font-size: 1.04rem; }
+section p { margin: .68rem 0; }
+section > p:not(.ref) { max-width: 65em; }
+.lead { font-size: 1.13rem; line-height: 1.7; }
+.note,figcaption,.ref { font-size: .84rem; line-height: 1.62; color: var(--muted); }
+.ref { margin: .85rem 0 .2rem; }
+.key { border-left: 3px solid var(--accent); background: var(--soft); padding: .6rem 1rem; }
+.tag { font-size: .78rem; margin-right: .45rem; padding: .12rem .42rem; border-radius: 2px; background: #dceee5; color: #1d5e46; font-weight: 650; white-space: nowrap; vertical-align: .08em; }
+.tag.t2 { background: #f5e6d5; color: #77491e; } .tag.t3 { background: #ece8ef; color: #5d4c68; }
+.cards,.pairs,.metrics { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(265px,100%),1fr)); gap: 1rem; margin: 1rem 0; }
+.card { padding: 1rem; border: 1px solid var(--line); background: white; }
+.card h3 { margin: 0 0 .65rem; font-size: 1.09rem; }
+.card p:last-child { margin-bottom: 0; }
+.metrics { gap: 0; background: var(--soft); border-top: 2px solid var(--accent); }
+.metric { padding: .9rem 1rem; border-right: 1px solid var(--line); }
+.metric:last-child { border: none; }
+.metric b { display: block; color: var(--accent); font-variant-numeric: tabular-nums; font-size: clamp(1.25rem,2.1vw,1.58rem); line-height: 1.28; letter-spacing: -.035em; }
+.metric span { display: block; font-size: .9rem; line-height: 1.6; margin-top: .3rem; }
+.tablebox { overflow-x: auto; margin: 1rem 0 .8rem; outline-offset: 0; }
+table { border-collapse: collapse; width: 100%; font-size: .94rem; font-variant-numeric: tabular-nums; }
+th,td { text-align: left; vertical-align: top; padding: .65rem .73rem; line-height: 1.6; border-bottom: 1px solid var(--line); }
+th { background: var(--soft); font-weight: 660; border-top: 1px solid var(--line); white-space: normal; }
+tbody tr:nth-child(even) td { background: #f8faf9; }
+tbody tr:hover td { background: var(--accent-soft); }
+.data-table td:not(:first-child) { font-variant-numeric: tabular-nums; }
+section figure { margin: .65rem 0; }
+section figure img { width: 100%; height: auto; display: block; border-radius: 2px; }
+section figcaption { margin-top: .33rem; }
+.sources { font-size: .9rem; } .sources li { margin: .35rem 0; }
+details { margin: .95rem 0; border-block: 1px solid var(--line); background: #fbfcfb; }
+details[open] { padding-bottom: .6rem; }
+details > :not(summary) { margin-inline: .85rem; }
+summary { cursor: pointer; font-weight: 640; padding: .65rem .85rem; color: var(--accent); }
+.idea { margin: 1.05rem 0; padding: 1.25rem 1.4rem; border: 1px solid var(--line); border-top: 3px solid var(--accent); }
+.idea h3 { margin: 0; font-size: 1.36rem; line-height: 1.44; }
+.idea-rank { display: block; font-size: .84rem; color: var(--accent); font-weight: 680; margin-bottom: .3rem; }
+.idea .timing { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 1rem 0; }
+.time { background: var(--soft); padding: .7rem .9rem; font-size: .97rem; }
+.time b { display: block; font-size: .87rem; color: var(--accent); margin-bottom: .3rem; }
+.idea .why { font-size: .95rem; } .idea .why b { color: var(--accent); }
+.opportunities { display: grid; gap: 1.25rem; margin-block: 1.2rem; }
+.opportunity { border: 1px solid var(--line); padding: 1.1rem 1.35rem; }
+.op-heading { display: flex; gap: .75rem; align-items: baseline; }
+.op-heading span { white-space: nowrap; font-size: .86rem; color: var(--accent); font-weight: 700; }
+.op-heading h3 { font-size: 1.27rem; margin: 0; }
+.op-category { color: var(--muted); font-size: .87rem; margin: .15rem 0 .55rem; }
+.op-projects { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin: .8rem 0; }
+.op-projects div { padding: .7rem .9rem; background: var(--soft); }
+.op-projects h4,.op-risk b { color: var(--accent); }
+.op-risk { font-size: .93rem; }
+.jump-list { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; margin: .6rem 0; padding: 0; list-style: none; }
+.jump-list a { font-weight: 600; }
+ol,ul { padding-left: 1.5em; }
+footer { color: var(--muted); display: flex; justify-content: space-between; padding: 1.2rem var(--inset); font-size: .88rem; }
+@media (max-width:900px) {
+  :root { --inset: clamp(1.12rem,3.8vw,2.5rem); }
+  nav { justify-content: flex-start; }
+  .cover { grid-template-columns: minmax(0,1.32fr) minmax(235px,1fr); gap: 1.25rem; }
+  .metrics { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (max-width:720px) {
+  .cover { grid-template-columns: 1fr; gap: 1rem; padding-top: 1.05rem; }
+  header { padding-top: .8rem; padding-bottom: 1.05rem; }
+  .cover-chart,.cover-film { border-left: none; border-top: 1px solid #ffffff38; padding: .75rem 0 0; }
+  .cover-film .strip { max-width: 310px; }
+  .cover-film figcaption { justify-content: flex-start; gap: .8rem; }
+  .cut { max-height: 6.5rem!important; max-width: 3.55rem; }
+  .cover > div > p { font-size: .96rem; }
+  .mast .k { font-size: .81rem; }
+  .metric { border-right: 0; border-bottom: 1px solid var(--line); padding: .75rem 1rem; }
+  .metrics { grid-template-columns: 1fr; }
+  .cards,.pairs { grid-template-columns: 1fr; }
+  .idea { padding: .95rem; }
+  .idea .timing { grid-template-columns: 1fr; }
+  .time { padding: .65rem .8rem; }
+  .opportunity { padding: .85rem; }
+  .op-projects { grid-template-columns: 1fr; }
+  .data-table table { min-width: 590px; }
+  .prose-table { overflow: visible; }
+  .prose-table table,.prose-table tbody,.prose-table tr,.prose-table td { display: block; }
+  .prose-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .prose-table tr { margin-bottom: .9rem; padding: .7rem .85rem; border: 1px solid var(--line); }
+  .prose-table tbody td { padding: .35rem 0; border: none; background: white; }
+  .prose-table tr td:first-child { font-weight: 650; color: var(--accent); padding-bottom: .5rem; border-bottom: 1px solid var(--line); }
+  .prose-table td:not(:first-child)::before { content: attr(data-label); display: block; color: var(--muted); font-size: .82rem; font-weight: 600; }
+}
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior: auto; } }
+@media print {
+  html,body,main { background: white; } nav,footer,.skip { display:none; }
+  header { color: #182e32; background: white; padding: 1rem 0; }
+  header *:not(img) { color: #243c40!important; }
+  .cover { display: block; } .cover-chart,.cover-film { display: none; }
+  section { padding: 1.05rem 0; } h1 { font-size: 2.15rem; }
+  .idea,.card,tr,figure { break-inside: avoid; } .tablebox { overflow: visible; }
+}
+
+.b7 h1 .nowrap{display:inline;white-space:nowrap}.b7 .topchart{margin:0;padding-left:1.3rem;border-left:1px solid #fff5}.b7 .topchart figcaption{margin:0 0 .85rem;color:#fff;font-weight:600}.stackrow{display:grid;grid-template-columns:2.1em 1fr 3.25em;gap:.5rem;align-items:center;margin:.62rem 0;font-size:.94rem;font-variant-numeric:tabular-nums}.stackrow b{text-align:right}.stack{height:.65rem;display:flex;overflow:hidden;border-radius:2px}.stack i{display:block}.sD{background:#f1b78a}.sG{background:#8ed2b7}.sU{background:#9dbbd9}.sX{background:#bcb2c8}.chartkey{display:flex;gap:.35rem .75rem;flex-wrap:wrap;color:#e5edec;font-size:.82rem}.chartkey span::before{display:inline-block;content:"";width:.6rem;height:.6rem;margin-right:.25rem;background:var(--chip)}.b7 .topchart small{display:block;margin-top:.55rem;color:#d5e5e0}.b7 .cover{grid-template-columns:minmax(0,1.5fr) minmax(280px,.86fr)}.b7 .cover h1{max-width:16.5em}.b7 .cover>div>p{max-width:37em}.b7 .mast time{white-space:normal;text-align:right}.b7 .statline{display:flex;flex-wrap:wrap;gap:.55rem 1.6rem;color:var(--muted);line-height:1.55;margin:.4rem 0 1rem}.statline strong{color:var(--ink);font-size:1.05rem}.b7table table{font-size:.97rem;width:100%;border-collapse:collapse}.b7table th,.b7table td{text-align:left;padding:.48rem .62rem;vertical-align:top}.b7table th[scope=row]{font-weight:620;color:var(--ink)}.b7table caption{text-align:left;padding:.25rem 0 .55rem;font-weight:620;color:var(--muted)}.b7 .films{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:.95rem 0}.film{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:8px;padding:1rem;background:#fbfdfc}.b7 .film h3{margin:0 0 .65rem;line-height:1.45}.frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.frames>div{min-width:0}.b7 .frames img{display:block;width:100%;height:clamp(86px,12vw,154px);object-fit:contain;background:#e6ebe8;border-radius:2px}.frames span{font-size:.76rem;color:var(--muted);display:block;margin-top:.12rem}.b7 .film p{font-size:.93rem;margin:.55rem 0 .25rem}.b7 .film .ref{margin-top:auto;padding-top:.45rem;font-size:.85rem}.b7 .ref{font-size:.9rem;line-height:1.9}.b7 .finding{background:var(--soft);padding:.78rem 1rem;border-left:3px solid #328171}.b7 details{margin:.7rem 0;border-top:1px solid var(--line);padding:.6rem 0}.b7 summary{cursor:pointer;font-weight:600}.b7 footer a{color:inherit}.b7 .smallnote{font-size:.91rem;color:var(--muted)}
+@media(max-width:730px){.b7 .cover{grid-template-columns:1fr;gap:.6rem}.b7 .topchart{border-left:0;padding:.6rem 0 0;border-top:1px solid #ffffff38}.b7 .films{grid-template-columns:1fr}.b7 .frames img{height:120px}.b7 .mast{align-items:start}.b7table table{font-size:.87rem}.b7table th,.b7table td{padding:.4rem .35rem}.b7 nav{gap:1rem;justify-content:flex-start}.b7 .statline{gap:.3rem 1rem}}
+@media print{.b7 .topchart{display:none}.b7 .film{break-inside:avoid}.b7 .b7table{overflow:visible}.b7 .frames img{height:85px}}
+
+.b7 .cover{grid-template-columns:minmax(0,1.5fr) minmax(265px,.75fr)}.b7 h1{max-width:17em}.b7 h1 .nowrap{display:inline;white-space:nowrap}.countchart{margin:0;border-left:1px solid #ffffff47;padding-left:1.35rem}.countchart figcaption{color:#f2f8f6;font-weight:600;margin:0 0 .6rem}.headnums{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}.headnums tr,.headnums th,.headnums td{background:transparent;border:0;color:#f7fcf9;text-align:right;padding:.3rem .15rem}.headnums thead th{color:#bed2cc;font-size:.82rem;font-weight:500}.headnums th:first-child{width:45%;text-align:left}.b7 .countchart .headnums tbody tr:nth-child(n)>*{background:transparent;color:#f7fcf9}.b7 h1 .headline-line{display:block;white-space:nowrap}.headnums tbody th{font-weight:550}.headnums tbody td{font-family:'Instrument Sans','PingFang SC',sans-serif;font-size:1.26rem;font-weight:690}.countchart small{display:block;color:#d5e5e0;margin-top:.5rem}.b7 .range-note{color:var(--muted);font-size:.91rem}.b7 .b7table th,.b7 .b7table td{white-space:nowrap}.b7 .evidence-block{margin-top:1rem}.b7 .filelist{line-height:1.9}
+@media(max-width:730px){.b7 .cover{grid-template-columns:1fr}.countchart{border-left:0;border-top:1px solid #ffffff38;padding:.65rem 0 0}.headnums tbody td{font-size:1.03rem}.headnums th,.headnums td{padding:.14rem}}
+@media(max-width:730px){.b7 .b7table table,.b7 .b7table caption,.b7 .b7table tbody{display:block;min-width:0;width:100%;text-align:left}.b7 .b7table thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}.b7 .b7table tbody{display:grid;gap:.65rem}.b7 .b7table tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:5px;padding:.35rem .55rem}.b7 .b7table th[scope=row]{grid-column:1/-1;background:transparent;border-bottom:1px solid var(--line)}.b7 .b7table tr:nth-child(n) td{background:transparent;border:0;text-align:left;font-variant-numeric:tabular-nums;white-space:normal}.b7 .b7table td::before{content:attr(data-label);display:block;font-size:.75rem;color:var(--muted)}}
+@media print{.countchart{display:none}}
+
+.b7 .samplelist{list-style:none;padding:0;margin:.6rem 0}
+.samplelist li{padding:.55rem .2rem;border-bottom:1px solid var(--line);line-height:1.55}
+.samplelist a{white-space:nowrap}.samplelist .where{color:var(--muted);margin-left:.45em}
+.samplelist small{display:block;color:var(--muted);font-size:.85em}
+.b7 h1{max-width:17em}.b7 .cover>div>p{color:#d5e5e0}
+
+.b7 .cover h1{max-width:16em}.b7 .topchart{min-width:0}.b7 .snap-row{grid-template-columns:2.8em 1fr 4.4em}
+.b7 .snap-row b{white-space:nowrap}.b7 .snap-row{margin-block:.65rem}.b7 .topchart .track{height:.85rem;background:#577074;}
+.b7 .topchart .track i{height:100%;background:#a8ddbb}.b7 .topchart figcaption{line-height:1.55}
+.b7 .where{font-size:.95em}.b7 .film .ref{margin-top:auto;padding-top:.6rem}.b7 .note{color:var(--muted);font-size:.92em}
+.b7 summary{cursor:pointer;padding:.35rem 0;font-weight:600}.b7 .report-foot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+@media(max-width:640px){.b7 .snap-row{grid-template-columns:2.7em 1fr 3.8em}.b7 .topchart{border-left:0;padding-left:0}.b7 nav{column-gap:.65rem;justify-content:space-between}.b7 nav a{font-size:.82rem}.b7 nav a:last-child{padding-left:.55rem}.b7 .mast{align-items:flex-start}}
+</style></head><body class="b7"><a class="skip" href="#distribution">跳至月榜分布</a><main><header>
+<div class="mast"><span class="k">K1｜市场机会洞察</span><span>主课题续稿 B7 · 2026 年 8–10 月 · 美国 iOS</span></div>
+<div class="cover"><div><h1>X-Clash 的画线解谜连续三个月占视频席位过半</h1>
+<p>在 AppLovin 每月前 20 中，只算已经看清的解谜视频，三个月也都过半。人物剧情可以给同一道题换一个开头；在 Foundation 的另一条原片里，人物脱险的动作直接发生在出事的舱室。</p></div>
+<figure class="topchart"><figcaption>X-Clash · 已确认直接解谜 / 当月前 20 中的视频</figcaption><div class="snap-row"><span>8 月</span><span class="track"><i style="width:53.85%"></i></span><b>7 / 13</b></div><div class="snap-row"><span>9 月</span><span class="track"><i style="width:62.50%"></i></span><b>5 / 8</b></div><div class="snap-row"><span>10 月</span><span class="track"><i style="width:66.67%"></i></span><b>10 / 15</b></div><small>浅色为已经确认的解谜。其余含其他主形式及待判视频。</small></figure></div></header>
+<nav aria-label="报告章节"><a href="#distribution">月榜分布</a><a href="#puzzle">解谜变体</a><a href="#scene">剧情承接</a><a href="#evidence">覆盖与证据</a></nav><section id="distribution"><h2>同看前 20，席数和视频占比回答不同问题</h2><p class="lead">这次补明了 26 个原本待判的榜位，涉及 20 份文件。19 席以玩法演示为主，其中 13 席是 X-Clash 的画线护狗，6 席是资源经营与建造。另有 3 席人物剧情、3 席出镜讲解、1 席场景展演。补判按原榜顺位选片，这组比例只描述补看的样本。</p><div class="tablebox b7table" tabindex="0"><table><caption>X-Clash · 每个格子沿用同市场、同产品、同渠道的原榜前 20</caption><thead><tr><th scope="col">产品月榜</th><th scope="col">视频席位</th><th scope="col">已确认直接解谜</th><th scope="col">人物剧情</th><th scope="col">出镜讲解</th><th scope="col">视频仍待判</th><th scope="col">独立试玩容器</th></tr></thead><tbody><tr><th scope="row">AppLovin 8 月</th><td data-label="视频席位">13</td><td data-label="已确认直接解谜">7</td><td data-label="人物剧情">0</td><td data-label="出镜讲解">0</td><td data-label="视频仍待判">6</td><td data-label="独立试玩容器">1</td></tr><tr><th scope="row">AppLovin 9 月</th><td data-label="视频席位">8</td><td data-label="已确认直接解谜">5</td><td data-label="人物剧情">1</td><td data-label="出镜讲解">0</td><td data-label="视频仍待判">2</td><td data-label="独立试玩容器">4</td></tr><tr><th scope="row">AppLovin 10 月</th><td data-label="视频席位">15</td><td data-label="已确认直接解谜">10</td><td data-label="人物剧情">1</td><td data-label="出镜讲解">0</td><td data-label="视频仍待判">4</td><td data-label="独立试玩容器">1</td></tr><tr><th scope="row">Facebook 8 月</th><td data-label="视频席位">20</td><td data-label="已确认直接解谜">20</td><td data-label="人物剧情">0</td><td data-label="出镜讲解">0</td><td data-label="视频仍待判">0</td><td data-label="独立试玩容器">0</td></tr><tr><th scope="row">Facebook 9 月</th><td data-label="视频席位">20</td><td data-label="已确认直接解谜">19</td><td data-label="人物剧情">0</td><td data-label="出镜讲解">1</td><td data-label="视频仍待判">0</td><td data-label="独立试玩容器">0</td></tr><tr><th scope="row">Facebook 10 月</th><td data-label="视频席位">20</td><td data-label="已确认直接解谜">19</td><td data-label="人物剧情">0</td><td data-label="出镜讲解">1</td><td data-label="视频仍待判">0</td><td data-label="独立试玩容器">0</td></tr></tbody></table></div><p><strong>能判定的变化。</strong> 在固定前 20 中，AppLovin 十月已有 10 席直接解谜。九月即使将余下 2 个待判视频全算为解谜，也只有 7 席。十月的榜内席数确实更多；但当月榜中列为视频的席位也从 8 个增到 15 个，两个月的解谜视频占比高低仍待判。Facebook 的三个月已经看齐，九、十月都是 19/20。</p>
+<p><strong>一份文件的跨月走势。</strong> 白板开头的解谜原片在八、九、十月排第 4、10、7 位。对应广告单元的 Sensor Tower 期内曝光份额为 4.6153%、1.2987%、3.0243%。三个月关联三个单元 ID、同一原片文件。可以确认这条片反复上榜，月度消耗与回本仍缺数据。</p><p class="ref"><a href="evidence/各格七类直接玩法.csv">48 格直接玩法与待判数</a>　·　<a href="evidence/产品与渠道月度变化.csv">逐月变化</a>　·　<a href="evidence/逐秒总览/G02.jpg">白板原片逐秒图</a>　·　<a href="raw/ST/G02_原片回执.json">三个广告单元的原榜份额</a></p></section><section id="puzzle"><h2>一道画线题，两种开头</h2><p>九月第 3 位和第 7 位都展示了窄口、蜂群和反复失败的挡板。两条片从不同的位置开始讲同一道题，主形式也随之变化。</p><div class="films"><article class="film"><h3>九月第 3 · 先让观众看懂规则</h3><div class="frames"><div><img loading="lazy" src="evidence/正文分镜/G01_6.8s.jpg" alt="锯齿挡板通过首题"><span>6.8 秒 · 锯齿挡板通过首题</span></div><div><img loading="lazy" src="evidence/正文分镜/G01_17.8s.jpg" alt="同一洞口改画 T 形"><span>17.8 秒 · 同一洞口改画 T 形</span></div><div><img loading="lazy" src="evidence/正文分镜/G01_25.5s.jpg" alt="失败后再改双侧折线"><span>25.5 秒 · 失败后再改双侧折线</span></div></div><p>必做原片全长 30.67 秒，九月 AppLovin 期内曝光份额 8.0492%。首题给绿勾，随后在同一洞口依次试圆拱、T 形、双侧折线。狗、蜂巢和洞口位置可以对齐，三次失败后的改画属于同题重试。</p><p class="ref"><a href="raw/原片/081ebf7ffe821eed66fd.mp4">播放原片</a>　·　<a href="evidence/逐秒总览/G01.jpg">逐秒分镜</a>　·　<a href="raw/ST/G01_原片回执.json">来源与哈希</a></p></article><article class="film"><h3>九月第 7、十月第 19 · 游艇对话换开头</h3><div class="frames"><div><img loading="lazy" src="evidence/正文分镜/G10_5.7s.jpg" alt="游艇上的对话"><span>5.7 秒 · 游艇上的对话</span></div><div><img loading="lazy" src="evidence/正文分镜/G10_10s.jpg" alt="转入独立的动画题面"><span>10.0 秒 · 转入独立的动画题面</span></div><div><img loading="lazy" src="evidence/正文分镜/G10_27.5s.jpg" alt="与第 3 位相近的挡法"><span>27.5 秒 · 与第 3 位相近的挡法</span></div></div><p>女子与拟人犬先谈到卡在第二关。约 9 秒画面离开游艇，换成画线护狗。同一句台词把话题带到游戏，之后的选择和后果发生在新的题面。两席归为人物剧情，后段另记解谜。</p><p class="ref"><a href="raw/原片/1df66481b96d2db3fab0.mp4">播放原片</a>　·　<a href="evidence/逐秒总览/G10.jpg">逐秒分镜</a>　·　<a href="raw/ST/G10_原片回执.json">来源与哈希</a></p></article></div><p>相近题面还会改变成片时长。十月第 10 位在原榜标为 26 秒，本地完整文件长 106.56 秒；约在 0、27、53、80 秒四次回到同一剪影开场。文件里的四轮只占该月一席。广告投放时实际播放了几轮，现有数据无法核实。</p><p class="ref"><a href="evidence/近似镜头对照.csv">跨版本与跨渠道镜头对照</a>　·　<a href="../RESUME_20261124_B6/evidence/逐秒总览/F01.jpg">Facebook 的窄口变体</a>　·　<a href="evidence/循环片时长复核.json">26 秒与 106.56 秒的核对</a>　·　<a href="evidence/逐秒总览/G17.jpg">四轮重复逐秒图</a></p></section><section id="scene"><h2>哪些镜头支持同场承接</h2><p>判断「剧情开头，随后在同一场景看见行动和结果」，要沿镜头核对人物最初遇到的问题、采取的动作及环境的变化。以下两条都有鲜明角色，承担的作用不同。</p><div class="films"><article class="film"><h3>Foundation · 洗衣舱出事，角色跑向舱门</h3><div class="frames"><div><img loading="lazy" src="evidence/正文分镜/G18_3.8s.jpg" alt="异物从滚筒探出"><span>3.8 秒 · 异物从滚筒探出</span></div><div><img loading="lazy" src="evidence/正文分镜/G18_5.7s.jpg" alt="角色沿原舱跑向相邻舱门"><span>5.7 秒 · 角色沿原舱跑向相邻舱门</span></div><div><img loading="lazy" src="evidence/正文分镜/G18_8.6s.jpg" alt="门外仍有异物，舱内可取物"><span>8.6 秒 · 门外仍有异物，舱内可取物</span></div></div><p>八月 AppLovin 第 11 位，期内曝光份额 1.2046%。洗衣机旁两人倒地，一人起身跑向相邻舱室；镜头拉远后，原洗衣机、舱门、追来的异物仍对得上。门体变红，角色在内侧取物。支持开头局部的同场脱险。其后对接飞船、清敌和扩舱另记，倒地同伴的结局待核。</p><p class="ref"><a href="raw/原片/578ad9a7f24565deaee2.mp4">播放原片</a>　·　<a href="evidence/逐秒总览/G18.jpg">逐秒分镜</a>　·　<a href="raw/ST/G18_原片回执.json">来源与哈希</a></p></article><article class="film"><h3>Tiles Survive! · 出镜者引入一段完整的建造演示</h3><div class="frames"><div><img loading="lazy" src="evidence/正文分镜/G14_6.5s.jpg" alt="兔耳造型出镜者评说广告"><span>6.5 秒 · 兔耳造型出镜者评说广告</span></div><div><img loading="lazy" src="evidence/正文分镜/G14_16.5s.jpg" alt="围栏缺木，角色返回树林"><span>16.5 秒 · 围栏缺木，角色返回树林</span></div><div><img loading="lazy" src="evidence/正文分镜/G14_26.8s.jpg" alt="木材补上，围栏合拢"><span>26.8 秒 · 木材补上，围栏合拢</span></div></div><p>自家对照。八、九、十月 AppLovin 第 10、12、14 位共用此片。前 8 秒是对镜讲解，随后角色在熊群旁伐木补围栏。后段的缺口、补料和结果能对应到同一处围栏；前段出镜者的作用是介绍游戏。月榜主形式记出镜讲解，后段记资源经营。</p><p class="ref"><a href="raw/原片/4f655a1d556109708929.mp4">播放原片</a>　·　<a href="evidence/逐秒总览/G14.jpg">逐秒分镜</a>　·　<a href="raw/ST/G14_原片回执.json">来源与哈希</a></p></article></div><p>Foundation 八月前 20 的 9 个视频现已全部判明，4 席人物剧情、3 席直接玩法、2 席场景展演。Tiles 三个月的 9、10、7 个视频也已判明，每月各有 2 席出镜讲解，直接玩法分别为 7、8、5 席。这个结果只覆盖美国 iOS AppLovin；上述片是否使用生成式 AI、画面能否实机复现，仍缺制作或产品证据。</p><p class="ref"><a href="evidence/各格严格同场.csv">各月同场判定</a>　·　<a href="evidence/各格四种结构.csv">预测、重试、复盘与瓶颈</a>　·　<a href="evidence/原片复核台账.csv">逐片时间与判据</a></p></section><section id="evidence"><h2>其他产品与全表缺口</h2><p><strong>原有 8 款、48 个产品月渠道组合、927 席。</strong> 必做 1 份文件对应九月第 3 位这一席。其余补明 25 席、24 个广告单元或素材 ID、19 份文件。两部分合计补明 26/72 席，涉及 25 个 ID、20 份文件，分布在 11 格。</p><div class="tablebox b7table" tabindex="0"><table><caption>冻结视频席位的判读进度</caption><thead><tr><th scope="col">渠道</th><th scope="col">原榜视频</th><th scope="col">补判前已明</th><th scope="col">本轮补明</th><th scope="col">补判后已明</th><th scope="col">仍待判</th></tr></thead><tbody><tr><th scope="row">Facebook</th><td data-label="原榜视频">478</td><td data-label="补判前已明">460</td><td data-label="本轮补明">3</td><td data-label="补判后已明">463</td><td data-label="仍待判">15</td></tr><tr><th scope="row">AppLovin</th><td data-label="原榜视频">167</td><td data-label="补判前已明">113</td><td data-label="本轮补明">23</td><td data-label="补判后已明">136</td><td data-label="仍待判">31</td></tr></tbody></table></div><p>Whiteout Survival 八月 Facebook 第 5、6、8 位都是经营建造，依次可见木料加工交货、码头和工厂运输、起吊冰块交料升级。该月前 20 已确认 18 席经营建造，余 2 席待判。三条的 AppGrowing 跨月累计估算曝光均标为 &gt;10M。Facebook 按当月活跃素材的累计估算曝光排序；AppLovin 按 Sensor Tower 的期内曝光份额排序。两套结果可用于比较榜上形式，渠道间投放量及效果仍待验证。</p>
+<p>Viking Rise 补看的 3 个 AppLovin 单元都明示期内曝光份额为 0。两份是同一河岸建营镜序的不同画幅，一份是按天数展示水上聚落。三个月原榜母池 15、6、6 已取全。这三条可作画面证据，不能据以断言获取了规模。Lords Mobile 八月第 11 位则以披鳄鱼渡河、随后建屋圈矿的动作串起经营演示。</p>
+<p class="key"><strong>剩余 46 席、42 个 ID、40 个文件键。</strong> Facebook 尚余 15 席，AppLovin 31 席。按冻结顺位及同位规则，余项首份为 Foundation 十月 AppLovin 第 12 位；具体 ID 与同位顺序见追踪表。B7 的 20 份新原片额度已用完。</p><p class="ref"><a href="evidence/B6原72席追踪.csv">72 席去向与余项</a>　·　<a href="evidence/B6原60份文件追踪.csv">按优先序的 60 份文件</a>　·　<a href="REUSE_GAPS.csv">48 格覆盖表</a>　·　<a href="REUSE_GAPS.json">覆盖表 JSON</a></p><details><summary>20 份原片、分镜与来源</summary><ol class="samplelist"><li><strong>X-Clash</strong><span class="where">AppLovin · 2026-09#3</span><small>直接玩法 · 单题解谜／规则选择 · 30.67 秒　<a href="raw/原片/081ebf7ffe821eed66fd.mp4">原片</a> · <a href="evidence/逐秒总览/G01.jpg">逐秒分镜</a> · <a href="https://x-ad-assets.s3.amazonaws.com/media_asset/cac5a52535fb0820/media">来源</a></small></li><li><strong>X-Clash</strong><span class="where">AppLovin · 2026-08#4 / 2026-09#10 / 2026-10#7</span><small>直接玩法 · 单题解谜／规则选择 · 30.91 秒　<a href="raw/原片/6e3cf059ff4e401dd1bb.mp4">原片</a> · <a href="evidence/逐秒总览/G02.jpg">逐秒分镜</a> · <a href="https://x-ad-assets.s3.amazonaws.com/media_asset/a5b8983ce919289e/media">来源</a></small></li><li><strong>X-Clash</strong><span class="where">AppLovin · 2026-09#4</span><small>直接玩法 · 单题解谜／规则选择 · 35.07 秒　<a href="raw/原片/5e45336e70df6e75e546.mp4">原片</a> · <a href="evidence/逐秒总览/G03.jpg">逐秒分镜</a> · <a href="https://x-ad-assets.s3.amazonaws.com/media_asset/5c64b6c7e1cc2478/media">来源</a></small></li><li><strong>Whiteout Survival</strong><span class="where">Facebook · 2026-08#5</span><small>直接玩法 · 资源经营／基地建造 · 59.5 秒　<a href="raw/原片/a16b8438c3caf51a9a328f73ff629927-202.mp4">原片</a> · <a href="evidence/逐秒总览/G04.jpg">逐秒分镜</a> · <a href="https://appgrowing-global.youcloud.com/material/a16b8438c3caf51a9a328f73ff629927-202">来源</a></small></li><li><strong>X-Clash</strong><span class="where">AppLovin · 2026-10#5</span><small>直接玩法 · 单题解谜／规则选择 · 23.99 秒　<a href="raw/原片/5555d5c404746a93bcef.mp4">原片</a> · <a href="evidence/逐秒总览/G05.jpg">逐秒分镜</a> · <a href="https://x-ad-assets.s3.amazonaws.com/media_asset/b0f0da4bf2bfe710/media">来源</a></small></li><li><strong>X-Clash</strong><span class="where">AppLovin · 2026-08#6 / 2026-10#13</span><small>直接玩法 · 单题解谜／规则选择 · 26.63 秒　<a href="raw/原片/54aa719709d3779344c6.mp4">原片</a> · <a href="evidence/逐秒总览/G06.jpg">逐秒分镜</a> · <a href="https://x-ad-assets.s3.amazonaws.com/media_asset/728cbf8e82efc3bc/media">来源</a></small></li><li><strong>Whiteout Survival</strong><span class="where">Facebook · 2026-08#6</span><small>直接玩法 · 资源经营／基地建造 · 92.31 秒　<a href="raw/原片/526e021e727d52b979fe83b215cb42c0-202.mp4">原片</a> · <a href="evidence/逐秒总览/G07.jpg">逐秒分镜</a> · <a href="https://appgrowing-global.youcloud.com/material/526e021e727d52b979fe83b215cb42c0-202">来源</a></small></li><li><strong>X-Clash</strong><span class="where">AppLovin · 2026-10#6</span><small>直接玩法 · 单题解谜／规则选择 · 27.54 秒　<a href="raw/原片/2eb10816682fe79c131b.mp4">原片</a> · <a href="evidence/逐秒总览/G08.jpg">逐秒分镜</a> · <a href="https://x-ad-assets.s3.amazonaws.com/media_asset/78b3a70f3d1a7f1f/media">来源</a></small></li><li><strong>Viking Rise</strong><span class="where">AppLovin · 2026-10#6</span><small>直接玩法 · 资源经营／基地建造 · 59.35 秒　<a href="raw/原片/f45cd726a2ad11b1b9b7.mp4">原片</a> · <a href="evidence/逐秒总览/G09.jpg">逐秒分镜</a> · <a href="https://x-ad-assets.s3.amazonaws.com/media_asset/cece5006cc760c11/media">来源</a></small></li><li><strong>X-Clash</strong><span class="where">AppLovin · 2026-09#7 / 2026-10#19</span><small>人物剧情 · 39.77 秒　<a href="raw/原片/1df66481b96d2db3fab0.mp4">原片</a> · <a href="evidence/逐秒总览/G10.jpg">逐秒分镜</a> · <a href="https://x-ad-assets.s3.amazonaws.com/media_asset/29e01189a0f8cc8e/media">来源</a></small></li><li><strong>Whiteout Survival</strong><span class="where">Facebook · 2026-08#8</span><small>直接玩法 · 资源经营／基地建造 · 67.29 秒　<a href="raw/原片/50418d6e6fd6223b410cf89aaa6b5f5e-202.mp4">原片</a> · <a href="evidence/逐秒总览/G11.jpg">逐秒分镜</a> · <a href="https://appgrowing-global.youcloud.com/material/50418d6e6fd6223b410cf89aaa6b5f5e-202">来源</a></small></li><li><strong>X-Clash</strong><span class="where">AppLovin · 2026-10#8</span><small>直接玩法 · 单题解谜／规则选择 · 26.63 秒　<a href="raw/原片/9a958cb6b16dccd42a61.mp4">原片</a> · <a href="evidence/逐秒总览/G12.jpg">逐秒分镜</a> · <a href="https://x-ad-assets.s3.amazonaws.com/media_asset/d1c76865d7ed99e8/media">来源</a></small></li><li><strong>X-Clash</strong><span class="where">AppLovin · 2026-10#9</span><small>直接玩法 · 单题解谜／规则选择 · 28.75 秒　<a href="raw/原片/22e0b4a78db94a49bf65.mp4">原片</a> · <a href="evidence/逐秒总览/G13.jpg">逐秒分镜</a> · <a href="https://x-ad-assets.s3.amazonaws.com/media_asset/42f85379fea7befd/media">来源</a></small></li><li><strong>Tiles Survive!</strong><span class="where">AppLovin · 2026-08#10 / 2026-09#12 / 2026-10#14</span><small>出镜讲解 · 56.91 秒　<a href="raw/原片/4f655a1d556109708929.mp4">原片</a> · <a href="evidence/逐秒总览/G14.jpg">逐秒分镜</a> · <a href="https://x-ad-assets.s3.amazonaws.com/media_asset/fb2ebf3726abc82b/media">来源</a></small></li><li><strong>Viking Rise</strong><span class="where">AppLovin · 2026-08#10</span><small>场景展演 · 22.06 秒　<a href="raw/原片/0cae4a90db2ac24a2876.mp4">原片</a> · <a href="evidence/逐秒总览/G15.jpg">逐秒分镜</a> · <a href="https://x-ad-assets.s3.amazonaws.com/media_asset/1e3c4b850e81cfc7/media">来源</a></small></li><li><strong>X-Clash</strong><span class="where">AppLovin · 2026-08#10</span><small>直接玩法 · 单题解谜／规则选择 · 36.46 秒　<a href="raw/原片/45051330c09e305c237f.mp4">原片</a> · <a href="evidence/逐秒总览/G16.jpg">逐秒分镜</a> · <a href="https://x-ad-assets.s3.amazonaws.com/media_asset/1ed2218ff51a0210/media">来源</a></small></li><li><strong>X-Clash</strong><span class="where">AppLovin · 2026-10#10</span><small>直接玩法 · 单题解谜／规则选择 · 106.56 秒　<a href="raw/原片/4d1998843763bcebd1c3.mp4">原片</a> · <a href="evidence/逐秒总览/G17.jpg">逐秒分镜</a> · <a href="https://x-ad-assets.s3.amazonaws.com/media_asset/02efe8aaa5975a69/media">来源</a></small></li><li><strong>Foundation</strong><span class="where">AppLovin · 2026-08#11</span><small>人物剧情 · 55.38 秒　<a href="raw/原片/578ad9a7f24565deaee2.mp4">原片</a> · <a href="evidence/逐秒总览/G18.jpg">逐秒分镜</a> · <a href="https://x-ad-assets.s3.amazonaws.com/media_asset/d15e8f5784187106/media">来源</a></small></li><li><strong>Lords Mobile</strong><span class="where">AppLovin · 2026-08#11</span><small>直接玩法 · 资源经营／基地建造 · 60.02 秒　<a href="raw/原片/fdabc0bf61f620c4557b.mp4">原片</a> · <a href="evidence/逐秒总览/G19.jpg">逐秒分镜</a> · <a href="https://x-ad-assets.s3.amazonaws.com/media_asset/ac79d1804721a9e4/media">来源</a></small></li><li><strong>Viking Rise</strong><span class="where">AppLovin · 2026-08#12</span><small>直接玩法 · 资源经营／基地建造 · 59.35 秒　<a href="raw/原片/62a1990a7176e0ef82c1.mp4">原片</a> · <a href="evidence/逐秒总览/G20.jpg">逐秒分镜</a> · <a href="https://x-ad-assets.s3.amazonaws.com/media_asset/5ed540158879eb3b/media">来源</a></small></li></ol></details><details><summary>样本口径、工具与原始回执</summary>
+<p>必做为美国 iOS 代表包 6744812012 的广告单元 <code>85a41c770fa578d2</code>。先复核 B6 榜位表中的 72 个待判视频席（67 个单元或素材 ID、60 个文件键），再与本地 366 份完整媒体盘点核对。取片顺序按冻结最高顺位、跨月数和同文件覆盖席数确定。同位仍然相同，依次按较早月份、顺位及文件键排。两个单元关联同一文件时，原片深看一次，席位分别保留。</p>
+<p>17 份沿 Sensor Tower 已登记的原片地址取得；3 份按冻结 Facebook 素材 ID 通过 AppGrowing 取得。共 2 次 CLI 调用，按时长分组和目录读取计为 3/12 个查询单位。完整原片 20/20 份，逐秒解码 945 帧，另查关键时刻。语音专属、缺可读字幕的因果或意图保留待判。新增月榜及新增费用均为 0。</p><p class="ref"><a href="evidence/查询逐项回执.csv">查询条件与原始回执</a>　·　<a href="evidence/全部可复核榜位.csv">927 个冻结席位</a>　·　<a href="evidence/各格前三与深位.csv">前三与深位</a>　·　<a href="evidence/各格视频时长.csv">视频时长</a>　·　<a href="evidence/证据文件SHA256.csv">原始文件与哈希</a>　·　<a href="evidence/LOCAL_CHECK.json">作者自检</a></p></details></section><footer class="report-foot"><span>市场主课题 · B7 本地续稿</span><a href="EXIT_RESUME.json">阶段回执</a></footer></main></body></html>

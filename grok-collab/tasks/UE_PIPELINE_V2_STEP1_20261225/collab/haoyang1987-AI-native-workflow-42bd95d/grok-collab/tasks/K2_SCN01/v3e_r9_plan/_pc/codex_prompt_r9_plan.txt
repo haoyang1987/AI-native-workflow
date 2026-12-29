@@ -1,0 +1,34 @@
+﻿你是 K2_SCN01 素材制作的执行者。全程简体中文写文档和标注。本轮任务：v3e r9 第一步——只出“规划对照图 + PLAN_r9.md”，**不改任何模型**。
+
+## 背景
+- 浩洋 2026-10-29 18:41 原话：「考虑把下午的参考图并到母版场景里」。
+- 母版 = v3e r8（已冻结基线），目录 C:\Users\Administrator\k2_scn01\v3e_build\（只读！）：
+  - K2_SCN01_street_grey_panorama_v3e.png（r8 全景 55°/-20° ortho56，SHA 89947fb4…）
+  - CMP_layout_vs_panorama_v3e.png（r8 布局对照 690cf4fc…）
+  - K2_SCN01_closeup_police/warehouse/clinic_v3e.png（三近景 ortho25.5）
+  - K2_SCN01_assembled_v3e.blend（448c369d…）、K2_SCN01_modules_v3e.blend、layout_metrics_v3e.json、module_checklist_v3e.json、r8_interior_report.json、r8_verification.json、STATUS.md
+  - v3e 布局/动线/模块表：C:\Users\Administrator\k2_scn01\input_v3e\（LAYOUT_street_v3e.png、FLOW_v3e.png、MODULES_street_v3e.md/csv）——街道路线、进出点、A/B/C/D 来怪波次以此为准。
+- 参考图 ref5：C:\Users\Administrator\k2_scn01\v3e_r9_plan\ref\ref5_suburban_street_greybox.png（SHA256 736662a85e6d57bceecb02e7bb37c0ac062a4ef77fe81ebf47fe465baec23c90）。郊区街道等距俯视：橙瓦民房、咖啡馆遮阳伞、围栏公园（树篱+铁栏+长椅+喷泉+树）、车辆（皮卡/面包车/轿车/巴士）、路灯、X500 升级地贴、HELP 气泡小兵；整体灰棕白盒氛围。**图上角色偏大**（人物相对路灯/围栏/车偏大），比例要对照给出 r9 的取值。
+
+## 要求（规划内容）
+在 r8 上规划并入 ref5 的：①民房（橙瓦坡顶） ②咖啡馆伞 ③围栏公园 ④车辆 ⑤路灯；⑥人物与建筑的尺度对照；⑦灰棕白盒整体氛围（配色/明度取值，仍是无贴图白盒）。
+硬约束：
+- 街道路线、进出点、A/B/C/D 波次仍冻 v3e，不动；新元素只放在街边/空地/院子/路缘等不挡动线的位置，标注时要能看出没占道、没堵进出点。
+- r8 已疏开的内景（警局/仓库/诊所/主屋）不退回：不往室内塞新物件，通道宽度不变。
+- 细节微调留到最后一环，本轮只定“放什么、放哪、多大、新增还是替换哪个模块”。
+- 不改 r8 任何文件（v3e_build 目录只读，不要 save 任何 .blend）。如需读 blend 里的对象坐标/尺寸来定位，可以用 Blender 只读读取：`"C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" --background --factory-startup <blend> --python <脚本>`，脚本里不得调用 save，日志存 v3e_r9_plan\logs\。也可以直接用 layout_metrics/module_checklist 等 json。
+- 不安装任何软件/包（不 pip install）；用机器上已有的 Python/PIL 或 Blender 自带 Python 出图。若遇登录/UAC/密码，停止并在 STATUS 里写明。
+- 不碰 D:\K2_AssetLib\_src、_UE原始、D:\k2_unpack；不碰 C:\Users\Administrator\k2_005a01\ 和 playable_k2 下任何东西、不动其他 codex/blender 进程（另一任务在跑）。
+
+## 产出（全部写到 C:\Users\Administrator\k2_scn01\v3e_r9_plan\）
+1. `CMP_r8_vs_r9plan.png`：一张对照图（建议横向 ≥3200px 宽，手机上标注可读，中文字体用 C:\Windows\Fonts\msyh.ttc 或 simhei.ttf）：
+   - 左：r8 现状全景（用 r8 全景原图，不改），标题“r8 现状（冻结基线）”。
+   - 右：同一张 r8 全景作底图（可略压暗/去饱和），在上面用彩色编号框/图标标出 r9 拟并入元素：编号①②③…对应元素、放在哪（具体位置：哪条街边/哪个空地/哪栋旁）、数量；街道路线与进出点、来怪波次用原 v3e 口径叠一层淡色线/箭头，证明未变；四栋内景区域标“内景不动”。
+   - 底部或右侧一栏：ref5 局部裁切（民房、咖啡馆伞、围栏公园、车辆、路灯、人物 各一小块）配编号，对应右图编号；附“比例对照”小表/示意：角色身高 vs 门高/路灯/围栏/车长/民房檐口，ref5 观测比例 → r9 采用值（单位 m，以 r8 现有尺度体系为准，注明 r8 人物/门洞基准）。
+   - 图底一句说明：哪些模块新增、哪些替换（例如“新增：…；替换：…”）。
+   - 颜色不要撞：标注色与 v3e 动线/来怪色区分开；字不压字、不切边。
+2. `PLAN_r9.md`：元素清单表（编号/元素/ref5 对应/r9 位置（世界坐标或相对 r8 地标）/数量/尺度 m/新增 or 替换（替换哪个 r8 模块名）/对动线影响=无 的理由）；人物与建筑尺度对照；灰棕白盒色板（RGB/明度）；冻结项清单（街道、进出点、波次、内景）；后续建模步骤与“细节微调留到最后一环”。
+3. `STATUS_r9_plan.md`：做了什么、用了哪些源文件（含 SHA）、是否跑过 Blender（命令与日志）、自审结论、偏差。
+4. `SHA256SUMS`：上述 PNG/MD 及任何辅助脚本、裁切图的 SHA256（不含自身）。
+
+完成前自审：打开对照图看左右清楚、标注可读、街道/进出点未变、内景未变挤；确认 v3e_build 目录所有文件 SHA 未变（尤其 assembled 448c369dd9610d8950f968db2c6c6d7a745bc1b7ae3cc7d2d352edebb7022c0b）。最后回复里给出各产出 SHA 与一句新增/替换说明。

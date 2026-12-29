@@ -1,0 +1,29 @@
+{
+  "stage": "STITCH_PREVIEW_BOX",
+  "method": "stream_copy",
+  "note": "box-side concat of approved 0-26 and RG6 S07-S10; not official company-PC EXIT/G5",
+  "created_at": "2026-11-28T17:43:00+08:00",
+  "sources": [
+    {
+      "path": "/workspace/tasks/K2_007A01/greybox_full/out/K2_007A01_full_0-26.mp4",
+      "sha256": "2a1c82f0b319922c5ab62d8c0ac9abb04fae84901a1ab2cfb5561d486d05c169",
+      "sha256_after": "2a1c82f0b319922c5ab62d8c0ac9abb04fae84901a1ab2cfb5561d486d05c169"
+    },
+    {
+      "path": "/workspace/tasks/K2_007A01/greybox_rg6_hop2_checkout/out/K2_007A01_v0_rg6_S07-S10.mp4",
+      "sha256": "e514d241d51f56fcd4bc4c39512dc9fce7470fb4fd4d6b25b8beede0cb05a7f9",
+      "sha256_after": "e514d241d51f56fcd4bc4c39512dc9fce7470fb4fd4d6b25b8beede0cb05a7f9"
+    }
+  ],
+  "output": {
+    "path": "/workspace/tasks/K2_007A01/greybox_full_stitch_rg6/out/K2_007A01_v0_full.mp4",
+    "sha256": "32ebe4614b250e0a014d326dc662d5b159a9d153dec7062d495d93ea5538907e"
+  },
+  "expected": {
+    "duration_s": 50.833333,
+    "nb_frames": 1525,
+    "fps": 30,
+    "size": "720x900",
+    "audio": false
+  }
+}

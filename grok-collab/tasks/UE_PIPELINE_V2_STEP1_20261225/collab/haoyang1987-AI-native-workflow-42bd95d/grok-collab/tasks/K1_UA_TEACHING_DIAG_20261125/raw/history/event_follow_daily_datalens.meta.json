@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "/Users/zhaohaoyang/.local/bin/datalens",
+    "sql",
+    "WITH scoped AS (\n  SELECT APP_ID, INSTALL_DATE, INSTALL_SOURCE_GROUP, CAMPAIGN, CAMPAIGN_ID, ACCOUNT_ID,\n         CAMP_START_DATE, CAMPAIGN_STATUS, COST, NEW_INSTALLS_C, D3_REVENUE_C, D7_REVENUE_C, D30_REVENUE_C\n  FROM rs_dw.ad_tech.v_koa_agg_marketing_roi_test_geo\n  WHERE GAMECODE='koa' AND APP_ID IN ('koa.global.prod','koa.legion_lof02.prod')\n    AND COALESCE(CAST(IS_PC AS INT),0)=0\n    AND INSTALL_DATE BETWEEN DATE('2026-09-26') AND DATE('2026-11-24')\n), paid AS (\n  SELECT APP_ID, INSTALL_SOURCE_GROUP FROM scoped\n  WHERE INSTALL_SOURCE_GROUP IS NOT NULL AND trim(INSTALL_SOURCE_GROUP) <> ''\n    AND NOT (lower(INSTALL_SOURCE_GROUP) RLIKE '(organic|untracked)')\n  GROUP BY APP_ID, INSTALL_SOURCE_GROUP HAVING SUM(COST)>0\n), entities AS (\n  SELECT s.* FROM scoped s INNER JOIN paid p\n  ON s.APP_ID=p.APP_ID AND s.INSTALL_SOURCE_GROUP=p.INSTALL_SOURCE_GROUP\n), daily AS (\n  SELECT APP_ID,INSTALL_DATE,'paid' AS layer,'__all_paid__' AS campaign_id, COST,NEW_INSTALLS_C,\n         D3_REVENUE_C,D7_REVENUE_C,D30_REVENUE_C FROM entities\n  UNION ALL\n  SELECT APP_ID,INSTALL_DATE,'campaign' AS layer, CAST(CAMPAIGN_ID AS STRING) AS campaign_id,\n        COST,NEW_INSTALLS_C,D3_REVENUE_C,D7_REVENUE_C,D30_REVENUE_C FROM entities\n  WHERE CAMPAIGN_ID RLIKE '^[0-9]+$' AND INSTALL_SOURCE_GROUP IN ('Google Install Source','Facebook Install Source','Test SourceGroup')\n)\nSELECT APP_ID,INSTALL_DATE,layer,campaign_id,CAST(SUM(COST) AS DECIMAL(26,6)) AS cost,\n       CAST(SUM(NEW_INSTALLS_C) AS DECIMAL(26,6)) AS installs_c,\n       CAST(SUM(CASE WHEN INSTALL_DATE<=date_sub(DATE('2026-11-24'),3) THEN D3_REVENUE_C END) AS DECIMAL(26,6)) AS rev_m3,\n       CAST(SUM(CASE WHEN INSTALL_DATE<=date_sub(DATE('2026-11-24'),7) THEN D7_REVENUE_C END) AS DECIMAL(26,6)) AS rev_m7,\n       CAST(SUM(CASE WHEN INSTALL_DATE<=date_sub(DATE('2026-11-24'),30) THEN D30_REVENUE_C END) AS DECIMAL(26,6)) AS rev_m30\nFROM daily GROUP BY APP_ID,INSTALL_DATE,layer,campaign_id ORDER BY APP_ID,INSTALL_DATE,layer,campaign_id\n",
+    "--max-rows",
+    "10000",
+    "--json"
+  ],
+  "start": "2026-11-26T00:12:01+08:00",
+  "end": "2026-11-26T00:12:11+08:00",
+  "returncode": 0,
+  "rows": 1549,
+  "rowCount": 1549
+}

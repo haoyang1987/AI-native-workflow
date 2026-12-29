@@ -1,0 +1,1 @@
+你是公司PC本地Codex执行端，任务T-3，hop=1，阶段VERIFY。只读 BRIEF.md、批准快照、现有app与既有证据，以及 BRIEF 指明的规则/输入；不读根TASK历史，不重开制作，不出包，不录屏，不改app或批准配置数值。在本工作区核实已有实现能不能玩（三房、双资源、三档铁球、可升级仓棚，以及是否确属验收误判）。能玩须按BRIEF硬门取证后写 EXIT_VERIFY.json；不能玩则FAIL并写原因后停止，不自动重开制作。模型档固定astra/ultra/default，无priority。不得改写 EXIT_MODIFY.json 及其被覆盖前稿、既有runner日志、批准快照或首次FAIL目录。最终更新 STATUS_VERIFY.md 与 BRIEF 收尾三栏，证据写入 evidence_verify/。

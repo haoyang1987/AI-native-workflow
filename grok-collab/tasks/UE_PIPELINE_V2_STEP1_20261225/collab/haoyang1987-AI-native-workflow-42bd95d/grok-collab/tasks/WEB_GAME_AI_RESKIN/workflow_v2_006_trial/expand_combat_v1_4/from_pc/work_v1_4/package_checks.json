@@ -1,0 +1,149 @@
+{
+  "archive": {
+    "name": "006_v1.4_expand_combat_playable.zip",
+    "sha256": "ae67c3ac354a4bfab2addd6ac59a5ef0cbf9f6852886e6572d3c6a0bac5b305f",
+    "bytes": 11163607,
+    "files": 34,
+    "crc_check": "PASS",
+    "same_bytes_as_verified_work_copy": "PASS",
+    "launcher_unix_modes": {
+      "start.cmd": "0o100777",
+      "start.command": "0o100755"
+    },
+    "launcher_checks": {
+      "Windows": {
+        "command": "start.cmd --help",
+        "result": "PASS",
+        "python_entry": "usage: serve.py"
+      },
+      "UnixShell": {
+        "command": "bash -n start.command",
+        "result": "PASS",
+        "zip_mode": "0755",
+        "line_endings": "LF"
+      },
+      "macOS_runtime": "NOT_RUN"
+    }
+  },
+  "read_only_inputs": {
+    "official/006_editor_compare_playable.zip": {
+      "bytes": 11160974,
+      "sha256": "69445d927e77422a953f22bfe9d1b857c194ed20c4d1bbd17cff723ad51b6ea5"
+    },
+    "compare/006_v1.3_effect_3_playable.zip": {
+      "bytes": 6339129,
+      "sha256": "08b70208d289247554ce55e853dffff2a9a376c4b0db187bffea5f8f806760f9"
+    },
+    "materials/BRIEF_IMPLEMENT_v1_4.md": {
+      "bytes": 8278,
+      "sha256": "5e9260a2b06988cac076e48d1b609263546d1663079b28942d9ac7f4730567da"
+    },
+    "materials/TECH_PLAN_v1_4.md": {
+      "bytes": 5866,
+      "sha256": "3181138b0826c65d7285e591491f32584b971b95636d7e067e6b36f5f9d3f555"
+    },
+    "materials/CONFIG_V1_4_ADDENDUM.json": {
+      "bytes": 2938,
+      "sha256": "2bbcbb0228fe169ea2101705b1431ed5828916d9a430deffa72e889c12d6aab5"
+    },
+    "materials/LEVEL_PLAN.md": {
+      "bytes": 8036,
+      "sha256": "fc92ae043801fedf319ff4a99bec68e2d6deae3e1ac476195a49b151c477f11e"
+    },
+    "materials/DECISIONS_v1_4.md": {
+      "bytes": 1659,
+      "sha256": "daf889e5ab228bb7846c6bfc336f86f139ec0d49ddab9fb143c0ed25fa31355d"
+    },
+    "materials/WORDING.md": {
+      "bytes": 379,
+      "sha256": "6738499bc619e3f2147094da0c6c6a5abcdd12265bc78944c10e37aeb1f3f8b8"
+    },
+    "materials/FREEZE_TECH_PLAN.md": {
+      "bytes": 8372,
+      "sha256": "0a6ecf11347b47f58814760e21db9888ebfe5c2bba123f4380a094c7e1d5ff40"
+    },
+    "materials/TECH_PLAN.md": {
+      "bytes": 34285,
+      "sha256": "c4b227eefd02d6edbedea0f1ce759f104f90d4aa326e464c39e06d1ac8e0cb49"
+    },
+    "materials/TECH_PLAN_v1_3.md": {
+      "bytes": 8201,
+      "sha256": "4743f1c87c51a93178c316c3ce5b1e979da99671e8bdd01fc72b5952a342d4fa"
+    },
+    "materials/CONFIG_APPROVED_SNAPSHOT.json": {
+      "bytes": 2476,
+      "sha256": "90f61c67fe504c87a9a97a12175599a48a90c1f75df4ec43c38de57ec270862e"
+    }
+  },
+  "baseline": {
+    "unchanged_archive_entries": [
+      "assets/k2/hero.glb",
+      "assets/k2/survivor.glb",
+      "assets/surfaces/ball-0.png",
+      "assets/surfaces/ball-1.png",
+      "assets/surfaces/ball-2.png",
+      "assets/surfaces/gate.png",
+      "assets/surfaces/paving.jpg",
+      "assets/surfaces/shed-0.png",
+      "assets/surfaces/shed-1.png",
+      "assets/surfaces/shed-2.png",
+      "assets/surfaces/stone.jpg",
+      "assets/surfaces/timber.jpg",
+      "inputs/CONFIG_APPROVED_SNAPSHOT.json",
+      "serve.py",
+      "vendor/rapier/package.json",
+      "vendor/rapier/rapier.mjs",
+      "vendor/three/LICENSE",
+      "vendor/three/build/three.core.js",
+      "vendor/three/build/three.webgpu.js",
+      "vendor/three/examples/jsm/loaders/GLTFLoader.js",
+      "vendor/three/examples/jsm/utils/BufferGeometryUtils.js"
+    ],
+    "modified_work_copy_entries": [
+      "README.txt",
+      "game/characters.mjs",
+      "game/editor.mjs",
+      "game/geometry.mjs",
+      "game/host.mjs",
+      "game/play.css",
+      "game/sim.mjs",
+      "game/view.mjs",
+      "index.html",
+      "levels/006.json",
+      "start.cmd"
+    ],
+    "added_archive_entries": [
+      "inputs/CONFIG_V1_4_ADDENDUM.json",
+      "start.command"
+    ],
+    "same_anchors": 34,
+    "new_anchor": {
+      "id": "C-boss",
+      "name": "C 房 · 骸骨首领",
+      "role": "enemy",
+      "kind": "guard",
+      "team": "red",
+      "angle": 0,
+      "x": 0.0,
+      "z": -17.2,
+      "room": "C",
+      "enemyType": "boss",
+      "facing": "+Z",
+      "maxHp": 90,
+      "coinDrop": 12
+    },
+    "exact_source_checks": [
+      "pointer and key input binding",
+      "kinematic grip and weapon",
+      "character movement",
+      "ball growth clearance and mass",
+      "world collision construction",
+      "wall and shed shapes",
+      "scale and camera"
+    ],
+    "exact_original_configs": [
+      "inputs/CONFIG_APPROVED_SNAPSHOT.json",
+      "inputs/CONFIG_V1_4_ADDENDUM.json"
+    ]
+  }
+}

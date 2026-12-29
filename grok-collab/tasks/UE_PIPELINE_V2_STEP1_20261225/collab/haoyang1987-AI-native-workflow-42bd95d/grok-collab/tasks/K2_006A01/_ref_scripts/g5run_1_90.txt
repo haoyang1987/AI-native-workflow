@@ -1,0 +1,90 @@
+   1|<#
+   2|K2_006A01 G3_PHYS_G5 runner (no Blender; derived from G1_r2 no-Blender runner).
+   3|- new session only; model/effort/speed from params; priority refused
+   4|- RUNNING.lock: state, hop, runner_pid, codex_pid, session, heartbeat (every HeartbeatSec)
+   5|- capacity: same model retry every RetryWaitSec, MaxTries (6) then CAPACITY_EXHAUSTED flag (no downgrade)
+   6|- codex.exe resolved dynamically under C:\Program Files\WindowsApps\OpenAI.Codex_* (newest)
+   7|- header check (model/effort/session) -> logs\HEADER_<Phase>.txt
+   8|- EXIT machine gate: validate_exit.ps1 after Codex returns
+   9|#>
+  10|param(
+  11|  [Parameter(Mandatory=$true)][string]$Phase,
+  12|  [Parameter(Mandatory=$true)][string]$Prompt,
+  13|  [Parameter(Mandatory=$true)][string]$Model,
+  14|  [Parameter(Mandatory=$true)][string]$Effort,
+  15|  [string]$Speed = 'default',
+  16|  [string]$Root = 'C:\Users\Administrator\k2_replica\K2_006A01_greybox_g3_phys',
+  17|  [int]$Hop = 1,
+  18|  [int]$MaxTries = 6,
+  19|  [int]$RetryWaitSec = 600,
+  20|  [int]$HeartbeatSec = 60,
+  21|  [int]$StaleMin = 90,
+  22|  [string]$McpCommand = '',
+  23|  [int]$McpToolTimeoutSec = 900,
+  24|  [string]$PreScript = '',
+  25|  [string]$PostScript = '',
+  26|  [string]$Validator = '',
+  27|  [switch]$DryRun
+  28|)
+  29|$ErrorActionPreference = 'Stop'
+  30|$WorkDir = $Root
+  31|$LogDir = Join-Path $WorkDir 'logs'
+  32|$Lock = Join-Path $WorkDir 'RUNNING.lock'
+  33|$OutLog = Join-Path $LogDir ("codex_{0}_exec.log" -f $Phase)
+  34|$TryLog = Join-Path $LogDir ("codex_{0}_try.log" -f $Phase)
+  35|$HeaderFile = Join-Path $LogDir ("HEADER_{0}.txt" -f $Phase)
+  36|$DoneFlag = Join-Path $LogDir ("RUNNER_{0}_DONE.flag" -f $Phase)
+  37|$extra = 'C:\Users\Administrator\AppData\Local\Microsoft\WinGet\Links;C:\Users\Administrator\AppData\Local\Programs\Python\Python312'
+  38|$env:PATH = $extra + ';' + $env:PATH
+  39|if (-not $env:USERPROFILE) { $env:USERPROFILE = 'C:\Users\Administrator' }
+  40|if (-not $env:HOME) { $env:HOME = $env:USERPROFILE }
+  41|function Now { (Get-Date).ToString('yyyy-MM-ddTHH:mm:sszzz') }
+  42|function Say([string]$m) { $line = "[{0}] {1}" -f (Now), $m; Write-Output $line; if (-not $DryRun) { Add-Content -Path $OutLog -Value $line -Encoding UTF8 } }
+  43|function Fail([string]$m) { Say ("ABORT " + $m); if (-not $DryRun) { Set-Content -Path $DoneFlag -Value ("ABORT " + $m) -Encoding UTF8 }; exit 2 }
+  44|
+  45|if (-not $DryRun) { New-Item -ItemType Directory -Force $LogDir | Out-Null }
+  46|$cx = Get-ChildItem 'C:\Program Files\WindowsApps' -Directory -Filter 'OpenAI.Codex_*' -ErrorAction SilentlyContinue |
+  47|  ForEach-Object { $p = Join-Path $_.FullName 'app\resources\codex.exe'; if (Test-Path $p) { Get-Item $p } } |
+  48|  Sort-Object { [version]((($_.FullName -split 'OpenAI.Codex_')[1] -split '_')[0]) } -Descending | Select-Object -First 1
+  49|if (-not $cx) { Fail 'codex.exe not found under C:\Program Files\WindowsApps\OpenAI.Codex_*' }
+  50|$Codex = $cx.FullName
+  51|Say ("RUNNER phase={0} model={1} effort={2} speed={3} hop={4} codex={5} dryrun={6}" -f $Phase,$Model,$Effort,$Speed,$Hop,$Codex,[bool]$DryRun)
+  52|if ("$Model $Effort $Speed" -match 'priority') { Fail 'priority is not allowed' }
+  53|if ($Hop -gt 3) { Fail "hop=$Hop > 3, not starting" }
+  54|$speedArgs = @(); if ($Speed -ne 'default') { $speedArgs = @('-c', "service_tier=$Speed") }
+  55|
+  56|$brief = Join-Path $Root 'BRIEF.md'; $task = Join-Path $Root 'TASK.md'; $agents = Join-Path $Root '_rules\AGENTS.md'
+  57|foreach ($f in @($brief,$task,$agents,$Prompt)) { if (-not (Test-Path $f)) { Fail "missing $f" } }
+  58|$bi = Get-Item $brief; $ti = Get-Item $task
+  59|Say ("BRIEF sha={0} mtime={1}" -f (Get-FileHash $brief -Algorithm SHA256).Hash, $bi.LastWriteTime.ToString('s'))
+  60|Say ("TASK  sha={0} mtime={1}" -f (Get-FileHash $task -Algorithm SHA256).Hash, $ti.LastWriteTime.ToString('s'))
+  61|if ($ti.LastWriteTime -gt $bi.LastWriteTime) { Fail 'TASK.md is newer than BRIEF.md' }
+  62|
+  63|$header = "NEW SESSION. Read ONLY: $brief ; $agents section 6 ; project rules in $Root\_rules\K2.md. Do NOT read TASK.md or previous session history. Do not sleep, wait or poll processes inside this session. NOTE: $Lock is held by THIS runner (runner_pid $PID) for this session; it is NOT another runner. Do not stop because of it and do not delete or edit it.`r`n`r`n"
+  64|$finalPrompt = $header + [IO.File]::ReadAllText($Prompt)
+  65|$finalPromptPath = Join-Path $LogDir ("codex_{0}_prompt_final.txt" -f $Phase)
+  66|
+  67|if (Test-Path $Lock) {
+  68|  $hb = (Get-Item $Lock).LastWriteTime; $st = 'running'
+  69|  try { $j = Get-Content $Lock -Raw | ConvertFrom-Json; if ($j.heartbeat) { $hb = [DateTimeOffset]::Parse($j.heartbeat).LocalDateTime }; if ($j.state) { $st = $j.state } elseif ($j.status) { $st = $j.status } } catch {}
+  70|  $age = ((Get-Date) - $hb).TotalMinutes
+  71|  if ($st -eq 'waiting_ask') { Fail 'RUNNING.lock state=waiting_ask; not taking over' }
+  72|  if ($age -gt $StaleMin) { $stale = "$Lock.stale_" + (Get-Date -Format 'yyyyMMdd_HHmmss'); Say ("STALE_LOCK age={0:N1}min -> {1}" -f $age,$stale); if (-not $DryRun) { Move-Item $Lock $stale } }
+  73|  else { Fail ("RUNNING.lock alive (heartbeat {0:N1} min ago); only one runner per task" -f $age) }
+  74|}
+  75|$script:lockObj = [ordered]@{ task='K2_006A01 greybox G3_PHYS_G5'; stage=$Phase; state='running'; hop=$Hop; runner_pid=$PID; codex_pid=$null; session='pending'; started=(Now); heartbeat=(Now); model=$Model; effort=$Effort; speed=$Speed; host=$env:COMPUTERNAME; exec_machine='BJQJPC-0853'; stale_after_min=$StaleMin; try=0 }
+  76|function Write-Lock { $script:lockObj.heartbeat = (Now); if ($DryRun) { return }; [IO.File]::WriteAllText($Lock, ($script:lockObj | ConvertTo-Json), (New-Object Text.UTF8Encoding $false)) }
+  77|
+  78|$codexArgs = @('exec','-m',$Model,'-c',"model_reasoning_effort=$Effort") + $speedArgs + @('-s','danger-full-access','--skip-git-repo-check')
+  79|if ($McpCommand) { $codexArgs += @('-c',"mcp_servers.blender.command='$McpCommand'",'-c','mcp_servers.blender.startup_timeout_sec=60','-c',"mcp_servers.blender.tool_timeout_sec=$McpToolTimeoutSec",'-c',"mcp_servers.blender.default_tools_approval_mode='approve'"); foreach ($t in @('execute_blender_code','get_scene_info','get_object_info','get_addon_status')) { $codexArgs += @('-c',"mcp_servers.blender.tools.$t.approval_mode='approve'") } }
+  80|$codexArgs += '-'
+  81|$cmdLine = '/c ""' + $Codex + '" ' + ($codexArgs -join ' ') + ' < "' + $finalPromptPath + '" > "' + $TryLog + '" 2>&1"'
+  82|
+  83|if ($DryRun) { Say ("DRYRUN cmd.exe " + $cmdLine); Say 'DRYRUN OK'; exit 0 }
+  84|
+  85|[IO.File]::WriteAllText($finalPromptPath, $finalPrompt, (New-Object Text.UTF8Encoding $true))
+  86|Remove-Item $DoneFlag -ErrorAction SilentlyContinue
+  87|$sessionStart = Get-Date
+  88|Set-Content -Path (Join-Path $LogDir ("SESSION_{0}_START.txt" -f $Phase)) -Value $sessionStart.ToString('o') -Encoding ASCII
+  89|Write-Lock
+  90|function Run-Ps([string]$tag, [string[]]$psArgs) {

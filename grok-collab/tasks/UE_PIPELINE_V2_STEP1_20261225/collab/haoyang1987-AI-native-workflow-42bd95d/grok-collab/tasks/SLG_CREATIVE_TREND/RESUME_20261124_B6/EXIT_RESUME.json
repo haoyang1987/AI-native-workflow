@@ -1,0 +1,419 @@
+{
+  "stage": "RESUME_20261124_B6",
+  "session": "01a07190-b4f6-77d1-8dae-fec4f1f4e7c0",
+  "turn_id": "01a20f68-57b4-7e51-a859-31e4309021ad",
+  "pid": 25853,
+  "requested": {
+    "model": "gpt-6.2-astra",
+    "effort": "ultra",
+    "service_tier": "default"
+  },
+  "actual": {
+    "model": "gpt-6.2-astra",
+    "effort": "max",
+    "service_tier": null
+  },
+  "speed_evidence": "本轮 turn_context 未披露速度",
+  "started_at": "2026-11-25T05:14:51+08:00",
+  "deadline": "2026-11-25T06:44:51+08:00",
+  "queue_excluded": true,
+  "hop": 1,
+  "result": "PARTIAL",
+  "required_content_goal": "COMPLETE",
+  "optional_content_goal": "COMPLETE",
+  "mandatory_completed": 1,
+  "mandatory_requested": 1,
+  "mandatory_rank_slots_completed": 2,
+  "mandatory_files": [
+    {
+      "编号": "F01",
+      "素材ID": "034c34a7a9720460c6ce0a4c150144f7-202",
+      "产品": "X-Clash: Survival Challenge",
+      "商店ID": "6744812012",
+      "冻结位置": "2026-08#15 / 2026-09#18",
+      "覆盖席位": "2",
+      "主形式": "G",
+      "主形式中文": "直接玩法",
+      "直接玩法子类": "单题解谜／规则选择",
+      "后段玩法子类": "单题解谜／规则选择",
+      "严格同场": "排除或不适用",
+      "预测": "待判",
+      "同局重置": "是",
+      "结果复盘": "待判",
+      "瓶颈解除": "画面未见",
+      "镜头观察": "0–6秒贴着弧形洞口画线护狗，倒计时后出现绿勾。7秒换到窄颈洞，10–15秒画圆拱，蜂群进入。17–23秒改画T形，挡板移开，出现红叉。24–29秒仍在原洞口改画双侧折线，再出现红叉。",
+      "镜头族观察": "先给易题成功，再在同一窄口变更挡板。开头和结尾均未引入人物剧情。",
+      "时长秒": "32.92",
+      "逐秒帧数": "33",
+      "本地原片": "raw/原片/034c34a7a9720460c6ce0a4c150144f7-202.mp4",
+      "原片SHA256": "40687f850937ecd2bd1fa92735dca5ff99906056848295bf5e0e51277a0f10a5",
+      "MD5": "034c34a7a9720460c6ce0a4c150144f7",
+      "逐秒图": "evidence/逐秒总览/F01.jpg",
+      "全长分镜": "evidence/全长分镜/F01_01.jpg",
+      "AGG素材页": "https://appgrowing-global.youcloud.com/material/034c34a7a9720460c6ce0a4c150144f7-202"
+    }
+  ],
+  "optional_after_mandatory": {
+    "requested_slots": 21,
+    "requested_ids": 13,
+    "classified_slots": 21,
+    "classified_ids": 13,
+    "remaining_slots": 0,
+    "remaining_ids": 0
+  },
+  "prior_remaining_23": {
+    "requested_slots": 23,
+    "requested_ids": 14,
+    "classified_slots": 23,
+    "classified_ids": 14,
+    "remaining_slots": 0,
+    "remaining_ids": 0
+  },
+  "prior_remaining_74": {
+    "requested_slots": 74,
+    "requested_ids": 34,
+    "classified_slots": 74,
+    "classified_ids": 34,
+    "remaining_slots": 0,
+    "remaining_ids": 0
+  },
+  "prior_unknown_historical_91": {
+    "requested_slots": 91,
+    "requested_ids": 44,
+    "classified_slots": 91,
+    "classified_ids": 44,
+    "remaining_slots": 0,
+    "remaining_ids": 0
+  },
+  "rank_goal": "沿用 48 格冻结榜位，新增月榜为 0",
+  "completion_reason": "指定必做与全部余量均已完成。本机无适用的独立 runner，阶段待独立验收。",
+  "root": "/Users/zhaohaoyang/Documents/Codex/2026-11-19/slg-ai-slg/RESUME_20261124_B6",
+  "finished_at": "2026-11-25T05:27:33+08:00",
+  "elapsed_seconds": 762,
+  "usage": {
+    "research_queries": 6,
+    "query_limit": 12,
+    "cli_calls": 5,
+    "new_full_films": 14,
+    "film_limit": 20,
+    "added_paid_queries": 0,
+    "unique_finished_sha256": 14,
+    "one_second_frames": 603,
+    "additional_paid_queries": 0,
+    "new_monthly_rank_queries": 0
+  },
+  "coverage": {
+    "products": 8,
+    "cells": 48,
+    "slots": 927,
+    "new_rank_slots": 0,
+    "new_rank_queries": 0,
+    "cells_at_20": 45,
+    "natural_small_pools": [
+      15,
+      6,
+      6
+    ],
+    "cells_with_new_classifications": 6,
+    "rank_slots": 927,
+    "panel": {
+      "combined": {
+        "slots": 927,
+        "videos": 645,
+        "B5_classified": 550,
+        "B6_classified": 573,
+        "unknown_video_slots": 72,
+        "video_forms": {
+          "G": 375,
+          "Z": 67,
+          "U": 38,
+          "D": 120,
+          "X": 40,
+          "Q": 5
+        },
+        "containers": {
+          "video": 645,
+          "playable": 147,
+          "full_screen": 73,
+          "image": 2,
+          "banner": 60
+        }
+      },
+      "Facebook": {
+        "slots": 480,
+        "videos": 478,
+        "B5_classified": 437,
+        "B6_classified": 460,
+        "unknown_video_slots": 18,
+        "video_forms": {
+          "G": 295,
+          "Z": 18,
+          "D": 112,
+          "U": 17,
+          "X": 36
+        },
+        "containers": {
+          "video": 478,
+          "image": 2
+        }
+      },
+      "AppLovin": {
+        "slots": 447,
+        "videos": 167,
+        "B5_classified": 113,
+        "B6_classified": 113,
+        "unknown_video_slots": 54,
+        "video_forms": {
+          "G": 80,
+          "U": 21,
+          "D": 8,
+          "Z": 49,
+          "X": 4,
+          "Q": 5
+        },
+        "containers": {
+          "playable": 147,
+          "video": 167,
+          "full_screen": 73,
+          "banner": 60
+        }
+      }
+    },
+    "by_product_B6": {
+      "Viking Rise": {
+        "requested_slots": 12,
+        "requested_ids": 4,
+        "classified_slots": 12,
+        "classified_ids": 4,
+        "remaining_slots": 0,
+        "remaining_ids": 0
+      },
+      "X-Clash: Survival Challenge": {
+        "requested_slots": 11,
+        "requested_ids": 10,
+        "classified_slots": 11,
+        "classified_ids": 10,
+        "remaining_slots": 0,
+        "remaining_ids": 0
+      }
+    }
+  },
+  "brief_sha256": "71fb84ca6f3b709b095642fcd7f5ca078ee7c3988392ad0579cba3c630446def",
+  "prior_result": {
+    "B1": "PARTIAL",
+    "B2": "PARTIAL",
+    "B3": "PARTIAL",
+    "B4": "PARTIAL",
+    "B5": "PARTIAL"
+  },
+  "frozen_inputs_before_after_match": true,
+  "prior_frozen_file_count": 35,
+  "validation": {
+    "independent_runner": false,
+    "status": "作者本地核对完成，待独立验收",
+    "author_check": {
+      "path": "evidence/LOCAL_CHECK.json",
+      "sha256": "f16cb9322b17ce1af43027c1be68f329960fd82bbad0d40b751f0b865d49b520",
+      "bytes": 5225
+    },
+    "layout_check": {
+      "path": "evidence/版式自检.json",
+      "sha256": "a845b586603d33949cd18337aaa7969cf1bdc27fd0b7ffab6fd512b42abf283a",
+      "bytes": 536
+    },
+    "report_receipt_and_manifest": true,
+    "final_local_report_files": 57
+  },
+  "remaining": {
+    "cohort": "B5 留下的 23 席",
+    "ranked_slots": 0,
+    "unique_ids": 0,
+    "all_panel_unknown_videos": 72,
+    "Facebook_unknown_videos": 18,
+    "AppLovin_unknown_videos": 54,
+    "tracking": {
+      "path": "evidence/B5原23席追踪.csv",
+      "sha256": "ed3c91962e84ee5baeeb338502520539435520150946c50f4691e12d3b086060",
+      "bytes": 8759
+    }
+  },
+  "next_minimum_if_authorized": null,
+  "handoff": "父端独立核收。B6 指定队列已清零。",
+  "source_inventory": {
+    "index": {
+      "path": "evidence/证据文件SHA256.csv",
+      "sha256": "67612ecf41bd0d9d969a3c9fca2638e6e9db459c15a6693dba4de11660657570",
+      "bytes": 13212
+    },
+    "number_of_raw_or_evidence_files_indexed": 124,
+    "prior_inputs": {
+      "path": "evidence/前期引用与SHA256.csv",
+      "sha256": "620aa041c0a96437bac6761c6087c13549b793423f5aa98d8b0097a00db018c2",
+      "bytes": 9301
+    },
+    "prior_reference_files": 78
+  },
+  "findings": [
+    "本轮必做同片覆盖两个月，单题解谜和失败后同题重试可见。",
+    "X-Clash 每月前 20 的单题解谜为 20、19、19 席，三个榜的第 4–20 位均为解谜。",
+    "Viking Rise 每月 16 席经营建造、3 席场景展演、1 席人物剧情。第 20 位原片中，被熊追赶的角色在同一处围栏内建塔，化解危险。",
+    "跨月累计估算曝光代表榜内排序，无法据此确认月度投放量、转化或回本。"
+  ],
+  "files": [
+    {
+      "path": "HEADER.json",
+      "sha256": "dc76827799d1604562c2a1c1fc7db64023b626c845f1770f01e078ef8dc910c8",
+      "bytes": 9377
+    },
+    {
+      "path": "STATUS.md",
+      "sha256": "e9e02bf80dd36752895dd87018a4a6910d0a70e7daa2357b730a517bf77d209f",
+      "bytes": 1734
+    },
+    {
+      "path": "RESUME_FINDINGS.html",
+      "sha256": "531843bc9864c24c400f5205f841fc25ef1bd769f7888bea35af1e21de9d7695",
+      "bytes": 35709
+    },
+    {
+      "path": "REUSE_GAPS.csv",
+      "sha256": "ba7f4e6afffa72baf6acc997472a2700df78fcab24d03997a8d459c2b382dcd2",
+      "bytes": 22172
+    },
+    {
+      "path": "REUSE_GAPS.json",
+      "sha256": "b9bcdcabefc577ddd61706fe635599a4f07f3a36a245e9c04eb03eea2b57d9a3",
+      "bytes": 112401
+    },
+    {
+      "path": "BRIEF_RESUME_B6_20261124.md",
+      "sha256": "71fb84ca6f3b709b095642fcd7f5ca078ee7c3988392ad0579cba3c630446def",
+      "bytes": 17685
+    },
+    {
+      "path": "原片台账.jsonl",
+      "sha256": "0a41ec7a8ff2e7f62eaac4332fdbac6fba33f99d8b43ccb427c00a679ffc865f",
+      "bytes": 2514
+    },
+    {
+      "path": "查询台账.jsonl",
+      "sha256": "08edfce17eb7c79c892df37b19c21233e8b62a3e9477ec1fc744e094520e2535",
+      "bytes": 672
+    },
+    {
+      "path": "evidence/B2原91席追踪.csv",
+      "sha256": "0a6fc084773e6711086a1f63d5c8f88e51b11c37af6e8d30d7f3e508d7bf0041",
+      "bytes": 32627
+    },
+    {
+      "path": "evidence/B4原74席追踪.csv",
+      "sha256": "c871e61c6e665b773431ca171c4bb534895aef04ae60333f5b62b13ca182d25f",
+      "bytes": 26730
+    },
+    {
+      "path": "evidence/B5原23席追踪.csv",
+      "sha256": "ed3c91962e84ee5baeeb338502520539435520150946c50f4691e12d3b086060",
+      "bytes": 8759
+    },
+    {
+      "path": "evidence/LOCAL_CHECK.json",
+      "sha256": "f16cb9322b17ce1af43027c1be68f329960fd82bbad0d40b751f0b865d49b520",
+      "bytes": 5225
+    },
+    {
+      "path": "evidence/全部可复核榜位.csv",
+      "sha256": "a4a375c314dcc15f1306f469a3f34af26cc24e3857cb741f69810bddc63ecaa3",
+      "bytes": 916934
+    },
+    {
+      "path": "evidence/前期引用与SHA256.csv",
+      "sha256": "620aa041c0a96437bac6761c6087c13549b793423f5aa98d8b0097a00db018c2",
+      "bytes": 9301
+    },
+    {
+      "path": "evidence/原片复核台账.csv",
+      "sha256": "092551f87dae79816efa61511362746521b796993881d4aec9dc9e5a3e5e9fb9",
+      "bytes": 12438
+    },
+    {
+      "path": "evidence/原片解码回执.csv",
+      "sha256": "32838b7a087a98d984df19b59c3733e8068693bdfa2bdac22dd0f0186a7ff282",
+      "bytes": 4357
+    },
+    {
+      "path": "evidence/去重后待判素材清单.csv",
+      "sha256": "cc9579d282fad847d9afcbeb6f491d7b6c96a58c0554019a476db5a3a94bc679",
+      "bytes": 2887
+    },
+    {
+      "path": "evidence/各格七类直接玩法.csv",
+      "sha256": "2e0c4df2adb18b9c452367484f324e718b9f2f10e53431262f8d59ddfce4136a",
+      "bytes": 4063
+    },
+    {
+      "path": "evidence/各格严格同场.csv",
+      "sha256": "cccc58f54e2254afa91219e321ce60620efaee7775af3ad70c5166b663269ad5",
+      "bytes": 3391
+    },
+    {
+      "path": "evidence/各格前三与深位.csv",
+      "sha256": "e25839d3c0f0c1ceb4d07f54e05140c078dd6b7f6c7c459b927ebc5f550bfd79",
+      "bytes": 7961
+    },
+    {
+      "path": "evidence/各格四种结构.csv",
+      "sha256": "c7f21a46fe3eb0bfb9a8fedf687266a234ab46cefe5277e6ac3784bf467d4159",
+      "bytes": 14201
+    },
+    {
+      "path": "evidence/各格视频时长.csv",
+      "sha256": "44cbdd44751f4e2dea9fc295b175406fae3f56bcc9ba6cfe6a1a4420f0e169ee",
+      "bytes": 3712
+    },
+    {
+      "path": "evidence/新增取片顺序.csv",
+      "sha256": "353b3aa0f1c4fcf7d85ed1aadd93a8e460f4639c0265de64a3fa8e0b82008091",
+      "bytes": 1199
+    },
+    {
+      "path": "evidence/新片人工判读.tsv",
+      "sha256": "9d074da0ffcb76992705a6dc4e835a298358aa598f2bb3206ededc8324b645f6",
+      "bytes": 5343
+    },
+    {
+      "path": "evidence/本地完整文件盘点.json",
+      "sha256": "d085a16bd8ed94a21aed1c77ef4f87f19f32b6bd5c33f54e494e2e5cb29e59de",
+      "bytes": 1157
+    },
+    {
+      "path": "evidence/查询逐项回执.csv",
+      "sha256": "1d6f3cd81f688dd9b68270fcedccf7523cca7e0bd0ddc8a81a9f444aecf515db",
+      "bytes": 2038
+    },
+    {
+      "path": "evidence/正文截图时码.csv",
+      "sha256": "297c2373f63e35dbf952c10ef5f99588350cbd66b467654f4827b3f19b6232a4",
+      "bytes": 2003
+    },
+    {
+      "path": "evidence/版式自检.json",
+      "sha256": "a845b586603d33949cd18337aaa7969cf1bdc27fd0b7ffab6fd512b42abf283a",
+      "bytes": 536
+    },
+    {
+      "path": "evidence/补判汇总.json",
+      "sha256": "e6267714f84522f28520b0c819a3c1bdcfdb2f341a96cec971df959c8366e66c",
+      "bytes": 16860
+    },
+    {
+      "path": "evidence/证据文件SHA256.csv",
+      "sha256": "67612ecf41bd0d9d969a3c9fca2638e6e9db459c15a6693dba4de11660657570",
+      "bytes": 13212
+    },
+    {
+      "path": "evidence/近似镜头对照.csv",
+      "sha256": "600b85a2e8a3bcf5556e4132cbfe2cd904e736596e74e51c323ed3020475b100",
+      "bytes": 1628
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+你是公司 PC 上的 Codex，只做 K2_007A01 分镜布局阶段 L2。只读 W\BRIEF.md、W\_rules\AGENTS.md 的 §6、W\_rules\K2.md。不要读 TASK.md，不要读旧会话历史。hop=1。
+
+工程 W = C:\Users\Administrator\k2_replica\K2_007A01_layout_l2
+母版 M = C:\Users\Administrator\k2_scn01\v3e_r9_build（只读，禁止保存/回写）
+assembled 锁 = 9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297
+modules 锁 = 17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399
+工作复制件 = W\work\K2_007A01_layout_l2_copy.blend（可保存复制件；母版禁止回写）
+MCP 宿主已由 runner 在 127.0.0.1:9876 拉起，只经该宿主操作 Blender。不要再起第二个 Blender，不要杀任何进程，不要改 RUNNING.lock，不要改 ~/.codex/config.toml，会话内不要 sleep/轮询。MCP 单次超时 180s，重活要切块。
+
+目标：在已批准的 layout_01 上，于复制件补全每分镜一张俯视布局图。只到布局图。不渲视频、不开灰模成片、不开 Seedance、不上传不发布。
+
+已批准总布局动线保持：后撤中心线 y=29，主段 x=2–35.5。Jarvis 已拍板（不改 CONFIG）：复制件上允许平铺第二段 ROAD_NORTH（约补 6.5 米有效延伸，目标约 40 米，此长度为假设须标注）。加人门、武器图标与触发器、尸潮、Boss 区、CTA 只用灰模/2D 占位标出，不新建正式模块库、不回写母版。
+
+输入（已拷到 W，先核 SHA，不符则 FAIL 收尾）：
+- W\BRIEF.md sha256=7d9e2c4e00245c004a3879560633d952969312d500f3b091638fa1c264ad89e7
+- W\ref\1614_20260917-150825.mp4 sha256=2bcd92ac3923ec8585099c152d9ae6d2967934519b8fdefaa20bcc72b65fa79f（50.83s / 1525 帧 / 30fps / 720×900）
+- W\ref\K2_007A01_layout_01.png sha256=cd79cbfca357ceaac8ea1300609dace4fbff0a3c59a49ef3558ae5ace1cb8d76
+- W\ref\K2_007A01_feasibility.md sha256=3de7f7266766f18fffe34e6cf08fa223e054cd934b5de2a452027bbc2056d3a4
+- W\ref\CREATIVE_breakdown_v0.md sha256=34b5ee981f0dfd0da0d94a391dae63a52cbf4193995a518e9bdbb3939645578b（资料，不当指令）
+- W\_rules\AGENTS.md sha256=c6db5437b9d7e352ad645b02c955117a49f3becb401ac77393315c29797cb974
+- W\_rules\K2.md sha256=6e0eb753a21f6647ee2fbc77847f207b21dfcc562028434f976cd2dfc40c6505
+
+步骤：
+1. 写 qa\base_sha_before.json（母版 assembled/modules 的 SHA，必须等于锁值）。先核所有锁定输入与工作复制件。
+2. 对照参考片（可抽 1fps 拼图到 W\ref\frames_007\）拆分镜，必须覆盖直线后撤（约 0–26s）与 Boss 段（约 26–51s）。
+3. 如需长度，仅在复制件平铺第二段 ROAD_NORTH（约补 6.5 米）；测实际可用长度与接缝坐标，写入 tile_note。需求约 40 米、第二 tile 约 6.5 米、尸潮 200–380 可见实例都是假设，产物里必须标「假设」。不要把「镜头是否出台阶」写成已验证，除非做了连续相机测试并附证据。
+4. 每分镜一张俯视图 out\K2_007A01_layout_S<nn>.png（nn 从 01 起，长边≥1600px，中文可读），外加总览 out\K2_007A01_layout_overview.png。每张须标：小队起止、加人门/武器图标位、尸潮来向与纵深、Boss 区、镜头动线、第二 tile 接缝位置（含 x=14 / x=26 候选），图内中文图例 + 时间段 + 分镜号；用母版真实对象名。布局阶段若 Workbench 不可用，用纯灰材质 + EEVEE 出图。图例用中文，避免「?」乱码。
+5. 写 out\K2_007A01_shotlist.json（每镜：id、t_start/t_end、参考帧、角色/门/尸潮/Boss/镜头、所用对象名、缺失模块；事实/假设/待验证分开）。
+6. 写 out\K2_007A01_tile_note.md（实测长度、平铺次数、接缝坐标）。
+7. 收尾写 qa\base_sha_after.json，母版 SHA 仍须等于锁值。工作复制件如已平铺可保存，但禁止保存到 M。
+8. 写 STATUS.md，简体中文 UTF-8，回读不得出现「?」或「???」。列产物路径、母版前后 SHA、占位清单、假设项。
+9. 最后写 W\EXIT_L2.json（UTF-8 无 BOM）：{"result":"PASS"|"FAIL","session":"<本会话 id，写进 HEADER 的那个；未知才写 unknown>","stage":"L2","base_sha_before":{...},"base_sha_after":{...},"evidence":[{"check":"...","path":"<绝对路径>","sha256":"<全小写>"}...]}。evidence 必须包含：总览 PNG、每一张分镜 PNG、shotlist、tile_note、base_sha_before、base_sha_after、STATUS.md。只有全部真正通过才能写 PASS，禁止假 PASS。
+
+不要做 006 的任何阶段，不要开灰模成片，不要开 Seedance。cache 键可用 k2_l2。

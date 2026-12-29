@@ -1,0 +1,35 @@
+{
+  "session": "01a1e482-a9be-7673-9cde-66997152ab18",
+  "stage": "G1_FLAIL_r9",
+  "frames_scanned": 270,
+  "hits": null,
+  "revalidation_completed": false,
+  "result": "ASK",
+  "hero_radius_m": 0.14,
+  "threshold_m": -1e-06,
+  "blocker": "当前工作工程仅有 K2G1_Hero.collision_radius_m=0.14；无原胶囊轴端点及骷髅/幸存者半径定义，不能以新推导的代理替代冻结检测口径。",
+  "original_definition_search": {
+    "embedded_text_blocks": 0,
+    "capsule_radius_properties": [
+      [
+        "K2G1_Hero",
+        "collision_radius_m",
+        "0.14"
+      ]
+    ]
+  },
+  "full_frame_geometry_scan_completed": true,
+  "supplemental_skeleton06_desk002_mesh_overlap_frames": 0,
+  "supplemental_mesh_hits": [],
+  "mesh_check_is_not_capsule_gate": true,
+  "new_proxy_created": false,
+  "threshold_changed": false,
+  "proxy_shrunk": false,
+  "exemptions_added": false,
+  "required_obstacle_rules": {
+    "released_furniture_exits_static_solids": true,
+    "dynamic_debris_excluded": true,
+    "flail_excluded": true
+  },
+  "minimum_capsule_clearance_m": null
+}

@@ -1,0 +1,150 @@
+{
+  "session": "01a1d5f0-f940-7b82-bba3-521837043812",
+  "hits": 0,
+  "frames": 270,
+  "method": "World-space mesh BVH nearest distance to vertical capsule axis; 0.025m initial axis sampling, near-clearance pairs refined to <=0.00025m; half-step subtracted for conservative bound",
+  "capsules": [
+    {
+      "name": "K2G1_Hero",
+      "radius": 0.16,
+      "z_low": 0.262,
+      "z_high": 1.262,
+      "role": "C18 torso capsule, 0.32m diameter; visible mesh depth 0.3258m"
+    },
+    {
+      "name": "K2G1_Skeleton_01_Body",
+      "radius": 0.17,
+      "z_low": 0.17,
+      "z_high": 0.72,
+      "role": "supporting actor capsule"
+    },
+    {
+      "name": "K2G1_Skeleton_02_Body",
+      "radius": 0.17,
+      "z_low": 0.17,
+      "z_high": 0.72,
+      "role": "supporting actor capsule"
+    },
+    {
+      "name": "K2G1_Skeleton_03_Body",
+      "radius": 0.17,
+      "z_low": 0.17,
+      "z_high": 0.72,
+      "role": "supporting actor capsule"
+    },
+    {
+      "name": "K2G1_Skeleton_04_Body",
+      "radius": 0.17,
+      "z_low": 0.17,
+      "z_high": 0.72,
+      "role": "supporting actor capsule"
+    },
+    {
+      "name": "K2G1_Skeleton_05_Body",
+      "radius": 0.17,
+      "z_low": 0.17,
+      "z_high": 0.72,
+      "role": "supporting actor capsule"
+    },
+    {
+      "name": "K2G1_Skeleton_06_Body",
+      "radius": 0.17,
+      "z_low": 0.17,
+      "z_high": 0.72,
+      "role": "supporting actor capsule"
+    },
+    {
+      "name": "K2G1_Survivor_01_Body",
+      "radius": 0.17,
+      "z_low": 0.17,
+      "z_high": 0.72,
+      "role": "supporting actor capsule"
+    },
+    {
+      "name": "K2G1_Survivor_02_Body",
+      "radius": 0.17,
+      "z_low": 0.17,
+      "z_high": 0.72,
+      "role": "supporting actor capsule"
+    },
+    {
+      "name": "K2G1_Survivor_03_Body",
+      "radius": 0.17,
+      "z_low": 0.17,
+      "z_high": 0.72,
+      "role": "supporting actor capsule"
+    },
+    {
+      "name": "K2G1_Survivor_04_Body",
+      "radius": 0.17,
+      "z_low": 0.17,
+      "z_high": 0.72,
+      "role": "supporting actor capsule"
+    }
+  ],
+  "minimum": {
+    "frame": 1,
+    "time_sec": 0.0,
+    "hits": 0,
+    "minimum_conservative_clearance_m": 0.00021415221691130373,
+    "actor": "K2G1_Skeleton_06_Body",
+    "obstacle": "DESK_WORK.002"
+  },
+  "static_solid_count": 42,
+  "static_solids": [
+    "DESK_EXEC.001",
+    "MONITOR_DESK.001",
+    "DESK_WORK.001",
+    "CHAIR_OFFICE.002",
+    "MONITOR_DESK.002",
+    "DESK_WORK.002",
+    "CHAIR_OFFICE.003",
+    "CABINET_FILE.001",
+    "WATER_COOLER.001",
+    "LOOT_CRATE_M.001",
+    "SOFA_3S.001",
+    "TABLE_COFFEE.001",
+    "SHELF_TALL.001",
+    "DESK_EXEC.002",
+    "CHAIR_OFFICE.004",
+    "SAFE_OPEN.001",
+    "LOOT_CRATE_L.001",
+    "SITE_PERIMETER_WALL",
+    "WALL_WIN_2M_INST_002",
+    "WALL_STR_2M_INST_014",
+    "WALL_STR_2M_INST_015",
+    "WALL_STR_2M_INST_016",
+    "WALL_WIN_2M_INST_003",
+    "WALL_STR_2M_INST_017",
+    "WALL_STR_2M_INST_018",
+    "WALL_STR_1M_INST_000",
+    "WALL_BREACH_3M_INST_000",
+    "WALL_STR_2M_INST_019",
+    "WALL_STR_2M_INST_020",
+    "BREACH_FRAME_INST_000",
+    "WALL_BREACH_DEBRIS_INST_000",
+    "WALL_STR_2M_INST_021",
+    "WALL_STR_1M_INST_001",
+    "WALL_STR_2M_INST_022",
+    "WALL_STR_1M_INST_002",
+    "WALL_STR_2M_INST_023",
+    "WALL_STR_2M_INST_024",
+    "DOOR_SINGLE_INST_000",
+    "WINDOW_SASH_INST_002",
+    "WINDOW_SASH_INST_003",
+    "TRASH_BIN_S_INST_001",
+    "TREE_BLOB_M_INST_005"
+  ],
+  "broken_wall_excluded_from_frame": 106,
+  "excluded_ground_surfaces": [
+    "ROAD_*",
+    "GP_PhysicsFloor"
+  ],
+  "excluded_dynamic_objects": [
+    "R2_Flail*",
+    "GP_Shard_*"
+  ],
+  "dynamic_ground_and_remaining_wall_collisions": true,
+  "dynamic_collision_engine": "Bullet",
+  "approved_route_unchanged": true
+}

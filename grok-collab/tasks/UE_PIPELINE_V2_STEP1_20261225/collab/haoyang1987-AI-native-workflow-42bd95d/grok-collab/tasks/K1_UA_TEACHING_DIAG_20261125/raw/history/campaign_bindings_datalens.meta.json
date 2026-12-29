@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "/Users/zhaohaoyang/.local/bin/datalens",
+    "sql",
+    "WITH scoped AS (\n  SELECT APP_ID, INSTALL_DATE, INSTALL_SOURCE_GROUP, CAMPAIGN, CAMPAIGN_ID, ACCOUNT_ID,\n         CAMP_START_DATE, CAMPAIGN_STATUS, COST\n  FROM rs_dw.ad_tech.v_koa_agg_marketing_roi_test_geo\n  WHERE GAMECODE='koa' AND APP_ID IN ('koa.global.prod','koa.legion_lof02.prod')\n    AND COALESCE(CAST(IS_PC AS INT),0)=0\n    AND INSTALL_DATE BETWEEN DATE('2026-09-26') AND DATE('2026-11-24')\n), paid AS (\n  SELECT APP_ID, INSTALL_SOURCE_GROUP FROM scoped\n  WHERE INSTALL_SOURCE_GROUP IS NOT NULL AND trim(INSTALL_SOURCE_GROUP) <> ''\n    AND NOT (lower(INSTALL_SOURCE_GROUP) RLIKE '(organic|untracked)')\n  GROUP BY APP_ID, INSTALL_SOURCE_GROUP HAVING SUM(COST)>0\n)\nSELECT s.APP_ID, s.INSTALL_SOURCE_GROUP AS sg, CAST(s.ACCOUNT_ID AS STRING) AS account_id,\n  CAST(s.CAMPAIGN_ID AS STRING) AS campaign_id, s.CAMPAIGN,\n  concat_ws('|',sort_array(collect_set(CAST(s.CAMP_START_DATE AS STRING)))) AS start_dates,\n  concat_ws('|',sort_array(collect_set(CAST(s.CAMPAIGN_STATUS AS STRING)))) AS statuses_seen,\n  MIN(CASE WHEN s.COST>0 THEN INSTALL_DATE END) AS first_spend_in_window,\n  MAX(CASE WHEN s.COST>0 THEN INSTALL_DATE END) AS last_spend_in_window,\n  CAST(SUM(s.COST) AS DECIMAL(26,6)) AS cost\nFROM scoped s INNER JOIN paid p ON s.APP_ID=p.APP_ID AND s.INSTALL_SOURCE_GROUP=p.INSTALL_SOURCE_GROUP\nGROUP BY s.APP_ID,s.INSTALL_SOURCE_GROUP,s.ACCOUNT_ID,s.CAMPAIGN_ID,s.CAMPAIGN\nHAVING SUM(s.COST)>0\nORDER BY s.APP_ID,sg,account_id,campaign_id,CAMPAIGN\n",
+    "--max-rows",
+    "10000",
+    "--json"
+  ],
+  "start": "2026-11-26T00:07:46+08:00",
+  "end": "2026-11-26T00:07:53+08:00",
+  "returncode": 0,
+  "rows": 106,
+  "rowCount": 106
+}

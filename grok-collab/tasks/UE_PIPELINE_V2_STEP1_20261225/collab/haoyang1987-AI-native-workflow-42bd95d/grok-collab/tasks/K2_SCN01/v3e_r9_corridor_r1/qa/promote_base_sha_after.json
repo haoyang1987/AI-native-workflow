@@ -1,0 +1,52 @@
+{
+    "phase":  "promote_R",
+    "checked_utc":  "2026-11-01T10:31:28.6173942Z",
+    "old_assembled_sha256":  "dd325ecd673f4404ac8d58695f8debdcdc03703e4fc4253fe68ceca817dfd13b",
+    "expected_modules_sha256":  "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399",
+    "mother_assembled":  {
+                             "path":  "C:\\Users\\Administrator\\k2_scn01\\v3e_r9_build\\K2_SCN01_assembled_v3e_r9.blend",
+                             "exists":  true,
+                             "sha256":  "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297",
+                             "bytes":  706428,
+                             "sha_match_old":  false,
+                             "sha_match_modules":  false
+                         },
+    "mother_modules":  {
+                           "path":  "C:\\Users\\Administrator\\k2_scn01\\v3e_r9_build\\K2_SCN01_modules_v3e_r9.blend",
+                           "exists":  true,
+                           "sha256":  "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399",
+                           "bytes":  545738,
+                           "sha_match_old":  false,
+                           "sha_match_modules":  true
+                       },
+    "backup_assembled_files":  [
+                                   {
+                                       "path":  "C:\\Users\\Administrator\\k2_scn01\\v3e_r9_build\\_backup_pre_corridor\\K2_SCN01_assembled_v3e_r9_pre_corridor.blend",
+                                       "exists":  true,
+                                       "sha256":  "dd325ecd673f4404ac8d58695f8debdcdc03703e4fc4253fe68ceca817dfd13b",
+                                       "bytes":  685956,
+                                       "sha_match_old":  true,
+                                       "sha_match_modules":  false
+                                   },
+                                   {
+                                       "path":  "C:\\Users\\Administrator\\k2_scn01\\v3e_r9_corridor_r1\\backup\\K2_SCN01_assembled_v3e_r9_pre_corridor.blend",
+                                       "exists":  true,
+                                       "sha256":  "dd325ecd673f4404ac8d58695f8debdcdc03703e4fc4253fe68ceca817dfd13b",
+                                       "bytes":  685956,
+                                       "sha_match_old":  true,
+                                       "sha_match_modules":  false
+                                   }
+                               ],
+    "promote_working_copy":  {
+                                 "path":  "C:\\Users\\Administrator\\k2_scn01\\v3e_r9_corridor_r1\\K2_SCN01_assembled_v3e_r9_corridor_r1_promote.blend",
+                                 "exists":  true,
+                                 "sha256":  "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297",
+                                 "bytes":  706428,
+                                 "sha_match_old":  false,
+                                 "sha_match_modules":  false
+                             },
+    "assembled_promoted":  true,
+    "modules_unchanged":  true,
+    "backups_all_match_old":  true,
+    "working_copy_matches_mother":  true
+}

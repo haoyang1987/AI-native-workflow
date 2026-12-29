@@ -1,0 +1,139 @@
+{
+  "reference_id": "KOA_18149U01",
+  "source_version": "sha256:CDDF45789B64E1E1E1D12A586F496115D84E7C58D4F09695DBA93C5540ABDF24",
+  "analysis_window": {"tc_in": "00:00.000", "tc_out": "00:10.000", "fps": 30, "canvas": "1920x1080", "content": "portrait_center"},
+  "confidence_legend": {"O": "直接观察", "I": "推断", "H": "假设"},
+  "shots": [
+    {
+      "shot_id": "A_s01",
+      "tc_in": "00:00.000",
+      "tc_out": "00:01.500",
+      "purpose": "hook",
+      "objects": [
+        {"id": "hero", "kind": "actor", "role": "player_survivor_blue"},
+        {"id": "fence", "kind": "prop", "role": "chainlink_boundary"},
+        {"id": "path", "kind": "env", "role": "cobble_approach"},
+        {"id": "bldg_corner", "kind": "env", "role": "L_building_entry"},
+        {"id": "pines", "kind": "prop", "role": "fog_trees"}
+      ],
+      "actions": [
+        {"id": "act_approach", "verb": "walk_toward_door", "t_start": 0.0, "t_end": 1.5, "confidence": "O"}
+      ],
+      "causality": [
+        {"cause": "hero approaches L-building", "state_before": "outdoor_fog_path", "event": "near_door", "state_after": "entry_ready", "evidence_tc": "00:01.000", "confidence": "O"}
+      ],
+      "camera": {"shot_size": "isometric_full_body", "motion": "light_follow", "axis_lock_required": true, "pitch_deg_est": 50, "confidence": "O"},
+      "replication": {
+        "blender_lock": ["hero_capsule", "fence_modules", "path_plane", "building_exterior_corner", "spotlight_follow"],
+        "seedance_allowed": ["fog", "material", "tree_detail"],
+        "reference_only": ["character_skin", "UI_hp_bar_style"],
+        "forbidden_to_copy": ["logo", "exact_ui_art"]
+      }
+    },
+    {
+      "shot_id": "A_s02",
+      "tc_in": "00:01.500",
+      "tc_out": "00:03.000",
+      "purpose": "conflict",
+      "objects": [
+        {"id": "hero", "kind": "actor", "role": "player"},
+        {"id": "door_entry", "kind": "interact", "role": "room_door"},
+        {"id": "enemies_wave1", "kind": "hazard", "role": "cone_hat_hostiles", "count_obs": 3},
+        {"id": "fire_fx", "kind": "fx", "role": "entry_fire_flash"}
+      ],
+      "actions": [
+        {"id": "act_enter", "verb": "enter_room", "t_start": 1.5, "t_end": 2.2, "confidence": "O"},
+        {"id": "act_fire_visible", "verb": "fire_explosion_at_threshold", "t_start": 1.8, "t_end": 2.5, "confidence": "O"}
+      ],
+      "causality": [
+        {"cause": "enter doorway", "state_before": "outdoor", "event": "room_reveal_with_hostiles", "state_after": "indoor_combat", "evidence_tc": "00:02.000", "confidence": "O"}
+      ],
+      "camera": {"shot_size": "isometric_room", "motion": "follow_into_room", "axis_lock_required": true},
+      "replication": {
+        "blender_lock": ["door_gap", "room_walls_open_top", "enemy_capsules", "fire_proxy_emissive"],
+        "seedance_allowed": ["fire_detail", "enemy_skin"],
+        "forbidden_to_copy": ["exact_enemy_IP"]
+      }
+    },
+    {
+      "shot_id": "A_s03",
+      "tc_in": "00:03.000",
+      "tc_out": "00:06.000",
+      "purpose": "operation",
+      "objects": [
+        {"id": "hero", "kind": "actor", "role": "player_shooter"},
+        {"id": "enemies_corridor", "kind": "hazard", "role": "green_zombies_and_dogs", "count_obs": "2-4"},
+        {"id": "bench", "kind": "prop", "role": "wall_bench"},
+        {"id": "blood_decal", "kind": "prop", "role": "floor_stain"}
+      ],
+      "actions": [
+        {"id": "act_shoot", "verb": "fire_weapon", "t_start": 3.0, "t_end": 5.5, "confidence": "O"},
+        {"id": "act_dmg", "verb": "damage_numbers_-35", "t_start": 3.2, "t_end": 4.5, "confidence": "O"},
+        {"id": "act_clear", "verb": "enemies_down", "t_start": 5.0, "t_end": 6.0, "confidence": "O"}
+      ],
+      "causality": [
+        {"cause": "player shoots", "state_before": "hostiles_alive", "event": "muzzle_and_damage", "state_after": "corridor_cleared", "evidence_tc": "00:04.000-00:05.500", "confidence": "O"}
+      ],
+      "camera": {"shot_size": "isometric_corridor", "motion": "track_along_diagonal_push", "axis_lock_required": true},
+      "replication": {
+        "blender_lock": ["L_corridor_topology", "hero_path_BR_to_TL", "enemy_approach_from_depth", "wall_height_module"],
+        "seedance_allowed": ["muzzle_flash", "blood_detail"],
+        "forbidden_to_copy": ["damage_number_font"]
+      }
+    },
+    {
+      "shot_id": "A_s04",
+      "tc_in": "00:06.000",
+      "tc_out": "00:09.000",
+      "purpose": "result",
+      "objects": [
+        {"id": "hero", "kind": "actor", "role": "looter"},
+        {"id": "loot_chest", "kind": "interact", "role": "green_supply_crate"},
+        {"id": "search_ui", "kind": "ui", "role": "magnifier_icon"}
+      ],
+      "actions": [
+        {"id": "act_search", "verb": "search_chest", "t_start": 6.5, "t_end": 8.5, "confidence": "O"},
+        {"id": "act_open", "verb": "chest_opens_green_glow", "t_start": 7.0, "t_end": 8.5, "confidence": "O"}
+      ],
+      "causality": [
+        {"cause": "interact loot", "state_before": "chest_closed", "event": "search_ui_then_open", "state_after": "loot_acquired", "evidence_tc": "00:07.000", "confidence": "O"}
+      ],
+      "camera": {"shot_size": "isometric_room_corner", "motion": "hold_follow", "axis_lock_required": true},
+      "replication": {
+        "blender_lock": ["chest_proxy", "search_marker_disc", "pause_in_path"],
+        "seedance_allowed": ["glow", "particle"],
+        "forbidden_to_copy": ["magnifier_icon_art"]
+      }
+    },
+    {
+      "shot_id": "A_s05",
+      "tc_in": "00:09.000",
+      "tc_out": "00:10.000",
+      "purpose": "goal",
+      "objects": [
+        {"id": "hero", "kind": "actor", "role": "facing_exit"},
+        {"id": "chain_door", "kind": "interact", "role": "green_chain_locked_exit"},
+        {"id": "flash", "kind": "fx", "role": "orange_transition_flash"}
+      ],
+      "actions": [
+        {"id": "act_face_door", "verb": "stand_before_chained_door", "t_start": 9.0, "t_end": 10.0, "confidence": "O"}
+      ],
+      "causality": [
+        {"cause": "loot done", "state_before": "room_cleared", "event": "arrive_chain_door", "state_after": "splice_ready", "evidence_tc": "00:09.500-00:10.000", "confidence": "O"}
+      ],
+      "camera": {"shot_size": "isometric_door_focus", "motion": "hold", "axis_lock_required": true},
+      "replication": {
+        "blender_lock": ["double_door", "green_chain_proxy", "splice_anchor"],
+        "seedance_allowed": ["chain_glow"],
+        "forbidden_to_copy": ["exit_sign_text"]
+      }
+    }
+  ],
+  "gameplay_contract": {
+    "goal": "从室外靠近建筑，入室清怪，搜刮后抵达绿链锁门",
+    "win_condition": "可见抵达链门（本窗10s内）",
+    "loss_condition": "unknown",
+    "unknowns": ["精确敌人生成表", "伤害数值后台", "门是否需QTE才能开"],
+    "splice_out": "00:10.000 chain_door = handoff to KOA_12933A05 indoor atrium"
+  }
+}

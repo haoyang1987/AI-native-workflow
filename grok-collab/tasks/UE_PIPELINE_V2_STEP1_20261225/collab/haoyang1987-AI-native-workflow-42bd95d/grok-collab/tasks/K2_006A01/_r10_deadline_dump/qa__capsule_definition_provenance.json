@@ -1,0 +1,44 @@
+{
+  "stage": "G1_FLAIL_r10",
+  "session": "01a1e788-b72c-7c91-8e29-47e7a2971d48",
+  "created_at": "2026-11-17T11:28:03.514865+08:00",
+  "source_script": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r10\\ref\\collision_validator\\r6_collision.py",
+  "source_script_sha256": "3f7cf956ff03008ff4e001d887542241d52ce82b09d92c47feb24eb169596902",
+  "corroboration_path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r10\\ref\\capsule_definition_provenance_r8.json",
+  "corroboration_sha256": "06d17114bca64474e2d5146339e869fbf86a4b060f6a98ebfd979adace3aa986",
+  "source_script_lines": {
+    "imports": [
+      8,
+      18
+    ],
+    "selection_constants": [
+      22,
+      25
+    ],
+    "inherited_geometry_and_capsule_helpers": [
+      28,
+      258
+    ],
+    "actor_selection": [
+      282,
+      293
+    ],
+    "scan_algorithm": [
+      307,
+      388
+    ]
+  },
+  "unchanged_definition": {
+    "hero_radius": "Required K2G1_Hero.collision_radius_m property; recorded original value 0.14 m. Do not fall back or resize.",
+    "hero_axis_xy": "Center of evaluated hero proxy world mesh bounds, including hidden original proxy.",
+    "supporting_actor_radius": "Maximum radial world-vertex distance of Body and Head about evaluated Body XY bounds center.",
+    "axis_endpoints": "lower=min(low.z+radius,midZ); upper=max(high.z-radius,midZ); midZ=(low.z+high.z)/2",
+    "hit_threshold_m": -1e-06,
+    "hit_predicate": "signed_clearance_m < -1e-6",
+    "roles": "K2G1_Hero plus EMPTY roots with k2_role survivor or skeleton; original six skeletons and four survivors required.",
+    "distance": "Exact finite segment-to-evaluated-triangle; original BVH/AABB bounds and closed-solid parity helpers."
+  },
+  "runtime_scope": "11 original actors; frames 1..270; current r10 only",
+  "old_results_reused": false,
+  "pending_source_dependencies": []
+}

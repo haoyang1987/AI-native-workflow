@@ -1,0 +1,2 @@
+function Mm(i=globalThis.CASTLE_LEVEL,e=1){let t=Wh(i);if(t.length)throw Error(t.join(`
+`));return ys({version:1,scenario:"whitebox",whitebox:{level:uD.clone(i),chapter:e},name:i.name,start:{},islands:[],objects:[],steps:[]})}

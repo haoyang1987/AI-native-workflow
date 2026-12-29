@@ -1,0 +1,56 @@
+﻿# K2_SCN01 v2.1（Jarvis 内审不过 → 矮切墙 + 家具再放大 + 机位靠拢 ref1）
+
+工作根目录 W = `C:\Users\Administrator\k2_scn01\v2_1`。只写 W。输入只读 `C:\Users\Administrator\k2_scn01\input_v2_1\`。全部说明用简体中文。
+
+## 0. 判定与范围
+- Jarvis 内审 v2 不过（不上浩洋）。对照 `ref1_ASH_Studio.jpg`：①墙仍偏高挡住室内；②家具偏小偏稀；③机位比参考图平。
+- **布局不动**（R1/R2/R1a、E1/E2/B1、W1–W4、街道、来怪、建筑 10×14m）。
+- 只改：**比例** + **机位**。全灰阶无贴图；模块独立不焊死。禁止贴图/视频/分镜/上传；不改 TASK.md。
+
+## 1. 工具
+- Python：`C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe`
+- Blender：`C:\Program Files\Blender Foundation\Blender 5.2\blender.exe`
+- 一律：`--background --factory-startup --python <脚本>`，日志到 `W\logs\blender_*.log`
+- EEVEE 优先；等待用 `ping -n N+1 127.0.0.1 >nul`
+
+## 2. 只读输入
+- `input_v2_1\ref1_ASH_Studio.jpg`（必看尺度/机位）
+- `input_v2_1\modules_ash_studio_v0.csv`
+- `input_v2_1\K2_SCN01_modules_v2.blend`、`K2_SCN01_ash_studio_assembled_v2.blend`、`K2_SCN01_ash_studio_grey_panorama_v2.png`
+- `input_v2_1\build_modules_v2.py`、`assemble_ash_studio_v2.py`
+
+## 3. 造型改动（相对 v2）
+① **墙切矮（cutaway）**：墙段模块高度约 **1.2m**（不是 2.4m）；墙厚保持约 **0.5m** + 圆角 Bevel（约 0.08–0.10m）。门洞/窗洞随之处理：门框可截断在切墙高度；窗若窗台高于 1.2m 则改为矮墙豁口或半窗。破墙口同矮切。
+② **门窗和家具再放大约 1.4×**（相对 v2 尺寸）：DOOR_*、WINDOW_SASH、SIGN_ASH、DESK_*、CHAIR_*、CABINET_*、SOFA_*、TABLE_*、SHELF_*、SAFE_*、MONITOR_*、BOX_*、WATER_COOLER、DUMPSTER、PROP_* 等。地板网格仍约 1m；街道可略放大。
+③ **房间填满、密度接近 ref1**：补齐主要家具块——书架（SHELF_TALL 多实例）、沙发、写字台/工位桌、文件柜、前台（可用 DESK_WORK/DESK_EXEC 组合做前台）。优先用现有 43 模块组合/放大；确需新模块名须在 STATUS 列出说明，仍各自独立不合并。
+④ 材质：同 v2 灰阶 G1–G9/G-BRK，无贴图。
+
+CSV 基础 43 名须保留（可额外新模块）：
+WALL_STR_2M, WALL_STR_1M, WALL_CORNER_OUT, WALL_CORNER_IN, WALL_T_JUNC, WALL_DOOR_2M, WALL_WIN_2M, WALL_BREACH_3M, WALL_BREACH_DEBRIS,
+FLOOR_TILE_1M_A, FLOOR_TILE_1M_B, FLOOR_TILE_1M_BR, FLOOR_SIDEWALK_2M, FLOOR_ASPHALT_2M,
+DOOR_DOUBLE, DOOR_SINGLE, SIGN_ASH, BREACH_FRAME, WINDOW_SASH,
+DESK_WORK, CHAIR_OFFICE, CABINET_FILE, DESK_EXEC, SOFA_3S, TABLE_COFFEE, RUG_RECT, SHELF_TALL, SAFE_OPEN, MONITOR_DESK, PLANT_POT_M, PLANT_POT_S, BOX_STACK, PROP_CLUTTER, WATER_COOLER, DUMPSTER,
+CURB_2M, CROSSWALK_STRIP, CONTAINER_20FT, CAR_SEDAN, FENCE_WOOD_2M, LAMP_STREET, TREE_BLOB_M, BUSH_S
+
+## 4. 机位（向 ref1 靠拢）
+- v2 相机约 `(24,-24,22)` lens 48 太平、外景太多。
+- v2.1：俯角更大（更顶视一点但仍斜视）、更近、**两间房占画面主体**；尽量少大片外景和黑底留白。
+- 建议起点：位置约 `(14,-6,16)`～`(16,-4,14)`，看向建筑中心约 `(5,7,0.6)`，lens 约 35–45；按预览微调直到 R1+R2 占画面约 70%+。
+- 渲染 1920×1080 EEVEE，世界深灰，简单 Area 灯。
+
+## 5. 交付（全部写到 W）
+1. `K2_SCN01_modules_v2_1.blend`（≥43 独立模块；矮墙+放大家具）
+2. `K2_SCN01_assembled_v2_1.blend`（同布局拼装、新机位）
+3. `K2_SCN01_ash_studio_grey_panorama_v2_1.png`（1920×1080）
+4. `CMP_ref1_vs_v2_1.jpg`：左 ref1、右 v2.1 全景并排（同高缩放），Pillow/PIL 即可
+5. `STATUS_v2_1.md`：结论；模块数；墙高/墙厚；相对 v2 放大约 1.4× 说明；新增家具/模块清单；机位参数；failures；**与 ref1 仍有的差距（如实）**
+6. `module_checklist_v2_1.json`、`SHA256SUMS.txt`、`validation_v2_1.json`（可选）
+7. 脚本与日志在 `scripts\`、`logs\`
+
+## 6. 完成判据
+- 墙高目视约家具高度的 1.2～1.5 倍（约 1.2m），室内家具清晰可见
+- 家具密度明显高于 v2
+- 对比图两间房为主体
+- failures=0；最后消息简体中文汇报路径/SHA/模块数/墙高/放大/新增/机位/failures/与 ref1 差距
+
+开工：先读 ref1 + v2 脚本/ blend，再写 `build_modules_v2_1.py` 与 `assemble_ash_studio_v2_1.py`，跑 Blender，做对比图，写 STATUS。

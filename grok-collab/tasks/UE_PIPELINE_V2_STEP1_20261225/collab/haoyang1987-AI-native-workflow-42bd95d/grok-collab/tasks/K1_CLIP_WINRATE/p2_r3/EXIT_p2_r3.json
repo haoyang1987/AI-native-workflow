@@ -1,0 +1,81 @@
+{
+ "result": "PASS",
+ "session": "2026-11-11 16:04:44 +0800",
+ "stage": "P2_r3_method_fix",
+ "evidence": [
+  {
+   "check": "片段表",
+   "path": "segment_table.csv",
+   "sha256": "605fa1501cdd073dc441193d74d574ad62183420c9876ec0e0060a183d179717"
+  },
+  {
+   "check": "家族谱系（含本轮并回与偏移）",
+   "path": "family_lineage_p2_r2.csv",
+   "sha256": "43a13c215947f2894820c76a8bcb20066b8420ed7f8013e93c794a75043a21c3"
+  },
+  {
+   "check": "收紧后跨编号钩子与并族候选",
+   "path": "cross_number_candidates.csv",
+   "sha256": "e156e3dfa2071ec920c2f133d0a11c6c93f7129011f5cf0a6af70d9a4f75b976"
+  },
+  {
+   "check": "同编号钩子另表",
+   "path": "hook_same_number.csv",
+   "sha256": "4e840d7774d9915bb97b9176f6552a82c2611b64ba54a444b297f404c5e33b69"
+  },
+  {
+   "check": "R6 收紧前后对数",
+   "path": "r6_compare.json",
+   "sha256": "df7dc944b2c73cb79df82888f41cbd4acd74c66e1209d02becd98f3e33a6f4cf"
+  },
+  {
+   "check": "同底片组（创意偏移已覆盖）",
+   "path": "same_base_groups.csv",
+   "sha256": "d0f7c8c731d3d5a037718edf5f8148dedae8639ca88b2e671f1bc44187a6aefc"
+  },
+  {
+   "check": "覆盖状态",
+   "path": "coverage.csv",
+   "sha256": "ce6388133faa4a484516f424b9ddbfbd60930f51c62a307f000d2e210470d792"
+  },
+  {
+   "check": "与 r2 按素材的切点差异",
+   "path": "diff_vs_r2_by_material.csv",
+   "sha256": "527ae3a10355cc859cea9bd7c32eb7da5ce266e61108e5e2dc74d086fb496b0b"
+  },
+  {
+   "check": "14304 D09/D10/D11/D12 复核",
+   "path": "14304_Dx_review.csv",
+   "sha256": "d0c0203aff804e8375ddd33bee8c59eb3071d009fdd6a637ee38bc6e59b3a6b4"
+  },
+  {
+   "check": "P3 候选登记（不开 P3）",
+   "path": "p3_candidates.csv",
+   "sha256": "5a2eadcbbe71ddab7cc67b42afc841dccc1f3c5c7c6a0d204cce30e4862c02da"
+  },
+  {
+   "check": "本轮切点/标注修正日志",
+   "path": "r3_fix_log.csv",
+   "sha256": "e09cb3921657e891d64f8d734d1afd75e338b7408fdc55dac23ced1c6256007b"
+  },
+  {
+   "check": "caption 双源对照（沿用 P2）",
+   "path": "dual_source_caption.csv",
+   "sha256": "64ce234855b8258cefef0d5ef4cc83307c24072039e0d364414130d6c98a6b5c"
+  },
+  {
+   "check": "汇总与硬门",
+   "path": "summary.json",
+   "sha256": "6a7aa9de23c7ad4125618d88fcb2f60ecd728fb23088fe6734cd51b86fca98ee"
+  },
+  {
+   "check": "本轮状态",
+   "path": "STATUS.md",
+   "sha256": "88c8e8c98dd76d51c0c8935d7fade1c0cd389dccc99e98d776c42098c8982db9"
+  }
+ ],
+ "runner_check": {
+  "problems": [],
+  "checked_at": "2026-11-11 16:04:44 +0800"
+ }
+}

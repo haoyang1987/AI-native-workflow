@@ -1,0 +1,4346 @@
+{
+ "schema_version": 4,
+ "generated_at": "2026-11-27T14:32:31+08:00",
+ "source_root": "tasks",
+ "stage_order": [
+  "信息",
+  "选题",
+  "方案",
+  "布局图",
+  "Codex制作",
+  "门禁",
+  "创意审",
+  "浩洋实拖",
+  "已交付",
+  "暂停"
+ ],
+ "status_columns": [
+  "Codex 运行中",
+  "等浩洋",
+  "已交付",
+  "暂停",
+  "其他进行中"
+ ],
+ "counts": {
+  "Codex 运行中": 0,
+  "等浩洋": 9,
+  "已交付": 0,
+  "暂停": 6,
+  "其他进行中": 7
+ },
+ "state_counts": {
+  "异常": 1,
+  "等你拍板": 9,
+  "运行中": 0,
+  "已完成": 0,
+  "暂停": 6,
+  "其他进行中": 6
+ },
+ "group_order": [
+  "K1",
+  "K2",
+  "NEO",
+  "孵化",
+  "发行提效",
+  "AI应用",
+  "学习"
+ ],
+ "group_counts": {
+  "K1": 1,
+  "K2": 7,
+  "NEO": 0,
+  "孵化": 1,
+  "发行提效": 0,
+  "AI应用": 3,
+  "学习": 1
+ },
+ "pipeline_steps": [
+  "布局图待审",
+  "Codex制作",
+  "EXIT自测",
+  "创意审",
+  "等浩洋实拖/拍板",
+  "未知"
+ ],
+ "pipeline_counts": {
+  "布局图待审": 0,
+  "Codex制作": 2,
+  "EXIT自测": 0,
+  "创意审": 3,
+  "等浩洋实拖/拍板": 13,
+  "未知": 4
+ },
+ "tasks": [
+  {
+   "id": "AI_APP_LANDSCAPE",
+   "project": "AI应用",
+   "status_column": "等浩洋",
+   "stage": null,
+   "version": "dispatch_go_live PASS（2026-11-06 13:20 Asia/Shanghai；EXIT sha256=a52c09d935a3c53cb9cfb4d32d176675564fc50aec1cd433172e7d495fc35c13）。长连接 pid=550 已连；真发 message_id=om_x100b61e27dc3a0a0ce73a3327cee308；rules 四类已启用且 K2_002P01.e…",
+   "owner": "Jarvis（总控）+ AI应用专家（研究主责）+ Web前端（HTML 定稿）+ Codex astra ultra（深度研究/成稿）",
+   "next_step": "等浩洋按 STATUS 格式向 bot 私聊实测收单；不自动开下一阶段。sensortower①/agg 进例程仍待定",
+   "status_text": "报告已交付（2026-11-04 09:11 AdClaw v1，id 2e0e216d…）；后续两项等浩洋：① sensortower①/agg 是否进例程【需浩洋决定】② autoloop 装机 NO_WSL，需浩洋管理员执行 wsl.exe --install",
+   "updated_at": "2026-11-18T21:24:10+08:00",
+   "stale_days": 8,
+   "lock": {
+    "state": "FINISHED_PASS",
+    "session": "01a1c520-c4a2-78b0-a48c-16b8447d2018",
+    "pid": null,
+    "heartbeat_at": "2026-11-10T19:49:46+08:00",
+    "heartbeat_age_min": 24162,
+    "residual": false
+   },
+   "latest_status": {
+    "file": "AI_APP_LANDSCAPE/evidence/dispatch_card/STATUS_dispatch_card.md",
+    "mtime": "2026-11-10T19:49:46+08:00",
+    "excerpt": "# STATUS · dispatch_card\n\n- 时间：2026-11-10 19:49:46 Asia/Shanghai\n- 结果：**PASS（交互派单卡片已落地，测试卡已发出）**。离线单测与真连发测试卡通过。浩洋本人点卡走完全链路、后台订阅勾选、卡片更新/toast 现场仍【未验】。不自动开下一阶段。\n\n## 浩洋怎么用这张卡\n\n1. 打开与 bot「浩洋的贾维斯」的**私聊**（chat `oc_760b3871f16e21e7dd67592a5ebfa99c`）。只认你本人 open_id `ou_8145d79426096fdcc0e374b4f5c33ac5`，群聊一律拒。\n2. 只发「派单」，或发不带齐字段的「#派单」。机器人会回一张交互卡片。完整带字段的 `#派单`（任务编号 / BRIEF / 改动 / 优先级 / next）仍按原来的文本解析，行为不变。\n3."
+   },
+   "task_md_path": "tasks/AI_APP_LANDSCAPE/TASK.md",
+   "needs_haoyang": true,
+   "pending_decisions": [],
+   "exit_flags": [
+    "AI_APP_LANDSCAPE/EXIT_dispatch_local_impl_wsl_sync.txt",
+    "AI_APP_LANDSCAPE/evidence/dispatch_local_impl_wsl_sync/EXIT_dispatch_local_impl_wsl_sync.txt",
+    "AI_APP_LANDSCAPE/EXIT_dispatch_go_live.flag",
+    "AI_APP_LANDSCAPE/evidence/dispatch_go_live/EXIT_dispatch_go_live.flag",
+    "AI_APP_LANDSCAPE/EXIT_dispatch_close_loop.flag",
+    "AI_APP_LANDSCAPE/evidence/dispatch_close_loop/EXIT_dispatch_close_loop.flag",
+    "AI_APP_LANDSCAPE/EXIT_dispatch_card.flag",
+    "AI_APP_LANDSCAPE/evidence/dispatch_card/EXIT_dispatch_card.flag"
+   ],
+   "group": "AI应用",
+   "state4": "等你拍板",
+   "version_current": "dispatch_go_live PASS（2026-11-06 13:20 Asia/Shanghai；EXIT sha256=a52c09d935a3c53cb9cfb4d32d176675564fc50aec1cd433172e7d495fc35c13）。长连接 pid=550 已连；真发 message_id=om_x100b61e27dc3a0a0ce73a3327cee308；rules 四类已启用且 K2_002P01.e…",
+   "version_chain": [
+    "r4"
+   ],
+   "run": {
+    "lock_file": "RUNNING.lock",
+    "file": "AI_APP_LANDSCAPE/RUNNING.lock",
+    "fields": {
+     "stage": "dispatch_card",
+     "state": "FINISHED_PASS",
+     "hop": "1",
+     "host": "BJQJPC-0853",
+     "session": "01a1c520-c4a2-78b0-a48c-16b8447d2018",
+     "updated": "2026-11-10T19:49:46+08:00"
+    },
+    "stage": "dispatch_card",
+    "deadline": null,
+    "machine_slot": "company-pc",
+    "state_raw": "FINISHED_PASS",
+    "state_norm": "finished_pass",
+    "phase": null,
+    "pid": null,
+    "session": "01a1c520-c4a2-78b0-a48c-16b8447d2018",
+    "host": "BJQJPC-0853",
+    "hop": 1,
+    "heartbeat_at": "2026-11-10T19:49:46+08:00",
+    "heartbeat_src": "field",
+    "age_min": 24162,
+    "started_at": null,
+    "capacity_retries": null,
+    "capacity_marker": false,
+    "capacity_first_at": null,
+    "capacity_first_src": null,
+    "capacity_since_min": null,
+    "is_primary": true,
+    "occupies": false
+   },
+   "exit_latest": {
+    "verdict": "PASS",
+    "reason_class": "other",
+    "file": "AI_APP_LANDSCAPE/evidence/dispatch_card/EXIT_dispatch_card.flag",
+    "at": "2026-11-10T19:49:46+08:00",
+    "summary": "PASS dispatch_card test_card=om_x100b600404cd00b0b05facc5bad656d ws_pid=3220 connected=true session=01a1c520-c4a2-78b0-a48c-16b8447d2018 2026-11-10T19:49:46+080…"
+   },
+   "taskboard_id": null,
+   "decision": {
+    "since": "2026-11-18T21:24:10+08:00",
+    "since_src": "mtime",
+    "one_line": "报告已交付（2026-11-04 09:11 AdClaw v1，id 2e0e216d…）；后续两项等浩洋：① sensortower①/agg 是否进例程【需浩洋决定】② autoloop 装机 NO_WSL，需浩洋管理员执行 wsl.exe --install",
+    "card_link": "tasks/AI_APP_LANDSCAPE/TASK.html",
+    "session_short": "01a1c520",
+    "feishu_pushed": true
+   },
+   "tb": {
+    "identifier": null,
+    "status": null,
+    "lease_phase": null,
+    "last_event_at": null
+   },
+   "stuck_role": null,
+   "alerts": [
+    {
+     "task_id": "AI_APP_LANDSCAPE",
+     "type": "card_stale",
+     "scope": "archive",
+     "level": "info",
+     "text": "最近一次相关活动距今 8 天",
+     "evidence_file": "AI_APP_LANDSCAPE/TASK.md",
+     "age_min": 12548,
+     "stuck_role": "Jarvis（总控）+ AI应用专家（研究主责）+ Web前端（HTML 定稿）+ Codex astra ultra（深度研究/成稿）"
+    }
+   ],
+   "pipeline_step": "等浩洋实拖/拍板",
+   "dwell_min": 24162,
+   "next_actor": "浩洋",
+   "runs": [
+    {
+     "lock_file": "RUNNING.lock",
+     "file": "AI_APP_LANDSCAPE/RUNNING.lock",
+     "fields": {
+      "stage": "dispatch_card",
+      "state": "FINISHED_PASS",
+      "hop": "1",
+      "host": "BJQJPC-0853",
+      "session": "01a1c520-c4a2-78b0-a48c-16b8447d2018",
+      "updated": "2026-11-10T19:49:46+08:00"
+     },
+     "stage": "dispatch_card",
+     "deadline": null,
+     "machine_slot": "company-pc",
+     "state_raw": "FINISHED_PASS",
+     "state_norm": "finished_pass",
+     "phase": null,
+     "pid": null,
+     "session": "01a1c520-c4a2-78b0-a48c-16b8447d2018",
+     "host": "BJQJPC-0853",
+     "hop": 1,
+     "heartbeat_at": "2026-11-10T19:49:46+08:00",
+     "heartbeat_src": "field",
+     "age_min": 24162,
+     "started_at": null,
+     "capacity_retries": null,
+     "capacity_marker": false,
+     "capacity_first_at": null,
+     "capacity_first_src": null,
+     "capacity_since_min": null,
+     "is_primary": true,
+     "occupies": false
+    }
+   ],
+   "events": [
+    {
+     "kind": "status",
+     "at": "2026-11-10T19:49:46+08:00",
+     "label": "STATUS",
+     "detail": "PASS（交互派单卡片已落地，测试卡已发出）。离线单测与真连发测试卡通过。浩洋本人点卡走完全链路、后台订阅勾选、卡片更新/toast 现场仍【未验】。不自动开下一阶段。",
+     "file": "AI_APP_LANDSCAPE/STATUS_dispatch_card.md",
+     "verdict": null
+    },
+    {
+     "kind": "status",
+     "at": "2026-11-10T19:49:46+08:00",
+     "label": "STATUS",
+     "detail": "PASS（交互派单卡片已落地，测试卡已发出）。离线单测与真连发测试卡通过。浩洋本人点卡走完全链路、后台订阅勾选、卡片更新/toast 现场仍【未验】。不自动开下一阶段。",
+     "file": "AI_APP_LANDSCAPE/evidence/dispatch_card/STATUS_dispatch_card.md",
+     "verdict": null
+    },
+    {
+     "kind": "exit",
+     "at": "2026-11-10T19:49:46+08:00",
+     "label": "官方 EXIT",
+     "detail": "PASS dispatch_card test_card=om_x100b600404cd00b0b05facc5bad656d ws_pid=3220 connected=true session=01a1c520-c4a2-78b0-a48c-16b8447d2018 2026-11-10T19:49:46+080…",
+     "file": "AI_APP_LANDSCAPE/EXIT_dispatch_card.flag",
+     "verdict": "PASS"
+    },
+    {
+     "kind": "exit",
+     "at": "2026-11-10T19:49:46+08:00",
+     "label": "官方 EXIT",
+     "detail": "PASS dispatch_card test_card=om_x100b600404cd00b0b05facc5bad656d ws_pid=3220 connected=true session=01a1c520-c4a2-78b0-a48c-16b8447d2018 2026-11-10T19:49:46+080…",
+     "file": "AI_APP_LANDSCAPE/evidence/dispatch_card/EXIT_dispatch_card.flag",
+     "verdict": "PASS"
+    }
+   ],
+   "artifacts": [
+    {
+     "kind": "draft",
+     "label": "独立稿",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "screenshot",
+     "label": "截图",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "gate",
+     "label": "机器门证据",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "playable",
+     "label": "可试玩／成片",
+     "url": null,
+     "missing": "无"
+    }
+   ],
+   "waiting_kind": "decision",
+   "machine_slot": null,
+   "goal": null,
+   "constraints": [],
+   "current_stage": "dispatch_card",
+   "closed_at": null
+  },
+  {
+   "id": "AI_BOARD",
+   "project": "AI应用",
+   "status_column": "等浩洋",
+   "stage": "Codex制作",
+   "version": "S2 已上线 board.haoyang-lab.org（11-05 10:18 部署；refresh.sh 每 10 分钟有变才部署）；S3 Codex 在跑（家里 PC ai_board_s3，session 01a1a9d7…，11:54 起）",
+   "owner": "Web前端开发（派活/验收）；执行：家里 PC Codex（S2/S3 均 gpt-6-astra max / default）；数据层与部署：Jarvis（box）",
+   "next_step": "当前（11-05 刷新）：等 S3 Codex 交 EXIT → Jarvis 核 → 浩洋看过后走 refresh.sh 上线（以下 1–3 为旧下一步，S1r2/S2 已过）",
+   "status_text": "进行中——S3（分段显示当前步+停留时长+读 RUNNING*.lock）Codex 在跑，心跳 12:03（RUNNING_AI_BOARD_S3.lock）；S2 线上照用；S3 交 EXIT 后 Jarvis 核、浩洋看过再上线",
+   "updated_at": "2026-11-26T17:00:05+08:00",
+   "stale_days": 0,
+   "lock": {
+    "state": "finished_pass",
+    "session": "01a1a9d7-71ad-7e30-a636-540871738730",
+    "pid": "4832",
+    "heartbeat_at": "2026-11-05T13:33:55+08:00",
+    "heartbeat_age_min": 31738,
+    "residual": false
+   },
+   "latest_status": {
+    "file": "AI_BOARD/out_S3/fin_work/runner/STATUS_runner_ai_board_s3.md",
+    "mtime": "2026-11-05T13:56:46+08:00",
+    "excerpt": "# STATUS（runner）ai_board_s3\n- 开始：2026-11-05T11:53:49+08:00（Asia/Shanghai）｜模型 gpt-6-astra｜推理 max｜service_tier=default（未开 priority/fast）｜新会话不 resume｜--disable memories --disable hooks｜hop=1\n- runner：[路径已隐藏]（执行副本，PID 4832，Windows PID 36680）｜段目录 [路径已隐藏] RUNNING_AI_BOARD_S3.lock｜机=家里PC Haoyang\n- preflight：EXPECTED SHA 一致；门禁自检 PASS；模型 gpt-6-astra；锁 RUNNING_AI_BOARD_S3.lock；未碰 ECHO 锁\n- HEADER r1：model=gp"
+   },
+   "task_md_path": "tasks/AI_BOARD/TASK.md",
+   "needs_haoyang": true,
+   "pending_decisions": [
+    "10:08 Jarvis 拍（AI 专家建议）：S3 按实际流程分段显示每张卡当前步——布局图待审 → Codex 制作 → EXIT 自测 → 创意审 → 等浩洋实拖/拍板；每张卡显示停留时长和下一步该谁动。数据从 TASK/lock/EXIT/STATUS 推断，推不出的标「未知」不猜。taskboard 不再作为目标。S2 部署仍等浩洋。"
+   ],
+   "exit_flags": [
+    "AI_BOARD/out_S1r3/runner/EXIT_runner_ai_board_s1r3.flag",
+    "AI_BOARD/out_S1r3/EXIT_AI_BOARD_S1r3.flag",
+    "AI_BOARD/out_S1r3/EXIT_S1r3.flag",
+    "AI_BOARD/out_S2/out_S2/fixtures/case2/EXIT_case2.flag",
+    "AI_BOARD/out_S2/runner/EXIT_runner_ai_board_s2.flag",
+    "AI_BOARD/out_S2/EXIT_runner_ai_board_s2.flag",
+    "AI_BOARD/out_S2/EXIT_AI_BOARD_S2.flag",
+    "AI_BOARD/out_S3/fin_work/out_S3/EXIT_AI_BOARD_S3.flag",
+    "AI_BOARD/out_S3/EXIT_runner_ai_board_s3.flag",
+    "AI_BOARD/out_S3/fin_work/runner/EXIT_runner_ai_board_s3.flag"
+   ],
+   "group": "AI应用",
+   "state4": "等你拍板",
+   "version_current": "S2 已上线 board.haoyang-lab.org（11-05 10:18 部署；refresh.sh 每 10 分钟有变才部署）；S3 Codex 在跑（家里 PC ai_board_s3，session 01a1a9d7…，11:54 起）",
+   "version_chain": [
+    "S2",
+    "S3",
+    "s3",
+    "s1r3",
+    "S1r3",
+    "s2",
+    "S1",
+    "S1r2",
+    "s1",
+    "s1r2",
+    "s4",
+    "S1a",
+    "v029",
+    "v0210",
+    "v028",
+    "v027",
+    "r2",
+    "v0.2.4",
+    "r3",
+    "v0.2.5",
+    "r1",
+    "v37"
+   ],
+   "run": {
+    "lock_file": "RUNNING_AI_BOARD_S3.lock",
+    "file": "AI_BOARD/RUNNING_AI_BOARD_S3.lock",
+    "fields": {
+     "state": "finished_pass",
+     "phase": "exit",
+     "session": "01a1a9d7-71ad-7e30-a636-540871738730",
+     "pid": "4832",
+     "wrapper_pid": "4832",
+     "codex_pid": "4876",
+     "stage": "ai_board_s3",
+     "hop": "1",
+     "capacity_retries": "0",
+     "host": "haoyang-home-pc",
+     "started": "2026-11-05T11:53:49+08:00",
+     "heartbeat": "2026-11-05T13:33:55+08:00"
+    },
+    "stage": "ai_board_s3",
+    "deadline": null,
+    "machine_slot": "home-pc",
+    "state_raw": "finished_pass",
+    "state_norm": "finished_pass",
+    "phase": "exit",
+    "pid": "4832",
+    "session": "01a1a9d7-71ad-7e30-a636-540871738730",
+    "host": "haoyang-home-pc",
+    "hop": 1,
+    "heartbeat_at": "2026-11-05T13:33:55+08:00",
+    "heartbeat_src": "field",
+    "age_min": 31738,
+    "started_at": "2026-11-05T11:53:49+08:00",
+    "capacity_retries": 0,
+    "capacity_marker": false,
+    "capacity_first_at": null,
+    "capacity_first_src": null,
+    "capacity_since_min": null,
+    "is_primary": true,
+    "occupies": false
+   },
+   "exit_latest": {
+    "verdict": "PASS",
+    "reason_class": "other",
+    "file": "AI_BOARD/out_S3/fin_work/runner/EXIT_runner_ai_board_s3.flag",
+    "at": "2026-11-05T13:56:46+08:00",
+    "summary": "PASS ai_board_s3 codex_exit=0 gate_ok 2026-11-05T13:56:46+08:00"
+   },
+   "taskboard_id": null,
+   "decision": {
+    "since": "2026-11-26T17:00:05+08:00",
+    "since_src": "mtime",
+    "one_line": "10:08 Jarvis 拍（AI 专家建议）：S3 按实际流程分段显示每张卡当前步——布局图待审 → Codex 制作 → EXIT 自测 → 创意审 → 等浩洋实拖/拍板；每张卡显示停留时长和下一步该谁动。数据从 TASK/lock/EXIT/STATUS 推断，推不出的标「未知」不猜。taskboard 不再作为目标。S2 部署仍等浩洋。",
+    "card_link": "tasks/AI_BOARD/TASK.html",
+    "session_short": "01a1a9d7",
+    "feishu_pushed": false
+   },
+   "tb": {
+    "identifier": null,
+    "status": null,
+    "lease_phase": null,
+    "last_event_at": null
+   },
+   "stuck_role": null,
+   "alerts": [],
+   "pipeline_step": "创意审",
+   "dwell_min": 31715,
+   "next_actor": "创意",
+   "runs": [
+    {
+     "lock_file": "RUNNING.lock",
+     "file": "AI_BOARD/RUNNING.lock",
+     "fields": {
+      "state": "FINISHED_PASS",
+      "session": "01a1a77a-c197-7502-9f59-3e465f85fbbb",
+      "stage": "ai_board_s2",
+      "hop": "1",
+      "host": "haoyang-home-pc",
+      "started": "2026-11-04T23:27:07+08:00"
+     },
+     "stage": "ai_board_s2",
+     "deadline": null,
+     "machine_slot": "home-pc",
+     "state_raw": "FINISHED_PASS",
+     "state_norm": "finished_pass",
+     "phase": null,
+     "pid": null,
+     "session": "01a1a77a-c197-7502-9f59-3e465f85fbbb",
+     "host": "haoyang-home-pc",
+     "hop": 1,
+     "heartbeat_at": "2026-11-05T01:19:54+08:00",
+     "heartbeat_src": "mtime",
+     "age_min": 32472,
+     "started_at": "2026-11-04T23:27:07+08:00",
+     "capacity_retries": null,
+     "capacity_marker": false,
+     "capacity_first_at": null,
+     "capacity_first_src": null,
+     "capacity_since_min": null,
+     "is_primary": false,
+     "occupies": false
+    },
+    {
+     "lock_file": "RUNNING_AI_BOARD_S3.lock",
+     "file": "AI_BOARD/RUNNING_AI_BOARD_S3.lock",
+     "fields": {
+      "state": "finished_pass",
+      "phase": "exit",
+      "session": "01a1a9d7-71ad-7e30-a636-540871738730",
+      "pid": "4832",
+      "wrapper_pid": "4832",
+      "codex_pid": "4876",
+      "stage": "ai_board_s3",
+      "hop": "1",
+      "capacity_retries": "0",
+      "host": "haoyang-home-pc",
+      "started": "2026-11-05T11:53:49+08:00",
+      "heartbeat": "2026-11-05T13:33:55+08:00"
+     },
+     "stage": "ai_board_s3",
+     "deadline": null,
+     "machine_slot": "home-pc",
+     "state_raw": "finished_pass",
+     "state_norm": "finished_pass",
+     "phase": "exit",
+     "pid": "4832",
+     "session": "01a1a9d7-71ad-7e30-a636-540871738730",
+     "host": "haoyang-home-pc",
+     "hop": 1,
+     "heartbeat_at": "2026-11-05T13:33:55+08:00",
+     "heartbeat_src": "field",
+     "age_min": 31738,
+     "started_at": "2026-11-05T11:53:49+08:00",
+     "capacity_retries": 0,
+     "capacity_marker": false,
+     "capacity_first_at": null,
+     "capacity_first_src": null,
+     "capacity_since_min": null,
+     "is_primary": true,
+     "occupies": false
+    }
+   ],
+   "events": [
+    {
+     "kind": "start",
+     "at": "2026-11-05T11:53:49+08:00",
+     "label": "锁记录开工",
+     "detail": "ai_board_s3",
+     "file": "AI_BOARD/RUNNING_AI_BOARD_S3.lock",
+     "verdict": null
+    },
+    {
+     "kind": "status",
+     "at": "2026-11-05T13:56:46+08:00",
+     "label": "STATUS",
+     "detail": "开始：2026-11-05T11:53:49+08:00（Asia/Shanghai）｜模型 gpt-6-astra｜推理 max｜service_tier=default（未开 priority/fast）｜新会话不 resume｜--disable memories --disable hook…",
+     "file": "AI_BOARD/out_S3/STATUS_runner_ai_board_s3.md",
+     "verdict": null
+    },
+    {
+     "kind": "status",
+     "at": "2026-11-05T13:56:46+08:00",
+     "label": "STATUS",
+     "detail": "开始：2026-11-05T11:53:49+08:00（Asia/Shanghai）｜模型 gpt-6-astra｜推理 max｜service_tier=default（未开 priority/fast）｜新会话不 resume｜--disable memories --disable hook…",
+     "file": "AI_BOARD/out_S3/fin_work/runner/STATUS_runner_ai_board_s3.md",
+     "verdict": null
+    },
+    {
+     "kind": "exit",
+     "at": "2026-11-05T13:56:46+08:00",
+     "label": "官方 EXIT",
+     "detail": "PASS ai_board_s3 codex_exit=0 gate_ok 2026-11-05T13:56:46+08:00",
+     "file": "AI_BOARD/out_S3/EXIT_runner_ai_board_s3.flag",
+     "verdict": "PASS"
+    },
+    {
+     "kind": "exit",
+     "at": "2026-11-05T13:56:46+08:00",
+     "label": "官方 EXIT",
+     "detail": "PASS ai_board_s3 codex_exit=0 gate_ok 2026-11-05T13:56:46+08:00",
+     "file": "AI_BOARD/out_S3/fin_work/runner/EXIT_runner_ai_board_s3.flag",
+     "verdict": "PASS"
+    }
+   ],
+   "artifacts": [
+    {
+     "kind": "draft",
+     "label": "独立稿",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "screenshot",
+     "label": "截图",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "gate",
+     "label": "机器门证据",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "playable",
+     "label": "可试玩／成片",
+     "url": null,
+     "missing": "无"
+    }
+   ],
+   "waiting_kind": "decision",
+   "machine_slot": null,
+   "goal": null,
+   "constraints": [],
+   "current_stage": "ai_board_s3",
+   "closed_at": null
+  },
+  {
+   "id": "ECHO_MERGE",
+   "project": "Echo",
+   "status_column": "等浩洋",
+   "stage": null,
+   "version": "现网已换为 COMIC_SCENE_STYLE（learn.haoyang-lab.org Worker echo-learn version 1d328ef1-7cf5-48b0-b7ca-3c8ecb9e0479；干净包 zip e2d37d20…）；含已核 TOPIC_COMIC_NAV；workers.dev 已关；Access 未改；回滚目标为上一版 S5d b099b58f-29e2-4fa1-b780-01f8ab6a05…",
+   "owner": "Web前端开发（派活/验收）；执行：家里 PC（Haoyang）上的 Codex（11-03 22:20 起由 Mac 迁家里 PC）",
+   "next_step": "当前（2026-11-15 12:53 Asia/Shanghai）：COMIC_SCENE_STYLE 已独立核收 PASS 并上线。浩洋可登录 [链接已隐藏] 体验新的漫画场景页（选分类直接进对应漫画）。不改 Access、不开 S6b。回滚目标为 S5d b099b58f…。",
+   "status_text": "COMIC_SCENE_STYLE 已独立核收 PASS 并上线 learn.haoyang-lab.org（version 1d328ef1…）；Access 未改，S6b 未开",
+   "updated_at": "2026-11-24T18:51:00+08:00",
+   "stale_days": 2,
+   "lock": {
+    "state": "FINISHED",
+    "session": "01a1da1a-f7bd-7081-b0d2-000e94df9231",
+    "pid": null,
+    "heartbeat_at": "2026-11-14T22:43:55+08:00",
+    "heartbeat_age_min": 18228,
+    "residual": false
+   },
+   "latest_status": {
+    "file": "ECHO_MERGE/out_comic_scene_style_deploy/STATUS_COMIC_SCENE_STYLE_DEPLOY.md",
+    "mtime": "2026-11-15T12:52:27+08:00",
+    "excerpt": "# STATUS · ECHO_MERGE COMIC_SCENE_STYLE 部署上线\n\n- 时间：2026-11-15T12:52:27+08:00 Asia/Shanghai（box）\n- 结果：本岗按 BRIEF 在 box 用 wrangler 部署完成，自检通过。官方是否 PASS 等 Jarvis 独立核收，本岗不改口。\n- 执行：box wrangler 4.156.0；无 Codex 会话（与 S5d B 相同，BRIEF 档位 gpt-6.1-sol max 未实际开会话）；hop=1；priority 未开。未用公司 PC，未启 Blender，未动 K2 链球 r4。\n- 干净包（唯一来源）：`[路径已隐藏]` sha256=`e2d37d20f8ecc749a0d8d7ad98321ab241ca9ba27d7786bb0ddf7f8329cc6852`（5504"
+   },
+   "task_md_path": "tasks/ECHO_MERGE/TASK.md",
+   "needs_haoyang": true,
+   "pending_decisions": [],
+   "exit_flags": [
+    "ECHO_MERGE/out_S1a/EXIT_ECHO_MERGE_S1.flag",
+    "ECHO_MERGE/out_S4d/x/runner/EXIT_runner_echo_S1a.flag",
+    "ECHO_MERGE/EXIT_ECHO_MERGE_S1a_PASS.flag",
+    "ECHO_MERGE/out_S1a/EXIT_runner_echo_S1a.flag",
+    "ECHO_MERGE/out_S4d/x/EXIT_ECHO_MERGE_S1.flag",
+    "ECHO_MERGE/out_S4d/x/runner/EXIT_runner_echo_S1b.flag",
+    "ECHO_MERGE/out_S1/EXIT_ECHO_MERGE_S1.flag",
+    "ECHO_MERGE/out_S1/EXIT_runner_echo_S1b.flag",
+    "ECHO_MERGE/out_S4d/x/EXIT_ECHO_MERGE_S2.flag",
+    "ECHO_MERGE/out_S4d/x/runner/EXIT_runner_echo_S2.flag",
+    "ECHO_MERGE/out_S4d/x/EXIT_ECHO_MERGE_S3.flag",
+    "ECHO_MERGE/out_S4d/x/runner/EXIT_runner_echo_S3.flag",
+    "ECHO_MERGE/out_S3/EXIT_ECHO_MERGE_S3.flag",
+    "ECHO_MERGE/out_S3/EXIT_runner_echo_S3.flag",
+    "ECHO_MERGE/EXIT_ECHO_MERGE_S3.flag",
+    "ECHO_MERGE/out_S5a/r1_verify/runner/EXIT_runner_echo_S5a.flag",
+    "ECHO_MERGE/out_S5a/EXIT_ECHO_MERGE_S5a.flag",
+    "ECHO_MERGE/out_S4d/x/EXIT_ECHO_MERGE_S4.flag",
+    "ECHO_MERGE/out_S4d/x/runner/EXIT_runner_echo_S4.flag",
+    "ECHO_MERGE/out_S4/EXIT_ECHO_MERGE_S4.flag",
+    "ECHO_MERGE/out_S4/EXIT_runner_echo_S4.flag",
+    "ECHO_MERGE/out_S4d/x/EXIT_ECHO_MERGE_S4b.flag",
+    "ECHO_MERGE/out_S4d/x/runner/EXIT_runner_echo_S4b.flag",
+    "ECHO_MERGE/out_S4b/EXIT_runner_echo_S4b.flag",
+    "ECHO_MERGE/out_S4b/EXIT_ECHO_MERGE_S4b.flag",
+    "ECHO_MERGE/out_S4c/fin_evidence/EXIT_ECHO_MERGE_S4c.flag",
+    "ECHO_MERGE/out_S4d/x/EXIT_ECHO_MERGE_S4c.flag",
+    "ECHO_MERGE/out_S4d/x/runner/EXIT_runner_echo_S4c.flag",
+    "ECHO_MERGE/out_S4c/EXIT_ECHO_MERGE_S4c.flag",
+    "ECHO_MERGE/out_S4c/EXIT_runner_echo_S4c.flag",
+    "ECHO_MERGE/out_S5a_r2/EXIT_runner_echo_S5a_r2.flag",
+    "ECHO_MERGE/out_S5a_r2/EXIT_ECHO_MERGE_S5a_r2.flag",
+    "ECHO_MERGE/out_S5b_1/EXIT_runner_echo_S5b_1.flag",
+    "ECHO_MERGE/out_S5b_1/EXIT_ECHO_MERGE_S5b_1.flag",
+    "ECHO_MERGE/out_S4d/x/EXIT_ECHO_MERGE_S4d.flag",
+    "ECHO_MERGE/out_S4d/x/runner/EXIT_runner_echo_S4d.flag",
+    "ECHO_MERGE/out_S4d/EXIT_runner_echo_S4d.flag",
+    "ECHO_MERGE/out_S5b_2/EXIT_runner_echo_S5b2.flag",
+    "ECHO_MERGE/out_S5b_2a/x/out_S5b_2a/EXIT_ECHO_MERGE_S5b2a.flag",
+    "ECHO_MERGE/out_S5b_2a/EXIT_runner_echo_S5b2a.flag",
+    "ECHO_MERGE/out_S5b_2b/EXIT_ECHO_MERGE_S5b2b.flag.orig",
+    "ECHO_MERGE/out_S5b_2b/EXIT_runner_echo_S5b2b.flag",
+    "ECHO_MERGE/out_S5b_2b/EXIT_ECHO_MERGE_S5b2b.flag",
+    "ECHO_MERGE/out_S5b_3/EXIT_runner_echo_S5b3.flag",
+    "ECHO_MERGE/out_S5b_3/EXIT_ECHO_MERGE_S5b3.flag",
+    "ECHO_MERGE/out_S6a/EXIT_ECHO_MERGE_S6a.flag",
+    "ECHO_MERGE/out_S6a/EXIT_runner_echo_S6a.flag",
+    "ECHO_MERGE/out_S6a_r2/out_S6a_r2/EXIT_ECHO_MERGE_S6a_r2.flag",
+    "ECHO_MERGE/out_S6a_r2/runner/EXIT_runner_echo_S6a_r2.flag",
+    "ECHO_MERGE/out_S6a_r2/EXIT_ECHO_MERGE_S6a_r2.flag",
+    "ECHO_MERGE/out_S6a_r3b/runner/EXIT_runner_echo_S6a_r3b.flag",
+    "ECHO_MERGE/out_S6a_r3b/EXIT_S6a_r3b_fin.json",
+    "ECHO_MERGE/_pc_runner_s5d_a1/in/EXIT_S6a_r3b_fin_combined.json",
+    "ECHO_MERGE/out_S6a_r3b/EXIT_S6a_r3b_fin_combined.json",
+    "ECHO_MERGE/out_S6a_r3b/EXIT_S6a_r3b_fin_pc.json",
+    "ECHO_MERGE/out_S6a_r3b/fin_pc/EXIT_S6a_r3b_fin_pc.json",
+    "ECHO_MERGE/_pc_runner_s5d_a1/in/EXIT_S5c.json",
+    "ECHO_MERGE/out_S5c/EXIT_S5c.json",
+    "ECHO_MERGE/out_S5c/fin_pc/EXIT_S5c.json",
+    "ECHO_MERGE/out_S5d/EXIT_runner_echo_S5d_A1.flag",
+    "ECHO_MERGE/out_S5d/fin_pc/EXIT_S5d_A1.json",
+    "ECHO_MERGE/out_S5d/EXIT_S5d_A1.json",
+    "ECHO_MERGE/out_S5d/EXIT_runner_echo_S5d_A2.flag",
+    "ECHO_MERGE/out_S5d/EXIT_runner_echo_S5d_A2_r2.flag",
+    "ECHO_MERGE/out_S5d/EXIT_S5d_A2.json",
+    "ECHO_MERGE/out_S5d/bak_a2_r2_fail_r3pull/EXIT_S5d_A2.json",
+    "ECHO_MERGE/out_S5d/EXIT_runner_echo_S5d_A2_r3.flag",
+    "ECHO_MERGE/out_S5d/EXIT_S5d_A2_r3.json",
+    "ECHO_MERGE/out_S5d/EXIT_S5d_B.json",
+    "ECHO_MERGE/out_topic_comic_nav/clean_pack/EXIT_TOPIC_COMIC_NAV.json",
+    "ECHO_MERGE/out_topic_comic_nav/out/EXIT_TOPIC_COMIC_NAV.json",
+    "ECHO_MERGE/out_topic_comic_nav/runner/EXIT_runner_topic_comic_nav.flag",
+    "ECHO_MERGE/_pc_runner_comic_scene_style/_xfer/rebuild_kit/extras/EXIT_TOPIC_COMIC_NAV.json",
+    "ECHO_MERGE/out_comic_scene_style/EXIT_COMIC_SCENE_STYLE.json",
+    "ECHO_MERGE/out_comic_scene_style/runner/EXIT_runner_comic_scene_style.flag",
+    "ECHO_MERGE/out_comic_scene_style_gate_fix/EXIT_runner_comic_scene_style_gate_fix.flag",
+    "ECHO_MERGE/out_comic_scene_style_deploy/EXIT_COMIC_SCENE_STYLE_DEPLOY.json"
+   ],
+   "group": "学习",
+   "state4": "等你拍板",
+   "version_current": "现网已换为 COMIC_SCENE_STYLE（learn.haoyang-lab.org Worker echo-learn version 1d328ef1-7cf5-48b0-b7ca-3c8ecb9e0479；干净包 zip e2d37d20…）；含已核 TOPIC_COMIC_NAV；workers.dev 已关；Access 未改；回滚目标为上一版 S5d b099b58f-29e2-4fa1-b780-01f8ab6a05…",
+   "version_chain": [
+    "S5d",
+    "S4b",
+    "S4c",
+    "S4d",
+    "S5a",
+    "r2",
+    "S5b",
+    "S5b2",
+    "S5b3",
+    "S6a",
+    "S1",
+    "S1a",
+    "S1b",
+    "S2",
+    "S3",
+    "S4",
+    "S5c",
+    "r3",
+    "s3",
+    "s4",
+    "s4b",
+    "s2",
+    "s5b",
+    "s5b2",
+    "s1",
+    "s1b"
+   ],
+   "run": {
+    "lock_file": "RUNNING_COMIC_SCENE_STYLE.lock",
+    "file": "ECHO_MERGE/RUNNING_COMIC_SCENE_STYLE.lock",
+    "fields": {
+     "state": "FINISHED",
+     "phase": "gate_only_done",
+     "session": "01a1da1a-f7bd-7081-b0d2-000e94df9231",
+     "heartbeat": "2026-11-14T22:43:55+08:00"
+    },
+    "stage": null,
+    "deadline": null,
+    "machine_slot": null,
+    "state_raw": "FINISHED",
+    "state_norm": "unknown",
+    "phase": "gate_only_done",
+    "pid": null,
+    "session": "01a1da1a-f7bd-7081-b0d2-000e94df9231",
+    "host": null,
+    "hop": 0,
+    "heartbeat_at": "2026-11-14T22:43:55+08:00",
+    "heartbeat_src": "field",
+    "age_min": 18228,
+    "started_at": null,
+    "capacity_retries": null,
+    "capacity_marker": false,
+    "capacity_first_at": null,
+    "capacity_first_src": null,
+    "capacity_since_min": null,
+    "is_primary": true,
+    "occupies": false
+   },
+   "exit_latest": {
+    "verdict": "PASS",
+    "reason_class": "other",
+    "file": "ECHO_MERGE/out_comic_scene_style_deploy/EXIT_COMIC_SCENE_STYLE_DEPLOY.json",
+    "at": "2026-11-15T12:52:27+08:00",
+    "summary": "status=PASS",
+    "json_key": "status"
+   },
+   "taskboard_id": null,
+   "decision": {
+    "since": "2026-11-24T18:51:00+08:00",
+    "since_src": "mtime",
+    "one_line": null,
+    "card_link": "tasks/ECHO_MERGE/TASK.html",
+    "session_short": "01a1da1a",
+    "feishu_pushed": false
+   },
+   "tb": {
+    "identifier": null,
+    "status": null,
+    "lease_phase": null,
+    "last_event_at": null
+   },
+   "stuck_role": null,
+   "alerts": [],
+   "pipeline_step": "等浩洋实拖/拍板",
+   "dwell_min": 17380,
+   "next_actor": "浩洋",
+   "runs": [
+    {
+     "lock_file": "RUNNING.lock",
+     "file": "ECHO_MERGE/RUNNING.lock",
+     "fields": {
+      "status": "FINISHED_PASS",
+      "state": "finished_pass",
+      "stage": "S4",
+      "host": "haoyang-home-pc",
+      "machine": "haoyang-home-pc",
+      "capacity_retries": "1/36",
+      "started": "2026-11-04T17:08:42+08:00",
+      "updated": "2026-11-05T01:21:40+08:00"
+     },
+     "stage": "S4",
+     "deadline": null,
+     "machine_slot": "home-pc",
+     "state_raw": "finished_pass",
+     "state_norm": "finished_pass",
+     "phase": null,
+     "pid": null,
+     "session": null,
+     "host": "haoyang-home-pc",
+     "hop": 0,
+     "heartbeat_at": "2026-11-05T01:21:40+08:00",
+     "heartbeat_src": "field",
+     "age_min": 32470,
+     "started_at": "2026-11-04T17:08:42+08:00",
+     "capacity_retries": 1,
+     "capacity_marker": false,
+     "capacity_first_at": null,
+     "capacity_first_src": null,
+     "capacity_since_min": null,
+     "is_primary": false,
+     "occupies": false
+    },
+    {
+     "lock_file": "RUNNING_COMIC_SCENE_STYLE.lock",
+     "file": "ECHO_MERGE/RUNNING_COMIC_SCENE_STYLE.lock",
+     "fields": {
+      "state": "FINISHED",
+      "phase": "gate_only_done",
+      "session": "01a1da1a-f7bd-7081-b0d2-000e94df9231",
+      "heartbeat": "2026-11-14T22:43:55+08:00"
+     },
+     "stage": null,
+     "deadline": null,
+     "machine_slot": null,
+     "state_raw": "FINISHED",
+     "state_norm": "unknown",
+     "phase": "gate_only_done",
+     "pid": null,
+     "session": "01a1da1a-f7bd-7081-b0d2-000e94df9231",
+     "host": null,
+     "hop": 0,
+     "heartbeat_at": "2026-11-14T22:43:55+08:00",
+     "heartbeat_src": "field",
+     "age_min": 18228,
+     "started_at": null,
+     "capacity_retries": null,
+     "capacity_marker": false,
+     "capacity_first_at": null,
+     "capacity_first_src": null,
+     "capacity_since_min": null,
+     "is_primary": true,
+     "occupies": false
+    },
+    {
+     "lock_file": "RUNNING_S4b.lock",
+     "file": "ECHO_MERGE/RUNNING_S4b.lock",
+     "fields": {
+      "state": "finished_pass",
+      "status": "FINISHED_PASS",
+      "stage": "S4b_fin",
+      "host": "haoyang-home-pc",
+      "session": "01a1a799-24ca-7002-99f7-9534785b4260",
+      "heartbeat": "2026-11-05T02:55:45+08:00"
+     },
+     "stage": "S4b_fin",
+     "deadline": null,
+     "machine_slot": "home-pc",
+     "state_raw": "finished_pass",
+     "state_norm": "finished_pass",
+     "phase": null,
+     "pid": null,
+     "session": "01a1a799-24ca-7002-99f7-9534785b4260",
+     "host": "haoyang-home-pc",
+     "hop": 0,
+     "heartbeat_at": "2026-11-05T02:55:45+08:00",
+     "heartbeat_src": "field",
+     "age_min": 32376,
+     "started_at": null,
+     "capacity_retries": null,
+     "capacity_marker": false,
+     "capacity_first_at": null,
+     "capacity_first_src": null,
+     "capacity_since_min": null,
+     "is_primary": false,
+     "occupies": false
+    },
+    {
+     "lock_file": "RUNNING_S4c.lock",
+     "file": "ECHO_MERGE/RUNNING_S4c.lock",
+     "fields": {
+      "state": "finished_pass",
+      "phase": "done",
+      "capacity_retries": "1",
+      "stage": "S4c（词库主题分类+分册/Unit 导航）",
+      "hop": "1",
+      "host": "haoyang-home-pc",
+      "session": "01a1a9b9-4e5b-70c2-ae19-957c0df8c063",
+      "pid": "1952",
+      "wrapper_pid": "1952（Win 33356）",
+      "codex_pid": "3815（Win 8024，r2）",
+      "started": "2026-11-05T10:12:56+08:00",
+      "heartbeat": "2026-11-05T12:23:07+08:00"
+     },
+     "stage": "S4c（词库主题分类+分册/Unit 导航）",
+     "deadline": null,
+     "machine_slot": "home-pc",
+     "state_raw": "finished_pass",
+     "state_norm": "finished_pass",
+     "phase": "done",
+     "pid": "1952",
+     "session": "01a1a9b9-4e5b-70c2-ae19-957c0df8c063",
+     "host": "haoyang-home-pc",
+     "hop": 1,
+     "heartbeat_at": "2026-11-05T12:23:07+08:00",
+     "heartbeat_src": "field",
+     "age_min": 31809,
+     "started_at": "2026-11-05T10:12:56+08:00",
+     "capacity_retries": 1,
+     "capacity_marker": false,
+     "capacity_first_at": null,
+     "capacity_first_src": null,
+     "capacity_since_min": null,
+     "is_primary": false,
+     "occupies": false
+    },
+    {
+     "lock_file": "RUNNING_S4d.lock",
+     "file": "ECHO_MERGE/RUNNING_S4d.lock",
+     "fields": {
+      "state": "finished_pass",
+      "phase": "codex",
+      "session": "01a1aadf-8751-7402-be75-7069954ba124",
+      "pid": "8022",
+      "wrapper_pid": "8022",
+      "codex_pid": "11874",
+      "stage": "echo_S4d",
+      "hop": "1",
+      "capacity_retries": "3",
+      "host": "haoyang-home-pc",
+      "started": "2026-11-05T13:32:22+08:00",
+      "heartbeat": "2026-11-05T17:12:24+08:00"
+     },
+     "stage": "echo_S4d",
+     "deadline": null,
+     "machine_slot": "home-pc",
+     "state_raw": "finished_pass",
+     "state_norm": "finished_pass",
+     "phase": "codex",
+     "pid": "8022",
+     "session": "01a1aadf-8751-7402-be75-7069954ba124",
+     "host": "haoyang-home-pc",
+     "hop": 1,
+     "heartbeat_at": "2026-11-05T17:12:24+08:00",
+     "heartbeat_src": "field",
+     "age_min": 31520,
+     "started_at": "2026-11-05T13:32:22+08:00",
+     "capacity_retries": 3,
+     "capacity_marker": false,
+     "capacity_first_at": null,
+     "capacity_first_src": null,
+     "capacity_since_min": null,
+     "is_primary": false,
+     "occupies": false
+    },
+    {
+     "lock_file": "RUNNING_S5a.lock",
+     "file": "ECHO_MERGE/RUNNING_S5a.lock",
+     "fields": {
+      "state": "FINISHED_PASS",
+      "stage": "echo_S5a（整站设计稿·页面跳转图谱）",
+      "hop": "1",
+      "host": "haoyang-home-pc",
+      "pid": "",
+      "wrapper_pid": "",
+      "started": "2026-11-04T23:46:48+08:00",
+      "header_at": "2026-11-04T23:47:06+08:00",
+      "heartbeat": "2026-11-05T00:47:41+08:00"
+     },
+     "stage": "echo_S5a（整站设计稿·页面跳转图谱）",
+     "deadline": null,
+     "machine_slot": "home-pc",
+     "state_raw": "FINISHED_PASS",
+     "state_norm": "finished_pass",
+     "phase": null,
+     "pid": null,
+     "session": null,
+     "host": "haoyang-home-pc",
+     "hop": 1,
+     "heartbeat_at": "2026-11-05T00:47:41+08:00",
+     "heartbeat_src": "field",
+     "age_min": 32504,
+     "started_at": "2026-11-04T23:46:48+08:00",
+     "capacity_retries": null,
+     "capacity_marker": false,
+     "capacity_first_at": null,
+     "capacity_first_src": null,
+     "capacity_since_min": null,
+     "is_primary": false,
+     "occupies": false
+    },
+    {
+     "lock_file": "RUNNING_S5a_r2.lock",
+     "file": "ECHO_MERGE/RUNNING_S5a_r2.lock",
+     "fields": {
+      "state": "finished_pass",
+      "stage": "echo_S5a_r2（设计稿尺寸适配）",
+      "hop": "1",
+      "host": "haoyang-home-pc",
+      "session": "01a1a9b7-3a29-7002-a905-78736d66eb54",
+      "pid": "2275",
+      "wrapper_pid": "2275（已退）",
+      "codex_pid": "3710（已退）",
+      "capacity_retries": "1",
+      "started": "2026-11-05T10:14:23+08:00",
+      "heartbeat": "2026-11-05T13:06:46+08:00",
+      "phase": "finished_pass（gate DESIGN_NOTES 缺「间距」；zip SHA 已现场重算一致）"
+     },
+     "stage": "echo_S5a_r2（设计稿尺寸适配）",
+     "deadline": null,
+     "machine_slot": "home-pc",
+     "state_raw": "finished_pass",
+     "state_norm": "finished_pass",
+     "phase": "finished_pass（gate DESIGN_NOTES 缺「间距」；zip SHA 已现场重算一致）",
+     "pid": "2275",
+     "session": "01a1a9b7-3a29-7002-a905-78736d66eb54",
+     "host": "haoyang-home-pc",
+     "hop": 1,
+     "heartbeat_at": "2026-11-05T13:06:46+08:00",
+     "heartbeat_src": "field",
+     "age_min": 31765,
+     "started_at": "2026-11-05T10:14:23+08:00",
+     "capacity_retries": 1,
+     "capacity_marker": false,
+     "capacity_first_at": null,
+     "capacity_first_src": null,
+     "capacity_since_min": null,
+     "is_primary": false,
+     "occupies": false
+    },
+    {
+     "lock_file": "RUNNING_S5b.lock",
+     "file": "ECHO_MERGE/RUNNING_S5b.lock",
+     "fields": {
+      "state": "finished_pass",
+      "stage": "echo_S5b_1（间距 token 归并）",
+      "hop": "1",
+      "host": "haoyang-home-pc",
+      "session": "01a1aa50-b715-73f0-bb0a-f0e263ddc169",
+      "wrapper_pid": "8672（已退）",
+      "codex_pid": "8729（已退）",
+      "started": "2026-11-05T14:06:17+08:00"
+     },
+     "stage": "echo_S5b_1（间距 token 归并）",
+     "deadline": null,
+     "machine_slot": "home-pc",
+     "state_raw": "finished_pass",
+     "state_norm": "finished_pass",
+     "phase": null,
+     "pid": "8672（已退）",
+     "session": "01a1aa50-b715-73f0-bb0a-f0e263ddc169",
+     "host": "haoyang-home-pc",
+     "hop": 1,
+     "heartbeat_at": "2026-11-05T15:37:45+08:00",
+     "heartbeat_src": "mtime",
+     "age_min": 31614,
+     "started_at": "2026-11-05T14:06:17+08:00",
+     "capacity_retries": null,
+     "capacity_marker": false,
+     "capacity_first_at": null,
+     "capacity_first_src": null,
+     "capacity_since_min": null,
+     "is_primary": false,
+     "occupies": false
+    },
+    {
+     "lock_file": "RUNNING_S5b2.lock",
+     "file": "ECHO_MERGE/RUNNING_S5b2.lock",
+     "fields": {
+      "state": "finished_fail",
+      "phase": "done_timeout_no_output",
+      "session": "01a1ab14-b44e-7352-9d65-6a1d298bad81",
+      "pid": "713",
+      "wrapper_pid": "713 (winpid 26200)",
+      "codex_pid": "770",
+      "stage": "echo_S5b2",
+      "hop": "1",
+      "host": "haoyang-home-pc",
+      "started": "2026-11-05T17:39:29+08:00",
+      "heartbeat": "2026-11-05T18:43:24+08:00"
+     },
+     "stage": "echo_S5b2",
+     "deadline": null,
+     "machine_slot": "home-pc",
+     "state_raw": "finished_fail",
+     "state_norm": "finished_fail",
+     "phase": "done_timeout_no_output",
+     "pid": "713",
+     "session": "01a1ab14-b44e-7352-9d65-6a1d298bad81",
+     "host": "haoyang-home-pc",
+     "hop": 1,
+     "heartbeat_at": "2026-11-05T18:43:24+08:00",
+     "heartbeat_src": "field",
+     "age_min": 31429,
+     "started_at": "2026-11-05T17:39:29+08:00",
+     "capacity_retries": null,
+     "capacity_marker": false,
+     "capacity_first_at": null,
+     "capacity_first_src": null,
+     "capacity_since_min": null,
+     "is_primary": false,
+     "occupies": false
+    },
+    {
+     "lock_file": "RUNNING_S5b2a.lock",
+     "file": "ECHO_MERGE/RUNNING_S5b2a.lock",
+     "fields": {
+      "state": "finished_pass",
+      "phase": "done_fin_only",
+      "session": "01a1ab56-0d55-73d0-9584-e36f8ebc734a",
+      "pid": "512 (wrapper, winpid 38596)",
+      "codex_pid": "pending",
+      "stage": "echo_S5b2a",
+      "hop": "1",
+      "host": "haoyang-home-pc",
+      "started": "2026-11-05T18:47:11+08:00",
+      "heartbeat": "2026-11-05T19:54:42+08:00"
+     },
+     "stage": "echo_S5b2a",
+     "deadline": null,
+     "machine_slot": "home-pc",
+     "state_raw": "finished_pass",
+     "state_norm": "finished_pass",
+     "phase": "done_fin_only",
+     "pid": "512 (wrapper, winpid 38596)",
+     "session": "01a1ab56-0d55-73d0-9584-e36f8ebc734a",
+     "host": "haoyang-home-pc",
+     "hop": 1,
+     "heartbeat_at": "2026-11-05T19:54:42+08:00",
+     "heartbeat_src": "field",
+     "age_min": 31357,
+     "started_at": "2026-11-05T18:47:11+08:00",
+     "capacity_retries": null,
+     "capacity_marker": false,
+     "capacity_first_at": null,
+     "capacity_first_src": null,
+     "capacity_since_min": null,
+     "is_primary": false,
+     "occupies": false
+    },
+    {
+     "lock_file": "RUNNING_S5b2b.lock",
+     "file": "ECHO_MERGE/RUNNING_S5b2b.lock",
+     "fields": {
+      "state": "finished_pass",
+      "phase": "done_fin_only_flag_format_fix",
+      "session": "01a1ab95-ca56-75d0-ad64-7d219cca63d6",
+      "pid": "1826 (wrapper, winpid 41436)",
+      "codex_pid": "pending",
+      "stage": "echo_S5b2b",
+      "hop": "1",
+      "host": "haoyang-home-pc",
+      "started": "2026-11-05T20:00:59+08:00",
+      "heartbeat": "2026-11-05T20:47:49+08:00"
+     },
+     "stage": "echo_S5b2b",
+     "deadline": null,
+     "machine_slot": "home-pc",
+     "state_raw": "finished_pass",
+     "state_norm": "finished_pass",
+     "phase": "done_fin_only_flag_format_fix",
+     "pid": "1826 (wrapper, winpid 41436)",
+     "session": "01a1ab95-ca56-75d0-ad64-7d219cca63d6",
+     "host": "haoyang-home-pc",
+     "hop": 1,
+     "heartbeat_at": "2026-11-05T20:47:49+08:00",
+     "heartbeat_src": "field",
+     "age_min": 31304,
+     "started_at": "2026-11-05T20:00:59+08:00",
+     "capacity_retries": null,
+     "capacity_marker": false,
+     "capacity_first_at": null,
+     "capacity_first_src": null,
+     "capacity_since_min": null,
+     "is_primary": false,
+     "occupies": false
+    },
+    {
+     "lock_file": "RUNNING_S5b3.lock",
+     "file": "ECHO_MERGE/RUNNING_S5b3.lock",
+     "fields": {
+      "state": "finished_pass",
+      "phase": "done",
+      "session": "01a1ac04-9161-7622-b358-be8dac3ea1e3",
+      "pid": "1168 (wrapper, winpid 9916)",
+      "wrapper_pid": "1168",
+      "codex_pid": "1225",
+      "stage": "echo_S5b3",
+      "hop": "1",
+      "host": "haoyang-home-pc",
+      "started": "2026-11-05T22:02:20+08:00",
+      "capacity_retries": "0"
+     },
+     "stage": "echo_S5b3",
+     "deadline": null,
+     "machine_slot": "home-pc",
+     "state_raw": "finished_pass",
+     "state_norm": "finished_pass",
+     "phase": "done",
+     "pid": "1168 (wrapper, winpid 9916)",
+     "session": "01a1ac04-9161-7622-b358-be8dac3ea1e3",
+     "host": "haoyang-home-pc",
+     "hop": 1,
+     "heartbeat_at": "2026-11-05T22:44:35+08:00",
+     "heartbeat_src": "mtime",
+     "age_min": 31187,
+     "started_at": "2026-11-05T22:02:20+08:00",
+     "capacity_retries": 0,
+     "capacity_marker": false,
+     "capacity_first_at": null,
+     "capacity_first_src": null,
+     "capacity_since_min": null,
+     "is_primary": false,
+     "occupies": false
+    },
+    {
+     "lock_file": "RUNNING_S6a.lock",
+     "file": "ECHO_MERGE/RUNNING_S6a.lock",
+     "fields": {
+      "state": "finished_pass",
+      "phase": "done",
+      "stage": "echo_S6a（打字默写模式·iPad 软键盘布局示意图，仅第一阶段）",
+      "hop": "1",
+      "host": "BJQJPC-0853",
+      "session": "01a1c64b-3ec0-70a2-ab3d-fed306f0bdc7",
+      "capacity_retries": "0",
+      "started": "2026-11-11T00:29:41+08:00"
+     },
+     "stage": "echo_S6a（打字默写模式·iPad 软键盘布局示意图，仅第一阶段）",
+     "deadline": null,
+     "machine_slot": "company-pc",
+     "state_raw": "finished_pass",
+     "state_norm": "finished_pass",
+     "phase": "done",
+     "pid": null,
+     "session": "01a1c64b-3ec0-70a2-ab3d-fed306f0bdc7",
+     "host": "BJQJPC-0853",
+     "hop": 1,
+     "heartbeat_at": "2026-11-11T00:49:43+08:00",
+     "heartbeat_src": "mtime",
+     "age_min": 23862,
+     "started_at": "2026-11-11T00:29:41+08:00",
+     "capacity_retries": 0,
+     "capacity_marker": false,
+     "capacity_first_at": null,
+     "capacity_first_src": null,
+     "capacity_since_min": null,
+     "is_primary": false,
+     "occupies": false
+    },
+    {
+     "lock_file": "RUNNING_S6a_r2.lock",
+     "file": "ECHO_MERGE/RUNNING_S6a_r2.lock",
+     "fields": {
+      "state": "finished_pass",
+      "phase": "codex",
+      "stage": "echo_S6a_r2（打字默写模式·iPad 软键盘布局示意图返修 r2：简洁/不超框/突出重点；仍只出示意图）",
+      "hop": "1",
+      "host": "BJQJPC-0853",
+      "session": "01a1c972-ce23-7ac1-8169-4b62c666134f",
+      "pid": "9332",
+      "codex_pid": "34104",
+      "cmd_pid": "404",
+      "capacity_retries": "0",
+      "heartbeat": "2026-11-11T15:52:06+08:00",
+      "started": "2026-11-11T15:11:43+08:00"
+     },
+     "stage": "echo_S6a_r2（打字默写模式·iPad 软键盘布局示意图返修 r2：简洁/不超框/突出重点；仍只出示意图）",
+     "deadline": null,
+     "machine_slot": "company-pc",
+     "state_raw": "finished_pass",
+     "state_norm": "finished_pass",
+     "phase": "codex",
+     "pid": "9332",
+     "session": "01a1c972-ce23-7ac1-8169-4b62c666134f",
+     "host": "BJQJPC-0853",
+     "hop": 1,
+     "heartbeat_at": "2026-11-11T15:52:06+08:00",
+     "heartbeat_src": "field",
+     "age_min": 22960,
+     "started_at": "2026-11-11T15:11:43+08:00",
+     "capacity_retries": 0,
+     "capacity_marker": false,
+     "capacity_first_at": null,
+     "capacity_first_src": null,
+     "capacity_since_min": null,
+     "is_primary": false,
+     "occupies": false
+    }
+   ],
+   "events": [
+    {
+     "kind": "status",
+     "at": "2026-11-15T12:52:27+08:00",
+     "label": "STATUS",
+     "detail": "本岗按 BRIEF 在 box 用 wrangler 部署完成，自检通过。官方是否 PASS 等 Jarvis 独立核收，本岗不改口。",
+     "file": "ECHO_MERGE/out_comic_scene_style_deploy/STATUS_COMIC_SCENE_STYLE_DEPLOY.md",
+     "verdict": "DONE"
+    },
+    {
+     "kind": "exit",
+     "at": "2026-11-15T12:52:27+08:00",
+     "label": "官方 EXIT",
+     "detail": "status=PASS",
+     "file": "ECHO_MERGE/out_comic_scene_style_deploy/EXIT_COMIC_SCENE_STYLE_DEPLOY.json",
+     "verdict": "PASS"
+    }
+   ],
+   "artifacts": [
+    {
+     "kind": "draft",
+     "label": "独立稿",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "screenshot",
+     "label": "截图",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "gate",
+     "label": "机器门证据",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "playable",
+     "label": "可试玩／成片",
+     "url": null,
+     "missing": "无"
+    }
+   ],
+   "waiting_kind": "review",
+   "machine_slot": null,
+   "goal": null,
+   "constraints": [],
+   "current_stage": "COMIC_SCENE_STYLE_DEPLOY",
+   "closed_at": null
+  },
+  {
+   "id": "INC_B_VID01",
+   "project": "孵化",
+   "status_column": "暂停",
+   "stage": "暂停",
+   "version": "v0.2.4（INC_B_P01_v0.2.4.html，SHA 3DB69019…）；v0.2.5 改法 r2 浩洋 11-03 16:52 已批（动 CONFIG）未开改包；布局图 r2（三 PNG）浩洋判不过",
+   "owner": "卡头未写；按历史段：创意策划（改法/布局）+ Web前端开发（派 Codex）",
+   "next_step": "当前（11-05 刷新）：等浩洋说明布局 r2 不过的原因 → 再派布局 r3 → 浩洋批布局后开 v0.2.5 改包（以下 1–3 为 10-28 视频线旧下一步，已作废）",
+   "status_text": "已暂停（浩洋 2026-11-13 16:42 Grok 选择卡「Inc-B 先停掉」）；保留 v0.2.4 包与 CONFIG 冻 C8ACDEC0…，不派布局 r3、不改包；恢复须浩洋开口",
+   "updated_at": "2026-11-13T16:42:26+08:00",
+   "stale_days": 13,
+   "lock": null,
+   "latest_status": {
+    "file": "INC_B_VID01/layout_r2/STATUS_runner_incb025_layout_home_pc.md",
+    "mtime": "2026-11-04T22:44:54+08:00",
+    "excerpt": "# STATUS（runner）incb025_layout\n- 开始：2026-11-04T08:04:43+08:00（Asia/Shanghai）｜模型 gpt-6.1-sol｜推理 max｜tier=default（未开 priority/fast）｜新会话不 resume\n- runner：[路径已隐藏]（PID 928）｜段目录 [路径已隐藏] Haoyang\n- preflight：SHA 全部一致（[路径已隐藏]）；模型 gpt-6.1-sol 在 models_cache；BRIEF实文件sha=1cf61d6c…（任务书表旧sha已过期，以实文件为准）\n- HEADER r1：model=gpt-6.1-sol reasoning_effort=max session=01a1a3df-524a-7ac2-990b-b9d0bb4192b7\n- 2026-11-04 2"
+   },
+   "task_md_path": "tasks/INC_B_VID01/TASK.md",
+   "needs_haoyang": false,
+   "pending_decisions": [],
+   "exit_flags": [
+    "INC_B_VID01/EXIT_incb023_build.flag",
+    "INC_B_VID01/_pull_incb023_build/EXIT_incb023_build.flag",
+    "INC_B_VID01/EXIT_incb023_gate.flag",
+    "INC_B_VID01/EXIT_incb024_build.flag",
+    "INC_B_VID01/layout_r2/EXIT_incb025_layout.flag"
+   ],
+   "group": "孵化",
+   "state4": "暂停",
+   "version_current": "v0.2.4（INC_B_P01_v0.2.4.html，SHA 3DB69019…）；v0.2.5 改法 r2 浩洋 11-03 16:52 已批（动 CONFIG）未开改包；布局图 r2（三 PNG）浩洋判不过",
+   "version_chain": [
+    "v0.2.4",
+    "v0.2.5",
+    "r2",
+    "r3",
+    "r1"
+   ],
+   "run": {
+    "pid": null,
+    "session": null,
+    "host": null,
+    "hop": null,
+    "heartbeat_at": null,
+    "heartbeat_src": null,
+    "age_min": null,
+    "state_raw": null,
+    "state_norm": null,
+    "capacity_retries": null,
+    "lock_file": null
+   },
+   "exit_latest": {
+    "verdict": "PASS",
+    "reason_class": "other",
+    "file": "INC_B_VID01/layout_r2/EXIT_incb025_layout.flag",
+    "at": "2026-11-04T08:39:06+08:00",
+    "summary": "PASS"
+   },
+   "taskboard_id": null,
+   "decision": {
+    "since": "2026-11-13T16:42:26+08:00",
+    "since_src": "mtime",
+    "one_line": null,
+    "card_link": "tasks/INC_B_VID01/TASK.html",
+    "session_short": null,
+    "feishu_pushed": false
+   },
+   "tb": {
+    "identifier": null,
+    "status": null,
+    "lease_phase": null,
+    "last_event_at": null
+   },
+   "stuck_role": null,
+   "alerts": [
+    {
+     "task_id": "INC_B_VID01",
+     "type": "card_stale",
+     "scope": "archive",
+     "level": "info",
+     "text": "最近一次相关活动距今 13 天",
+     "evidence_file": "INC_B_VID01/TASK.md",
+     "age_min": 20030,
+     "stuck_role": "卡头未写；按历史段：创意策划（改法/布局）+ Web前端开发（派 Codex）"
+    }
+   ],
+   "pipeline_step": "等浩洋实拖/拍板",
+   "dwell_min": 32627,
+   "next_actor": "浩洋",
+   "runs": [],
+   "events": [
+    {
+     "kind": "status",
+     "at": "2026-11-04T22:44:54+08:00",
+     "label": "STATUS",
+     "detail": "开始：2026-11-04T08:04:43+08:00（Asia/Shanghai）｜模型 gpt-6.1-sol｜推理 max｜tier=default（未开 priority/fast）｜新会话不 resume",
+     "file": "INC_B_VID01/layout_r2/STATUS_runner_incb025_layout_home_pc.md",
+     "verdict": null
+    }
+   ],
+   "artifacts": [
+    {
+     "kind": "draft",
+     "label": "独立稿",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "screenshot",
+     "label": "截图",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "gate",
+     "label": "机器门证据",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "playable",
+     "label": "可试玩／成片",
+     "url": null,
+     "missing": "无"
+    }
+   ],
+   "waiting_kind": null,
+   "machine_slot": null,
+   "goal": null,
+   "constraints": [],
+   "current_stage": "runner_incb025_layout_home_pc",
+   "closed_at": null
+  },
+  {
+   "id": "K1_CLIP_WINRATE",
+   "project": "K1",
+   "status_column": "等浩洋",
+   "stage": null,
+   "version": "P3 r2 已核收（p3/r2_asof/EXIT_p3_r2.json 11ff6776…，11-11 18:15）；P2 三轮 PASS（p2/、p2_r2/、p2_r3/ EXIT 4ac7142f…），片段表按浩洋 11-11 17:51「片段表暂停」冻结，不开 r4",
+   "owner": "数据分析（AdClaw 素材理解 + 溯源；与 DataLens 交叉校对，两边一致才算事实）",
+   "next_step": "P2（片段切分+家族拆分）按 P2_notes 并入 BRIEF 后开工，开工时间未知；扩到 K2、NEO 仍待 Jarvis 审后再定",
+   "status_text": "等浩洋定 P3 之后的下一步（主表仅 001 一对可写「观察到」，其余尚不能判断，现有素材对已做到头）；胜负线 payback_line=1.0 为占位，最终值由浩洋定（不挡 P2）",
+   "updated_at": "2026-11-13T16:40:42+08:00",
+   "stale_days": 13,
+   "lock": null,
+   "latest_status": {
+    "file": "K1_CLIP_WINRATE/p3/r2_asof/STATUS.md",
+    "mtime": "2026-11-11T18:13:31+08:00",
+    "excerpt": "# P3 主表复跑 r2_asof · STATUS\n- 生成：2026-11-11 18:13 Asia/Shanghai；取数 2026-11-11 18:11–18:12（Mac 1c4e281f，只读 SQL，AdClaw + DataLens 各跑一遍）\n- 依据：浩洋定「按最新可用截止日复跑」（Jarvis 转达）。口径与 p3/ 上一轮完全一致：门槛 3000 / 30 天、30 天对齐窗、p1/multipliers.csv（军团链式）、override 表照用；p1/params.json 和 multipliers.csv 未改（mtime 仍是 2026-11-04）。本轮只在计算时把 as_of 设为 2026-11-10，成熟掩码按同一规则后移：D3≤11-06、D7≤11-02、D30≤10-10\n- 范围：只跑主表 P3V1-001～004；参考表不重跑\n\n#"
+   },
+   "task_md_path": "tasks/K1_CLIP_WINRATE/TASK.md",
+   "needs_haoyang": true,
+   "pending_decisions": [],
+   "exit_flags": [
+    "K1_CLIP_WINRATE/p2/EXIT_p2.json",
+    "K1_CLIP_WINRATE/p2_r2/EXIT_p2_r2.json",
+    "K1_CLIP_WINRATE/p2_r3/EXIT_p2_r3.json",
+    "K1_CLIP_WINRATE/p3/EXIT_p3.json",
+    "K1_CLIP_WINRATE/p3/r2_asof/EXIT_p3_r2.json"
+   ],
+   "group": "K1",
+   "state4": "等你拍板",
+   "version_current": "P3 r2 已核收（p3/r2_asof/EXIT_p3_r2.json 11ff6776…，11-11 18:15）；P2 三轮 PASS（p2/、p2_r2/、p2_r3/ EXIT 4ac7142f…），片段表按浩洋 11-11 17:51「片段表暂停」冻结，不开 r4",
+   "version_chain": [
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "run": {
+    "pid": null,
+    "session": null,
+    "host": null,
+    "hop": null,
+    "heartbeat_at": null,
+    "heartbeat_src": null,
+    "age_min": null,
+    "state_raw": null,
+    "state_norm": null,
+    "capacity_retries": null,
+    "lock_file": null
+   },
+   "exit_latest": {
+    "verdict": "PASS",
+    "reason_class": "other",
+    "file": "K1_CLIP_WINRATE/p3/r2_asof/EXIT_p3_r2.json",
+    "at": "2026-11-11T18:14:16+08:00",
+    "summary": "status=PASS",
+    "json_key": "status"
+   },
+   "taskboard_id": null,
+   "decision": {
+    "since": "2026-11-13T16:40:42+08:00",
+    "since_src": "mtime",
+    "one_line": "等浩洋定 P3 之后的下一步（主表仅 001 一对可写「观察到」，其余尚不能判断，现有素材对已做到头）；胜负线 payback_line=1.0 为占位，最终值由浩洋定（不挡 P2）",
+    "card_link": "tasks/K1_CLIP_WINRATE/TASK.html",
+    "session_short": null,
+    "feishu_pushed": true
+   },
+   "tb": {
+    "identifier": null,
+    "status": null,
+    "lease_phase": null,
+    "last_event_at": null
+   },
+   "stuck_role": null,
+   "alerts": [
+    {
+     "task_id": "K1_CLIP_WINRATE",
+     "type": "card_stale",
+     "scope": "archive",
+     "level": "info",
+     "text": "最近一次相关活动距今 13 天",
+     "evidence_file": "K1_CLIP_WINRATE/TASK.md",
+     "age_min": 20031,
+     "stuck_role": "数据分析（AdClaw 素材理解 + 溯源；与 DataLens 交叉校对，两边一致才算事实）"
+    }
+   ],
+   "pipeline_step": "等浩洋实拖/拍板",
+   "dwell_min": 22818,
+   "next_actor": "浩洋",
+   "runs": [],
+   "events": [
+    {
+     "kind": "status",
+     "at": "2026-11-11T18:13:31+08:00",
+     "label": "STATUS",
+     "detail": "两边都完整的最新一天是 2026-11-10，取它做 as_of。限制：最新一天之后仍可能有渠道花费回溯修正（上一轮观察到 Google 修正 −3.63），判定只能基于取数时的数据",
+     "file": "K1_CLIP_WINRATE/p3/r2_asof/STATUS.md",
+     "verdict": null
+    },
+    {
+     "kind": "exit",
+     "at": "2026-11-11T18:14:16+08:00",
+     "label": "官方 EXIT",
+     "detail": "status=PASS",
+     "file": "K1_CLIP_WINRATE/p3/r2_asof/EXIT_p3_r2.json",
+     "verdict": "PASS"
+    }
+   ],
+   "artifacts": [
+    {
+     "kind": "draft",
+     "label": "独立稿",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "screenshot",
+     "label": "截图",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "gate",
+     "label": "机器门证据",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "playable",
+     "label": "可试玩／成片",
+     "url": null,
+     "missing": "无"
+    }
+   ],
+   "waiting_kind": "decision",
+   "machine_slot": null,
+   "goal": null,
+   "constraints": [],
+   "current_stage": "p3_r2",
+   "closed_at": null
+  },
+  {
+   "id": "K2_001A01",
+   "project": "K2",
+   "status_column": "暂停",
+   "stage": "暂停",
+   "version": "v01 节拍表（冻结已作废；v02 待做）",
+   "owner": "素材制作（下一步第 1 项）；后续创意策划 / AI 应用专家，见「下一步」",
+   "next_step": "1. 补 C9–C15、C8 反例、修 P09，同步 kickoff_lock.checks SHA（素材制作）",
+   "status_text": "进行中——S2 暂停。2026-10-20 19:03（UTC+8）AI 应用专家复核发现节拍表校验脚本漏检，v01 冻结作废；等素材制作补 C9–C15 检查、创意清掉两处待确认字样并补 overlay_fx 事件，重新冻结为 v02 后复核。卡自 2026-10-20 后无新进展段，之后实际进度未知。",
+   "updated_at": "2026-11-05T12:16:33+08:00",
+   "stale_days": 22,
+   "lock": null,
+   "latest_status": null,
+   "task_md_path": "tasks/K2_001A01/TASK.md",
+   "needs_haoyang": false,
+   "pending_decisions": [
+    "无（超返工上限、S3 Seedance 三次都失败时才报浩洋，见 k2_replicate_review）"
+   ],
+   "exit_flags": [],
+   "group": "K2",
+   "state4": "暂停",
+   "version_current": "v01 节拍表（冻结已作废；v02 待做）",
+   "version_chain": [
+    "v01",
+    "v02"
+   ],
+   "run": {
+    "pid": null,
+    "session": null,
+    "host": null,
+    "hop": null,
+    "heartbeat_at": null,
+    "heartbeat_src": null,
+    "age_min": null,
+    "state_raw": null,
+    "state_norm": null,
+    "capacity_retries": null,
+    "lock_file": null
+   },
+   "exit_latest": {
+    "verdict": null,
+    "reason_class": null,
+    "file": null,
+    "at": null
+   },
+   "taskboard_id": null,
+   "decision": {
+    "since": "2026-11-05T12:16:33+08:00",
+    "since_src": "mtime",
+    "one_line": "无（超返工上限、S3 Seedance 三次都失败时才报浩洋，见 k2_replicate_review）",
+    "card_link": "tasks/K2_001A01/TASK.html",
+    "session_short": null,
+    "feishu_pushed": false
+   },
+   "tb": {
+    "identifier": null,
+    "status": null,
+    "lease_phase": null,
+    "last_event_at": null
+   },
+   "stuck_role": null,
+   "alerts": [
+    {
+     "task_id": "K2_001A01",
+     "type": "card_stale",
+     "scope": "archive",
+     "level": "info",
+     "text": "最近一次相关活动距今 22 天",
+     "evidence_file": "K2_001A01/TASK.md",
+     "age_min": 31815,
+     "stuck_role": "素材制作（下一步第 1 项）；后续创意策划 / AI 应用专家，见「下一步」"
+    }
+   ],
+   "pipeline_step": "创意审",
+   "dwell_min": 31815,
+   "next_actor": "创意",
+   "runs": [],
+   "events": [],
+   "artifacts": [
+    {
+     "kind": "draft",
+     "label": "独立稿",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "screenshot",
+     "label": "截图",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "gate",
+     "label": "机器门证据",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "playable",
+     "label": "可试玩／成片",
+     "url": null,
+     "missing": "无"
+    }
+   ],
+   "waiting_kind": null,
+   "machine_slot": null,
+   "goal": null,
+   "constraints": [],
+   "current_stage": null,
+   "closed_at": null
+  },
+  {
+   "id": "K2_002P01",
+   "project": "K2",
+   "status_column": "暂停",
+   "stage": "暂停",
+   "version": "v3.7（已暂停；仅 knockback 增量；包 690CDDE9…，CONFIG 60AD5D62…；硬门豁免 PASS + 创意静音过；保留 v3.7 包，不催实拖、不启新版）",
+   "owner": "当前步=已暂停；Web前端开发出包 / 创意策划静音过 / Jarvis 收口（11-13 16:41）",
+   "next_step": "当前（11-05 刷新）：浩洋实拖 v3.7（[路径已隐藏]）；实拖后的下一版卡内未定（未知）（以下 1–3 为 v3.6.9 时期旧下一步，已过）",
+   "status_text": "已暂停（浩洋 11-13 16:41「002 v3.7 先停，不再等实拖」）；包 SHA 690CDDE9…；CONFIG 锁 60AD5D62…；不催实拖、不启新版",
+   "updated_at": "2026-11-13T16:50:09+08:00",
+   "stale_days": 13,
+   "lock": {
+    "state": "AWAITING_HAOYANG_PLAYTEST",
+    "session": null,
+    "pid": null,
+    "heartbeat_at": "2026-11-04T05:48:00+08:00",
+    "heartbeat_age_min": 33644,
+    "residual": false
+   },
+   "latest_status": {
+    "file": "K2_002P01/STATUS_v3_7.md",
+    "mtime": "2026-11-02T08:42:37+08:00",
+    "excerpt": "# STATUS · K2_002P01 v3.7 击退改包\n\n- 阶段：改包、构建、自测与截图已完成；本阶段不交创意、不发卡、不上传、不提交、不发布。\n- 执行机：BJQJPC-0853；工程：`[路径已隐藏]`。\n- 底座：v3.6.9.2；底座 CONFIG SHA256：`69BF31D887E9F8EE81B4D29BB4406D87F77A301ABB2537F20D6FB4BFC96EC190`。\n\n## 产物\n\n- 包：`dist\\K2_002P01_v3.7.html`\n- 包 SHA256：`690CDDE98426E3A992C39BB82A7B8F03C653AFBA25DFE214605C88EA55025F79`\n- 包字节：`1909289`\n- 版本串：`K2_002P01 v3.7 (CONFIG 60AD5D62)`；`main.ts`、`index.h"
+   },
+   "task_md_path": "tasks/K2_002P01/TASK.md",
+   "needs_haoyang": false,
+   "pending_decisions": [
+    "（2026-11-13：v3.7 实拖已停，不再等；下面历史项不再作为当前待决。）",
+    "v3.6.8.2 实拖：创意静音已过（22:54），本卡已发；v3.6.7 已实拖不过（10:26）。",
+    "v3.6.9 美术卡（并行，未结）：英雄保留 npc_man_02 还是换格子衫主角（并排图已出）；UE 5.5 装在哪台机（导出动作用）。其余美术项创意已定：只出演示档、官方带动作模型、失败落版用官方骷髅小兵渲一张。",
+    "规则与循环补全清单（玩法原型定位）：产品出后发卡批。"
+   ],
+   "exit_flags": [
+    "K2_002P01/runner_k2002_v37/EXIT_k2002_v37_build.FAIL_20261102_034930.flag"
+   ],
+   "group": "K2",
+   "state4": "暂停",
+   "version_current": "v3.7（已暂停；仅 knockback 增量；包 690CDDE9…，CONFIG 60AD5D62…；硬门豁免 PASS + 创意静音过；保留 v3.7 包，不催实拖、不启新版）",
+   "version_chain": [
+    "v3.7",
+    "v37"
+   ],
+   "run": {
+    "lock_file": "RUNNING.lock",
+    "file": "K2_002P01/RUNNING.lock",
+    "fields": {
+     "state": "AWAITING_HAOYANG_PLAYTEST",
+     "updated": "2026-11-04T05:48:00+08:00"
+    },
+    "stage": null,
+    "deadline": null,
+    "machine_slot": null,
+    "state_raw": "AWAITING_HAOYANG_PLAYTEST",
+    "state_norm": "waiting_ask",
+    "phase": null,
+    "pid": null,
+    "session": null,
+    "host": null,
+    "hop": 0,
+    "heartbeat_at": "2026-11-04T05:48:00+08:00",
+    "heartbeat_src": "field",
+    "age_min": 33644,
+    "started_at": null,
+    "capacity_retries": null,
+    "capacity_marker": false,
+    "capacity_first_at": null,
+    "capacity_first_src": null,
+    "capacity_since_min": null,
+    "is_primary": true,
+    "occupies": false
+   },
+   "exit_latest": {
+    "verdict": "FAIL",
+    "reason_class": "capacity",
+    "file": "K2_002P01/runner_k2002_v37/EXIT_k2002_v37_build.FAIL_20261102_034930.flag",
+    "at": "2026-11-02T08:24:21+08:00",
+    "summary": "EXIT FAIL BLOCKED all capacity 36 rounds 2026-11-02T03:49:30.8034503+08:00"
+   },
+   "taskboard_id": null,
+   "decision": {
+    "since": "2026-11-13T16:50:09+08:00",
+    "since_src": "mtime",
+    "one_line": "（2026-11-13：v3.7 实拖已停，不再等；下面历史项不再作为当前待决。）",
+    "card_link": "tasks/K2_002P01/TASK.html",
+    "session_short": null,
+    "feishu_pushed": false
+   },
+   "tb": {
+    "identifier": null,
+    "status": null,
+    "lease_phase": null,
+    "last_event_at": null
+   },
+   "stuck_role": null,
+   "alerts": [
+    {
+     "task_id": "K2_002P01",
+     "type": "card_stale",
+     "scope": "archive",
+     "level": "info",
+     "text": "最近一次相关活动距今 13 天",
+     "evidence_file": "K2_002P01/TASK.md",
+     "age_min": 20022,
+     "stuck_role": "当前步=已暂停；Web前端开发出包 / 创意策划静音过 / Jarvis 收口（11-13 16:41）"
+    }
+   ],
+   "pipeline_step": "等浩洋实拖/拍板",
+   "dwell_min": 36349,
+   "next_actor": "浩洋",
+   "runs": [
+    {
+     "lock_file": "RUNNING.lock",
+     "file": "K2_002P01/RUNNING.lock",
+     "fields": {
+      "state": "AWAITING_HAOYANG_PLAYTEST",
+      "updated": "2026-11-04T05:48:00+08:00"
+     },
+     "stage": null,
+     "deadline": null,
+     "machine_slot": null,
+     "state_raw": "AWAITING_HAOYANG_PLAYTEST",
+     "state_norm": "waiting_ask",
+     "phase": null,
+     "pid": null,
+     "session": null,
+     "host": null,
+     "hop": 0,
+     "heartbeat_at": "2026-11-04T05:48:00+08:00",
+     "heartbeat_src": "field",
+     "age_min": 33644,
+     "started_at": null,
+     "capacity_retries": null,
+     "capacity_marker": false,
+     "capacity_first_at": null,
+     "capacity_first_src": null,
+     "capacity_since_min": null,
+     "is_primary": true,
+     "occupies": false
+    }
+   ],
+   "events": [
+    {
+     "kind": "status",
+     "at": "2026-11-02T08:42:37+08:00",
+     "label": "STATUS",
+     "detail": "执行机：BJQJPC-0853；工程：[路径已隐藏]。",
+     "file": "K2_002P01/STATUS_v3_7.md",
+     "verdict": null
+    }
+   ],
+   "artifacts": [
+    {
+     "kind": "draft",
+     "label": "独立稿",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "screenshot",
+     "label": "截图",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "gate",
+     "label": "机器门证据",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "playable",
+     "label": "可试玩／成片",
+     "url": null,
+     "missing": "无"
+    }
+   ],
+   "waiting_kind": null,
+   "machine_slot": null,
+   "goal": null,
+   "constraints": [],
+   "current_stage": "改包、构建、自测与截图已完成；本阶段不交创意、不发卡、不上传、不提交、不发布。",
+   "closed_at": null
+  },
+  {
+   "id": "K2_003P01",
+   "project": "K2",
+   "status_column": "暂停",
+   "stage": "暂停",
+   "version": "K2B v0.2.12（dist 4DC38B9D…，zip 09030F1E…；EXIT DONE，gaps=cta_slow_gt180s,readability_by_creative）",
+   "owner": "当前步=暂停；Jarvis 维护，恢复须浩洋明确开口",
+   "next_step": "当前（11-05 刷新）：浩洋实拖 K2B v0.2.12（[路径已隐藏]）；实拖后下一步卡内未定（未知）（以下为旧下一步）",
+   "status_text": "K2B 已暂停（浩洋 2026-11-06 11:15 原话「这个也先停了吧。」）；保留 v0.2.12，停止催实拖、不启新版；CONFIG 不变，原版底座 v1.2.10 不覆盖",
+   "updated_at": "2026-11-06T11:16:09+08:00",
+   "stale_days": 21,
+   "lock": {
+    "state": "FINISHED_PASS",
+    "session": "01a1a76e-9ac8-7ef3-a0eb-a16f4f3e420f",
+    "pid": "9628",
+    "heartbeat_at": "2026-11-05T02:22:10+08:00",
+    "heartbeat_age_min": 32410,
+    "residual": false
+   },
+   "latest_status": {
+    "file": "K2_003P01/out_v029/home2/STATUS_K2_003P01_K2B_v0.2.9.md",
+    "mtime": "2026-11-04T21:19:15+08:00",
+    "excerpt": "# K2_003P01_K2B v0.2.9 状态\n\n## 版本与产物\n\n- 版本：K2_003P01_K2B v0.2.9。\n- dist：`dist\\K2_003P01_K2B_v0.2.9.html`，922501 字节。\n- dist SHA256：`88314972D920B7CA499516C0988A3D3D4EFE989EF199D970343D38D474CC25C1`。\n- CONFIG：`src\\config.ts`。\n- CONFIG SHA256：`1C83BC65C1CFF0C0F12242ED44A93BD0848D9C499A4B04C449B50DF524D582AA`。\n\n## 本轮变更\n\n- `tools\\test_v12.mjs` 仅涉及版本字符串：6 处 `v0.2.6` 替换为 `v0.2.9`；当前文件 SHA256 为 `2E769890D4"
+   },
+   "task_md_path": "tasks/K2_003P01/TASK.md",
+   "needs_haoyang": false,
+   "pending_decisions": [
+    "已决（创意 21:43 定原话） 「左侧两个设施」= 加工区两台机器（B），拉开外轮廓 ≥1 英雄身位；「投放资源的方块」= 往这些设施投料的方块，跟设施一起拉开、触发框不重叠；动效=投料飞入（帧 06/07/09），不是只飞绿钞。地贴1/5 若仍要 ≥ 原版14 可同版顺带，但「设施」≠ 地贴。产品候选坐标可合包，以本条为准微调。",
+    "已决（浩洋 2026-10-20 19:42「批」，按最终坐标 (20.1,0.8)） 补批 v1.2.5 的 CONFIG 改值：stickers.d5.pos [22.0, 4.6] → [20.1, 0.8]（CONFIG 830dc6ee… → 6c9b0ffc…；另含叠肉上限入 CONFIG，数值未改）。事实：18:45 由 Jarvis 拍板，早于 19:12 定下的拍板边界；按 AGENTS §3 改 CONFIG 值须浩洋批。｜建议：补批（只为让地贴5 首收时完整入画，镜头不动）｜提出：Jarvis 2026-10-20 19:30",
+    "搁置（浩洋 2026-10-21 01:20 群聊原话「搁置：Three 例外先不定」） 引擎例外：本任务仍用 Three.js 做 v1.2.8 实拖，不正式批 PLAYABLE v1.1 §6 例外，也不迁 Phaser；结项/换引擎另开决定。创意同题卡片一并关闭。｜提出：AI 应用专家 C4；Jarvis/创意出卡"
+   ],
+   "exit_flags": [
+    "K2_003P01/out_v028/EXIT_k2b028.flag",
+    "K2_003P01/_pc_runner_v029_home/company/k2b_v0_2_9/EXIT_k2b029.flag",
+    "K2_003P01/out_v029/_watch_sync/EXIT_k2b029.flag",
+    "K2_003P01/out_v029/home/EXIT_k2b029.flag",
+    "K2_003P01/out_v029/home2/EXIT_k2b029.flag",
+    "K2_003P01/out_v0211/home/EXIT_k2b0211_REGATE.flag",
+    "K2_003P01/out_v0212/home/EXIT_k2b0212.flag",
+    "K2_003P01/out_v0212/home/EXIT_evidence_k2b0212.json"
+   ],
+   "group": "K2",
+   "state4": "暂停",
+   "version_current": "K2B v0.2.12（dist 4DC38B9D…，zip 09030F1E…；EXIT DONE，gaps=cta_slow_gt180s,readability_by_creative）",
+   "version_chain": [
+    "v0.2.12",
+    "v029",
+    "v0210",
+    "v028",
+    "v0211",
+    "v027",
+    "v0212"
+   ],
+   "run": {
+    "lock_file": "RUNNING.lock",
+    "file": "K2_003P01/RUNNING.lock",
+    "fields": {
+     "state": "FINISHED_PASS",
+     "hop": "1",
+     "stage": "k2b0212_home phase=display05c_flee",
+     "host": "haoyang-home-pc",
+     "wrapper_pid": "9628",
+     "session": "01a1a76e-9ac8-7ef3-a0eb-a16f4f3e420f"
+    },
+    "stage": "k2b0212_home phase=display05c_flee",
+    "deadline": null,
+    "machine_slot": "home-pc",
+    "state_raw": "FINISHED_PASS",
+    "state_norm": "finished_pass",
+    "phase": null,
+    "pid": "9628",
+    "session": "01a1a76e-9ac8-7ef3-a0eb-a16f4f3e420f",
+    "host": "haoyang-home-pc",
+    "hop": 1,
+    "heartbeat_at": "2026-11-05T02:22:10+08:00",
+    "heartbeat_src": "mtime",
+    "age_min": 32410,
+    "started_at": null,
+    "capacity_retries": null,
+    "capacity_marker": false,
+    "capacity_first_at": null,
+    "capacity_first_src": null,
+    "capacity_since_min": null,
+    "is_primary": true,
+    "occupies": false
+   },
+   "exit_latest": {
+    "verdict": "UNKNOWN",
+    "reason_class": "other",
+    "file": "K2_003P01/out_v0212/home/EXIT_evidence_k2b0212.json",
+    "at": "2026-11-05T02:21:52+08:00",
+    "summary": null,
+    "json_key": null
+   },
+   "taskboard_id": null,
+   "decision": {
+    "since": "2026-11-06T11:16:09+08:00",
+    "since_src": "mtime",
+    "one_line": "已决（创意 21:43 定原话） 「左侧两个设施」= 加工区两台机器（B），拉开外轮廓 ≥1 英雄身位；「投放资源的方块」= 往这些设施投料的方块，跟设施一起拉开、触发框不重叠；动效=投料飞入（帧 06/07/09），不是只飞绿钞。地贴1/5 若仍要 ≥ 原版14 可同版顺带，但「设施」≠ 地贴。产品候选坐标可合包，以本条为准微调。",
+    "card_link": "tasks/K2_003P01/TASK.html",
+    "session_short": "01a1a76e",
+    "feishu_pushed": false
+   },
+   "tb": {
+    "identifier": null,
+    "status": null,
+    "lease_phase": null,
+    "last_event_at": null
+   },
+   "stuck_role": null,
+   "alerts": [
+    {
+     "task_id": "K2_003P01",
+     "type": "card_stale",
+     "scope": "archive",
+     "level": "info",
+     "text": "最近一次相关活动距今 21 天",
+     "evidence_file": "K2_003P01/TASK.md",
+     "age_min": 30436,
+     "stuck_role": "当前步=暂停；Jarvis 维护，恢复须浩洋明确开口"
+    }
+   ],
+   "pipeline_step": "等浩洋实拖/拍板",
+   "dwell_min": 32410,
+   "next_actor": "浩洋",
+   "runs": [
+    {
+     "lock_file": "RUNNING.lock",
+     "file": "K2_003P01/RUNNING.lock",
+     "fields": {
+      "state": "FINISHED_PASS",
+      "hop": "1",
+      "stage": "k2b0212_home phase=display05c_flee",
+      "host": "haoyang-home-pc",
+      "wrapper_pid": "9628",
+      "session": "01a1a76e-9ac8-7ef3-a0eb-a16f4f3e420f"
+     },
+     "stage": "k2b0212_home phase=display05c_flee",
+     "deadline": null,
+     "machine_slot": "home-pc",
+     "state_raw": "FINISHED_PASS",
+     "state_norm": "finished_pass",
+     "phase": null,
+     "pid": "9628",
+     "session": "01a1a76e-9ac8-7ef3-a0eb-a16f4f3e420f",
+     "host": "haoyang-home-pc",
+     "hop": 1,
+     "heartbeat_at": "2026-11-05T02:22:10+08:00",
+     "heartbeat_src": "mtime",
+     "age_min": 32410,
+     "started_at": null,
+     "capacity_retries": null,
+     "capacity_marker": false,
+     "capacity_first_at": null,
+     "capacity_first_src": null,
+     "capacity_since_min": null,
+     "is_primary": true,
+     "occupies": false
+    }
+   ],
+   "events": [
+    {
+     "kind": "exit",
+     "at": "2026-11-05T02:21:52+08:00",
+     "label": "官方 EXIT",
+     "detail": null,
+     "file": "K2_003P01/out_v0212/home/EXIT_evidence_k2b0212.json",
+     "verdict": null
+    }
+   ],
+   "artifacts": [
+    {
+     "kind": "draft",
+     "label": "独立稿",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "screenshot",
+     "label": "截图",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "gate",
+     "label": "机器门证据",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "playable",
+     "label": "可试玩／成片",
+     "url": null,
+     "missing": "无"
+    }
+   ],
+   "waiting_kind": null,
+   "machine_slot": null,
+   "goal": null,
+   "constraints": [],
+   "current_stage": "k2b0212_home phase=display05c_flee",
+   "closed_at": null
+  },
+  {
+   "id": "K2_004P01",
+   "project": "K2",
+   "status_column": "暂停",
+   "stage": "暂停",
+   "version": "v2.6（v2.6b，包 5a1c5143…；冻结，任务已暂停）",
+   "owner": "卡头未写；下一步第 1 项归 UX（找参考），重启由 Jarvis",
+   "next_step": "1. UX：找 1–2 条资源冲刺/出门捡资源回防类参考，标 0–15s 怎么玩",
+   "status_text": "已暂停（2026-10-20 21:43 浩洋叫停；学习门槛不过，等 UX 参考后再重启）",
+   "updated_at": "2026-11-05T12:16:33+08:00",
+   "stale_days": 22,
+   "lock": null,
+   "latest_status": null,
+   "task_md_path": "tasks/K2_004P01/TASK.md",
+   "needs_haoyang": false,
+   "pending_decisions": [
+    "无"
+   ],
+   "exit_flags": [],
+   "group": "K2",
+   "state4": "暂停",
+   "version_current": "v2.6（v2.6b，包 5a1c5143…；冻结，任务已暂停）",
+   "version_chain": [
+    "v2.6",
+    "v2.6b"
+   ],
+   "run": {
+    "pid": null,
+    "session": null,
+    "host": null,
+    "hop": null,
+    "heartbeat_at": null,
+    "heartbeat_src": null,
+    "age_min": null,
+    "state_raw": null,
+    "state_norm": null,
+    "capacity_retries": null,
+    "lock_file": null
+   },
+   "exit_latest": {
+    "verdict": null,
+    "reason_class": null,
+    "file": null,
+    "at": null
+   },
+   "taskboard_id": null,
+   "decision": {
+    "since": "2026-11-05T12:16:33+08:00",
+    "since_src": "mtime",
+    "one_line": "无",
+    "card_link": "tasks/K2_004P01/TASK.html",
+    "session_short": null,
+    "feishu_pushed": false
+   },
+   "tb": {
+    "identifier": null,
+    "status": null,
+    "lease_phase": null,
+    "last_event_at": null
+   },
+   "stuck_role": null,
+   "alerts": [
+    {
+     "task_id": "K2_004P01",
+     "type": "card_stale",
+     "scope": "archive",
+     "level": "info",
+     "text": "最近一次相关活动距今 22 天",
+     "evidence_file": "K2_004P01/TASK.md",
+     "age_min": 31815,
+     "stuck_role": "卡头未写；下一步第 1 项归 UX（找参考），重启由 Jarvis"
+    }
+   ],
+   "pipeline_step": "未知",
+   "dwell_min": 31815,
+   "next_actor": "未知",
+   "runs": [],
+   "events": [],
+   "artifacts": [
+    {
+     "kind": "draft",
+     "label": "独立稿",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "screenshot",
+     "label": "截图",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "gate",
+     "label": "机器门证据",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "playable",
+     "label": "可试玩／成片",
+     "url": null,
+     "missing": "无"
+    }
+   ],
+   "waiting_kind": null,
+   "machine_slot": null,
+   "goal": null,
+   "constraints": [],
+   "current_stage": null,
+   "closed_at": null
+  },
+  {
+   "id": "K2_005A01",
+   "project": "K2",
+   "status_column": "暂停",
+   "stage": "暂停",
+   "version": "v06.1 全片（9d0ce254…1a841；创意 #23 连看过；浩洋否并叫停）",
+   "owner": "未知（卡头未写；历史段执行为素材制作→公司 PC Codex）",
+   "next_step": "当前（11-05 刷新）：暂停中，不成片、不开下一版；重启条件=Blender 流程跑通（时间未知）（以下 1–3 为暂停前旧下一步）",
+   "status_text": "已暂停（2026-10-29 23:09 浩洋否 v06.1 并叫停：「这效果太差了，这条停了吧，后边等blender流程跑完看」；等 Blender 流程跑通后再开）",
+   "updated_at": "2026-11-05T12:16:33+08:00",
+   "stale_days": 22,
+   "lock": null,
+   "latest_status": null,
+   "task_md_path": "tasks/K2_005A01/TASK.md",
+   "needs_haoyang": false,
+   "pending_decisions": [
+    "（无阻塞项）SF1/SF2/SF3 风格已过；全片开后成片交创意→浩洋本机连看。DZQXD 动作骨骼另处理不挡本版。"
+   ],
+   "exit_flags": [],
+   "group": "K2",
+   "state4": "暂停",
+   "version_current": "v06.1 全片（9d0ce254…1a841；创意 #23 连看过；浩洋否并叫停）",
+   "version_chain": [
+    "v06.1"
+   ],
+   "run": {
+    "pid": null,
+    "session": null,
+    "host": null,
+    "hop": null,
+    "heartbeat_at": null,
+    "heartbeat_src": null,
+    "age_min": null,
+    "state_raw": null,
+    "state_norm": null,
+    "capacity_retries": null,
+    "lock_file": null
+   },
+   "exit_latest": {
+    "verdict": null,
+    "reason_class": null,
+    "file": null,
+    "at": null
+   },
+   "taskboard_id": null,
+   "decision": {
+    "since": "2026-11-05T12:16:33+08:00",
+    "since_src": "mtime",
+    "one_line": "（无阻塞项）SF1/SF2/SF3 风格已过；全片开后成片交创意→浩洋本机连看。DZQXD 动作骨骼另处理不挡本版。",
+    "card_link": "tasks/K2_005A01/TASK.html",
+    "session_short": null,
+    "feishu_pushed": false
+   },
+   "tb": {
+    "identifier": null,
+    "status": null,
+    "lease_phase": null,
+    "last_event_at": null
+   },
+   "stuck_role": null,
+   "alerts": [
+    {
+     "task_id": "K2_005A01",
+     "type": "card_stale",
+     "scope": "archive",
+     "level": "info",
+     "text": "最近一次相关活动距今 22 天",
+     "evidence_file": "K2_005A01/TASK.md",
+     "age_min": 31815,
+     "stuck_role": "未知（卡头未写；历史段执行为素材制作→公司 PC Codex）"
+    }
+   ],
+   "pipeline_step": "未知",
+   "dwell_min": 31815,
+   "next_actor": "未知",
+   "runs": [],
+   "events": [],
+   "artifacts": [
+    {
+     "kind": "draft",
+     "label": "独立稿",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "screenshot",
+     "label": "截图",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "gate",
+     "label": "机器门证据",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "playable",
+     "label": "可试玩／成片",
+     "url": null,
+     "missing": "无"
+    }
+   ],
+   "waiting_kind": null,
+   "machine_slot": null,
+   "goal": null,
+   "constraints": [],
+   "current_stage": null,
+   "closed_at": null
+  },
+  {
+   "id": "K2_006A01",
+   "project": "K2",
+   "status_column": "等浩洋",
+   "stage": "Codex制作",
+   "version": "v0（2026-11-24 23:09 r17截止核收为官方ASK，不得改口PASS（完整椅平移 25.670307 mm 后 F238 首次接触、F239 释放 12/12；批准修正的四块已在主室地板停稳；F270 全部54块通过地板范围，但 CHAIR_OFFICE.004 另七块仍离地 0.969–11.284 m 且在运动；无本轮成片/G5）；r16截止核收为官方ASK，不得改口PASS（F1–270 对完整办公椅无真实接触，最…",
+   "owner": null,
+   "next_step": "等浩洋批 r17 ASK（id=006-G1_FLAIL-r17-01）。选项1：仅开放 CHAIR_OFFICE.004 的 000、001、100、101、111、200、201 七块释放后轨迹使其落地，保留 F238 接触、F239 释放及原验收门。选项2：保留七块现有轨迹，以 r17 ASK 收口。官方推荐选项1。007 环境已释放（无 Blender、9876 无监听、runner/codex/宿主 PID 均已退出），不自动…",
+   "status_text": "G1_FLAIL r17 截止核收为官方 ASK，不得改口 PASS。session=01a20dbb-60c0-76a1-bc94-b785b648408c；HEADER_OK=2026-11-24 21:26:13 Asia/Shanghai；EXIT 21:35:56、ASK 21:36:58、runner DONE 21:37:01，均早于 22:56:13 截止。PC 活锁 state=waiting_ask，心跳 21:37…",
+   "updated_at": "2026-11-25T07:36:36+08:00",
+   "stale_days": 2,
+   "lock": null,
+   "latest_status": {
+    "file": "K2_006A01/_review_r19_20261125_0308/official/STATUS.md",
+    "mtime": "2026-11-25T03:09:45+08:00",
+    "excerpt": "# K2_006A01 · G1_FLAIL r19 · ASK\n\n五块获批碎片均在主室地板停稳。54 块碎片均通过既有地板 XY 和底面范围检查。实际落地门有 1 项未通过，冻结桌片 `R6_Shard_DESK_WORK.002_010` 停在两段完整墙的墙顶。已保存修复工程和抽帧证据，未进入 9 秒 H.264 渲染与 G5。\n\n## 五块修复结果\n\n按原 Bullet 转换后的逐帧位置和四元数，在 F265 原采样后对已有运动减速，将最近的向下面转到地板支撑面，F269 起保持同一姿态。实际仅改 F266–270 的 35 条位置和旋转通道。其中 F1–265 世界矩阵与 r18 post 逐元素相等。表中对象名省略共同前缀 `R6_Shard_`。\n\n| 对象 | 改前末速（m/s） | 改前末帧最大顶点位移（cm） | 改后 F270 中心 XYZ（m） | 改后底面 Z（m）"
+   },
+   "task_md_path": "tasks/K2_006A01/TASK.md",
+   "needs_haoyang": true,
+   "pending_decisions": [
+    "2026-11-11 23:51 浩洋私聊定布局按现版过，开复刻。Jarvis 落笔 BRIEF.md（阶段 G1，先做 L7 0–9s / S01–S03），旧布局 BRIEF 存为 BRIEF_layout_r1.md。不改母版、不改已批动线。已派素材制作启动。K2_007A01 分镜 L2 等本段结束、MCP 空闲再开。",
+    "2026-11-12 01:00 Jarvis 核收灰模 G1 EXIT PASS。公司 PC runner 00:50:17 写出 RUNNER_DONE rc=0，VALIDATE PASS。box 重算证据 14/14 SHA 与 EXIT 一致；EXIT 磁盘 sha256=cc7ec20af0d001b8f249311b5587e25ec63b73624e51454174b8d5df5ba78399（session 写成 unknown，实际启动会话 01a1cb54-4890-7a72-b3e1-698ac72d1c00）；STATUS sha256=36cd67497a2ed5d…",
+    "2026-11-12 01:55 Jarvis 核收 007 L2 PASS，MCP 已报空闲，允开本卡 G2。已落笔 BRIEF_G2.md sha256=8ece0c093c8be5e0d05b125d3b9725b57f9b924a94980cc5b5a2774b95fe9b14：档位 gpt-6-astra ultra，priority 不开；新工程 [路径已隐藏]，从 G1 复制件接续；片段 15.0s / 450 帧 / 30fps / 800×1000；9s 按 shotlist 作 L7→L10 切镜，不得新造连接动线；EXIT 拷回 [路径已隐藏]。中间过程不向浩洋或 K2…",
+    "2026-11-12 02:52 Jarvis 核：G2 不能宣称完成。runner 02:37:16 收口 rc=0 exit=FAIL，唯一原因 EXIT not valid JSON；校验脚本覆写 EXIT 且无备份，原文已不在；Codex 自称 PASS（sha 311183d0…）不作数；证据 SHA / mp4 / 碰撞门未跑到；box greybox_g2/ 仍空。母版 assembled 仍为 9d32328b…、modules 17e24117…，G1 复制件仍为 c3f165ef…（岗位报告，待 r2 回传后复核）。不开 Fin-only，不改口 PASS，不开 G3。已落…",
+    "2026-11-12 03:40 Jarvis 核收灰模 G2 r2 EXIT PASS。公司 PC runner 03:07:19 写出 RUNNER_G2_r2_DONE rc=0，VALIDATE PASS。box 重算证据 14/14 SHA 与 EXIT 一致；EXIT 磁盘 sha256=169591213c57f3169b11e9df77e3efd7a5ef3eeab4b265c0034cf3abf552c767（session=01a1cbf9-033a-7b60-ba51-a89dd125bbfc，orig_session=01a1cbc3-a448-7071-89bc-24…",
+    "2026-11-12 05:08 Jarvis 核收灰模 G3 EXIT PASS。公司 PC runner 04:55:59 写出 RUNNER_G3_DONE rc=0，VALIDATE PASS。box 重算证据 14/14 SHA 与 EXIT 一致；EXIT 磁盘 sha256=1ec02b3b5a6f0b9afbd79dfc3839bc7423ba51878b609a51b1379bf001f344c0（session=01a1cc25-2857-7c82-a52f-060e7914f41d）；validation sha256=4563417fbca174b24ae7aa62d6…",
+    "2026-11-12 08:10 Asia/Shanghai Jarvis 已把 006 G1–G3 成片、007 L2 总览和三项拍板交浩洋：飞书私聊卡片 om_x100b606464bf4ca8ce7a374613d09a0，并附 PDF/HTML（[路径已隐藏] / morning.html）与 007 总览图。三段 mp4 在 Grok 对话里直接看（飞书侧视频消息未发出，改在对话附件里交）。拍板选项只放 Grok 选择卡。",
+    "2026-11-12 09:24 Asia/Shanghai 浩洋在 Grok 选择卡拍板：①拼成 0–40s 全片，保留 9s 和 24s 两处切镜；②先不开 Seedance，再看看灰模。已清「等拍板自」。已落笔 BRIEF_STITCH.md sha256=0eeea4636534ef9a672d1b904613abf755fc8b2bd89e66fa602859689d997e66：档位 gpt-6.1-sol max，priority 不开；只 ffmpeg 拼接已核三段，不重渲、不启 Blender、不抢 MCP；产物 greybox_full/K2_006A01_full_0-4…",
+    "2026-11-12 09:28 Asia/Shanghai 浩洋定：「006要做出物理碰撞的效果，视角与参考保持一致」。对照现有并排图：旧成片为正下方 ORTHO，参考片为斜俯视透视跟拍；砸墙多为隐藏/切开，没有可见碎块。已令素材制作停 STITCH（BRIEF_STITCH.md 暂不执行，已核 G1–G3 旧树不覆盖）。已落笔 BRIEF_G1_PHYS.md sha256=766d08edb5740dc3be0a814ac1909b103687a5b85e154ab789ee3ba22333f1bb：档位 gpt-6-astra ultra，priority 不开；新工程 K2_006…",
+    "2026-11-12 09:40 Asia/Shanghai 素材制作回报：STITCH 已停并作废。runner 于 09:39:11 自行写出 RUNNER_DONE rc=0 exit=PASS（session 01a1cd63-73bf-7043-90bb-3f464de2778b），按 09:28 新口径不作数。09:40:12 已将 EXIT/成片[路径已隐藏] 移到公司 PC [路径已隐藏]，并写 STITCH_VOID.txt。公司 PC 与 box 的 STITCH RUNNING.lock 已清（box 留 RUNNING.lock.stitch_voided.bak），收…",
+    "2026-11-12 10:14 Asia/Shanghai 007 G1 官方 FAIL（g5_silent_playback_unverified），MCP 已空闲。Jarvis 定：不改口 007 PASS，先按 BRIEF_G1_PHYS.md sha256=766d08edb5740dc3be0a814ac1909b103687a5b85e154ab789ee3ba22333f1bb 立刻开本卡 G1_PHYS（新目录，不覆盖旧 G1/G2/G3）。007 G5 窄 r2 等本阶段收口后再开。不开 Seedance。",
+    "2026-11-12 10:24 Asia/Shanghai 素材制作回报：G1_PHYS 已 HEADER_OK。session=01a1cd90-ea40-7052-940b-faa91d4be9e1；档位 gpt-6-astra ultra，priority 不开；工程 [路径已隐藏]（新目录，未覆盖旧 G1/G2/G3）；runner PID 20428、Codex 26416、MCP 宿主 Blender 35812 监听 127.0.0.1:9876；BRIEF sha256=766d08edb5740dc3be0a814ac1909b103687a5b85e154ab789ee3…"
+   ],
+   "exit_flags": [
+    "K2_006A01/layout_r1/EXIT_L.json",
+    "K2_006A01/greybox_g1/EXIT_G1.json",
+    "K2_006A01/_pc_stage_g2_r2/EXIT_G2.validation_r1.json",
+    "K2_006A01/_pc_stage_g2_r2/EXIT_G2_r1_fail.json",
+    "K2_006A01/greybox_g2/EXIT_G2.json",
+    "K2_006A01/greybox_g2/bak_g2_r1_fail_20261112_025728/EXIT_G2.json",
+    "K2_006A01/greybox_g3/EXIT_G3.json",
+    "K2_006A01/greybox_g1_phys/EXIT_G1_PHYS.json",
+    "K2_006A01/greybox_g1_phys/EXIT_G1_PHYS_G5.json",
+    "K2_006A01/greybox_g2_phys/EXIT_G2_PHYS.json",
+    "K2_006A01/greybox_g3_phys/EXIT_G3_PHYS.json",
+    "K2_006A01/greybox_g3_phys_g5/EXIT_G3_PHYS_G5.json",
+    "K2_006A01/greybox_full/EXIT_STITCH.json",
+    "K2_006A01/greybox_g1_flail/EXIT_G1_FLAIL.json",
+    "K2_006A01/greybox_g1_flail_r2/EXIT_G1_FLAIL_r2.json",
+    "K2_006A01/greybox_g1_flail_r3/EXIT_G1_FLAIL_r3.json",
+    "K2_006A01/greybox_g1_flail_r4/EXIT_G1_FLAIL_r4.json",
+    "K2_006A01/greybox_g1_flail_r5/EXIT_G1_FLAIL_r5.json",
+    "K2_006A01/_pc_stage_g1_flail_r6/_deadline_pull/EXIT_G1_FLAIL_r6.json",
+    "K2_006A01/greybox_g1_flail_r6/EXIT_G1_FLAIL_r6.json",
+    "K2_006A01/_r7_deadline_dump/EXIT_G1_FLAIL_r7.json",
+    "K2_006A01/greybox_g1_flail_r7/EXIT_G1_FLAIL_r7.json",
+    "K2_006A01/_r8_deadline_dump/EXIT_G1_FLAIL_r8.json",
+    "K2_006A01/greybox_g1_flail_r8/EXIT_G1_FLAIL_r8.json",
+    "K2_006A01/_r9_deadline_dump/EXIT_G1_FLAIL_r9.json",
+    "K2_006A01/greybox_g1_flail_r9/EXIT_G1_FLAIL_r9.json",
+    "K2_006A01/_r10_deadline_dump/EXIT_G1_FLAIL_r10.json",
+    "K2_006A01/greybox_g1_flail_r10/EXIT_G1_FLAIL_r10.json",
+    "K2_006A01/greybox_g1_flail_cache_cause_r1/EXIT_CACHE_CAUSE_r1.json",
+    "K2_006A01/greybox_g1_flail_cache_dynamic_r1/EXIT_CACHE_DYNAMIC_r1.json",
+    "K2_006A01/_r11_deadline_dump/EXIT_G1_FLAIL_r11.json",
+    "K2_006A01/_r11_deadline_dump/_unpack/EXIT_G1_FLAIL_r11.json",
+    "K2_006A01/greybox_g1_flail_r11/EXIT_G1_FLAIL_r11.json",
+    "K2_006A01/_r12_deadline_dump/EXIT_G1_FLAIL_r12.json",
+    "K2_006A01/_r12_deadline_dump/EXIT_G1_FLAIL_r12.runner_gate.json",
+    "K2_006A01/greybox_g1_flail_r12/EXIT_G1_FLAIL_r12.json",
+    "K2_006A01/greybox_g1_flail_r12/EXIT_G1_FLAIL_r12.runner_gate.json",
+    "K2_006A01/_review_r13_20261123_1138/EXIT_G1_FLAIL_r13.json",
+    "K2_006A01/_review_r13_20261123_1138/EXIT_G1_FLAIL_r13.runner_gate.json",
+    "K2_006A01/_review_r14_20261123_1516/EXIT_G1_FLAIL_r14.json",
+    "K2_006A01/_review_r14_20261123_1516/EXIT_G1_FLAIL_r14.runner_gate.json",
+    "K2_006A01/_review_r14_20261123_1516/unpack/EXIT_G1_FLAIL_r14.json",
+    "K2_006A01/_review_r14_20261123_1516/unpack/EXIT_G1_FLAIL_r14.runner_gate.json",
+    "K2_006A01/_review_r14_20261123_1516/evidence/EXIT_G1_FLAIL_r14.json",
+    "K2_006A01/_review_r14_20261123_1516/evidence/EXIT_G1_FLAIL_r14.runner_gate.json",
+    "K2_006A01/_pc_stage_g1_flail_r15/collect/EXIT_G1_FLAIL_r15.json",
+    "K2_006A01/_review_r15_20261123_1919/EXIT_G1_FLAIL_r15.json",
+    "K2_006A01/_pc_stage_g1_flail_r15/collect/EXIT_G1_FLAIL_r15.runner_gate.json",
+    "K2_006A01/_review_r15_20261123_1919/EXIT_G1_FLAIL_r15.runner_gate.json",
+    "K2_006A01/_review_r16_20261124_2008/EXIT_G1_FLAIL_r16.json",
+    "K2_006A01/_review_r16_20261124_2008/EXIT_G1_FLAIL_r16.runner_gate.json",
+    "K2_006A01/_review_r17_20261124_2305/EXIT_G1_FLAIL_r17.json",
+    "K2_006A01/_review_r17_20261124_2305/EXIT_G1_FLAIL_r17.runner_gate.json",
+    "K2_006A01/_review_r18_20261125_0054/official/EXIT_G1_FLAIL_r18.json",
+    "K2_006A01/_review_r18_20261125_0054/official/EXIT_G1_FLAIL_r18.runner_gate.json",
+    "K2_006A01/_review_r19_20261125_0308/official/EXIT_G1_FLAIL_r19.json",
+    "K2_006A01/_review_r19_20261125_0308/official/EXIT_G1_FLAIL_r19.runner_gate.json"
+   ],
+   "group": "未分组",
+   "state4": "等你拍板",
+   "version_current": "v0（2026-11-24 23:09 r17截止核收为官方ASK，不得改口PASS（完整椅平移 25.670307 mm 后 F238 首次接触、F239 释放 12/12；批准修正的四块已在主室地板停稳；F270 全部54块通过地板范围，但 CHAIR_OFFICE.004 另七块仍离地 0.969–11.284 m 且在运动；无本轮成片/G5）；r16截止核收为官方ASK，不得改口PASS（F1–270 对完整办公椅无真实接触，最…",
+   "version_chain": [
+    "v0",
+    "r17",
+    "r16",
+    "r1",
+    "r2",
+    "r3",
+    "r4",
+    "r5",
+    "r6",
+    "r7",
+    "r8",
+    "r9",
+    "r10",
+    "r11",
+    "r12",
+    "r13",
+    "r14",
+    "r15",
+    "r18",
+    "r19"
+   ],
+   "run": {
+    "pid": null,
+    "session": null,
+    "host": null,
+    "hop": null,
+    "heartbeat_at": null,
+    "heartbeat_src": null,
+    "age_min": null,
+    "state_raw": null,
+    "state_norm": null,
+    "capacity_retries": null,
+    "lock_file": null
+   },
+   "exit_latest": {
+    "verdict": "UNKNOWN",
+    "reason_class": "other",
+    "file": "K2_006A01/_review_r19_20261125_0308/official/EXIT_G1_FLAIL_r19.runner_gate.json",
+    "at": "2026-11-25T03:09:46+08:00",
+    "summary": null,
+    "json_key": "verdict"
+   },
+   "taskboard_id": null,
+   "decision": {
+    "since": "2026-11-25T07:36:36+08:00",
+    "since_src": "mtime",
+    "one_line": "2026-11-11 23:51 浩洋私聊定布局按现版过，开复刻。Jarvis 落笔 BRIEF.md（阶段 G1，先做 L7 0–9s / S01–S03），旧布局 BRIEF 存为 BRIEF_layout_r1.md。不改母版、不改已批动线。已派素材制作启动。K2_007A01 分镜 L2 等本段结束、MCP 空闲再开。",
+    "card_link": "tasks/K2_006A01/TASK.html",
+    "session_short": null,
+    "feishu_pushed": true
+   },
+   "tb": {
+    "identifier": null,
+    "status": null,
+    "lease_phase": null,
+    "last_event_at": null
+   },
+   "stuck_role": null,
+   "alerts": [],
+   "pipeline_step": "等浩洋实拖/拍板",
+   "dwell_min": 3562,
+   "next_actor": "浩洋",
+   "runs": [],
+   "events": [
+    {
+     "kind": "status",
+     "at": "2026-11-25T03:09:45+08:00",
+     "label": "STATUS",
+     "detail": "五块获批碎片均在主室地板停稳。54 块碎片均通过既有地板 XY 和底面范围检查。实际落地门有 1 项未通过，冻结桌片 R6_Shard_DESK_WORK.002_010 停在两段完整墙的墙顶。已保存修复工程和抽帧证据，未进入 9 秒 H.264 渲染与 G5。",
+     "file": "K2_006A01/_review_r19_20261125_0308/official/STATUS.md",
+     "verdict": null
+    },
+    {
+     "kind": "exit",
+     "at": "2026-11-25T03:09:46+08:00",
+     "label": "官方 EXIT",
+     "detail": null,
+     "file": "K2_006A01/_review_r19_20261125_0308/official/EXIT_G1_FLAIL_r19.runner_gate.json",
+     "verdict": null
+    }
+   ],
+   "artifacts": [
+    {
+     "kind": "draft",
+     "label": "独立稿",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "screenshot",
+     "label": "截图",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "gate",
+     "label": "机器门证据",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "playable",
+     "label": "可试玩／成片",
+     "url": null,
+     "missing": "无"
+    }
+   ],
+   "waiting_kind": "decision",
+   "machine_slot": null,
+   "goal": null,
+   "constraints": [
+    "2026-11-23 17:35 Asia/Shanghai，本Grok私聊 t1260u，浩洋原话：「可以，按你的建议走吧」。明确批准按减少转派重复确认、把已授权事项推进到底建议走，立即接续此前15:41已批r15，不再停在准备。",
+    "2026-11-23 15:41 Asia/Shanghai，浩洋已批准 r15 范围原话：「仅在新隔离副本把主墙30块碎块的静止迎球面Y从7.006000米改到6.795747米，背面7.494000米不动，保留原接缝和轨迹，并复核原有验收门。」细精度拟 6.7957470658874515 / 7.49399995803833。对应 r14 ASK id=006-G1_FLAIL-r14-01 选项1。r14 官方 ASK 不改口 PASS。",
+    "2026-11-23（r13选择卡，用户亲自点击），浩洋原话：「批准006仅在隔离副本把主墙迎球面Y从7.000000米改到6.789747米，背面7.500000米不动，墙厚增至0.710253米，并复核接触、碎块贴合和原有验收门。」这是对 r13 ASK（id=006-G1_FLAIL-r13-01）选项1的明确授权。不放宽门，不改母版/其它数值，不覆盖r12/r13/缓存历史。启动须待007 RG4释放9876后由父端派单。",
+    "2026-11-23 10:01 Asia/Shanghai，本Grok私聊 t1233u，浩洋原话：「这两个继续吧」。对象为006与007。该原话授权恢复006此前于2026-11-19 14:18冻结的执行；不授权覆盖冻结原始工程/缓存，不授权改门阈值/母版/任意数值。本轮006落 G1_FLAIL r13 最小修复，止于灰模G5。",
+    "2026-11-19 14:18 Asia/Shanghai（北京时间），浩洋在本Grok私聊选择卡明确选：「006保留工程和证据，冻结当前缓存，结束本阶段」。该选择终止本阶段，覆盖11:21「006继续」的后续执行意图；不授权新诊断、r13或任何下游。",
+    "2026-11-19 11:21 Asia/Shanghai，本Grok私聊 t1130u，浩洋原话：「006继续」。结合已展示r11继续/先停方案，Jarvis按建议①落实r12：同一既有缓存旋转改以四元数保存，复验171对象F1–270后才继续墙击/原胶囊/家具视觉/9秒片/G5；这不是放宽矩阵门或重仿真授权。",
+    "2026-11-11 15:45（K2 群）：「尝试用blender我们搭的场景母版和MCP复刻这两条素材」",
+    "2026-11-11 16:14 飞书私聊发来原片",
+    "2026-11-11 23:49（私聊）：「那两个片子的布局我没什么太大问题，先继续推进吧，我先睡觉了」",
+    "2026-11-12 09:24（Grok 选择卡）：拼成 0–40s 全片，保留 9s 和 24s 切镜；先不开 Seedance",
+    "2026-11-12 09:28：「006要做出物理碰撞的效果，视角与参考保持一致」",
+    "2026-11-13 16:41（Grok 选择卡）：「006 的 9–40 秒按同口径开改」",
+    "2026-11-13 23:12（私聊）：「甩铁球的动作最好有物理引擎的效果，是甩动链子带动铁球去砸，现在这个铁球的运动轨迹很奇怪」",
+    "2026-11-14 15:18（私聊，选择卡「要改」后说明）：「角色手抡铁链，现在好像是在头上长出来的铁链，然后，铁球撞到的家具也应该被打碎」",
+    "2026-11-15 12:15（私聊）：「开R4吧」",
+    "2026-11-15 14:21（私聊，回复 r4 FAIL）：「更新一下blender版本再试试？」",
+    "2026-11-16 14:48（私聊，Grok 选择卡）：「再开一轮（r6）」",
+    "2026-11-16 17:03（私聊，Grok 选择卡）：「开 r7，继续修碰撞与碎裂」",
+    "2026-11-16 19:05（Grok 选择卡）：「再开一轮（r8）」",
+    "2026-11-16 21:06（Grok 选择卡）：批准仅将 K2G1_Skeleton_06 站位 X 从 20.400 改为 20.393 m（退开 7 mm，试算余量 0.155 mm）；其余冻结项不动，开新会话复验后继续家具碎裂视觉。",
+    "2026-11-17 21:15（私聊）：「用大家常用的额做法来做吧，优先保证任务的正常推进」。Jarvis 记为：把 r10 已有刚体结果烤成关键帧锁住运动，不再以重开即时 is_outdated=false 作为出片硬门，优先推进 4.3／9 秒片／G5。",
+    "2026-11-17 21:15（私聊）：「用大家常用的额做法来做吧，优先保证任务的正常推进」。Jarvis 记为：把 r10 已有刚体结果烤成关键帧锁住运动，不再以重开即时 is_outdated=false 作为出片硬门，优先推进 4.3／9 秒片／G5。",
+    "Jarvis 已设一次性截止例程「K2_006A01 G1_FLAIL r4 截止核收」，14:00 Asia/Shanghai exact（自 HEADER_OK 12:30:16 起约 1.5 小时）。到期不续。EXIT 路径 W\\EXIT_G1_FLAIL_r4.json；证据回传 [路径已隐藏] 后再独立核收。",
+    "不得覆盖 r3 FAIL EXIT d84d8054…、成片 d192e3b1…、r2 成片 493ded7d…、EXIT e96af016…、r1 FAIL EXIT 24b4ae88…。G2/G3 甩击、007 L4、KOA r3、SCN01 MCP r2、再拼、Seedance 仍不开。",
+    "BRIEF_G1_FLAIL_r9.md SHA256=fa8874dc5d38abac92af67fd8814c1a4662afa286e5d73b044befd1dc819e699，8191 字节。起点 r8 工作副本 e9e717bd8b35231f536c25387e13265c94fa780d7432833a923801a47432be68（公司PC路径，禁改 r8 目录）。回放脚本 _pc_stage_g1_flail_r9/run_live_playback.py SHA256=ac49dc6f8e6fa50dccde1c8b9dd589f86b8cd06866d14c17a01…",
+    "已将 box RUNNING.lock 收为 RUNNING.lock.g1_flail_r8_collected.bak。不续 session 01a1e415-9c29-73c0-868e-607b72f2ad3e。无 HEADER_OK 前不记已启动、不设截止。不自动 r10 或下游。",
+    "公司 PC 锁保持 state=waiting_ask（心跳 21:30:35）；box 锁已改为 waiting_ask。原锁内 PID（runner 50048、Codex 1496、wrapper 48896、宿主 47064、MCP 50988）截止核收时均已退出，9876 空闲。不杀无关进程。一次性截止例程删除，不续期、不轮询。",
+    "4.1 成立：重烘焙并重开后的实测。可见球 F104 仍约 0.86 mm 正间隙；F105（3.4667s）与授权墙相交（6 对，支撑点净空约 -0.51 mm）时墙仍完整；F106（3.5s）释放。未恢复固定时刻自动碎。主角对未碎墙 0 帧相交。官方 Blender 5.2.4 未崩，母版 SHA 前后一致。",
+    "4.2 未完成实测：原胶囊 270 帧 hits=null（不是 0），不得以补充网格 0 相交或试算余量当 PASS。当前工程仅见英雄半径 0.14 m。r6 检测脚本路径 [路径已隐藏]，SHA 3f7cf956ff03008ff4e001d887542241d52ce82b09d92c47feb24eb169596902；本轮 BRIEF 未将其列为输入，执行端未擅自使用。",
+    "未结但不在本次三选项内：磁盘缓存重开 is_outdated=true，持久化硬门未过。家具碎裂视觉、9 秒成片和 G5 未做，无本轮验收片。",
+    "证据 [路径已隐藏]。EXIT sha256=baf6953d5b727ff729482ee56aadad9baa50e86a80ec04084c6de4c3553dd579；validation sha256=165ea9dbf986938a197e213bda43bbb3091c35d1647be9ead90fa9a09e7db935；ASK sha256=30e642dd014900385269692363200625e72fc071b11ec0b8894b0cb44613ed4a。两侧锁 waiting_ask，原进程已结束。一次性截止例程已删除。",
+    "首次 17:34 pre 误判本轮锁（PRE_FAIL，W_LIVE_LOCK_UNEXPECTED），未启动 Codex，exit=NONE；证据在 logs/abort_20261117_1734_prescript，只作过程记录，不计新实验。",
+    "父端抽查 EXIT 证据项 STATUS.md：路径与 SHA 433145117aabb0af2845ada41c442bccad005c40bd3de57bff1a14bdf1a6a314 一致。STATUS 简体中文 UTF-8，无 BOM/CRLF，无问号乱码。21 项证据在 box 重算 SHA 全部与 EXIT 一致。官方 validation verdict=ASK，fails=[]，validated_at=17:56:20。",
+    "证据目录：[路径已隐藏] sha256=4766ee226e882e0da9639b48259b031e40f01c3dcb880ffb3a3fe9c15bcde6b4；validation sha256=d8786610018c0dc5f95609a33ea786f629ce44fa32d216b778054301085c7bfb；ASK sha256=6bb44be75420602faea527b2c0dc3cb24197c66ab6e1836b8702797e33ce05ac；STATUS sha256=433145117aabb0af2845ada41c442bccad005c40bd…",
+    "公司 PC 锁已由 runner 收口为 state=waiting_ask（心跳 17:56:20）；box 锁已改为 waiting_ask。原锁内 PID（runner 48844、Codex 46936、wrapper 51128）截止核收时均已退出。未杀无关进程。未启 Blender/MCP。一次性截止例程删除，不续期、不轮询。",
+    "父端回读 _pc_stage_g1_flail_r16/START_REPORT.json：HEADER_OK=18:35:20，锁started=18:34:19，session=01a20d1f-077d-72a1-a48e-5fde64955a4b；BJQJPC-0853 / WIN-GBFB1H6D049；runner_pid14468/codex_pid47544，gpt-6.2-astra / ultra。HEADER速度not_in_header，lock/preflight=default。26项preflight输入已对齐。",
+    "W=[路径已隐藏]；EXIT_G1_FLAIL_r16.json。90分钟截止20:05:20，唯一一次性兜底006-r16于20:06北京时间核收（cron分钟上取整），不周期轮询、不自动续轮。",
+    "r15 waiting_ask仅rename归档，两侧SHA不变2dc05daa7deb5a0de344863fd37b36dc48eb1a6e4ddcf3fffca4cef3d61f0c8c；归档尾缀RUNNING.lock.r15_answered_20261124_183419555.bak。起点blend d43e611edfe26617cb717e63e413328b7eb1314b901d76257b810c9e046c6ac7。dispatch zip 12d0bb21c65a38560cf1fa641ece57d31af2647637d7f64d682f3b150b1aaa0a…",
+    "若270帧椅子无真实接触，按ASK停止，不移椅/移球；止G5，不Seedance/整片。007新反馈仅做准备，不抢本轮环境。尚未核收EXIT，不声称已通过。",
+    "1：保留该桌片的墙顶落点，以 r19 ASK 收口。",
+    "本轮止于 ASK，等浩洋选择后再行动。"
+   ],
+   "current_stage": "G1_FLAIL_r19.runner_gate",
+   "closed_at": null
+  },
+  {
+   "id": "K2_007A01",
+   "project": "K2",
+   "status_column": "等浩洋",
+   "stage": "布局图",
+   "version": "v0（0–26s 全片已核收；浩洋 11-13 16:41「007 全片过，开 26 秒之后」；L4 r1、L4 r2 均于 2026-11-18 官方 FAIL，记录保留不得改写成 PASS；L4 r3 于 2026-11-19 01:16 Asia/Shanghai 核收官方 PASS，S07–S10 布局静帧已拷回；2026-11-19 10:34 Asia/Shanghai 浩洋已批「按现版开始成片」；RG3 于 2026-11…",
+   "owner": null,
+   "next_step": "RG5 于 22:38 截止核收时公司 PC 离线，未见官方 EXIT/ASK，未拷回产物，不判定 PASS/FAIL。等公司 PC 重新上线后由 Jarvis 再核现场官方结果；不擅自重启、不续期轮询。不改0–26s与母版，不覆盖 RG4/RG3，不自动拼整片，不做 Seedance/上色/发布。本卡不派 006。",
+   "status_text": null,
+   "updated_at": "2026-11-25T01:27:49+08:00",
+   "stale_days": 2,
+   "lock": {
+    "state": "running",
+    "session": "01a2087e-b17d-7d23-bc62-2fdadae911e8",
+    "pid": "35612",
+    "heartbeat_at": "2026-11-23T21:01:49+08:00",
+    "heartbeat_age_min": 5370,
+    "residual": true
+   },
+   "latest_status": {
+    "file": "K2_007A01/greybox_rg5/STATUS.md",
+    "mtime": "2026-11-24T18:26:00+08:00",
+    "excerpt": "# K2_007A01 · RG5 · G5\n\n当前一步：RG5 制作与 G5 自检通过，failures=0。\n下一步：交本次已启动的 runner 独立复核 EXIT；本阶段止于 G5。\n\n## 已核实\n\n- 会话 01a2087e-b17d-7d23-bc62-2fdadae911e8，gpt-6.2-astra / ultra / default。工作目录 [路径已隐藏]\n- 14 项输入开工与收尾一致，RG4 工程和 8 个依赖在修改前逐文件核对。历史交付目录的本轮写入数为 0。\n- 母版 assembled 前后 9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297，modules 前后 17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009"
+   },
+   "task_md_path": "tasks/K2_007A01/TASK.md",
+   "needs_haoyang": true,
+   "pending_decisions": [
+    "2026-11-11 23:51 浩洋私聊定布局按现版过。layout_r1 可行性为「需补模块」（ROAD_NORTH 有效直线约 33.5 米，假设需求约 40 米）。Jarvis 拍板（不改 CONFIG、不改母版）：L2 在复制件上允许平铺第二段 ROAD_NORTH（约补 6.5 米），加人门/武器/尸潮[路径已隐藏] 用占位标出。BRIEF_L2.md 已备好，等 006 灰模 G1 结束再启动，避免抢同一个 MCP 宿主。",
+    "2026-11-12 01:00 Jarvis 核收 006 G1 PASS，MCP 已空闲，允开本卡 L2。启动条件已满足，按既有 BRIEF_L2.md 执行：档位 gpt-6-astra ultra，priority 不开；只改复制件；出 EXIT 后拷回 [路径已隐藏] 报 Jarvis。中间过程不向浩洋或 K2 群发。",
+    "2026-11-12 01:55 Jarvis 核收分镜布局 L2 EXIT PASS。素材制作报公司 PC runner 01:21:49 写出 RUNNER_L2_DONE.flag（rc=0）；box 上 16 项 EXIT 证据 SHA 全部对齐。EXIT_L2.json 磁盘 sha256=b026889f2bac39544f774d9908b33a67d98de4a944d16271d922d9ea194960c5（CRLF，session 写成 unknown，实际启动会话 01a1cb93-9fd6-75d0-9596-01dbdb84eb23）；STATUS sha256=c…",
+    "2026-11-12 08:10 Asia/Shanghai Jarvis 已把 L2 总览并入飞书早间拍板卡 om_x100b606464bf4ca8ce7a374613d09a0（与 006 三段成片同一张卡），并在 Grok 选择卡里问是否按现版 L2 开灰模。未点之前不开 007 灰模。",
+    "2026-11-12 09:24 Asia/Shanghai 浩洋在 Grok 选择卡拍板：按现版 L2 开灰模。已清「等拍板自」。已落笔 BRIEF_G1.md sha256=ed557e7f035a44ba42e3eb009c2b9d3d9e75cb5b8ac45c6f00ae9f0ba0b57a65：档位 gpt-6-astra ultra，priority 不开；新工程 [路径已隐藏]，从 L2 复制件接续；片段 16.0s / 480 帧 / 30fps / 720×900；16s 是会话分段点不是跳切；EXIT 拷回 [路径已隐藏]。已派素材制作在 MCP 空闲后立刻启动。中间过程…",
+    "2026-11-12 10:14 Asia/Shanghai 素材制作回报：G1 官方 FAIL，不能宣称完成。公司 PC runner 10:07:00 写出 RUNNER_G1_DONE rc=0 exit=FAIL，VALIDATION FAIL: codex result=FAIL。原因 g5_silent_playback_unverified（Chrome 控制宿主不可用，资源管理器辅助功能/GetCursorPos 拒绝访问 0x80070005）；全片技术解码和 17 张静帧已做，但不能记作实时回放通过。无 ASK、无满载耗尽。岗位记录（非正式 PASS）：成片 out\\K2_…",
+    "2026-11-12 10:25 Asia/Shanghai Jarvis 核：greybox_g1/ 已落 43 个文件；EXIT 磁盘 sha256=3353fe01f8be46e555d61e325c536e98092e201321ba0a54cdb38dcc840b37ef，与岗位报告一致；合法 JSON、CRLF、无 BOM，result=FAIL，session=01a1cd63-aa7c-7803-829b-23ebe248bf1a，reason=g5_silent_playback_unverified；EXIT 证据 17/17 SHA 全部对齐。STATUS sha256=…",
+    "2026-11-12 10:55 006 G1_PHYS 已收口、MCP/桌面空闲，Jarvis 下令按 BRIEF_G1_r2.md（8f6fb48e…）开 G5 窄 r2（sol max、不启 Blender、不重渲）。",
+    "2026-11-12 10:59:06 G5 窄 r2 HEADER_OK：session 01a1cdb0-ed28-7ce3-a1af-302a55bfdf1d，sol max，hop=2，runner 35804 / Codex 34980，未启 Blender；冻结 SHA 开工前重算对齐（素材制作报）；等官方 EXIT。",
+    "2026-11-12 11:25 Jarvis 核收 G1_r2 官方 PASS：EXIT 757ff0cc3f11cb6b88f6896dbdbf03254f1750f606ad199c7e4a2c49ea86a403，validation 628d4160…，证据 18/18 box 重算一致（validation 自引用不计）；ffplay 实时静音回放 16.188s，attempt2；成片 182246d2… 未变。G1 收口；G2（16–26s 连续撤退）等浩洋看片再开。",
+    "2026-11-12 12:01 浩洋定：继续做 16–26 秒，尸潮改成参考那样成片压过来。Jarvis 已落笔 BRIEF_G2.md，派素材制作开 G2（新目录，不覆盖 G1，不重渲 0–16s）。",
+    "2026-11-12 12:10:38 G2 HEADER_OK：session 01a1cdf2-68ae-7600-b96c-0c2a97c53a80，astra ultra，hop=1，runner 25420 / Codex 18276 / Blender 30156 占 MCP；BRIEF 现行 sha256=1a4e14f35e1d986ec5d2d79a28b231b7753bf43022d4dd196fee1f033c9bd98e。机器门仍核 BRIEF 锁定的 AGENTS 快照 c6db5437…（本会话不改 BRIEF）；收口按新规只建 13:40 一次性兜底，禁止周期看…"
+   ],
+   "exit_flags": [
+    "K2_007A01/layout_l2/EXIT_L2.json",
+    "K2_007A01/greybox_g1/EXIT_G1.json",
+    "K2_007A01/greybox_g1/EXIT_G1_r2.json",
+    "K2_007A01/greybox_g2/EXIT_G2.json",
+    "K2_007A01/layout_l3/EXIT_L3.json",
+    "K2_007A01/rerender_rg1/EXIT_RG1.json",
+    "K2_007A01/rerender_rg2/EXIT_RG2.json",
+    "K2_007A01/greybox_full/EXIT_STITCH.json",
+    "K2_007A01/layout_l4/EXIT_L4.json",
+    "K2_007A01/layout_l4_r2/EXIT_L4.json",
+    "K2_007A01/layout_l4_r3/EXIT_L4.json",
+    "K2_007A01/greybox_rg3/EXIT_RG3.json",
+    "K2_007A01/greybox_rg3/EXIT_RG3.runner_gate.json",
+    "K2_007A01/_pc_stage_rg5/ref/rg4_qa/EXIT_RG4.json",
+    "K2_007A01/greybox_rg4/EXIT_RG4.json",
+    "K2_007A01/greybox_rg4/EXIT_RG4.runner_gate.json",
+    "K2_007A01/greybox_rg5/EXIT_RG5.json",
+    "K2_007A01/greybox_rg5/EXIT_RG5.runner_gate.json"
+   ],
+   "group": "未分组",
+   "state4": "等你拍板",
+   "version_current": "v0（0–26s 全片已核收；浩洋 11-13 16:41「007 全片过，开 26 秒之后」；L4 r1、L4 r2 均于 2026-11-18 官方 FAIL，记录保留不得改写成 PASS；L4 r3 于 2026-11-19 01:16 Asia/Shanghai 核收官方 PASS，S07–S10 布局静帧已拷回；2026-11-19 10:34 Asia/Shanghai 浩洋已批「按现版开始成片」；RG3 于 2026-11…",
+   "version_chain": [
+    "S07",
+    "S10",
+    "v0",
+    "r1",
+    "r2",
+    "r3"
+   ],
+   "run": {
+    "lock_file": "RUNNING.lock",
+    "file": "K2_007A01/RUNNING.lock",
+    "fields": {
+     "stage": "RG5",
+     "state": "running",
+     "hop": "1",
+     "codex_pid": "35612",
+     "session": "01a2087e-b17d-7d23-bc62-2fdadae911e8",
+     "started": "2026-11-23T21:00:49+08:00",
+     "heartbeat": "2026-11-23T21:01:49+08:00",
+     "host": "WIN-GBFB1H6D049",
+     "exec_machine": "BJQJPC-0853"
+    },
+    "stage": "RG5",
+    "deadline": null,
+    "machine_slot": "company-pc",
+    "state_raw": "running",
+    "state_norm": "running",
+    "phase": null,
+    "pid": "35612",
+    "session": "01a2087e-b17d-7d23-bc62-2fdadae911e8",
+    "host": "WIN-GBFB1H6D049",
+    "hop": 1,
+    "heartbeat_at": "2026-11-23T21:01:49+08:00",
+    "heartbeat_src": "field",
+    "age_min": 5370,
+    "started_at": "2026-11-23T21:00:49+08:00",
+    "capacity_retries": null,
+    "capacity_marker": false,
+    "capacity_first_at": null,
+    "capacity_first_src": null,
+    "capacity_since_min": null,
+    "is_primary": true,
+    "occupies": false
+   },
+   "exit_latest": {
+    "verdict": "PASS",
+    "reason_class": "other",
+    "file": "K2_007A01/greybox_rg5/EXIT_RG5.runner_gate.json",
+    "at": "2026-11-24T18:26:00+08:00",
+    "summary": "verdict=PASS",
+    "json_key": "verdict"
+   },
+   "taskboard_id": null,
+   "decision": {
+    "since": "2026-11-25T01:27:49+08:00",
+    "since_src": "mtime",
+    "one_line": "2026-11-11 23:51 浩洋私聊定布局按现版过。layout_r1 可行性为「需补模块」（ROAD_NORTH 有效直线约 33.5 米，假设需求约 40 米）。Jarvis 拍板（不改 CONFIG、不改母版）：L2 在复制件上允许平铺第二段 ROAD_NORTH（约补 6.5 米），加人门/武器/尸潮[路径已隐藏] 用占位标出。BRIEF_L2.md 已备好，等 006 灰模 G1 结束再启动，避免抢同一个 MCP 宿主。",
+    "card_link": "tasks/K2_007A01/TASK.html",
+    "session_short": "01a2087e",
+    "feishu_pushed": true
+   },
+   "tb": {
+    "identifier": null,
+    "status": null,
+    "lease_phase": null,
+    "last_event_at": null
+   },
+   "stuck_role": null,
+   "alerts": [
+    {
+     "task_id": "K2_007A01",
+     "type": "heartbeat_timeout",
+     "scope": "hygiene",
+     "level": "yellow",
+     "text": "锁未清理，已有收口或停止记录",
+     "evidence_file": "K2_007A01/RUNNING.lock",
+     "age_min": 5370,
+     "stuck_role": "RG5"
+    }
+   ],
+   "pipeline_step": "创意审",
+   "dwell_min": 4086,
+   "next_actor": "创意",
+   "runs": [
+    {
+     "lock_file": "RUNNING.lock",
+     "file": "K2_007A01/RUNNING.lock",
+     "fields": {
+      "stage": "RG5",
+      "state": "running",
+      "hop": "1",
+      "codex_pid": "35612",
+      "session": "01a2087e-b17d-7d23-bc62-2fdadae911e8",
+      "started": "2026-11-23T21:00:49+08:00",
+      "heartbeat": "2026-11-23T21:01:49+08:00",
+      "host": "WIN-GBFB1H6D049",
+      "exec_machine": "BJQJPC-0853"
+     },
+     "stage": "RG5",
+     "deadline": null,
+     "machine_slot": "company-pc",
+     "state_raw": "running",
+     "state_norm": "running",
+     "phase": null,
+     "pid": "35612",
+     "session": "01a2087e-b17d-7d23-bc62-2fdadae911e8",
+     "host": "WIN-GBFB1H6D049",
+     "hop": 1,
+     "heartbeat_at": "2026-11-23T21:01:49+08:00",
+     "heartbeat_src": "field",
+     "age_min": 5370,
+     "started_at": "2026-11-23T21:00:49+08:00",
+     "capacity_retries": null,
+     "capacity_marker": false,
+     "capacity_first_at": null,
+     "capacity_first_src": null,
+     "capacity_since_min": null,
+     "is_primary": true,
+     "occupies": false
+    }
+   ],
+   "events": [
+    {
+     "kind": "start",
+     "at": "2026-11-23T21:00:49+08:00",
+     "label": "锁记录开工",
+     "detail": "RG5",
+     "file": "K2_007A01/RUNNING.lock",
+     "verdict": null
+    },
+    {
+     "kind": "exit",
+     "at": "2026-11-23T21:20:13+08:00",
+     "label": "官方 EXIT",
+     "detail": "result=PASS",
+     "file": "K2_007A01/greybox_rg5/EXIT_RG5.json",
+     "verdict": "PASS"
+    },
+    {
+     "kind": "gate",
+     "at": "2026-11-23T21:21:15+08:00",
+     "label": "机器门校验",
+     "detail": "verdict=PASS",
+     "file": "K2_007A01/greybox_rg5/EXIT_RG5.validation.json",
+     "verdict": "PASS"
+    }
+   ],
+   "artifacts": [
+    {
+     "kind": "gate",
+     "label": "机器门校验",
+     "url": "artifacts/K2_007A01/gate-1.json",
+     "missing": null,
+     "verdict": "PASS",
+     "at": "2026-11-23T21:21:15+08:00"
+    },
+    {
+     "kind": "draft",
+     "label": "独立稿",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "screenshot",
+     "label": "截图",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "playable",
+     "label": "可试玩／成片",
+     "url": null,
+     "missing": "无"
+    }
+   ],
+   "waiting_kind": "decision",
+   "machine_slot": null,
+   "goal": null,
+   "constraints": [
+    "已落文件（准备完成，不是开工）：[路径已隐藏] sha256=41f7d1aad7707e95fad166e9ce25d426c5df73ec00d9338dd8229241dc6f1adb（8189 字节）；[路径已隐藏] sha256=088c783f295d59a38ae51c27c07ca9156bb820ad59f10c0532cf14254b40ccee。拟议 EXIT=W\\\\EXIT_RG4.json，box 回拷目录拟为 [路径已隐藏]（本轮未建 PC 新目录、未建 box 产物目录）。改前主本备份 TASK.md.bak_20261123_rg4_pre sha256=303…",
+    "必须用户先批才能动的项（当前不是写 BRIEF 的硬阻塞，但是执行中的禁区）：若发现仅靠尸潮运动无法同时做到“不过线”和“围攻/前压”，因而需要改小队走位、F781 布局/数量、机位或事件边界，必须 ASK，附改前值、改后值与理由，不得自批。灰模阶段无独立 CONFIG 文件，但不等于可自行改上述冻结数值。",
+    "已落文件（准备完成，不是开工）：[路径已隐藏] sha256=d0654e8eeb848742951d1b8a00659f03a2dc5cd8020ea7faf9f1eeffbbe63825（8190 字节）；[路径已隐藏] sha256=bf17d207c751629f20b03bcb94d418fcdab2086738ca78c9e2809dbfb207750c。拟议 EXIT=W\\EXIT_RG5.json，box 回拷拟为 [路径已隐藏]（本轮未建 PC 新目录、未建 box 产物目录、未写 RUNNING.lock）。改前主本备份 TASK.md.bak_20261123_rg5_p…"
+   ],
+   "current_stage": "RG5",
+   "closed_at": null
+  },
+  {
+   "id": "K2_REF_LIBRARY",
+   "project": "K2",
+   "status_column": "其他进行中",
+   "stage": "Codex制作",
+   "version": "v6（Codex 交接 2026-11-10；规范文件 src/creative_library_handoff_2026-11-10/current/，sha256 5efed03f4b2f5762…；原 Library 文件 libfile_51880fa671ac8191960aed79bc82e867）",
+   "owner": "2026-11-26 起内容 owner 为创意策划；可玩素材负责把试玩 demo、录屏与可玩变体作为库内条目接入；产品策划负责方向筛选与学习门槛。改版实现仍交 Web前端开发或 Codex。Jarvis 不再日常维护，只在 owner 推审或跨课题收口时落卡与把门。",
+   "next_step": "等浩洋看词表和命名规则；未点头前不冻、不改 HTML、不拉数。",
+   "status_text": null,
+   "updated_at": "2026-11-27T09:31:09+08:00",
+   "stale_days": 0,
+   "lock": null,
+   "latest_status": {
+    "file": "K2_REF_LIBRARY/LIBAPP_S1/runner/STATUS_runner_LIBAPP_S1.md",
+    "mtime": "2026-11-23T16:34:10+08:00",
+    "excerpt": "# STATUS（runner）LIBAPP_S1\n- 开始：2026-11-23T14:50:55+08:00（Asia/Shanghai）｜模型 gpt-6.2-astra｜推理 ultra｜tier=default｜新会话不 resume｜hop=1\n- runner：[路径已隐藏]（PID 45166）｜段目录 [路径已隐藏]\n- preflight：SHA 一致；模型 gpt-6.2-astra 在 models_cache\n- HEADER r1：model=gpt-6.2-astra reasoning_effort=ultra session=01a2072c-0773-75d2-9e03-ba52a15c30c0 HEADER_OK=2026-11-23T14:51:05+08:00 截止(HEADER+90min)=2026-11-23T16:21:05+08:00 A"
+   },
+   "task_md_path": "tasks/K2_REF_LIBRARY/TASK.md",
+   "needs_haoyang": false,
+   "pending_decisions": [],
+   "exit_flags": [
+    "K2_REF_LIBRARY/v8/EXIT_v8_20261113.md",
+    "K2_REF_LIBRARY/v8_3/EXIT_v8_3_20261120.md",
+    "K2_REF_LIBRARY/v8_3_2_ux1/pc_result/EXIT_UX1.json",
+    "K2_REF_LIBRARY/v8_3_2_ux1/pc_result/EXIT_UX1.runner_validation.json",
+    "K2_REF_LIBRARY/v8_3_2_ux1/publish_20261123_1230/EXIT_PUBLISH.json",
+    "K2_REF_LIBRARY/v8_3_2_ux1/publish_20261123_1230/EXIT_PUBLISH.runner_validation.json",
+    "K2_REF_LIBRARY/v8_3_2_ux1/retry_20261123_1234/EXIT_RETRY.json",
+    "K2_REF_LIBRARY/v8_3_2_ux1/retry_20261123_1234/EXIT_RETRY.runner_validation.json",
+    "K2_REF_LIBRARY/LIBAPP_S1/EXIT_LIBAPP_S1.json",
+    "K2_REF_LIBRARY/LIBAPP_S1/runner/EXIT_runner_LIBAPP_S1.flag",
+    "K2_REF_LIBRARY/LIBAPP_S1/runner/logs/exit_validate.log"
+   ],
+   "group": "未分组",
+   "state4": "其他进行中",
+   "version_current": "v6（Codex 交接 2026-11-10；规范文件 src/creative_library_handoff_2026-11-10/current/，sha256 5efed03f4b2f5762…；原 Library 文件 libfile_51880fa671ac8191960aed79bc82e867）",
+   "version_chain": [
+    "v6",
+    "v8",
+    "S1",
+    "v0"
+   ],
+   "run": {
+    "pid": null,
+    "session": null,
+    "host": null,
+    "hop": null,
+    "heartbeat_at": null,
+    "heartbeat_src": null,
+    "age_min": null,
+    "state_raw": null,
+    "state_norm": null,
+    "capacity_retries": null,
+    "lock_file": null
+   },
+   "exit_latest": {
+    "verdict": "UNKNOWN",
+    "reason_class": "other",
+    "file": "K2_REF_LIBRARY/LIBAPP_S1/runner/logs/exit_validate.log",
+    "at": "2026-11-23T16:35:21+08:00",
+    "summary": "OK result=PARTIAL"
+   },
+   "taskboard_id": null,
+   "decision": {
+    "since": "2026-11-27T09:31:09+08:00",
+    "since_src": "mtime",
+    "one_line": null,
+    "card_link": "tasks/K2_REF_LIBRARY/TASK.html",
+    "session_short": null,
+    "feishu_pushed": true
+   },
+   "tb": {
+    "identifier": null,
+    "status": null,
+    "lease_phase": null,
+    "last_event_at": null
+   },
+   "stuck_role": null,
+   "alerts": [],
+   "pipeline_step": "等浩洋实拖/拍板",
+   "dwell_min": 5637,
+   "next_actor": "浩洋",
+   "runs": [],
+   "events": [
+    {
+     "kind": "exit",
+     "at": "2026-11-23T16:35:21+08:00",
+     "label": "官方 EXIT",
+     "detail": "OK result=PARTIAL",
+     "file": "K2_REF_LIBRARY/LIBAPP_S1/runner/logs/exit_validate.log",
+     "verdict": null
+    }
+   ],
+   "artifacts": [
+    {
+     "kind": "playable",
+     "label": "可试玩／成片",
+     "url": "artifacts/K2_REF_LIBRARY/playable-1.txt",
+     "missing": null,
+     "excerpt": "2026-11-11 23:25（Asia/Shanghai）。按浩洋原话：「后续的测试素材，我看看在当前 label name 的基础上，再增加一层命名规则，方便追踪」。本稿只约束之后新产出的测试成片/试玩，不改历史文件名，也不改现有官方 LABEL_NAME。\n词表两份均不冻，等浩洋看过再定：\n- K2 + 孵化：direction_tags_v0.md sha256=406a3cdbade9d88ecd7b63d653c934d8615b48e5bdc5bf980942…"
+    },
+    {
+     "kind": "playable",
+     "label": "可试玩／成片",
+     "url": "artifacts/K2_REF_LIBRARY/playable-2.txt",
+     "missing": null,
+     "excerpt": "2026-11-13（Asia/Shanghai）。按浩洋 2026-11-13 16:41（Grok 选择卡）原话：「默认应该是抓素材名字里最后一个字段，是素材方向/专题的标签」。\n本稿相对 NAMING_RULE_v0_20261111.md（不改、不冻）的变化：默认解析规则改为「用下划线分段，取最后一个字段作为方向/专题标签」；新成片把专题词放在最后一段，不再把 V-测的变量 放在末尾（否则按本规则会把变量误当成专题）。本稿仍只约束之后新产出的测试成片/试玩，不改历史文…"
+    },
+    {
+     "kind": "playable",
+     "label": "可试玩／成片",
+     "url": "artifacts/K2_REF_LIBRARY/playable-3.txt",
+     "missing": null,
+     "excerpt": "日期：2026-11-13（Asia/Shanghai）。随 NAMING_RULE_v1_20261113.md 更新：默认从素材名最后一个 _ 字段收词。\n- 范围：仍只收 K2 + 新孵化；K1 见 direction_tags_k1_module2_v1.md；NEO 不进。\n- 口径：不新造词；先不冻。能从成片名最后字段拿到的，标「末字段」；只能从方向卡标题、chip、周筛「轮换大类」拿到的，标「非末字段」，等新成片按 v1 把专题放到最后一段后再升为末字段来源。…"
+    },
+    {
+     "kind": "draft",
+     "label": "独立稿",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "screenshot",
+     "label": "截图",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "gate",
+     "label": "机器门证据",
+     "url": null,
+     "missing": "无"
+    }
+   ],
+   "waiting_kind": null,
+   "machine_slot": null,
+   "goal": null,
+   "constraints": [],
+   "current_stage": "validate",
+   "closed_at": null
+  },
+  {
+   "id": "K2_SCN01",
+   "project": "K2",
+   "status_column": "其他进行中",
+   "stage": "布局图",
+   "version": "母版 assembled 9d32328b…（v3e r9 + 走廊 r1），modules 17e24117…；MCP 试点 r1c PASS；扩面 r2 BRIEF 已备、未派",
+   "owner": "素材制作（布局图、模块表）；建模交公司 PC Codex（astra ultra / 满载重试）",
+   "next_step": "当前（11-13 刷新）：浩洋已定「Blender MCP 扩面」；BRIEF_MCP_r2.md 已落、未派，排在 006 G2_PHYS / 007 下一步 / 18149 r3 布局之后；母版不动、不开 Seedance",
+   "status_text": "母版=v3e r9 + 走廊 r1（assembled 9d32328b…）；Blender MCP 试点 r1c PASS（11-04 06:14）；浩洋 11-13 16:41「Blender MCP 扩面」；BRIEF_MCP_r2.md 已落未派，排在 006 G2_PHYS / 007 下一步 / 18149 r3 布局之后",
+   "updated_at": "2026-11-13T16:50:19+08:00",
+   "stale_days": 13,
+   "lock": null,
+   "latest_status": {
+    "file": "K2_SCN01/v3e_r9_corridor_r1/STATUS_PROMOTE.md",
+    "mtime": "2026-11-01T18:52:25+08:00",
+    "excerpt": "# K2_SCN01 v3e_r9_corridor_r1 升母版 STATUS（2026-11-01）\n\n- 生成：Grok（UTF-8）· 2026-11-01 18:55（北京时间）\n- 依据：浩洋定走廊 r1 过并升母版；BRIEF_r9_corridor.md\n- 执行：PC BJQJPC-0853；promote_C astra ultra 18:01–18:16；promote_R 6.1 sol max 18:16–18:46。runner JSON lock，禁 priority，未开 Seedance\n- **SELFCHECK_PROMOTE：OVERALL=PASS**\n\n## 1. 升版步骤\n1. 核母版 before：assembled `dd325ecd…d13b`，modules `17e24117…d399`\n2. 备份旧 assembled →  \n  "
+   },
+   "task_md_path": "tasks/K2_SCN01/TASK.md",
+   "needs_haoyang": false,
+   "pending_decisions": [],
+   "exit_flags": [],
+   "group": "K2",
+   "state4": "其他进行中",
+   "version_current": "母版 assembled 9d32328b…（v3e r9 + 走廊 r1），modules 17e24117…；MCP 试点 r1c PASS；扩面 r2 BRIEF 已备、未派",
+   "version_chain": [
+    "v3e",
+    "r9",
+    "r1",
+    "r2"
+   ],
+   "run": {
+    "pid": null,
+    "session": null,
+    "host": null,
+    "hop": null,
+    "heartbeat_at": null,
+    "heartbeat_src": null,
+    "age_min": null,
+    "state_raw": null,
+    "state_norm": null,
+    "capacity_retries": null,
+    "lock_file": null
+   },
+   "exit_latest": {
+    "verdict": null,
+    "reason_class": null,
+    "file": null,
+    "at": null
+   },
+   "taskboard_id": null,
+   "decision": {
+    "since": "2026-11-13T16:50:19+08:00",
+    "since_src": "mtime",
+    "one_line": null,
+    "card_link": "tasks/K2_SCN01/TASK.html",
+    "session_short": null,
+    "feishu_pushed": false
+   },
+   "tb": {
+    "identifier": null,
+    "status": null,
+    "lease_phase": null,
+    "last_event_at": null
+   },
+   "stuck_role": null,
+   "alerts": [
+    {
+     "task_id": "K2_SCN01",
+     "type": "card_stale",
+     "scope": "archive",
+     "level": "info",
+     "text": "最近一次相关活动距今 13 天",
+     "evidence_file": "K2_SCN01/TASK.md",
+     "age_min": 20022,
+     "stuck_role": "素材制作（布局图、模块表）；建模交公司 PC Codex（astra ultra / 满载重试）"
+    }
+   ],
+   "pipeline_step": "未知",
+   "dwell_min": 37180,
+   "next_actor": "未知",
+   "runs": [],
+   "events": [
+    {
+     "kind": "status",
+     "at": "2026-11-01T18:52:25+08:00",
+     "label": "STATUS",
+     "detail": "生成：Grok（UTF-8）· 2026-11-01 18:55（北京时间）",
+     "file": "K2_SCN01/v3e_r9_corridor_r1/STATUS_PROMOTE.md",
+     "verdict": null
+    }
+   ],
+   "artifacts": [
+    {
+     "kind": "screenshot",
+     "label": "截图",
+     "url": "artifacts/K2_SCN01/screenshot-1.png",
+     "missing": null,
+     "excerpt": null
+    },
+    {
+     "kind": "screenshot",
+     "label": "截图",
+     "url": "artifacts/K2_SCN01/screenshot-2.png",
+     "missing": null,
+     "excerpt": null
+    },
+    {
+     "kind": "draft",
+     "label": "独立稿",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "gate",
+     "label": "机器门证据",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "playable",
+     "label": "可试玩／成片",
+     "url": null,
+     "missing": "无"
+    }
+   ],
+   "waiting_kind": null,
+   "machine_slot": null,
+   "goal": null,
+   "constraints": [],
+   "current_stage": "PROMOTE",
+   "closed_at": null
+  },
+  {
+   "id": "KOA_18149U01",
+   "project": null,
+   "status_column": "其他进行中",
+   "stage": "Codex制作",
+   "version": "轨② r2.3b 主推（BC182F10…127A，浩洋 10-31 09:28 定）；场景母版 assembled 9d32328b…（走廊 r1 升母版，11-01 18:52 核过）",
+   "owner": "素材制作（Codex on BJQJPC-0853）",
+   "next_step": "浩洋 2026-11-13 16:43 批「按新母版重排轨②，先出布局图」→ r3 布局（新母版 9d32328b…，走廊内 A/B 动线+镜头动线，astra ultra），排在 006 G2_PHYS / 007 下一步之后（单 Blender）；布局过浩洋后再灰模；不开 Seedance",
+   "status_text": "进行中——主推轨②已定，走廊 r1 已升母版；11-01 18:52 后卡内无新进展，r2.3c / Seedance 未开",
+   "updated_at": "2026-11-13T16:48:28+08:00",
+   "stale_days": 13,
+   "lock": null,
+   "latest_status": {
+    "file": "KOA_18149U01/r2_3b/STATUS_r2_3b.md",
+    "mtime": "2026-10-31T09:30:28+08:00",
+    "excerpt": "# KOA_18149U01 r2.3b STATUS（G5 灰模，止于 G5，未开 Seedance，r9 未回写）\n\n- 生成：Grok（UTF-8）· 2026-10-31 01:35 初版；**01:32 按 Jarvis 本轮放宽改写 SELFCHECK/STATUS，未重渲、未改动线/场景/r9**；**09:28 浩洋定主推轨②，待 Jarvis 拆走廊室内 BRIEF，未开 Seedance**\n- PC：`[路径已隐藏]`；box：`[路径已隐藏]`；r2_2、r2_3 只读\n- 会话：phase C astra ultra 20:57–23:57；phase R 6.1 sol max 23:57–01:11。`_runner\\run_codex_koa.ps1` + JSON lock\n- **SELFCHECK：OVERALL=PASS**（本轮放宽后；放宽前 FA"
+   },
+   "task_md_path": "tasks/KOA_18149U01/TASK.md",
+   "needs_haoyang": false,
+   "pending_decisions": [],
+   "exit_flags": [],
+   "group": "K2",
+   "state4": "其他进行中",
+   "version_current": "轨② r2.3b 主推（BC182F10…127A，浩洋 10-31 09:28 定）；场景母版 assembled 9d32328b…（走廊 r1 升母版，11-01 18:52 核过）",
+   "version_chain": [
+    "r2",
+    "r1"
+   ],
+   "run": {
+    "pid": null,
+    "session": null,
+    "host": null,
+    "hop": null,
+    "heartbeat_at": null,
+    "heartbeat_src": null,
+    "age_min": null,
+    "state_raw": null,
+    "state_norm": null,
+    "capacity_retries": null,
+    "lock_file": null
+   },
+   "exit_latest": {
+    "verdict": null,
+    "reason_class": null,
+    "file": null,
+    "at": null
+   },
+   "taskboard_id": null,
+   "decision": {
+    "since": "2026-11-13T16:43:23+08:00",
+    "since_src": "mtime",
+    "one_line": null,
+    "card_link": "tasks/KOA_18149U01/TASK.html",
+    "session_short": null,
+    "feishu_pushed": false
+   },
+   "tb": {
+    "identifier": null,
+    "status": null,
+    "lease_phase": null,
+    "last_event_at": null
+   },
+   "stuck_role": null,
+   "alerts": [
+    {
+     "task_id": "KOA_18149U01",
+     "type": "card_stale",
+     "scope": "archive",
+     "level": "info",
+     "text": "最近一次相关活动距今 13 天",
+     "evidence_file": "KOA_18149U01/TASK.md",
+     "age_min": 20029,
+     "stuck_role": "素材制作（Codex on BJQJPC-0853）"
+    }
+   ],
+   "pipeline_step": "Codex制作",
+   "dwell_min": 39182,
+   "next_actor": "Codex",
+   "runs": [],
+   "events": [
+    {
+     "kind": "status",
+     "at": "2026-10-31T09:30:28+08:00",
+     "label": "STATUS",
+     "detail": "生成：Grok（UTF-8）· 2026-10-31 01:35 初版；01:32 按 Jarvis 本轮放宽改写 SELFCHECK/STATUS，未重渲、未改动线/场景/r9；09:28 浩洋定主推轨②，待 Jarvis 拆走廊室内 BRIEF，未开 Seedance",
+     "file": "KOA_18149U01/r2_3b/STATUS_r2_3b.md",
+     "verdict": null
+    }
+   ],
+   "artifacts": [
+    {
+     "kind": "draft",
+     "label": "独立稿",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "screenshot",
+     "label": "截图",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "gate",
+     "label": "机器门证据",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "playable",
+     "label": "可试玩／成片",
+     "url": null,
+     "missing": "无"
+    }
+   ],
+   "waiting_kind": null,
+   "machine_slot": null,
+   "goal": "用我们研究的复刻方法拆这条参考片，并在已搭的 Blender 场景里完整还原灰模。能还原得一模一样 = 第一阶段目标达成。",
+   "constraints": [],
+   "current_stage": "r2_3b",
+   "closed_at": null
+  },
+  {
+   "id": "NETPUB_GATE_COURSE",
+   "project": null,
+   "status_column": "等浩洋",
+   "stage": null,
+   "version": null,
+   "owner": null,
+   "next_step": "1. 浩洋审阅 S1_FULL 全稿 v0.2，并就待核项给出意见（浩洋）",
+   "status_text": "全稿 v0.2 已交，待浩洋审阅",
+   "updated_at": "2026-11-26T09:11:10+08:00",
+   "stale_days": 1,
+   "lock": null,
+   "latest_status": {
+    "file": "NETPUB_GATE_COURSE/preview_full_origvoice/STATUS.md",
+    "mtime": "2026-11-26T09:11:10+08:00",
+    "excerpt": "# 全课件候选成片 — 工作状态\n\n时间基准：Asia/Shanghai（UTC+8）。本目录为新工程 `[路径已隐藏]`，未覆盖前 9 页成片、候审 12 页成片及修订版 SHA `19ae4d32f58628246b7731ed8e7e8fd760aee670298d87442b69a8549ea78840`。\n\n## 当前进度（2026-11-26 08:36 左右）\n\n- 母版已导出：可见 24 页（隐藏第 25 页「课程目录」`show=0`，PDF 24 页正确）。canvas1–12 复用修订版（含 p3「口播：上图/下图」），canvas13–24 已按同一几何生成。\n- 用户交来 11 段新录音，禁止按附件顺序猜页。附件分批落地，**尚未到齐**。\n- 已入库并完成 ffprobe / sha256 / 16 kHz WAV / FunASR 1.4.29 + Sense"
+   },
+   "task_md_path": "tasks/NETPUB_GATE_COURSE/TASK.md",
+   "needs_haoyang": true,
+   "pending_decisions": [
+    "审阅 S1_FULL 全稿 v0.2（源 71 页已覆盖，讲课版 87 页）。优先看第 51 页浮动服务费差额、第 72 页「每天操作上限 50 次」与真实货币挂钩表述的关系；其余待核见 S1_FULL/订正与待核.md。是否进入配音、字幕或讲课视频仍等这次审阅后再定。"
+   ],
+   "exit_flags": [
+    "NETPUB_GATE_COURSE/S0/EXIT",
+    "NETPUB_GATE_COURSE/S1_FULL/EXIT_S1_FULL.json",
+    "NETPUB_GATE_COURSE/ref_audio/codex_r1/EXIT_AUDIO_R1.json",
+    "NETPUB_GATE_COURSE/S1_FULL_IMG/work/venv/lib/python3.13/site-packages/torch/include/torch/csrc/jit/frontend/exit_transforms.h",
+    "NETPUB_GATE_COURSE/preview_p1-12_origvoice/EXIT_p1-12.json",
+    "NETPUB_GATE_COURSE/preview_p1-12_origvoice/EXIT_p1-12_rev.json",
+    "NETPUB_GATE_COURSE/preview_full_origvoice/EXIT_full_blocked.json",
+    "NETPUB_GATE_COURSE/preview_full_origvoice/EXIT_full.json"
+   ],
+   "group": "未分组",
+   "state4": "等你拍板",
+   "version_current": "R1",
+   "version_chain": [
+    "R1",
+    "S1"
+   ],
+   "run": {
+    "pid": null,
+    "session": null,
+    "host": null,
+    "hop": null,
+    "heartbeat_at": null,
+    "heartbeat_src": null,
+    "age_min": null,
+    "state_raw": null,
+    "state_norm": null,
+    "capacity_retries": null,
+    "lock_file": null
+   },
+   "exit_latest": {
+    "verdict": "PASS",
+    "reason_class": "other",
+    "file": "NETPUB_GATE_COURSE/preview_full_origvoice/EXIT_full.json",
+    "at": "2026-11-26T09:11:10+08:00",
+    "summary": "status=PASS",
+    "json_key": "status"
+   },
+   "taskboard_id": null,
+   "decision": {
+    "since": "2026-11-26T09:11:10+08:00",
+    "since_src": "mtime",
+    "one_line": "审阅 S1_FULL 全稿 v0.2（源 71 页已覆盖，讲课版 87 页）。优先看第 51 页浮动服务费差额、第 72 页「每天操作上限 50 次」与真实货币挂钩表述的关系；其余待核见 S1_FULL/订正与待核.md。是否进入配音、字幕或讲课视频仍等这次审阅后再定。",
+    "card_link": "tasks/NETPUB_GATE_COURSE/TASK.html",
+    "session_short": null,
+    "feishu_pushed": true
+   },
+   "tb": {
+    "identifier": null,
+    "status": null,
+    "lease_phase": null,
+    "last_event_at": null
+   },
+   "stuck_role": null,
+   "alerts": [],
+   "pipeline_step": "等浩洋实拖/拍板",
+   "dwell_min": 1761,
+   "next_actor": "浩洋",
+   "runs": [],
+   "events": [
+    {
+     "kind": "exit",
+     "at": "2026-11-26T08:50:23+08:00",
+     "label": "官方 EXIT",
+     "detail": null,
+     "file": "NETPUB_GATE_COURSE/preview_full_origvoice/EXIT_full_blocked.json",
+     "verdict": null
+    },
+    {
+     "kind": "exit",
+     "at": "2026-11-26T09:11:10+08:00",
+     "label": "官方 EXIT",
+     "detail": "status=PASS",
+     "file": "NETPUB_GATE_COURSE/preview_full_origvoice/EXIT_full.json",
+     "verdict": "PASS"
+    },
+    {
+     "kind": "status",
+     "at": "2026-11-26T09:11:10+08:00",
+     "label": "STATUS",
+     "detail": "时间基准：Asia/Shanghai（UTC+8）。本目录为新工程 [路径已隐藏]，未覆盖前 9 页成片、候审 12 页成片及修订版 SHA 19ae4d32f58628246b7731ed8e7e8fd760aee670298d87442b69a8549ea78840。",
+     "file": "NETPUB_GATE_COURSE/preview_full_origvoice/STATUS.md",
+     "verdict": null
+    }
+   ],
+   "artifacts": [
+    {
+     "kind": "draft",
+     "label": "独立稿",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "screenshot",
+     "label": "截图",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "gate",
+     "label": "机器门证据",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "playable",
+     "label": "可试玩／成片",
+     "url": null,
+     "missing": "无"
+    }
+   ],
+   "waiting_kind": "decision",
+   "machine_slot": null,
+   "goal": null,
+   "constraints": [],
+   "current_stage": "full",
+   "closed_at": null
+  },
+  {
+   "id": "PLAYABLE_WORKBENCH",
+   "project": null,
+   "status_column": "其他进行中",
+   "stage": null,
+   "version": null,
+   "owner": null,
+   "next_step": null,
+   "status_text": null,
+   "updated_at": "2026-11-26T17:00:05+08:00",
+   "stale_days": 0,
+   "lock": null,
+   "latest_status": null,
+   "task_md_path": "tasks/PLAYABLE_WORKBENCH/TASK.md",
+   "needs_haoyang": false,
+   "pending_decisions": [],
+   "exit_flags": [],
+   "group": "未分组",
+   "state4": "其他进行中",
+   "version_current": null,
+   "version_chain": [],
+   "run": {
+    "pid": null,
+    "session": null,
+    "host": null,
+    "hop": null,
+    "heartbeat_at": null,
+    "heartbeat_src": null,
+    "age_min": null,
+    "state_raw": null,
+    "state_norm": null,
+    "capacity_retries": null,
+    "lock_file": null
+   },
+   "exit_latest": {
+    "verdict": null,
+    "reason_class": null,
+    "file": null,
+    "at": null
+   },
+   "taskboard_id": null,
+   "decision": {
+    "since": "2026-11-26T17:00:05+08:00",
+    "since_src": "mtime",
+    "one_line": null,
+    "card_link": "tasks/PLAYABLE_WORKBENCH/TASK.html",
+    "session_short": null,
+    "feishu_pushed": false
+   },
+   "tb": {
+    "identifier": null,
+    "status": null,
+    "lease_phase": null,
+    "last_event_at": null
+   },
+   "stuck_role": null,
+   "alerts": [],
+   "pipeline_step": "未知",
+   "dwell_min": 1292,
+   "next_actor": "未知",
+   "runs": [],
+   "events": [],
+   "artifacts": [
+    {
+     "kind": "draft",
+     "label": "独立稿",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "screenshot",
+     "label": "截图",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "gate",
+     "label": "机器门证据",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "playable",
+     "label": "可试玩／成片",
+     "url": null,
+     "missing": "无"
+    }
+   ],
+   "waiting_kind": null,
+   "machine_slot": null,
+   "goal": null,
+   "constraints": [],
+   "current_stage": null,
+   "closed_at": null
+  },
+  {
+   "id": "SLG_CREATIVE_TREND",
+   "project": null,
+   "status_column": "其他进行中",
+   "stage": null,
+   "version": "2026-11-25 19:03 北京时间已完成业务最终报告主体 FINAL_20261125/FINAL_REPORT.html 与10页PDF（现8款广告窗口）；浩洋t1385u/t1386u要求补充独立模块「SLG新品方向与产品、发行策略」，由UX核飞书群新品播报及关联产品/发行解读后交Jarvis整合，不另起大课题。B1–B11历史官方PARTIAL不改口。",
+   "owner": "Mac Codex 执行；Jarvis 派活与核收；后续采集可并入 UX（SLG_INTEL 竞品监控线）",
+   "next_step": "B11 官方收束，不另开下一阶段。7 席/3 文件仍缺能锁定施动者、地点或动作后果的同源连续镜头或可对时码的制作说明；仅当出现此类证据才有依据更新相应标签。不重查月榜、不扩大 55+ 公司/12 个月。独立 runner 仍缺，不改口 PASS。",
+   "status_text": null,
+   "updated_at": "2026-11-27T11:41:37+08:00",
+   "stale_days": 0,
+   "lock": null,
+   "latest_status": {
+    "file": "SLG_CREATIVE_TREND/RESUME_20261125_B11/receipt/STATUS.md",
+    "mtime": "2026-11-25T17:37:07+08:00",
+    "excerpt": "# B11 阶段状态\n\n**PARTIAL。三份文件、七个冻结席位已逐项补证，严格同场仍为待判。** [综合报告](SYNTHESIS.html) · [七席补证](evidence/七席补证.csv) · [三份文件的时码与来源](evidence/逐文件补证.csv) · [退出回执](EXIT_RESUME.json)\n\n- **Foundation D22**（美国 iOS Facebook，9 月第 7 位）。20 份候选中未见能补出蓝发人物处理门或地面动作的同源镜头。原片中绿水和警号早已出现，随后门倒、人物蹲下。针对该广告的制作方说明亦未取得。\n- **Tiles D34、D35**（各跨 3 个月）。异剪证明同一麦田开头可以换后段，同一地下剖面也可以换开头。D34 另接过湖边集装箱与室内遇险，D35 另接过像素房屋。尚无法从两份原剪锁定地下人物及居所由钻土动作改变的过程。\n-"
+   },
+   "task_md_path": "tasks/SLG_CREATIVE_TREND/TASK.md",
+   "needs_haoyang": false,
+   "pending_decisions": [],
+   "exit_flags": [
+    "SLG_CREATIVE_TREND/S0/EXIT_S0.json",
+    "SLG_CREATIVE_TREND/S0/EXIT_S0_v1.4.json",
+    "SLG_CREATIVE_TREND/S1/_mac_unpack/S1/EXIT_S1a.json",
+    "SLG_CREATIVE_TREND/S1/artifacts/EXIT_S1a.json",
+    "SLG_CREATIVE_TREND/RESUME_20261124/recovered/FOLLOWUP_20261123/EXIT_FOLLOWUP.json",
+    "SLG_CREATIVE_TREND/RESUME_20261124/collected/EXIT_RESUME.json",
+    "SLG_CREATIVE_TREND/RESUME_20261124_B2/EXIT_RESUME.json",
+    "SLG_CREATIVE_TREND/RESUME_20261124_B3/EXIT_RESUME.json",
+    "SLG_CREATIVE_TREND/RESUME_20261124_B4/EXIT_RESUME.json",
+    "SLG_CREATIVE_TREND/RESUME_20261124_B5/EXIT_RESUME.json",
+    "SLG_CREATIVE_TREND/RESUME_20261124_B6/EXIT_RESUME.json",
+    "SLG_CREATIVE_TREND/RESUME_20261124_B7/EXIT_RESUME.json",
+    "SLG_CREATIVE_TREND/RESUME_20261124_B8/EXIT_RESUME.json",
+    "SLG_CREATIVE_TREND/RESUME_20261124_B9/receipt/EXIT_RESUME.json",
+    "SLG_CREATIVE_TREND/RESUME_20261125_B10/receipt/EXIT_RESUME.json",
+    "SLG_CREATIVE_TREND/RESUME_20261125_B11/receipt/EXIT_RESUME.json"
+   ],
+   "group": "未分组",
+   "state4": "其他进行中",
+   "version_current": "2026-11-25 19:03 北京时间已完成业务最终报告主体 FINAL_20261125/FINAL_REPORT.html 与10页PDF（现8款广告窗口）；浩洋t1385u/t1386u要求补充独立模块「SLG新品方向与产品、发行策略」，由UX核飞书群新品播报及关联产品/发行解读后交Jarvis整合，不另起大课题。B1–B11历史官方PARTIAL不改口。",
+   "version_chain": [
+    "S0",
+    "v1.4",
+    "S1a"
+   ],
+   "run": {
+    "pid": null,
+    "session": null,
+    "host": null,
+    "hop": null,
+    "heartbeat_at": null,
+    "heartbeat_src": null,
+    "age_min": null,
+    "state_raw": null,
+    "state_norm": null,
+    "capacity_retries": null,
+    "lock_file": null
+   },
+   "exit_latest": {
+    "verdict": "UNKNOWN",
+    "reason_class": "other",
+    "file": "SLG_CREATIVE_TREND/RESUME_20261125_B11/receipt/EXIT_RESUME.json",
+    "at": "2026-11-25T17:37:07+08:00",
+    "summary": null,
+    "json_key": "result"
+   },
+   "taskboard_id": null,
+   "decision": {
+    "since": "2026-11-27T11:41:37+08:00",
+    "since_src": "mtime",
+    "one_line": null,
+    "card_link": "tasks/SLG_CREATIVE_TREND/TASK.html",
+    "session_short": null,
+    "feishu_pushed": true
+   },
+   "tb": {
+    "identifier": null,
+    "status": null,
+    "lease_phase": null,
+    "last_event_at": null
+   },
+   "stuck_role": null,
+   "alerts": [],
+   "pipeline_step": "Codex制作",
+   "dwell_min": 2695,
+   "next_actor": "Codex",
+   "runs": [],
+   "events": [
+    {
+     "kind": "gate",
+     "at": "2026-11-27T11:38:46+08:00",
+     "label": "机器门校验",
+     "detail": null,
+     "file": "SLG_CREATIVE_TREND/FINAL_INTEGRATED_20261127/NUMERIC_CHECK.json",
+     "verdict": null
+    },
+    {
+     "kind": "gate",
+     "at": "2026-11-27T11:39:09+08:00",
+     "label": "机器门校验",
+     "detail": "# 总稿合成自检（2026-11-27，北京时间）",
+     "file": "SLG_CREATIVE_TREND/FINAL_INTEGRATED_20261127/SELF_CHECK.md",
+     "verdict": null
+    }
+   ],
+   "artifacts": [
+    {
+     "kind": "gate",
+     "label": "机器门校验",
+     "url": "artifacts/SLG_CREATIVE_TREND/gate-1.json",
+     "missing": null,
+     "verdict": null,
+     "at": "2026-11-27T11:38:46+08:00"
+    },
+    {
+     "kind": "gate",
+     "label": "机器门校验",
+     "url": "artifacts/SLG_CREATIVE_TREND/gate-2.json",
+     "missing": null,
+     "verdict": null,
+     "at": "2026-11-27T11:39:09+08:00"
+    },
+    {
+     "kind": "draft",
+     "label": "独立稿",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "screenshot",
+     "label": "截图",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "playable",
+     "label": "可试玩／成片",
+     "url": null,
+     "missing": "无"
+    }
+   ],
+   "waiting_kind": null,
+   "machine_slot": null,
+   "goal": null,
+   "constraints": [],
+   "current_stage": null,
+   "closed_at": null
+  },
+  {
+   "id": "SLG_INTEL",
+   "project": null,
+   "status_column": "等浩洋",
+   "stage": null,
+   "version": "定位 v1.1 + FORMAT_v3 + filter_rules v0.2（9280490b…）+ sources v0.4（a11456c2…）+ video_sources_v1（90ca4279…）；自 2026-11-16 起按新口径出",
+   "owner": "AI 应用专家（方案/skill）；UX（主跑采集与竞品清单）；Jarvis 落笔任务卡与例程、09:00 推送",
+   "next_step": "当前（11-05 刷新）：等浩洋拍板 4 项 → Jarvis 建 SLG_INTEL/config（filter_rules.yaml / sources.yaml）并开 slg-intel-daily 例程，P0 手动跑 3 天（下行 UX 清单已出 v1.1，见 competitor_watchlist_v1.md）",
+   "status_text": "试跑三天已结束；新口径首发已于 11-16 推送（日报 8 条灵感、均为视频原型；周一首期周报已出）。是否转常驻仍等浩洋另说。",
+   "updated_at": "2026-11-27T09:31:09+08:00",
+   "stale_days": 0,
+   "lock": null,
+   "latest_status": {
+    "file": "SLG_INTEL/STATUS_P0.md",
+    "mtime": "2026-11-27T07:15:08+08:00",
+    "excerpt": "2026-11-11 07:24 UX：P0 日报 20261111 PASS（fetch sol max 814s、write astra max 633s），report sha 8081aac0…，PC 路径 [路径已隐藏]，锁已清。\n2026-11-12 07:43 UX：P0 日报 20261112 PASS（fetch sol max 1807s、write astra max 777s），正文「今日无重点」sha 7fc54a615cfadc0e54847e301752293b0c1ab8835ac62888713fecc31bfb925e，附录 sha 45c6ae7b013bb6b69e34d4791df836e3ba9762836ccc211dc3e5f6f59bbd8236，PC 路径 [路径已隐藏]，锁已清。商店相对昨日 7 条变化均为 C（修复或空更新说明），未硬"
+   },
+   "task_md_path": "tasks/SLG_INTEL/TASK.md",
+   "needs_haoyang": true,
+   "pending_decisions": [
+    "1. 公司 PC 装/登 adclaw-cli？2. 日报 09:00 飞书私聊？3. 只建 slg-intel-daily + P0 手动 3 天？4. 监测清单 ≤30 款，Tiles Survive! 作对照组？"
+   ],
+   "exit_flags": [
+    "SLG_INTEL/EXIT_feishu_internal_codex.flag",
+    "SLG_INTEL/EXIT_feishu_internal_s1.flag",
+    "SLG_INTEL/s1r2/EXIT_feishu_internal_s1r2.flag",
+    "SLG_INTEL/s1r2/pc_copy/EXIT_feishu_internal_s1r2.flag",
+    "SLG_INTEL/evidence/run_20261112/EXIT_write.json",
+    "SLG_INTEL/evidence/run_20261113/EXIT_fetch.json",
+    "SLG_INTEL/evidence/run_20261113/EXIT_write.json",
+    "SLG_INTEL/evidence/run_20261113/EXIT_final.flag",
+    "SLG_INTEL/evidence/run_20261116/EXIT_fetch.json",
+    "SLG_INTEL/evidence/run_20261116/EXIT_write.json",
+    "SLG_INTEL/evidence/run_20261116/EXIT_final.flag",
+    "SLG_INTEL/evidence/run_20261117/EXIT_fetch.json",
+    "SLG_INTEL/evidence/run_20261117/EXIT_write.json",
+    "SLG_INTEL/evidence/run_20261117/EXIT_final.flag",
+    "SLG_INTEL/evidence/run_20261118/EXIT_fetch.json",
+    "SLG_INTEL/evidence/run_20261119/EXIT_fetch.json",
+    "SLG_INTEL/evidence/run_20261119/EXIT_final.flag",
+    "SLG_INTEL/evidence/run_20261120/EXIT_fetch.json",
+    "SLG_INTEL/run_20261120/EXIT_fetch.json",
+    "SLG_INTEL/run_20261123/EXIT_fetch.json",
+    "SLG_INTEL/evidence/run_20261123/EXIT_fetch.json",
+    "SLG_INTEL/evidence/run_20261124/EXIT_fetch.json",
+    "SLG_INTEL/run_20261124/EXIT_fetch.json",
+    "SLG_INTEL/evidence/run_20261125/EXIT_fetch.json",
+    "SLG_INTEL/run_20261125/EXIT_fetch.json",
+    "SLG_INTEL/evidence/run_20261126/EXIT_fetch.json",
+    "SLG_INTEL/run_20261126/EXIT_fetch.json",
+    "SLG_INTEL/evidence/run_20261127/EXIT_fetch.json",
+    "SLG_INTEL/run_20261127/EXIT_fetch.json"
+   ],
+   "group": "AI应用",
+   "state4": "等你拍板",
+   "version_current": "定位 v1.1 + FORMAT_v3 + filter_rules v0.2（9280490b…）+ sources v0.4（a11456c2…）+ video_sources_v1（90ca4279…）；自 2026-11-16 起按新口径出",
+   "version_chain": [
+    "v1.1",
+    "v3",
+    "v0.2",
+    "v0.4",
+    "v1",
+    "s1",
+    "s1r2",
+    "v2",
+    "v0.1",
+    "v0.3"
+   ],
+   "run": {
+    "pid": null,
+    "session": null,
+    "host": null,
+    "hop": null,
+    "heartbeat_at": null,
+    "heartbeat_src": null,
+    "age_min": null,
+    "state_raw": null,
+    "state_norm": null,
+    "capacity_retries": null,
+    "lock_file": null
+   },
+   "exit_latest": {
+    "verdict": "PASS",
+    "reason_class": "other",
+    "file": "SLG_INTEL/run_20261127/EXIT_fetch.json",
+    "at": "2026-11-27T07:07:05+08:00",
+    "summary": "result=PASS",
+    "json_key": "result"
+   },
+   "taskboard_id": null,
+   "decision": {
+    "since": "2026-11-27T09:31:09+08:00",
+    "since_src": "mtime",
+    "one_line": "1. 公司 PC 装/登 adclaw-cli？2. 日报 09:00 飞书私聊？3. 只建 slg-intel-daily + P0 手动 3 天？4. 监测清单 ≤30 款，Tiles Survive! 作对照组？",
+    "card_link": "tasks/SLG_INTEL/TASK.html",
+    "session_short": null,
+    "feishu_pushed": true
+   },
+   "tb": {
+    "identifier": null,
+    "status": null,
+    "lease_phase": null,
+    "last_event_at": null
+   },
+   "stuck_role": null,
+   "alerts": [],
+   "pipeline_step": "等浩洋实拖/拍板",
+   "dwell_min": 437,
+   "next_actor": "浩洋",
+   "runs": [],
+   "events": [
+    {
+     "kind": "status",
+     "at": "2026-11-27T07:15:08+08:00",
+     "label": "STATUS",
+     "detail": "2026-11-11 07:24 UX：P0 日报 20261111 PASS（fetch sol max 814s、write astra max 633s），report sha 8081aac0…，PC 路径 [路径已隐藏]，锁已清。",
+     "file": "SLG_INTEL/STATUS_P0.md",
+     "verdict": null
+    }
+   ],
+   "artifacts": [
+    {
+     "kind": "draft",
+     "label": "独立稿",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "screenshot",
+     "label": "截图",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "gate",
+     "label": "机器门证据",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "playable",
+     "label": "可试玩／成片",
+     "url": null,
+     "missing": "无"
+    }
+   ],
+   "waiting_kind": "decision",
+   "machine_slot": null,
+   "goal": null,
+   "constraints": [],
+   "current_stage": "P0",
+   "closed_at": null
+  },
+  {
+   "id": "WEB_GAME_AI_RESKIN",
+   "project": null,
+   "status_column": "其他进行中",
+   "stage": "浩洋实拖",
+   "version": null,
+   "owner": null,
+   "next_step": "等浩洋实拖看 K2 实装对照。不自动做 AI 换皮，不扩更多资产。公司 PC 用研发 skill 做对照版仍待机器连接恢复，不迁回 Mac 抢本包。",
+   "status_text": null,
+   "updated_at": "2026-11-27T14:25:12+08:00",
+   "stale_days": 0,
+   "lock": null,
+   "latest_status": {
+    "file": "WEB_GAME_AI_RESKIN/gameplay_v05/execution_modify/review_deadline_1244/runner/STATUS_runner_MODIFY_V05.md",
+    "mtime": "2026-11-27T12:52:54+08:00",
+    "excerpt": "# runner收尾 MODIFY_V05\n结果：FAIL\n会话：01a21aff-7087-7380-9fbf-4281504ab329\nEXIT：[路径已隐藏]\n"
+   },
+   "task_md_path": "tasks/WEB_GAME_AI_RESKIN/TASK.md",
+   "needs_haoyang": false,
+   "pending_decisions": [],
+   "exit_flags": [
+    "WEB_GAME_AI_RESKIN/receipt_20261125/EXIT_DEMO.json",
+    "WEB_GAME_AI_RESKIN/receipt_20261125/evidence/exit_validation.json",
+    "WEB_GAME_AI_RESKIN/receipt_20261125/runner/logs/exit_validate.log",
+    "WEB_GAME_AI_RESKIN/receipts/006_v0.2_K2_SKIN_20261125/EXIT_K2_SKIN.json",
+    "WEB_GAME_AI_RESKIN/receipts/006_v0.2_K2_SKIN_20261125/evidence/exit-result.txt",
+    "WEB_GAME_AI_RESKIN/receipts/006_v0.2_K2_SKIN_20261125/evidence/exit-validate.log",
+    "WEB_GAME_AI_RESKIN/receipts/006_v0.2_K2_SKIN_20261125/runner/logs/exit_result_K2_SKIN.txt",
+    "WEB_GAME_AI_RESKIN/receipts/006_v0.2_K2_SKIN_20261125/runner/logs/exit_validate.log",
+    "WEB_GAME_AI_RESKIN/receipts/006_v0.2_K2_SKIN_20261125/runner/EXIT_runner_K2_SKIN.flag",
+    "WEB_GAME_AI_RESKIN/dev_team_skill_intake/trial_result_20261125/EXIT_TRIAL.json",
+    "WEB_GAME_AI_RESKIN/dev_team_skill_intake/trial_result_20261125/EXIT_runner_SKILL_TRIAL.flag",
+    "WEB_GAME_AI_RESKIN/dev_team_skill_intake/compare_006_20261125_01/EXIT_DISPATCH.json",
+    "WEB_GAME_AI_RESKIN/strategy_review/RECEIPT_CODEX_20261125/EXIT_REVIEW.json",
+    "WEB_GAME_AI_RESKIN/strategy_review/RECEIPT_CODEX_20261125/EXIT_runner_REVIEW.flag",
+    "WEB_GAME_AI_RESKIN/gameplay_v03/execution/EXIT_MODIFY_PC.json",
+    "WEB_GAME_AI_RESKIN/gameplay_v03/execution_verify_mac/runner/exit_validate.py",
+    "WEB_GAME_AI_RESKIN/gameplay_v03/execution_verify_mac/runner/__pycache__/exit_validate.cpython-313.pyc",
+    "WEB_GAME_AI_RESKIN/gameplay_v03/execution_verify_mac/EXIT_VERIFY_MAC.json",
+    "WEB_GAME_AI_RESKIN/gameplay_v03/execution_verify_mac/runner/EXIT_runner_VERIFY_MAC.flag",
+    "WEB_GAME_AI_RESKIN/gameplay_v03/execution_verify_mac/runner/logs/exit_validate.log",
+    "WEB_GAME_AI_RESKIN/gameplay_v04/execution_modify/pc_receipts/EXIT_MODIFY_V04.json",
+    "WEB_GAME_AI_RESKIN/gameplay_v04/execution_modify/pc_receipts/runner/EXIT_runner_MODIFY_V04.flag",
+    "WEB_GAME_AI_RESKIN/gameplay_v05/execution_modify/inputs/EXIT_MODIFY_V04.json",
+    "WEB_GAME_AI_RESKIN/gameplay_v05/execution_modify/review_deadline_1244/EXIT_MODIFY_V05.json",
+    "WEB_GAME_AI_RESKIN/gameplay_v05_brick/execution_modify/inputs/EXIT_MODIFY_V05.json",
+    "WEB_GAME_AI_RESKIN/gameplay_v05/execution_modify/review_deadline_1244/runner/EXIT_runner_MODIFY_V05.flag"
+   ],
+   "group": "未分组",
+   "state4": "其他进行中",
+   "version_current": "V05",
+   "version_chain": [
+    "V05",
+    "V04",
+    "v04",
+    "v05"
+   ],
+   "run": {
+    "pid": null,
+    "session": null,
+    "host": null,
+    "hop": null,
+    "heartbeat_at": null,
+    "heartbeat_src": null,
+    "age_min": null,
+    "state_raw": null,
+    "state_norm": null,
+    "capacity_retries": null,
+    "lock_file": null
+   },
+   "exit_latest": {
+    "verdict": "UNKNOWN",
+    "reason_class": "other",
+    "file": "WEB_GAME_AI_RESKIN/gameplay_v05/execution_modify/review_deadline_1244/runner/EXIT_runner_MODIFY_V05.flag",
+    "at": "2026-11-27T12:52:52+08:00",
+    "summary": "{"
+   },
+   "taskboard_id": null,
+   "decision": {
+    "since": "2026-11-27T14:25:12+08:00",
+    "since_src": "mtime",
+    "one_line": null,
+    "card_link": "tasks/WEB_GAME_AI_RESKIN/TASK.html",
+    "session_short": null,
+    "feishu_pushed": true
+   },
+   "tb": {
+    "identifier": null,
+    "status": null,
+    "lease_phase": null,
+    "last_event_at": null
+   },
+   "stuck_role": null,
+   "alerts": [],
+   "pipeline_step": "等浩洋实拖/拍板",
+   "dwell_min": 99,
+   "next_actor": "浩洋",
+   "runs": [],
+   "events": [
+    {
+     "kind": "exit",
+     "at": "2026-11-27T12:52:52+08:00",
+     "label": "官方 EXIT",
+     "detail": "{",
+     "file": "WEB_GAME_AI_RESKIN/gameplay_v05/execution_modify/review_deadline_1244/runner/EXIT_runner_MODIFY_V05.flag",
+     "verdict": null
+    },
+    {
+     "kind": "status",
+     "at": "2026-11-27T12:52:54+08:00",
+     "label": "STATUS",
+     "detail": "FAIL",
+     "file": "WEB_GAME_AI_RESKIN/gameplay_v05/execution_modify/review_deadline_1244/runner/STATUS_runner_MODIFY_V05.md",
+     "verdict": "FAIL"
+    }
+   ],
+   "artifacts": [
+    {
+     "kind": "draft",
+     "label": "独立稿",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "screenshot",
+     "label": "截图",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "gate",
+     "label": "机器门证据",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "playable",
+     "label": "可试玩／成片",
+     "url": null,
+     "missing": "无"
+    }
+   ],
+   "waiting_kind": null,
+   "machine_slot": null,
+   "goal": null,
+   "constraints": [],
+   "current_stage": "runner_MODIFY_V05",
+   "closed_at": null
+  },
+  {
+   "id": "WORKBENCH_VIZ",
+   "project": null,
+   "status_column": "其他进行中",
+   "stage": null,
+   "version": null,
+   "owner": null,
+   "next_step": "AI 应用专家写下一版 BRIEF 并调度 Web前端开发；上线仍等浩洋看过。飞书补发正文已起草，等浩洋点头后再发。",
+   "status_text": null,
+   "updated_at": "2026-11-27T14:25:12+08:00",
+   "stale_days": 0,
+   "lock": null,
+   "latest_status": {
+    "file": "WORKBENCH_VIZ/out_board_next/company_pc/runner/STATUS_runner.md",
+    "mtime": "2026-11-26T20:55:29+08:00",
+    "excerpt": "# STATUS (runner) BOARD_NEXT\n- started: 2026-11-26T19:21:44+08:00 (Asia/Shanghai) | model gpt-6.2-astra | effort max | service_tier=default (priority off) | new session no resume | --disable memories --disable hooks | hop=1\n- runner: [路径已隐藏] (PID 61332) | seg [路径已隐藏] | host=WIN-GBFB1H6D049 [已隐藏]\n- runtime: system Python/Git/Node (STATUS/runner logs only, never data.json)\n  - python=[路径已隐藏]\n  - git"
+   },
+   "task_md_path": "tasks/WORKBENCH_VIZ/TASK.md",
+   "needs_haoyang": false,
+   "pending_decisions": [],
+   "exit_flags": [
+    "WORKBENCH_VIZ/out_board_next/company_pc/EXIT"
+   ],
+   "group": "未分组",
+   "state4": "异常",
+   "version_current": null,
+   "version_chain": [],
+   "run": {
+    "pid": null,
+    "session": null,
+    "host": null,
+    "hop": null,
+    "heartbeat_at": null,
+    "heartbeat_src": null,
+    "age_min": null,
+    "state_raw": null,
+    "state_norm": null,
+    "capacity_retries": null,
+    "lock_file": null
+   },
+   "exit_latest": {
+    "verdict": "FAIL",
+    "reason_class": "other",
+    "file": "WORKBENCH_VIZ/out_board_next/company_pc/EXIT",
+    "at": "2026-11-26T20:55:26+08:00",
+    "summary": "BOARD_NEXT FAIL"
+   },
+   "taskboard_id": null,
+   "decision": {
+    "since": "2026-11-27T14:25:12+08:00",
+    "since_src": "mtime",
+    "one_line": null,
+    "card_link": "tasks/WORKBENCH_VIZ/TASK.html",
+    "session_short": null,
+    "feishu_pushed": false
+   },
+   "tb": {
+    "identifier": null,
+    "status": null,
+    "lease_phase": null,
+    "last_event_at": null
+   },
+   "stuck_role": null,
+   "alerts": [
+    {
+     "task_id": "WORKBENCH_VIZ",
+     "type": "exit_fail",
+     "scope": "home",
+     "level": "red",
+     "text": "最新有效 EXIT 为 FAIL，尚无更新结果",
+     "evidence_file": "WORKBENCH_VIZ/out_board_next/company_pc/EXIT",
+     "age_min": 1057,
+     "stuck_role": null
+    }
+   ],
+   "pipeline_step": "等浩洋实拖/拍板",
+   "dwell_min": 1057,
+   "next_actor": "浩洋",
+   "runs": [],
+   "events": [
+    {
+     "kind": "exit",
+     "at": "2026-11-26T20:55:26+08:00",
+     "label": "官方 EXIT",
+     "detail": "BOARD_NEXT FAIL",
+     "file": "WORKBENCH_VIZ/out_board_next/company_pc/EXIT",
+     "verdict": "FAIL"
+    },
+    {
+     "kind": "status",
+     "at": "2026-11-26T20:55:27+08:00",
+     "label": "STATUS",
+     "detail": "BOARD_NEXT FAIL。 无头浏览器的 GPU 子进程退出，17:00 夹具的前端实测与三张预览截图未完成。已按运行时停止条件封存本地交付，人工验收待办。",
+     "file": "WORKBENCH_VIZ/out_board_next/company_pc/STATUS.md",
+     "verdict": "FAIL"
+    },
+    {
+     "kind": "gate",
+     "at": "2026-11-26T20:56:25+08:00",
+     "label": "机器门校验",
+     "detail": "BOARD_NEXT 公司 PC 截止看守收口 SHA 抽查",
+     "file": "WORKBENCH_VIZ/out_board_next/company_pc/SHA_CHECK.txt",
+     "verdict": null
+    }
+   ],
+   "artifacts": [
+    {
+     "kind": "gate",
+     "label": "机器门校验",
+     "url": "artifacts/WORKBENCH_VIZ/gate-1.json",
+     "missing": null,
+     "verdict": null,
+     "at": "2026-11-26T20:56:25+08:00"
+    },
+    {
+     "kind": "draft",
+     "label": "独立稿",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "screenshot",
+     "label": "截图",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "playable",
+     "label": "可试玩／成片",
+     "url": null,
+     "missing": "无"
+    }
+   ],
+   "waiting_kind": null,
+   "machine_slot": null,
+   "goal": null,
+   "constraints": [],
+   "current_stage": null,
+   "closed_at": null
+  },
+  {
+   "id": "WWW_OVERSEAS_CREATIVE",
+   "project": null,
+   "status_column": "等浩洋",
+   "stage": "Codex制作",
+   "version": null,
+   "owner": null,
+   "next_step": "1. Codex 既有对话「K1｜市场机会洞察」已入队完整需求；研究是否已开始或完成，以该对话实际进展为准，本卡此刻只确认入队成功。",
+   "status_text": "S0 待验收；S1 需求已入队 Codex 既有对话（研究是否已启动/完成以该对话为准，本卡不预称完成）",
+   "updated_at": "2026-11-18T22:52:10+08:00",
+   "stale_days": 8,
+   "lock": null,
+   "latest_status": null,
+   "task_md_path": "tasks/WWW_OVERSEAS_CREATIVE/TASK.md",
+   "needs_haoyang": true,
+   "pending_decisions": [
+    "无。本轮先做可核验研究；是否据此开 K1 / K2 制作，等报告交付后再定，不自动开工。"
+   ],
+   "exit_flags": [
+    "WWW_OVERSEAS_CREATIVE/S0/EXIT_S0.json"
+   ],
+   "group": "未分组",
+   "state4": "等你拍板",
+   "version_current": "S0",
+   "version_chain": [
+    "S0"
+   ],
+   "run": {
+    "pid": null,
+    "session": null,
+    "host": null,
+    "hop": null,
+    "heartbeat_at": null,
+    "heartbeat_src": null,
+    "age_min": null,
+    "state_raw": null,
+    "state_norm": null,
+    "capacity_retries": null,
+    "lock_file": null
+   },
+   "exit_latest": {
+    "verdict": "PASS",
+    "reason_class": "other",
+    "file": "WWW_OVERSEAS_CREATIVE/S0/EXIT_S0.json",
+    "at": "2026-11-18T22:05:00+08:00",
+    "summary": "result=PASS",
+    "json_key": "result"
+   },
+   "taskboard_id": null,
+   "decision": {
+    "since": "2026-11-18T22:52:10+08:00",
+    "since_src": "mtime",
+    "one_line": "无。本轮先做可核验研究；是否据此开 K1 / K2 制作，等报告交付后再定，不自动开工。",
+    "card_link": "tasks/WWW_OVERSEAS_CREATIVE/TASK.html",
+    "session_short": null,
+    "feishu_pushed": true
+   },
+   "tb": {
+    "identifier": null,
+    "status": null,
+    "lease_phase": null,
+    "last_event_at": null
+   },
+   "stuck_role": null,
+   "alerts": [
+    {
+     "task_id": "WWW_OVERSEAS_CREATIVE",
+     "type": "card_stale",
+     "scope": "archive",
+     "level": "info",
+     "text": "最近一次相关活动距今 8 天",
+     "evidence_file": "WWW_OVERSEAS_CREATIVE/TASK.md",
+     "age_min": 12460,
+     "stuck_role": null
+    }
+   ],
+   "pipeline_step": "等浩洋实拖/拍板",
+   "dwell_min": 12509,
+   "next_actor": "浩洋",
+   "runs": [],
+   "events": [
+    {
+     "kind": "exit",
+     "at": "2026-11-18T22:05:00+08:00",
+     "label": "官方 EXIT",
+     "detail": "result=PASS",
+     "file": "WWW_OVERSEAS_CREATIVE/S0/EXIT_S0.json",
+     "verdict": "PASS"
+    }
+   ],
+   "artifacts": [
+    {
+     "kind": "draft",
+     "label": "独立稿",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "screenshot",
+     "label": "截图",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "gate",
+     "label": "机器门证据",
+     "url": null,
+     "missing": "无"
+    },
+    {
+     "kind": "playable",
+     "label": "可试玩／成片",
+     "url": null,
+     "missing": "无"
+    }
+   ],
+   "waiting_kind": "review",
+   "machine_slot": null,
+   "goal": null,
+   "constraints": [],
+   "current_stage": "S0",
+   "closed_at": null
+  }
+ ],
+ "alerts": [
+  {
+   "task_id": "AI_APP_LANDSCAPE",
+   "type": "card_stale",
+   "scope": "archive",
+   "level": "info",
+   "text": "最近一次相关活动距今 8 天",
+   "evidence_file": "AI_APP_LANDSCAPE/TASK.md",
+   "age_min": 12548,
+   "stuck_role": "Jarvis（总控）+ AI应用专家（研究主责）+ Web前端（HTML 定稿）+ Codex astra ultra（深度研究/成稿）"
+  },
+  {
+   "task_id": "INC_B_VID01",
+   "type": "card_stale",
+   "scope": "archive",
+   "level": "info",
+   "text": "最近一次相关活动距今 13 天",
+   "evidence_file": "INC_B_VID01/TASK.md",
+   "age_min": 20030,
+   "stuck_role": "卡头未写；按历史段：创意策划（改法/布局）+ Web前端开发（派 Codex）"
+  },
+  {
+   "task_id": "K1_CLIP_WINRATE",
+   "type": "card_stale",
+   "scope": "archive",
+   "level": "info",
+   "text": "最近一次相关活动距今 13 天",
+   "evidence_file": "K1_CLIP_WINRATE/TASK.md",
+   "age_min": 20031,
+   "stuck_role": "数据分析（AdClaw 素材理解 + 溯源；与 DataLens 交叉校对，两边一致才算事实）"
+  },
+  {
+   "task_id": "K2_001A01",
+   "type": "card_stale",
+   "scope": "archive",
+   "level": "info",
+   "text": "最近一次相关活动距今 22 天",
+   "evidence_file": "K2_001A01/TASK.md",
+   "age_min": 31815,
+   "stuck_role": "素材制作（下一步第 1 项）；后续创意策划 / AI 应用专家，见「下一步」"
+  },
+  {
+   "task_id": "K2_002P01",
+   "type": "card_stale",
+   "scope": "archive",
+   "level": "info",
+   "text": "最近一次相关活动距今 13 天",
+   "evidence_file": "K2_002P01/TASK.md",
+   "age_min": 20022,
+   "stuck_role": "当前步=已暂停；Web前端开发出包 / 创意策划静音过 / Jarvis 收口（11-13 16:41）"
+  },
+  {
+   "task_id": "K2_003P01",
+   "type": "card_stale",
+   "scope": "archive",
+   "level": "info",
+   "text": "最近一次相关活动距今 21 天",
+   "evidence_file": "K2_003P01/TASK.md",
+   "age_min": 30436,
+   "stuck_role": "当前步=暂停；Jarvis 维护，恢复须浩洋明确开口"
+  },
+  {
+   "task_id": "K2_004P01",
+   "type": "card_stale",
+   "scope": "archive",
+   "level": "info",
+   "text": "最近一次相关活动距今 22 天",
+   "evidence_file": "K2_004P01/TASK.md",
+   "age_min": 31815,
+   "stuck_role": "卡头未写；下一步第 1 项归 UX（找参考），重启由 Jarvis"
+  },
+  {
+   "task_id": "K2_005A01",
+   "type": "card_stale",
+   "scope": "archive",
+   "level": "info",
+   "text": "最近一次相关活动距今 22 天",
+   "evidence_file": "K2_005A01/TASK.md",
+   "age_min": 31815,
+   "stuck_role": "未知（卡头未写；历史段执行为素材制作→公司 PC Codex）"
+  },
+  {
+   "task_id": "K2_007A01",
+   "type": "heartbeat_timeout",
+   "scope": "hygiene",
+   "level": "yellow",
+   "text": "锁未清理，已有收口或停止记录",
+   "evidence_file": "K2_007A01/RUNNING.lock",
+   "age_min": 5370,
+   "stuck_role": "RG5"
+  },
+  {
+   "task_id": "K2_SCN01",
+   "type": "card_stale",
+   "scope": "archive",
+   "level": "info",
+   "text": "最近一次相关活动距今 13 天",
+   "evidence_file": "K2_SCN01/TASK.md",
+   "age_min": 20022,
+   "stuck_role": "素材制作（布局图、模块表）；建模交公司 PC Codex（astra ultra / 满载重试）"
+  },
+  {
+   "task_id": "KOA_18149U01",
+   "type": "card_stale",
+   "scope": "archive",
+   "level": "info",
+   "text": "最近一次相关活动距今 13 天",
+   "evidence_file": "KOA_18149U01/TASK.md",
+   "age_min": 20029,
+   "stuck_role": "素材制作（Codex on BJQJPC-0853）"
+  },
+  {
+   "task_id": "WORKBENCH_VIZ",
+   "type": "exit_fail",
+   "scope": "home",
+   "level": "red",
+   "text": "最新有效 EXIT 为 FAIL，尚无更新结果",
+   "evidence_file": "WORKBENCH_VIZ/out_board_next/company_pc/EXIT",
+   "age_min": 1057,
+   "stuck_role": null
+  },
+  {
+   "task_id": "WWW_OVERSEAS_CREATIVE",
+   "type": "card_stale",
+   "scope": "archive",
+   "level": "info",
+   "text": "最近一次相关活动距今 8 天",
+   "evidence_file": "WWW_OVERSEAS_CREATIVE/TASK.md",
+   "age_min": 12460,
+   "stuck_role": null
+  }
+ ],
+ "machines": [
+  {
+   "id": "company-pc",
+   "display_name": "公司 PC BJQJPC-0853",
+   "occupancy": null,
+   "extras": []
+  },
+  {
+   "id": "home-pc",
+   "display_name": "家里电脑 Haoyang",
+   "occupancy": null,
+   "extras": []
+  },
+  {
+   "id": "mac",
+   "display_name": "Mac",
+   "occupancy": null,
+   "extras": []
+  }
+ ],
+ "unmapped_runs": [],
+ "home_alerts": [
+  {
+   "task_id": "WORKBENCH_VIZ",
+   "type": "exit_fail",
+   "scope": "home",
+   "level": "red",
+   "text": "最新有效 EXIT 为 FAIL，尚无更新结果",
+   "evidence_file": "WORKBENCH_VIZ/out_board_next/company_pc/EXIT",
+   "age_min": 1057,
+   "stuck_role": null
+  }
+ ],
+ "hygiene_alerts": [
+  {
+   "task_id": "K2_007A01",
+   "type": "heartbeat_timeout",
+   "scope": "hygiene",
+   "level": "yellow",
+   "text": "锁未清理，已有收口或停止记录",
+   "evidence_file": "K2_007A01/RUNNING.lock",
+   "age_min": 5370,
+   "stuck_role": "RG5"
+  }
+ ],
+ "recent_closed": []
+}

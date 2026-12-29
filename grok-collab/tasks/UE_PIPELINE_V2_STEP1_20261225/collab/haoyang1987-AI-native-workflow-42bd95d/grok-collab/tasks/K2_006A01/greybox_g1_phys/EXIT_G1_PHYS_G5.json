@@ -1,0 +1,119 @@
+{
+  "result": "PASS",
+  "session": "01a1ce59-8163-7ca3-b36d-5bfd21738796",
+  "stage": "G1_PHYS_G5",
+  "orig_session": "01a1cd90-ea40-7052-940b-faa91d4be9e1",
+  "orig_exit_sha256": "db41eebb640054f05cb5fbf47adba8cb6e2fa798f39a41a3cd74fe0588f86f3c",
+  "reason": "可见 ffplay 窗口已按正常速度完成一次静音回放，首尾截图墙钟跨度 9.148189 秒，270 帧且报告丢帧为 0；全部冻结 SHA256 前后保持一致。 官方验证器已返回 VALIDATION PASS，现已对齐中文 STATUS 结论及其最终 SHA256。",
+  "base_sha_before": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_phys\\qa\\base_sha_before.json",
+  "base_sha_after": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_phys\\qa\\base_sha_after.json",
+  "evidence": [
+    {
+      "check": "mother_assembled",
+      "path": "C:\\Users\\Administrator\\k2_scn01\\v3e_r9_build\\K2_SCN01_assembled_v3e_r9.blend",
+      "sha256": "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297"
+    },
+    {
+      "check": "mother_modules",
+      "path": "C:\\Users\\Administrator\\k2_scn01\\v3e_r9_build\\K2_SCN01_modules_v3e_r9.blend",
+      "sha256": "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399"
+    },
+    {
+      "check": "film",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_phys\\out\\K2_006A01_g1_phys_L7.mp4",
+      "sha256": "80e3d7eefd240f2b9fa8b24a11d86195be183ce3fe0f1e820a5a8bf39a0b8823"
+    },
+    {
+      "check": "blend",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_phys\\work\\K2_006A01_greybox_g1_phys.blend",
+      "sha256": "3ad2ac9b571f0cf181189b59293a002b5a73c6cf2080002a43cc7e7582387c23"
+    },
+    {
+      "check": "orig_exit",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_phys\\EXIT_G1_PHYS.json",
+      "sha256": "db41eebb640054f05cb5fbf47adba8cb6e2fa798f39a41a3cd74fe0588f86f3c"
+    },
+    {
+      "check": "orig_validation",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_phys\\EXIT_G1_PHYS.validation.json",
+      "sha256": "d6660ef0634383677a39fcf3a677f49b59e7c473dd635bdb8a1246cb931b8218"
+    },
+    {
+      "check": "rules_agents",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_phys\\_rules\\AGENTS.md",
+      "sha256": "0b557dc3de500a39318b863997141d89a509b2423734806f58363bfa5723acfc"
+    },
+    {
+      "check": "g5_playback",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_phys\\qa\\g5_playback.json",
+      "sha256": "4dc6d3086af1e96a924be4ee5f546fd8314d16aad01e9821d86e031963fbd1ef"
+    },
+    {
+      "check": "start_screenshot",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_phys\\qa\\g5_playback\\start.png",
+      "sha256": "008e3e86566b4f19b3925fdc8408f9ac0939a5524118acf4e5f457b3d1ef68ac"
+    },
+    {
+      "check": "end_screenshot",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_phys\\qa\\g5_playback\\end.png",
+      "sha256": "9c8f4ef837bce98a7251d2479d71d80e99fe0f14103f9b211c3ff109624086e8"
+    },
+    {
+      "check": "ffplay_stderr",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_phys\\qa\\g5_playback\\ffplay_stderr.log",
+      "sha256": "5296fc0b32fc5c0c9d2e86e617d4ff1d4106a56c3ce3b121b90c704234505fcd"
+    },
+    {
+      "check": "base_sha_before",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_phys\\qa\\base_sha_before.json",
+      "sha256": "030178dae8db3a23eac1d4d28fd93ac5a454806e700f1eb872ca09137863cf3b"
+    },
+    {
+      "check": "base_sha_after",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_phys\\qa\\base_sha_after.json",
+      "sha256": "bd952ee307434cef011555839a81ce8ac2a65d2579d59145a9411572f310e9d2"
+    },
+    {
+      "check": "STATUS_backup_before_G5",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_phys\\STATUS.md.bak_20261112_140607_805377",
+      "sha256": "c1d482c3b50a62e39a159e55d1bea675067e4fe6f42f32489c9d06e4413f1e7d"
+    },
+    {
+      "check": "STATUS",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_phys\\STATUS.md",
+      "sha256": "d2eafafc27f01e40ceb781e26019455fed65d0bb0a32c4363ef16d74b267ed4a"
+    },
+    {
+      "check": "playback_script",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_phys\\qa\\g5_playback\\run_live_playback.py",
+      "sha256": "e507648974bb83c70ca3fc1b36266eb660b094d0583d211a4a6e19ab94823806"
+    },
+    {
+      "check": "session_header",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_phys\\logs\\HEADER_G1_PHYS_G5.txt",
+      "sha256": "109254db3449b57cf9284d6ea1dd6a8efb1d77587a9313d1ad2c2fc958258aa4"
+    },
+    {
+      "check": "session_start",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_phys\\logs\\SESSION_G1_PHYS_G5_START.txt",
+      "sha256": "dc379a9ae6b8d975554c2d63a7c05c2a4c08c3888364481600c23e9c9e338ec0"
+    },
+    {
+      "check": "STATUS_before_validation_alignment",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_phys\\STATUS.md.bak_20261112_140700_103080",
+      "sha256": "c4ce024ec807654a96a1c5c0f574f8325f998d0e6b6b856a7a0e0ab83e5e2ef0"
+    },
+    {
+      "check": "g5_official_validation",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_phys\\EXIT_G1_PHYS_G5.validation.json",
+      "sha256": "634a6ad9dd3cefa7cd1274d6d38d8ce81782a95ca82048d50075a0ce28e448ac"
+    }
+  ],
+  "official_validation": {
+    "verdict": "PASS",
+    "validation_path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_phys\\EXIT_G1_PHYS_G5.validation.json",
+    "validated_at": "2026-11-12T14:06:14+08:00",
+    "session_start": "2026-11-12T14:02:13.9805185+08:00",
+    "status_alignment_after_validation": true
+  }
+}

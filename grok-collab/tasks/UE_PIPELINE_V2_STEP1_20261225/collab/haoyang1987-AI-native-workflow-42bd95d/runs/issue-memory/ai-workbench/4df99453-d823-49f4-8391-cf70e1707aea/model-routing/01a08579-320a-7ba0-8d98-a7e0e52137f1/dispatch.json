@@ -1,0 +1,30 @@
+{
+  "taskId": "4df99453-d823-49f4-8391-cf70e1707aea",
+  "projectId": "ai-workbench",
+  "turnId": "01a08579-320a-7ba0-8d98-a7e0e52137f1",
+  "requirement_revision": 1,
+  "policy_id": "astra-terra-luna-v1",
+  "policy_sha256": "5c52fec0e28e2c72cd25d7a8c4b4033440b26e5b8151b23af47fcd68785d5969",
+  "orchestrator_requested_model": "gpt-6-astra",
+  "orchestrator_observed_model": "unknown",
+  "startedAt": "2026-09-09T09:21:47.555Z",
+  "phaseEndedAt": "2026-09-09T09:43:00Z",
+  "status": "awaiting_entrypoint_choice",
+  "token_usage": "unknown",
+  "cost": "unknown",
+  "delegation_reason": "启动/升级入口只读审计可与主Agent的定制补丁迁移评估独立推进。",
+  "subtasks": [{
+    "role": "launcher compatibility audit",
+    "requested_model": "gpt-5.6-terra",
+    "reasoning_effort": "medium",
+    "agent_id": "/root/launcher_compat_audit",
+    "input": "AI-16 memory.md, official installed launcher/injector sources, legacy trial launcher sources",
+    "output": "launcher-audit/report.md; launcher-audit/flock_supervisor.py; launcher-audit/test_flock_supervisor.py",
+    "observed_model": "unknown",
+    "startedAt": "unknown",
+    "endedAt": "unknown",
+    "status": "completed",
+    "retry_count": 0,
+    "review": "主Agent已读报告及原型源码，采用更新后的1.1.22共享锁结论，保留官方锁前Skill同步与advisory边界；共享路径4项隔离测试再次通过。未做实际App重开或线上切换。"
+  }]
+}

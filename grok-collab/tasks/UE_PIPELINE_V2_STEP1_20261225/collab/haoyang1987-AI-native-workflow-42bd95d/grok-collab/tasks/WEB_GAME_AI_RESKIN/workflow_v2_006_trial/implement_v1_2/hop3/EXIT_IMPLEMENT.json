@@ -1,0 +1,132 @@
+{
+  "result": "PASS",
+  "session": "01a221c5-9595-71e1-b190-5009f74b976e",
+  "stage": "IMPLEMENT",
+  "evidence": [
+    {
+      "check": "session_header",
+      "path": "HEADER_IMPLEMENT.json",
+      "sha256": "7bb65ae8234989ae61226c329a4e1c42b5b6d88a59bf86b6e7e7f5842a0bb461"
+    },
+    {
+      "check": "handoff_status",
+      "path": "STATUS_IMPLEMENT.md",
+      "sha256": "a24645c3d0687211673e4cea5ed44e76e69380b947ed2785ef11a7bf448923d9"
+    },
+    {
+      "check": "freeze_registration",
+      "path": "FREEZE_TECH_PLAN.md",
+      "sha256": "7cdde285fe341846e270a74371e7382751961e697be8895812d786c7999ab5c9"
+    },
+    {
+      "check": "frozen_technical_plan",
+      "path": "TECH_PLAN.md",
+      "sha256": "c4b227eefd02d6edbedea0f1ce759f104f90d4aa326e464c39e06d1ac8e0cb49"
+    },
+    {
+      "check": "approved_config",
+      "path": "inputs/CONFIG_APPROVED_SNAPSHOT.json",
+      "sha256": "90f61c67fe504c87a9a97a12175599a48a90c1f75df4ec43c38de57ec270862e"
+    },
+    {
+      "check": "approved_runtime_keys",
+      "path": "inputs/APPROVED_RUNTIME_KEYS_37_SUBSET.json",
+      "sha256": "6692bf2eeac58582bce9ae276c38056c47527b664e3a574d97722a8a1259a096"
+    },
+    {
+      "check": "actual_opening_camera_and_clearances",
+      "path": "evidence/hop3/opening/summary.json",
+      "sha256": "f35309af94b33b6397c4cf6933dcaebe945e1de92aee397b27bfdbf4da0f9f2f"
+    },
+    {
+      "check": "opening_measurements_by_frame",
+      "path": "evidence/hop3/opening/measurements.json",
+      "sha256": "36890c72e2fbe875e0937fdf9bfc88d091bf134a6b63d182994752bccc37b81c"
+    },
+    {
+      "check": "opening_first_frame",
+      "path": "evidence/hop3/opening/tick-000.png",
+      "sha256": "373f611863fd50999e5a830482e963e409546e8887ec70444de90427bd74ce9d"
+    },
+    {
+      "check": "opening_raised_hand_frame",
+      "path": "evidence/hop3/opening/tick-036.png",
+      "sha256": "e7ee249ab181560ae2ad76fc1eca907d3755682344094c29d005eede388f006c"
+    },
+    {
+      "check": "opening_three_second_frame",
+      "path": "evidence/hop3/opening/tick-180.png",
+      "sha256": "ae79b35a02c70a2f071517eb43e2a8c08cffdb33fe1317ceb64e371c92690be8"
+    },
+    {
+      "check": "geometry",
+      "path": "evidence/hop3/geometry.json",
+      "sha256": "15700a9b53a8180d0a1ca87b2d215d07be73d19e295970aaad0d75fa962d827d"
+    },
+    {
+      "check": "collision_and_transactions",
+      "path": "evidence/hop3/contacts.jsonl",
+      "sha256": "8a3bd4c886bc53ca48cf9cb8b923f0e6d4f2f1a285388bf074e9d3d95ba4a055"
+    },
+    {
+      "check": "live_runtime",
+      "path": "evidence/hop3/live/runtime.json",
+      "sha256": "ec523fa4dd8f00fca9815384031911aecd9cdacef0c651faf53cbfb99f012059"
+    },
+    {
+      "check": "tick_input_trace",
+      "path": "evidence/hop3/input.jsonl",
+      "sha256": "407192883f1a8a8c993aa39b45f2330013f8594331dcb5d64eb4e560ce6b9801"
+    },
+    {
+      "check": "gameplay_snapshot",
+      "path": "evidence/hop3/gameplay.json",
+      "sha256": "77cea078c7dee09ffa1c3a2fabe50976585cba4d89f0b76abda1136c2953f7be"
+    },
+    {
+      "check": "live_settlement",
+      "path": "evidence/hop3/live/settlement.json",
+      "sha256": "cd2ca4b8422e68ceda99851866421a598aeb82d5abedee2e0a3cb2f7abada999"
+    },
+    {
+      "check": "same_skin_and_reskin_replay",
+      "path": "evidence/hop3/comparison.json",
+      "sha256": "ea13d03bee8b908642d14cfb1db3ac5a3679c9b69454cf7db76aaee7280050ad"
+    },
+    {
+      "check": "boot_clock_and_takeover",
+      "path": "evidence/hop3/validation.json",
+      "sha256": "a4beab591eb49e06b54ce5ae0a7570fe5031ed297c60bc1f859650179a5766d5"
+    },
+    {
+      "check": "local_opening_video",
+      "path": "evidence/hop3/review.mp4",
+      "sha256": "5462b14ba4fbe4eaf4e24a9bad3f91e34006ba548aea65c7216996f45bdfe7d2"
+    },
+    {
+      "check": "encoded_video_probe",
+      "path": "evidence/hop3/video_probe.json",
+      "sha256": "85269ce69e00dd53dbb38ae82d84a06442a0dcf55a2a8e44647a7ccae2d8c517"
+    },
+    {
+      "check": "decoded_first_frame",
+      "path": "evidence/hop3/review-frames/sample-01.png",
+      "sha256": "d2fa11cb67c2cd818cc28453270cf850f6c2ecad5ae0f802919cc677a83317d8"
+    },
+    {
+      "check": "decoded_middle_frame",
+      "path": "evidence/hop3/review-frames/sample-02.png",
+      "sha256": "08691bb59625bdef6dd23564011344b52be09cf333aff8140b13173a8854d648"
+    },
+    {
+      "check": "decoded_last_frame",
+      "path": "evidence/hop3/review-frames/sample-03.png",
+      "sha256": "d72e875f993c32c0a13467fd36ee6d30120ed5599662c0060e906164310baef1"
+    },
+    {
+      "check": "sha256_manifest",
+      "path": "evidence/hop3/sha256.json",
+      "sha256": "9875503f3aa47e879411f0a942590d5e07550306ab64a5d03dcbfd3ca10c9031"
+    }
+  ]
+}

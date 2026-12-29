@@ -1,0 +1,42 @@
+{
+  "captured_at": "2026-11-23T17:42:45+08:00",
+  "zone": "Asia/Shanghai",
+  "local_http": {
+    "url": "http://127.0.0.1:8788/preview/",
+    "result": "PASS",
+    "note": "本轮脚本启动并 curl 得到 HTTP 200，目录 counts 方向64/视频207/日报40/研究4/索引186。t1258u 16:43 已确认该本地HTTP预览中 Into the Breach 页内可播并附真实画面。"
+  },
+  "user_confirmed_playback": {
+    "id": "v-itb-k2-growth / v-itb-k2-firepower",
+    "title": "Into the Breach｜Netflix 官方游戏预告",
+    "sourceUrl": "https://www.youtube.com/watch?v=jkb4F7OuB0A",
+    "embed": "https://www.youtube-nocookie.com/embed/jkb4F7OuB0A",
+    "confirmed_by": "t1258u 16:43 Asia/Shanghai",
+    "result": "PASS 页内实播（用户确认+真实画面）",
+    "this_agent_replay": "本执行端无交互浏览器，未再伪造重播画面。"
+  },
+  "other_samples": [
+    {
+      "id": "v-w6-84-1-inc-w6-84",
+      "title": "Paper.io 2｜W6 测片 84_1",
+      "sourceUrl": "https://www.youtube.com/watch?v=tjnyIiCkp9Q",
+      "kind": "youtube",
+      "result": "未在本轮取得实播画面。S1 沙箱曾因 DNS 失败记 0/3，不能据此断言用户端不能播。原链接保留。Mac 上该域可解析/可 HTTP 探活，见 mac_player_reachability.txt。"
+    },
+    {
+      "id": "v-d11-3-inc-d11",
+      "title": "球球大作战｜D11_3（未看）",
+      "sourceUrl": "https://www.bilibili.com/video/BV1js411y7Yf",
+      "kind": "bilibili",
+      "result": "未在本轮取得实播画面。不因 S1 云端 DNS 失败断言不能播。原链接保留。Mac 上 player.bilibili.com 可解析/可 HTTP 探活。"
+    },
+    {
+      "id": "v-holeio-inc-hole",
+      "title": "Hole.io｜Voodoo 黑洞吞噬公开视频",
+      "sourceUrl": "https://www.youtube.com/embed/hm278rqQEdg",
+      "kind": "youtube",
+      "result": "未在本轮取得实播画面。原链接保留。"
+    }
+  ],
+  "rule": "不把页面链接冒充媒体直链；不把 HTTP 200/iframe 创建计为实播；不伪造实播。"
+}

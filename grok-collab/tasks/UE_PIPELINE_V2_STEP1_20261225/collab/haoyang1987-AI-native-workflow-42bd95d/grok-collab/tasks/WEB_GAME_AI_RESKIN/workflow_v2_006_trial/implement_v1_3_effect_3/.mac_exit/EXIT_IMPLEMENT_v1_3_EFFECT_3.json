@@ -1,0 +1,127 @@
+{
+  "result": "PASS",
+  "session": "01a22590-c1e7-7881-ac9d-6f3f2a06a391",
+  "stage": "IMPLEMENT_v1_3_EFFECT_3",
+  "hop": 1,
+  "time": "2026-11-29T12:58:24+08:00",
+  "scope": "新包和离线实现核证，阶段结果交现行 runner 校验",
+  "package": {
+    "path": "006_v1.3_effect_3_playable.zip",
+    "sha256": "08b70208d289247554ce55e853dffff2a9a376c4b0db187bffea5f8f806760f9",
+    "bytes": 6339129
+  },
+  "desktop_verification": "pending_parent",
+  "reason": "Mac 沙箱单次 127.0.0.1 回环绑定返回 errno 1。新包已通过离线路由、包内输入、完整链弧和回归核证，真实桌面核验由父端完成。",
+  "evidence": [
+    {
+      "check": "新候选包及独立 SHA256",
+      "path": "006_v1.3_effect_3_playable.zip",
+      "sha256": "08b70208d289247554ce55e853dffff2a9a376c4b0db187bffea5f8f806760f9"
+    },
+    {
+      "check": "新包复算校验文件",
+      "path": "006_v1.3_effect_3_playable.zip.sha256",
+      "sha256": "2aeb9594d8f176f361bd42a0d8809d02ea29017a177a5035152e31d5a0c47aa1"
+    },
+    {
+      "check": "运行 HEADER",
+      "path": "HEADER_IMPLEMENT_v1_3_EFFECT_3.json",
+      "sha256": "ab138d13b5cb1418a9fbfbe76fdaabc11f6b72ba80670cd63855bbdecf57b63e"
+    },
+    {
+      "check": "本轮交接状态",
+      "path": "STATUS_IMPLEMENT_v1_3_EFFECT_3.md",
+      "sha256": "d2ddb9dccb274c9c1edd56c6d8aa9b980d3c0aeaa029e49ef351cc5fbce00182"
+    },
+    {
+      "check": "完整链弧、回归依据与桌面核验缺口",
+      "path": "PACKAGE_GAPS_IMPLEMENT_v1_3_EFFECT_3.md",
+      "sha256": "5cd35bdd5a0f602ea5cb00bdbc72c0c77304be0ead824090fa8ca25513be5a3d"
+    },
+    {
+      "check": "冻结字节、旧包、EFFECT_2 同输入碰撞事件与站位扩测",
+      "path": "evidence/effect_3/closeout-checks.json",
+      "sha256": "54ae0cb26de0236fa3e1698ab95350ebcb0b929113deb5957e21d4ce4f8da134"
+    },
+    {
+      "check": "同源瘦包与冻结输入 SHA 核验",
+      "path": "evidence/effect_3/input-integrity.json",
+      "sha256": "dcc02eccbbec7528a76ddcf8f4ab7f74c75669130d4a9059330369dbbf6d74f3"
+    },
+    {
+      "check": "包内路由、CRC、构建标识与依赖",
+      "path": "evidence/effect_3/packaged/package-offline.json",
+      "sha256": "c0402790e77f142d62c12f15ec523ca58fef78b67a0a1bf01d1ba4ca8221be53"
+    },
+    {
+      "check": "原摇杆圆划及入房三处完整球弧",
+      "path": "evidence/effect_3/packaged/orbits.json",
+      "sha256": "de8bdb1b6237cec2e541b54abd2843d5eadace8ecfcf4b937e9f0a37e33c1641"
+    },
+    {
+      "check": "内院脚点、球弧及躯干骨骼样本",
+      "path": "evidence/effect_3/packaged/orbit-A-joystick.json",
+      "sha256": "99a853fb8ec58b263cf478f25d0e378accf5c2c2a0edf428dd1cef461a49168e"
+    },
+    {
+      "check": "B 房中线球弧与实际骨骼姿态",
+      "path": "evidence/effect_3/packaged/orbit-B-center.json",
+      "sha256": "b40fb4efe93f9441d6dadc77a496de29b6865fedc07d288396f4b01ff75a7a91"
+    },
+    {
+      "check": "房内偏右与柱墙接触时的完整球弧",
+      "path": "evidence/effect_3/device-arcs-expanded.json",
+      "sha256": "295ddf72442c7fc4996e18143f284f14095ffc29b59b85c20c5f1c46af7d997a"
+    },
+    {
+      "check": "B-front 双门撞击、段消除和穿过",
+      "path": "evidence/effect_3/packaged/inner-wall-entry.json",
+      "sha256": "cdf526cf5f9ae6f5e1a15dbfc7ec5c15bd3b6a5c3c5678d2816a1f33d7d7563b"
+    },
+    {
+      "check": "A-front 八条回归路径",
+      "path": "evidence/effect_3/packaged/wall-entry.json",
+      "sha256": "24b123191f3ea7bdf6f69a46a15e0df72dd17d2aa060c17418ef7071e4bf8b54"
+    },
+    {
+      "check": "K2 右手握点、髋和交替支撑脚",
+      "path": "evidence/effect_3/final-rig.json",
+      "sha256": "8cd1f9a586c50ab75f99846a4e703e674c40569c17f080f210568bec9cd4e765"
+    },
+    {
+      "check": "K2 默认外观与嵌入纹理实际加载",
+      "path": "evidence/effect_3/packaged/default-skin.json",
+      "sha256": "48dab439d97da5f55b886ffe0204e334355e51e1385bf7415e3b85ea6ba0f673"
+    },
+    {
+      "check": "同输入演示、重播和换肤重播一致",
+      "path": "evidence/effect_3/packaged/comparison.json",
+      "sha256": "05e3e7e02363d7a9401b6d7272116d6bc47fbfb0a727246406f7b3a67acec416"
+    },
+    {
+      "check": "离线运行核验输出",
+      "path": "evidence/effect_3/packaged-verification.log",
+      "sha256": "ec610e82941ec7c1f0c4201d5177bb6d9b61bf255ee2bb8ea023d3a848ddb28f"
+    },
+    {
+      "check": "Mac 沙箱本地回环绑定限制",
+      "path": "evidence/effect_3/loopback.json",
+      "sha256": "f6a9933cfdf465e01b15ffccb281bd77aee3e03cc66f96cde4c573ba4378057c"
+    },
+    {
+      "check": "第 10 轮内院圆划失败对照",
+      "path": "r10_stills/sheet_joy_spin.jpg",
+      "sha256": "b553faa14fb035c64ef44419b689f27a7f0847756da2def1f33a079dd7c628cf"
+    },
+    {
+      "check": "第 10 轮房内链弧失败对照",
+      "path": "r10_stills/sheet_chain_arc.jpg",
+      "sha256": "207d2e43b7fa05c8cc7703832d6a7f15a136ed939a060710230e15749f0d504e"
+    },
+    {
+      "check": "第 10 轮有效甩击和入房场景对照",
+      "path": "r10_stills/sheet_enter.jpg",
+      "sha256": "a6019e989999d38f4cf9c39212dbfd4ee3548718ae5d5cf51cb02a236dd35029"
+    }
+  ]
+}

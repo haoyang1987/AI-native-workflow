@@ -1,0 +1,315 @@
+{
+ "task": "K1_CLIP_WINRATE P3 主表复跑 r2_asof",
+ "status": "PASS",
+ "authority": "浩洋定按最新可用截止日复跑（Jarvis 转达）",
+ "as_of": "2026-11-10",
+ "as_of_basis": {
+  "method": "c0：KOA 付费桶近 21 天日合计（花费/安装/D0 收入/总收入 _C/素材数）；c1：近 10 天 App×渠道日花费与 D0 收入；两源各查一遍",
+  "latest_date_adclaw": "2026-11-10",
+  "latest_date_datalens": "2026-11-10",
+  "gap_check": "11-10 花费 19,264（近 21 天 16,590～35,763，中位 19,646）、安装 3,380、D0 收入 1,933，无明显缺口；主力渠道（Global FB/Google/CPE/Other、军团 FB/Google/Other）11-10 均有正常量级；Test SourceGroup 间歇投放不计缺口；11-11 无数据",
+  "decision": "两源最新日一致且无缺口 → as_of=2026-11-10；成熟掩码 D3≤11-06、D7≤11-02、D30≤10-10",
+  "limit": "最新日后仍可能有渠道花费回溯修正"
+ },
+ "config_unchanged": {
+  "params": "p1/params.json 未改（as_of 仅在 compute_r2.py 内覆盖）",
+  "multipliers": "p1/multipliers.csv 未改",
+  "gate": "3000 / 30 天",
+  "align_window": "30 天",
+  "override": "p3/registry_fix/material_registry_override.csv"
+ },
+ "scope": "主表 P3V1-001～004；参考表不重跑",
+ "dual_source": {
+  "result": "一致：5 组查询 4,913 格 AdClaw=DataLens 差异 0，行键差异 0，无截断，无单源数据",
+  "queries": [
+   {
+    "query": "c0_latest",
+    "rows_adclaw": "21",
+    "rows_datalens": "21",
+    "adclaw_truncated": "False",
+    "datalens_rowCount": "21",
+    "key_mismatch": "0",
+    "cells_compared": "147",
+    "cells_diff": "0",
+    "max_abs_diff": "0",
+    "status": "一致（差异=0）"
+   },
+   {
+    "query": "c1_sg",
+    "rows_adclaw": "90",
+    "rows_datalens": "90",
+    "adclaw_truncated": "False",
+    "datalens_rowCount": "90",
+    "key_mismatch": "0",
+    "cells_compared": "180",
+    "cells_diff": "0",
+    "max_abs_diff": "0",
+    "status": "一致（差异=0）"
+   },
+   {
+    "query": "q1",
+    "rows_adclaw": "6",
+    "rows_datalens": "6",
+    "adclaw_truncated": "False",
+    "datalens_rowCount": "6",
+    "key_mismatch": "0",
+    "cells_compared": "30",
+    "cells_diff": "0",
+    "max_abs_diff": "0",
+    "status": "一致（差异=0）"
+   },
+   {
+    "query": "q2",
+    "rows_adclaw": "277",
+    "rows_datalens": "277",
+    "adclaw_truncated": "False",
+    "datalens_rowCount": "277",
+    "key_mismatch": "0",
+    "cells_compared": "1385",
+    "cells_diff": "0",
+    "max_abs_diff": "0",
+    "status": "一致（差异=0）"
+   },
+   {
+    "query": "q3",
+    "rows_adclaw": "1057",
+    "rows_datalens": "1057",
+    "adclaw_truncated": "False",
+    "datalens_rowCount": "1057",
+    "key_mismatch": "0",
+    "cells_compared": "3171",
+    "cells_diff": "0",
+    "max_abs_diff": "0",
+    "status": "一致（差异=0）"
+   }
+  ],
+  "conflicts": 0
+ },
+ "vs_asof1103": {
+  "file": "p3/r2_asof/vs_asof1103.csv",
+  "summary": "窗内所有指标（花费/安装/CPI/ROI/D360_est/差/比/区间）与 11-03 版本相同；变化仅 days_live +7、16680A01 累计付费 +0.15、as_of",
+  "D06_gate": {
+   "old": "否（1834.62）",
+   "new": "否（1834.62，最后付费日 10-15）"
+  },
+  "A02_gate": {
+   "old": "否（536.90）",
+   "new": "否（536.90，最后付费日 06-11）"
+  },
+  "evidence_level_changes": "无（001 观察到；002/003/004 尚不能判断）"
+ },
+ "main_results": [
+  {
+   "pair_id": "P3V1-001",
+   "evidence": "观察到",
+   "gate": "是/是",
+   "life_cost": "37217.77/7878.8",
+   "spend_30d": "29920.79/2203.24",
+   "delta_roi_d7": "0.049",
+   "ratio_roi_d7": "1.452",
+   "delta_roi_d30": "0.159",
+   "ratio_roi_d30": "2.374",
+   "delta_d360_est": "0.4845",
+   "ratio_d360_est": "2.349"
+  },
+  {
+   "pair_id": "P3V1-002",
+   "evidence": "尚不能判断",
+   "gate": "是/否",
+   "life_cost": "5020.91/1834.62",
+   "spend_30d": "5020.91/1770.66",
+   "delta_roi_d7": "-0.0222",
+   "ratio_roi_d7": "0.665",
+   "delta_roi_d30": "-0.0295",
+   "ratio_roi_d30": "0.599",
+   "delta_d360_est": "-0.0916",
+   "ratio_d360_est": "0.599"
+  },
+  {
+   "pair_id": "P3V1-003",
+   "evidence": "尚不能判断",
+   "gate": "否/否",
+   "life_cost": "/",
+   "spend_30d": "/",
+   "delta_roi_d7": "",
+   "ratio_roi_d7": "",
+   "delta_roi_d30": "",
+   "ratio_roi_d30": "",
+   "delta_d360_est": "",
+   "ratio_d360_est": ""
+  },
+  {
+   "pair_id": "P3V1-004",
+   "evidence": "尚不能判断",
+   "gate": "是/否",
+   "life_cost": "8097.87/536.9",
+   "spend_30d": "3452.56/536.9",
+   "delta_roi_d7": "-0.1405",
+   "ratio_roi_d7": "0.04",
+   "delta_roi_d30": "-0.2513",
+   "ratio_roi_d30": "0.023",
+   "delta_d360_est": "-0.7844",
+   "ratio_d360_est": "0.016"
+  }
+ ],
+ "hard_gates": {
+  "config_unchanged": true,
+  "dual_source_zero_diff": true,
+  "no_truncation": true,
+  "evidence_sha_mac_box_match": true,
+  "p3_other_files_untouched": true,
+  "no_ignis_no_upload_no_message": true,
+  "lock_removed": true
+ },
+ "evidence": [
+  {
+   "path": "p3/r2_asof/P3_main_pairs_asof1110.csv",
+   "sha256_box": "16a9e9b002b04ba73b75fc9e90e16d79f86933150191e1623ca196618eb26472",
+   "sha256_mac": "16a9e9b002b04ba73b75fc9e90e16d79f86933150191e1623ca196618eb26472",
+   "match": true
+  },
+  {
+   "path": "p3/r2_asof/STATUS.md",
+   "sha256_box": "4ce4c5d1741600843bf871023869283a6cddcab3103a2e2400f8e72f7da9c2e8",
+   "sha256_mac": "4ce4c5d1741600843bf871023869283a6cddcab3103a2e2400f8e72f7da9c2e8",
+   "match": true
+  },
+  {
+   "path": "p3/r2_asof/dual_source_check.csv",
+   "sha256_box": "e7ee7aa6cc58acb4faecd28c95089a58b42562ca101aa3334dfc4cce67e9ff12",
+   "sha256_mac": "e7ee7aa6cc58acb4faecd28c95089a58b42562ca101aa3334dfc4cce67e9ff12",
+   "match": true
+  },
+  {
+   "path": "p3/r2_asof/dual_source_diffs.csv",
+   "sha256_box": "0cd63a97b42d487ce87726757113d2a89d893dbfc3abd71d970034a71740df26",
+   "sha256_mac": "0cd63a97b42d487ce87726757113d2a89d893dbfc3abd71d970034a71740df26",
+   "match": true
+  },
+  {
+   "path": "p3/r2_asof/raw/c0_latest_ac.json",
+   "sha256_box": "ef4648eb800495c513c747dca629240f9fd9cb4eff76a0ba4e895d71771adfa7",
+   "sha256_mac": "ef4648eb800495c513c747dca629240f9fd9cb4eff76a0ba4e895d71771adfa7",
+   "match": true
+  },
+  {
+   "path": "p3/r2_asof/raw/c0_latest_dl.json",
+   "sha256_box": "5ea5d7d111d116602fd2d07f306716e37d6e91a203a99f818f40796a7a01d1ba",
+   "sha256_mac": "5ea5d7d111d116602fd2d07f306716e37d6e91a203a99f818f40796a7a01d1ba",
+   "match": true
+  },
+  {
+   "path": "p3/r2_asof/raw/c1_sg_ac.json",
+   "sha256_box": "a6fe31678dbd2db2d30f08b9d5c6283937fde967e3a95f77bcdb0bfd18798f24",
+   "sha256_mac": "a6fe31678dbd2db2d30f08b9d5c6283937fde967e3a95f77bcdb0bfd18798f24",
+   "match": true
+  },
+  {
+   "path": "p3/r2_asof/raw/c1_sg_dl.json",
+   "sha256_box": "b1ff2c92f922dcdb804c93f7b703443cfa2076d9bad4cc013cbe449fd5a4a44f",
+   "sha256_mac": "b1ff2c92f922dcdb804c93f7b703443cfa2076d9bad4cc013cbe449fd5a4a44f",
+   "match": true
+  },
+  {
+   "path": "p3/r2_asof/raw/pulled_at.txt",
+   "sha256_box": "2833aa08f12f80f1cca1d68ca3bb57db68b5f7d8dccd24898a3e409250c31e54",
+   "sha256_mac": "2833aa08f12f80f1cca1d68ca3bb57db68b5f7d8dccd24898a3e409250c31e54",
+   "match": true
+  },
+  {
+   "path": "p3/r2_asof/raw/q1_ac.json",
+   "sha256_box": "cc0b50817393fef59c61bf990141deaa0799f7e6fc09c8dfc47190bf8c64625f",
+   "sha256_mac": "cc0b50817393fef59c61bf990141deaa0799f7e6fc09c8dfc47190bf8c64625f",
+   "match": true
+  },
+  {
+   "path": "p3/r2_asof/raw/q1_dl.json",
+   "sha256_box": "1347b7143ee2dae4b3c4e48564f180895f21644d4baf1582e0fb57f70229234a",
+   "sha256_mac": "1347b7143ee2dae4b3c4e48564f180895f21644d4baf1582e0fb57f70229234a",
+   "match": true
+  },
+  {
+   "path": "p3/r2_asof/raw/q2_ac.json",
+   "sha256_box": "3dcda5c4514026a78e36478f537287528aae4aad7b1d4cde96ff51c8696f0e29",
+   "sha256_mac": "3dcda5c4514026a78e36478f537287528aae4aad7b1d4cde96ff51c8696f0e29",
+   "match": true
+  },
+  {
+   "path": "p3/r2_asof/raw/q2_dl.json",
+   "sha256_box": "f9956851e1a1f8e5709c87fcccdd3638db0e644eb1b2f95a5828c2c322e19d29",
+   "sha256_mac": "f9956851e1a1f8e5709c87fcccdd3638db0e644eb1b2f95a5828c2c322e19d29",
+   "match": true
+  },
+  {
+   "path": "p3/r2_asof/raw/q3_ac.json",
+   "sha256_box": "7bf5c65d070c5499b69faa3d03b23cd2955b5dacd406104e9003626c1f6e891b",
+   "sha256_mac": "7bf5c65d070c5499b69faa3d03b23cd2955b5dacd406104e9003626c1f6e891b",
+   "match": true
+  },
+  {
+   "path": "p3/r2_asof/raw/q3_dl.json",
+   "sha256_box": "81646a0c0ba016e7cef03495975dc5a7582c7e3fde02a09a8b34acdb68bae10b",
+   "sha256_mac": "81646a0c0ba016e7cef03495975dc5a7582c7e3fde02a09a8b34acdb68bae10b",
+   "match": true
+  },
+  {
+   "path": "p3/r2_asof/sql/c0_latest.sql",
+   "sha256_box": "f9ba4c3619973961e3036447fb91296f8bcc81867661e67c1e39ea0a5842eea0",
+   "sha256_mac": "f9ba4c3619973961e3036447fb91296f8bcc81867661e67c1e39ea0a5842eea0",
+   "match": true
+  },
+  {
+   "path": "p3/r2_asof/sql/c1_sg.sql",
+   "sha256_box": "1b2fcb6dcd389673a9d4cf4f8e313140773e43a3e18452e737823dad1be9c4dd",
+   "sha256_mac": "1b2fcb6dcd389673a9d4cf4f8e313140773e43a3e18452e737823dad1be9c4dd",
+   "match": true
+  },
+  {
+   "path": "p3/r2_asof/sql/q1.sql",
+   "sha256_box": "4bad3e83c34186885c33bbac101c9834c1ec5f51f3e3207612bdbfd5c4858321",
+   "sha256_mac": "4bad3e83c34186885c33bbac101c9834c1ec5f51f3e3207612bdbfd5c4858321",
+   "match": true
+  },
+  {
+   "path": "p3/r2_asof/sql/q2.sql",
+   "sha256_box": "e9c02a7eb322942da0e6bb6aa7ca737f1bb82c6d5fe406d43b1c9f2bfd6da3bb",
+   "sha256_mac": "e9c02a7eb322942da0e6bb6aa7ca737f1bb82c6d5fe406d43b1c9f2bfd6da3bb",
+   "match": true
+  },
+  {
+   "path": "p3/r2_asof/sql/q3.sql",
+   "sha256_box": "84226c85120a82fcf06ac883ee33242a9db79f975e7543b589811ef76bdbe6e3",
+   "sha256_mac": "84226c85120a82fcf06ac883ee33242a9db79f975e7543b589811ef76bdbe6e3",
+   "match": true
+  },
+  {
+   "path": "p3/r2_asof/vs_asof1103.csv",
+   "sha256_box": "c71cdd783d8bda36d4645b5f87f9dae7debb034100dc69b87c2d0347484ef7c0",
+   "sha256_mac": "c71cdd783d8bda36d4645b5f87f9dae7debb034100dc69b87c2d0347484ef7c0",
+   "match": true
+  },
+  {
+   "path": "p3/r2_asof/work/compute_r2.py",
+   "sha256_box": "d2e4a7aeda2244777d8613c896d9069591c3d7dd640eed4bb07db092c94d6209",
+   "sha256_mac": "d2e4a7aeda2244777d8613c896d9069591c3d7dd640eed4bb07db092c94d6209",
+   "match": true
+  },
+  {
+   "path": "p3/r2_asof/work/run.sh",
+   "sha256_box": "5869ae10ad1b1b476902923d477932c2085063170b48e7feb6d278e34ef0411b",
+   "sha256_mac": "5869ae10ad1b1b476902923d477932c2085063170b48e7feb6d278e34ef0411b",
+   "match": true
+  },
+  {
+   "path": "p3/r2_asof/work/vs_old.py",
+   "sha256_box": "f29d3c6e5d0c2e0641b9e2233a99883b6e4c3d80199281322a9a216a32f6c6e5",
+   "sha256_mac": "f29d3c6e5d0c2e0641b9e2233a99883b6e4c3d80199281322a9a216a32f6c6e5",
+   "match": true
+  }
+ ],
+ "mac_dir": "~/k1_cw/p3r2（原始返回与 SQL）；~/k1_cw/p3r2/out（box 产物镜像）",
+ "bundle": {
+  "sha256": "025499a5175adc76ea321d2093fe9a824869aafa32913689a9148cc86598a0f5",
+  "note": "含 Mac tar 产生的 ._ 元数据文件，box 侧已删除，不计入证据"
+ }
+}

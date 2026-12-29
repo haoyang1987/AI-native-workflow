@@ -1,0 +1,28 @@
+{
+  "chat_name": "SLG线上及新品监控",
+  "chat_id": "oc_086fff1d4c4495841ad8dd91acb7fd52",
+  "identity": "user",
+  "early": {
+    "before_CST": "2026-11-19 00:00:00",
+    "command": "lark-cli im +chat-messages-list --as user --chat-id oc_086fff1d4c4495841ad8dd91acb7fd52 --end 2026-11-19T00:00:00+08:00 --page-size 50 --page-all --page-limit 1000 --order desc --no-reactions",
+    "messages": 1718,
+    "pages": 35,
+    "complete": true,
+    "has_more": false,
+    "page_token": "",
+    "raw": "raw/MONITOR_HISTORY_BEFORE_20261119.json"
+  },
+  "recent": {
+    "start_CST": "2026-11-19 00:00:00",
+    "messages": 5,
+    "pages": 1,
+    "complete": true,
+    "has_more": false,
+    "page_token": "",
+    "basis": "本轮原生CLI实时返回已核，与既有采集5条吻合；正文复用raw/RELEVANT_MESSAGES.jsonl，未再拷重复正文"
+  },
+  "total": 1723,
+  "earliest_CST": "2023-07-14 14:26",
+  "latest_CST": "2026-11-25 17:25",
+  "limitation": "只穷尽当前用户身份的服务端可见历史；删除、不可见内容与更早未知历史不在证明范围。position不是消息数量。"
+}

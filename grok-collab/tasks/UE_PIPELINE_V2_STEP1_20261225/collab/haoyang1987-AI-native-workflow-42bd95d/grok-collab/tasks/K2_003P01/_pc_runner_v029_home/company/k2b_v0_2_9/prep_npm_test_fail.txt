@@ -1,0 +1,61 @@
+
+> wos1-three-v1@1.2.0 test
+> node tools/build_v12.mjs && node tools/test_v12.mjs
+
+{
+  "bytes": 922501,
+  "distSha": "88314972d920b7ca499516c0988a3d3d4efe989ef199d970343d38d474cc25c1",
+  "configSha": "1c83bc65c1cff0c0f12242ed44a93bd0848d9c499a4b04c449b50df524d582aa",
+  "output": "C:\\Users\\Administrator\\playable_k2\\k2b_v0_2_9\\dist\\K2_003P01_K2B_v0.2.9.html",
+  "box": "(not copied)"
+}
+{
+  "status": "FAIL",
+  "failures": 1,
+  "fails": [
+    "dist exists"
+  ],
+  "configSha": "1c83bc65c1cff0c0f12242ed44a93bd0848d9c499a4b04c449b50df524d582aa",
+  "checks": [
+    {
+      "name": "config.ts SHA exact lock 1c83bc65 (v0.2.2 zero diff)",
+      "ok": true,
+      "detail": "1c83bc65c1cff0c0f12242ed44a93bd0848d9c499a4b04c449b50df524d582aa"
+    },
+    {
+      "name": "lock file cfg_lock_1C83BC65 matches expected",
+      "ok": true,
+      "detail": "1c83bc65c1cff0c0f12242ed44a93bd0848d9c499a4b04c449b50df524d582aa"
+    },
+    {
+      "name": "config contains payDwell: 0.4",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "only payDwell differs from baseline 460b7249",
+      "ok": true,
+      "detail": "stripped=460b7249e8f8c934ee2871a2db659287a5afe971be6c266e557fdbfc8380a560"
+    },
+    {
+      "name": "prices unchanged u_guard.cost 150",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "prices unchanged u_cutter 150/200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "milestones cumSpend [300,300]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "dist exists",
+      "ok": false,
+      "detail": ""
+    }
+  ]
+}

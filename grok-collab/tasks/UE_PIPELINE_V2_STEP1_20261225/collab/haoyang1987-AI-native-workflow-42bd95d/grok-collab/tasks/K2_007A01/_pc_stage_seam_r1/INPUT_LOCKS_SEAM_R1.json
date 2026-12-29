@@ -1,0 +1,89 @@
+{
+  "note": "SEAM_R1 按 2026-11-29 11:04 浩洋「先修 26 秒接缝，再给你看」落笔的输入锁。正式开工由 Codex 写入 W\\INPUT_LOCKS_SEAM_R1.json 并现场全量重核。本文件本身不启动会话。",
+  "authorized": "2026-11-29 11:04 Asia/Shanghai 浩洋选择：先修 26 秒接缝，再给你看；不开上色。2026-11-29 11:11 父端核三份片 SHA 后落笔 BRIEF 与锁，派素材制作预检开制。",
+  "stage": "SEAM_R1",
+  "hop": 1,
+  "model": "gpt-6.2-astra",
+  "effort": "ultra",
+  "service_tier": "default",
+  "priority_open": false,
+  "editable_range": {
+    "unit": "full_film_1indexed_30fps",
+    "frozen_0_26_frames": "1-780",
+    "editable_S07_frames": "781-960",
+    "editable_S07_rg6_time": "0.000s-6.000s",
+    "editable_S07_frame_count": 180,
+    "locked_tail_frames": "961-1525",
+    "locked_tail_rg6_time": "6.000s-24.833333s",
+    "locked_tail_frame_count": 565,
+    "note": "切点以帧表 6.000s 为准，不要用 BRIEF_RG6 叙述中的 6.5s 当切点。"
+  },
+  "film_0_26": {
+    "box_path": "/workspace/tasks/K2_007A01/greybox_full/out/K2_007A01_full_0-26.mp4",
+    "sha256": "2a1c82f0b319922c5ab62d8c0ac9abb04fae84901a1ab2cfb5561d486d05c169",
+    "spec": "26.000s / 780 frames / 30fps / 720x900",
+    "role": "已冻前半，只读拼接，禁止改写"
+  },
+  "film_rg6": {
+    "box_path": "/workspace/tasks/K2_007A01/greybox_rg6_hop2_checkout/out/K2_007A01_v0_rg6_S07-S10.mp4",
+    "sha256": "e514d241d51f56fcd4bc4c39512dc9fce7470fb4fd4d6b25b8beede0cb05a7f9",
+    "spec": "24.833333s / 745 frames / 30fps / 720x900",
+    "role": "已锁 RG6 成片；S08-S10（t>=6.000s，565帧）流拷来源，禁止回写"
+  },
+  "film_full_preview": {
+    "box_path": "/workspace/tasks/K2_007A01/greybox_full_stitch_rg6/out/K2_007A01_v0_full.mp4",
+    "sha256": "32ebe4614b250e0a014d326dc662d5b159a9d153dec7062d495d93ea5538907e",
+    "spec": "50.833333s / 1525 frames / 30fps / 720x900",
+    "role": "17:43 盒上预览拼接原件，只读对照，禁止覆盖"
+  },
+  "work_rg6": {
+    "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg6\\work\\K2_007A01_rerender_rg6.blend",
+    "sha256": "604f8211f606f8e18186d7c94e66f8eee4e672e288e15c4e6c91aaf3e987ea43",
+    "role": "本轮唯一起点，只读复制到新 W 后先核 SHA 再改，不得回写"
+  },
+  "exit_rg6": {
+    "box_path": "/workspace/tasks/K2_007A01/greybox_rg6_hop2_checkout/EXIT_RG6.json",
+    "sha256": "7cb839a735a110c27f2bdf7a16c47976068e2d4f8cafe02cb70cd620f279e21c",
+    "role": "RG6 官方 EXIT 只读"
+  },
+  "status_rg6": {
+    "box_path": "/workspace/tasks/K2_007A01/greybox_rg6_hop2_checkout/STATUS.md",
+    "sha256": "f1719779435d6bb1714f0f850897a0e322efec71babaed35e9636f5a4d7d0908"
+  },
+  "assembled": {
+    "path": "C:\\Users\\Administrator\\k2_scn01\\v3e_r9_build\\K2_SCN01_assembled_v3e_r9.blend",
+    "sha256": "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297"
+  },
+  "modules": {
+    "path": "C:\\Users\\Administrator\\k2_scn01\\v3e_r9_build\\K2_SCN01_modules_v3e_r9.blend",
+    "sha256": "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399"
+  },
+  "new_W": {
+    "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_seam_r1",
+    "work_blend": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_seam_r1\\work\\K2_007A01_seam_r1.blend",
+    "box_delivery": "/workspace/tasks/K2_007A01/greybox_seam_r1/"
+  },
+  "do_not_touch": [
+    "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg6\\work\\K2_007A01_rerender_rg6.blend",
+    "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg5",
+    "/workspace/tasks/K2_007A01/greybox_full_stitch_rg6/",
+    "/workspace/tasks/K2_007A01/greybox_full/out/K2_007A01_full_0-26.mp4",
+    "/workspace/tasks/K2_007A01/greybox_rg6_hop2_checkout/out/K2_007A01_v0_rg6_S07-S10.mp4",
+    "/Users/zhaohaoyang/Documents/Codex/2026-11-29/006_workflow_v2_impl_v1_3_effect_2"
+  ],
+  "not_resume_of": [
+    "01a220d7-8c28-7160-b917-4939d3ee58ae",
+    "01a21faa-8829-74a3-882a-73268b8c21d4",
+    "01a21e20-c5bf-7972-a599-7a834fc17977",
+    "01a2087e-b17d-7d23-bc62-2fdadae911e8"
+  ],
+  "rule_agents": {
+    "path": "/workspace/tasks/_rules/AGENTS.md",
+    "sha256": "e3f6632dcd15fd9e1424f33ef153eacaa3c877259eba537993a3ae39fd83f34b",
+    "note": "2026-11-29 只读现网；不得回写规则文件。"
+  },
+  "rule_k2": {
+    "path": "/workspace/tasks/_rules/K2.md",
+    "sha256": "6e0eb753a21f6647ee2fbc77847f207b21dfcc562028434f976cd2dfc40c6505"
+  }
+}

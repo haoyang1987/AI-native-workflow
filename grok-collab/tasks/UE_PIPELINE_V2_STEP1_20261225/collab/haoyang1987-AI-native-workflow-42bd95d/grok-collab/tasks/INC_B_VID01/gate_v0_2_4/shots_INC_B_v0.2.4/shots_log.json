@@ -1,0 +1,1104 @@
+{
+  "package": "INC_B_P01_v0.2.4",
+  "distSha": "3DB6901918F40EF1F99D11D832A822C8CFF11E7CA17669599A5F4E8C526B915D",
+  "configSha": "C8ACDEC03E4CB7256D2DCA5F2E520E6B71D369B4894680513F0C97FCB38C557E",
+  "viewport": {
+    "width": 720,
+    "height": 1280
+  },
+  "debugOverlayOff": true,
+  "shots": [
+    {
+      "file": "E0_open_truck.png",
+      "event": "openingSweepStart",
+      "eventTime": 1.1832999999999998,
+      "relativeOpeningSec": 1.1832999999999998,
+      "relativeOrderSec": null,
+      "state": {
+        "stage": "S0",
+        "order": {
+          "n": 0,
+          "target": 2,
+          "index": 0
+        },
+        "raid": {
+          "spawned": false,
+          "alive": 0,
+          "hp": []
+        },
+        "defense": {
+          "timeLeft": 0,
+          "autoCleared": false
+        },
+        "territory": {
+          "scale": 1
+        },
+        "truck": {
+          "phase": "idle",
+          "t": 0,
+          "x": 32,
+          "z": 0.7,
+          "speed": 0,
+          "brakeT": 0,
+          "stopped": false,
+          "intercepted": false
+        },
+        "lootCount": 0,
+        "cta": false,
+        "display": {
+          "raidCamera": false,
+          "shopCamera": false,
+          "returnActive": false,
+          "returnPending": false,
+          "ambushGlow": false,
+          "openingSweep": true,
+          "openingSweepT": 1.183,
+          "openingSweepSkipped": false,
+          "truckPulse": false,
+          "truckPulseKind": "",
+          "truckVisible": true
+        },
+        "shop": {
+          "shown": false,
+          "choice": null
+        },
+        "orderToCtaStart": 0,
+        "orderToCtaSec": null,
+        "guard": {
+          "active": false
+        },
+        "boxes": {
+          "total": 0,
+          "grabbed": 0,
+          "rescued": 0,
+          "lost": 0,
+          "income": 0
+        },
+        "autoLoad": {
+          "count": 0,
+          "target": 4,
+          "t": 0
+        }
+      },
+      "events": [
+        {
+          "t": 0,
+          "name": "openingSweepStart"
+        }
+      ],
+      "debugOverlayCount": 0,
+      "bytes": 502881
+    },
+    {
+      "file": "E1_kitchen_truck.png",
+      "event": "legToTable",
+      "eventTime": 5.566500000000014,
+      "relativeOpeningSec": 5.566500000000014,
+      "relativeOrderSec": null,
+      "state": {
+        "stage": "S0",
+        "order": {
+          "n": 0,
+          "target": 2,
+          "index": 0
+        },
+        "raid": {
+          "spawned": false,
+          "alive": 0,
+          "hp": []
+        },
+        "defense": {
+          "timeLeft": 0,
+          "autoCleared": false
+        },
+        "territory": {
+          "scale": 1
+        },
+        "truck": {
+          "phase": "idle",
+          "t": 0,
+          "x": 32,
+          "z": 0.7,
+          "speed": 0,
+          "brakeT": 0,
+          "stopped": false,
+          "intercepted": false
+        },
+        "lootCount": 0,
+        "cta": false,
+        "display": {
+          "raidCamera": false,
+          "shopCamera": false,
+          "returnActive": false,
+          "returnPending": false,
+          "ambushGlow": false,
+          "openingSweep": false,
+          "openingSweepT": 2,
+          "openingSweepSkipped": false,
+          "truckPulse": false,
+          "truckPulseKind": "",
+          "truckVisible": true
+        },
+        "shop": {
+          "shown": false,
+          "choice": null
+        },
+        "orderToCtaStart": 0,
+        "orderToCtaSec": null,
+        "guard": {
+          "active": false
+        },
+        "boxes": {
+          "total": 0,
+          "grabbed": 0,
+          "rescued": 0,
+          "lost": 0,
+          "income": 0
+        },
+        "autoLoad": {
+          "count": 0,
+          "target": 4,
+          "t": 0
+        }
+      },
+      "events": [
+        {
+          "t": 0,
+          "name": "openingSweepStart"
+        },
+        {
+          "t": 2.017,
+          "name": "openingSweepEnd"
+        },
+        {
+          "t": 2.1,
+          "name": "firstHit"
+        },
+        {
+          "t": 2.533,
+          "name": "firstHit"
+        },
+        {
+          "t": 2.967,
+          "name": "bearDefeated"
+        },
+        {
+          "t": 2.967,
+          "name": "firstHit"
+        },
+        {
+          "t": 3.4,
+          "name": "firstHit"
+        },
+        {
+          "t": 3.4,
+          "name": "legPickup"
+        },
+        {
+          "t": 5.15,
+          "name": "legToTable"
+        }
+      ],
+      "debugOverlayCount": 0,
+      "bytes": 589541
+    },
+    {
+      "file": "E2_load_pulse.png",
+      "event": "orderShown",
+      "eventTime": 5.983200000000018,
+      "relativeOpeningSec": 5.983200000000018,
+      "relativeOrderSec": 0.383,
+      "state": {
+        "stage": "S1",
+        "order": {
+          "n": 1,
+          "target": 2,
+          "index": 0
+        },
+        "raid": {
+          "spawned": false,
+          "alive": 0,
+          "hp": []
+        },
+        "defense": {
+          "timeLeft": 0,
+          "autoCleared": false
+        },
+        "territory": {
+          "scale": 1
+        },
+        "truck": {
+          "phase": "idle",
+          "t": 0,
+          "x": 32,
+          "z": 0.7,
+          "speed": 0,
+          "brakeT": 0,
+          "stopped": false,
+          "intercepted": false
+        },
+        "lootCount": 0,
+        "cta": false,
+        "display": {
+          "raidCamera": false,
+          "shopCamera": false,
+          "returnActive": false,
+          "returnPending": false,
+          "ambushGlow": true,
+          "openingSweep": false,
+          "openingSweepT": 2,
+          "openingSweepSkipped": false,
+          "truckPulse": true,
+          "truckPulseKind": "orderShown",
+          "truckVisible": true
+        },
+        "shop": {
+          "shown": false,
+          "choice": null
+        },
+        "orderToCtaStart": 5.583100000000013,
+        "orderToCtaSec": null,
+        "guard": {
+          "active": false
+        },
+        "boxes": {
+          "total": 0,
+          "grabbed": 0,
+          "rescued": 0,
+          "lost": 0,
+          "income": 0
+        },
+        "autoLoad": {
+          "count": 0,
+          "target": 4,
+          "t": 0
+        }
+      },
+      "events": [
+        {
+          "t": 0,
+          "name": "openingSweepStart"
+        },
+        {
+          "t": 2.017,
+          "name": "openingSweepEnd"
+        },
+        {
+          "t": 2.1,
+          "name": "firstHit"
+        },
+        {
+          "t": 2.533,
+          "name": "firstHit"
+        },
+        {
+          "t": 2.967,
+          "name": "bearDefeated"
+        },
+        {
+          "t": 2.967,
+          "name": "firstHit"
+        },
+        {
+          "t": 3.4,
+          "name": "firstHit"
+        },
+        {
+          "t": 3.4,
+          "name": "legPickup"
+        },
+        {
+          "t": 5.15,
+          "name": "legToTable"
+        },
+        {
+          "t": 5.583,
+          "name": "orderShown"
+        }
+      ],
+      "debugOverlayCount": 0,
+      "bytes": 582850
+    },
+    {
+      "file": "V1_cam_follow_ambush.png",
+      "event": "raidStart",
+      "eventTime": 6.333100000000022,
+      "relativeOpeningSec": 6.333100000000022,
+      "relativeOrderSec": 0.733,
+      "state": {
+        "stage": "S2",
+        "order": {
+          "n": 1,
+          "target": 2,
+          "index": 0
+        },
+        "raid": {
+          "spawned": true,
+          "alive": 4,
+          "hp": [
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        "defense": {
+          "timeLeft": 0,
+          "autoCleared": false
+        },
+        "territory": {
+          "scale": 1
+        },
+        "truck": {
+          "phase": "approach",
+          "t": 0.222,
+          "x": 33.64,
+          "z": 0.7,
+          "speed": 4.933,
+          "brakeT": 0,
+          "stopped": false,
+          "intercepted": false
+        },
+        "lootCount": 0,
+        "cta": false,
+        "display": {
+          "raidCamera": true,
+          "shopCamera": false,
+          "returnActive": false,
+          "returnPending": false,
+          "ambushGlow": true,
+          "openingSweep": false,
+          "openingSweepT": 2,
+          "openingSweepSkipped": false,
+          "truckPulse": true,
+          "truckPulseKind": "orderShown",
+          "truckVisible": true
+        },
+        "shop": {
+          "shown": false,
+          "choice": null
+        },
+        "orderToCtaStart": 5.583100000000013,
+        "orderToCtaSec": null,
+        "guard": {
+          "active": false
+        },
+        "boxes": {
+          "total": 0,
+          "grabbed": 0,
+          "rescued": 0,
+          "lost": 0,
+          "income": 0
+        },
+        "autoLoad": {
+          "count": 0,
+          "target": 4,
+          "t": 0
+        }
+      },
+      "events": [
+        {
+          "t": 2.017,
+          "name": "openingSweepEnd"
+        },
+        {
+          "t": 2.1,
+          "name": "firstHit"
+        },
+        {
+          "t": 2.533,
+          "name": "firstHit"
+        },
+        {
+          "t": 2.967,
+          "name": "bearDefeated"
+        },
+        {
+          "t": 2.967,
+          "name": "firstHit"
+        },
+        {
+          "t": 3.4,
+          "name": "firstHit"
+        },
+        {
+          "t": 3.4,
+          "name": "legPickup"
+        },
+        {
+          "t": 5.15,
+          "name": "legToTable"
+        },
+        {
+          "t": 5.583,
+          "name": "orderShown"
+        },
+        {
+          "t": 6,
+          "name": "raidStart"
+        },
+        {
+          "t": 6,
+          "name": "banditFadeIn"
+        },
+        {
+          "t": 6.017,
+          "name": "truckDepart"
+        }
+      ],
+      "debugOverlayCount": 0,
+      "bytes": 459413
+    },
+    {
+      "file": "V2a_ambush_1.png",
+      "event": "truckIntercepted",
+      "eventTime": 7.982900000000041,
+      "relativeOpeningSec": 7.982900000000041,
+      "relativeOrderSec": 2.383,
+      "state": {
+        "stage": "S2",
+        "order": {
+          "n": 1,
+          "target": 2,
+          "index": 0
+        },
+        "raid": {
+          "spawned": true,
+          "alive": 4,
+          "hp": [
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        "defense": {
+          "timeLeft": 0,
+          "autoCleared": false
+        },
+        "territory": {
+          "scale": 1
+        },
+        "truck": {
+          "phase": "intercept",
+          "t": 1.152,
+          "x": 40.52,
+          "z": 0.7,
+          "speed": 0,
+          "brakeT": 0.22,
+          "stopped": true,
+          "intercepted": true
+        },
+        "lootCount": 0,
+        "cta": false,
+        "display": {
+          "raidCamera": true,
+          "shopCamera": false,
+          "returnActive": false,
+          "returnPending": false,
+          "ambushGlow": false,
+          "openingSweep": false,
+          "openingSweepT": 2,
+          "openingSweepSkipped": false,
+          "truckPulse": false,
+          "truckPulseKind": "orderShown",
+          "truckVisible": true
+        },
+        "shop": {
+          "shown": false,
+          "choice": null
+        },
+        "orderToCtaStart": 5.583100000000013,
+        "orderToCtaSec": null,
+        "guard": {
+          "active": false
+        },
+        "boxes": {
+          "total": 2,
+          "grabbed": 0,
+          "rescued": 0,
+          "lost": 0,
+          "income": 0
+        },
+        "autoLoad": {
+          "count": 0,
+          "target": 4,
+          "t": 0
+        }
+      },
+      "events": [
+        {
+          "t": 2.533,
+          "name": "firstHit"
+        },
+        {
+          "t": 2.967,
+          "name": "bearDefeated"
+        },
+        {
+          "t": 2.967,
+          "name": "firstHit"
+        },
+        {
+          "t": 3.4,
+          "name": "firstHit"
+        },
+        {
+          "t": 3.4,
+          "name": "legPickup"
+        },
+        {
+          "t": 5.15,
+          "name": "legToTable"
+        },
+        {
+          "t": 5.583,
+          "name": "orderShown"
+        },
+        {
+          "t": 6,
+          "name": "raidStart"
+        },
+        {
+          "t": 6,
+          "name": "banditFadeIn"
+        },
+        {
+          "t": 6.017,
+          "name": "truckDepart"
+        },
+        {
+          "t": 7.633,
+          "name": "truckIntercepted"
+        },
+        {
+          "t": 7.633,
+          "name": "raidFail"
+        }
+      ],
+      "debugOverlayCount": 0,
+      "bytes": 362765
+    },
+    {
+      "file": "V2b_ambush_2.png",
+      "event": "banditGrab",
+      "eventTime": 9.182900000000021,
+      "relativeOpeningSec": 9.182900000000021,
+      "relativeOrderSec": 3.583,
+      "state": {
+        "stage": "S3",
+        "order": {
+          "n": 1,
+          "target": 2,
+          "index": 0
+        },
+        "raid": {
+          "spawned": true,
+          "alive": 4,
+          "hp": [
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        "defense": {
+          "timeLeft": 45,
+          "autoCleared": false
+        },
+        "territory": {
+          "scale": 1
+        },
+        "truck": {
+          "phase": "defense",
+          "t": 1.152,
+          "x": 40.52,
+          "z": 0.7,
+          "speed": 0,
+          "brakeT": 0.22,
+          "stopped": true,
+          "intercepted": true
+        },
+        "lootCount": 2,
+        "cta": false,
+        "display": {
+          "raidCamera": true,
+          "shopCamera": false,
+          "returnActive": false,
+          "returnPending": false,
+          "ambushGlow": false,
+          "openingSweep": false,
+          "openingSweepT": 2,
+          "openingSweepSkipped": false,
+          "truckPulse": false,
+          "truckPulseKind": "orderShown",
+          "truckVisible": true
+        },
+        "shop": {
+          "shown": false,
+          "choice": null
+        },
+        "orderToCtaStart": 5.583100000000013,
+        "orderToCtaSec": null,
+        "guard": {
+          "active": false
+        },
+        "boxes": {
+          "total": 2,
+          "grabbed": 2,
+          "rescued": 0,
+          "lost": 0,
+          "income": 0
+        },
+        "autoLoad": {
+          "count": 0,
+          "target": 4,
+          "t": 0
+        }
+      },
+      "events": [
+        {
+          "t": 6,
+          "name": "raidStart"
+        },
+        {
+          "t": 6,
+          "name": "banditFadeIn"
+        },
+        {
+          "t": 6.017,
+          "name": "truckDepart"
+        },
+        {
+          "t": 7.633,
+          "name": "truckIntercepted"
+        },
+        {
+          "t": 7.633,
+          "name": "raidFail"
+        },
+        {
+          "t": 8.9,
+          "name": "defenseStart"
+        },
+        {
+          "t": 8.916,
+          "name": "banditGrab"
+        },
+        {
+          "t": 8.916,
+          "name": "banditGrab:2"
+        },
+        {
+          "t": 8.916,
+          "name": "boxOffTruck"
+        },
+        {
+          "t": 8.933,
+          "name": "banditGrab"
+        },
+        {
+          "t": 8.933,
+          "name": "banditGrab:3"
+        },
+        {
+          "t": 8.933,
+          "name": "boxOffTruck"
+        }
+      ],
+      "debugOverlayCount": 0,
+      "bytes": 363551
+    },
+    {
+      "file": "V2c_ambush_3.png",
+      "event": "boxOffTruck",
+      "eventTime": 9.582800000000013,
+      "relativeOpeningSec": 9.582800000000013,
+      "relativeOrderSec": 3.983,
+      "state": {
+        "stage": "S3",
+        "order": {
+          "n": 1,
+          "target": 2,
+          "index": 0
+        },
+        "raid": {
+          "spawned": true,
+          "alive": 4,
+          "hp": [
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        "defense": {
+          "timeLeft": 45,
+          "autoCleared": false
+        },
+        "territory": {
+          "scale": 1
+        },
+        "truck": {
+          "phase": "defense",
+          "t": 1.152,
+          "x": 40.52,
+          "z": 0.7,
+          "speed": 0,
+          "brakeT": 0.22,
+          "stopped": true,
+          "intercepted": true
+        },
+        "lootCount": 2,
+        "cta": false,
+        "display": {
+          "raidCamera": true,
+          "shopCamera": false,
+          "returnActive": false,
+          "returnPending": false,
+          "ambushGlow": false,
+          "openingSweep": false,
+          "openingSweepT": 2,
+          "openingSweepSkipped": false,
+          "truckPulse": false,
+          "truckPulseKind": "orderShown",
+          "truckVisible": true
+        },
+        "shop": {
+          "shown": false,
+          "choice": null
+        },
+        "orderToCtaStart": 5.583100000000013,
+        "orderToCtaSec": null,
+        "guard": {
+          "active": false
+        },
+        "boxes": {
+          "total": 2,
+          "grabbed": 2,
+          "rescued": 0,
+          "lost": 0,
+          "income": 0
+        },
+        "autoLoad": {
+          "count": 0,
+          "target": 4,
+          "t": 0
+        }
+      },
+      "events": [
+        {
+          "t": 6,
+          "name": "raidStart"
+        },
+        {
+          "t": 6,
+          "name": "banditFadeIn"
+        },
+        {
+          "t": 6.017,
+          "name": "truckDepart"
+        },
+        {
+          "t": 7.633,
+          "name": "truckIntercepted"
+        },
+        {
+          "t": 7.633,
+          "name": "raidFail"
+        },
+        {
+          "t": 8.9,
+          "name": "defenseStart"
+        },
+        {
+          "t": 8.916,
+          "name": "banditGrab"
+        },
+        {
+          "t": 8.916,
+          "name": "banditGrab:2"
+        },
+        {
+          "t": 8.916,
+          "name": "boxOffTruck"
+        },
+        {
+          "t": 8.933,
+          "name": "banditGrab"
+        },
+        {
+          "t": 8.933,
+          "name": "banditGrab:3"
+        },
+        {
+          "t": 8.933,
+          "name": "boxOffTruck"
+        }
+      ],
+      "debugOverlayCount": 0,
+      "bytes": 370355
+    },
+    {
+      "file": "V3_defense_entry.png",
+      "event": "defenseStart",
+      "eventTime": 10.099500000000008,
+      "relativeOpeningSec": 10.099500000000008,
+      "relativeOrderSec": 4.5,
+      "state": {
+        "stage": "S3",
+        "order": {
+          "n": 1,
+          "target": 2,
+          "index": 0
+        },
+        "raid": {
+          "spawned": true,
+          "alive": 4,
+          "hp": [
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        "defense": {
+          "timeLeft": 44,
+          "autoCleared": false
+        },
+        "territory": {
+          "scale": 1
+        },
+        "truck": {
+          "phase": "defense",
+          "t": 1.152,
+          "x": 40.52,
+          "z": 0.7,
+          "speed": 0,
+          "brakeT": 0.22,
+          "stopped": true,
+          "intercepted": true
+        },
+        "lootCount": 2,
+        "cta": false,
+        "display": {
+          "raidCamera": true,
+          "shopCamera": false,
+          "returnActive": false,
+          "returnPending": false,
+          "ambushGlow": false,
+          "openingSweep": false,
+          "openingSweepT": 2,
+          "openingSweepSkipped": false,
+          "truckPulse": false,
+          "truckPulseKind": "orderShown",
+          "truckVisible": true
+        },
+        "shop": {
+          "shown": false,
+          "choice": null
+        },
+        "orderToCtaStart": 5.583100000000013,
+        "orderToCtaSec": null,
+        "guard": {
+          "active": false
+        },
+        "boxes": {
+          "total": 2,
+          "grabbed": 2,
+          "rescued": 0,
+          "lost": 0,
+          "income": 0
+        },
+        "autoLoad": {
+          "count": 0,
+          "target": 4,
+          "t": 0
+        }
+      },
+      "events": [
+        {
+          "t": 6,
+          "name": "raidStart"
+        },
+        {
+          "t": 6,
+          "name": "banditFadeIn"
+        },
+        {
+          "t": 6.017,
+          "name": "truckDepart"
+        },
+        {
+          "t": 7.633,
+          "name": "truckIntercepted"
+        },
+        {
+          "t": 7.633,
+          "name": "raidFail"
+        },
+        {
+          "t": 8.9,
+          "name": "defenseStart"
+        },
+        {
+          "t": 8.916,
+          "name": "banditGrab"
+        },
+        {
+          "t": 8.916,
+          "name": "banditGrab:2"
+        },
+        {
+          "t": 8.916,
+          "name": "boxOffTruck"
+        },
+        {
+          "t": 8.933,
+          "name": "banditGrab"
+        },
+        {
+          "t": 8.933,
+          "name": "banditGrab:3"
+        },
+        {
+          "t": 8.933,
+          "name": "boxOffTruck"
+        }
+      ],
+      "debugOverlayCount": 0,
+      "bytes": 374956
+    },
+    {
+      "file": "V4_cta.png",
+      "event": "cta",
+      "eventTime": 10.616200000000003,
+      "relativeOpeningSec": 10.616200000000003,
+      "relativeOrderSec": 5.016,
+      "state": {
+        "stage": "S5",
+        "order": {
+          "n": 2,
+          "target": 4,
+          "index": 0
+        },
+        "raid": {
+          "spawned": false,
+          "alive": 0,
+          "hp": [
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        "defense": {
+          "timeLeft": 44,
+          "autoCleared": false
+        },
+        "territory": {
+          "scale": 1
+        },
+        "truck": {
+          "phase": "done",
+          "t": 1.152,
+          "x": 32,
+          "z": 0.7,
+          "speed": 0,
+          "brakeT": 0.22,
+          "stopped": true,
+          "intercepted": true
+        },
+        "lootCount": 2,
+        "cta": true,
+        "display": {
+          "raidCamera": true,
+          "shopCamera": false,
+          "returnActive": false,
+          "returnPending": true,
+          "ambushGlow": false,
+          "openingSweep": false,
+          "openingSweepT": 2,
+          "openingSweepSkipped": false,
+          "truckPulse": true,
+          "truckPulseKind": "orderShown",
+          "truckVisible": true
+        },
+        "shop": {
+          "shown": false,
+          "choice": null
+        },
+        "orderToCtaStart": 5.583100000000013,
+        "orderToCtaSec": 4.75,
+        "guard": {
+          "active": false
+        },
+        "boxes": {
+          "total": 2,
+          "grabbed": 2,
+          "rescued": 0,
+          "lost": 0,
+          "income": 0,
+          "incomePending": 2
+        },
+        "autoLoad": {
+          "count": 0,
+          "target": 4,
+          "t": 0
+        }
+      },
+      "events": [
+        {
+          "t": 7.633,
+          "name": "truckIntercepted"
+        },
+        {
+          "t": 7.633,
+          "name": "raidFail"
+        },
+        {
+          "t": 8.9,
+          "name": "defenseStart"
+        },
+        {
+          "t": 8.916,
+          "name": "banditGrab"
+        },
+        {
+          "t": 8.916,
+          "name": "banditGrab:2"
+        },
+        {
+          "t": 8.916,
+          "name": "boxOffTruck"
+        },
+        {
+          "t": 8.933,
+          "name": "banditGrab"
+        },
+        {
+          "t": 8.933,
+          "name": "banditGrab:3"
+        },
+        {
+          "t": 8.933,
+          "name": "boxOffTruck"
+        },
+        {
+          "t": 10.116,
+          "name": "defenseClear"
+        },
+        {
+          "t": 10.116,
+          "name": "orderShown:2"
+        },
+        {
+          "t": 10.333,
+          "name": "cta"
+        }
+      ],
+      "debugOverlayCount": 0,
+      "bytes": 342031
+    }
+  ]
+}

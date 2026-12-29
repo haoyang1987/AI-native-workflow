@@ -1,0 +1,94 @@
+{
+  "stage": "G1_FLAIL_r13",
+  "result": "FAIL",
+  "contact_then_break_verified": false,
+  "contact_frame": null,
+  "contact_seconds": null,
+  "trigger_frame": 106,
+  "trigger_seconds": 3.5,
+  "wall_names": [
+    "WALL_BREACH_3M_INST_000",
+    "WALL_BREACH_DEBRIS_INST_000",
+    "BREACH_FRAME_INST_000"
+  ],
+  "first_contact": null,
+  "visible_mesh_contact_frames": [],
+  "pivot": [
+    {
+      "frame": 104,
+      "seconds": 3.433333333333333,
+      "wall": "WALL_BREACH_3M_INST_000",
+      "wall_visible": true,
+      "shard_count": 30,
+      "shards_visible": 0,
+      "ball_triangle_wall_triangle_overlap_count": 0,
+      "signed_supporting_plane_clearance_m": 0.21111297607421875,
+      "support_projection_distance_to_wall_mesh_m": 0.030513763427734375,
+      "ball_support_vertex": [
+        18.030513763427734,
+        6.788887023925781,
+        1.099817156791687
+      ],
+      "nearest_wall_point": [
+        17.998004913330078,
+        7.0,
+        1.0773553848266602
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        0.0
+      ],
+      "ball_center": [
+        17.99800682067871,
+        6.270390510559082,
+        1.0773553848266602
+      ],
+      "ball_y_max_m": 6.788887023925781,
+      "wall_y_min_m": 7.0
+    },
+    {
+      "frame": 105,
+      "seconds": 3.466666666666667,
+      "wall": "WALL_BREACH_3M_INST_000",
+      "wall_visible": true,
+      "shard_count": 30,
+      "shards_visible": 0,
+      "ball_triangle_wall_triangle_overlap_count": 0,
+      "signed_supporting_plane_clearance_m": 0.20609140396118164,
+      "support_projection_distance_to_wall_mesh_m": 0.0,
+      "ball_support_vertex": [
+        17.714723587036133,
+        6.793908596038818,
+        1.1775790452957153
+      ],
+      "nearest_wall_point": [
+        17.751842498779297,
+        7.0,
+        1.1414966583251953
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "ball_center": [
+        17.751842498779297,
+        6.276491641998291,
+        1.1414967775344849
+      ],
+      "ball_y_max_m": 6.793908596038818,
+      "wall_y_min_m": 7.0
+    },
+    {
+      "frame": 106,
+      "seconds": 3.5,
+      "wall": "WALL_BREACH_3M_INST_000",
+      "wall_visible": false,
+      "shard_count": 30,
+      "shards_visible": 30
+    }
+  ],
+  "scope": "all F1..270; actual triangles at epsilon 0 while intact visible; release measured by visibility of original and full shard assembly",
+  "rows_file": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\qa\\wall_contact_frames.json"
+}

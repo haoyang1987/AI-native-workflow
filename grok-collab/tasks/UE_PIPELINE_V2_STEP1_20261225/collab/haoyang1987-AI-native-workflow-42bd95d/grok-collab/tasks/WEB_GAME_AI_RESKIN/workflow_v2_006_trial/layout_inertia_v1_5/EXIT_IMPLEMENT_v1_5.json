@@ -1,0 +1,37 @@
+{
+  "result": "PASS",
+  "session": "01a22c01-2ce0-7f13-b685-c75064b0cd1e",
+  "stage": "IMPLEMENT_v1_5_LAYOUT_INERTIA",
+  "evidence": [
+    {
+      "check": "official_zip_generated_crc_and_unix_attributes",
+      "path": "006_v1.5_layout_inertia_playable.zip",
+      "sha256": "b27a7b4243f5e1763b730db9cff3349502e5dc761324931a3213373db859678e"
+    },
+    {
+      "check": "implementation_status_utf8",
+      "path": "STATUS_IMPLEMENT_v1_5.md",
+      "sha256": "3010ba3bbbde25aaf05b9a7b606576af57c85b0c502369b68d5b5e918992aefe"
+    },
+    {
+      "check": "repositioned_coordinates",
+      "path": "COORDINATES_IMPLEMENT_v1_5.md",
+      "sha256": "5eb316bdb6bfaed503e6563bb5723fc1828538c0b9ac189186b52538158cc56b"
+    },
+    {
+      "check": "archive_manifest_and_readonly_source_integrity",
+      "path": "evidence_v1_5/package.json",
+      "sha256": "d4926921c18d13ac5111d34c13d2a3141688c8104b1a98eeeacdecdefe6fc359"
+    },
+    {
+      "check": "windows_launcher_http_and_movement_input",
+      "path": "evidence_v1_5/entry.json",
+      "sha256": "fa1ad058a9a7fa10d53729e7ba3fef8e24033b11b412f6e1d7d4afa9e162785c"
+    },
+    {
+      "check": "fixed_step_contact_progression_door_rescue_economy",
+      "path": "evidence_v1_5/physics.json",
+      "sha256": "dba1099d946db876d749927bc84c06da906c748bb98c4dfd4c3b2404e541630d"
+    }
+  ]
+}

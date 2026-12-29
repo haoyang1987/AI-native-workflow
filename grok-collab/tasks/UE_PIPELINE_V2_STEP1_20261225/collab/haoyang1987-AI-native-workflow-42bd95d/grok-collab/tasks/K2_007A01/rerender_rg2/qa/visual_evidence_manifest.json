@@ -1,0 +1,487 @@
+{
+  "created_at_utc": "2026-11-12T10:45:43.403961+00:00",
+  "description": "RG2 可视证据生成完成；未进行肉眼验收判定。",
+  "visual_review_performed": false,
+  "realtime_playback_performed": false,
+  "frame_range": [
+    481,
+    780
+  ],
+  "time_range_s": [
+    16.0,
+    26.0
+  ],
+  "end_included": false,
+  "delivery_shot_intervals": {
+    "S05": [
+      16.0,
+      21.0
+    ],
+    "S06": [
+      21.0,
+      26.0
+    ]
+  },
+  "l3_shot_intervals": {
+    "S05": [
+      16,
+      20
+    ],
+    "S06": [
+      20,
+      26
+    ]
+  },
+  "shot_boundary_note": "分镜分组采用本轮交付定义；镜头轨迹仍取实际逐帧世界坐标，未改相机。",
+  "squad_event": {
+    "name": "加三门",
+    "reference_pickup_interval_s": [
+      21.5,
+      21.75
+    ],
+    "layout_time_s": 21.65,
+    "count_before": 4,
+    "count_after": 7,
+    "layout_frame": 651,
+    "actual_keyframe_time_s": 21.666666666666668
+  },
+  "projection_method": "墙及护栏按导出世界顶点与多边形逐面投影至 XY 平面；横纵比例一致。",
+  "anchor_method": "占位锚点取第 481 帧起始位置，以虚线和叉号表示，明确非实体；外轮廓为导出点的二维凸包，不代表各时刻动态锚点位置。",
+  "anchor_sample_frame": 481,
+  "member_paths_method": "同名队员的实际采样世界坐标连线；未独立导出两采样点之间的队员路径。",
+  "horde_arrows_method": "尸潮箭头仅表示朝小队方向；无逐实例身份，未据点云推算实际速度。",
+  "world_units": "米",
+  "font_path": "C:\\Windows\\Fonts\\msyh.ttc",
+  "top_views": [
+    {
+      "path": "out/K2_007A01_rg2_top_S05.png",
+      "time_interval_s": [
+        16.0,
+        21.0
+      ],
+      "right_endpoint_included": false,
+      "sample_frame": 541,
+      "sample_time_s": 18.0,
+      "horde_instance_count": 4441,
+      "panels": [
+        {
+          "world_xy_bounds": [
+            -3.8899993896484375,
+            18.748175048828124,
+            28.309999465942383,
+            40.041741943359376
+          ],
+          "pixel_box": [
+            45,
+            155,
+            1755,
+            855
+          ],
+          "scale_px_per_m": 29.586400583821423
+        },
+        {
+          "world_xy_bounds": [
+            -150.5862579345703,
+            -6.5005481243133545,
+            113.11190795898438,
+            39.681739807128906
+          ],
+          "pixel_box": [
+            45,
+            935,
+            1755,
+            1160
+          ],
+          "scale_px_per_m": 3.356265073529877
+        }
+      ]
+    },
+    {
+      "path": "out/K2_007A01_rg2_top_S06.png",
+      "time_interval_s": [
+        21.0,
+        26.0
+      ],
+      "right_endpoint_included": false,
+      "sample_frame": 691,
+      "sample_time_s": 23.0,
+      "horde_instance_count": 4441,
+      "panels": [
+        {
+          "world_xy_bounds": [
+            -9.816666603088379,
+            18.748175048828124,
+            23.510000228881836,
+            40.041741943359376
+          ],
+          "pixel_box": [
+            45,
+            155,
+            1755,
+            855
+          ],
+          "scale_px_per_m": 29.586400583821423
+        },
+        {
+          "world_xy_bounds": [
+            -150.5862579345703,
+            -6.5005481243133545,
+            113.11190795898438,
+            39.681739807128906
+          ],
+          "pixel_box": [
+            45,
+            935,
+            1755,
+            1160
+          ],
+          "scale_px_per_m": 3.356265073529877
+        }
+      ]
+    },
+    {
+      "path": "out/K2_007A01_rg2_top_overview.png",
+      "time_interval_s": [
+        16.0,
+        26.0
+      ],
+      "right_endpoint_included": false,
+      "sample_frame": 651,
+      "sample_time_s": 21.666666666666668,
+      "horde_instance_count": 4441,
+      "panels": [
+        {
+          "world_xy_bounds": [
+            -9.816666603088379,
+            18.748175048828124,
+            28.309999465942383,
+            40.041741943359376
+          ],
+          "pixel_box": [
+            45,
+            155,
+            1755,
+            855
+          ],
+          "scale_px_per_m": 29.586400583821423
+        },
+        {
+          "world_xy_bounds": [
+            -150.5862579345703,
+            -6.5005481243133545,
+            113.11190795898438,
+            39.681739807128906
+          ],
+          "pixel_box": [
+            45,
+            935,
+            1755,
+            1160
+          ],
+          "scale_px_per_m": 3.356265073529877
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "path": "out/compare/K2_007A01_rg2_S05_sidebyside.png",
+      "shot": "S05",
+      "render_frame": 541,
+      "requested_time_s": 18.0,
+      "reference_pts_s": 18.0,
+      "reference_original_size": [
+        720,
+        900
+      ],
+      "render_original_size": [
+        720,
+        900
+      ],
+      "display_sizes": [
+        [
+          710,
+          888
+        ],
+        [
+          710,
+          888
+        ]
+      ],
+      "cropped": false
+    },
+    {
+      "path": "out/compare/K2_007A01_rg2_S06_sidebyside.png",
+      "shot": "S06",
+      "render_frame": 691,
+      "requested_time_s": 23.0,
+      "reference_pts_s": 23.0,
+      "reference_original_size": [
+        720,
+        900
+      ],
+      "render_original_size": [
+        720,
+        900
+      ],
+      "display_sizes": [
+        [
+          710,
+          888
+        ],
+        [
+          710,
+          888
+        ]
+      ],
+      "cropped": false
+    }
+  ],
+  "contacts": [
+    {
+      "path": "qa/keyframe_contact.png",
+      "tile_size": [
+        360,
+        450
+      ],
+      "cropped": false,
+      "frames": [
+        {
+          "frame": 481,
+          "time_s": 16.0,
+          "squad_count": 4,
+          "display_size": [
+            360,
+            450
+          ]
+        },
+        {
+          "frame": 541,
+          "time_s": 18.0,
+          "squad_count": 4,
+          "display_size": [
+            360,
+            450
+          ]
+        },
+        {
+          "frame": 631,
+          "time_s": 21.0,
+          "squad_count": 4,
+          "display_size": [
+            360,
+            450
+          ]
+        },
+        {
+          "frame": 650,
+          "time_s": 21.633333333333333,
+          "squad_count": 4,
+          "display_size": [
+            360,
+            450
+          ]
+        },
+        {
+          "frame": 651,
+          "time_s": 21.666666666666668,
+          "squad_count": 7,
+          "display_size": [
+            360,
+            450
+          ]
+        },
+        {
+          "frame": 691,
+          "time_s": 23.0,
+          "squad_count": 7,
+          "display_size": [
+            360,
+            450
+          ]
+        },
+        {
+          "frame": 780,
+          "time_s": 25.966666666666665,
+          "squad_count": 7,
+          "display_size": [
+            360,
+            450
+          ]
+        }
+      ]
+    },
+    {
+      "path": "qa/small_screen_contact.png",
+      "tile_size": [
+        240,
+        300
+      ],
+      "cropped": false,
+      "frames": [
+        {
+          "frame": 481,
+          "time_s": 16.0,
+          "squad_count": 4,
+          "display_size": [
+            240,
+            300
+          ]
+        },
+        {
+          "frame": 541,
+          "time_s": 18.0,
+          "squad_count": 4,
+          "display_size": [
+            240,
+            300
+          ]
+        },
+        {
+          "frame": 631,
+          "time_s": 21.0,
+          "squad_count": 4,
+          "display_size": [
+            240,
+            300
+          ]
+        },
+        {
+          "frame": 650,
+          "time_s": 21.633333333333333,
+          "squad_count": 4,
+          "display_size": [
+            240,
+            300
+          ]
+        },
+        {
+          "frame": 651,
+          "time_s": 21.666666666666668,
+          "squad_count": 7,
+          "display_size": [
+            240,
+            300
+          ]
+        },
+        {
+          "frame": 691,
+          "time_s": 23.0,
+          "squad_count": 7,
+          "display_size": [
+            240,
+            300
+          ]
+        },
+        {
+          "frame": 780,
+          "time_s": 25.966666666666665,
+          "squad_count": 7,
+          "display_size": [
+            240,
+            300
+          ]
+        }
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "path": "qa/scene_geometry.json",
+      "sha256": "e1045fe75f6501b3270d60299955eaf4f76ca53700dbc3dae1826d1eeb742d87"
+    },
+    {
+      "path": "qa/motion_per_frame.json",
+      "sha256": "da788e0a5dd050e0698fef3a9902b4ed0a123b3ca1e73ba3d307ff2c5c6b9117"
+    },
+    {
+      "path": "ref/1614_20260917-150825.mp4",
+      "sha256": "2bcd92ac3923ec8585099c152d9ae6d2967934519b8fdefaa20bcc72b65fa79f"
+    },
+    {
+      "path": "qa/scene_inventory.json",
+      "sha256": "1c07a1b4140dc35533738508e1a863ce1397f829415fbf083972fab7451f1e8a"
+    },
+    {
+      "path": "ref/l3/camera_plan.json",
+      "sha256": "1423b2bef3edadac12df51d34e0e20524afa41b697ab1ada7b08c11dc8411681"
+    },
+    {
+      "path": "ref/l3/squad_timeline.json",
+      "sha256": "82e98117b09c688b96e5d831f591a56383e327ad1a5cb48f681962420a1a7282"
+    },
+    {
+      "path": "ref/l3/corridor_edits.json",
+      "sha256": "35197a5d9e5e3ff0def936c04baf1e229dd1de65097c8695bb5620117fd883c2"
+    },
+    {
+      "path": "ref/l3/horde_plan.json",
+      "sha256": "a9e7259a50f6e00ea1125c7ba24a5b22ce435909701c6d3a1799744ac7bc740d"
+    },
+    {
+      "path": "out/frames/f0481.png",
+      "sha256": "023f90c8a6f0c7b418da4455a0194e1b326f3cd49ba1648039b1414e81199161"
+    },
+    {
+      "path": "out/frames/f0541.png",
+      "sha256": "bb7e66e39d92f9a2129e2945005a7673e90780f81dca1871ac51c8df245b7abe"
+    },
+    {
+      "path": "out/frames/f0631.png",
+      "sha256": "3507622794a807951a663a963f5f7120d8bd404b97a17fc3dca5cd90809238e4"
+    },
+    {
+      "path": "out/frames/f0650.png",
+      "sha256": "432692a4d8051233ad3056dd1bba5776dea0c8faa4c9a34860ade2f28ee176c5"
+    },
+    {
+      "path": "out/frames/f0651.png",
+      "sha256": "be1a82badcd8165602b8541a556f5f47ccd1ec1dc415be247fb1b33f58f95d30"
+    },
+    {
+      "path": "out/frames/f0691.png",
+      "sha256": "50e5ac07e567406211adceb96e4d8a91ba0cd53c43de3bf1d8082fc59d805c26"
+    },
+    {
+      "path": "out/frames/f0780.png",
+      "sha256": "febb4b4d5b567c93fb750b2ae02ae9957f663ad242ad7ce2156019de62b084f6"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "out/K2_007A01_rg2_top_S05.png",
+      "sha256": "0f6e442663782f212fbb79e1c85331f05f7b6d60d0f878f20d45e0f500c0e625",
+      "size_bytes": 200142
+    },
+    {
+      "path": "out/K2_007A01_rg2_top_S06.png",
+      "sha256": "e5601ec977caf3ca825924c233db46e89345d3b7f6860a9a0326db59e685c5cb",
+      "size_bytes": 203165
+    },
+    {
+      "path": "out/K2_007A01_rg2_top_overview.png",
+      "sha256": "a179e445b99c66f9283ab3f5e31c7b7845e6bef7de4d1f943329a22b6c2541e0",
+      "size_bytes": 206849
+    },
+    {
+      "path": "out/compare/K2_007A01_rg2_S05_sidebyside.png",
+      "sha256": "7b2f467d495d958818b9ecc50e3eb126a1f202b7995f5ef1587efe4aa2128be8",
+      "size_bytes": 1213469
+    },
+    {
+      "path": "out/compare/K2_007A01_rg2_S06_sidebyside.png",
+      "sha256": "a0a9d60b38437969c8b8019f83666131700b3d7dc74b835447b7c2effd6c0eef",
+      "size_bytes": 1231767
+    },
+    {
+      "path": "qa/keyframe_contact.png",
+      "sha256": "0ad04b0b77bd80d90a25d1cd3c2131a1f1527aad278fbe2fac8b7fb25b71ada0",
+      "size_bytes": 1048967
+    },
+    {
+      "path": "qa/small_screen_contact.png",
+      "sha256": "3a8f1a2c7c21cfed5f44e51a88d56ac5c18a8209816c3f2aa12b85d87118a394",
+      "size_bytes": 519478
+    }
+  ]
+}

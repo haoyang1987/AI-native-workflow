@@ -1,0 +1,56 @@
+{
+ "result": "PASS",
+ "session": "2026-11-11 09:52:18 +0800 assemble rerun (pid 79326); STATUS/EXIT 2026-11-11 09:54 +0800",
+ "stage": "P2_r2_method_fix",
+ "evidence": [
+  {
+   "check": "片段表（5494 段，缺 seg_idx 已在 assemble 按 1..n 补齐）",
+   "path": "segment_table.csv",
+   "sha256": "c75fdbdfbd73104296e5848f6834e68cf0c98e3de4b84c55b67aa9aed3f08b35"
+  },
+  {
+   "check": "家族谱系（含修正①②落点）",
+   "path": "family_lineage_p2_r2.csv",
+   "sha256": "b5c7055daeaa1ef22cce15c78f8690c95dfdc6080b3f546360464b41d3d23846"
+  },
+  {
+   "check": "跨编号候选与 R6 钩子复用（含修正③落点）",
+   "path": "cross_number_candidates.csv",
+   "sha256": "5ca618f5823e43fa954341569480ac82792dd541096c8a1df3bf4e159907f984"
+  },
+  {
+   "check": "同底片组（R3）",
+   "path": "same_base_groups.csv",
+   "sha256": "be351cb2c48e631523d130b86d2f8d1f49f0dcccdf4fe066056f71fb4c6a3350"
+  },
+  {
+   "check": "覆盖状态（6 条非视频·图片）",
+   "path": "coverage.csv",
+   "sha256": "17c702983a8b4d50de3663f83b01ccd59beb28b869664a69792c1840e6da64c0"
+  },
+  {
+   "check": "与 P2 按素材的切点差异",
+   "path": "diff_vs_p2_by_material.csv",
+   "sha256": "de45730dbb9f89cf659d74557dfb4a8c401f2af38a89934b7130f68d37146ace"
+  },
+  {
+   "check": "caption 双源对照（沿用 P2）",
+   "path": "dual_source_caption.csv",
+   "sha256": "64ce234855b8258cefef0d5ef4cc83307c24072039e0d364414130d6c98a6b5c"
+  },
+  {
+   "check": "汇总与硬门、assemble_repair",
+   "path": "summary.json",
+   "sha256": "8a6e9cc2ea4f3612d81107f388f148f32fc2cac1d9531a40a22deba10545c860"
+  },
+  {
+   "check": "本轮状态（简体中文）",
+   "path": "STATUS.md",
+   "sha256": "e5d8f31b240dd8aa25fff13eaba0334d0a8da8276a62b42cb3483725b558cd7e"
+  }
+ ],
+ "runner_check": {
+  "problems": [],
+  "checked_at": "2026-11-11 09:53:50 +0800"
+ }
+}

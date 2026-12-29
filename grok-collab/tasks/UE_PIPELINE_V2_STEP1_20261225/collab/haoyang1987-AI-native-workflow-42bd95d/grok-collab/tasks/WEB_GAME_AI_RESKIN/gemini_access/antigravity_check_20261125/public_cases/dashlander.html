@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <base href="/"/>
+    <meta charset="utf-8"/>
+    <link href="/assets/favicon.26abda3864324ef4ac32dd0d3ce28907.png" rel="icon"/>
+    <link href="/assets/favicon.26abda3864324ef4ac32dd0d3ce28907.png" rel="apple-touch-icon"/>
+    <meta name="description" content="How Flutter and Antigravity helped build and launch an asteroid landing game."/>
+    <link href="https://flutter.dev/blog/vibe-once-run-anywhere-with-antigravity-and-flutter" rel="canonical"/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:site" content="@flutterdev"/>
+    <meta name="twitter:title" content="Vibe once, run anywhere with Antigravity and Flutter"/>
+    <meta name="twitter:description" content="How Flutter and Antigravity helped build and launch an asteroid landing game."/>
+    <meta name="twitter:image" content="https://flutter.dev/assets/1Mg2Bj5FBg1I19r1Jw4q9Kg.4e77d15238196261724a632393f6a844.webp"/>
+    <meta property="og:title" content="Vibe once, run anywhere with Antigravity and Flutter"/>
+    <meta property="og:description" content="How Flutter and Antigravity helped build and launch an asteroid landing game."/>
+    <meta property="og:url" content="https://flutter.dev/blog/vibe-once-run-anywhere-with-antigravity-and-flutter"/>
+    <meta property="og:image" content="https://flutter.dev/assets/1Mg2Bj5FBg1I19r1Jw4q9Kg.4e77d15238196261724a632393f6a844.webp"/>
+    <meta name="google-site-verification" content="HFqxhSbf9YA_0rBglNLzDiWnrHiK_w4cqDh2YD2GEY4"/>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://www.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..120,400..700&amp;family=Google+Sans+Code:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0..1,0&amp;display=block" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Serif:ital,opsz,wght@0,8..72,400..700;1,8..72,400..700&amp;display=swap" rel="stylesheet"/>
+    <script type="module" integrity="sha256-Jy0j0fUMJ2T3WxSEs2WjHLrS+3DlO7S9DItQtP55FII=" crossorigin="anonymous" referrerpolicy="no-referrer" src="https://cdn.jsdelivr.net/npm/@justinribeiro/lite-youtube@1.8.2/lite-youtube.js"></script>
+    <link href="https://www.gstatic.com/glue/cookienotificationbar/cookienotificationbar.min.css" rel="stylesheet"/>
+    <link href="/main.css?hash=vVgU5BD_QTtG" rel="stylesheet"/>
+    <script>
+                        window.dataLayer = window.dataLayer || [];
+                        function glueCookieNotificationBarLoaded() {
+                          (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+                          new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+                          j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+                          'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+                          })(window,document,'script','dataLayer','GTM-ND4LWWZ');
+                        }
+                      
+    </script>
+    <script data-glue-cookie-notification-bar-category="2A" data-glue-cookie-notification-bar-site-id="flutter.dev" src="https://www.gstatic.com/glue/cookienotificationbar/cookienotificationbar.min.js" defer></script>
+    <script src="main.client.dart.js" defer></script>
+    <!--$-->
+    <title>Vibe once, run anywhere with Antigravity and Flutter | The Flutter Blog</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <!--/-->
+    <style>
+      .file-tree {
+        display: block;
+        padding: 1rem;
+        color: var(--file-tree-text);
+        font-size: 0.8125rem;
+        line-height: 1.375rem;
+        background-color: var(--file-tree-bg);
+        ul {
+          padding-left: 0.125rem;
+          margin-left: 0.5rem;
+          border-left-style: solid;
+          border-left-color: var(--file-tree-icon);
+          border-left-width: 1px;
+          list-style-type: none;
+        }
+        > ul {
+          padding: 0;
+          margin: 0;
+          border: none;
+        }
+        li {
+          margin-top: 0.125rem;
+          margin-bottom: 0.125rem;
+          &.file {
+            display: flex;
+            margin-left: 1.25rem;
+          }
+          svg {
+            display: inline;
+            width: 0.875rem;
+            height: 0.875rem;
+            margin-left: 0.25rem;
+            margin-right: 0.375rem;
+            color: var(--file-tree-icon);
+            vertical-align: middle;
+          }
+          &.directory {
+            > details {
+              padding-left: 1.5rem;
+              border: none;
+              background-color: transparent;
+              > summary {
+                max-width: 100%;
+                padding-left: 0.625rem;
+                padding-right: 0.625rem;
+                margin-left: -1.5rem;
+                margin-bottom: 0;
+                &::marker {
+                  color: var(--file-tree-icon);
+                }
+                &:hover {
+                  cursor: pointer;
+                  color: var(--file-tree-highlight);
+                  svg {
+                    color: var(--file-tree-highlight);
+                  }
+                  .tree-entry-name[data-highlighted] svg {
+                    color: var(--file-tree-bg);
+                  }
+                  ~ul {
+                    border-left-style: solid;
+                    border-left-color: var(--file-tree-highlight);
+                  }
+                }
+              }
+            }
+          }
+        }
+        .tree-entry {
+          display: inline-flex;
+          align-items: start;
+          gap: 0.5rem;
+          vertical-align: middle;
+          .tree-entry-name {
+            display: inline-flex;
+            align-items: center;
+            &[data-highlighted] {
+              padding-left: 0.25rem;
+              padding-right: 0.25rem;
+              border-radius: 0.25rem;
+              align-items: center;
+              color: var(--file-tree-bg);
+              background-color: var(--file-tree-highlight);
+              svg {
+                color: var(--file-tree-bg);
+              }
+            }
+            &[data-placeholder] {
+              color: var(--file-tree-icon);
+            }
+          }
+          .comment {
+            padding-left: 1.5rem;
+            color: var(--file-tree-icon);
+            font-style: italic;
+          }
+        }
+      }
+    </style>
+  </head>
+  <body class="interior blog">
+    <script>
+      try {
+        const storedTheme = window.localStorage.getItem('theme');
+        const isAuto = storedTheme === 'auto-mode';
+        const isDark = isAuto
+            ? window.matchMedia('(prefers-color-scheme: dark)').matches
+            : storedTheme === 'dark-mode';
+        document.body.classList.add(isDark ? 'dark-mode' : 'light-mode');
+        if (isAuto) document.body.classList.add('auto-mode');
+      } catch (_) {
+        // localStorage is not available; fall back to default light theme.
+      }
+      
+    </script>
+    <!--@header data<{"contrastLogoSrc":"/assets/flutter-logo-white.8f2c30604310e8ec066cedbb4274b27b.svg","defaultLogoSrc":"/assets/flutter-logo.0982ab0744cbcd305bfb59e364e0b006.svg","darkLogoSrc":"/assets/flutter-logo-dark.912c776f0cfb2cfeae0d094657407bd1.svg","banner":{"text":"Help us improve Flutter! Take the Flutter Q4 Developer survey.","mobileText":"Please take the Flutter Q4 Developer survey.","link":"https://g.dev/flutter/survey-q4-55a"},"pageUrl":"/blog/vibe-once-run-anywhere-with-antigravity-and-flutter","supportsDarkMode":true}>-->
+    <header class="site-header" role="banner">
+      <a id="event-bar" class="event-bar" href="https://g.dev/flutter/survey-q4-55a" target="_blank">
+        <span class="event-bar__content desktop">Help us improve Flutter! Take the Flutter Q4 Developer survey. <span class="icon material-symbols-rounded notranslate icon-sm link-arrow-icon" aria-hidden="true" translate="no">arrow_forward</span></span>
+        <span class="event-bar__content mobile">Please take the Flutter Q4 Developer survey. <span class="icon material-symbols-rounded notranslate icon-xs link-arrow-icon" aria-hidden="true" translate="no">arrow_forward</span></span>
+      </a>
+      <div class="content">
+        <div>
+          <div class="logo logo-contrast">
+            <a href="/">
+              <img alt="Flutter" width="154" height="44" src="/assets/flutter-logo-white.8f2c30604310e8ec066cedbb4274b27b.svg"/>
+            </a>
+          </div>
+          <div class="logo logo-default">
+            <a href="/">
+              <img class="light-mode-visible" alt="Flutter" width="156" height="44" src="/assets/flutter-logo.0982ab0744cbcd305bfb59e364e0b006.svg"/>
+              <img class="dark-mode-visible" alt="Flutter" width="156" height="44" loading="lazy" src="/assets/flutter-logo-dark.912c776f0cfb2cfeae0d094657407bd1.svg"/>
+            </a>
+          </div>
+          <a class="subtype" translate="no" href="/blog">Blog</a>
+        </div>
+        <div class="tray">
+          <nav role="navigation">
+            <ul>
+              <li>
+                <a class="btn top-level" href="/development">Development <span class="icon material-symbols-rounded notranslate icon-md" aria-hidden="true" translate="no">arrow_drop_down</span></a><div class="dd-connector"></div><div class="dd dd-double"><ul><li class="mobile-only"><a class="btn" href="/development">Overview</a></li><li><a class="btn" href="/development/mobile">Mobile</a></li><li><a class="btn" href="/development/ios">Flutter on iOS</a></li><li><a class="btn" href="/development/web">Web</a></li><li><a class="btn" href="/development/desktop">Desktop</a></li><li><a class="btn" href="/development/embedded">Embedded</a></li></ul><ul><li><a class="btn" href="/ai">AI</a></li><li><a class="btn" href="/google-integrations">Google integrations</a></li><li><a class="btn" href="/games">Game development</a></li><li><a class="btn" href="/monetization">Monetization</a></li></ul></div>
+              </li>
+              <li>
+                <a class="btn top-level" href="/ecosystem">Ecosystem <span class="icon material-symbols-rounded notranslate icon-md" aria-hidden="true" translate="no">arrow_drop_down</span></a><div class="dd-connector"></div><div class="dd"><ul><li class="mobile-only"><a class="btn" href="/ecosystem">Overview</a></li><li><a class="btn" href="/community">Community</a></li><li><a class="btn" href="/culture">Culture</a></li><li><a class="btn" href="https://pub.dev" target="_blank">Packages</a></li><li><a class="btn" href="/events">Events</a></li><li><a class="btn" href="/consultants">Consultants</a></li></ul></div>
+              </li>
+              <li><a class="btn top-level" href="/why-flutter">Why Flutter</a></li>
+              <li><a class="btn top-level" href="/showcase">Showcase</a></li>
+              <li><a class="btn top-level active" href="/blog">Blog</a></li>
+              <li>
+                <a class="btn top-level" href="https://docs.flutter.dev">Docs <span class="icon material-symbols-rounded notranslate icon-md" aria-hidden="true" translate="no">arrow_drop_down</span></a><div class="dd-connector"></div><div class="dd dd-double"><ul><li class="mobile-only"><a class="btn" href="https://docs.flutter.dev" target="_blank">Overview</a></li><li><a class="btn" href="https://docs.flutter.dev/release" target="_blank">What's new</a></li><li><a class="btn" href="https://docs.flutter.dev/tools/editors" target="_blank">Editor support</a></li><li><a class="btn" href="https://docs.flutter.dev/tools/hot-reload" target="_blank">Hot reload</a></li><li><a class="btn" href="https://docs.flutter.dev/perf/ui-performance" target="_blank">Profiling</a></li></ul><ul><li><a class="btn" href="https://docs.flutter.dev/install" target="_blank">Install Flutter</a></li><li><a class="btn" href="https://docs.flutter.dev/app-architecture" target="_blank">App architecture</a></li><li><a class="btn" href="https://docs.flutter.dev/learn" target="_blank">Learning Flutter</a></li><li><a class="btn" href="https://docs.flutter.dev/tools/devtools" target="_blank">DevTools</a></li></ul></div>
+              </li>
+            </ul>
+          </nav>
+          <div class="icon-btn search">
+            <span><span class="icon material-symbols-rounded notranslate icon-md" aria-hidden="true" translate="no">search</span></span>
+            <form action="https://docs.flutter.dev/search"><input placeholder="Search..." aria-label="Search" name="q" id="q" autocomplete="off" type="text"/></form>
+          </div>
+          <div id="theme-switcher" class="dropdown" data-expanded="false">
+            <button class="text-button icon-button dropdown-button" title="Select a theme." aria-controls="theme-switcher-content" aria-expanded="false"><span class="material-symbols" aria-hidden="true" translate="no">routine</span></button>
+            <div id="theme-switcher-content" class="dropdown-content" tabindex="-1">
+              <div class="dropdown-menu">
+                <ul role="listbox">
+                  <li>
+                    <button title="Switch to the light theme." aria-label="Switch to the light theme." aria-selected="true"><span class="material-symbols" aria-hidden="true" translate="no">light_mode</span><span>Light</span></button>
+                  </li>
+                  <li>
+                    <button title="Switch to the dark theme." aria-label="Switch to the dark theme." aria-selected="false"><span class="material-symbols" aria-hidden="true" translate="no">dark_mode</span><span>Dark</span></button>
+                  </li>
+                  <li>
+                    <button title="Match theme to device theme." aria-label="Match theme to device theme." aria-selected="false"><span class="material-symbols" aria-hidden="true" translate="no">night_sight_auto</span><span>Automatic</span></button>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <a id="get-started__header" class="btn" href="https://docs.flutter.dev/get-started/quick">Get started</a>
+          <button class="icon-btn hamburger">
+            <span class="icon material-symbols-rounded notranslate icon-md" aria-label="Open navigation menu" translate="no">menu</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <!--/@header-->
+    <main>
+      <article class="content">
+        <div class="content post-content" data-scroll-spy="[-86,&quot;inContent&quot;]">
+          <div id="site-content-title">
+            <nav class="breadcrumbs" aria-label="breadcrumb">
+              <ol class="breadcrumb-list">
+                <li class="breadcrumb-item">
+                  <a href="/blog">The Flutter Blog</a><span class="material-symbols" aria-hidden="true" translate="no">chevron_right</span>
+                </li>
+                <li class="breadcrumb-item">
+                  <a href="/blog?category=case-study">Case studies &amp; stories</a><span class="material-symbols" aria-hidden="true" translate="no">chevron_right</span>
+                </li>
+                <li class="breadcrumb-item active" aria-current="page">
+                  <a href="/blog/vibe-once-run-anywhere-with-antigravity-and-flutter">Vibe once, run anywhere with Antigravity and Flutter</a>
+                </li>
+              </ol>
+            </nav>
+            <h1 id="document-title" tabindex="-1">Vibe once, run anywhere with Antigravity and Flutter</h1>
+            <p class="blog-subtitle">How Flutter and Antigravity helped build and launch an asteroid landing game.</p>
+          </div>
+          <div class="post-info">
+            <div class="post-info-main">
+              <div class="post-info-author">
+                <div class="post-info-avatars">
+                  <img alt="Craig Labenz" width="32" height="32" src="/assets/craiglabenz.137668a2b0601b4d235d4a8a01e7fff3.jpg"/>
+                  <img alt="Rody Davis" width="32" height="32" src="/assets/rodydavis.29a60395927d7afc64e2a1b58abf259f.jpg"/>
+                </div>
+                <h3 class="post-info-name">
+                  <span class="post-info-author-name"><a href="https://github.com/craiglabenz" target="_blank">Craig Labenz</a></span><span class="post-info-author-separator">, </span>
+                  <span class="post-info-author-name"><a href="https://github.com/rodydavis" target="_blank">Rody Davis</a></span>
+                </h3>
+              </div>
+              <span class="post-info-meta">Jun 29, 2026 · 8 min read</span>
+            </div>
+            <div class="post-info-actions">
+              <a class="text-button icon-button" type="application/atom+xml" title="Subscribe to the Flutter Blog Atom feed" href="/blog/feed.xml"><span class="material-symbols" aria-hidden="true" translate="no">rss_feed</span></a>
+              <!--@site_shared:share_button data<{"url":"https://flutter.dev/blog/vibe-once-run-anywhere-with-antigravity-and-flutter","title":"Vibe once, run anywhere with Antigravity and Flutter"}>-->
+              <div id="share-menu-743190286" class="dropdown" data-expanded="false">
+                <button class="text-button icon-button dropdown-button" title="Share this post" aria-controls="share-menu-743190286-content" aria-expanded="false"><span class="material-symbols" aria-hidden="true" translate="no">share</span></button>
+                <div id="share-menu-743190286-content" class="dropdown-content" tabindex="-1">
+                  <div class="dropdown-menu">
+                    <ul>
+                      <li>
+                        <button><span class="material-symbols" aria-hidden="true" translate="no">content_copy</span>Copy link</button>
+                      </li>
+                    </ul>
+                    <div class="dropdown-divider"></div>
+                    <ul>
+                      <li>
+                        <a href="https://twitter.com/intent/tweet?text=Vibe%20once%2C%20run%20anywhere%20with%20Antigravity%20and%20Flutter&amp;url=https%3A%2F%2Fflutter.dev%2Fblog%2Fvibe-once-run-anywhere-with-antigravity-and-flutter" target="_blank"><svg><use href="/packages/site_shared/assets/social/x.svg#x"></use></svg>Share on X</a>
+                      </li>
+                      <li>
+                        <a href="https://bsky.app/intent/compose?text=Vibe%20once%2C%20run%20anywhere%20with%20Antigravity%20and%20Flutter%20https%3A%2F%2Fflutter.dev%2Fblog%2Fvibe-once-run-anywhere-with-antigravity-and-flutter" target="_blank"><svg><use href="/packages/site_shared/assets/social/bluesky.svg#bluesky"></use></svg>Share on Bluesky</a>
+                      </li>
+                      <li>
+                        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fflutter.dev%2Fblog%2Fvibe-once-run-anywhere-with-antigravity-and-flutter" target="_blank"><svg><use href="/packages/site_shared/assets/social/linkedin.svg#linkedin"></use></svg>Share on LinkedIn</a>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <!--/@site_shared:share_button-->
+            </div>
+          </div>
+          <figure class="blog-cover-image">
+            <img fetchpriority="high" alt loading="eager" src="/assets/1Mg2Bj5FBg1I19r1Jw4q9Kg.4e77d15238196261724a632393f6a844.webp"/>
+          </figure>
+          <nav class="blog-toc" aria-label="In this article">
+            <details>
+              <summary><span class="material-symbols" aria-hidden="true" translate="no">chevron_right</span>In this article</summary>
+              <ul>
+                <li>
+                  <a href="/blog/vibe-once-run-anywhere-with-antigravity-and-flutter#why-flutter-in-the-ai-era">Why Flutter in the AI era?</a>
+                </li>
+                <li>
+                  <a href="/blog/vibe-once-run-anywhere-with-antigravity-and-flutter#failing-fast-to-build-better">Failing fast to build better</a>
+                </li>
+                <li>
+                  <a href="/blog/vibe-once-run-anywhere-with-antigravity-and-flutter#generating-a-universe-of-assets">Generating a universe of assets</a>
+                </li>
+                <li>
+                  <a href="/blog/vibe-once-run-anywhere-with-antigravity-and-flutter#iterating-on-the-prototype">Iterating on the prototype</a>
+                </li>
+                <li>
+                  <a href="/blog/vibe-once-run-anywhere-with-antigravity-and-flutter#the-tricky-business-of-time-travel">The tricky business of time travel</a>
+                </li>
+                <li>
+                  <a href="/blog/vibe-once-run-anywhere-with-antigravity-and-flutter#from-game-to-launch">From game to launch</a>
+                </li>
+                <li>
+                  <a href="/blog/vibe-once-run-anywhere-with-antigravity-and-flutter#realizing-your-vision">Realizing YOUR vision</a>
+                </li>
+              </ul>
+            </details>
+          </nav>
+          <section class="content">
+            <p>
+              Coding agents and the way we use them has already dramatically evolved since their arrival just a handful of months ago. Initially, the focus was heavily on observation — reviewing every single output line by line. But as models rapidly increased in capability, the industry shifted toward true agentic engineering. Today, developers, PMs, and designers are wearing multiple hats, focusing on lofty conceptual goals and letting agents tackle the individual components.
+            </p>
+            <p>
+              To explore this new frontier, our team wanted to build an experience that showcased this exact workflow. We wanted to build a game, generate its assets, write the marketing page, and deploy the whole thing, all using Google’s premiere AI-native platform: Antigravity.
+            </p>
+            <p>
+              Antigravity brings the best of Google into one place, using a tight feedback loop of planning, acting, and verifying. It creates artifacts, writes code, runs tests, and even clicks buttons in your UI to ensure it actually completed the task correctly.
+            </p>
+            <p>
+              The result of our agentic adventure is DashLander — a moonlander-style game set on procedurally generated asteroids. Here is the story of how we built it.
+            </p>
+            <h2 id="why-flutter-in-the-ai-era">Why Flutter in the AI era?</h2>
+            <p>
+              A lot of people might be thinking: <em>If agents can write native code, why not just have them write Android, iOS, and web apps entirely separately?</em>
+            </p>
+            <p>
+              That is a valid question; and is what originally inspired the concept of Flutter as a <strong>“Vibe once, run anywhere”</strong>
+               UI toolkit.
+            </p>
+            <p>
+              Having a single source of truth is just as important for AI as it is for humans. By having an agent write a single, cross-platform app, teams can eliminate the subtle bugs that inevitably creep in between different languages or platform-specific paradigms. Furthermore, Dart’s strong typing gives LLMs excellent feedback. Languages with looser typing systems require dramatically more analysis by the LLM to know whether a given piece of code is correct across all scenarios. Flutter and Dart, on the other hand, use their analysis server to send strong signal about mismatches in function signatures or class shapes to your agent. Paired with stateful hot reload, agents are just as accelerated by Flutter as human developers.
+            </p>
+            <p>
+              And, while agentic development has dramatically reduced the cost of producing new software, it’s still far from being free. With agentic development, time is money both figuratively 
+              <em>and</em> literally, as more time spent querying equals more tokens; which equals more AI spend. With Flutter, agents fresh off a successful coding task don’t have to start over to support another platform, 
+              <strong>saving you money</strong>.
+            </p>
+            <h2 id="failing-fast-to-build-better">Failing fast to build better</h2>
+            <p>
+              We knew we wanted to build a game where you pilot a moonlander, complete with dynamic elements, custom shaders, and particle effects. (We didn’t have the heart to put Dash herself into the cold vacuum of space so, instead, you’re piloting a ship.) Integrating these concepts was, of course, vastly accelerated by using AI, but that doesn’t preclude slowing down and thoughtfully writing high quality code later on. If anything, a fast exploratory phase with AI helps you reach that stage more quickly, as many of your failed experiments can come and go within the life cycle of a few prompts rather than taking hours or days of programming just to learn whether or not a specific idea is actually much fun. And if there’s one thing in this life that doesn’t matter, it’s the code quality of an experimental feature that never sees the light of day.
+            </p>
+            <p>
+              Crucially, we also knew what we <em>weren’t</em> building: a high-performance, real-time multiplayer game. Real-time multiplayer features introduce latency constraints and exponentially scale infrastructure complexity. Instead, we realized we could deliver 90% of that engaging competitive experience by replaying the ghosts of past high scores in a Challenge Mode. This allows us to rely on static storage and simple backends and to cleverly reuse perfectly written “AI opponent logic” for free, just by replaying what the best users have already done. And that’s the best code of all: the code you neither write nor maintain.
+            </p>
+            <h2 id="generating-a-universe-of-assets">Generating a universe of assets</h2>
+            <p>
+              To make an asteroid lander fun, we needed great assets, and we leaned heavily on the agentic ecosystem to get them:
+            </p>
+            <ul>
+              <li>
+                <p><strong>Audio:</strong> We used Google’s Lyria to generate background music. (Though, putting on his old audio engineer hat, Rody did record custom thruster noises in his backyard with a microphone, a hose, and a spray can. What a fun afternoon!)</p>
+              </li>
+              <li>
+                <p><strong>Visuals:</strong> We generated UI designs in Stitch and Google Canvas. Gemini wrote our particle effects directly in code and we used Nano Banana to generate the app icons.</p>
+              </li>
+              <li>
+                <p><strong>Physics:</strong> Because this game takes place in a vacuum, we wanted accurate Reaction Control Systems (RCS). We unleashed Gemini Deep Research to find the exact zero-atmosphere physics formulas we needed, which it compiled into a Google Doc. Then we included that research in our context and Gemini translated the equations directly into Dart. Are they 
+                  <em>actually</em> the right physics equations? Hilariously, we don’t know, because we’re not physicists! But the controls certainly 
+                  <em>feel</em> correct when you’re playing the game.</p>
+              </li>
+            </ul>
+            <h2 id="iterating-on-the-prototype">Iterating on the prototype</h2>
+            <p>
+              We started our build inside AI Studio’s sandbox to generate rapid, throwaway code before committing to an architecture. These rich prototypes can act as context compression for the model later, locking in micro-decisions early. Some of our prototypes had more fun gameplay, some looked significantly more appealing, and others captured our zero-G physics most cleanly. For our final game, we merged the best ideas from each prototype.
+            </p>
+            <p>
+              Once we loaded the project into Antigravity, we equipped our agent with the MCP servers for Firebase, Flutter, the Flame game engine, and the Gemini API. We kicked off a fresh prompt and Antigravity split the tasks across specialized sub-agents for the backend, UI, and game logic. Within five minutes, we had a game, written in Flutter and Flame, that would have normally taken days to write. But realistically, it wasn’t anywhere near done. There were only three hard-coded levels, the camera didn’t follow the lander, and the math implied our ship was roughly the size of the Empire State Building.
+            </p>
+            <lite-youtube class="full-width" videoid="3mKKi8ZW0Yg" videotitle="Dashlander v1" videoStartAt="0">
+              <a class="lite-youtube-fallback" rel="noopener" href="https://www.youtube.com/watch/3mKKi8ZW0Yg" target="_blank">Watch on YouTube in a new tab: "Dashlander v1"</a>
+            </lite-youtube>
+            <p>
+              It took about another 100 prompts to get the game to its final state. A huge percentage of those prompts were just about code organization and adding tests. Everyone has their own relationship with reading AI-generated code, but Rody and I highly value what I’ve been calling “cognitive ownership” and want to still understand the deep inner workings of our app. We read a lot of what Gemini wrote, pushing back on the LLM to refactor for clarity and reusability.
+            </p>
+            <p>
+              I also had to face a harsh reality: I am not great at trigonometry, and <em>boy</em> is there a lot of it in DashLander. When the agents told me they perfectly implemented a new system like landing calculations and scoring, I’d often play the game and immediately see discrepancies. Unfortunately, no matter how much I read Gemini’s dense trigonometry in my codebase, I couldn’t pinpoint where the disconnect was hiding. To escape this Catch-22, I asked Gemini to build a top-secret debug mode behind a keyboard shortcut. It rendered overlays showing the exact terrain data, relative tilts of the surface, and collision hitboxes, allowing me to prove to myself exactly where the agent’s calculations were wrong. Armed with definitive evidence, I was able to help work with Gemini to fix problems in the files of dense math.
+            </p>
+            <lite-youtube class="full-width" videoid="cVcM8jZ_Ioo" videotitle="Dashlander debug mode" videoStartAt="0">
+              <a class="lite-youtube-fallback" rel="noopener" href="https://www.youtube.com/watch/cVcM8jZ_Ioo" target="_blank">Watch on YouTube in a new tab: "Dashlander debug mode"</a>
+            </lite-youtube>
+            <h2 id="the-tricky-business-of-time-travel">The tricky business of time travel</h2>
+            <p>
+              When we added Challenge Mode, Antigravity did a brilliant job wiring up the data models and connecting them to Cloud Firestore. But during testing, I noticed a sneaky bug. I would race against the ghost of a previous high score and, visually, everything looked great as the ghost ship drifted along nicely. But as the replay went on, it turned out that the ghost ship was imperceptibly desyncing from its past self. At the end of the run, despite the original player having landed perfectly, the ghost ship would sometimes violently crash into the asteroid.
+            </p>
+            <p>To solve this, I had to make like it was 2023 and turn on my own brain. <em>Scary</em>, I know.</p>
+            <p>
+              I realized that the core problem was a fundamental aspect of modern computer architecture. You see, on a modern, multi-process CPU, you can tell a program to run a piece of code at an exact millisecond in the future, but the CPU can never guarantee perfect accuracy due to the nature of process scheduling. And, unfortunately for me, a single millisecond delay in activating a thruster during a replay fundamentally alters a ship’s simulated flight path. I realized that, instead of just logging thruster timestamps, I had to store a complete representation of the lander’s physical state at the exact moment of each thruster event to correct inaccuracies during a replay. Gemini then integrated the logic to continuously compare the replay’s live simulation against these physical checkpoints, auto-correcting any micro-drifts. The result was a flawless, crash-free replay.
+            </p>
+            <h2 id="from-game-to-launch">From game to launch</h2>
+            <p>
+              You’ve probably felt the pressure to wear more hats in your day job, regardless of the size of your team. For example, maybe you’re great at writing games but don’t want to market them. Or, you’re a rockstar UX engineer but prefer not to handle graphic design. The good news is, you don’t have to do everything alone.
+            </p>
+            <p>
+              We used Stitch to generate our marketing landing page from a single prompt, passing in screenshots of our running game as context. (Admittedly, if producing an optimized landing page had been our actual goal, we would have iterated on that a bit more.) Using a one-click export into Antigravity, we then downloaded the HTML and got to work. Because we were building in Dart, we wanted to keep our stack unified. We used 
+              <a href="https://pub.dev/packages/jaspr">Jaspr</a>, a web framework that maps HTML directly to Dart components, to seamlessly integrate the generated HTML. Gemini handled this conversion perfectly, allowing us to share code between our game and our marketing site while preserving industry-standard SEO indexing.
+            </p>
+            <p>
+              Finally, we used the Antigravity CLI to build our Flutter web app, copy the build directory over to Jaspr, run the build script, and deploy directly to Firebase Hosting — all in one unbroken terminal workflow.
+            </p>
+            <p>
+              While DashLander is currently web-first to easily validate mechanics, because it’s built with Flutter, we are always just one command away from deploying to iOS, Android, macOS, Windows, Linux, or even the infotainment panel in a Toyota RAV4. As of this writing, the game is currently available at 
+              <a href="https://dashlander.com">dashlander.com</a>; though if you find this article far enough into the future that that link has gone dry, you’re welcome to download the 
+              <a href="https://github.com/craiglabenz/dashlander">code straight from GitHub</a>.
+            </p>
+            <h2 id="realizing-your-vision">Realizing YOUR vision</h2>
+            <p>
+              To get started building your dream app or game, head to <a href="https://antigravity.google">antigravity.google</a>
+               for Google’s Agent Manager and IDE; and to <a href="https://flutter.dev">flutter.dev</a> to get started with the Flutter SDK.
+            </p>
+            <p>Good luck, and we can’t wait to see what you build!</p>
+          </section>
+          <section class="blog-next-posts">
+            <h2>More from Flutter</h2>
+            <div class="blog-posts-grid">
+              <a class="blog-card layout-grid" data-category="case-study" href="/blog/how-we-built-a-flutter-powered-ai-coffee-shop">
+                <div class="blog-card-image">
+                  <img decoding="async" alt loading="lazy" src="/assets/1o8sb5en4Yhr9J0R1cMMO_g.9b7be0640a6c3f0a1d7d0cc3bfcd52f3.jpeg"/>
+                </div>
+                <div class="blog-card-content">
+                  <h3 class="blog-card-title">How we built a Flutter-powered AI coffee shop</h3>
+                  <p class="blog-card-description">If you start giving away coffee, people will show up.</p>
+                  <span class="blog-card-spacer"></span>
+                  <div class="blog-card-meta">
+                    <div class="blog-card-authors">
+                      <div class="blog-card-avatars">
+                        <img decoding="async" alt="Craig Labenz" loading="lazy" src="/assets/craiglabenz.137668a2b0601b4d235d4a8a01e7fff3.jpg"/>
+                      </div>
+                      <span class="author"><span class="author-name">Craig Labenz</span></span>
+                    </div>
+                    <div>
+                      <span class="date">Jun 22, 2026</span>
+                      <span class="separator"> · </span>
+                      <span class="reading-time">9 min read</span>
+                    </div>
+                  </div>
+                </div>
+              </a>
+              <a class="blog-card layout-grid" data-category="case-study" href="/blog/we-rebuilt-flutters-websites-with-dart-and-jaspr">
+                <div class="blog-card-image">
+                  <img decoding="async" alt loading="lazy" src="/assets/1y6lc2WLpxXBKsuoKJywapQ.1d43c99c41a6e52eff68c2261561336c.webp"/>
+                </div>
+                <div class="blog-card-content">
+                  <h3 class="blog-card-title">We rebuilt Flutter’s websites with Dart and Jaspr</h3>
+                  <p class="blog-card-description">Dive into why and how the Flutter team rebuilt their web presence with Dart and Jaspr.</p>
+                  <span class="blog-card-spacer"></span>
+                  <div class="blog-card-meta">
+                    <div class="blog-card-authors">
+                      <div class="blog-card-avatars">
+                        <img decoding="async" alt="Parker Lougheed" loading="lazy" src="/assets/parlough.892bedafb3816c27da68505813459c5b.jpg"/>
+                      </div>
+                      <span class="author"><span class="author-name">Parker Lougheed</span></span>
+                    </div>
+                    <div>
+                      <span class="date">Apr 15, 2026</span>
+                      <span class="separator"> · </span>
+                      <span class="reading-time">8 min read</span>
+                    </div>
+                  </div>
+                </div>
+              </a>
+            </div>
+          </section>
+        </div>
+      </article>
+      <!--@site_shared:back_to_top_button-->
+      <button class="back-to-top" aria-label="Back to top" type="button"><span class="material-symbols" aria-hidden="true" translate="no">arrow_upward</span></button>
+      <!--/@site_shared:back_to_top_button-->
+      <!--@image_zoombox-->
+      <dialog class="image-zoombox" aria-label="Expanded image"><div class="image-zoombox-body"></div></dialog>
+      <!--/@image_zoombox-->
+    </main>
+    <footer class="site-footer">
+      <div class="content footer-main">
+        <div class="logo">
+          <a href="/">
+            <img class="light-mode-visible" alt="Flutter" width="154" height="44" src="/assets/flutter-logo.0982ab0744cbcd305bfb59e364e0b006.svg"/>
+            <img class="dark-mode-visible" alt="Flutter" width="154" height="44" loading="lazy" src="/assets/flutter-logo-dark.912c776f0cfb2cfeae0d094657407bd1.svg"/>
+          </a>
+        </div>
+        <div class="footer-links">
+          <ul>
+            <li>About Flutter</li>
+            <li><a href="https://docs.flutter.dev/jobs" target="_blank">Careers</a></li>
+            <li><a href="https://blog.flutter.dev" target="_blank">News</a></li>
+            <li><a href="/brand">Brand</a></li>
+            <li><a href="/culture">Culture</a></li>
+          </ul>
+          <ul>
+            <li>Learn Flutter</li>
+            <li><a href="https://docs.flutter.dev/learn" target="_blank">Learning journey</a></li>
+            <li><a href="https://docs.flutter.dev/codelabs" target="_blank">Codelabs</a></li>
+            <li><a href="https://github.com/flutter/samples" target="_blank"> Samples </a></li>
+            <li><a href="https://docs.flutter.dev/cookbook" target="_blank">Cookbook</a></li>
+          </ul>
+          <ul>
+            <li>Development</li>
+            <li><a href="/development/mobile">Mobile</a></li>
+            <li><a href="/development/web">Web</a></li>
+            <li><a href="/development/desktop">Desktop</a></li>
+            <li><a href="/development/embedded">Embedded</a></li>
+            <li><a href="/development/ios">iOS</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="content footer-social">
+        <div>
+          <a aria-label="Flutter's YouTube" href="https://www.youtube.com/flutterdev" target="_blank">
+            <svg class="footer-social-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path>
+            </svg>
+          </a>
+          <a aria-label="Flutter's X (Twitter)" href="https://twitter.com/flutterdev" target="_blank">
+            <svg class="footer-social-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path fill="currentColor" d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"></path>
+            </svg>
+          </a>
+          <a aria-label="Flutter GitHub" href="https://github.com/flutter" target="_blank">
+            <svg class="footer-social-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path>
+            </svg>
+          </a>
+          <a aria-label="Flutter Meetup Network" href="https://www.meetup.com/pro/flutter/" target="_blank">
+            <svg class="footer-social-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path fill="currentColor" d="M6.98.555a.518.518 0 0 0-.105.011.53.53 0 1 0 .222 1.04.533.533 0 0 0 .409-.633.531.531 0 0 0-.526-.418zm6.455.638a.984.984 0 0 0-.514.143.99.99 0 1 0 1.02 1.699.99.99 0 0 0 .34-1.36.992.992 0 0 0-.846-.482zm-3.03 2.236a5.029 5.029 0 0 0-4.668 3.248 3.33 3.33 0 0 0-1.46.551 3.374 3.374 0 0 0-.94 4.562 3.634 3.634 0 0 0-.605 4.649 3.603 3.603 0 0 0 2.465 1.597c.018.732.238 1.466.686 2.114a3.9 3.9 0 0 0 5.423.992c.068-.047.12-.106.184-.157.987.881 2.47 1.026 3.607.24a2.91 2.91 0 0 0 1.162-1.69 4.238 4.238 0 0 0 2.584-.739 4.274 4.274 0 0 0 1.19-5.789 2.466 2.466 0 0 0 .433-3.308 2.448 2.448 0 0 0-1.316-.934 4.436 4.436 0 0 0-.776-2.873 4.467 4.467 0 0 0-5.195-1.656 5.106 5.106 0 0 0-2.773-.807zm-5.603.817a.759.759 0 0 0-.423.135.758.758 0 1 0 .863 1.248.757.757 0 0 0 .193-1.055.758.758 0 0 0-.633-.328zm15.994 2.37a.842.842 0 0 0-.47.151.845.845 0 1 0 1.175.215.845.845 0 0 0-.705-.365zm-8.15 1.028c.063 0 .124.005.182.014a.901.901 0 0 1 .45.187c.169.134.273.241.432.393.24.227.414.089.534.02.208-.122.369-.219.984-.208.633.011 1.363.237 1.514 1.317.168 1.199-1.966 4.289-1.817 5.722.106 1.01 1.815.299 1.96 1.22.186 1.198-2.136.753-2.667.493-.832-.408-1.337-1.34-1.12-2.26.16-.688 1.7-3.498 1.757-3.93.059-.44-.177-.476-.324-.484-.19-.01-.34.081-.526.362-.169.255-2.082 4.085-2.248 4.398-.296.56-.67.694-1.044.674-.548-.029-.798-.32-.72-.848.047-.31 1.26-3.049 1.323-3.476.039-.265-.013-.546-.275-.68-.263-.135-.572.07-.664.227-.128.215-1.848 4.706-2.032 5.038-.316.576-.65.76-1.152.784-1.186.056-2.065-.92-1.678-2.116.173-.532 1.316-4.571 1.895-5.599.389-.69 1.468-1.216 2.217-.892.387.167.925.437 1.084.507.366.163.759-.277.913-.412.155-.134.302-.276.49-.357.142-.06.343-.095.532-.094zm10.88 2.057a.468.468 0 0 0-.093.011.467.467 0 0 0-.36.555.47.47 0 0 0 .557.36.47.47 0 0 0 .36-.557.47.47 0 0 0-.464-.37zm-22.518.81a.997.997 0 0 0-.832.434 1 1 0 1 0 1.39-.258 1 1 0 0 0-.558-.176zm21.294 2.094a.635.635 0 0 0-.127.013.627.627 0 0 0-.48.746.628.628 0 0 0 .746.483.628.628 0 0 0 .482-.746.63.63 0 0 0-.621-.496zm-18.24 6.097a.453.453 0 0 0-.092.012.464.464 0 1 0 .195.908.464.464 0 0 0 .356-.553.465.465 0 0 0-.459-.367zm13.675 1.55a1.044 1.044 0 0 0-.583.187 1.047 1.047 0 1 0 1.456.265 1.044 1.044 0 0 0-.873-.451zM11.4 22.154a.643.643 0 0 0-.36.115.646.646 0 0 0-.164.899.646.646 0 0 0 .899.164.646.646 0 0 0 .164-.898.646.646 0 0 0-.54-.28z"></path>
+            </svg>
+          </a>
+          <a aria-label="Flutter's LinkedIn" href="https://www.linkedin.com/showcase/flutterdevofficial/" target="_blank">
+            <svg class="footer-social-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path fill="currentColor" d="M 0,1.719 C 0,0.7695 0.789,0 1.7625,0 h 20.475 C 23.211,0 24,0.7695 24,1.719 V 22.281 C 24,23.2305 23.211,24 22.2375,24 H 1.7625 C 0.789,24 0,23.2305 0,22.281 Z M 7.4145,20.091 V 9.2535001 H 3.813 V 20.091 Z M 5.6145,7.7730001 C 6.8700001,7.7730001 7.6515001,6.942 7.6515001,5.901 7.6290001,4.8375 6.8715,4.0290001 5.6385001,4.0290001 4.4055,4.0290001 3.6,4.839 3.6,5.901 3.6,6.942 4.3815,7.7730001 5.5905,7.7730001 Z M 12.976499,20.091 v -6.0525 c 0,-0.324 0.024,-0.647999 0.120001,-0.879 0.2595,-0.6465 0.852,-1.317 1.848001,-1.317 1.303499,0 1.823999,0.993 1.823999,2.451 V 20.091 H 20.37 v -6.216 c 0,-3.33 -1.776001,-4.878 -4.146,-4.878 -1.911,0 -2.7675,1.05 -3.247501,1.7895 v 0.0375 h -0.024 l 0.024,-0.0375 V 9.2535001 H 9.3765001 c 0.045001,1.0169999 0,10.8374999 0,10.8374999 z"></path>
+            </svg>
+          </a>
+          <a aria-label="Flutter's Bluesky" href="https://bsky.app/profile/flutter.dev" target="_blank">
+            <svg class="footer-social-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path fill="currentColor" d="M5.202 2.857C7.954 4.922 10.913 9.11 12 11.358c1.087-2.247 4.046-6.436 6.798-8.501C20.783 1.366 24 .213 24 3.883c0 .732-.42 6.156-.667 7.037-.856 3.061-3.978 3.842-6.755 3.37 4.854.826 6.089 3.562 3.422 6.299-5.065 5.196-7.28-1.304-7.847-2.97-.104-.305-.152-.448-.153-.327 0-.121-.05.022-.153.327-.568 1.666-2.782 8.166-7.847 2.97-2.667-2.737-1.432-5.473 3.422-6.3-2.777.473-5.899-.308-6.755-3.369C.42 10.04 0 4.615 0 3.883c0-3.67 3.217-2.517 5.202-1.026"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+      <div class="content footer-tray">
+        <div>
+          Except as otherwise noted, this site is licensed under a 
+          <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International License,</a>
+           and code samples are licensed under the 
+          <a href="https://opensource.org/licenses/BSD-3-Clause">3-Clause BSD License.</a>
+        </div>
+        <div>
+          <ul>
+            <li><a href="https://docs.flutter.dev/tos">Terms</a></li>
+            <li><a href="https://policies.google.com/privacy?hl=en" target="_blank">Privacy</a></li>
+            <li><a href="https://docs.flutter.dev/security">Security</a></li>
+          </ul>
+          <a class="jaspr-badge-link" rel="noopener" title="This site is built with the Jaspr web framework for Dart." href="https://jaspr.site" target="_blank">
+            <span><svg fill="none" viewBox="0 0 106 40" width="106px" height="40px"><rect rx="10" width="106" height="40" fill="#F5F5F5"></rect><path stroke-linejoin="round" d="M14.8115 26.0483C14.8115 26.0483 16.5768 27.9534 18.269 29.3852L21.4834 25.4226L22.5262 26.0483C23.9862 23.5455 22.3041 22.096 22.3041 22.096C24.1264 21.8356 23.7359 19.1022 23.7359 19.1022C22.8248 18.0608 22.6946 17.0195 22.8248 16.3687C22.9454 15.8288 22.754 15.2687 22.5644 14.9368L23.7359 13.6352L24.6139 13.7432C24.6139 11.6576 21.2503 10.6148 20.8598 10.6148C20.4693 10.6148 19.4404 11.4224 19.1801 12.3335L16.0561 12.5939C15.6458 8.11202 9.46732 13.0672 9.59749 14.3689L10.6403 13.9517L12.021 15.848C9.93835 17.41 9.59748 20.8342 9.59748 20.8342L11.3702 20.534C10.459 22.3563 10.7193 24.4389 10.7193 24.4389L12.3088 23.7541C12.439 25.4463 13.7687 27.2996 13.7687 27.2996L14.8115 26.0483Z" stroke="#0E1117" stroke-width="1.25"></path><path stroke-linejoin="round" d="M16.0558 12.5941C15.4049 12.5941 15.0197 13.1178 13.9769 14.3691C12.9341 15.6205 13.4524 15.4578 11.6301 16.1086" stroke="#0E1117" stroke-width="1.25"></path><path stroke-linejoin="round" d="M19.1799 12.3338C20.2213 12.5941 21.6531 13.3751 22.5642 14.9371" stroke="#0E1117" stroke-width="1.25"></path><path stroke-linejoin="round" d="M11.3701 20.5339C11.3701 20.5339 12.1511 19.1021 13.8433 18.3211C12.0209 19.1021 11.3701 20.5339 11.3701 20.5339Z" stroke="#0E1117" stroke-width="1.25"></path><path d="M21.5648 18.9821C21.5648 18.9821 20.0028 18.7218 20.2632 19.8933C20.5813 21.3251 22.7363 20.6743 22.6061 19.7631C22.6061 18.9821 21.5648 18.9821 21.5648 18.9821Z" fill="#0E1117"></path><path stroke-linejoin="round" d="M22.4341 22.0961C21.2626 22.0961 18.9826 22.2943 17.7312 21.46C19.1891 22.7114 23.3603 21.0429 22.9432 24.797C23.3603 23.1285 22.5281 22.5028 22.4341 22.0961Z" stroke="#0E1117" stroke-width="1.25"></path><path d="M48.6833 14.4545H51.7231V24.5966C51.7231 25.5341 51.5124 26.3485 51.091 27.0398C50.6743 27.7311 50.0943 28.2637 49.3509 28.6378C48.6075 29.0118 47.7434 29.1989 46.7586 29.1989C45.8826 29.1989 45.0872 29.045 44.3722 28.7372C43.662 28.4247 43.0985 27.9512 42.6819 27.3168C42.2652 26.6776 42.0592 25.875 42.064 24.9091H45.125C45.1345 25.2926 45.2126 25.6217 45.3594 25.8963C45.5109 26.1662 45.7169 26.3745 45.9773 26.5213C46.2425 26.6634 46.555 26.7344 46.9148 26.7344C47.2936 26.7344 47.6132 26.6539 47.8736 26.4929C48.1388 26.3272 48.34 26.0857 48.4773 25.7685C48.6146 25.4512 48.6833 25.0606 48.6833 24.5966V14.4545ZM57.3196 29.206C56.6236 29.206 56.0034 29.0852 55.4589 28.8438C54.9143 28.5975 54.4835 28.2353 54.1662 27.7571C53.8537 27.2741 53.6975 26.6728 53.6975 25.9531C53.6975 25.3471 53.8088 24.8381 54.0313 24.4261C54.2538 24.0142 54.5569 23.6828 54.9404 23.4318C55.3239 23.1809 55.7595 22.9915 56.2472 22.8636C56.7396 22.7358 57.2557 22.6458 57.7955 22.5938C58.43 22.5275 58.9413 22.4659 59.3296 22.4091C59.7178 22.3475 59.9996 22.2576 60.1748 22.1392C60.35 22.0208 60.4375 21.8456 60.4375 21.6136V21.571C60.4375 21.1212 60.2955 20.7732 60.0114 20.527C59.7321 20.2808 59.3343 20.1577 58.8182 20.1577C58.2737 20.1577 57.8405 20.2784 57.5185 20.5199C57.1965 20.7566 56.9835 21.0549 56.8793 21.4148L54.081 21.1875C54.2231 20.5246 54.5024 19.9517 54.9191 19.4688C55.3357 18.9811 55.8732 18.607 56.5313 18.3466C57.1942 18.0814 57.9612 17.9489 58.8324 17.9489C59.4385 17.9489 60.0185 18.0199 60.5725 18.1619C61.1312 18.304 61.626 18.5241 62.0569 18.8224C62.4925 19.1207 62.8357 19.5043 63.0867 19.973C63.3376 20.437 63.4631 20.9934 63.4631 21.642V29H60.5938V27.4872H60.5086C60.3334 27.8281 60.099 28.1288 59.8054 28.3892C59.5119 28.6449 59.1591 28.8461 58.7472 28.9929C58.3353 29.1349 57.8594 29.206 57.3196 29.206ZM58.1861 27.1179C58.6312 27.1179 59.0242 27.0303 59.3651 26.8551C59.706 26.6752 59.9735 26.4337 60.1677 26.1307C60.3618 25.8277 60.4589 25.4844 60.4589 25.1009V23.9432C60.3642 24.0047 60.2339 24.0616 60.0682 24.1136C59.9072 24.161 59.725 24.206 59.5214 24.2486C59.3178 24.2865 59.1142 24.322 58.9106 24.3551C58.707 24.3835 58.5223 24.4096 58.3566 24.4332C58.0015 24.4853 57.6913 24.5682 57.4262 24.6818C57.161 24.7955 56.9551 24.9493 56.8083 25.1435C56.6615 25.3329 56.5881 25.5696 56.5881 25.8537C56.5881 26.2656 56.7373 26.5805 57.0356 26.7983C57.3386 27.0114 57.7221 27.1179 58.1861 27.1179ZM74.8871 21.2017L72.1172 21.3722C72.0699 21.1354 71.9681 20.9223 71.8118 20.733C71.6556 20.5388 71.4496 20.3849 71.1939 20.2713C70.943 20.1529 70.6423 20.0938 70.2919 20.0938C69.8232 20.0938 69.4278 20.1932 69.1059 20.392C68.7839 20.5862 68.6229 20.8466 68.6229 21.1733C68.6229 21.4337 68.7271 21.6539 68.9354 21.8338C69.1437 22.0137 69.5012 22.1581 70.0079 22.267L71.9823 22.6648C73.0429 22.8826 73.8336 23.233 74.3544 23.7159C74.8753 24.1989 75.1357 24.8333 75.1357 25.6193C75.1357 26.3343 74.925 26.9616 74.5036 27.5014C74.0869 28.0412 73.514 28.4626 72.7848 28.7656C72.0604 29.0639 71.2247 29.2131 70.2777 29.2131C68.8336 29.2131 67.683 28.9124 66.826 28.3111C65.9738 27.705 65.4742 26.8812 65.3275 25.8395L68.3033 25.6832C68.3933 26.1236 68.6111 26.4598 68.9567 26.6918C69.3024 26.919 69.7451 27.0327 70.2848 27.0327C70.8151 27.0327 71.2413 26.9309 71.5633 26.7273C71.89 26.5189 72.0557 26.2514 72.0604 25.9247C72.0557 25.6501 71.9397 25.4252 71.7124 25.25C71.4851 25.0701 71.1348 24.9328 70.6613 24.8381L68.7721 24.4616C67.7067 24.2486 66.9136 23.8793 66.3928 23.3537C65.8767 22.8281 65.6187 22.1581 65.6187 21.3438C65.6187 20.643 65.808 20.0393 66.1868 19.5327C66.5704 19.026 67.1078 18.6354 67.7991 18.3608C68.4951 18.0862 69.3095 17.9489 70.2422 17.9489C71.6201 17.9489 72.7044 18.2401 73.4951 18.8224C74.2905 19.4048 74.7545 20.1979 74.8871 21.2017ZM77.0409 33.0909V18.0909H80.0238V19.9233H80.1588C80.2914 19.6297 80.4831 19.3314 80.7341 19.0284C80.9897 18.7206 81.3212 18.465 81.7284 18.2614C82.1403 18.053 82.6517 17.9489 83.2625 17.9489C84.0579 17.9489 84.7918 18.1572 85.4642 18.5739C86.1365 18.9858 86.6739 19.6084 87.0764 20.4418C87.4789 21.2704 87.6801 22.3097 87.6801 23.5597C87.6801 24.7765 87.4836 25.804 87.0906 26.642C86.7023 27.4754 86.172 28.1075 85.4997 28.5384C84.8321 28.9645 84.084 29.1776 83.2554 29.1776C82.6682 29.1776 82.1687 29.0805 81.7568 28.8864C81.3496 28.6922 81.0158 28.4484 80.7554 28.1548C80.495 27.8565 80.2961 27.5559 80.1588 27.2528H80.0665V33.0909H77.0409ZM80.0025 23.5455C80.0025 24.1941 80.0925 24.7599 80.2724 25.2429C80.4523 25.7259 80.7128 26.1023 81.0537 26.3722C81.3946 26.6373 81.8089 26.7699 82.2966 26.7699C82.789 26.7699 83.2057 26.6349 83.5466 26.3651C83.8875 26.0904 84.1455 25.7116 84.3207 25.2287C84.5006 24.741 84.5906 24.1799 84.5906 23.5455C84.5906 22.9157 84.503 22.3617 84.3278 21.8835C84.1526 21.4053 83.8946 21.0312 83.5537 20.7614C83.2128 20.4915 82.7937 20.3565 82.2966 20.3565C81.8041 20.3565 81.3875 20.4867 81.0466 20.7472C80.7104 21.0076 80.4523 21.3769 80.2724 21.8551C80.0925 22.3333 80.0025 22.8968 80.0025 23.5455ZM89.6971 29V18.0909H92.6304V19.9943H92.744C92.9429 19.3172 93.2767 18.8059 93.7454 18.4602C94.2142 18.1098 94.754 17.9347 95.3647 17.9347C95.5163 17.9347 95.6796 17.9441 95.8548 17.9631C96.03 17.982 96.1839 18.008 96.3165 18.0412V20.7259C96.1744 20.6832 95.9779 20.6454 95.727 20.6122C95.476 20.5791 95.2464 20.5625 95.038 20.5625C94.593 20.5625 94.1952 20.6596 93.8449 20.8537C93.4992 21.0431 93.2246 21.3082 93.021 21.6491C92.8221 21.9901 92.7227 22.383 92.7227 22.8281V29H89.6971Z" fill="#0E1117"></path><path d="M56.9197 14V7.45455H59.3167C59.7812 7.45455 60.1658 7.53125 60.4705 7.68466C60.7752 7.83594 61.0032 8.04155 61.1545 8.30149C61.3057 8.5593 61.3814 8.85014 61.3814 9.17401C61.3814 9.44673 61.3313 9.67685 61.2312 9.86435C61.131 10.0497 60.9968 10.1989 60.8285 10.3118C60.6623 10.4226 60.479 10.5036 60.2787 10.5547V10.6186C60.4961 10.6293 60.7081 10.6996 60.9147 10.8295C61.1236 10.9574 61.2961 11.1396 61.4325 11.3761C61.5689 11.6126 61.637 11.9002 61.637 12.239C61.637 12.5735 61.5582 12.8739 61.4005 13.1403C61.245 13.4045 61.0042 13.6143 60.6782 13.7699C60.3522 13.9233 59.9357 14 59.4286 14H56.9197ZM57.9073 13.1531H59.3327C59.8057 13.1531 60.1445 13.0614 60.3491 12.8782C60.5536 12.695 60.6559 12.4659 60.6559 12.1911C60.6559 11.9844 60.6037 11.7947 60.4993 11.6222C60.3949 11.4496 60.2457 11.3121 60.0518 11.2099C59.8601 11.1076 59.6321 11.0565 59.3679 11.0565H57.9073V13.1531ZM57.9073 10.2862H59.2304C59.452 10.2862 59.6513 10.2436 59.8281 10.1584C60.0071 10.0732 60.1488 9.95384 60.2532 9.80043C60.3597 9.64489 60.413 9.46165 60.413 9.25071C60.413 8.98011 60.3182 8.7532 60.1285 8.56996C59.9389 8.38672 59.6481 8.2951 59.256 8.2951H57.9073V10.2862ZM65.8414 11.9641V9.09091H66.8002V14H65.8606V13.1499H65.8095C65.6965 13.4119 65.5154 13.6303 65.2661 13.805C65.019 13.9776 64.7111 14.0639 64.3425 14.0639C64.0271 14.0639 63.748 13.9947 63.5051 13.8562C63.2644 13.7156 63.0747 13.5078 62.9362 13.233C62.7999 12.9581 62.7317 12.6183 62.7317 12.2134V9.09091H63.6873V12.0984C63.6873 12.4329 63.78 12.6992 63.9654 12.8974C64.1507 13.0955 64.3915 13.1946 64.6877 13.1946C64.8666 13.1946 65.0445 13.1499 65.2214 13.0604C65.4004 12.9709 65.5484 12.8356 65.6656 12.6545C65.785 12.4734 65.8435 12.2433 65.8414 11.9641ZM68.0842 14V9.09091H69.0398V14H68.0842ZM68.5668 8.33345C68.4006 8.33345 68.2579 8.27805 68.1386 8.16726C68.0214 8.05433 67.9628 7.9201 67.9628 7.76456C67.9628 7.60689 68.0214 7.47266 68.1386 7.36186C68.2579 7.24893 68.4006 7.19247 68.5668 7.19247C68.733 7.19247 68.8747 7.24893 68.9919 7.36186C69.1112 7.47266 69.1709 7.60689 69.1709 7.76456C69.1709 7.9201 69.1112 8.05433 68.9919 8.16726C68.8747 8.27805 68.733 8.33345 68.5668 8.33345ZM71.281 7.45455V14H70.3254V7.45455H71.281ZM74.8582 9.09091V9.85795H72.1767V9.09091H74.8582ZM72.8958 7.91477H73.8514V12.5586C73.8514 12.744 73.8791 12.8835 73.9345 12.9773C73.9899 13.0689 74.0613 13.1317 74.1487 13.1658C74.2382 13.1978 74.3351 13.2138 74.4395 13.2138C74.5162 13.2138 74.5833 13.2085 74.6409 13.1978C74.6984 13.1871 74.7431 13.1786 74.7751 13.1722L74.9477 13.9616C74.8923 13.983 74.8135 14.0043 74.7112 14.0256C74.6089 14.049 74.4811 14.0618 74.3277 14.0639C74.0762 14.0682 73.8419 14.0234 73.6245 13.9297C73.4072 13.8359 73.2314 13.6911 73.0972 13.495C72.963 13.299 72.8958 13.0529 72.8958 12.7567V7.91477ZM79.3614 14L77.9168 9.09091H78.9044L79.8664 12.696H79.9143L80.8795 9.09091H81.8671L82.8259 12.68H82.8738L83.8294 9.09091H84.817L83.3756 14H82.4008L81.4037 10.4556H81.3301L80.333 14H79.3614ZM85.7239 14V9.09091H86.6795V14H85.7239ZM86.2065 8.33345C86.0403 8.33345 85.8975 8.27805 85.7782 8.16726C85.661 8.05433 85.6024 7.9201 85.6024 7.76456C85.6024 7.60689 85.661 7.47266 85.7782 7.36186C85.8975 7.24893 86.0403 7.19247 86.2065 7.19247C86.3727 7.19247 86.5144 7.24893 86.6315 7.36186C86.7509 7.47266 86.8105 7.60689 86.8105 7.76456C86.8105 7.9201 86.7509 8.05433 86.6315 8.16726C86.5144 8.27805 86.3727 8.33345 86.2065 8.33345ZM90.2566 9.09091V9.85795H87.5752V9.09091H90.2566ZM88.2943 7.91477H89.2499V12.5586C89.2499 12.744 89.2776 12.8835 89.333 12.9773C89.3884 13.0689 89.4598 13.1317 89.5471 13.1658C89.6366 13.1978 89.7336 13.2138 89.838 13.2138C89.9147 13.2138 89.9818 13.2085 90.0393 13.1978C90.0968 13.1871 90.1416 13.1786 90.1735 13.1722L90.3461 13.9616C90.2907 13.983 90.2119 14.0043 90.1096 14.0256C90.0073 14.049 89.8795 14.0618 89.7261 14.0639C89.4747 14.0682 89.2403 14.0234 89.023 13.9297C88.8056 13.8359 88.6299 13.6911 88.4956 13.495C88.3614 13.299 88.2943 13.0529 88.2943 12.7567V7.91477ZM92.3748 11.0852V14H91.4192V7.45455H92.362V9.88991H92.4227C92.5378 9.62571 92.7136 9.41584 92.9501 9.2603C93.1866 9.10476 93.4955 9.02699 93.8769 9.02699C94.2136 9.02699 94.5076 9.09624 94.759 9.23473C95.0126 9.37322 95.2086 9.5799 95.3471 9.85476C95.4877 10.1275 95.558 10.4684 95.558 10.8775V14H94.6024V10.9925C94.6024 10.6325 94.5097 10.3533 94.3244 10.1552C94.139 9.9549 93.8812 9.85476 93.5509 9.85476C93.3251 9.85476 93.1227 9.9027 92.9437 9.99858C92.7668 10.0945 92.6273 10.2351 92.525 10.4205C92.4249 10.6037 92.3748 10.8253 92.3748 11.0852Z" fill="#0E1117"></path></svg></span>
+            <span><svg fill="none" viewBox="0 0 106 40" width="106px" height="40px"><rect rx="10" width="106" height="40" fill="#F5F5F5"></rect><path stroke-linejoin="round" d="M14.8115 26.0483C14.8115 26.0483 16.5768 27.9534 18.269 29.3852L21.4834 25.4226L22.5262 26.0483C23.9862 23.5455 22.3041 22.096 22.3041 22.096C24.1264 21.8356 23.7359 19.1022 23.7359 19.1022C22.8248 18.0608 22.6946 17.0195 22.8248 16.3687C22.9454 15.8288 22.754 15.2687 22.5644 14.9368L23.7359 13.6352L24.6139 13.7432C24.6139 11.6576 21.2503 10.6148 20.8598 10.6148C20.4693 10.6148 19.4404 11.4224 19.1801 12.3335L16.0561 12.5939C15.6458 8.11202 9.46732 13.0672 9.59749 14.3689L10.6403 13.9517L12.021 15.848C9.93835 17.41 9.59748 20.8342 9.59748 20.8342L11.3702 20.534C10.459 22.3563 10.7193 24.4389 10.7193 24.4389L12.3088 23.7541C12.439 25.4463 13.7687 27.2996 13.7687 27.2996L14.8115 26.0483Z" stroke="#0066B4" stroke-width="1.25"></path><path stroke-linejoin="round" d="M16.0558 12.5941C15.4049 12.5941 15.0197 13.1178 13.9769 14.3691C12.9341 15.6205 13.4524 15.4578 11.6301 16.1086" stroke="#0066B4" stroke-width="1.25"></path><path stroke-linejoin="round" d="M19.1799 12.3338C20.2213 12.5941 21.6531 13.3751 22.5642 14.9371" stroke="#0066B4" stroke-width="1.25"></path><path stroke-linejoin="round" d="M11.3701 20.5339C11.3701 20.5339 12.1511 19.1021 13.8433 18.3211C12.0209 19.1021 11.3701 20.5339 11.3701 20.5339Z" stroke="#0066B4" stroke-width="1.25"></path><path d="M21.5648 18.9821C21.5648 18.9821 20.0028 18.7218 20.2632 19.8933C20.5813 21.3251 22.7363 20.6743 22.6061 19.7631C22.6061 18.9821 21.5648 18.9821 21.5648 18.9821Z" fill="#0066B4"></path><path stroke-linejoin="round" d="M22.4341 22.0961C21.2626 22.0961 18.9826 22.2943 17.7312 21.46C19.1891 22.7114 23.3603 21.0429 22.9432 24.797C23.3603 23.1285 22.5281 22.5028 22.4341 22.0961Z" stroke="#0066B4" stroke-width="1.25"></path><path d="M48.6833 14.4545H51.7231V24.5966C51.7231 25.5341 51.5124 26.3485 51.091 27.0398C50.6743 27.7311 50.0943 28.2637 49.3509 28.6378C48.6075 29.0118 47.7434 29.1989 46.7586 29.1989C45.8826 29.1989 45.0872 29.045 44.3722 28.7372C43.662 28.4247 43.0985 27.9512 42.6819 27.3168C42.2652 26.6776 42.0592 25.875 42.064 24.9091H45.125C45.1345 25.2926 45.2126 25.6217 45.3594 25.8963C45.5109 26.1662 45.7169 26.3745 45.9773 26.5213C46.2425 26.6634 46.555 26.7344 46.9148 26.7344C47.2936 26.7344 47.6132 26.6539 47.8736 26.4929C48.1388 26.3272 48.34 26.0857 48.4773 25.7685C48.6146 25.4512 48.6833 25.0606 48.6833 24.5966V14.4545ZM57.3196 29.206C56.6236 29.206 56.0034 29.0852 55.4589 28.8438C54.9143 28.5975 54.4835 28.2353 54.1662 27.7571C53.8537 27.2741 53.6975 26.6728 53.6975 25.9531C53.6975 25.3471 53.8088 24.8381 54.0313 24.4261C54.2538 24.0142 54.5569 23.6828 54.9404 23.4318C55.3239 23.1809 55.7595 22.9915 56.2472 22.8636C56.7396 22.7358 57.2557 22.6458 57.7955 22.5938C58.43 22.5275 58.9413 22.4659 59.3296 22.4091C59.7178 22.3475 59.9996 22.2576 60.1748 22.1392C60.35 22.0208 60.4375 21.8456 60.4375 21.6136V21.571C60.4375 21.1212 60.2955 20.7732 60.0114 20.527C59.7321 20.2808 59.3343 20.1577 58.8182 20.1577C58.2737 20.1577 57.8405 20.2784 57.5185 20.5199C57.1965 20.7566 56.9835 21.0549 56.8793 21.4148L54.081 21.1875C54.2231 20.5246 54.5024 19.9517 54.9191 19.4688C55.3357 18.9811 55.8732 18.607 56.5313 18.3466C57.1942 18.0814 57.9612 17.9489 58.8324 17.9489C59.4385 17.9489 60.0185 18.0199 60.5725 18.1619C61.1312 18.304 61.626 18.5241 62.0569 18.8224C62.4925 19.1207 62.8357 19.5043 63.0867 19.973C63.3376 20.437 63.4631 20.9934 63.4631 21.642V29H60.5938V27.4872H60.5086C60.3334 27.8281 60.099 28.1288 59.8054 28.3892C59.5119 28.6449 59.1591 28.8461 58.7472 28.9929C58.3353 29.1349 57.8594 29.206 57.3196 29.206ZM58.1861 27.1179C58.6312 27.1179 59.0242 27.0303 59.3651 26.8551C59.706 26.6752 59.9735 26.4337 60.1677 26.1307C60.3618 25.8277 60.4589 25.4844 60.4589 25.1009V23.9432C60.3642 24.0047 60.2339 24.0616 60.0682 24.1136C59.9072 24.161 59.725 24.206 59.5214 24.2486C59.3178 24.2865 59.1142 24.322 58.9106 24.3551C58.707 24.3835 58.5223 24.4096 58.3566 24.4332C58.0015 24.4853 57.6913 24.5682 57.4262 24.6818C57.161 24.7955 56.9551 24.9493 56.8083 25.1435C56.6615 25.3329 56.5881 25.5696 56.5881 25.8537C56.5881 26.2656 56.7373 26.5805 57.0356 26.7983C57.3386 27.0114 57.7221 27.1179 58.1861 27.1179ZM74.8871 21.2017L72.1172 21.3722C72.0699 21.1354 71.9681 20.9223 71.8118 20.733C71.6556 20.5388 71.4496 20.3849 71.1939 20.2713C70.943 20.1529 70.6423 20.0938 70.2919 20.0938C69.8232 20.0938 69.4278 20.1932 69.1059 20.392C68.7839 20.5862 68.6229 20.8466 68.6229 21.1733C68.6229 21.4337 68.7271 21.6539 68.9354 21.8338C69.1437 22.0137 69.5012 22.1581 70.0079 22.267L71.9823 22.6648C73.0429 22.8826 73.8336 23.233 74.3544 23.7159C74.8753 24.1989 75.1357 24.8333 75.1357 25.6193C75.1357 26.3343 74.925 26.9616 74.5036 27.5014C74.0869 28.0412 73.514 28.4626 72.7848 28.7656C72.0604 29.0639 71.2247 29.2131 70.2777 29.2131C68.8336 29.2131 67.683 28.9124 66.826 28.3111C65.9738 27.705 65.4742 26.8812 65.3275 25.8395L68.3033 25.6832C68.3933 26.1236 68.6111 26.4598 68.9567 26.6918C69.3024 26.919 69.7451 27.0327 70.2848 27.0327C70.8151 27.0327 71.2413 26.9309 71.5633 26.7273C71.89 26.5189 72.0557 26.2514 72.0604 25.9247C72.0557 25.6501 71.9397 25.4252 71.7124 25.25C71.4851 25.0701 71.1348 24.9328 70.6613 24.8381L68.7721 24.4616C67.7067 24.2486 66.9136 23.8793 66.3928 23.3537C65.8767 22.8281 65.6187 22.1581 65.6187 21.3438C65.6187 20.643 65.808 20.0393 66.1868 19.5327C66.5704 19.026 67.1078 18.6354 67.7991 18.3608C68.4951 18.0862 69.3095 17.9489 70.2422 17.9489C71.6201 17.9489 72.7044 18.2401 73.4951 18.8224C74.2905 19.4048 74.7545 20.1979 74.8871 21.2017ZM77.0409 33.0909V18.0909H80.0238V19.9233H80.1588C80.2914 19.6297 80.4831 19.3314 80.7341 19.0284C80.9897 18.7206 81.3212 18.465 81.7284 18.2614C82.1403 18.053 82.6517 17.9489 83.2625 17.9489C84.0579 17.9489 84.7918 18.1572 85.4642 18.5739C86.1365 18.9858 86.6739 19.6084 87.0764 20.4418C87.4789 21.2704 87.6801 22.3097 87.6801 23.5597C87.6801 24.7765 87.4836 25.804 87.0906 26.642C86.7023 27.4754 86.172 28.1075 85.4997 28.5384C84.8321 28.9645 84.084 29.1776 83.2554 29.1776C82.6682 29.1776 82.1687 29.0805 81.7568 28.8864C81.3496 28.6922 81.0158 28.4484 80.7554 28.1548C80.495 27.8565 80.2961 27.5559 80.1588 27.2528H80.0665V33.0909H77.0409ZM80.0025 23.5455C80.0025 24.1941 80.0925 24.7599 80.2724 25.2429C80.4523 25.7259 80.7128 26.1023 81.0537 26.3722C81.3946 26.6373 81.8089 26.7699 82.2966 26.7699C82.789 26.7699 83.2057 26.6349 83.5466 26.3651C83.8875 26.0904 84.1455 25.7116 84.3207 25.2287C84.5006 24.741 84.5906 24.1799 84.5906 23.5455C84.5906 22.9157 84.503 22.3617 84.3278 21.8835C84.1526 21.4053 83.8946 21.0312 83.5537 20.7614C83.2128 20.4915 82.7937 20.3565 82.2966 20.3565C81.8041 20.3565 81.3875 20.4867 81.0466 20.7472C80.7104 21.0076 80.4523 21.3769 80.2724 21.8551C80.0925 22.3333 80.0025 22.8968 80.0025 23.5455ZM89.6971 29V18.0909H92.6304V19.9943H92.744C92.9429 19.3172 93.2767 18.8059 93.7454 18.4602C94.2142 18.1098 94.754 17.9347 95.3647 17.9347C95.5163 17.9347 95.6796 17.9441 95.8548 17.9631C96.03 17.982 96.1839 18.008 96.3165 18.0412V20.7259C96.1744 20.6832 95.9779 20.6454 95.727 20.6122C95.476 20.5791 95.2464 20.5625 95.038 20.5625C94.593 20.5625 94.1952 20.6596 93.8449 20.8537C93.4992 21.0431 93.2246 21.3082 93.021 21.6491C92.8221 21.9901 92.7227 22.383 92.7227 22.8281V29H89.6971Z" fill="#0E1117"></path><path d="M56.9197 14V7.45455H59.3167C59.7812 7.45455 60.1658 7.53125 60.4705 7.68466C60.7752 7.83594 61.0032 8.04155 61.1545 8.30149C61.3057 8.5593 61.3814 8.85014 61.3814 9.17401C61.3814 9.44673 61.3313 9.67685 61.2312 9.86435C61.131 10.0497 60.9968 10.1989 60.8285 10.3118C60.6623 10.4226 60.479 10.5036 60.2787 10.5547V10.6186C60.4961 10.6293 60.7081 10.6996 60.9147 10.8295C61.1236 10.9574 61.2961 11.1396 61.4325 11.3761C61.5689 11.6126 61.637 11.9002 61.637 12.239C61.637 12.5735 61.5582 12.8739 61.4005 13.1403C61.245 13.4045 61.0042 13.6143 60.6782 13.7699C60.3522 13.9233 59.9357 14 59.4286 14H56.9197ZM57.9073 13.1531H59.3327C59.8057 13.1531 60.1445 13.0614 60.3491 12.8782C60.5536 12.695 60.6559 12.4659 60.6559 12.1911C60.6559 11.9844 60.6037 11.7947 60.4993 11.6222C60.3949 11.4496 60.2457 11.3121 60.0518 11.2099C59.8601 11.1076 59.6321 11.0565 59.3679 11.0565H57.9073V13.1531ZM57.9073 10.2862H59.2304C59.452 10.2862 59.6513 10.2436 59.8281 10.1584C60.0071 10.0732 60.1488 9.95384 60.2532 9.80043C60.3597 9.64489 60.413 9.46165 60.413 9.25071C60.413 8.98011 60.3182 8.7532 60.1285 8.56996C59.9389 8.38672 59.6481 8.2951 59.256 8.2951H57.9073V10.2862ZM65.8414 11.9641V9.09091H66.8002V14H65.8606V13.1499H65.8095C65.6965 13.4119 65.5154 13.6303 65.2661 13.805C65.019 13.9776 64.7111 14.0639 64.3425 14.0639C64.0271 14.0639 63.748 13.9947 63.5051 13.8562C63.2644 13.7156 63.0747 13.5078 62.9362 13.233C62.7999 12.9581 62.7317 12.6183 62.7317 12.2134V9.09091H63.6873V12.0984C63.6873 12.4329 63.78 12.6992 63.9654 12.8974C64.1507 13.0955 64.3915 13.1946 64.6877 13.1946C64.8666 13.1946 65.0445 13.1499 65.2214 13.0604C65.4004 12.9709 65.5484 12.8356 65.6656 12.6545C65.785 12.4734 65.8435 12.2433 65.8414 11.9641ZM68.0842 14V9.09091H69.0398V14H68.0842ZM68.5668 8.33345C68.4006 8.33345 68.2579 8.27805 68.1386 8.16726C68.0214 8.05433 67.9628 7.9201 67.9628 7.76456C67.9628 7.60689 68.0214 7.47266 68.1386 7.36186C68.2579 7.24893 68.4006 7.19247 68.5668 7.19247C68.733 7.19247 68.8747 7.24893 68.9919 7.36186C69.1112 7.47266 69.1709 7.60689 69.1709 7.76456C69.1709 7.9201 69.1112 8.05433 68.9919 8.16726C68.8747 8.27805 68.733 8.33345 68.5668 8.33345ZM71.281 7.45455V14H70.3254V7.45455H71.281ZM74.8582 9.09091V9.85795H72.1767V9.09091H74.8582ZM72.8958 7.91477H73.8514V12.5586C73.8514 12.744 73.8791 12.8835 73.9345 12.9773C73.9899 13.0689 74.0613 13.1317 74.1487 13.1658C74.2382 13.1978 74.3351 13.2138 74.4395 13.2138C74.5162 13.2138 74.5833 13.2085 74.6409 13.1978C74.6984 13.1871 74.7431 13.1786 74.7751 13.1722L74.9477 13.9616C74.8923 13.983 74.8135 14.0043 74.7112 14.0256C74.6089 14.049 74.4811 14.0618 74.3277 14.0639C74.0762 14.0682 73.8419 14.0234 73.6245 13.9297C73.4072 13.8359 73.2314 13.6911 73.0972 13.495C72.963 13.299 72.8958 13.0529 72.8958 12.7567V7.91477ZM79.3614 14L77.9168 9.09091H78.9044L79.8664 12.696H79.9143L80.8795 9.09091H81.8671L82.8259 12.68H82.8738L83.8294 9.09091H84.817L83.3756 14H82.4008L81.4037 10.4556H81.3301L80.333 14H79.3614ZM85.7239 14V9.09091H86.6795V14H85.7239ZM86.2065 8.33345C86.0403 8.33345 85.8975 8.27805 85.7782 8.16726C85.661 8.05433 85.6024 7.9201 85.6024 7.76456C85.6024 7.60689 85.661 7.47266 85.7782 7.36186C85.8975 7.24893 86.0403 7.19247 86.2065 7.19247C86.3727 7.19247 86.5144 7.24893 86.6315 7.36186C86.7509 7.47266 86.8105 7.60689 86.8105 7.76456C86.8105 7.9201 86.7509 8.05433 86.6315 8.16726C86.5144 8.27805 86.3727 8.33345 86.2065 8.33345ZM90.2566 9.09091V9.85795H87.5752V9.09091H90.2566ZM88.2943 7.91477H89.2499V12.5586C89.2499 12.744 89.2776 12.8835 89.333 12.9773C89.3884 13.0689 89.4598 13.1317 89.5471 13.1658C89.6366 13.1978 89.7336 13.2138 89.838 13.2138C89.9147 13.2138 89.9818 13.2085 90.0393 13.1978C90.0968 13.1871 90.1416 13.1786 90.1735 13.1722L90.3461 13.9616C90.2907 13.983 90.2119 14.0043 90.1096 14.0256C90.0073 14.049 89.8795 14.0618 89.7261 14.0639C89.4747 14.0682 89.2403 14.0234 89.023 13.9297C88.8056 13.8359 88.6299 13.6911 88.4956 13.495C88.3614 13.299 88.2943 13.0529 88.2943 12.7567V7.91477ZM92.3748 11.0852V14H91.4192V7.45455H92.362V9.88991H92.4227C92.5378 9.62571 92.7136 9.41584 92.9501 9.2603C93.1866 9.10476 93.4955 9.02699 93.8769 9.02699C94.2136 9.02699 94.5076 9.09624 94.759 9.23473C95.0126 9.37322 95.2086 9.5799 95.3471 9.85476C95.4877 10.1275 95.558 10.4684 95.558 10.8775V14H94.6024V10.9925C94.6024 10.6325 94.5097 10.3533 94.3244 10.1552C94.139 9.9549 93.8812 9.85476 93.5509 9.85476C93.3251 9.85476 93.1227 9.9027 92.9437 9.99858C92.7668 10.0945 92.6273 10.2351 92.525 10.4205C92.4249 10.6037 92.3748 10.8253 92.3748 11.0852Z" fill="#0E1117"></path></svg></span>
+          </a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

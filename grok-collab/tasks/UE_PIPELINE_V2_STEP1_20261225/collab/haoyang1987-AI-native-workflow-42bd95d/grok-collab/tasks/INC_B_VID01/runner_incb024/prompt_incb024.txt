@@ -1,0 +1,18 @@
+INC_B_P01 v0.2.4 build-only session (display-layer: truck visible at start; CONFIG frozen). Read ONLY: RULES_AGENTS_S6.md, TASK_CODEX_v0_2_4.md in the project (UTF-8 Simplified Chinese), and this prompt. Do NOT read TASK.md full history. Do NOT read runner *.ps1/*.cmd or large *.log/*.log.err.
+
+Haoyang FAIL (2026-11-01 17:58): "这个我在第一轮还是没看到货车相关的内容啊" — truck not visible in first round / kitchen loop.
+
+Authorized changes (DISPLAY constants in code ONLY, NOT in CONFIG) — three points:
+1) S0 kitchen loop: call v12SetDeliveryVisible(true) at start so parked delivery truck is always visible; truck idle at deliveryZone (coords stay in CONFIG; do NOT change numeric values).
+2) Opening short camera sweep 1.5–2.5s: pan across parked truck / trade-route belt then ease back to hero; joystick input must skip the sweep.
+3) On orderShown / loading: truck pulse highlight; outside-shop box loading must be readable at a glance.
+
+Hard KEEP (do NOT regress v0.2.3 soft-gate): raid follow-cam + banditGrab/carry triple + "⚠ 防守" defense entry. Do NOT weaken raid/defense/follow-cam/carry/⚠ defense.
+
+Hard bans: do NOT modify src/config.ts (must stay SHA C8ACDEC03E4CB7256D2DCA5F2E520E6B71D369B4894680513F0C97FCB38C557E). Do NOT change portions / revealAfter / raid·defense·shop·cta / deliveryZone / enemyCount / hp / timeLimit / territory / stations / camera baseline numbers. Do not edit tools/*.mjs, refs_*, docs/, _keep_*, _cand_*, TASK_CODEX book, runner scripts. Do not touch other projects (esp. inc_b_v0_2_3 / _2_2 / _2_1 / _2). Do not commit/push/upload/publish. Do not zip, do not bot long-run, do not copy to box. Do not overwrite old packages.
+
+Final package must be dist/INC_B_P01_v0.2.4.html via npm run build; then npm test PASS; write STATUS_INC_B_P01_v0.2.4.md draft (Chinese UTF-8) proving CONFIG SHA unchanged + the three display changes. Do NOT write EXIT flag yourself — runner writes EXIT_incb024_build.flag after you exit if npm test PASS and CONFIG identity lock OK.
+
+If an unapproved CONFIG change is required: STOP and write STATUS "待浩洋批"; do not stealth-edit.
+
+Output-size rules: edit large files with several small apply_patch calls; keep every response/tool call short; never print whole large files or recurse node_modules.

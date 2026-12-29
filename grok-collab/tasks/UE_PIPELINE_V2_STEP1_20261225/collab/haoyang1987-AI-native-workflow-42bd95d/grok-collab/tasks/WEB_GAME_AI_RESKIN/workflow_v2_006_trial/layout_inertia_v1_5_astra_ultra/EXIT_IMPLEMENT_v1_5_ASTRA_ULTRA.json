@@ -1,0 +1,62 @@
+{
+  "result": "PASS",
+  "session": "01a23064-95fe-7f63-b5ab-e06a412f9c50",
+  "stage": "IMPLEMENT_v1_5_ASTRA_ULTRA",
+  "evidence": [
+    {
+      "check": "正式可运行包及新 SHA256",
+      "path": "006_v1.5_astra_ultra_playable.zip",
+      "sha256": "44778cf3297f5924ab0f17b992fc12df104cc224f0cdc1e9661cfe2c98203a6c"
+    },
+    {
+      "check": "runner 实核会话与模型档位",
+      "path": "HEADER_IMPLEMENT_v1_5_ASTRA_ULTRA.json",
+      "sha256": "b0530b39b5959f7d1f1c1078affa2f5b6f18e58344a4af31366172a356413282"
+    },
+    {
+      "check": "分层结果与双平台启动说明",
+      "path": "STATUS_IMPLEMENT_v1_5_ASTRA_ULTRA.md",
+      "sha256": "f3629872d021775840fb1a71e8c34d7a80a4f795d4fa903564446115c8c91f50"
+    },
+    {
+      "check": "冻结登记、改写起点与全部对象坐标",
+      "path": "evidence/contract.json",
+      "sha256": "483c28dd56cad995915aa896d605471f3634a04db7a24a21dba5e67b7997ccce"
+    },
+    {
+      "check": "压缩包各成员 SHA、CRC 与 Unix 属性",
+      "path": "evidence/package.json",
+      "sha256": "44a70a47c747eb5be6b1b91f506bcf27c52f8d85cbb0bc27b865734c295aef28"
+    },
+    {
+      "check": "最终包解压启动、回环服务与移动输入",
+      "path": "evidence/launch.json",
+      "sha256": "796389353721cc0355a1525b2cfb70859d609a10a275d79639a031c97893accb"
+    },
+    {
+      "check": "八条破墙走位、松手惯性与左侧长凳碰撞",
+      "path": "evidence/handling.json",
+      "sha256": "173717ab2156ab6c89c223bc3991092cc0f58cc35f269c83aa1a953b38077a4d"
+    },
+    {
+      "check": "整局移动轨迹、事件摘要与终局",
+      "path": "evidence/route.json",
+      "sha256": "555068f10e80aade2a501f4e0fc9144e39d540de86d2596a3d5d8655ab65e1ac"
+    },
+    {
+      "check": "K2 角色、骨骼跟转、握把与支撑脚",
+      "path": "evidence/rig.json",
+      "sha256": "be4931dd28c3c28548ed6afc876954ed5bc86907ace74d6ff29e993fe54779bc"
+    },
+    {
+      "check": "整局 Three.js 场景更新，无头 CPU 检查",
+      "path": "evidence/scene-report.json",
+      "sha256": "c0329afe55f67ac090382ac436c0156252d2e8c97b9ab0a7bc27f2aa419f3066"
+    },
+    {
+      "check": "合成视频样本的 MP4 封装与逐帧解码",
+      "path": "evidence/mux-report.json",
+      "sha256": "440dbb8216098ce028f5a5c348d883296ef884f0ff0ef5fa200aeb73929c3fd9"
+    }
+  ]
+}

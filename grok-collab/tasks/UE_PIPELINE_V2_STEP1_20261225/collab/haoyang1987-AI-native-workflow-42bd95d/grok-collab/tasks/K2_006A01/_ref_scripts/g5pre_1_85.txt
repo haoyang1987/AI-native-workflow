@@ -1,0 +1,85 @@
+   1|# G3_PHYS_G5 PreScript: verify frozen SHAs. No Blender, no MCP. Do NOT copy or overwrite work blend / film / original EXIT.
+   2|# Move leftover G5 evidence out of the way so the official script can run. Backup STATUS.
+   3|$ErrorActionPreference='Continue'
+   4|$W='C:\Users\Administrator\k2_replica\K2_006A01_greybox_g3_phys'
+   5|$M='C:\Users\Administrator\k2_scn01\v3e_r9_build'
+   6|$expA='9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297'
+   7|$expMod='17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399'
+   8|$expFilm='043a94f720d0a47fc7e5aa2752b910b60495c38da5d1c213a18822aa4579b39a'
+   9|$expBlend='6287ef7918a1236900429972d95a8a5d3269974f8ee53ac253ad84512b92cb3c'
+  10|$expOrig='b7ccb1af4b3d85d4ac97cb283abf301263a342ec4ec00f05fe0c989a876e0fe4'
+  11|$expVal='f33f7085a07f308dc1bfac4222ea69c995c2e7c8e3a609c7351f9cd12340370e'
+  12|$expScript='11a1773f7b05982c9b6d35b106a781914898ac984c7b312de32e37de6e9b92fb'
+  13|function Get-Sha256($f){ (Get-FileHash -LiteralPath $f -Algorithm SHA256).Hash.ToLower() }
+  14|function Need([string]$p,[string]$exp,[string]$label){
+  15|  if (-not (Test-Path -LiteralPath $p)) { Write-Output "MISSING $label $p"; exit 2 }
+  16|  $s=Get-Sha256 $p
+  17|  if ($s -ne $exp) { Write-Output "SHA_MISMATCH $label expected=$exp actual=$s path=$p"; exit 2 }
+  18|  Write-Output "OK $label $s"
+  19|  return $s
+  20|}
+  21|New-Item -ItemType Directory -Force "$W\qa","$W\logs","$W\out","$W\qa\g5_playback","$W\ref" | Out-Null
+  22|$ma=Need "$M\K2_SCN01_assembled_v3e_r9.blend" $expA 'assembled'
+  23|$mm=Need "$M\K2_SCN01_modules_v3e_r9.blend" $expMod 'modules'
+  24|$film=Need "$W\out\K2_006A01_g3_phys_L11.mp4" $expFilm 'film'
+  25|$blend=Need "$W\work\K2_006A01_greybox_g3_phys.blend" $expBlend 'blend'
+  26|$orig=Need "$W\EXIT_G3_PHYS.json" $expOrig 'orig_exit'
+  27|$oval=Need "$W\EXIT_G3_PHYS.validation.json" $expVal 'orig_validation'
+  28|$pbSha=Need "$W\ref\run_live_playback.py" $expScript 'playback_script_after'
+  29|# Move leftover playback evidence so the official script will start. Do not delete.
+  30|$bak="FAKESECRET_k1l2m3n4o5p6q7r8s9t0"
+  31|$moved=@()
+  32|$candidates=@(
+  33|  "$W\qa\g5_playback\start.png",
+  34|  "$W\qa\g5_playback\end.png",
+  35|  "$W\qa\g5_playback\result.json",
+  36|  "$W\qa\g5_playback\ffplay_stderr.log",
+  37|  "$W\qa\g5_playback.json"
+  38|)
+  39|$needMove=$false
+  40|foreach ($c in $candidates) { if (Test-Path -LiteralPath $c) { $needMove=$true } }
+  41|if ($needMove) {
+  42|  New-Item -ItemType Directory -Force $bak | Out-Null
+  43|  foreach ($c in $candidates) {
+  44|    if (Test-Path -LiteralPath $c) {
+  45|      $dest = Join-Path $bak (Split-Path $c -Leaf)
+  46|      if (Test-Path -LiteralPath $dest) { $dest = $dest + '.bak_' + (Get-Date -Format 'HHmmss') }
+  47|      Move-Item -LiteralPath $c -Destination $dest
+  48|      $moved += $dest
+  49|      Write-Output ("MOVED_G5_LEFTOVER " + $c + " -> " + $dest)
+  50|    }
+  51|  }
+  52|}
+  53|# confirm playback dir is clear of the four guarded names
+  54|foreach ($n in @('result.json','start.png','end.png','ffplay_stderr.log')) {
+  55|  if (Test-Path -LiteralPath (Join-Path "$W\qa\g5_playback" $n)) {
+  56|    Write-Output ("G5_DIR_STILL_HAS $n"); exit 2
+  57|  }
+  58|}
+  59|if (Test-Path "$W\STATUS.md") {
+  60|  $ts=Get-Date -Format 'yyyyMMdd_HHmmss'
+  61|  Copy-Item -LiteralPath "$W\STATUS.md" -Destination "$W\STATUS.md.bak_g5_$ts" -Force
+  62|  Write-Output ("BACKED_UP_STATUS sha=" + (Get-Sha256 "$W\STATUS.md.bak_g5_$ts"))
+  63|}
+  64|# Re-confirm frozen files unchanged after moves/backups
+  65|[void](Need "$W\out\K2_006A01_g3_phys_L11.mp4" $expFilm 'film_after_pre')
+  66|[void](Need "$W\work\K2_006A01_greybox_g3_phys.blend" $expBlend 'blend_after_pre')
+  67|[void](Need "$W\EXIT_G3_PHYS.json" $expOrig 'orig_exit_after_pre')
+  68|[void](Need "$W\EXIT_G3_PHYS.validation.json" $expVal 'orig_validation_after_pre')
+  69|$o=[ordered]@{
+  70|  checked=(Get-Date).ToString('yyyy-MM-ddTHH:mm:sszzz')
+  71|  mother_assembled=$ma
+  72|  mother_modules=$mm
+  73|  film=$film
+  74|  blend=$blend
+  75|  orig_exit=$orig
+  76|  orig_validation=$oval
+  77|  playback_script_sha=$pbSha
+  78|  playback_script_sha_before='16d52274fa11865673369bc8943995461edbdedec02f20f57476c390ffd052c3'
+  79|  leftover_moved=$moved
+  80|  blender_started=$false
+  81|  mcp_started=$false
+  82|}
+  83|[IO.File]::WriteAllText("$W\qa\g3_phys_g5_preflight.json", ($o|ConvertTo-Json -Depth 5), (New-Object Text.UTF8Encoding $false))
+  84|Write-Output "PRE_OK NO_BLENDER NO_MCP"
+  85|exit 0

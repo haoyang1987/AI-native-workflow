@@ -1,0 +1,330 @@
+{
+  "version": "v3e_r2",
+  "instances": 1980,
+  "furniture_inventory": {
+    "DESK_EXEC": 3,
+    "CHAIR_OFFICE": 16,
+    "MONITOR_DESK": 13,
+    "DESK_WORK": 9,
+    "CABINET_FILE": 7,
+    "WATER_COOLER": 1,
+    "SOFA_3S": 2,
+    "TABLE_COFFEE": 3,
+    "RUG_RECT": 2,
+    "SHELF_TALL": 15,
+    "SAFE_OPEN": 3,
+    "BOX_STACK": 8,
+    "PROP_CLUTTER": 3
+  },
+  "loot_inventory": {
+    "LOOT_CRATE_M": 7,
+    "LOOT_CRATE_L": 3,
+    "LOOT_CRATE_H": 3
+  },
+  "keypoints_world": {
+    "10_spawn": [
+      8.5,
+      -2.5,
+      0.2
+    ],
+    "11_safe_extract": [
+      -3.2,
+      15.2,
+      0.2
+    ],
+    "12_hot_extract": [
+      37.0,
+      19.5,
+      0.5
+    ],
+    "7_main_house": [
+      17.0,
+      7.0,
+      0.5
+    ],
+    "4_police": [
+      9.0,
+      23.0,
+      0.5
+    ],
+    "5_warehouse": [
+      31.0,
+      12.0,
+      0.5
+    ],
+    "6_clinic": [
+      5.0,
+      7.0,
+      0.5
+    ],
+    "layout_north": [
+      18.0,
+      34.0,
+      0.2
+    ]
+  },
+  "keypoints_px": {
+    "10_spawn": {
+      "world": [
+        8.5,
+        -2.5,
+        0.2
+      ],
+      "px": [
+        533.3,
+        497.8
+      ],
+      "ndc": [
+        0.2778,
+        0.5391,
+        95.8049
+      ],
+      "on_frame": true
+    },
+    "11_safe_extract": {
+      "world": [
+        -3.2,
+        15.2,
+        0.2
+      ],
+      "px": [
+        822.0,
+        178.6
+      ],
+      "ndc": [
+        0.4281,
+        0.8346,
+        105.5834
+      ],
+      "on_frame": true
+    },
+    "12_hot_extract": {
+      "world": [
+        37.0,
+        19.5,
+        0.5
+      ],
+      "px": [
+        1228.6,
+        854.4
+      ],
+      "ndc": [
+        0.6399,
+        0.2089,
+        84.5139
+      ],
+      "on_frame": true
+    },
+    "7_main_house": {
+      "world": [
+        17.0,
+        7.0,
+        0.5
+      ],
+      "px": [
+        803.8,
+        582.6
+      ],
+      "ndc": [
+        0.4186,
+        0.4606,
+        92.8415
+      ],
+      "on_frame": true
+    },
+    "4_police": {
+      "world": [
+        9.0,
+        23.0,
+        0.5
+      ],
+      "px": [
+        1084.9,
+        339.4
+      ],
+      "ndc": [
+        0.5651,
+        0.6858,
+        100.2922
+      ],
+      "on_frame": true
+    },
+    "5_warehouse": {
+      "world": [
+        31.0,
+        12.0,
+        0.5
+      ],
+      "px": [
+        1020.6,
+        796.9
+      ],
+      "ndc": [
+        0.5316,
+        0.2621,
+        86.2765
+      ],
+      "on_frame": true
+    },
+    "6_clinic": {
+      "world": [
+        5.0,
+        7.0,
+        0.5
+      ],
+      "px": [
+        710.0,
+        371.5
+      ],
+      "ndc": [
+        0.3698,
+        0.6561,
+        99.3093
+      ],
+      "on_frame": true
+    },
+    "layout_north": {
+      "world": [
+        18.0,
+        34.0,
+        0.2
+      ],
+      "px": [
+        1391.5,
+        431.2
+      ],
+      "ndc": [
+        0.7248,
+        0.6007,
+        97.8449
+      ],
+      "on_frame": true
+    }
+  },
+  "camera_note": "az=-20 rotates view ~20° vs layout N-up; CMP draws layout-north arrow",
+  "layout_north_in_image_deg_approx": -20.0,
+  "buildings": {
+    "main_house_v2_3": {
+      "origin": [
+        12.0,
+        0.0
+      ],
+      "size": [
+        10,
+        14
+      ],
+      "frozen": true
+    },
+    "police": {
+      "poly": [
+        [
+          4,
+          18
+        ],
+        [
+          14,
+          17
+        ],
+        [
+          16,
+          22
+        ],
+        [
+          15,
+          28
+        ],
+        [
+          8,
+          29
+        ],
+        [
+          3,
+          25
+        ],
+        [
+          2,
+          20
+        ]
+      ]
+    },
+    "warehouse": {
+      "poly": [
+        [
+          24,
+          8
+        ],
+        [
+          36,
+          6
+        ],
+        [
+          38,
+          16
+        ],
+        [
+          26,
+          18
+        ]
+      ]
+    },
+    "clinic": {
+      "poly": [
+        [
+          0,
+          4
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          1,
+          11
+        ]
+      ]
+    }
+  },
+  "street_layers": {
+    "asphalt_G8": 0.16,
+    "sidewalk_G8b": 0.38,
+    "sidewalk_z": 0.15,
+    "curb_h": 0.15,
+    "yard": 0.32,
+    "lane": 0.7
+  },
+  "content_aabb": {
+    "min": [
+      -4.5,
+      -3.5
+    ],
+    "max": [
+      39.5,
+      35.0
+    ],
+    "span": [
+      44.0,
+      38.5
+    ]
+  },
+  "camera": {
+    "location": [
+      67.9434,
+      -4.2691,
+      77.62
+    ],
+    "target": [
+      17.2,
+      14.2,
+      0.5
+    ],
+    "type": "ORTHO",
+    "ortho_scale": 84.0,
+    "depression_deg": 55.0,
+    "azimuth_deg": -20.0,
+    "H_DIST": 54.0
+  }
+}

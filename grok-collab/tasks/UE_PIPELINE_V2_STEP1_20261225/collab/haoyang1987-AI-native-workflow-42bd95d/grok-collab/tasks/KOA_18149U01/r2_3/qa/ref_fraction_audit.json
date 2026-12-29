@@ -1,0 +1,572 @@
+{
+  "schema": "koa_r2_3_reference_fraction_audit_v1",
+  "method": "three extracted reference frames per in-window shot; heuristic green health-bar plus local actor corridor pixel bbox; JSON hero_fraction remains authoritative",
+  "canvas_A": [
+    1920,
+    1080
+  ],
+  "canvas_B": [
+    1280,
+    720
+  ],
+  "targets_source": [
+    "r2_2/qa/ref_shots_A.json",
+    "r2_2/qa/ref_shots_B.json"
+  ],
+  "shots": {
+    "A_s01": [
+      {
+        "shot_id": "A_s01",
+        "time_s": 0.30000000000000004,
+        "frame_file": "C:\\Users\\Administrator\\koa_18149u01\\r2_3\\qa\\ref_samples\\A_00_0.25.png",
+        "target_fraction": 0.045,
+        "measured": {
+          "method": "green_bar_local_corridor",
+          "bbox_px": [
+            886,
+            474,
+            256,
+            243
+          ],
+          "height_px": 243,
+          "height_fraction": 0.225,
+          "bar_bbox_px": [
+            960,
+            474,
+            111,
+            12
+          ],
+          "confidence": "heuristic"
+        },
+        "relative_difference": 4.0,
+        "flag_difference_over_30pct": true
+      },
+      {
+        "shot_id": "A_s01",
+        "time_s": 0.75,
+        "frame_file": "C:\\Users\\Administrator\\koa_18149u01\\r2_3\\qa\\ref_samples\\A_01_0.75.png",
+        "target_fraction": 0.045,
+        "measured": {
+          "method": "green_bar_local_corridor",
+          "bbox_px": [
+            886,
+            474,
+            256,
+            243
+          ],
+          "height_px": 243,
+          "height_fraction": 0.225,
+          "bar_bbox_px": [
+            960,
+            474,
+            111,
+            12
+          ],
+          "confidence": "heuristic"
+        },
+        "relative_difference": 4.0,
+        "flag_difference_over_30pct": true
+      },
+      {
+        "shot_id": "A_s01",
+        "time_s": 1.2000000000000002,
+        "frame_file": "C:\\Users\\Administrator\\koa_18149u01\\r2_3\\qa\\ref_samples\\A_02_1.25.png",
+        "target_fraction": 0.045,
+        "measured": {
+          "method": "green_bar_local_corridor",
+          "bbox_px": [
+            886,
+            472,
+            256,
+            243
+          ],
+          "height_px": 243,
+          "height_fraction": 0.225,
+          "bar_bbox_px": [
+            960,
+            472,
+            111,
+            14
+          ],
+          "confidence": "heuristic"
+        },
+        "relative_difference": 4.0,
+        "flag_difference_over_30pct": true
+      }
+    ],
+    "A_s02": [
+      {
+        "shot_id": "A_s02",
+        "time_s": 1.8,
+        "frame_file": "C:\\Users\\Administrator\\koa_18149u01\\r2_3\\qa\\ref_samples\\A_03_1.75.png",
+        "target_fraction": 0.04,
+        "measured": {
+          "method": "local_saturation_fallback",
+          "bbox_px": [
+            825,
+            475,
+            384,
+            313
+          ],
+          "height_px": 313,
+          "height_fraction": 0.2898148148148148,
+          "confidence": "low"
+        },
+        "relative_difference": 6.245370370370369,
+        "flag_difference_over_30pct": true
+      },
+      {
+        "shot_id": "A_s02",
+        "time_s": 2.25,
+        "frame_file": "C:\\Users\\Administrator\\koa_18149u01\\r2_3\\qa\\ref_samples\\A_04_2.25.png",
+        "target_fraction": 0.04,
+        "measured": {
+          "method": "green_bar_local_corridor",
+          "bbox_px": [
+            887,
+            472,
+            256,
+            243
+          ],
+          "height_px": 243,
+          "height_fraction": 0.225,
+          "bar_bbox_px": [
+            960,
+            472,
+            111,
+            16
+          ],
+          "confidence": "heuristic"
+        },
+        "relative_difference": 4.625,
+        "flag_difference_over_30pct": true
+      },
+      {
+        "shot_id": "A_s02",
+        "time_s": 2.7,
+        "frame_file": "C:\\Users\\Administrator\\koa_18149u01\\r2_3\\qa\\ref_samples\\A_05_2.75.png",
+        "target_fraction": 0.04,
+        "measured": {
+          "method": "green_bar_local_corridor",
+          "bbox_px": [
+            894,
+            468,
+            257,
+            245
+          ],
+          "height_px": 245,
+          "height_fraction": 0.22685185185185186,
+          "bar_bbox_px": [
+            966,
+            468,
+            112,
+            16
+          ],
+          "confidence": "heuristic"
+        },
+        "relative_difference": 4.671296296296296,
+        "flag_difference_over_30pct": true
+      }
+    ],
+    "A_s03": [
+      {
+        "shot_id": "A_s03",
+        "time_s": 3.6,
+        "frame_file": "C:\\Users\\Administrator\\koa_18149u01\\r2_3\\qa\\ref_samples\\A_06_3.50.png",
+        "target_fraction": 0.05,
+        "measured": {
+          "method": "green_bar_local_corridor",
+          "bbox_px": [
+            911,
+            462,
+            253,
+            241
+          ],
+          "height_px": 241,
+          "height_fraction": 0.22314814814814815,
+          "bar_bbox_px": [
+            984,
+            462,
+            110,
+            13
+          ],
+          "confidence": "heuristic"
+        },
+        "relative_difference": 3.4629629629629632,
+        "flag_difference_over_30pct": true
+      },
+      {
+        "shot_id": "A_s03",
+        "time_s": 4.5,
+        "frame_file": "C:\\Users\\Administrator\\koa_18149u01\\r2_3\\qa\\ref_samples\\A_07_4.50.png",
+        "target_fraction": 0.05,
+        "measured": {
+          "method": "green_bar_local_corridor",
+          "bbox_px": [
+            926,
+            452,
+            258,
+            123
+          ],
+          "height_px": 123,
+          "height_fraction": 0.11388888888888889,
+          "bar_bbox_px": [
+            1000,
+            452,
+            112,
+            14
+          ],
+          "confidence": "heuristic"
+        },
+        "relative_difference": 1.2777777777777777,
+        "flag_difference_over_30pct": true
+      },
+      {
+        "shot_id": "A_s03",
+        "time_s": 5.4,
+        "frame_file": "C:\\Users\\Administrator\\koa_18149u01\\r2_3\\qa\\ref_samples\\A_08_5.50.png",
+        "target_fraction": 0.05,
+        "measured": {
+          "method": "green_bar_local_corridor",
+          "bbox_px": [
+            927,
+            452,
+            255,
+            115
+          ],
+          "height_px": 115,
+          "height_fraction": 0.10648148148148148,
+          "bar_bbox_px": [
+            999,
+            452,
+            111,
+            14
+          ],
+          "confidence": "heuristic"
+        },
+        "relative_difference": 1.1296296296296295,
+        "flag_difference_over_30pct": true
+      }
+    ],
+    "A_s04": [
+      {
+        "shot_id": "A_s04",
+        "time_s": 6.6,
+        "frame_file": "C:\\Users\\Administrator\\koa_18149u01\\r2_3\\qa\\ref_samples\\A_09_6.50.png",
+        "target_fraction": 0.045,
+        "measured": {
+          "method": "green_bar_local_corridor",
+          "bbox_px": [
+            900,
+            438,
+            253,
+            159
+          ],
+          "height_px": 159,
+          "height_fraction": 0.14722222222222223,
+          "bar_bbox_px": [
+            972,
+            438,
+            110,
+            15
+          ],
+          "confidence": "heuristic"
+        },
+        "relative_difference": 2.2716049382716053,
+        "flag_difference_over_30pct": true
+      },
+      {
+        "shot_id": "A_s04",
+        "time_s": 7.5,
+        "frame_file": "C:\\Users\\Administrator\\koa_18149u01\\r2_3\\qa\\ref_samples\\A_10_7.50.png",
+        "target_fraction": 0.045,
+        "measured": {
+          "method": "green_bar_local_corridor",
+          "bbox_px": [
+            900,
+            438,
+            253,
+            113
+          ],
+          "height_px": 113,
+          "height_fraction": 0.10462962962962963,
+          "bar_bbox_px": [
+            972,
+            438,
+            110,
+            14
+          ],
+          "confidence": "heuristic"
+        },
+        "relative_difference": 1.3251028806584362,
+        "flag_difference_over_30pct": true
+      },
+      {
+        "shot_id": "A_s04",
+        "time_s": 8.4,
+        "frame_file": "C:\\Users\\Administrator\\koa_18149u01\\r2_3\\qa\\ref_samples\\A_11_8.50.png",
+        "target_fraction": 0.045,
+        "measured": {
+          "method": "green_bar_local_corridor",
+          "bbox_px": [
+            869,
+            530,
+            140,
+            66
+          ],
+          "height_px": 66,
+          "height_fraction": 0.06111111111111111,
+          "bar_bbox_px": [
+            930,
+            530,
+            24,
+            16
+          ],
+          "confidence": "heuristic"
+        },
+        "relative_difference": 0.35802469135802467,
+        "flag_difference_over_30pct": true
+      }
+    ],
+    "A_s05": [
+      {
+        "shot_id": "A_s05",
+        "time_s": 9.2,
+        "frame_file": "C:\\Users\\Administrator\\koa_18149u01\\r2_3\\qa\\ref_samples\\A_12_9.20.png",
+        "target_fraction": 0.048,
+        "measured": {
+          "method": "green_bar_local_corridor",
+          "bbox_px": [
+            898,
+            442,
+            257,
+            245
+          ],
+          "height_px": 245,
+          "height_fraction": 0.22685185185185186,
+          "bar_bbox_px": [
+            972,
+            442,
+            112,
+            14
+          ],
+          "confidence": "heuristic"
+        },
+        "relative_difference": 3.7260802469135808,
+        "flag_difference_over_30pct": true
+      },
+      {
+        "shot_id": "A_s05",
+        "time_s": 9.5,
+        "frame_file": "C:\\Users\\Administrator\\koa_18149u01\\r2_3\\qa\\ref_samples\\A_13_9.50.png",
+        "target_fraction": 0.048,
+        "measured": {
+          "method": "green_bar_local_corridor",
+          "bbox_px": [
+            892,
+            456,
+            260,
+            247
+          ],
+          "height_px": 247,
+          "height_fraction": 0.22870370370370371,
+          "bar_bbox_px": [
+            967,
+            456,
+            113,
+            14
+          ],
+          "confidence": "heuristic"
+        },
+        "relative_difference": 3.76466049382716,
+        "flag_difference_over_30pct": true
+      },
+      {
+        "shot_id": "A_s05",
+        "time_s": 9.8,
+        "frame_file": "C:\\Users\\Administrator\\koa_18149u01\\r2_3\\qa\\ref_samples\\A_14_9.80.png",
+        "target_fraction": 0.048,
+        "measured": {
+          "method": "green_bar_local_corridor",
+          "bbox_px": [
+            884,
+            466,
+            257,
+            179
+          ],
+          "height_px": 179,
+          "height_fraction": 0.16574074074074074,
+          "bar_bbox_px": [
+            960,
+            466,
+            112,
+            16
+          ],
+          "confidence": "heuristic"
+        },
+        "relative_difference": 2.452932098765432,
+        "flag_difference_over_30pct": true
+      }
+    ],
+    "B_s01": [
+      {
+        "shot_id": "B_s01",
+        "local_time_s": 3.2,
+        "clip_time_s": 5.2,
+        "frame_file": "C:\\Users\\Administrator\\koa_18149u01\\r2_3\\qa\\ref_samples\\B_01_4.50.png",
+        "target_fraction": 0.018,
+        "measured": {
+          "method": "green_bar_local_corridor",
+          "bbox_px": [
+            478,
+            280,
+            193,
+            183
+          ],
+          "height_px": 183,
+          "height_fraction": 0.25416666666666665,
+          "bar_bbox_px": [
+            538,
+            280,
+            84,
+            12
+          ],
+          "confidence": "heuristic"
+        },
+        "relative_difference": 13.120370370370372,
+        "flag_difference_over_30pct": true
+      },
+      {
+        "shot_id": "B_s01",
+        "local_time_s": 5.0,
+        "clip_time_s": 7.0,
+        "frame_file": "C:\\Users\\Administrator\\koa_18149u01\\r2_3\\qa\\ref_samples\\B_02_6.50.png",
+        "target_fraction": 0.018,
+        "measured": {
+          "method": "local_saturation_fallback",
+          "bbox_px": [
+            512,
+            266,
+            256,
+            216
+          ],
+          "height_px": 216,
+          "height_fraction": 0.3,
+          "confidence": "low"
+        },
+        "relative_difference": 15.666666666666666,
+        "flag_difference_over_30pct": true
+      },
+      {
+        "shot_id": "B_s01",
+        "local_time_s": 6.800000000000001,
+        "clip_time_s": 8.8,
+        "frame_file": "C:\\Users\\Administrator\\koa_18149u01\\r2_3\\qa\\ref_samples\\B_03_8.50.png",
+        "target_fraction": 0.018,
+        "measured": {
+          "method": "green_bar_local_corridor",
+          "bbox_px": [
+            502,
+            266,
+            189,
+            179
+          ],
+          "height_px": 179,
+          "height_fraction": 0.24861111111111112,
+          "bar_bbox_px": [
+            560,
+            266,
+            82,
+            11
+          ],
+          "confidence": "heuristic"
+        },
+        "relative_difference": 12.81172839506173,
+        "flag_difference_over_30pct": true
+      }
+    ],
+    "B_s02": [
+      {
+        "shot_id": "B_s02",
+        "local_time_s": 9.2,
+        "clip_time_s": 11.2,
+        "frame_file": "C:\\Users\\Administrator\\koa_18149u01\\r2_3\\qa\\ref_samples\\B_04_10.50.png",
+        "target_fraction": 0.02,
+        "measured": {
+          "method": "green_bar_local_corridor",
+          "bbox_px": [
+            511,
+            294,
+            188,
+            179
+          ],
+          "height_px": 179,
+          "height_fraction": 0.24861111111111112,
+          "bar_bbox_px": [
+            564,
+            294,
+            82,
+            14
+          ],
+          "confidence": "heuristic"
+        },
+        "relative_difference": 11.430555555555555,
+        "flag_difference_over_30pct": true
+      },
+      {
+        "shot_id": "B_s02",
+        "local_time_s": 11.0,
+        "clip_time_s": 13.0,
+        "frame_file": "C:\\Users\\Administrator\\koa_18149u01\\r2_3\\qa\\ref_samples\\B_06_13.20.png",
+        "target_fraction": 0.02,
+        "measured": {
+          "method": "green_bar_local_corridor",
+          "bbox_px": [
+            600,
+            166,
+            140,
+            159
+          ],
+          "height_px": 159,
+          "height_fraction": 0.22083333333333333,
+          "bar_bbox_px": [
+            664,
+            166,
+            15,
+            14
+          ],
+          "confidence": "heuristic"
+        },
+        "relative_difference": 10.041666666666666,
+        "flag_difference_over_30pct": true
+      },
+      {
+        "shot_id": "B_s02",
+        "local_time_s": 12.8,
+        "clip_time_s": 14.8,
+        "frame_file": "C:\\Users\\Administrator\\koa_18149u01\\r2_3\\qa\\ref_samples\\B_08_14.00.png",
+        "target_fraction": 0.02,
+        "measured": {
+          "method": "green_bar_local_corridor",
+          "bbox_px": [
+            559,
+            282,
+            170,
+            161
+          ],
+          "height_px": 161,
+          "height_fraction": 0.22361111111111112,
+          "bar_bbox_px": [
+            608,
+            282,
+            74,
+            50
+          ],
+          "confidence": "heuristic"
+        },
+        "relative_difference": 10.180555555555557,
+        "flag_difference_over_30pct": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "header": "HEADER_OK",
+  "stage": "B3",
+  "session": "01a07190-b4f6-77d1-8dae-fec4f1f4e7c0",
+  "turn_id": "01a20e3b-16ba-79d3-a095-fca28ff053fd",
+  "pid": 93986,
+  "pid_role": "本轮锁进程",
+  "hop": 1,
+  "timezone": "Asia/Shanghai",
+  "started_at": "2026-11-24T23:47:45+08:00",
+  "deadline": "2026-11-25T01:17:45+08:00",
+  "queue_excluded": true,
+  "requested": {
+    "model": "gpt-6.2-astra",
+    "effort": "ultra",
+    "service_tier": "default"
+  },
+  "actual": {
+    "model": "gpt-6.2-astra",
+    "effort": "max",
+    "service_tier": null
+  },
+  "speed_evidence": "本轮 turn_context 未披露速度",
+  "context_at": "2026-11-24T15:46:59.846Z",
+  "context_sha256": "e9d6c65c5fdf6dbbb6b75181e5648a710d3b27d92f4d299238111dd56d9e58fa",
+  "frozen_inputs": {
+    "BRIEF_RESUME_B3_20261124.md": "298828f8dd69c55e84ca3ad8e277397ab2d99ac50ccecd385f64359597d5329f",
+    "../RESUME_20261124/EXIT_RESUME.json": "ce9290df5275d102289bd5c59950be78c88a5f544e9b771b0838f6e5c187b2d5",
+    "../RESUME_20261124/RESUME_FINDINGS.html": "38d7a2d6267f7b074bde6f8ff68aaf84570378799de0adec092e95d529efc5c8",
+    "../RESUME_20261124/REUSE_GAPS.csv": "3bdc11e310348e2960e704a48bd173d2b410a5a6b13f41fa2debf096a9a51a72",
+    "../RESUME_20261124_B2/EXIT_RESUME.json": "3891df3ad7072664218a16489a177c5e836f9ab40e826173fceca40cd96aebc3",
+    "../RESUME_20261124_B2/RESUME_FINDINGS.html": "51a36de23ce3fd13b23e9ddf993b608ef2b9c73849ee85b0f26051d2cc430ac9",
+    "../RESUME_20261124_B2/REUSE_GAPS.csv": "0220261208318b1727dc77b9a056939335978407b5259d63660633f2bdf8c72d",
+    "../RESUME_20261124_B2/BRIEF_RESUME_B2_20261124.md": "6c71db8cb42129aa08b2d404209e37cd35f38449a24da27a55100ff01ee5298c",
+    "../RESUME_20261124_B2/HEADER.json": "78a19ac8923b0a4f5685ad29ab1c7e66745f84cd992032fd4a6f7d97b2bacdc3",
+    "../RESUME_20261124_B2/STATUS.md": "709a37ded2f52007533ecc606255c4c91f7eb5abb7be96118fc92beffe0926ed"
+  },
+  "previous_results": {
+    "B1": "PARTIAL",
+    "B2": "PARTIAL"
+  },
+  "limits": {
+    "research_queries": 12,
+    "complete_films": 20,
+    "minutes": 90
+  }
+}

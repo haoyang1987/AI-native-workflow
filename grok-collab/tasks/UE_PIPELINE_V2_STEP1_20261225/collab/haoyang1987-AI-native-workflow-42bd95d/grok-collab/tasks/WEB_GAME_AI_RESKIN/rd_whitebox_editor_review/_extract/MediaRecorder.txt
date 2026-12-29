@@ -1,0 +1,7 @@
+# 'MediaRecorder' total=2 showing=2
+
+----- L8967 off=7127903 -----
+D();Ja();MD();No();GZ();lr();Go();RD()});function VZ(i,e,t){let n=document.createElement("canvas");n.width=1280,n.height=720;let r=n.getContext("2d"),s=n.captureStream(30),a=[],l=["video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"].find(d=>MediaRecorder.isTypeSupported(d)),o=new MediaRecorder(s,{mimeType:l,videoBitsPerSecond:75e5}),c=0,h=!1;o.ondataavailable=d=>{d.data.size&&a.push(d.data)},o.onstop=()=>{s.getTracks().forEach(d=>d.stop()),t(new Blob(a,{type:l}))};function f(d){if(h)return;let m=e()
+
+----- L8967 off=7127943 -----
+;function VZ(i,e,t){let n=document.createElement("canvas");n.width=1280,n.height=720;let r=n.getContext("2d"),s=n.captureStream(30),a=[],l=["video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"].find(d=>MediaRecorder.isTypeSupported(d)),o=new MediaRecorder(s,{mimeType:l,videoBitsPerSecond:75e5}),c=0,h=!1;o.ondataavailable=d=>{d.data.size&&a.push(d.data)},o.onstop=()=>{s.getTracks().forEach(d=>d.stop()),t(new Blob(a,{type:l}))};function f(d){if(h)return;let m=e();if(!m){u();return}r.fillStyle="#203c37"

@@ -1,0 +1,20 @@
+Asia/Shanghai inventory note written after preflight, before hop3 copy/rename/launch.
+
+Company PC workdir C:\Users\Administrator\codex-runs\006_workflow_v2_impl_v1_2 was NOT empty.
+Implementation slice present:
+- index.html (1361 bytes, 2026-11-28 18:11)
+- package.json, package-lock.json, node_modules
+- src/{audit.ts,boot.ts,main.ts,data,sim,view} with data/{config,level,physics,scale,solids}.ts, sim/{controls,createWorld,movement,rules,update}.ts, view/{art,createView,opening,rigs,skin}.ts
+- tools/{physics-checks,serve,trajectory,verify}.mjs
+- evidence/{comparison,contacts,gameplay,geometry,input,review.mp4,sha256,validation,video_probe}.json(l|mp4) plus live/opening/probe/replay/reskin
+- caches left in place: .npm-implement-cache, .review-qc-01a2216d
+- hop2 runner/ logs and scripts left in place
+
+Official EXIT before rename:
+- EXIT_IMPLEMENT.json SHA 7f5a82255c29fb917538390cd60044d3f24dbb24bb6be3117a7cd7fc77806bf3 (420)
+- EXIT_IMPLEMENT.json.prev_ SHA da4278d08aadfc6e5112062dabca2eaafc17105fe5236e3bee87bdfdb2fc6d2b
+- EXIT_IMPLEMENT.json.session_written_20261128_183142 SHA 85b2c59faa7e39553508a078ab85fb93a9baad37f7a736c1d498923fe49572c2
+
+Freeze SHAs on PC matched box originals.
+No RUNNING.lock in workdir. Hop2 PIDs 44460 / 50668 not running.
+Live codex.exe 9136 and 13572 are ChatGPT app-server / exec-server under AppData\Local\OpenAI\Codex\bin; not killed.

@@ -1,0 +1,636 @@
+{
+  "project": "K2_007A01",
+  "stage": "L2",
+  "shots": [
+    {
+      "id": "S01",
+      "t_start": 0.0,
+      "t_end": 4.0,
+      "reference_frame": "ref/frames_007/frame_003.jpg",
+      "reference_frame_time_s": 2,
+      "phase": "直线后撤·起步",
+      "characters": "小队 1→7 人（按参考片门位/武器位逐步增加）",
+      "gates": [
+        "K2_L2_GATE_ADD_01@x=14",
+        "K2_L2_GATE_ADD_02@x=26"
+      ],
+      "weapons": [
+        "K2_L2_WEAPON_ICON_01@x=20",
+        "K2_L2_WEAPON_ICON_02@x=32"
+      ],
+      "horde": {
+        "direction": "东→西",
+        "depth_m": 12,
+        "status": "假设；未实例化"
+      },
+      "boss": "Boss 区为布局占位，未激活",
+      "camera": {
+        "route": "R1C_WALK_PATH",
+        "plan_camera": "R1C_PLAN_CAMERA",
+        "motion": "沿后撤中心线 y=29 向东，镜头连续性未验证"
+      },
+      "objects_used": [
+        "ROAD_NORTH",
+        "ROAD_NORTH_TILE_02",
+        "R1C_WALK_PATH",
+        "R1C_PLAN_CAMERA",
+        "R1C_CHAIN_DOOR_01",
+        "SITE_SIDEWALK",
+        "K2_L2_GATE_ADD_01",
+        "K2_L2_GATE_ADD_02",
+        "K2_L2_WEAPON_ICON_01",
+        "K2_L2_WEAPON_ICON_02",
+        "K2_L2_HORDE_ZONE",
+        "K2_L2_BOSS_ZONE",
+        "K2_L2_CTA_ZONE"
+      ],
+      "missing_modules": [
+        "正式加人门与触发器",
+        "正式武器图标与触发器",
+        "尸潮实例化",
+        "Boss 正式区与 CTA"
+      ],
+      "facts": [
+        "参考片时间覆盖 0–26s 直线后撤、26–50.83s Boss 段",
+        "母版对象名与复制件对象存在"
+      ],
+      "assumptions": [
+        "目标总有效长度约40m",
+        "第二 tile 有效延伸约6.5m",
+        "尸潮可见实例约200–380",
+        "x=14/x=26 为候选接缝"
+      ],
+      "to_verify": [
+        "镜头是否出台阶",
+        "门/武器触发时序与正式模块位置"
+      ]
+    },
+    {
+      "id": "S02",
+      "t_start": 4.0,
+      "t_end": 8.0,
+      "reference_frame": "ref/frames_007/frame_007.jpg",
+      "reference_frame_time_s": 6,
+      "phase": "直线后撤·加人门 +1",
+      "characters": "小队 1→7 人（按参考片门位/武器位逐步增加）",
+      "gates": [
+        "K2_L2_GATE_ADD_01@x=14",
+        "K2_L2_GATE_ADD_02@x=26"
+      ],
+      "weapons": [
+        "K2_L2_WEAPON_ICON_01@x=20",
+        "K2_L2_WEAPON_ICON_02@x=32"
+      ],
+      "horde": {
+        "direction": "东→西",
+        "depth_m": 12,
+        "status": "假设；未实例化"
+      },
+      "boss": "Boss 区为布局占位，未激活",
+      "camera": {
+        "route": "R1C_WALK_PATH",
+        "plan_camera": "R1C_PLAN_CAMERA",
+        "motion": "沿后撤中心线 y=29 向东，镜头连续性未验证"
+      },
+      "objects_used": [
+        "ROAD_NORTH",
+        "ROAD_NORTH_TILE_02",
+        "R1C_WALK_PATH",
+        "R1C_PLAN_CAMERA",
+        "R1C_CHAIN_DOOR_01",
+        "SITE_SIDEWALK",
+        "K2_L2_GATE_ADD_01",
+        "K2_L2_GATE_ADD_02",
+        "K2_L2_WEAPON_ICON_01",
+        "K2_L2_WEAPON_ICON_02",
+        "K2_L2_HORDE_ZONE",
+        "K2_L2_BOSS_ZONE",
+        "K2_L2_CTA_ZONE"
+      ],
+      "missing_modules": [
+        "正式加人门与触发器",
+        "正式武器图标与触发器",
+        "尸潮实例化",
+        "Boss 正式区与 CTA"
+      ],
+      "facts": [
+        "参考片时间覆盖 0–26s 直线后撤、26–50.83s Boss 段",
+        "母版对象名与复制件对象存在"
+      ],
+      "assumptions": [
+        "目标总有效长度约40m",
+        "第二 tile 有效延伸约6.5m",
+        "尸潮可见实例约200–380",
+        "x=14/x=26 为候选接缝"
+      ],
+      "to_verify": [
+        "镜头是否出台阶",
+        "门/武器触发时序与正式模块位置"
+      ]
+    },
+    {
+      "id": "S03",
+      "t_start": 8.0,
+      "t_end": 12.0,
+      "reference_frame": "ref/frames_007/frame_011.jpg",
+      "reference_frame_time_s": 10,
+      "phase": "直线后撤·武器 x2",
+      "characters": "小队 1→7 人（按参考片门位/武器位逐步增加）",
+      "gates": [
+        "K2_L2_GATE_ADD_01@x=14",
+        "K2_L2_GATE_ADD_02@x=26"
+      ],
+      "weapons": [
+        "K2_L2_WEAPON_ICON_01@x=20",
+        "K2_L2_WEAPON_ICON_02@x=32"
+      ],
+      "horde": {
+        "direction": "东→西",
+        "depth_m": 12,
+        "status": "假设；未实例化"
+      },
+      "boss": "Boss 区为布局占位，未激活",
+      "camera": {
+        "route": "R1C_WALK_PATH",
+        "plan_camera": "R1C_PLAN_CAMERA",
+        "motion": "沿后撤中心线 y=29 向东，镜头连续性未验证"
+      },
+      "objects_used": [
+        "ROAD_NORTH",
+        "ROAD_NORTH_TILE_02",
+        "R1C_WALK_PATH",
+        "R1C_PLAN_CAMERA",
+        "R1C_CHAIN_DOOR_01",
+        "SITE_SIDEWALK",
+        "K2_L2_GATE_ADD_01",
+        "K2_L2_GATE_ADD_02",
+        "K2_L2_WEAPON_ICON_01",
+        "K2_L2_WEAPON_ICON_02",
+        "K2_L2_HORDE_ZONE",
+        "K2_L2_BOSS_ZONE",
+        "K2_L2_CTA_ZONE"
+      ],
+      "missing_modules": [
+        "正式加人门与触发器",
+        "正式武器图标与触发器",
+        "尸潮实例化",
+        "Boss 正式区与 CTA"
+      ],
+      "facts": [
+        "参考片时间覆盖 0–26s 直线后撤、26–50.83s Boss 段",
+        "母版对象名与复制件对象存在"
+      ],
+      "assumptions": [
+        "目标总有效长度约40m",
+        "第二 tile 有效延伸约6.5m",
+        "尸潮可见实例约200–380",
+        "x=14/x=26 为候选接缝"
+      ],
+      "to_verify": [
+        "镜头是否出台阶",
+        "门/武器触发时序与正式模块位置"
+      ]
+    },
+    {
+      "id": "S04",
+      "t_start": 12.0,
+      "t_end": 16.0,
+      "reference_frame": "ref/frames_007/frame_015.jpg",
+      "reference_frame_time_s": 14,
+      "phase": "直线后撤·候选接缝 x=14",
+      "characters": "小队 1→7 人（按参考片门位/武器位逐步增加）",
+      "gates": [
+        "K2_L2_GATE_ADD_01@x=14",
+        "K2_L2_GATE_ADD_02@x=26"
+      ],
+      "weapons": [
+        "K2_L2_WEAPON_ICON_01@x=20",
+        "K2_L2_WEAPON_ICON_02@x=32"
+      ],
+      "horde": {
+        "direction": "东→西",
+        "depth_m": 12,
+        "status": "假设；未实例化"
+      },
+      "boss": "Boss 区为布局占位，未激活",
+      "camera": {
+        "route": "R1C_WALK_PATH",
+        "plan_camera": "R1C_PLAN_CAMERA",
+        "motion": "沿后撤中心线 y=29 向东，镜头连续性未验证"
+      },
+      "objects_used": [
+        "ROAD_NORTH",
+        "ROAD_NORTH_TILE_02",
+        "R1C_WALK_PATH",
+        "R1C_PLAN_CAMERA",
+        "R1C_CHAIN_DOOR_01",
+        "SITE_SIDEWALK",
+        "K2_L2_GATE_ADD_01",
+        "K2_L2_GATE_ADD_02",
+        "K2_L2_WEAPON_ICON_01",
+        "K2_L2_WEAPON_ICON_02",
+        "K2_L2_HORDE_ZONE",
+        "K2_L2_BOSS_ZONE",
+        "K2_L2_CTA_ZONE"
+      ],
+      "missing_modules": [
+        "正式加人门与触发器",
+        "正式武器图标与触发器",
+        "尸潮实例化",
+        "Boss 正式区与 CTA"
+      ],
+      "facts": [
+        "参考片时间覆盖 0–26s 直线后撤、26–50.83s Boss 段",
+        "母版对象名与复制件对象存在"
+      ],
+      "assumptions": [
+        "目标总有效长度约40m",
+        "第二 tile 有效延伸约6.5m",
+        "尸潮可见实例约200–380",
+        "x=14/x=26 为候选接缝"
+      ],
+      "to_verify": [
+        "镜头是否出台阶",
+        "门/武器触发时序与正式模块位置"
+      ]
+    },
+    {
+      "id": "S05",
+      "t_start": 16.0,
+      "t_end": 20.0,
+      "reference_frame": "ref/frames_007/frame_019.jpg",
+      "reference_frame_time_s": 18,
+      "phase": "直线后撤·加人门 +3",
+      "characters": "小队 1→7 人（按参考片门位/武器位逐步增加）",
+      "gates": [
+        "K2_L2_GATE_ADD_01@x=14",
+        "K2_L2_GATE_ADD_02@x=26"
+      ],
+      "weapons": [
+        "K2_L2_WEAPON_ICON_01@x=20",
+        "K2_L2_WEAPON_ICON_02@x=32"
+      ],
+      "horde": {
+        "direction": "东→西",
+        "depth_m": 12,
+        "status": "假设；未实例化"
+      },
+      "boss": "Boss 区为布局占位，未激活",
+      "camera": {
+        "route": "R1C_WALK_PATH",
+        "plan_camera": "R1C_PLAN_CAMERA",
+        "motion": "沿后撤中心线 y=29 向东，镜头连续性未验证"
+      },
+      "objects_used": [
+        "ROAD_NORTH",
+        "ROAD_NORTH_TILE_02",
+        "R1C_WALK_PATH",
+        "R1C_PLAN_CAMERA",
+        "R1C_CHAIN_DOOR_01",
+        "SITE_SIDEWALK",
+        "K2_L2_GATE_ADD_01",
+        "K2_L2_GATE_ADD_02",
+        "K2_L2_WEAPON_ICON_01",
+        "K2_L2_WEAPON_ICON_02",
+        "K2_L2_HORDE_ZONE",
+        "K2_L2_BOSS_ZONE",
+        "K2_L2_CTA_ZONE"
+      ],
+      "missing_modules": [
+        "正式加人门与触发器",
+        "正式武器图标与触发器",
+        "尸潮实例化",
+        "Boss 正式区与 CTA"
+      ],
+      "facts": [
+        "参考片时间覆盖 0–26s 直线后撤、26–50.83s Boss 段",
+        "母版对象名与复制件对象存在"
+      ],
+      "assumptions": [
+        "目标总有效长度约40m",
+        "第二 tile 有效延伸约6.5m",
+        "尸潮可见实例约200–380",
+        "x=14/x=26 为候选接缝"
+      ],
+      "to_verify": [
+        "镜头是否出台阶",
+        "门/武器触发时序与正式模块位置"
+      ]
+    },
+    {
+      "id": "S06",
+      "t_start": 20.0,
+      "t_end": 26.0,
+      "reference_frame": "ref/frames_007/frame_024.jpg",
+      "reference_frame_time_s": 23,
+      "phase": "直线后撤·武器 xN / Boss 前",
+      "characters": "小队 1→7 人（按参考片门位/武器位逐步增加）",
+      "gates": [
+        "K2_L2_GATE_ADD_01@x=14",
+        "K2_L2_GATE_ADD_02@x=26"
+      ],
+      "weapons": [
+        "K2_L2_WEAPON_ICON_01@x=20",
+        "K2_L2_WEAPON_ICON_02@x=32"
+      ],
+      "horde": {
+        "direction": "东→西",
+        "depth_m": 12,
+        "status": "假设；未实例化"
+      },
+      "boss": "Boss 区为布局占位，未激活",
+      "camera": {
+        "route": "R1C_WALK_PATH",
+        "plan_camera": "R1C_PLAN_CAMERA",
+        "motion": "沿后撤中心线 y=29 向东，镜头连续性未验证"
+      },
+      "objects_used": [
+        "ROAD_NORTH",
+        "ROAD_NORTH_TILE_02",
+        "R1C_WALK_PATH",
+        "R1C_PLAN_CAMERA",
+        "R1C_CHAIN_DOOR_01",
+        "SITE_SIDEWALK",
+        "K2_L2_GATE_ADD_01",
+        "K2_L2_GATE_ADD_02",
+        "K2_L2_WEAPON_ICON_01",
+        "K2_L2_WEAPON_ICON_02",
+        "K2_L2_HORDE_ZONE",
+        "K2_L2_BOSS_ZONE",
+        "K2_L2_CTA_ZONE"
+      ],
+      "missing_modules": [
+        "正式加人门与触发器",
+        "正式武器图标与触发器",
+        "尸潮实例化",
+        "Boss 正式区与 CTA"
+      ],
+      "facts": [
+        "参考片时间覆盖 0–26s 直线后撤、26–50.83s Boss 段",
+        "母版对象名与复制件对象存在"
+      ],
+      "assumptions": [
+        "目标总有效长度约40m",
+        "第二 tile 有效延伸约6.5m",
+        "尸潮可见实例约200–380",
+        "x=14/x=26 为候选接缝"
+      ],
+      "to_verify": [
+        "镜头是否出台阶",
+        "门/武器触发时序与正式模块位置"
+      ]
+    },
+    {
+      "id": "S07",
+      "t_start": 26.0,
+      "t_end": 32.0,
+      "reference_frame": "ref/frames_007/frame_030.jpg",
+      "reference_frame_time_s": 29,
+      "phase": "Boss 段·入场",
+      "characters": "小队已集结，Boss 段对峙/后撤",
+      "gates": [
+        "K2_L2_GATE_ADD_01@x=14",
+        "K2_L2_GATE_ADD_02@x=26"
+      ],
+      "weapons": [
+        "K2_L2_WEAPON_ICON_01@x=20",
+        "K2_L2_WEAPON_ICON_02@x=32"
+      ],
+      "horde": {
+        "direction": "东→西",
+        "depth_m": 12,
+        "status": "假设；未实例化"
+      },
+      "boss": "Boss 区为灰模/2D 占位",
+      "camera": {
+        "route": "R1C_WALK_PATH",
+        "plan_camera": "R1C_PLAN_CAMERA",
+        "motion": "沿后撤中心线 y=29 向东，镜头连续性未验证"
+      },
+      "objects_used": [
+        "ROAD_NORTH",
+        "ROAD_NORTH_TILE_02",
+        "R1C_WALK_PATH",
+        "R1C_PLAN_CAMERA",
+        "R1C_CHAIN_DOOR_01",
+        "SITE_SIDEWALK",
+        "K2_L2_GATE_ADD_01",
+        "K2_L2_GATE_ADD_02",
+        "K2_L2_WEAPON_ICON_01",
+        "K2_L2_WEAPON_ICON_02",
+        "K2_L2_HORDE_ZONE",
+        "K2_L2_BOSS_ZONE",
+        "K2_L2_CTA_ZONE"
+      ],
+      "missing_modules": [
+        "正式加人门与触发器",
+        "正式武器图标与触发器",
+        "尸潮实例化",
+        "Boss 正式区与 CTA"
+      ],
+      "facts": [
+        "参考片时间覆盖 0–26s 直线后撤、26–50.83s Boss 段",
+        "母版对象名与复制件对象存在"
+      ],
+      "assumptions": [
+        "目标总有效长度约40m",
+        "第二 tile 有效延伸约6.5m",
+        "尸潮可见实例约200–380",
+        "x=14/x=26 为候选接缝"
+      ],
+      "to_verify": [
+        "镜头是否出台阶",
+        "门/武器触发时序与正式模块位置"
+      ]
+    },
+    {
+      "id": "S08",
+      "t_start": 32.0,
+      "t_end": 38.0,
+      "reference_frame": "ref/frames_007/frame_036.jpg",
+      "reference_frame_time_s": 35,
+      "phase": "Boss 段·正面压迫",
+      "characters": "小队已集结，Boss 段对峙/后撤",
+      "gates": [
+        "K2_L2_GATE_ADD_01@x=14",
+        "K2_L2_GATE_ADD_02@x=26"
+      ],
+      "weapons": [
+        "K2_L2_WEAPON_ICON_01@x=20",
+        "K2_L2_WEAPON_ICON_02@x=32"
+      ],
+      "horde": {
+        "direction": "东→西",
+        "depth_m": 12,
+        "status": "假设；未实例化"
+      },
+      "boss": "Boss 区为灰模/2D 占位",
+      "camera": {
+        "route": "R1C_WALK_PATH",
+        "plan_camera": "R1C_PLAN_CAMERA",
+        "motion": "沿后撤中心线 y=29 向东，镜头连续性未验证"
+      },
+      "objects_used": [
+        "ROAD_NORTH",
+        "ROAD_NORTH_TILE_02",
+        "R1C_WALK_PATH",
+        "R1C_PLAN_CAMERA",
+        "R1C_CHAIN_DOOR_01",
+        "SITE_SIDEWALK",
+        "K2_L2_GATE_ADD_01",
+        "K2_L2_GATE_ADD_02",
+        "K2_L2_WEAPON_ICON_01",
+        "K2_L2_WEAPON_ICON_02",
+        "K2_L2_HORDE_ZONE",
+        "K2_L2_BOSS_ZONE",
+        "K2_L2_CTA_ZONE"
+      ],
+      "missing_modules": [
+        "正式加人门与触发器",
+        "正式武器图标与触发器",
+        "尸潮实例化",
+        "Boss 正式区与 CTA"
+      ],
+      "facts": [
+        "参考片时间覆盖 0–26s 直线后撤、26–50.83s Boss 段",
+        "母版对象名与复制件对象存在"
+      ],
+      "assumptions": [
+        "目标总有效长度约40m",
+        "第二 tile 有效延伸约6.5m",
+        "尸潮可见实例约200–380",
+        "x=14/x=26 为候选接缝"
+      ],
+      "to_verify": [
+        "镜头是否出台阶",
+        "门/武器触发时序与正式模块位置"
+      ]
+    },
+    {
+      "id": "S09",
+      "t_start": 38.0,
+      "t_end": 44.0,
+      "reference_frame": "ref/frames_007/frame_042.jpg",
+      "reference_frame_time_s": 41,
+      "phase": "Boss 段·尸潮收束",
+      "characters": "小队已集结，Boss 段对峙/后撤",
+      "gates": [
+        "K2_L2_GATE_ADD_01@x=14",
+        "K2_L2_GATE_ADD_02@x=26"
+      ],
+      "weapons": [
+        "K2_L2_WEAPON_ICON_01@x=20",
+        "K2_L2_WEAPON_ICON_02@x=32"
+      ],
+      "horde": {
+        "direction": "东→西",
+        "depth_m": 12,
+        "status": "假设；未实例化"
+      },
+      "boss": "Boss 区为灰模/2D 占位",
+      "camera": {
+        "route": "R1C_WALK_PATH",
+        "plan_camera": "R1C_PLAN_CAMERA",
+        "motion": "沿后撤中心线 y=29 向东，镜头连续性未验证"
+      },
+      "objects_used": [
+        "ROAD_NORTH",
+        "ROAD_NORTH_TILE_02",
+        "R1C_WALK_PATH",
+        "R1C_PLAN_CAMERA",
+        "R1C_CHAIN_DOOR_01",
+        "SITE_SIDEWALK",
+        "K2_L2_GATE_ADD_01",
+        "K2_L2_GATE_ADD_02",
+        "K2_L2_WEAPON_ICON_01",
+        "K2_L2_WEAPON_ICON_02",
+        "K2_L2_HORDE_ZONE",
+        "K2_L2_BOSS_ZONE",
+        "K2_L2_CTA_ZONE"
+      ],
+      "missing_modules": [
+        "正式加人门与触发器",
+        "正式武器图标与触发器",
+        "尸潮实例化",
+        "Boss 正式区与 CTA"
+      ],
+      "facts": [
+        "参考片时间覆盖 0–26s 直线后撤、26–50.83s Boss 段",
+        "母版对象名与复制件对象存在"
+      ],
+      "assumptions": [
+        "目标总有效长度约40m",
+        "第二 tile 有效延伸约6.5m",
+        "尸潮可见实例约200–380",
+        "x=14/x=26 为候选接缝"
+      ],
+      "to_verify": [
+        "镜头是否出台阶",
+        "门/武器触发时序与正式模块位置"
+      ]
+    },
+    {
+      "id": "S10",
+      "t_start": 44.0,
+      "t_end": 50.83,
+      "reference_frame": "ref/frames_007/frame_048.jpg",
+      "reference_frame_time_s": 47,
+      "phase": "Boss 段·CTA / 终点",
+      "characters": "小队已集结，Boss 段对峙/后撤",
+      "gates": [
+        "K2_L2_GATE_ADD_01@x=14",
+        "K2_L2_GATE_ADD_02@x=26"
+      ],
+      "weapons": [
+        "K2_L2_WEAPON_ICON_01@x=20",
+        "K2_L2_WEAPON_ICON_02@x=32"
+      ],
+      "horde": {
+        "direction": "东→西",
+        "depth_m": 12,
+        "status": "假设；未实例化"
+      },
+      "boss": "Boss 区为灰模/2D 占位",
+      "camera": {
+        "route": "R1C_WALK_PATH",
+        "plan_camera": "R1C_PLAN_CAMERA",
+        "motion": "沿后撤中心线 y=29 向东，镜头连续性未验证"
+      },
+      "objects_used": [
+        "ROAD_NORTH",
+        "ROAD_NORTH_TILE_02",
+        "R1C_WALK_PATH",
+        "R1C_PLAN_CAMERA",
+        "R1C_CHAIN_DOOR_01",
+        "SITE_SIDEWALK",
+        "K2_L2_GATE_ADD_01",
+        "K2_L2_GATE_ADD_02",
+        "K2_L2_WEAPON_ICON_01",
+        "K2_L2_WEAPON_ICON_02",
+        "K2_L2_HORDE_ZONE",
+        "K2_L2_BOSS_ZONE",
+        "K2_L2_CTA_ZONE"
+      ],
+      "missing_modules": [
+        "正式加人门与触发器",
+        "正式武器图标与触发器",
+        "尸潮实例化",
+        "Boss 正式区与 CTA"
+      ],
+      "facts": [
+        "参考片时间覆盖 0–26s 直线后撤、26–50.83s Boss 段",
+        "母版对象名与复制件对象存在"
+      ],
+      "assumptions": [
+        "目标总有效长度约40m",
+        "第二 tile 有效延伸约6.5m",
+        "尸潮可见实例约200–380",
+        "x=14/x=26 为候选接缝"
+      ],
+      "to_verify": [
+        "镜头是否出台阶",
+        "门/武器触发时序与正式模块位置"
+      ]
+    }
+  ]
+}

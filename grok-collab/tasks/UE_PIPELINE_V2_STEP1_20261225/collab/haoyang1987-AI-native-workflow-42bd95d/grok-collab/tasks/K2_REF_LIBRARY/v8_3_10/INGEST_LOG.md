@@ -1,0 +1,52 @@
+# 灵感日报入库日志 · v8.3.10
+
+- 生成时间：2026-12-03 09:12:50 CST
+- 基底 HTML：`/workspace/tasks/K2_REF_LIBRARY/v8_3_9/K2_新包装与新孵化_参考原型库_v8.3.9_2026-12-02.html`
+- 基底 sha256：`e48ea8031b8a280a674c5a63d88f22da6dad685ac972455311a9026a5e5a92f2`
+- 入库日期范围：2026-11-16 ～ 2026-12-03（另核 11-11 至 11-15、11-21、11-22、11-28、11-29）
+- 正文原始条数：88
+- 去重后入库：85
+- 去重跳过：3
+- 今日（2026-12-03）新入库：6
+
+## 按日保留条数
+
+- 2026-11-16：原文 8 条，入库 8 条。新口径首发，正文 8 条，均为视频原型；附录未写数量缺口。 源 `/workspace/tasks/SLG_INTEL/reports/slg_intel_20261116.md` sha256 `a58e6dcdb66e0a10b1a740367dcf5dbc38a59f9c14d72504282125ee5122424d`
+- 2026-11-17：原文 7 条，入库 7 条。正文 7 条，附录写明无数量缺口。当日已在公司 PC 成稿，当时未推送飞书；11-18 补推了其中 3 条，入库按来源去重，保留 11-17 原文。 源 `/workspace/tasks/SLG_INTEL/reports/slg_intel_20261117.md` sha256 `c151cc6f14c5ca284cd2ea622a2eea8d02579a92d399af0192a1d1c72575fc72`
+- 2026-11-18：原文 8 条，入库 5 条。正文 8 条，附录写明数量达标、无须写数量缺口。其中 Topdeck Automat、Bannerlings、Clicky Islands 注明为 11-17 补入，已去重。 源 `/workspace/tasks/SLG_INTEL/reports/slg_intel_20261118.md` sha256 `bcd27d90dd07b9a9e6a58c5fc7294b2828a66c881496c30179e9aa06aab2e01c`
+- 2026-11-19：原文 6 条，入库 6 条。正文 6 条，均为已核开的视频原型；6 条在 6–8 口径内，正文未写数量缺口。附录写明与 11-18 已推送的 Cash & Ammo 去重，该条未进当日正文，本轮也未另计。 源 `/workspace/tasks/SLG_INTEL/reports/slg_intel_20261119.md` sha256 `c10e2aeeec7cd7f19edc6be8f8609fdddce745ae7116e88ce9ffda12caff0d22`
+- 2026-11-20：原文 6 条，入库 6 条。正文 6 条，均为已核开的视频原型；6 条在 6–8 口径内，正文未写数量缺口。 源 `/workspace/tasks/SLG_INTEL/reports/slg_intel_20261120.md` sha256 `ad55bbacd23f56e9905cd61e602f1c3be6ba913d6014354a1bd6615421650fae`
+- 2026-11-23：原文 8 条，入库 8 条。新口径试跑周一日报。正文 8 条，均为已核 YouTube oEmbed 的视频原型；条数与视频原型数已达标，无需写缺口。 源 `/workspace/tasks/SLG_INTEL/reports/slg_intel_20261123.md` sha256 `42429130387b40f7963eb3b5c4079f95f704557b9a6b192193571183d3751332`
+- 2026-11-24：原文 8 条，入库 8 条。正文 8 条，均为已核 YouTube oEmbed 的视频原型；条数与视频原型数已达标，无需写缺口。 源 `/workspace/tasks/SLG_INTEL/reports/slg_intel_20261124.md` sha256 `1d9927112967d53fe79b7edc1fb46f9b657fef58fe6cd5a33c03a5eb48b17098`
+- 2026-11-25：原文 6 条，入库 6 条。正文 6 条，均为可参考视频原型；窗口内新视频 8 条，去重后正文 6 条，条数与视频原型数已达标。Call of Dragons 1.0.55 更新预告与 11-24 已报同属一次更新，按 7 天同对象合并不进正文；IGN 与 GameTrailers 的 Stylia 预告为同一官方片，只保留 IGN 链接。 源 `/workspace/tasks/SLG_INTEL/reports/slg_intel_20261125.md` sha256 `7c4b562ee9c6d9052b68f6d9194d0fc30d604b3d3f91a38fa2dc7d670e3b9e94`
+- 2026-11-26：原文 7 条，入库 7 条。正文 7 条，均为可参考视频原型；窗口内新视频 16 条，条数与视频原型数已达标。综合频道里 GTA 6 等无明确题材证据的条目未入正文；纯商店变更 3 款留给周报。 源 `/workspace/tasks/SLG_INTEL/reports/slg_intel_20261126.md` sha256 `846a33119cedf2d977c9512a9861815fd5e6cbf7ee5e9e043aadf7713d814956`
+- 2026-11-27：原文 8 条，入库 8 条。正文 8 条，均为可参考视频原型；其中《Station to Station》为阶段 B 按说明补入。综合频道无明确题材证据的条目未入正文；纯商店变更留给周报。 源 `/workspace/tasks/SLG_INTEL/reports/slg_intel_20261127.md` sha256 `3088aecd6f9afbfb9384bb2f9364110632cd57df6603f36563f1018ab6a897c8`
+- 2026-11-30：原文 5 条，入库 5 条。新口径试跑周一日报。正文 5 条，均为可参考视频原型；窗口内新视频 22 条、原型候选 20 条。不够 6 条的原因：7 天内同对象合并了《Probably Stolen》《Forge the Fates》《Attack of the Astrals》《Memoria Rhapsody》；综合频道《DRONES》《Cards n’ Varmints》《Astral Throne 2》没有核到明确的放置、经营、策略或生存证据，未入正文。纯商店变更 5 款留给周报。 源 `/workspace/tasks/SLG_INTEL/reports/slg_intel_20261130.md` sha256 `63836033440e58ba0997f2faeeda3e73bf7c7b86b974a95fffbec83d9bcd38d5`
+- 2026-12-01：原文 4 条，入库 4 条。正文 4 条，均为可参考视频原型；窗口内新视频 7 条、原型候选 6 条。不够 6 条的原因：7 天内同对象合并了《Attack of the Astrals》；《Surviving Mars: Relaunched》为 11-17、11-24 已报对象的系列续集 Stream 5，未入正文；PocketGamerbiz 节目只作背景；综合频道窗口内其余预告没有核到明确的放置、经营、策略或生存证据，未拿来凑数。纯商店变更 3 款留给周报。 源 `/workspace/tasks/SLG_INTEL/reports/slg_intel_20261201.md` sha256 `91b62b98f83a63d8d6b066a2921e1a8c870a14a2e3d7ae037b2c33ad466a6bdd`
+- 2026-12-02：原文 1 条，入库 1 条。正文 1 条，为可参考视频原型；窗口内新视频 7 条、原型候选 7 条。不够 6 条的原因：7 天内同对象合并了《Attack of the Astrals》；《Bannerlings》在 11-17、11-18 已报组军自动战斗，今日只是另一位作者的新实玩，说明未给出可独立写成用法的新钩子；quill18《Peasant Powered Portugal》Ep 24 / Ep 25 为长线大策略系列续集，说明仍是频道套话；综合频道因说明出现 strategy 一词保留的《One More》，商店与预告均为多人轮盘/喝酒派对，未建立可借鉴的放置、经营、生存或策略循环；《Pale Coins》是开放世界动作 RPG，未建立放置、经营、策略或生存证据。综合频道其余预告没有核到明确题材证据，未拿来凑数。纯商店变更 6 款留给周报。 源 `/workspace/tasks/SLG_INTEL/reports/slg_intel_20261202.md` sha256 `6d4709a478362894eb83801d505b7820339fc85e410963e807b2a51a9d9519cc`
+- 2026-12-03：原文 6 条，入库 6 条。正文 6 条，均为可参考视频原型；窗口内新视频 15 条、原型候选 15 条。7 天内同对象合并了《Attack of the Astrals》；《Kingdom Two Crowns: Pharaoh Lands》在 12-02 已报，今日只是另一位作者的新实玩；《Probably Stolen》在 11-26 已报店主经营，今日为 Stream 3，说明仍是同一段商店介绍。综合频道《Cronos: Lazarus》是生存恐怖动作 DLC；《Jurassic World Evolution 3》圣地扩展、《Planet Zoo 2》更新 1 与《Cities: Skylines 2》公园扩展都只展示新物种或景观，没有可独立写成用法的经营循环，未拿来凑数。纯商店变更 4 款留给周报。 源 `/workspace/tasks/SLG_INTEL/reports/slg_intel_20261203.md` sha256 `8164c8449950ae7f8870a49409678fd892a7836aae8bd8f4d65fb088b9fe274b`
+
+## 去重（有原文证据）
+
+- 跳过 2026-11-18 第 6 条「把蓝图打印成战斗」，保留 2026-11-17 第 1 条。与 2026-11-17 第 1 条来源相同（youtube:iQ_dP5uLMhw），按日期及条目来源去重，保留较早原文。 链接：https://www.youtube.com/watch?v=iQ_dP5uLMhw
+- 跳过 2026-11-18 第 7 条「合成兵种，让分工变化可见」，保留 2026-11-17 第 4 条。与 2026-11-17 第 4 条来源相同（youtube:QX69jucH1TE），按日期及条目来源去重，保留较早原文。 链接：https://www.youtube.com/watch?v=QX69jucH1TE
+- 跳过 2026-11-18 第 8 条「点击采集之后，让工人接手」，保留 2026-11-17 第 2 条。与 2026-11-17 第 2 条来源相同（youtube:nddYrxjBNYE），按日期及条目来源去重，保留较早原文。 链接：https://www.youtube.com/watch?v=nddYrxjBNYE
+
+## 未按灵感卡补录的历史日报
+
+- 2026-11-11：未按灵感卡补录。当日仍是旧版式（TopN / 竞品变化 / 选题候选），正文没有「看到了什么 / 能怎么用」四行结构，不能改写成新口径条目。
+- 2026-11-12：无条目。正文仅为「今日无重点」，没有可入库灵感卡。
+- 2026-11-13：无条目。正文仅为「今日无重点」，没有可入库灵感卡。
+- 2026-11-14：无本地日报。周六，任务卡与 reports/ 下没有当日日报文件。
+- 2026-11-15：无本地日报。周日，任务卡与 reports/ 下没有当日日报文件。
+- 2026-11-21：无本地日报。周六，例程仅工作日跑，reports/ 下没有当日日报文件。
+- 2026-11-22：无本地日报。周日，例程仅工作日跑，reports/ 下没有当日日报文件。
+- 2026-11-28：无本地日报。周六，例程仅工作日跑，reports/ 下没有当日日报文件。
+- 2026-11-29：无本地日报。周日，例程仅工作日跑，reports/ 下没有当日日报文件。
+
+## 处理原则
+
+- 只转录已出日报正文，不重新采集，不编数据，不改原有孵化内容（含 v8.3 已并入的 W6 84–93 候选）。
+- 每条保留日期、原始来源、可点击视频/试玩链接、「能怎么用」和原文里已写的缺口。
+- 用日期及条目来源（优先 YouTube 视频 ID）去重，保留较早日期的原文。重跑不重复加入。
+- 日报入库不等于批准制作，不自动开启 K1/K2 等生产任务。

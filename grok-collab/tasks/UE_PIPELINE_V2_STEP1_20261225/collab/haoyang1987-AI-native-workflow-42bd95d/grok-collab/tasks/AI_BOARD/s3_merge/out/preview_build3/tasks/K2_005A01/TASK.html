@@ -1,0 +1,433 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='32' height='32' rx='8' fill='%2311181e'/%3E%3Cpath d='M8 21h16M8 16h11M8 11h7' stroke='%23d6a24a' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E"><title>K2_005A01 · 任务卡</title><style>
+:root{color-scheme:dark;--bg:#0f151a;--bg-deep:#0b1014;--panel:#172127;--panel-raised:#1d2a30;--panel-soft:#141e23;--line:#34454b;--line-soft:rgba(132,157,160,.18);--text:#f0f4f1;--muted:#c0ccca;--dim:#94a6a6;--faint:#6c7d80;--signal:#56d3c1;--signal-soft:rgba(86,211,193,.14);--amber:#d6a24a;--amber-soft:rgba(214,162,74,.15);--alert:#ff7b72;--done:#8ed39e;--pause:#9aa6ad;--other:#8fb3e0;--bar:56px;font-family:"Microsoft YaHei","微软雅黑","PingFang SC",sans-serif}
+*{box-sizing:border-box}
+html{background:var(--bg-deep);scroll-padding-top:calc(var(--bar) + 16px)}
+body{margin:0;min-width:0;background:radial-gradient(circle at 14% -4%,rgba(86,211,193,.08),transparent 30rem),linear-gradient(180deg,#10171c 0%,#0e1519 60%,#0a1014 100%);color:var(--text);font-size:15px;line-height:1.75;-webkit-text-size-adjust:100%}
+a{color:var(--signal);text-decoration:none;border-bottom:1px solid rgba(86,211,193,.35)}
+a:hover{color:var(--text);border-color:var(--signal)}
+:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+.bar{position:sticky;top:0;z-index:20;background:rgba(11,16,20,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1240px;margin:0 auto;padding:9px 24px;display:flex;align-items:center;gap:10px 14px;min-height:var(--bar);flex-wrap:wrap}
+.back{flex:none;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border:1px solid var(--line);border-radius:8px;color:var(--muted);font-size:13px;background:rgba(23,33,39,.8)}
+.back:hover{border-color:var(--signal);color:var(--text)}
+.bar-id{font-weight:750;font-size:15px;letter-spacing:.01em;overflow-wrap:anywhere}
+.pill{flex:none;display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:650;border:1px solid currentColor;line-height:1.6}
+.pill:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.c-run{color:var(--signal)}.c-wait{color:var(--amber)}.c-alert{color:var(--alert)}.c-done{color:var(--done)}.c-pause{color:var(--pause)}.c-other{color:var(--other)}
+.bar-meta{flex:1 1 320px;min-width:0;display:flex;gap:4px 16px;flex-wrap:wrap;color:var(--dim);font-size:12.5px;line-height:1.5}
+.bar-meta span{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-meta b{color:var(--faint);font-weight:600;margin-right:5px}
+.bar-meta .nx{flex:1 1 280px;color:var(--muted)}
+.wrap{max-width:1240px;margin:0 auto;padding:24px 24px 64px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px;align-items:start}
+.toc{position:sticky;top:calc(var(--bar) + 16px);max-height:calc(100vh - var(--bar) - 32px);overflow:auto;padding:14px 10px 14px 12px;border:1px solid var(--line);border-radius:14px;background:rgba(20,30,35,.86);font-size:13px;line-height:1.45;scrollbar-width:thin}
+.toc summary{list-style:none;cursor:default;color:var(--signal);font-size:11px;font-weight:700;letter-spacing:.14em;margin-bottom:8px}
+.toc summary::-webkit-details-marker{display:none}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc li a{display:block;padding:5px 8px;border:0;border-left:2px solid transparent;border-radius:0 6px 6px 0;color:var(--muted);overflow-wrap:anywhere}
+.toc li a:hover{background:var(--signal-soft);color:var(--text)}
+.toc li a.on{border-left-color:var(--signal);background:var(--signal-soft);color:var(--text)}
+.toc .t{display:block;color:var(--faint);font-size:11px;font-variant-numeric:tabular-nums}
+.main{min-width:0}
+.head{padding:4px 0 18px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.kicker{color:var(--signal);font-size:11px;font-weight:700;letter-spacing:.15em}
+.head h1{margin:6px 0 6px;font-size:clamp(22px,3vw,32px);line-height:1.25;letter-spacing:-.02em;overflow-wrap:anywhere}
+.src{color:var(--faint);font-size:12px;overflow-wrap:anywhere}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 4px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button,.jump{font:inherit;font-size:13px;color:var(--muted);background:rgba(20,30,35,.8);border:0;padding:7px 13px;cursor:pointer;min-height:36px}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--signal-soft);color:var(--signal);font-weight:650}
+.jump{border:1px solid var(--line);border-radius:9px}
+.jump:hover,.seg button:hover{color:var(--text)}
+.count{color:var(--faint);font-size:12px}
+.pre{margin-top:14px;padding:4px 20px;border:1px solid var(--line);border-radius:14px;background:rgba(23,33,39,.72)}
+.sec{max-width:820px;padding:4px 0 10px;border-bottom:1px solid var(--line-soft)}
+.pre,.sec{max-width:820px}
+.sec h2{position:relative;margin:26px 0 10px;font-size:19px;line-height:1.4;letter-spacing:-.01em;color:var(--text);overflow-wrap:anywhere}
+.sec.dated h2{padding-left:14px}
+.sec.dated h2:before{content:"";position:absolute;left:0;top:.35em;bottom:.35em;width:3px;border-radius:2px;background:var(--signal)}
+.sec.latest h2:after{content:"最新";margin-left:10px;padding:1px 8px;border-radius:999px;background:var(--amber-soft);color:var(--amber);font-size:11px;font-weight:700;vertical-align:3px}
+.body h3{margin:20px 0 8px;font-size:16px;color:var(--text)}
+.body h4,.body h5,.body h6{margin:16px 0 6px;font-size:14.5px;color:var(--muted)}
+.body p{margin:8px 0}
+.body ul,.body ol{margin:6px 0 10px;padding-left:1.4em}
+.body li{margin:3px 0}
+.body li::marker{color:var(--faint)}
+.body li>ul,.body li>ol{margin:2px 0 4px}
+.body strong{color:var(--text)}
+.body del{color:var(--faint)}
+.body p,.body li,.body td{overflow-wrap:anywhere}
+.body code{font-family:ui-monospace,"Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;font-size:.86em;padding:1px 6px;border-radius:5px;background:rgba(86,211,193,.08);border:1px solid var(--line-soft);color:#cfe9e4;overflow-wrap:anywhere}
+.body pre{margin:10px 0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#0b1115;overflow:auto;line-height:1.55;font-size:13px}
+.body pre code{padding:0;border:0;background:none;font-size:inherit;white-space:pre;overflow-wrap:normal}
+.body blockquote{margin:10px 0;padding:6px 14px;border-left:3px solid var(--amber);background:var(--amber-soft);border-radius:0 8px 8px 0;color:var(--muted)}
+.body blockquote p{margin:4px 0}
+.body hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+.tbl{margin:10px 0;overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.body table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.55}
+.body th{background:var(--panel-raised);color:var(--text);text-align:left;font-weight:650;white-space:nowrap}
+.body th,.body td{padding:7px 10px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+.body tr:last-child td{border-bottom:0}
+.body tbody tr:nth-child(even){background:rgba(255,255,255,.02)}
+.body img{max-width:100%;height:auto;border-radius:8px}
+.foot{max-width:820px;margin-top:28px;color:var(--faint);font-size:12px}
+@media(max-width:900px){
+ .wrap{grid-template-columns:1fr;gap:12px;padding:14px 14px 48px}
+ .toc{position:static;max-height:none;padding:0;background:rgba(20,30,35,.86)}
+ .toc summary{cursor:pointer;margin:0;padding:12px 14px;display:flex;justify-content:space-between}
+ .toc summary:after{content:"展开 ▾";color:var(--dim);letter-spacing:0;font-weight:500}
+ .toc[open] summary:after{content:"收起 ▴"}
+ .toc ol{max-height:52vh;overflow:auto;padding:0 8px 10px}
+ .bar-in{padding:8px 14px;gap:6px 10px}
+ .bar-meta{flex-basis:100%;font-size:12px}
+ .bar-meta .own,.bar-meta .ver{display:none}
+ .pre{padding:2px 14px}
+}
+@media(max-width:560px){body{font-size:14.5px;line-height:1.7}.sec h2{font-size:17px;margin-top:22px}.head h1{font-size:21px}.back{padding:5px 9px}.bar-meta .nx{white-space:nowrap}}
+@media print{.bar,.toc,.tools{display:none}.wrap{display:block}}
+</style></head><body><header class="bar"><div class="bar-in"><a class="back" href="../../#progress">← 返回工作台</a><span class="bar-id">K2_005A01</span><span class="pill c-pause">暂停</span><div class="bar-meta"><span class="ver" title="v06.1 全片（9d0ce254…1a841；创意 #23 连看过；浩洋否并叫停）"><b>版本</b>v06.1 全片（9d0ce254…1a841；创意 #23 连看过；浩洋否并叫停）</span><span class="own" title="未知（卡头未写；历史段执行为素材制作→公司 PC Codex）"><b>负责</b>未知</span><span class="nx" title="当前（11-05 刷新）：暂停中，不成片、不开下一版；重启条件=Blender 流程跑通（时间未知）（以下 1–3 为暂停前旧下一步）"><b>下一步</b>当前（11-05 刷新）：暂停中，不成片、不开下一版；重启条件=Blender 流程跑通（时间未知）（以下 1–3 为暂停前旧下一步）</span></div></div></header><div class="wrap"><details class="toc" id="toc" open><summary>目录 · 18 段</summary><ol id="tocl"></ol></details><main class="main"><div class="head"><div class="kicker">TASK CARD · 只读副本</div><h1>K2_005A01 K2 英雄范围激活（视频，新流程重做）</h1><div class="src">源 /workspace/tasks/K2_005A01/TASK.md</div><div class="tools"><div class="seg" role="group" aria-label="阅读顺序"><button type="button" data-mode="orig" aria-pressed="true">原序</button><button type="button" data-mode="new" aria-pressed="false">最新在前</button></div><button type="button" class="jump" id="jump">跳到最新段 ↓</button><span class="count">18 段 · 带日期 10 段</span></div></div><div class="pre body"><blockquote>
+<p>本卡是该任务唯一准的版本。查不到写"待补"，不编；区分 事实 / 假设 / 待验证。
+- 编号：K2_005A01　项目：K2　类型：A（视频）　序号：05
+- 当前版本：v06.1 全片（9d0ce254…1a841；创意 #23 连看过；浩洋否并叫停）
+- 负责人：未知（卡头未写；历史段执行为素材制作→公司 PC Codex）
+- 状态：已暂停（2026-10-29 23:09 浩洋否 v06.1 并叫停：「这效果太差了，这条停了吧，后边等blender流程跑完看」；等 Blender 流程跑通后再开）
+- 更新：2026-10-29 07:37（UTC+8）by Jarvis（核对 overnight 成片已同步 box）
+- 来源：K2 群 2026-10-21 10:29 浩洋原话；<code>/workspace/tasks/_rules/K2.md</code>（灰盒 v7 线历史）</p>
+</blockquote></div><div id="secs"><section class="sec" id="s1" data-i="0" data-key="" data-toc="当前版本"><h2>当前版本</h2><div class="body"><ul>
+<li><strong>换皮</strong>：v06 全片已出（SF1 r5 / SF2_X r3 / SF3_end r2 风格冻；楼/机位冻）</li>
+<li>风格帧：SF2_X r3 <code>e50fe93c…</code>；SF3_end r2 <code>2dc5b8a8…</code> / CMP <code>6cfe87e2…</code></li>
+<li>角色网格：SKL-0044～0052 共 9 FBX 已入库（Blender 绑定 9/9 PASS）；对照图 <code>/workspace/k2/asset_library/_thumbs/总览/005_*_contact.png</code>；报告 <code>STATUS_ue005_mesh.md</code></li>
+<li>英雄：格子衫主角（浩洋 11:42）；④ 格子衫动作已挂（ANM-0088 跑 / 0089 待机 / 0090 攻击；无纯走用跑循环）</li>
+<li>Boss：SKL-0045 + ANM-0048；未用 SKL-0051 / DZQXD 动作</li>
+<li>灰模基线：S2a v03.6 r9（P4≈2.5s / 全片≈27s）</li>
+<li>执行机：公司 PC Codex <strong>astra ultra</strong>（首渲/做效果）；满载每 10 分钟重试；细节微调放成片前最后一环</li>
+<li>包或成片：<code>/workspace/k2/K2_005A01/reskin_v06_official/full_v06/K2_005A01_v06_full_0-27.14s_OBL.mp4</code>　SHA <code>70c15c0ad0ab1e3c313fbd84a9e7cb0f0fa84a6a7777fb22ccb0ed787ae15356</code>　1080×1920 / 24fps / 652帧 / 27.17s　STATUS <code>STATUS_full_v06.md</code>（failures=0）；关键帧 <code>review/f0000.jpg</code> <code>f0457.jpg</code> <code>f0651.jpg</code></li>
+</ul></div></section><section class="sec" id="s2" data-i="1" data-key="" data-toc="基线与参考"><h2>基线与参考</h2><div class="body"><ul>
+<li>玩法机制：英雄范围激活（英雄走到范围内激活设施/建筑）——沿用旧灰盒 v7 线的机制，<strong>不沿用其底板与脚本</strong></li>
+<li>流程：Skill「参考视频复刻」<code>/home/box/agent-data/workflows/skill-1792494206363/SKILL.md</code>（Blender 全灰阶灰模 → Seedance 换皮 → 合成特效/UI）</li>
+<li>权威规则：<code>/workspace/tasks/_rules/AGENTS.md</code>、<code>/workspace/tasks/_rules/K2.md</code></li>
+<li>旧线（已停，只作反面教训）：<code>/workspace/k2/greybox/v7_14286/</code>（v7l–v7n）</li>
+</ul></div></section><section class="sec" id="s3" data-i="2" data-key="" data-toc="浩洋最新反馈（原话）"><h2>浩洋最新反馈（原话）</h2><div class="body"><ul>
+<li>2026-10-23 01:51（针对 S2a v03.5 灰模全片 r5）："15秒那里的停顿有点长，然后灰模里咋没有怪和攻击效果"</li>
+<li>2026-10-21 10:57（针对 S0 开工锁）："画幅场景ok，时长可以拉长到35秒，每2秒要有一个动作及变化，建筑类型和数量增加，功能性建筑要有4-6个，才能体现出选择的策略和差异，场景布局用单向防守我没问题，要注意一下兵营出的士兵动线和节奏，现在这个布局看上去比较像lastwar那种数字门跑酷，所以在整体节奏上以及镜头角度、元素比例上可以适当参考lastwar的素材"</li>
+<li>2026-10-21 10:32（针对方案/分镜）："方案和分镜的部分，要给美术风格参考图和场景布局镜头动线示意图，示意图对应到每个分镜"</li>
+<li>2026-10-21 10:29（针对灰盒 v7n）："这条越做越差了，停掉吧。还是这个范围激活的玩法机制，重新做一条新的吧，全部按照新的规则流程和要求"</li>
+</ul></div></section><section class="sec" id="s4" data-i="3" data-key="" data-toc="待浩洋决定"><h2>待浩洋决定</h2><div class="body"><ul>
+<li>（无阻塞项）SF1/SF2/SF3 风格已过；全片开后成片交创意→浩洋本机连看。DZQXD 动作骨骼另处理不挡本版。</li>
+</ul></div></section><section class="sec" id="s5" data-i="4" data-key="" data-toc="已定决策"><h2>已定决策</h2><div class="body"><ul>
+<li>2026-10-29 03:45｜Jarvis（按浩洋 22:30）｜角色网格通 → <strong>开 K2_005A01 v06 全片换皮</strong>；② 002 可用动画帧交 Web 备下一版（不动实拖包）；③ 格子衫 uasset 动作（④）接着做；⑤ 2583 仍停。</li>
+<li>2026-10-28 22:30｜浩洋｜SF2+SF3 风格过，全片等角色网格再开。</li>
+<li>2026-10-28 11:42｜浩洋｜全片英雄用格子衫主角。</li>
+<li>2026-10-23 18:08｜浩洋｜群卡选「砍：P4→2.5s（全片约27s）」——P4 停留 6.4s→<strong>约 2.5s</strong>；授权偏离 S0 的 35s 锁。下一步：素材制作开 <strong>r9</strong>（只压 P4 停留+时间轴顺延，站位/战斗层/爆点规格不动）→ 创意 #23 连看 → 再交浩洋本机连看。</li>
+<li>2026-10-23 00:49｜浩洋｜K2_005A01 S2a 英雄冲刺按创意：两段 ≤5/s，全片约 +2.9s（相对 v03.2）</li>
+<li>2026-10-22 00:02｜浩洋｜Codex 满载每 10 分钟重试一次（不再只等晚间固定点）；已写入 AGENTS.md §4</li>
+<li>2026-10-21 10:57｜浩洋｜S0 锁：9:16 1080×1920；场景按 img_101 气质零搭几何灰模（不用 14286）；<strong>时长 35s</strong>；<strong>每 2s 一个动作/变化</strong>；功能性建筑 <strong>4–6 个</strong>、类型与数量增加以体现选择策略差异；单向防守布局可；注意兵营出兵动线与节奏；节奏、镜头角度、元素比例<strong>适当参考 Last War 素材</strong>（参考片由 UX 找）</li>
+<li>2026-10-21｜浩洋｜停灰盒 v7 线（v7l–v7n 不定稿）；同机制开新条，全部按新规则流程</li>
+<li>2026-10-21｜浩洋（沿用）｜灰模 = 卸贴图无贴图灰阶材质，不是贴图去色 <code>#rule:greybox-no-texture</code></li>
+<li>2026-10-21｜Jarvis｜不沿用 14286 底板与 v7 脚本；每版只改一类变量</li>
+</ul></div></section><section class="sec" id="s6" data-i="5" data-key="" data-toc="验收口径"><h2>验收口径</h2><div class="body"><ul>
+<li>自测：机检 + 肉眼自检（素材制作）</li>
+<li>方案门（交付必含）：①美术风格参考图；②场景布局 + 镜头动线示意图，<strong>每个分镜一张</strong>，与分镜编号一一对应；缺一不算交付</li>
+<li>创意门：分镜 → 2s 关键帧门 → 全片；创意须看完整片并注明看过范围（#23）</li>
+<li>浩洋门：本机连看完整片终审</li>
+</ul>
+<h3>验收记录</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>门</th>
+<th>版本</th>
+<th>谁验</th>
+<th>结论</th>
+<th>看过范围</th>
+<th>证据路径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div></div></section><section class="sec" id="s7" data-i="6" data-key="" data-toc="下一步（每步写负责人）"><h2>下一步（每步写负责人）</h2><div class="body"><ul>
+<li>当前（11-05 刷新）：暂停中，不成片、不开下一版；重启条件=Blender 流程跑通（时间未知）（以下 1–3 为暂停前旧下一步）
+1. 创意策划：#23 连续播 v06 全片 0–27.17s（路径与 SHA 见「当前版本」；重点开局/攻击段/亮楼/片尾）；注明看过范围
+2. Jarvis：创意过 → 1:1 + K2 群 @浩洋 发卡本机连看（附 H.264）；不过则按创意清单开下一轮（一类变量）
+3. 素材制作：细节微调等浩洋连看意见后再开（成片前最后一环）</li>
+</ul></div></section><section class="sec" id="s8" data-i="7" data-key="" data-toc="版本历史"><h2>版本历史</h2><div class="body"><div class="tbl"><table>
+<thead>
+<tr>
+<th>版本</th>
+<th>日期</th>
+<th>包 SHA</th>
+<th>CONFIG SHA</th>
+<th>改了什么（一类）</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>
+<p>2026-10-22 16:20｜Jarvis｜v02 复核结果找回：<code>/workspace/k2/K2_005A01/_pc_review_v02/codex_plan_review_v02.md</code>（8e8854dc…），总评「部分同意」，最大风险为六栋建筑压在画面下方约 25%；交创意汇总</p>
+</li>
+<li>
+<p>2026-10-22 16:45 Jarvis：v03.1 几何契约（1774ca32…）P1/P3/P4 严格口径无解→布局卡暂不发浩洋。定：口径不放宽，按 back_solve 重排站位+金币堆、消扩圈时 G 重亮；HQ 换型（不与 C 同模），M 补屋壳；半径比例不对齐试玩；HQ/修墙待 K2_002P01 v3.6.6 卡 A/B 结果后出合并总图再发卡。</p>
+</li>
+<li>2026-10-22 19:08 创意更新 v03.2 B 总图（layout_v03/SHEET_v03_2_B_all.jpg abdffe3e，文档 K2_005A01_v03_2_B_revision.md 19703147），几何契约 v03.2（GEOMETRY_CONTRACT_v03_2.json f2b5e66c）反算全站位有解；Jarvis 发卡交浩洋批，批后开 S2a。</li>
+<li>2026-10-22 19:21 浩洋卡片原话：「批 v03.2 B 布局，开 S2a」。几何契约 v03.2（f2b5e66c）与总图 SHEET_v03_2_B_all.jpg（abdffe3e）定为布局基线；素材制作开 S2a（先 2s 门），S2a 目测四项见创意 19:08 消息；创意看门。</li>
+</ul></div></section><section class="sec dated" id="s9" data-i="8" data-key="202610222346" data-toc="&lt;span class=&quot;t&quot;&gt;2026-10-22 23:46&lt;/span&gt;S2a v03.3"><h2>2026-10-22 23:46 S2a v03.3</h2><div class="body"><ul>
+<li>0–2.875s 门：创意判过（r3 mp4 6ebf8c85…，看过 0–68 全部 69 帧）。P4→(1.16,3.78)；P5→P6 路点 (0.10,3.80)；绕楼余量统一 ≥0.15（个别 ≥0.12 须列出），只调路点。</li>
+<li><strong>已批（2026-10-23 00:49｜浩洋｜群卡选「按创意放慢」）</strong>：英雄冲刺两段 ≤5/s，全片比 v03.2 约 +2.9s（P0→P1 +0.8s、Pd→P3 0.8→1.6s +0.8s、P3→P4 0.4→1.7s +1.3s）。备选折中 ≤8/s / 只顺延 0.8s <strong>未采用</strong>。</li>
+<li>合成层备注：P1 近画面左边，UI 别压；英雄偏小，保留开局光圈或加描边（#5）。</li>
+</ul></div></section><section class="sec dated" id="s10" data-i="9" data-key="202610230107" data-toc="&lt;span class=&quot;t&quot;&gt;2026-10-23 01:07&lt;/span&gt;S2a v03.4 全片"><h2>2026-10-23 01:07 S2a v03.4 全片</h2><div class="body"><ul>
+<li>素材制作交全片 35.54s（e2d2b203…），机检 failures=0，楼坐标/CONFIG 未动。实测比 v03.2 长 <strong>+3.04s</strong>（批的口径约 +2.9s，多出部分来自绕楼路点；仍属浩洋所批「按创意放慢」范围）。</li>
+<li>速度：P0→P1 3.996/s、Pd→P3 4.982/s、P3→P4 4.988/s，其余 ≤3.9/s；B1 仍第 68 帧亮。</li>
+<li>绕楼余量：P4→P5 0.170、P5→P6 0.156 达标；前五段路上 ≥0.12；<strong>站位 P1/P2/P3 旁仅 0.05–0.06</strong>（站位为 v03.2 契约定死，只调路点放不宽；全程不穿楼）。由创意看完整片时一并判读法是否可接受；若要放宽须挪站位=改已批布局，届时发卡给浩洋。</li>
+<li>下一步：创意看完整片并注明看过范围。</li>
+<li>2026-10-23 01:08 创意判 v03.4 <strong>有条件过</strong>（看过 0–35.54s 全程：下半屏 2fps 72 格、整屏 1fps 36 格；逐帧仅门段 0–2.875s）。+3.04s 认可。</li>
+<li>Jarvis 定（同 P4 先例，楼坐标/CONFIG 不动，不算改布局）：P1/P2/P3 站位各外挪到身体离楼 ≥0.12，按 §3 重算；须保持各站点亮对应楼、开局圈不多亮。素材制作只补三站关键帧+相关段逐帧给创意，不重出全片；时长变化写 STATUS。</li>
+<li>下一层备忘（#12）：灰模上方约六成画面空，Seedance/合成层按总图把骷髅群放进上方来怪区。</li>
+<li>2026-10-23 01:12 v03.5 站位定（创意选，Jarvis 不升级）：P2 (-3.68,1.44)→(-3.6225,1.44) 离楼 0.121；P3 (-4.40,6.30)→(-4.33,6.30) 离楼 0.122；P1 方案 B (-7.60,5.30) 离楼 0.091（唯一破例，守 |x|≤7.6；A 因离左边约 7px 被否）。P3 转弯路点 ≥0.12，不行 ≥0.10 写 STATUS。时长仍 35.54s。下一步素材制作重渲三站关键帧+两段逐帧给创意。</li>
+<li>2026-10-23 01:25 创意判 v03.5 三站<strong>过</strong>（看过 clip1 c8851b22 0–11.12s、clip2 c501cec5 12.22–22.64s 下半屏 4fps + 三张对比拼图），S2a 几何锁 v03_5 契约 248685e3。P1 例外含进站竖直段 0.091；成片高俯 P1 离左边 52px。</li>
+<li>
+<p>下一步（Jarvis 定）：①素材制作按 v03.5 出灰模全片 r5（只因站位变化重渲，不改别的）；②全片发群后 @浩洋 本机连看（参照 NEO v19a：灰模全片浩洋过再开 Seedance）；③过后 Seedance 换皮+合成层（上方来怪区骷髅群 #12、P1 左侧 UI 别压）。</p>
+</li>
+<li>
+<p>2026-10-23 01:38 素材制作交 r5 全片 <code>/workspace/k2/K2_005A01/S2a_v03_2/pc_out_r5_full/K2_S2a_full_0-35.54s_OBL_r5.mp4</code> SHA 62e63a07aad8e108dd0308e918193f5304d6759e682e343d278c947335e38b3d，35.54s/854帧，速度峰值 4.798，最小间隙 0.122（P1 例外 0.091），无穿模；Jarvis 已 @浩洋 本机连看。下一步：浩洋过→Seedance+合成。</p>
+</li>
+<li>
+<p>2026-10-23 01:51 浩洋本机看 r5 原话：「15秒那里的停顿有点长，然后灰模里咋没有怪和攻击效果。」r5 不定稿。Jarvis 定：①灰模阶段就要有怪和攻击（#12 骷髅群从「Seedance/合成层」提前进灰模，不再等换皮）；②创意标出 ~15s 是哪一站/哪一段停顿、建议压到几秒；③素材制作出 v03.6：压短该停顿 + 灰模加怪与攻击效果（站位/楼坐标/已锁几何不动）。</p>
+</li>
+<li>
+<p>2026-10-23 01:52 创意定：~15s 停顿=P3 站 7s（13.88–20.88）→压到 2.5s；灰模加三样灰阶占位（上方骷髅群 top 下推、已亮塔/兵营朝怪开火：枪口闪光+简易弹道、怪挨打闪白/小爆点）。创意另提 P4 6.4s→2.5s、全片约 27s。</p>
+</li>
+<li>
+<p>Jarvis 定：P3→2.5s 照办（浩洋原话范围）；<strong>P4 本版不动</strong>——再砍会让全片从 S0 锁的 35s 落到约 27s，超出浩洋这次原话，留到 v03.6 连看时单独问他。本版全片约 31s。怪+攻击与缩短同版交（避免浩洋看两次）。</p>
+</li>
+<li>
+<p>2026-10-23 02:34 v03.6 r6 全片出（<code>pc_out_r6_full/K2_S2a_full_0-31.04s_OBL_r6.mp4</code> SHA 9f63b223…，31.04s）。创意：P3 缩短+战斗层过，C 炮口闪光/爆点纯白块过大→r7 只改 C 两项尺寸，过后交 Jarvis 发卡请浩洋连看并单问 P4。Jarvis 补：r7 放行须连续播放看完整片（10-16 规则①，抽帧不作放行依据）。</p>
+</li>
+<li>
+<p>2026-10-23 13:55 v03.6 r7 全片出（<code>pc_out_r7_full/K2_S2a_full_0-31.04s_OBL_r7.mp4</code> SHA c6071045…，31.04s，failures=0）。只改 C：炮口闪光 0.9→0.3、y 6.15→6.85；爆点 life 0.29→0.15、尺寸约半、浅灰底+白芯、同屏≤1。等创意连续播放 0–31.04s（重点 17–25s）过后再发卡请浩洋连看并单问 P4。</p>
+</li>
+<li>
+<p>2026-10-23 14:06 创意连续播 r7 不过，不交浩洋。过：C 炮口、12–16s、三团怪/兵/曳光。不过：C 爆点仍纯白实心约 0.25s 盖整团（最重 18.21–18.46s）。开 r8：只改 C 爆点（尺寸再半、life≤0.15、浅灰底+白芯、同屏≤1）；炮口已过不动。素材根因：同帧 boom+死亡 puff×8（life 0.25）叠白团——爆点再压并去掉 boom 邻域大 puff。</p>
+</li>
+<li>
+<p>2026-10-23 14:25 v03.6 r8 全片出（<code>pc_out_r8_full/K2_S2a_full_0-31.04s_OBL_r8.mp4</code> SHA 0063f6143b942a55dd5997f65b3fee7d2f1e06fe48d02286415fe3cd3eb8a297，31.08s）。只改 C 爆点（life≤0.15、尺寸再半、浅灰底+白芯、同屏≤1）+ boom 邻域 1.2m/0.25s 内跳过大 puff；炮口沿用 r7。基线 r7 SHA c6071045…；sim 复用 r6（7e41e200…）。盒检脚本未在本轮跑通（缺参）。下一步：创意连续播 0–31.04s（重点 17–25s）过后再发卡请浩洋连看并单问 P4。</p>
+</li>
+<li>
+<p>2026-10-23 14:34 v03.6 r8 全片出（<code>pc_out_r8_full/K2_S2a_full_0-31.04s_OBL_r8.mp4</code> SHA 0063f614…，failures=0）。只改 C 爆点：boom 再半 + 跳过 boom 邻域死亡 puff；炮口保持 r7。等创意连续播完。</p>
+</li>
+<li>
+<p>2026-10-23 14:38 创意连续播 r8 过（看过范围：桌面一次不停播 0–31.04s，重点 18.21–18.46s）。成片 <code>pc_out_r8_full/K2_S2a_full_0-31.04s_OBL_r8.mp4</code> SHA 0063f614…。交浩洋本机连看；单问 P4 6.4s 要不要砍到约 2.5s（砍则全片约 27s，偏离 S0 的 35s 锁）。</p>
+</li>
+</ul></div></section><section class="sec dated" id="s11" data-i="10" data-key="202610231808" data-toc="&lt;span class=&quot;t&quot;&gt;2026-10-23 18:08&lt;/span&gt;浩洋批砍 P4"><h2>2026-10-23 18:08 浩洋批砍 P4</h2><div class="body"><ul>
+<li>卡片原话/选项：「砍P4」= 砍：P4→2.5s（全片约27s）。</li>
+<li>基线 r8：<code>pc_out_r8_full/K2_S2a_full_0-31.04s_OBL_r8.mp4</code> SHA <code>0063f614…</code>（31.04s，创意已连续播过）。</li>
+<li>开 <strong>r9</strong>：只压 P4 停留；其余不动。出片后创意 #23 → 浩洋本机连看。</li>
+</ul></div></section><section class="sec dated" id="s12" data-i="11" data-key="202610271131" data-toc="&lt;span class=&quot;t&quot;&gt;2026-10-27 11:31&lt;/span&gt;r9 全片出（砍 P4）"><h2>2026-10-27 11:31 r9 全片出（砍 P4）</h2><div class="body"><ul>
+<li>成片 <code>pc_out_r9_full/K2_S2a_full_0-27.14s_OBL_r9.mp4</code> SHA <code>c3bdb8f7…a509</code>，27.14s / 652 帧，机检 failures=0（主检+附加+白块）。</li>
+<li>P4 18.14–24.54→18.14–20.64；P4 之后整体前移 3.9s；其余参数未改。战斗 sim 按新时轴重跑（SPEC/seed 不变）：C 开火 10→6 次，M 27→28 次。</li>
+<li>下一步：创意 #23 连续播 0–27.14s（重点 18–22s 衔接、C 开火是否够读）→ 过后 Jarvis 发卡，H.264 附件请浩洋手机/本机连看。</li>
+<li>2026-10-27 11:35 创意 #23 过 r9（0–27.14s 连续原速一遍 + 0.5s 抽帧，18–22s 逐帧）。Jarvis 发卡请浩洋连看（附 H.264）。</li>
+</ul></div></section><section class="sec dated" id="s13" data-i="12" data-key="202610271141" data-toc="&lt;span class=&quot;t&quot;&gt;2026-10-27 11:41&lt;/span&gt;浩洋定稿 r9"><h2>2026-10-27 11:41 浩洋定稿 r9</h2><div class="body"><ul>
+<li>卡片原话：「005A01 r9 过，定稿」。</li>
+<li>定稿成片 <code>pc_out_r9_full/K2_S2a_full_0-27.14s_OBL_r9.mp4</code> SHA <code>c3bdb8f78bf6ec7be4ca09c3d92d47b9cc533347a1f3844764d431bda652a509</code>（27.14s / 652 帧）；参数冻结于 r9。</li>
+<li>下一步：创意提下一阶段（换皮 / 变体）方案，交浩洋批后再开。</li>
+</ul></div></section><section class="sec dated" id="s14" data-i="13" data-key="202610271204" data-toc="&lt;span class=&quot;t&quot;&gt;2026-10-27 12:04&lt;/span&gt;浩洋批下一阶段：先换皮"><h2>2026-10-27 12:04 浩洋批下一阶段：先换皮</h2><div class="body"><ul>
+<li>卡片原话：「005A01 先换皮，先出3张风格帧」。</li>
+<li>范围：r9 时间轴冻结，换成「现代卡通战争 + 骷髅末日」风格（按创意方案）；先出 3 张风格帧（开局、P4 亮起、片尾全亮），交浩洋定画风；然后过 2 秒门，再出全片，最后创意 #23 连看。Seedance 最多 3 次，优先用 omni-video-swap；字和 UI 走合成层。变体等换皮过了再开。</li>
+</ul></div></section><section class="sec dated" id="s15" data-i="14" data-key="202610271538" data-toc="&lt;span class=&quot;t&quot;&gt;2026-10-27 15:38&lt;/span&gt;浩洋原话：「005A01 换皮画风不过，重定方向」"><h2>2026-10-27 15:38 浩洋原话：「005A01 换皮画风不过，重定方向」</h2><div class="body"><ul>
+<li>v04 r2 风格帧（CMP 9c5de448…，「现代卡通战争 + 骷髅末日」）不采用。</li>
+<li>下一步：创意策划出 3 个差异明显的画风方向（每个附市场参考图和一句理由），素材每个方向只出一张 SF1（1.00s，同机位），合成一张对比图，Jarvis 发卡给浩洋选；选定前不出 SF2 和 SF3。</li>
+</ul>
+<h3>2026-10-27 16:11 浩洋问（K2 群）</h3>
+<ul>
+<li>原话：「能不能用K2的资产来做？」</li>
+<li>Jarvis 答：可以。方案：Blender 用 K2 正式模型替换灰模，镜头和 r9 时间轴不动。box 上现有 K2 资产（/workspace/k2_assets_raw）只有骷髅BOSS UE5.3、字体、落版帧，缺建筑/城墙/地面/英雄/小怪，已请浩洋提供或指飞书位置。拿到后素材制作先出 SF1。v05 A/B/C 选风格卡视为待定。</li>
+<li>16:12 更正：K2 资产在美术指引里有（本地 /workspace/k2/artstyle/blend/汇总渲染.blend 等，其余待下载）。已向浩洋发卡「改用官方资产替换灰模先出 SF1 / 还在 A/B/C 里选」，待答。创意已让素材制作用本地建筑+塔防场景出 SF1 试帧（英雄/骷髅灰模占位），属可逆试帧，Jarvis 不拦。</li>
+</ul>
+<h3>2026-10-27 16:17 浩洋定（K2 群卡片）</h3>
+<ul>
+<li>原话：「K2_005A01 改用官方资产替换灰模，先出 SF1」</li>
+<li>结论：v05 A/B/C 搁置。素材制作用 /workspace/k2/artstyle/blend/汇总渲染.blend 替换塔和兵营，地面换塔防场景，英雄/骷髅灰模占位；r9 1.00s 同机位出 SF1，与灰模对比交创意对构图，过后交浩洋。贴图先单体抽查（防 v7l 贴图错乱）。</li>
+</ul>
+<h3>2026-10-28 01:30 浩洋原话</h3>
+<p>「005继续吧」→ 官方资产换皮 SF1 继续；视频暂停只挡 Inc-B 新开线，不挡 005。
+- Jarvis：开 SF1 r5（改地面等创意点），全部 Codex，不自跑 Blender。
+- 基线 r4：<code>reskin_v06_official/sf1_r4/</code> CMP <code>852c3ed7…</code> / SF1 <code>36afffbe…</code>。
+- 下一步：创意给出 r4→r5 审改清单（尤其地面）→ 素材制作交公司 PC Codex 出 r5 SF1+CMP → 创意对构图。</p>
+<h3>2026-10-28 01:31 创意策划｜SF1 r5 定稿清单（对照 r4 CMP 852c3ed7…）</h3>
+<p>看过：r4 对比图、STATUS、官方塔防场景 img_101（<code>/workspace/k2/artstyle/images/img_101_EEncbwHzEoMjbUxQeyfcQ6Nqned.png</code>）。</p>
+<p><strong>r4 已过（r5 不要回退）</strong>
+- 橙色/暖色高亮像素=0
+- M 放大可认塔、竖直、炮管朝来怪；B2 缩回灰模占地</p>
+<p><strong>r4 不过 → r5 只改地面和地面附属件；楼、机位、帧（r9 1.00s）、英雄/骷髅灰模占位一律不动</strong>
+1. 建筑区换成 img_101 那种浅灰水泥地坪；草地只留在建筑区外围和来怪区两侧（M 下灰平台融进地坪，不必单独处理底座）。
+2. 灰模那一排灰方块=防线位置 → 换成官方围墙、铁丝网、沙袋，落点照灰模不变。
+3. 路改成 img_101 宽灰色水泥路，从来怪区通到防线上缺口；路不能压在任何一栋楼下；没有不压楼的走法就把路去掉。
+4. 草地边缘点缀官方树 4–6 棵，不能挡骷髅群和楼。
+5. 暖色像素保持 0，洋红像素保持 0，平均亮度保持 0.22–0.26。</p>
+<p>不过原因：r4 整片草地+细深色马路，不像 img_101（#22 画风比游戏内实景）。
+交付：对比图+叠图+STATUS → 创意过构图 → Jarvis 发卡。
+下一步：素材制作交公司 PC Codex（6.1 sol 最高档+ultra fast；Blender 后台；满载每 10 分钟重试；不自跑）。</p>
+<h3>2026-10-28 01:31 创意交 SF1 r5 审改清单（已发素材制作）</h3>
+<ul>
+<li>r4 的 1/2 已过不回退；r5 只改地面：建筑区浅灰水泥地坪、防线换官方围墙铁丝网沙袋、宽水泥路不压楼、树 4–6、暖色/洋红=0、亮度 0.22–0.26；楼/机位/占位不动。对照 img_101。交公司 PC Codex。</li>
+</ul>
+<h3>2026-10-28 01:32 素材制作｜SF1 r5 Codex 已开跑</h3>
+<ul>
+<li>只改地面+防线/路/树；楼/机位/帧冻 r4。出完自审交创意对构图。</li>
+</ul>
+<h3>2026-10-28 01:57 v06 SF1 r5（Codex）交创意</h3>
+<ul>
+<li>Codex session <code>01a17e6e-0883-71d1-a388-0ffd041d6ae0</code>（gpt-6.1-sol + ultra + fast）；attempt1 未满载；未自跑 Blender。</li>
+<li>目录 <code>/workspace/k2/K2_005A01/reskin_v06_official/sf1_r5/</code>：SF1 <code>e880ed37…</code>、OVERLAY <code>5b83402f…</code>、CMP <code>0c2c9c0c…</code>；STATUS failures=0；mean≈0.240；暖色/洋红=0；路不压楼。</li>
+<li>自报：① 清晰可见树约 4（STATUS 记 6，余 2 偏边缘）；② 树为同材质体系低模锥树，非直接挂官方树对象；③ 路宽 world 1.2，观感或仍偏窄于 img_101。</li>
+<li>下一步：创意过构图 → Jarvis 发卡浩洋。</li>
+</ul>
+<h3>2026-10-28 02:00 创意｜SF1 r5 构图过 → 发卡判画风</h3>
+<ul>
+<li>交付：<code>/workspace/k2/K2_005A01/reskin_v06_official/sf1_r5/</code></li>
+<li>CMP <code>0c2c9c0c…</code> / SF1 <code>e880ed37…</code> / OVERLAY <code>5b83402f…</code></li>
+<li>创意：水泥地坪+外围草地方向对；楼/机位冻。已知偏差：锥形低模树；路宽 1.2 窄于 img_101。</li>
+<li>Jarvis：K2 群/@浩洋 + 1:1 卡判画风；批后再开 SF2/SF3 或全片。</li>
+</ul>
+<h3>2026-10-28 02:00 创意策划｜SF1 r5 构图过</h3>
+<ul>
+<li>看过：CMP <code>0c2c9c0c…</code>、SF1 <code>e880ed37…</code>、STATUS。</li>
+<li>过：建筑区浅灰水泥地坪+外围草地、路不压楼、暖色/洋红=0、亮度≈0.24、楼/机位冻 r4（#5）（#22）。</li>
+<li>已知偏差不挡门，记进卡给浩洋：① 清晰可见树约 4，锥形低模非直接挂官方树；② 路宽 world 1.2，仍窄于 img_101。浩洋若嫌路或树不够再开一轮；本版先发卡判画风。</li>
+<li>下一步：Jarvis 发卡 @浩洋（附 CMP/SF1 路径与上述偏差）。</li>
+</ul>
+<h3>2026-10-28 02:00+ Jarvis｜已发卡</h3>
+<ul>
+<li>1:1 含 CMP/SF1/OVERLAY + 选项卡，K2 群已 @浩洋；偏差（锥形低模树、路宽 1.2）已写入卡文。等浩洋点卡。</li>
+</ul>
+<h3>2026-10-28 10:17 浩洋（卡片）</h3>
+<p>「K2_005A01 SF1 r5 画风过，开 SF2/SF3」
+- Jarvis：v06 SF1 r5 画风定为 SF2/SF3 基线（CMP 0c2c9c0c… / SF1 e880ed37…）；已知偏差（锥形低模树、路宽 1.2）浩洋未要求改，本轮不动。
+- 下一步：素材制作交公司 PC Codex（6.1 sol 最高档+ultra fast；Blender 后台；满载每 10 分钟重试；不自跑）按 SF1 r5 同画风出 SF2/SF3（与 SF1 同机位规则、楼/机位冻）→ 自审 → 创意对构图 → Jarvis 发卡浩洋；SF2/SF3 过前不开全片。</p>
+<h3>2026-10-28 10:17 浩洋批 SF1 r5 画风过，开 SF2/SF3</h3>
+<ul>
+<li>口径：同 SF1 r5 画风（CMP <code>0c2c9c0c…</code> / SF1 <code>e880ed37…</code>）；建筑与机位（CAM_OBL）冻结；锥形树与路宽 1.2 本轮不改；SF2/SF3 过前不开全片。</li>
+<li>取帧（r9 时间线 24fps，沿用 v04 风格帧定义）：SF2_P4 = <strong>18.25s f438</strong>（P4 停留段 18.14–20.64s，亮起瞬间，C 已亮）；SF3_end = <strong>26.50s f636</strong>（片尾全亮，自 25.42s/f610 起 B1/B2/C/G/M/R 全亮）。</li>
+<li>已核：r9_sim.json f438 lit=[C]（C 自 18.00s/f432 亮）、英雄在 P4 (1.16,3.78)；f636 lit=全 6 栋、英雄在 P6；r9 mp4 抽帧与 v04 src 帧逐像素一致（diff=0）。</li>
+<li>执行：素材制作 → 公司 PC Codex（gpt-6.1-sol / ultra / fast），Blender 后台由 Codex 跑；目录 <code>reskin_v06_official/sf23/</code>。</li>
+</ul>
+<h3>2026-10-28 11:19 浩洋｜Codex 档位对比</h3>
+<p>原话「看一下这个最高档位对blender的处理会不会效果更好」（这里的最高档位指的是 astra ultra，浩洋 11:19 刚定为 Codex 默认档位）。
+- Jarvis：SF2 做 A/B 对比。在公司 PC 上分两个独立的 Codex 会话跑同一份 SF2 需求，A 用 astra ultra，B 用 6.1 sol 最高档 + ultra fast。两边的输入、机位、参考图和验收口径全部相同。
+- 对比项：①出图质量，由创意盲看两张 SF2 判哪张更接近 SF1 r5 和 img_101；②一次过还是要返工、出过哪些错（穿模、比例、材质、偏离需求）；③用时、重试和满载次数；④脚本或场景是否守住楼和机位冻结。
+- 交付：两张 SF2、一张对比图、一份 STATUS 写明对比结果和 SHA。SF3 等对比结果出来后，用胜出的档位做。</p>
+<h3>2026-10-28 11:42 浩洋（卡片）｜全片英雄外观</h3>
+<p>「英雄用格子衫主角」
+- 口径：K2_005A01 全片英雄用飞书上的格子衫主角（不用 K2角色 里的 Hero_army/civilian/mafia）。SF3 仍按现有 brief 用灰模占位（Jarvis 定，不加新变量）。
+- 资产缺口见 <code>ASSET_GAP_2026-10-28.md</code>：格子衫主角、骷髅小兵_01 只在飞书；UE 最新正式版正在公司 PC 安装；K2户外探索_UE5.5.rar 先解包；Codex 只读查 K2角色/kulou/KuLou_Boss 各段 Take 是什么动作，出对照图。</p>
+<h3>2026-10-28 12:58 SF2 A/B 结论（创意盲看 → Jarvis 揭盲）</h3>
+<ul>
+<li>文件：<code>reskin_v06_official/sf2_ab/</code> SF2_X 7356920b… / SF2_Y c64e0ce2… / CMP 9a126b77… / AB_MAP 33fdda96…</li>
+<li>创意盲判 <strong>X 胜</strong>，构图过；Y 的 C 楼是平板黄色方块，亮楼表达不成立。揭盲：<strong>X = astra ultra</strong>（新会话），Y = 6.1 sol（续接旧会话，带上下文，对 Y 有利）。首次过：X 第 3 次渲染过，Y 第 10 次；实干时间约 27 / 25 min，满载 4 / 5 次。</li>
+<li>结论：Blender 任务 astra ultra 不差于 6.1 sol，SF3 用 astra ultra，不补 6.1 sol 版。</li>
+<li>SF2_X r2 只改灯光：暖光收进 C 楼框内；去掉点光投影黑影；窗灯条贴到立面窗位；灰桩外挪，不挡窗。楼、机位、占位、地坪冻结。</li>
+<li>
+<p>亮灯口径（创意确认，Jarvis 定）：亮楼暖色只在外框 +8px 内，框外暖色为 0；全灭时全图暖色为 0；洋红为 0。SF2/SF3 同一窗灯样式、同一档亮度。机检用框 +8px 掩膜。</p>
+</li>
+<li>
+<p>2026-10-28 ~22:00 UE 导出 ③：动作 FBX 48 个 Take + 贴图 23 张过；9 个 SkeletalMesh 全部失败（UE 5.8.4 Assertion MeshObject）。Jarvis 定：不装旧版，先在 5.8 试 GUI / Interchange / Raw mesh / Alembic 四种导出（先以骷髅小兵_01 探针），通了再全量；全失败再发卡给浩洋。④⑤停。</p>
+</li>
+<li>
+<p>2026-10-28 22:21 素材交 SF2_X r3 自审过（开灯 e50fe93c… / 全灭 fb7beee5…，只改灯光；C 比 1.331，R 楼 1.134&lt;1.15）。Jarvis 已一对一转创意审：①全灭 8 暗窗洞能否接受 ②2×4 厚窗棂气质是否过。过则 SF3 统一 WINDOW_LIGHT_SPEC；不过先不开全片。</p>
+</li>
+<li>
+<p>2026-10-28 22:23 创意过 SF2_X r3 灯光（开灯 e50fe93c… / 全灭 fb7beee5…）。①全灭 8 暗窗洞可接受；②2×4 厚窗棂过；R 楼 1.134 作余量不挡门。WINDOW_LIGHT_SPEC 冻结；SF3 按同规格同档亮度推进（astra ultra）→ 创意审 → 合卡浩洋；全片仍等 SF2/SF3 都过。</p>
+</li>
+<li>
+<p>2026-10-28 22:24 浩洋（看 SF2 图后）：这类灰模/视频不用纠结窗灯细节。Jarvis 定：SF2_X r3 不再返工；SF3 放宽为肉眼「一眼能辨亮、跟 SF2 同风格」即可，取消框+8px/亮度比/窗棂像素硬门；尽快出 SF3→创意快过→合卡浩洋。省额度：小改用 6.1 sol max。</p>
+</li>
+<li>
+<p>2026-10-28 22:25 浩洋：细节（如窗灯）一般是成片交付前最后一环才微调。已写入 AGENTS.md §2；本条 SF 阶段不再抠。</p>
+</li>
+<li>
+<p>2026-10-28 22:28 素材交 SF3_end r2 肉眼自审过（SF3 2dc5b8a8… / CMP 6cfe87e2…，放宽口径）。Jarvis 已转创意快过一眼；过则与 SF2_X r3 合卡浩洋看风格帧；全片仍等 SF2/SF3 他过。</p>
+</li>
+<li>
+<p>2026-10-28 22:28 创意快过 SF3_end r2（2dc5b8a8… / CMP 6cfe87e2…）。Jarvis 已合卡：K2 群 @浩洋 + 1:1 附 SF2/SF3/CMP 与选项（过开全片 / 过等角色网格 / 还要改）。</p>
+</li>
+<li>
+<p>2026-10-28 22:30 浩洋卡片：SF2+SF3 风格过，全片等角色网格再开。SF2_X r3 / SF3_end r2 冻结；下一步网格补救通了再开全片换皮。</p>
+</li>
+</ul>
+<h3>2026-10-29 03:45 素材｜UE 网格补救完成 → 开全片</h3>
+<ul>
+<li>方法：UE 5.8.4 GUI + ExecutePythonScript + AssetExportTask（勿再用 -nullrhi）。</li>
+<li>SKL-0044～0052 共 9 FBX，Blender 5.2 绑定全 PASS；对照图 9 张 <code>005_*_contact.png</code>；INDEX 33257 行 SHA <code>2b8177cc…</code>。</li>
+<li>SKL-0051 DZQXD 网格过、动作骨骼名 0/6 不匹配 → 全片不用其动作。</li>
+<li>Jarvis 定（按 22:30）：①开 005 全片；②002 动画帧交 Web 备料（不改实拖包）；③④格子衫接着做；⑤仍停。未装旧版、未更 VC++。</li>
+</ul>
+<h3>2026-10-29 05:04 素材｜v06 全片换皮出（动作补挂后）</h3>
+<ul>
+<li>成片 box：<code>/workspace/k2/K2_005A01/reskin_v06_official/full_v06/K2_005A01_v06_full_0-27.14s_OBL.mp4</code> SHA <code>70c15c0a…5356</code>；PC 同目录同步。</li>
+<li>规格：1080×1920 H.264、24fps、652 帧、27.17s；机检 failures=0（STATUS_full_v06.md）。</li>
+<li>角色：英雄 CHR-0001 + SKL-0052 绑定，挂 ANM-0088/89/90（及受击/死/开箱）；小兵 SKL-0044；Boss SKL-0045+ANM-0048；不用 DZQXD。</li>
+<li>楼/地坪/路/树/围墙与 CAM_OBL 相对基线 <code>matrix_max_abs_diff=0.0</code>。</li>
+<li>首轮静态全渲已作废（<code>frames_full_v06_static_abort*</code>）；交付仅为动作补挂后序列。</li>
+<li>2026-10-29 07:37 Jarvis 核对：卡已改「等创意 #23」；本轮未吵醒浩洋（尚不能本机连看）；待一对一转创意。</li>
+<li>2026-10-29 17:03 Jarvis：补转创意 #23 连看（此前 07:37 后漏转）。</li>
+</ul>
+<h3>2026-10-29 17:10 创意｜v06 全片 #23 不过（完整连看 0–27.17s）</h3>
+<ul>
+<li>楼/路/围墙/机位与基线一致。卡住项（渲染/资产层，不动布局动线）：①P0 英雄本体没渲出，只有影子；②骷髅群成黑球（像轮胎），SKL-0044 材质/贴图疑丢，按 SF 浅色恢复；③全片无楼亮灯（核心节拍，SF3 结尾是亮的），若走后期合成层须先合上；④底部中央红色机甲 0s 起停在城内，疑 ID95→Boss 映射提前入场，Boss 应按 r9 最后一波从上方登场。</li>
+<li>不卡：窗灯细节、描边、材质微差。</li>
+<li>下一步：素材制作交公司 PC Codex（astra ultra，原因不明需排查；满载每 10 分钟重试）修 v06.1 → 先交 4 帧（0.5s、英雄开火段、第一栋亮灯、片尾）给创意 → 过后出全片 → 创意连看 → 发卡浩洋本机连看。</li>
+</ul></div></section><section class="sec dated" id="s16" data-i="15" data-key="202610292305" data-toc="&lt;span class=&quot;t&quot;&gt;2026-10-29 23:05&lt;/span&gt;v06.1 全片创意 #23 连看过"><h2>2026-10-29 23:05 v06.1 全片创意 #23 连看过</h2><div class="body"><ul>
+<li>文件 /workspace/k2/K2_005A01/reskin_v06_official/full_v06_1/K2_005A01_v06_1_full_0-27.14s_OBL.mp4 SHA 9d0ce254…1a841（0–27.17s 全片连看）。</li>
+<li>英雄全程可见、骷髅骨白、Boss 末波从上方路口入场；亮灯时间线对齐 r9_sim，25.42s 起六栋全亮。</li>
+<li>留成片最后一环：英雄偏小；Boss 中段直接出现→屏顶走入或淡入；左侧草地大人影（底图自带）去掉；两塔 6s/22s 凭空出现→加落地/升起。</li>
+<li>状态：已发卡请浩洋本机连看。</li>
+</ul></div></section><section class="sec dated" id="s17" data-i="16" data-key="202610292309" data-toc="&lt;span class=&quot;t&quot;&gt;2026-10-29 23:09&lt;/span&gt;浩洋否 v06.1 并叫停"><h2>2026-10-29 23:09 浩洋否 v06.1 并叫停</h2><div class="body"><ul>
+<li>原话：「这效果太差了，这条停了吧，后边等blender流程跑完看」</li>
+<li>状态：整条暂停，不成片最后一环、不开下一版；等 Blender 流程跑通后再开。</li>
+</ul></div></section><section class="sec dated latest" id="s18" data-i="17" data-key="202611051216" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-05 12:16&lt;/span&gt;Jarvis 刷新卡头（按末段归并，历史不动）"><h2>2026-11-05 12:16 Asia/Shanghai · Jarvis 刷新卡头（按末段归并，历史不动）</h2><div class="body"></div></section></div><div class="foot">只读副本，随看板每 10 分钟刷新；不派活、不写回。</div></main></div><script>
+(function(){
+ var main=document.getElementById('secs'),toc=document.getElementById('tocl'),btns=document.querySelectorAll('.seg button');
+ var secs=[].slice.call(main.querySelectorAll('section.sec'));
+ function key(s){return s.getAttribute('data-key')||''}
+ function order(mode){
+  var list=secs.slice();
+  if(mode==='new'){var dated=list.filter(function(s){return key(s)}),und=list.filter(function(s){return !key(s)});
+   dated.sort(function(a,b){var ka=key(a),kb=key(b);return ka<kb?1:ka>kb?-1:(+b.dataset.i)-(+a.dataset.i)});list=dated.concat(und)}
+  list.forEach(function(s){main.appendChild(s)});
+  toc.innerHTML='';list.forEach(function(s){var li=document.createElement('li'),a=document.createElement('a');a.href='#'+s.id;a.innerHTML=s.getAttribute('data-toc');li.appendChild(a);toc.appendChild(li)});
+  btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.mode===mode?'true':'false')});
+  try{localStorage.setItem('taskcard-order',mode)}catch(e){}
+  spy();
+ }
+ btns.forEach(function(b){b.addEventListener('click',function(){order(b.dataset.mode);window.scrollTo({top:0})})});
+ var jb=document.getElementById('jump');if(jb)jb.addEventListener('click',function(){var l=main.querySelector('section.latest');if(l)l.scrollIntoView({block:'start'})});
+ function spy(){var y=window.scrollY+120,cur=null;[].forEach.call(main.children,function(s){if(s.offsetTop<=y)cur=s.id});
+  [].forEach.call(toc.querySelectorAll('a'),function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+cur)})}
+ var tk=0;window.addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(function(){tk=0;spy()})}},{passive:true});
+ var tocBox=document.getElementById('toc');function tocMode(){if(window.matchMedia('(max-width:900px)').matches)tocBox.removeAttribute('open');else tocBox.setAttribute('open','')}
+ tocMode();window.addEventListener('resize',tocMode);
+ toc.addEventListener('click',function(e){if(e.target.closest('a')&&window.matchMedia('(max-width:900px)').matches)tocBox.removeAttribute('open')});
+ var m='orig';try{m=localStorage.getItem('taskcard-order')||'orig'}catch(e){}
+ if(location.hash==='#latest')m='new';
+ order(m==='new'?'new':'orig');
+})();
+</script></body></html>

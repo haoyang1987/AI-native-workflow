@@ -1,0 +1,42 @@
+{
+  "attempt_at": "2026-11-24T23:44:43.063647+08:00",
+  "finished_at": "2026-11-24T23:44:43.271588+08:00",
+  "elapsed_seconds": 0.208,
+  "thread": "01a07190-b4f6-77d1-8dae-fec4f1f4e7c0",
+  "thread_name": "K1｜市场机会洞察",
+  "machineId": "1c4e281f-300d-4b31-ae1e-6f044a08cd59",
+  "machine_label": "HaoyangMacBook Pro",
+  "queue_message_id": "01a20e3b-16b3-7543-88bf-0f16b10e0a65",
+  "brief_path_mac": "/Users/zhaohaoyang/Documents/Codex/2026-11-19/slg-ai-slg/RESUME_20261124_B3/BRIEF_RESUME_B3_20261124.md",
+  "brief_sha256": "298828f8dd69c55e84ca3ad8e277397ab2d99ac50ccecd385f64359597d5329f",
+  "brief_sha256_recomputed_on_mac": "298828f8dd69c55e84ca3ad8e277397ab2d99ac50ccecd385f64359597d5329f",
+  "sha_match": true,
+  "b3_output_dir": "/Users/zhaohaoyang/Documents/Codex/2026-11-19/slg-ai-slg/RESUME_20261124_B3",
+  "cwd": "/Users/zhaohaoyang/Documents/Codex/2026-11-19/slg-ai-slg",
+  "command": [
+    "codex",
+    "queue",
+    "--thread",
+    "01a07190-b4f6-77d1-8dae-fec4f1f4e7c0",
+    "--message",
+    "<omitted; points to BRIEF path+SHA, not full text>",
+    "-C",
+    "/Users/zhaohaoyang/Documents/Codex/2026-11-19/slg-ai-slg"
+  ],
+  "resume_flag": false,
+  "model_flag": false,
+  "returncode": 0,
+  "stdout": "Queued message 01a20e3b-16b3-7543-88bf-0f16b10e0a65 for thread 01a07190-b4f6-77d1-8dae-fec4f1f4e7c0.\n",
+  "stderr": "",
+  "still_pending_in_queue_db": false,
+  "queue_db": "/Users/zhaohaoyang/.codex/queue_1.sqlite",
+  "consumed_immediately": true,
+  "consumed_by": {
+    "codex_resume_pid": 83240,
+    "python_keeper_pid": 83239,
+    "keeper_state": "T",
+    "note": "B2 遗留 pty.fork resume 仍在；入队后立即被该可见会话消费，未另开新 resume，本轮未 SIGSTOP。"
+  },
+  "task_started_at": "2026-11-24T23:44:43+08:00",
+  "turn_id": "01a20e3b-16ba-79d3-a095-fca28ff053fd"
+}

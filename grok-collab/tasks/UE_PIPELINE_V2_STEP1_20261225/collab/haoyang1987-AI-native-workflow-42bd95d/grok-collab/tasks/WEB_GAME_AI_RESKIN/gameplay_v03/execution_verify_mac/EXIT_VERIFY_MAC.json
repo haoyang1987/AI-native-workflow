@@ -1,0 +1,188 @@
+{
+  "result": "FAIL",
+  "session": "01a21746-0ee9-7830-9a80-46de2b2145e8",
+  "stage": "VERIFY_MAC",
+  "hop": 1,
+  "build": "006-v0.3-5e9a02611304cdf9",
+  "issued_at": "2026-11-26T17:55:36+08:00",
+  "verdict": "不能玩（按 BRIEF 正式验收标准）",
+  "reason_code": "BRICK_PAD_CHARGED_DURING_TRANSIT",
+  "reason": "同一冻结包的两次桌面 Chrome 实玩均在连续向右穿过砖地贴时扣除 8 砖并触发仓棚升级。",
+  "desktop_core_loop_completed": true,
+  "manual_crossing_source_sessions": [
+    "01a21712-3dba-7711-8144-63918b931be0",
+    "01a21735-ac54-75e1-8aa1-35202553c1c0"
+  ],
+  "current_session_work": "原始截图、输入记录、证据哈希与冻结包复核，未追加新的实玩样本。",
+  "unverified": [
+    "新玩家对开场前三秒的实际理解度"
+  ],
+  "evidence": [
+    {
+      "check": "本次会话头",
+      "path": "HEADER_VERIFY_MAC.json",
+      "sha256": "c7258eb82002ba74c816c77713ba21f4e90cd51a645b134ef759001abbdc0d6d"
+    },
+    {
+      "check": "本次中文核验报告",
+      "path": "STATUS_VERIFY_MAC.md",
+      "sha256": "21c775690679bccbb7d46d5c95f5a99679421c3571e557d9e41c34b230fb47be"
+    },
+    {
+      "check": "本次原图、两轮实玩证据与冻结包复核",
+      "path": "evidence_verify_mac/r3_evidence_review.json",
+      "sha256": "21cf5613824bbb3ff1004c39aacfa3f4fb41489aca08f2a6f4065cc904af00f5"
+    },
+    {
+      "check": "第二次实玩的原件 EXIT_VERIFY_MAC.json",
+      "path": "evidence_verify_mac/second_attempt/EXIT_VERIFY_MAC.json",
+      "sha256": "e610353f41e298be310159b0a73e1abf81cf4d2c78f042bdadf12c21ec005e4a"
+    },
+    {
+      "check": "第二次实玩的原件 STATUS_VERIFY_MAC.md",
+      "path": "evidence_verify_mac/second_attempt/STATUS_VERIFY_MAC.md",
+      "sha256": "6bee2efc063c1364d05e99d29a56c4a86fe447b814dbab51ea9999065e5b5552"
+    },
+    {
+      "check": "第二次实玩的原件 HEADER_VERIFY_MAC.json",
+      "path": "evidence_verify_mac/second_attempt/HEADER_VERIFY_MAC.json",
+      "sha256": "f0a0c8c75a6dcb15bb0fbacf7911b75a86b3d0cb8560457d8f146feeba4021f6"
+    },
+    {
+      "check": "第二次实玩原生按键、现场窗口读数与截图对应记录",
+      "path": "evidence_verify_mac/retry_desktop_walk.json",
+      "sha256": "53cac31844e11c7bd0805d468d299b455b7e1f28aebe9a68cfeaf178c5f3297a"
+    },
+    {
+      "check": "第二次实玩穿行前，回放已结束，处于砖圈外，持有 8 砖",
+      "path": "evidence_verify_mac/retry_walk_before.jpg",
+      "sha256": "228b8f99da0aa317d2e2992c17fb7a78a8de1dc299f42b36b54aa6a3a5b73e83"
+    },
+    {
+      "check": "第二次实玩穿行后，手动接管、角色已出圈，砖由 8/8 变为 0/12",
+      "path": "evidence_verify_mac/retry_walk_after.jpg",
+      "sha256": "7e5e78cbaeaa25535355b03e7411bae3a028df1e56640040dbe8986025adbd27"
+    },
+    {
+      "check": "第二次实玩第 1544 步结束的准备输入，穿行由桌面原生按键完成",
+      "path": "evidence_verify_mac/approach_only_1544.json",
+      "sha256": "b67003d4ab2fe0f934e27bc0c340bd11ac08b4095c4de7bdd486f49845e036a9"
+    },
+    {
+      "check": "交回时冻结包及原证据的复核",
+      "path": "evidence_verify_mac/retry_frozen_final.json",
+      "sha256": "ad8e684705ca472240a0d81f5d18a1829158883bfab18652b617100de9da10e3"
+    },
+    {
+      "check": "同阶段首轮原件 EXIT_VERIFY_MAC.json",
+      "path": "evidence_verify_mac/first_attempt/EXIT_VERIFY_MAC.json",
+      "sha256": "7113b9f5e9c2d90c9511b5a2a94e986bdae9766ace33d788098a0ef18e6a8f7f"
+    },
+    {
+      "check": "同阶段首轮原件 STATUS_VERIFY_MAC.md",
+      "path": "evidence_verify_mac/first_attempt/STATUS_VERIFY_MAC.md",
+      "sha256": "427875b7c9b45bd9bdf4c4bc695beae7ff670d76897c02d3fa4f20d1c4c4cf02"
+    },
+    {
+      "check": "同阶段首轮原件 HEADER_VERIFY_MAC.json",
+      "path": "evidence_verify_mac/first_attempt/HEADER_VERIFY_MAC.json",
+      "sha256": "b0157d54456a44fc050ab0940d11114bded2fe32a8f9cef531083b34d702321b"
+    },
+    {
+      "check": "首轮 · 桌面开局，一级球、空仓棚和三房目标",
+      "path": "evidence_verify_mac/01_base.jpg",
+      "sha256": "2a0eaefc1d1e613ce253260161651e027635deab7db9dfa83af187efb297e953"
+    },
+    {
+      "check": "首轮 · 手动甩球打破 A 房墙并拾砖",
+      "path": "evidence_verify_mac/02_manual_breach.jpg",
+      "sha256": "d2b047b77e493225f9662bc54daa3417cf183de97a0b38c70f582d3a252dfe05"
+    },
+    {
+      "check": "首轮 · 第三房现场，难民跟随、骷髅掉币，回营前获救计数为零",
+      "path": "evidence_verify_mac/03_field_C.jpg",
+      "sha256": "ddc06c864b525c65f3b1f37959b2f6895127b69f037313ebda3b440fcc289105"
+    },
+    {
+      "check": "首轮 · 同趟返营三人落位，升二级球，玩家接管",
+      "path": "evidence_verify_mac/04_rescued_ball_L2.jpg",
+      "sha256": "710d5e0b8af416079a717a845bd9e8694684f6e796e64925ae25896ca78a7804"
+    },
+    {
+      "check": "首轮 · 同趟返营手动交砖后仓棚外形与容量",
+      "path": "evidence_verify_mac/05_warehouse_after.jpg",
+      "sha256": "5552e8bb2e488779d00740573c5887cba4f982ad5577941428f01079ecdc96e4"
+    },
+    {
+      "check": "首轮 · 持续穿越砖地贴前的角色位置、8 砖和 2 金币",
+      "path": "evidence_verify_mac/06_transit_before.jpg",
+      "sha256": "dd59b88287c92ff6ffb9e88277144a2d4caa961a434af6127b111584ed9dda62"
+    },
+    {
+      "check": "首轮 · 持续穿越砖地贴后，角色已出圈，8 砖已结算",
+      "path": "evidence_verify_mac/07_transit_after.jpg",
+      "sha256": "5ff257a1066d46cc05f39da18974dbd1ab333dc205382706bcddf72641f25e14"
+    },
+    {
+      "check": "首轮 · 满级铁球、满级仓棚、3/3 获救和容量 16",
+      "path": "evidence_verify_mac/08_level3_auto_base.jpg",
+      "sha256": "c0eb7d340009c9d8f5047ae69579eccf8d968e9cac3b11b131becc92b56a7144"
+    },
+    {
+      "check": "首轮 · 三级铁球手动到达已清空的 C 房",
+      "path": "evidence_verify_mac/09a_level3_C.jpg",
+      "sha256": "6511aa96cfe59e88f8df7f822448f3debd0423a697a987b37e6b00055dfb02e1"
+    },
+    {
+      "check": "首轮 · 三级铁球手动从 C 房原路回到基地",
+      "path": "evidence_verify_mac/09_level3_completion.jpg",
+      "sha256": "b6b71b818df28e1493d6d2058eb40a0afb7032e57242add0f4f61d726ae02bb3"
+    },
+    {
+      "check": "首轮 · 固定输入在桌面 Chrome 的最终回放画面",
+      "path": "evidence_verify_mac/10_pad_replay_completed.jpg",
+      "sha256": "8774e41f2e2c4e217d3a50cbbaa8cb4ecc532860b1ccb1f5f327ef6fc3dca9f7"
+    },
+    {
+      "check": "首轮 · 批准字段逐项比对及运行参数差异清单",
+      "path": "evidence_verify_mac/config_comparison.json",
+      "sha256": "370cff1a7eef2da3f92c21cc2d0a1bfb56cb6371ffc8c69ca76a6ca25c9ece40"
+    },
+    {
+      "check": "首轮 · 活动服务实际返回的构建号",
+      "path": "evidence_verify_mac/desktop_build.json",
+      "sha256": "d6e35c9bed9c03becbada3c936af20411395650b1c093d255d9c60b1bc299cdf"
+    },
+    {
+      "check": "首轮 · 可见桌面 Chrome 的硬件加速 WebGL 与活动 Metal 渲染器",
+      "path": "evidence_verify_mac/desktop_gpu.json",
+      "sha256": "715031809f4125ad2dea29440e1f8255c2bcd3eeaeba000d673eba57da64419e"
+    },
+    {
+      "check": "首轮 · 本轮原生输入、时间、游戏 HUD、接管及事件记录，与截图关联",
+      "path": "evidence_verify_mac/desktop_observations.json",
+      "sha256": "b655d411a5919f97bcbdbf725f12409dee2141adcd42ae485dd3bd27d16c284a"
+    },
+    {
+      "check": "首轮 · 冻结文件、输入、原 zip 与全部 app 文件的结束哈希复核",
+      "path": "evidence_verify_mac/frozen_final.json",
+      "sha256": "f48854f271942ed0ac56f7e7d70b004c01eea197b3d5d8ecb90f4d6c3de242f0"
+    },
+    {
+      "check": "首轮 · 本轮包内只读复测输出，球半径、质量、回放和无穿越检查",
+      "path": "evidence_verify_mac/logic_physics.stdout.json",
+      "sha256": "2fbf024d37dd27c32ecdfaceef0d5a9f28694ec7791bb19c970ddbe13d7d15c1"
+    },
+    {
+      "check": "首轮 · 仅含输入、种子、帧数和构建标识的可回放样本",
+      "path": "evidence_verify_mac/pad_crossing_input.json",
+      "sha256": "8b6e9d58187827c57c5b791b780d29c374444bb5779c5bddbaa572dbd4894346"
+    },
+    {
+      "check": "首轮 · 连续穿越地贴时的输入、实际速度、结算步和资源余额",
+      "path": "evidence_verify_mac/pad_crossing_trace.json",
+      "sha256": "a5d23742c6070df352f0bcac0b75e4e3ad84ad95c70253ba7a57d3f71d9f3011"
+    }
+  ],
+  "ask": []
+}

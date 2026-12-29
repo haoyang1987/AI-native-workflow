@@ -1,0 +1,13 @@
+INC_B_P01 v0.2.2 build-only session (A+B1). Read ONLY: RULES_AGENTS_S6.md (AGENTS section 6 excerpt beside this runner), TASK_CODEX_v0_2_2.md in the project (UTF-8 Simplified Chinese), and this prompt. Do NOT read TASK.md full history. Do NOT read runner *.ps1/*.cmd or large *.log/*.log.err.
+
+Authorized changes (Haoyang 2026-10-31 A+B1):
+A DISPLAY constants in code (NOT in CONFIG): (1) from load/depart, camera follows to raid.ambushPoint; intercept+carry readable >=3s; skippable return-to-shop; (2) same-frame intercept FX: hard-brake shake / red X / -$30 fly text / brief red flash; (3) when first-order HUD appears, road ambush point pre-glow ~2s.
+B1 CONFIG only: first-order order.portions 4->2; second order stays 4. If you must split keys, diff must stay portions-related only. Target <=45s to first intercept; if not reached, record measured times in STATUS only — NEVER stealth-edit raid/defense/shop/CTA/deliveryZone/enemyCount/hp/timeLimit/territory/stations/camera or other CONFIG keys.
+
+Hard bans: do not edit tools/*.mjs, refs_v0_2/, docs/, _keep_*, _cand_*, TASK_CODEX book, runner scripts. Do not touch other projects (k2b/echo/inc_b_v0_2/inc_b_v0_2_1). Do not commit/push/upload/publish. Do not zip, do not bot long-run, do not copy to box. Do not overwrite old packages.
+
+Baseline CONFIG SHA A92B1D3B7E7784C96F594D66C0F6B8895E4FD90ADA244ABEAAF2DE367D6265F1 must CHANGE; final package must be dist/INC_B_P01_v0.2.2.html (tools already renamed by Web) via npm run build; then npm test PASS; write STATUS_INC_B_P01_v0.2.2.md draft (Chinese UTF-8) with old->new CONFIG SHA, portions note, camera-follow/intercept implementation notes. Do NOT write EXIT flag yourself — runner writes EXIT_incb022_build.flag after you exit if npm test PASS and CONFIG portions-only diff OK.
+
+If you discover an unapproved CONFIG change is required: STOP and write STATUS "待浩洋批"; do not stealth-edit.
+
+Output-size rules: edit large files with several small apply_patch calls; keep every response/tool call short; never print whole large files or recurse node_modules.

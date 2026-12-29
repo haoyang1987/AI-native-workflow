@@ -1,0 +1,19 @@
+GATE_SELFTEST bom_json_fail_bits=1 json_ok=True bom_flag_first=[EXIT FAIL selftest] flag_ok=True
+GATE_SELFTEST2 bom_pass41_bits=0 ok=True bom_total40_bits=1 ok=True bom_flag_pass_first=[EXIT PASS selftest] ok=True fixture_has_bom_bytes=True
+HEADER r1 model=gpt-6.1-sol reasoning_effort=max session=01a1a63d-026f-7e10-97d8-172d8c792295 2026-11-04T19:06:33.5120212+08:00
+HEADER r2 model=gpt-6.1-sol reasoning_effort=max session=01a1a65b-9337-7d31-883b-d028f5a49a83 2026-11-04T19:39:56.6624019+08:00
+GATE_RUN shots1 exit=0 sec=65
+SHOTS ok=True
+GATE_RUN acc_base exit=0 sec=80
+GATE_RUN acc_new exit=0 sec=0
+GATE_RUN bot_v029_par1 exit=0 sec=1835
+GATE_RUN bot_ctrl_v024_par1 exit=0 sec=1839
+JSONGATE ACC_BASE OK pass=true total=41 min=41 passed=41 failed=0
+JSONGATE ACC_NEW OK pass=true total=33 min=20 passed=33 failed=0
+JSONGATE BOT OK par=1 guard=5/5 cutter=5/5
+JSONGATE BOT_guard cta_avg=179.3 t300_avg=169.3 lost_avg=34.6 shoo_avg=1.0 d2ToSettle=5/5
+JSONGATE BOT_cutter cta_avg=181.1 t300_avg=170.7 lost_avg=39.6 shoo_avg=1.1 d2ToSettle=5/5
+JSONGATE CTA_SPEED SLOW(>180s avg; gap only, not FAIL)
+ATTRIB CTA_ATTRIB written v25=true v24ctrl=true
+GATE codex_exit=0 npm_test=True tools_unchanged=True protected_watch=OK dist_sha=88314972D920B7CA499516C0988A3D3D4EFE989EF199D970343D38D474CC25C1 size=922501 le_2000000=True version=True meta_cfg=True ext_links=0 config_sha=1C83BC65C1CFF0C0F12242ED44A93BD0848D9C499A4B04C449B50DF524D582AA shots=True acc_base=True acc_new=True bot=True cta_slow=True status=True 2026-11-04T21:13:38.6650415+08:00
+DIST K2_003P01_K2B_v0.2.9.html 922501 88314972D920B7CA499516C0988A3D3D4EFE989EF199D970343D38D474CC25C1

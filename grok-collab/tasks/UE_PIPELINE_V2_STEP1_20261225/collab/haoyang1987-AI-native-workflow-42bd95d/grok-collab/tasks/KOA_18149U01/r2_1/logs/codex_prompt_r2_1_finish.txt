@@ -1,0 +1,8 @@
+﻿收尾（同一会话续跑）。更正：r2_1\logs\run_codex_r2_1.bat 是启动你的 runner（我方进程），不是外部任务。上一会话 01a18ad3 因上下文满已退出，但它已完成 r2.1 主体，请不要重建场景、不要重渲、不要改 r2\ 与 base。
+已存在产物（只核对不重做）：r2_1\scene\r2_1_track2_A/B.blend；r2_1\scripts\build_r2_1.py、collision_audit.py；r2_1\qa\paths.json、scene_edits_track2.json、r2_1_collision_summary.json、r2_1_collision_check_track2.csv（若无则从 collision_frame_report 等现有审计输出确认）、overlay_crossing_check.json、path_overlay_track2_A/B.png、B_atrium_evidence_f0030/f0150/f0240.png + B_atrium_evidence.json、CMP_r2_vs_r2_1_track2.png、video_probe.json、base_sha_before/after.json；r2_1\track2\greybox_A/B/spliced.mp4；logs\hero_displacement.log（若无则据 paths.json 计算写出）。
+请只做：
+1) 核对：spliced 22.000s/660 帧/1280×720/30fps、接缝 10.000s；hits/tight/floor 三项=0、每段真实 BVH 最小余量与 actor→obstacle；overlay solid_obstacle_crossings=0；A/B 英雄累计位移 ≥8m 与首末直线距离；base 两个 SHA 未变（DD325ECD…7DFD13B / 17E24117…A5D399）；门洞尺寸（scene_edits）。缺的 qa 文件用现有 blend 只读（Blender --background --factory-startup，日志进 r2_1\logs）补出，不改场景。任何硬门不满足→停下报告，不渲染。
+2) 删 r2_1\scene\*.blend1、r2_1\scripts\__pycache__、根目录 tmp_probe.py / r2_A_probe.json 等 TRY2 临时物（只删这些）。
+3) 写 r2_1\STATUS_r2_1.md（UTF-8 无 BOM）：会话 01a18ad3（主体）+ 本会话 ID（收尾）；改动（门洞/中庭/路径/相机）；硬门表；位移；overlay 核查；抽帧说明；视频探针；base SHA 前后；偏差（含门洞高度若 <2.2m 需说明）。
+4) 写 r2_1\SHA256SUMS.txt："SHA256  r2_1/相对路径  bytes"，排除 *_frames\*.png、logs\、__pycache__；STATUS 不嵌自身 SHA。
+完成后输出：spliced SHA、hits/tight/floor、A/B 位移、最小余量、动线图/抽帧路径、偏差。

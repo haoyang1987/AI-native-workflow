@@ -1,0 +1,90 @@
+   1|# Install G3_PHYS_G5 runner into the existing G3_PHYS tree.
+   2|# Does not start Blender. Does not wipe work/out/qa (except relocating leftover G5 evidence).
+   3|# Does not touch original EXIT_G3_PHYS.json / validation / film / work blend.
+   4|# Does NOT write RUNNING.lock (the runner writes it after launch).
+   5|$ErrorActionPreference='Stop'
+   6|$Stage='C:\Users\Administrator\k2_replica\_g3_phys_g5_stage'
+   7|$W='C:\Users\Administrator\k2_replica\K2_006A01_greybox_g3_phys'
+   8|$M='C:\Users\Administrator\k2_scn01\v3e_r9_build'
+   9|function Get-Sha256($f){ (Get-FileHash -LiteralPath $f -Algorithm SHA256).Hash.ToLower() }
+  10|if (-not (Test-Path $W)) { Write-Output "W_MISSING $W"; exit 2 }
+  11|if (Test-Path "$W\RUNNING.lock") { Write-Output 'G3_PHYS_G5_LOCK_EXISTS'; exit 1 }
+  12|
+  13|$expFilm='043a94f720d0a47fc7e5aa2752b910b60495c38da5d1c213a18822aa4579b39a'
+  14|$expBlend='6287ef7918a1236900429972d95a8a5d3269974f8ee53ac253ad84512b92cb3c'
+  15|$expOrig='b7ccb1af4b3d85d4ac97cb283abf301263a342ec4ec00f05fe0c989a876e0fe4'
+  16|$expVal='f33f7085a07f308dc1bfac4222ea69c995c2e7c8e3a609c7351f9cd12340370e'
+  17|$expA='9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297'
+  18|$expMod='17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399'
+  19|$expScriptBefore='16d52274fa11865673369bc8943995461edbdedec02f20f57476c390ffd052c3'
+  20|$expScriptAfter='11a1773f7b05982c9b6d35b106a781914898ac984c7b312de32e37de6e9b92fb'
+  21|$expBrief='d484697783e08bb2e635cebbeb06318cab00ae685b8823145641bebcc70a9226'
+  22|$expAgents='0b557dc3de500a39318b863997141d89a509b2423734806f58363bfa5723acfc'
+  23|$expK2='6e0eb753a21f6647ee2fbc77847f207b21dfcc562028434f976cd2dfc40c6505'
+  24|$expTask='3774fa664b49b2926dca3980e2f9335c7ea7abc85dac82d0e3674bbb1ad2576b'
+  25|
+  26|Write-Output '=== SETUP PRE-SHA ==='
+  27|foreach ($pair in @(
+  28|  @("$M\K2_SCN01_assembled_v3e_r9.blend", $expA, 'assembled'),
+  29|  @("$M\K2_SCN01_modules_v3e_r9.blend", $expMod, 'modules'),
+  30|  @("$W\out\K2_006A01_g3_phys_L11.mp4", $expFilm, 'film'),
+  31|  @("$W\work\K2_006A01_greybox_g3_phys.blend", $expBlend, 'blend'),
+  32|  @("$W\EXIT_G3_PHYS.json", $expOrig, 'orig_exit'),
+  33|  @("$W\EXIT_G3_PHYS.validation.json", $expVal, 'orig_validation'),
+  34|  @("$W\ref\run_live_playback.py", $expScriptBefore, 'script_before')
+  35|)) {
+  36|  if (-not (Test-Path -LiteralPath $pair[0])) { Write-Output ("PRESETUP_MISSING " + $pair[2] + " " + $pair[0]); exit 2 }
+  37|  $s=Get-Sha256 $pair[0]
+  38|  if ($s -ne $pair[1]) { Write-Output ("PRESETUP_SHA_MISMATCH {0} expected={1} actual={2}" -f $pair[2], $pair[1], $s); exit 2 }
+  39|  Write-Output ("PRE_OK " + $pair[2] + " " + $s)
+  40|}
+  41|
+  42|# Backup original BRIEF / TASK / official script (do not lose G3_PHYS files)
+  43|$ts=Get-Date -Format 'yyyyMMdd_HHmmss'
+  44|if (Test-Path "$W\BRIEF.md") { Copy-Item "$W\BRIEF.md" "$W\BRIEF.md.bak_g3_phys_before_g5_$ts" -Force }
+  45|if (Test-Path "$W\TASK.md") { Copy-Item "$W\TASK.md" "$W\TASK.md.bak_g3_phys_before_g5_$ts" -Force }
+  46|$scriptBak="$W\ref\run_live_playback.py.bak_autoexit_16d52274fa118656"
+  47|if (-not (Test-Path $scriptBak)) {
+  48|  Copy-Item -LiteralPath "$W\ref\run_live_playback.py" -Destination $scriptBak -Force
+  49|}
+  50|$sb=Get-Sha256 $scriptBak
+  51|if ($sb -ne $expScriptBefore) { Write-Output "SCRIPT_BAK_SHA_MISMATCH $sb"; exit 2 }
+  52|Write-Output "SCRIPT_BAK_OK $sb"
+  53|
+  54|# Relocate leftover G5 evidence (do not delete)
+  55|$bakRoot = Join-Path $W ('qa\g5_playback_g3_phys_fail_' + $ts)
+  56|$cands=@(
+  57|  "$W\qa\g5_playback\start.png",
+  58|  "$W\qa\g5_playback\end.png",
+  59|  "$W\qa\g5_playback\result.json",
+  60|  "$W\qa\g5_playback\ffplay_stderr.log",
+  61|  "$W\qa\g5_playback.json"
+  62|)
+  63|$any=$false
+  64|foreach ($c in $cands) { if (Test-Path -LiteralPath $c) { $any=$true } }
+  65|if ($any) {
+  66|  New-Item -ItemType Directory -Force $bakRoot | Out-Null
+  67|  foreach ($c in $cands) {
+  68|    if (Test-Path -LiteralPath $c) {
+  69|      $dest = Join-Path $bakRoot (Split-Path $c -Leaf)
+  70|      Move-Item -LiteralPath $c -Destination $dest
+  71|      Write-Output ("MOVED " + $c + " -> " + $dest + " sha=" + (Get-Sha256 $dest))
+  72|    }
+  73|  }
+  74|}
+  75|
+  76|foreach ($p in @("$W\_runner","$W\_rules","$W\ref","$W\logs","$W\qa","$W\out","$W\qa\g5_playback")) {
+  77|  New-Item -ItemType Directory -Force -Path $p | Out-Null
+  78|}
+  79|
+  80|# Backup G3 validator so we do not lose it; G5 validator will take validate_exit.ps1
+  81|if (Test-Path "$W\_runner\validate_exit.ps1") {
+  82|  Copy-Item "$W\_runner\validate_exit.ps1" "$W\_runner\validate_exit.g3_phys.bak_$ts.ps1" -Force
+  83|}
+  84|
+  85|Copy-Item "$Stage\BRIEF.md" "$W\BRIEF.md" -Force
+  86|Copy-Item "$Stage\TASK.md" "$W\TASK.md" -Force
+  87|Copy-Item "$Stage\AGENTS.md" "$W\_rules\AGENTS.md" -Force
+  88|Copy-Item "$Stage\K2.md" "$W\_rules\K2.md" -Force
+  89|Copy-Item "$Stage\run_codex_g3_phys_g5.ps1" "$W\_runner\run_codex_g3_phys_g5.ps1" -Force
+  90|Copy-Item "$Stage\validate_exit.ps1" "$W\_runner\validate_exit.ps1" -Force

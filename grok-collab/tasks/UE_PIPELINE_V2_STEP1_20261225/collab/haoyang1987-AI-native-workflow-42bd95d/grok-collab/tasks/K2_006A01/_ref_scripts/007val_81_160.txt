@@ -1,0 +1,80 @@
+  81|      $row.fresh = ((Get-Item $p).LastWriteTime -gt $start)
+  82|      if ($row.actual -ne ([string]$e.sha256).ToLower()) { [void]$fails.Add("sha mismatch $p") }
+  83|      elseif ($isSrc) {
+  84|        if ($row.actual -ne $expRg1film -and $row.actual -ne $expRg2film) { [void]$fails.Add("source film sha unexpected $p $($row.actual)") }
+  85|        else { $row.ok = $true; $sourceShas.Add($row.actual) }
+  86|      }
+  87|      elseif (-not $row.fresh) { [void]$fails.Add("stale (older than session) $p") }
+  88|      else { $row.ok = $true }
+  89|    }
+  90|    [void]$checked.Add($row)
+  91|  }
+  92|  $req = @(
+  93|    'out\K2_007A01_full_0-26.mp4',
+  94|    'qa\ffprobe_full.json',
+  95|    'qa\stitch_seams.json',
+  96|    'qa\seam_contact.png',
+  97|    'qa\g5_playback.json',
+  98|    'qa\base_sha_before.json',
+  99|    'qa\base_sha_after.json',
+ 100|    'STATUS.md'
+ 101|  )
+ 102|  foreach ($r in $req) {
+ 103|    $full = Join-Path $Root $r
+ 104|    if (-not (Test-Path $full)) { [void]$fails.Add("required file missing: $r") }
+ 105|    if (-not ($paths | Where-Object { $_ -ieq $full })) { [void]$fails.Add("required evidence not listed: $r") }
+ 106|  }
+ 107|  $uniqSrc = @($sourceShas | Select-Object -Unique)
+ 108|  if ($uniqSrc -notcontains $expRg1film) { [void]$fails.Add('EXIT evidence missing unchanged RG1 source film sha 8f3a4aed...') }
+ 109|  if ($uniqSrc -notcontains $expRg2film) { [void]$fails.Add('EXIT evidence missing unchanged RG2 source film sha 0ee24379...') }
+ 110|
+ 111|  foreach ($bp in @('qa\base_sha_before.json','qa\base_sha_after.json')) {
+ 112|    $f = Join-Path $Root $bp
+ 113|    if (Test-Path $f) {
+ 114|      $txt = (Get-Content $f -Raw -Encoding UTF8).ToLower()
+ 115|      if ($txt -notmatch $expA) { [void]$fails.Add("$bp lacks mother assembled sha") }
+ 116|      if ($txt -notmatch $expM) { [void]$fails.Add("$bp lacks mother modules sha") }
+ 117|    }
+ 118|  }
+ 119|
+ 120|  $seams = Join-Path $Root 'qa\stitch_seams.json'
+ 121|  if (Test-Path $seams) {
+ 122|    try {
+ 123|      $stxt = (Get-Content $seams -Raw -Encoding UTF8).ToLower()
+ 124|      if ($stxt -notmatch $expRg1film) { [void]$fails.Add('stitch_seams.json lacks RG1 source sha') }
+ 125|      if ($stxt -notmatch $expRg2film) { [void]$fails.Add('stitch_seams.json lacks RG2 source sha') }
+ 126|      if ($stxt -notmatch '16(\.0+)?') { [void]$fails.Add('stitch_seams.json lacks 16.000s seam timestamp') }
+ 127|    } catch { [void]$fails.Add("stitch_seams.json unreadable: $_") }
+ 128|  }
+ 129|
+ 130|  $mp4 = Join-Path $Root 'out\K2_007A01_full_0-26.mp4'
+ 131|  if (Test-Path $mp4) {
+ 132|    $ffprobe = $null
+ 133|    foreach ($c in $ffprobeCandidates) { if ($c -eq 'ffprobe') { $cmd = Get-Command ffprobe -ErrorAction SilentlyContinue; if ($cmd) { $ffprobe = $cmd.Source; break } } elseif (Test-Path $c) { $ffprobe = $c; break } }
+ 134|    if (-not $ffprobe) { [void]$fails.Add('ffprobe not found') }
+ 135|    else {
+ 136|      $raw = & $ffprobe -v error -select_streams v:0 -show_entries stream=width,height,nb_frames,r_frame_rate,avg_frame_rate,codec_name -show_entries format=duration,nb_streams -of json $mp4 2>&1 | Out-String
+ 137|      $araw = & $ffprobe -v error -select_streams a -show_entries stream=codec_type -of json $mp4 2>&1 | Out-String
+ 138|      try {
+ 139|        $pj = $raw | ConvertFrom-Json
+ 140|        $st = $pj.streams[0]
+ 141|        $dur = [double]$pj.format.duration
+ 142|        $w = [int]$st.width; $h = [int]$st.height
+ 143|        $nf = 0; if ($st.nb_frames) { $nf = [int]$st.nb_frames }
+ 144|        if ($w -ne 720 -or $h -ne 900) { [void]$fails.Add("mp4 size ${w}x${h} != 720x900") }
+ 145|        if ($nf -ne 780) { [void]$fails.Add("mp4 frames=$nf != 780") }
+ 146|        if ([math]::Abs($dur - 26.0) -gt 0.08) { [void]$fails.Add("mp4 duration=$dur != 26.0s") }
+ 147|        $rate = [string]$st.r_frame_rate
+ 148|        if ($rate -ne '30/1' -and $rate -ne '30') {
+ 149|          $avg = [string]$st.avg_frame_rate
+ 150|          if ($avg -ne '30/1' -and $avg -ne '30') { [void]$fails.Add("mp4 fps=$rate avg=$avg != 30") }
+ 151|        }
+ 152|        $codec = [string]$st.codec_name
+ 153|        if ($codec -and ($codec -ne 'h264')) { [void]$fails.Add("mp4 codec=$codec != h264") }
+ 154|      } catch { [void]$fails.Add('ffprobe parse failed') }
+ 155|      try {
+ 156|        $aj = $araw | ConvertFrom-Json
+ 157|        if ($aj.streams -and @($aj.streams).Count -gt 0) { [void]$fails.Add('mp4 has an audio track (must be none)') }
+ 158|      } catch { }
+ 159|    }
+ 160|  }

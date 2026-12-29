@@ -1,0 +1,24 @@
+{
+  "source": "Jarvis会话问题卡，父端已用ReadTranscript核见，不是仅凭转述",
+  "jarvis_session_id": "5e70bd5f-a81f-454e-ae5d-468c4aafcecc",
+  "card_transcript_position": 6824,
+  "user_answer": "先在公司 PC 排查 Chrome/Edge 的 GPU 崩溃，修好后只重做核验",
+  "timezone": "Asia/Shanghai",
+  "scope_note": "本BRIEF只覆盖DIAGNOSE阶段：排查并尝试修好公司PC桌面Chrome/Edge使其能出游戏画面。修好后只重做核验，须另开VERIFY会话；本会话不resume旧VERIFY、不重开制作、不出包、不录屏。",
+  "constraints": [
+    "机器仅 BJQJPC-0853 / d812de87-cbd5-4df2-999c-d02ba6616ca1，不换机",
+    "工作区仅 C:\\\\Users\\\\Administrator\\\\codex-runs\\\\006_gameplay_v03_T3_r2",
+    "不重开制作",
+    "不改批准CONFIG/经济数值",
+    "不改玩法/物理/游戏源码",
+    "必须改WebGL或游戏启动参数时只记录建议，不擅自改游戏代码",
+    "不改全局配置或权限",
+    "不开完全访问",
+    "不用bypass",
+    "不开priority",
+    "不启T-2",
+    "不把正式EXIT_MODIFY或EXIT_VERIFY改写成PASS",
+    "Headless或软件渲染不能代替能玩或浩洋实拖",
+    "只有SwiftShader/软件渲染能出画面则EXIT不得写PASS"
+  ]
+}

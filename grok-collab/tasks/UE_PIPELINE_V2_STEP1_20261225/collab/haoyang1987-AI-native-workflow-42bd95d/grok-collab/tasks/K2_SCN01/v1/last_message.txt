@@ -1,0 +1,30 @@
+已完成，结论为 **PASS**，`failures=0`。输入目录保持只读，`TASK.md` 未修改；本轮未生成贴图、视频或执行上传/发布。
+
+交付物：
+
+- [K2_SCN01_modules_v1.blend](C:/Users/Administrator/k2_scn01/v1/K2_SCN01_modules_v1.blend)  
+  `MODULES` 集合中精确包含 43 个命名 mesh；缺失 0、多余 0、纹理问题 0，所有模块几何校验通过。
+- [K2_SCN01_ash_studio_assembled_v1.blend](C:/Users/Administrator/k2_scn01/v1/K2_SCN01_ash_studio_assembled_v1.blend)  
+  已完成两厅、R1a 隔间、E1/E2、B1、W1–W4、家具、右侧街道、货柜、轿车、路灯、左侧栅栏及周边树灌木拼装，去屋顶。
+- [K2_SCN01_ash_studio_grey_panorama_v1.png](C:/Users/Administrator/k2_scn01/v1/K2_SCN01_ash_studio_grey_panorama_v1.png)  
+  1920×1080 RGB PNG，文件非空；全灰阶检查最大 RGB 通道差为 3。
+- [module_checklist_v1.json](C:/Users/Administrator/k2_scn01/v1/module_checklist_v1.json)
+- [STATUS_v1.md](C:/Users/Administrator/k2_scn01/v1/STATUS_v1.md)
+- [SHA256SUMS.txt](C:/Users/Administrator/k2_scn01/v1/SHA256SUMS.txt)
+
+SHA256：
+
+- `K2_SCN01_modules_v1.blend`：`a4593c8b1208b862c28e00352ac8f5402d3ff226431aba3202bd49a78a06d2ab`
+- `K2_SCN01_ash_studio_assembled_v1.blend`：`7c2e70989e318549ac1e5d6793c6a2c3a2a7bb144683d10d107adadf3a624a0d`
+- `K2_SCN01_ash_studio_grey_panorama_v1.png`：`ed65664d51868e5f91b2d4c2aaa4476441a04fcf455e81edae41e56cfbc0ad01`
+- `module_checklist_v1.json`：`56ebc4b4d10bdf76dd13f08a31b802040d0cc8f611a1f525929bcb0270b8be63`
+- `STATUS_v1.md`：`c200712372036445797d60312c15ee312b059fa951dea5b5ac3eb44ced2a7833`
+
+日志：
+
+- [blender_build_modules.log](C:/Users/Administrator/k2_scn01/v1/logs/blender_build_modules.log)
+- [blender_verify_modules.log](C:/Users/Administrator/k2_scn01/v1/logs/blender_verify_modules.log)
+- [blender_render_panorama.log](C:/Users/Administrator/k2_scn01/v1/logs/blender_render_panorama.log)
+
+渲染使用 Blender 5.2.1 后台 EEVEE、1920×1080、深灰世界光、三盏 Area 灯和右前上方斜 45° 相机。已知日志问题是 `use_nodes` 弃用提示及一次非致命 OpenImageIO 缩略图写入警告，目标 `.blend` 与 PNG 均已正常生成。SHA256SUMS 已复核，5 条记录全部匹配。
+

@@ -1,0 +1,211 @@
+{
+    "validated_at":  "2026-11-16T21:30:35+08:00",
+    "session_start":  "2026-11-16T21:18:47.0450292+08:00",
+    "mother_assembled":  "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297",
+    "mother_modules":  "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399",
+    "g1_phys_blend":  "3ad2ac9b571f0cf181189b59293a002b5a73c6cf2080002a43cc7e7582387c23",
+    "g1_phys_film":  "80e3d7eefd240f2b9fa8b24a11d86195be183ce3fe0f1e820a5a8bf39a0b8823",
+    "script_before":  "ac49dc6f8e6fa50dccde1c8b9dd589f86b8cd06866d14c17a01d23563419b489",
+    "script_after":  "ac49dc6f8e6fa50dccde1c8b9dd589f86b8cd06866d14c17a01d23563419b489",
+    "checked":  [
+                    "W AGENTS d2b1993858b8baf4b8aa4027d0868ae471ca7c3ef298b973931657bbc3aeca96",
+                    "W K2 6e0eb753a21f6647ee2fbc77847f207b21dfcc562028434f976cd2dfc40c6505",
+                    "blender --version 5.2.4 path=C:\\Users\\Administrator\\blender\\blender-5.2.4-windows-x64\\blender.exe",
+                    "host_ready bpy=5.2.4 LTS",
+                    "HAS_ASK present; will not promote to PASS",
+                    {
+                        "check":  "flail_setup",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r9\\qa\\flail_setup.json",
+                        "claimed":  "a63a9522e056772896ecc3bc6b3028efe8f8bcb740671127e5f630762e09bcf7",
+                        "actual":  "a63a9522e056772896ecc3bc6b3028efe8f8bcb740671127e5f630762e09bcf7",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "flail_bake",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r9\\qa\\flail_bake.json",
+                        "claimed":  "a8f6461ce9a42f2a91432f7f17b12fa9308d33cfb406c0bb9c2e0977f0ee6eec",
+                        "actual":  "a8f6461ce9a42f2a91432f7f17b12fa9308d33cfb406c0bb9c2e0977f0ee6eec",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "wall_impact",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r9\\qa\\wall_impact.json",
+                        "claimed":  "6ab109ca9d7b4cae223d18024af0ba78a115e1f56da0536b6db0ef1742b61f14",
+                        "actual":  "6ab109ca9d7b4cae223d18024af0ba78a115e1f56da0536b6db0ef1742b61f14",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "穿插摘要",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r9\\qa\\K2_006A01_g1_flail_collision_summary.json",
+                        "claimed":  "cb4e4999287ffaf9c1510d24880609ca0179a4744ea29d325242e965131aa190",
+                        "actual":  "cb4e4999287ffaf9c1510d24880609ca0179a4744ea29d325242e965131aa190",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "穿插逐帧",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r9\\qa\\K2_006A01_g1_flail_collision_frames.csv",
+                        "claimed":  "7e75b78246c3fc2ab22af97b72ef02a8035e9fcff8564953962c08e8a5cbed14",
+                        "actual":  "7e75b78246c3fc2ab22af97b72ef02a8035e9fcff8564953962c08e8a5cbed14",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "hero_wall_mesh_overlap",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r9\\qa\\hero_wall_mesh_overlap.json",
+                        "claimed":  "8c79c2a8b19728761028a025a144e843d0fefbdf25bb8f6d393be63a2a34d271",
+                        "actual":  "8c79c2a8b19728761028a025a144e843d0fefbdf25bb8f6d393be63a2a34d271",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "skeleton06_offset",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r9\\qa\\skeleton06_offset.json",
+                        "claimed":  "1e8e6caefdd9d6c7c4ec253be1c0eccdd03583e43f93cb8866d2cf67fc2f212b",
+                        "actual":  "1e8e6caefdd9d6c7c4ec253be1c0eccdd03583e43f93cb8866d2cf67fc2f212b",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "camera_vs_ref",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r9\\qa\\camera_vs_ref.json",
+                        "claimed":  "151a13db218cfea3d89420cca8c6020baf8a51cc4b3e4829f3f5e7ee93ade826",
+                        "actual":  "151a13db218cfea3d89420cca8c6020baf8a51cc4b3e4829f3f5e7ee93ade826",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "工作复制件",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r9\\work\\K2_006A01_greybox_g1_flail.blend",
+                        "claimed":  "517e044d0979af35621e41b8b4980dc3ba70675a0924c631b1654d4ee50b6c10",
+                        "actual":  "517e044d0979af35621e41b8b4980dc3ba70675a0924c631b1654d4ee50b6c10",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "母文件开工前 SHA",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r9\\qa\\base_sha_before.json",
+                        "claimed":  "9a34a357cd0a9491b9c7e617a4aea410c603eae23263436c857bfc8386d26bec",
+                        "actual":  "9a34a357cd0a9491b9c7e617a4aea410c603eae23263436c857bfc8386d26bec",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "母文件收尾后 SHA",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r9\\qa\\base_sha_after.json",
+                        "claimed":  "9bdb3fc57326309a96ed996d4475f9f5cc5e22432bb188b5f52a663eaf7eb923",
+                        "actual":  "9bdb3fc57326309a96ed996d4475f9f5cc5e22432bb188b5f52a663eaf7eb923",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "阶段状态",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r9\\STATUS.md",
+                        "claimed":  "e287d54fb4b914b1af179c6da1aec2b85748ba6d33985fc6045c376cf4a9d554",
+                        "actual":  "e287d54fb4b914b1af179c6da1aec2b85748ba6d33985fc6045c376cf4a9d554",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "本轮缓存清单",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r9\\qa\\disk_cache_manifest.json",
+                        "claimed":  "bd08f1701322ee03da566ac952cd583ad213033f7f94843bc402f880a5704584",
+                        "actual":  "bd08f1701322ee03da566ac952cd583ad213033f7f94843bc402f880a5704584",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "缓存立即保存重开诊断",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r9\\qa\\cache_immediate_save_probe.json",
+                        "claimed":  "dc153b076ae23db5990e99c3120aa28cb411317d4549f1ee571132d0080728cc",
+                        "actual":  "dc153b076ae23db5990e99c3120aa28cb411317d4549f1ee571132d0080728cc",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "初次重开缓存诊断",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r9\\qa\\cache_reopen_probe.json",
+                        "claimed":  "d34898abc74d8d533d7f9104b4332457699be3dc36a88cb0adca7a12e3532756",
+                        "actual":  "d34898abc74d8d533d7f9104b4332457699be3dc36a88cb0adca7a12e3532756",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "对象初始定义",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r9\\qa\\scene_definition_before.json",
+                        "claimed":  "ae2d7236efbb68fef0205ff42b9dd3f23802ff7e9b2ee476b6a34cdf1eead9c5",
+                        "actual":  "ae2d7236efbb68fef0205ff42b9dd3f23802ff7e9b2ee476b6a34cdf1eead9c5",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "重开比对基线",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r9\\qa\\reopen_baseline.json",
+                        "claimed":  "f5cc42a7223cfc21bba1d2c8497675dc3ea9895aa3fc19e31e3e379170498fc7",
+                        "actual":  "f5cc42a7223cfc21bba1d2c8497675dc3ea9895aa3fc19e31e3e379170498fc7",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "几何诊断脚本",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r9\\qa\\revalidate_geometry_r9.py",
+                        "claimed":  "9371877d0eba5641675847a472d15494139b97ca31f0a68a4e737a0cb4608be2",
+                        "actual":  "9371877d0eba5641675847a472d15494139b97ca31f0a68a4e737a0cb4608be2",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "Blender版本",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r9\\qa\\blender_version.json",
+                        "claimed":  "58c181f2ec2807d6f9146036cd40c44446fbbd39ae1956f1fd2c637590b5beb7",
+                        "actual":  "58c181f2ec2807d6f9146036cd40c44446fbbd39ae1956f1fd2c637590b5beb7",
+                        "fresh":  false,
+                        "ok":  true
+                    },
+                    "G1_PHYS blend frozen ok",
+                    "G1_PHYS film frozen ok",
+                    "G1_PHYS EXIT frozen ok",
+                    "G1_PHYS EXIT_G5 frozen ok",
+                    "G1_PHYS camera_vs_ref frozen ok",
+                    "r1 FAIL EXIT frozen ok",
+                    "r1 validation frozen ok",
+                    "r1 STATUS frozen ok",
+                    "r1 EXIT bak frozen ok",
+                    "r2 work blend frozen ok",
+                    "r2 film frozen ok",
+                    "r2 EXIT frozen ok",
+                    "r2 validation frozen ok",
+                    "r2 STATUS frozen ok",
+                    "r3 FAIL EXIT frozen ok",
+                    "r3 film frozen ok",
+                    "r3 work blend frozen ok",
+                    "r3 validation frozen ok",
+                    "r4 FAIL EXIT frozen ok",
+                    "r4 validation frozen ok",
+                    "r4 work blend frozen ok",
+                    "r5 FAIL EXIT frozen ok",
+                    "r5 validation frozen ok",
+                    "r5 crash log frozen ok",
+                    "r5 work blend frozen ok",
+                    "r6 FAIL EXIT frozen ok",
+                    "r6 validation frozen ok",
+                    "r6 work blend frozen ok",
+                    "r7 FAIL EXIT frozen ok",
+                    "r7 validation frozen ok",
+                    "r7 work blend frozen ok",
+                    "r8 ASK EXIT frozen ok",
+                    "r8 validation frozen ok",
+                    "r8 ASK frozen ok",
+                    "r8 work blend frozen ok",
+                    "camera class=oblique_perspective_follow ortho=False",
+                    "flail_setup hand_attachment=True grip_parent=GP_HeroRig/Wrist_R shot_length_changed=False ball_location_keyframes=False",
+                    "flail_bake persistent_disk_cache_verification_completed=False saved_work_reopen_verified=True"
+                ],
+    "fails":  [
+
+              ],
+    "verdict":  "ASK"
+}

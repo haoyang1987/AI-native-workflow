@@ -1,0 +1,10 @@
+本阶段交付物已完成并通过现状核验。本会话从 `PROGRESS_v027.md` 断点继续，未扩大改动范围。
+
+- [shots_v027.mjs](<C:/Users/Administrator/playable_k2/k2b_v0_2_7/tools_k2b_v027/shots_v027.mjs:408>) 的 05c 使用自然运行轮询取帧：`dropBackFlyMid` 与 `acc_v027.mjs` 完全一致，按最新 `wolfShooed` 事件差值 `0.10–0.25` 游戏秒判断，或选择场上可见狼数为 `1` 的帧。
+- 同时保留狼嘴无肉、背离英雄、肉在空中或刚落桌、红 `!`、夹尾等条件；未命中时继续自然推进到下一次驱赶，最多 5 次驱赶或 480 游戏秒，并记录 `driveAttempt`、`waitedGameSec`、`dropBackFlyMid`。
+- 未加入状态写入、事件手动触发、狼肉生成/移除/隐藏、`grantCash` 或相机藏狼逻辑。
+- `node --check tools_k2b_v027\shots_v027.mjs` 已通过。
+- `src/config.ts` SHA256 已核对为 `1C83BC65C1CFF0C0F12242ED44A93BD0848D9C499A4B04C449B50DF524D582AA`。
+- [STATUS_K2_003P01_K2B_v0.2.7.md](<C:/Users/Administrator/playable_k2/k2b_v0_2_7/STATUS_K2_003P01_K2B_v0.2.7.md>) 已包含完整 CONFIG SHA、改动说明和事实/未验证边界；[PROGRESS_v027.md](<C:/Users/Administrator/playable_k2/k2b_v0_2_7/PROGRESS_v027.md>) 已有 `ALL_DONE 2026-11-04 03:00:41 +08:00`。
+
+未执行构建、冒烟、`acc_v027`、bot 或 runner 门禁：当前 `dist\K2_003P01_K2B_v0.2.7.html` 不存在，且 BRIEF 将这些流程交给退出后的 runner；因此运行时硬门结果仍待 runner 实测。

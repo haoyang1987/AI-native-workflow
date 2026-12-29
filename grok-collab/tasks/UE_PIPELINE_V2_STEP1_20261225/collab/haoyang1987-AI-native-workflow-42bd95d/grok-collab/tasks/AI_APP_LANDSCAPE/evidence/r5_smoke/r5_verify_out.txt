@@ -1,0 +1,61 @@
+openid_match True
+mode 0o600
+keys FEISHU_APP_ID,FEISHU_APP_SECRET,FEISHU_OWNER_OPEN_ID,JARVIS_WEBHOOK_KEY,JARVIS_WEBHOOK_URL
+r5_smoke_report.json cb1c4867bc41b8967a972daea624a2dbf4f0cd36e18325b94b242dd79f950552 1159
+r5_write_openid_and_smoke.py a3175312e92ad99a79bd97119d09f9c8d4525cf2d366b0b36e1eaa257491a18a 7271
+rules.json 696e50efba84025c868aa514e4c3095626dd01227b2ed26825153a9762df12ce 816
+enabled False
+runner_sha 045ece8687821c10c50e0019ee1de5e12ac3cf9b925deeacf232e78bb81cfbd8
+runner_workspace_write True
+runner_danger False
+{
+  "ts": "2026-11-06T11:07:57+0800",
+  "stage": "autoloop_openid_feishu_webhook_smoke",
+  "steps": {
+    "write_openid": {
+      "openid_match": true,
+      "openid_len": 35,
+      "mode_600": true,
+      "other_keys_still_nonempty": true,
+      "other_values_unchanged": true,
+      "mode_oct": "0o600"
+    },
+    "feishu_token": {
+      "http_code": 200,
+      "ok": true,
+      "feishu_code": 0,
+      "feishu_msg": "ok",
+      "error": null
+    },
+    "feishu_dm": {
+      "skipped": false,
+      "http_code": 200,
+      "feishu_code": 0,
+      "feishu_msg": "success",
+      "message_id": "om_x100b61e0062bf4b4b0e4b5ca999cbdf",
+      "error": null,
+      "receive_id_type": "chat_id",
+      "receive_id_prefix": "oc_"
+    },
+    "webhook_dry_run": {
+      "http_code": 200,
+      "ok_2xx": true,
+      "response_safe": {
+        "success": true,
+        "runUuid": "7b84dc3c-c8a6-403d-a83a-7caa239a0640"
+      },
+      "error": null,
+      "payload_flags": {
+        "dry_run": true,
+        "test": true,
+        "no_dispatch": true
+      }
+    },
+    "rules": {
+      "id": "K2_002P01",
+      "enabled": false,
+      "enabled_false": true
+    }
+  }
+}
+

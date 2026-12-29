@@ -1,0 +1,94 @@
+{
+  "stage": "G1_FLAIL_r8",
+  "purpose": "Recover the r6 23-hit frozen capsule audit, not substitute a smaller older definition.",
+  "source_script": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\_mcp\\r6_collision.py",
+  "source_script_sha256": "3f7cf956ff03008ff4e001d887542241d52ce82b09d92c47feb24eb169596902",
+  "source_script_lines": {
+    "imports": [
+      8,
+      18
+    ],
+    "selection_constants": [
+      22,
+      25
+    ],
+    "inherited_geometry_and_capsule_helpers": [
+      28,
+      258
+    ],
+    "actor_selection": [
+      282,
+      293
+    ],
+    "scan_algorithm": [
+      307,
+      388
+    ]
+  },
+  "source_summary": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\qa\\K2_006A01_g1_flail_collision_summary.json",
+  "source_summary_sha256": "6b4997de3fb6590f24a58b421e35befe87bdecc137a3e8f6d153837a6c07737e",
+  "source_csv_sha256": "0129200545df92908123b53889d919b3da6bb11dc42778c551e380a07a9faa26",
+  "source_evidence_match": {
+    "hits": 23,
+    "actor": "K2G1_Skeleton_06",
+    "obstacle": "DESK_WORK.002",
+    "frame_range": [
+      1,
+      23
+    ]
+  },
+  "unchanged_definition": {
+    "hero_radius": "Required K2G1_Hero.collision_radius_m property; recorded original value 0.14 m. Do not fall back or resize.",
+    "hero_axis_xy": "Center of evaluated hero proxy world mesh bounds, including hidden original proxy.",
+    "supporting_actor_radius": "Maximum radial world-vertex distance of Body and Head about evaluated Body XY bounds center.",
+    "axis_endpoints": "lower=min(low.z+radius,midZ); upper=max(high.z-radius,midZ); midZ=(low.z+high.z)/2",
+    "hit_threshold_m": -1e-06,
+    "hit_predicate": "signed_clearance_m < -1e-6",
+    "roles": "K2G1_Hero plus EMPTY roots with k2_role survivor or skeleton; original six skeletons and four survivors required.",
+    "distance": "Exact finite segment-to-evaluated-triangle; original BVH/AABB bounds and closed-solid parity helpers."
+  },
+  "authorized_changes_to_wrapper": [
+    "All runtime state and BVH caches live only under driver_namespace[k2_g1_flail_r8][collision_audit].",
+    "Output root changed to r8 QA; no previous-round paths are executed or written.",
+    "Single run split into initialize, inclusive scan blocks, and finalize; each scan restores its entry frame.",
+    "Removed unreachable hero radius default; missing explicit property fails closed instead of inventing a replacement.",
+    "Preflight names the eleven original actors and three authorized wall sources; missing input produces null hits and incomplete status.",
+    "Always write exactly 270 CSV data rows; unscanned rows have empty hits and verification=unverified.",
+    "Independent actual hero mesh/wall BVH overlap report uses current evaluated hide_render, without a predetermined release frame.",
+    "Partial and ambiguous audits cannot produce completed=true or zero hits.",
+    "Hit records also include actor-source and obstacle world bounds, original closest points, and capsule endpoints for diagnosing minimal authorized corrections."
+  ],
+  "older_conflicting_definitions_not_used": [
+    {
+      "source": "K2_006A01_greybox_g1_flail_r2\\work\\r2_delivery_qa.py",
+      "sha256": "7c036ae88618e9aa7f06a298ed6301aa455ef400d65a0a000a1845555499451f",
+      "difference": "hero radius .16, supporting radius .17, fixed axis heights, sampled distance."
+    },
+    {
+      "source": "K2_006A01_greybox_g1_phys\\work\\scripts\\collision_check.py",
+      "sha256": "d508a2d7e5683cfa5d6125d035efa8e4958e9e17abffd4f905745e45ad99b5c7",
+      "difference": "fixed absolute capsule heights, .0001 contact tolerance."
+    }
+  ],
+  "audit_script": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r8\\qa\\r8_collision_revalidation.py",
+  "audit_script_sha256": "51736ed40ff1a1eea58c3cb6cee9e1c9394766048ce2a22c5b530087a388fd19",
+  "runtime_executed_by_author": false,
+  "static_review": {
+    "syntax_compile": "PASS",
+    "inherited_helper_ast_equivalence": {
+      "_r6c_bounds": true,
+      "_r6c_clamp": true,
+      "_r6c_segment_segment": true,
+      "_r6c_segment_triangle": true,
+      "_r6c_mesh": true,
+      "_r6c_inside": true,
+      "_r6c_capsule_distance": true,
+      "_r6c_world_vertices": true,
+      "_r6c_actor": true,
+      "_r6c_obstacle_exclusion": true,
+      "_r6c_aabb_lower_bound": true
+    },
+    "only_helper_semantic_change": "Remove radius fallback; explicit existing property required.",
+    "runtime_scene_execution": "NOT_RUN_BY_AUTHOR"
+  }
+}

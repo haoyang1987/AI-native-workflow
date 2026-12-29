@@ -1,0 +1,7 @@
+你是公司 PC 上的 Codex，执行 SLG_INTEL 2026-12-29【阶段 B：成稿】。当前目录 RD=C:\Users\Administrator\slg_intel\run_20261229。先读 RD/BRIEF.md、inputs/FORMAT_v3.md、inputs/filter_rules.yaml、inputs/video_sources_scan_rules_v1.md、inputs/UX_theory_checklist.md。
+核对 EXIT_fetch.json 的证据 SHA，读取 work/fetch_summary.md、work/fetch_candidates.md 和相关原始数据。不要修改 inputs、raw 或抓取阶段 EXIT 证据。
+撰写 RD/reports/slg_intel_20261229.md 和 RD/reports/slg_intel_20261229_appendix.md，严格按 BRIEF 和 FORMAT_v3。可参考 inputs/prior_reports/slg_intel_20261228.md 及附录的写法，但不要重复其内容。
+成稿时再次核验正文每条视频/试玩链接，保存核验证据到 work/stageB/。YouTube 尽量同时核 oEmbed 和 watch 页播放状态；无法确认的换条。附录如实写明阶段 A 由公司 PC Codex gpt-6.2-sol max 执行、阶段 B 由 gpt-6.2-astra max 执行（以 runner.log 为准），不要预写父端抽查结果。
+纯商店变更另存 work/weekly_candidates_20261229.md。理论清单 1–16 逐条自查，未用条目逐条说明原因。
+写 reports/selfcheck_20261229.txt：正文条数、视频原型数、每条四行、链接、去重、格式、附录六节、理论清单、配置 SHA。
+最后用 Python 写 RD/EXIT_write.json：result、session="slg20261229_write"、stage="write"、evidence 包含正文、附录、selfcheck 和 work/weekly_candidates_20261229.md。写完后不再修改这些文件。写 RD/STATUS_write.md 记录完成情况和缺口。不要创建 EXIT.txt 或 RESULT.md。遵守 BRIEF 全部边界。

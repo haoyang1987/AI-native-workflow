@@ -1,0 +1,41 @@
+{
+  "clock": {
+    "budgeted": 1,
+    "carriedDebt": 6,
+    "paused": 6,
+    "resumed": 6,
+    "afterResumeTick": 7,
+    "sought": 5,
+    "rejectedMissing": true,
+    "rejectedHead": true,
+    "rejectedOutOfRange": true
+  },
+  "boot": {
+    "normal_start": true,
+    "keyboard_frame_changed": true,
+    "raw_config_mismatch": {
+      "halted": true,
+      "error": "/inputs/CONFIG_APPROVED_SNAPSHOT.json raw SHA256，期望 \"90f61c67fe504c87a9a97a12175599a48a90c1f75df4ec43c38de57ec270862e\"，实得 \"44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\""
+    },
+    "missing_layout_export": {
+      "halted": true,
+      "error": "src/data/level.ts，期望 [\"LEVEL_LAYOUT\"]，实得 [\"OTHER_LAYOUT\"]"
+    }
+  },
+  "browser": "158.0.8127.37",
+  "canvas": [
+    1080,
+    1920
+  ],
+  "recording_scope": "evidence directory",
+  "controls": [
+    {
+      "tick": 10642,
+      "kind": "control-source",
+      "subject_id": "hero",
+      "target_id": "live",
+      "detail": {}
+    }
+  ],
+  "final_tick": 10665
+}

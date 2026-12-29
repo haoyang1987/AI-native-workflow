@@ -1,0 +1,161 @@
+{
+  "stage": "L4",
+  "reference_measurement_sha256": "640d45486b15fa1424502d2d17f8015f17816c885f7336b9bb7770be6872df1f",
+  "boss": {
+    "object": "K2_L4_巨怪_C18首领",
+    "mesh": "K2_L4_巨怪_C18躯干",
+    "c18_source": "work/assets/C18/CHR-0010_Model_basketball_leader_monster.blend",
+    "body_faces": 3017,
+    "limb_anchor": "K2_L4_巨怪_长肢展开",
+    "method": "复用首领躯干网格，剔除篮球道具顶点组；四根附加长肢只标示轮廓与伸展。"
+  },
+  "entrance": {
+    "first_visible_in_scope_s": 26.0,
+    "first_visible_note": "本段首帧已露出远端巨怪的部分头脸及长肢；首次进入全片的绝对时刻不确定。",
+    "apparent_size_samples": [
+      {
+        "time_s": 26,
+        "visible_px_approx": [
+          100,
+          55
+        ],
+        "note": "仅量画顶可见部分。"
+      },
+      {
+        "time_s": 33,
+        "visible_px_approx": [
+          280,
+          285
+        ],
+        "note": "约占画宽39%、画高32%，沿角色可见轮廓粗量，不含数值条。"
+      }
+    ],
+    "detail": "约28秒头脸和前肢轮廓清楚，约28.6秒头顶血条出现于画内，约33至34秒接近队列。"
+  },
+  "actions": {
+    "visual_group_count": 4,
+    "type_count_reliably_visible": 3,
+    "count_basis": "按可见动作段归并为四组。第二、四组都包含红圈跳砸；仅凭画面不能确认四种独立技能。",
+    "official_skill_count": "不确定",
+    "groups": [
+      {
+        "interval_s": [
+          33.8,
+          36.8
+        ],
+        "type": "绿色弧带横扫",
+        "note": "怪体转侧，绿色带先从一侧扫至另一侧再扫回，接近队形时两人倒地。绿色残迹随后短暂留在路面。"
+      },
+      {
+        "interval_s": [
+          36.93,
+          39.5
+        ],
+        "type": "预警圈、连续点地与重砸",
+        "note": "约36.93和38.73秒先后可见两次红圈；37.6至38.6秒有连续短落点与光点，39.133秒明显落到队列，随后三人倒地。单次短触地是否独立技能不确定。"
+      },
+      {
+        "interval_s": [
+          41.266667,
+          43.8
+        ],
+        "type": "白色旋涡包裹与展开",
+        "note": "旋涡遮住身体，数值条由降转升；白色环带横向散开，长肢重新出现。"
+      },
+      {
+        "interval_s": [
+          45.1,
+          46.666667
+        ],
+        "type": "红圈跳砸再现",
+        "note": "红圈覆盖最后两人，巨怪高跃，46.300秒出现落地冲击，随后团灭。"
+      }
+    ]
+  },
+  "action_anchors": [
+    "K2_L4_横扫弧带锚点",
+    "K2_L4_落点预警圈",
+    "K2_L4_回血旋涡锚点",
+    "K2_L4_落地冲击圈_0"
+  ],
+  "healing": {
+    "white_effect_start_s": 41.266667,
+    "hp_readings": [
+      {
+        "time_s": 41.366667,
+        "value": 6547
+      },
+      {
+        "time_s": 41.466667,
+        "value": 6858
+      },
+      {
+        "time_s": 43.466667,
+        "value": 14918
+      },
+      {
+        "time_s": 43.633333,
+        "value": 15473
+      },
+      {
+        "time_s": 44.0,
+        "value": 14379
+      }
+    ],
+    "visible_fact": "白色旋涡内头顶数值和红条明显回升。43.400秒可见怪体重新显露，约43.800秒环带退去、长肢横向张开。",
+    "permanent_mutation": "不确定。能确认遮挡、伸展及姿势变化，无法仅凭前后轮廓证实更换模型或永久变异。"
+  },
+  "hp_anchor": "K2_L4_巨怪数值位置",
+  "wipe": {
+    "last_impact_s": 46.3,
+    "last_two_rings_gone_s": 46.4,
+    "both_down_s": 46.666667,
+    "defeat_overlay_start_s": 47.533333
+  },
+  "failure_panel": "K2_L4_失败面板锚点",
+  "cta": {
+    "hard_cut_to_cg_s": 48.466667,
+    "rider_silhouette_s": 48.466667,
+    "rider_clearly_resolved_s": 48.866667,
+    "first_logo_graphic_s": 49.7,
+    "first_word_fully_legible_s": 49.966667,
+    "second_logo_line_starts_s": 50.233333,
+    "two_line_logo_legible_s": 50.333333,
+    "two_store_badges_fade_in_s": 50.4,
+    "both_fully_legible_s": 50.533333,
+    "last_video_frame_s": 50.8,
+    "detail": "先是游戏内失败徽章及回转图标。切镜后是近地视角车手跃向前景，黄色标志、白色第二行、底部左右两个商店徽标依次出现。",
+    "camera": "K2_L4_宣传棚透视机位",
+    "bike_and_rider": "K2_L4_摩托与车手",
+    "logo": [
+      "K2_L4_双行游戏标志锚点",
+      "双行标志游戏字形",
+      "双行标志标志字形"
+    ],
+    "badges": [
+      "K2_L4_商店一徽标锚点",
+      "K2_L4_商店二徽标锚点"
+    ],
+    "zone": "K2_L4_宣传棚环境",
+    "method": "同一文件内的独立宣传棚，车手与摩托用灰色几何体；标志、商店徽标和失败面板都是版位锚点。"
+  },
+  "gate_weapon": "原门与武器占位保存在上游布局，七个持枪锚点接入新队形。",
+  "projected_silhouette_px": [
+    {
+      "time_s": 26,
+      "width_height": [
+        114,
+        80
+      ],
+      "method": "模型投影与画幅相交后的包围框，排除血条、旋涡与遮挡计算。"
+    },
+    {
+      "time_s": 33,
+      "width_height": [
+        296,
+        252
+      ],
+      "method": "模型投影与画幅相交后的包围框，排除血条、旋涡与遮挡计算。"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "checks": {
+    "codec_h264": true,
+    "duration_16s": true,
+    "frames_480": true,
+    "fps_30": true,
+    "resolution_720x900": true,
+    "no_audio": true,
+    "full_decode_ok": true,
+    "no_duplicate_decoded_frames": true,
+    "all_rendered_frames_grayscale": true,
+    "no_blank_frames": true
+  },
+  "decoded_frames": 480,
+  "decode_errors": "",
+  "unique_decoded_frames": 480,
+  "max_rgb_channel_difference": 1,
+  "adjacent_mean_difference_range": [
+    0.6419642857142858,
+    1.1826388888888888
+  ],
+  "spec": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 720,
+        "height": 900,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "30/1",
+        "avg_frame_rate": "30/1",
+        "nb_frames": "480"
+      }
+    ],
+    "format": {
+      "duration": "16.000000",
+      "size": "2004423"
+    }
+  },
+  "note": "全片静音解码及逐帧技术检查；视觉判断另见关键帧联系表，不冒充人工播放器完整实时回放。",
+  "grayscale_basis": "材质、光源与世界颜色均为等值RGB，ImageTexture为0；8位渲染最大通道差为1，按量化/抖动误差保留原帧，不把它视为彩色贴图。"
+}

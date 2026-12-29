@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "2.0",
+  "contentId": "echo-merge-s3-reading",
+  "version": "0.1.0",
+  "items": [
+    {
+      "id": "reading-small-habit-wider-view",
+      "kind": "reading",
+      "subject": "english",
+      "title": "A Small Habit, a Wider View",
+      "source": {
+        "type": "original",
+        "title": "Echo Merge S3 原创英文短文改写",
+        "locator": "content/readings.s3.json",
+        "license": "CC0-1.0；个人非商用",
+        "attribution": "Echo Merge 学习样张，原创改写"
+      },
+      "paragraphs": [
+        "When Mina began preparing for an important exam, she wanted a perfect study plan. She soon discovered that a plan was useful only when it left room for real life. Instead of promising five quiet hours every day, she chose one deliberate habit: read a short English passage before breakfast.",
+        "The habit looked modest, but it changed the way she noticed information. A sentence that once seemed difficult became a pattern she could recognize. On busy days, she did not abandon the routine; she reduced it to one paragraph and wrote down one question. That small adjustment kept the habit sustainable.",
+        "After several weeks, Mina realized that progress was less about dramatic effort than about returning with attention. The morning reading did not solve every problem, yet it gave her a wider view: she could see both the goal and the next manageable step."
+      ],
+      "focus": {
+        "words": [
+          {
+            "id": "deliberate",
+            "term": "deliberate",
+            "pos": "adj.",
+            "meaningZh": "有意的；刻意的",
+            "example": "She chose one deliberate habit."
+          },
+          {
+            "id": "sustainable",
+            "term": "sustainable",
+            "pos": "adj.",
+            "meaningZh": "可持续的；能长期坚持的",
+            "example": "The small adjustment kept the habit sustainable."
+          },
+          {
+            "id": "manageable",
+            "term": "manageable",
+            "pos": "adj.",
+            "meaningZh": "可处理的；适度的",
+            "example": "She could see the next manageable step."
+          },
+          {
+            "id": "abandon",
+            "term": "abandon",
+            "pos": "v.",
+            "meaningZh": "放弃；中止",
+            "example": "On busy days, she did not abandon the routine."
+          }
+        ],
+        "grammar": [
+          {
+            "id": "instead-of-gerund",
+            "label": "Instead of + doing",
+            "pattern": "Instead of + 动名词，主句",
+            "explanation": "用来表达替代选择，后面接动词 -ing 形式。",
+            "example": "Instead of promising five quiet hours, she chose one habit."
+          },
+          {
+            "id": "not-until-contrast",
+            "label": "not ...; yet ...",
+            "pattern": "主句；yet + 转折结果",
+            "explanation": "先承认一个限制，再补充仍然成立的积极结果。",
+            "example": "The reading did not solve every problem, yet it gave her a wider view."
+          }
+        ],
+        "phrases": [
+          {
+            "id": "leave-room-for",
+            "pattern": "leave room for real life",
+            "meaningZh": "为真实生活留出空间",
+            "example": "A useful plan should leave room for real life."
+          },
+          {
+            "id": "keep-sustainable",
+            "pattern": "keep ... sustainable",
+            "meaningZh": "让……保持可持续",
+            "example": "A small adjustment can keep a routine sustainable."
+          },
+          {
+            "id": "return-with-attention",
+            "pattern": "return with attention",
+            "meaningZh": "带着专注重新开始",
+            "example": "Progress grows when we return with attention."
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "q-main-change",
+          "prompt": "What change helped Mina keep studying on busy days?",
+          "options": [
+            "She added five more study hours.",
+            "She reduced the routine to one paragraph and one question.",
+            "She stopped reading before breakfast.",
+            "She waited for a perfect study plan."
+          ],
+          "answerIndex": 1,
+          "explanation": "第二段明确写到，她把任务缩小为一段短文和一个问题，因此习惯能持续。"
+        },
+        {
+          "id": "q-central-idea",
+          "prompt": "What is the central idea of the passage?",
+          "options": [
+            "Long study sessions are the only path to progress.",
+            "A small, attentive habit can create steady progress and a clearer next step.",
+            "Exams become easy when every day is perfectly planned.",
+            "Reading is useful only before breakfast."
+          ],
+          "answerIndex": 1,
+          "explanation": "文章用 Mina 的经历说明：小而专注、能够回来的习惯，比一次性的巨大投入更容易带来持续进步。"
+        }
+      ]
+    }
+  ]
+}

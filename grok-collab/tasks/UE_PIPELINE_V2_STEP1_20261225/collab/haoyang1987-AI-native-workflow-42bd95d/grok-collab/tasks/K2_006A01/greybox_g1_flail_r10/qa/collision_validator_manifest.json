@@ -1,0 +1,63 @@
+{
+  "stage": "G1_FLAIL_r10",
+  "session": "01a1e788-b72c-7c91-8e29-47e7a2971d48",
+  "created_at": "2026-11-17T11:28:03.514865+08:00",
+  "entries": [
+    {
+      "source": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\_mcp\\r6_collision.py",
+      "destination": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r10\\ref\\collision_validator\\r6_collision.py",
+      "purpose": "Frozen original capsule/static mesh algorithm; AST extraction only",
+      "expected_sha256": "3f7cf956ff03008ff4e001d887542241d52ce82b09d92c47feb24eb169596902",
+      "source_sha256": "3f7cf956ff03008ff4e001d887542241d52ce82b09d92c47feb24eb169596902",
+      "copy_sha256": "3f7cf956ff03008ff4e001d887542241d52ce82b09d92c47feb24eb169596902",
+      "copy_read_only": true
+    },
+    {
+      "source": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r10\\ref\\capsule_definition_provenance_r8.json",
+      "destination": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r10\\ref\\capsule_definition_provenance_r8.json",
+      "purpose": "Already-provided provenance corroboration, not a runtime dependency",
+      "expected_sha256": "06d17114bca64474e2d5146339e869fbf86a4b060f6a98ebfd979adace3aa986",
+      "source_sha256": "06d17114bca64474e2d5146339e869fbf86a4b060f6a98ebfd979adace3aa986",
+      "copy_sha256": "06d17114bca64474e2d5146339e869fbf86a4b060f6a98ebfd979adace3aa986"
+    }
+  ],
+  "imports": [
+    "import csv",
+    "import datetime",
+    "import json",
+    "import math",
+    "from collections import Counter",
+    "from pathlib import Path",
+    "import bpy",
+    "from mathutils import Vector",
+    "from mathutils.bvhtree import BVHTree",
+    "from mathutils.geometry import closest_point_on_tri"
+  ],
+  "custom_external_dependencies": [],
+  "pending_dependencies_without_existing_sha": [],
+  "runtime_dependency_classification": "Python standard library plus bpy/mathutils bundled in authorized Blender 5.2.4; no custom imported files or data",
+  "top_level_inventory": [
+    "_R6_ROOT",
+    "_R6_STATIC_PREFIXES",
+    "_R6_DYNAMIC_PREFIXES",
+    "_R6_EPS",
+    "_r6c_bounds",
+    "_r6c_clamp",
+    "_r6c_segment_segment",
+    "_r6c_segment_triangle",
+    "_r6c_mesh",
+    "_r6c_inside",
+    "_r6c_capsule_distance",
+    "_r6c_world_vertices",
+    "_r6c_actor",
+    "_r6c_obstacle_exclusion",
+    "_r6c_aabb_lower_bound",
+    "run_collision"
+  ],
+  "side_effects": {
+    "old_top_level_executed": false,
+    "runtime": "frame_set with finally restore; temporary evaluated meshes; BVHs; JSON/CSV writes under injected W/qa",
+    "old_project_open_save_bake_or_playback": false
+  },
+  "isolation": "Whitelist AST imports, non-path constants and function definitions; inject only r10 _R6_ROOT; verify every function AST unchanged"
+}

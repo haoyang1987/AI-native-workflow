@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "browser": "Playwright Chromium",
+  "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "deviceScaleFactor": 3,
+  "isMobile": true,
+  "screenshots": [
+    "shots/s4c_01_topic_filter.png",
+    "shots/s4c_02_book_unit_nav.png",
+    "shots/s4c_03_card_no_answer_before.png"
+  ],
+  "evidence": {
+    "topicFilter": {
+      "selected": "technology",
+      "filteredCount": 499,
+      "cardState": "before",
+      "answerPanelCount": 0
+    },
+    "bookUnitNav": {
+      "book": "必考词",
+      "unit": "Unit1-1",
+      "unitButtons": 111,
+      "comicLinkCount": 1,
+      "jumpedTo": 1
+    },
+    "cardBefore": {
+      "state": "before",
+      "answerPanelCount": 0,
+      "containsMeaningLabel": false,
+      "textExcerpt": "考研词库全量 · 必考词 UNIT1-1 radiate /ˈreɪdieɪt/ 自然科学 purchased-personal-use 必考词 · Unit1-1 · 漫画第1页 作答前仅显示词形与发音，请先在心里回忆。 我已回忆，显示释义"
+    }
+  },
+  "pageErrors": [],
+  "capturedAt": "2026-11-05T04:23:40.296Z"
+}

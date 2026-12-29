@@ -1,0 +1,27 @@
+006 网页可玩素材 v0.3 — Gemini 截止收稿记录
+
+记录时间：2026-11-25 19:30:29 CST（Asia/Shanghai, UTC+8）
+实际 URL：https://gemini.google.com/app/554c68c08f47f487（与指定会话 URL 完全一致）
+
+页面与模型：稳定加载后可见模型档位原文“Neon 高”；账号区可见“Pro”。未见额度、锁定、地区限制或登录提示。
+提示/错误原文：加载初期的快照曾出现“无法加载你的笔记本。”；随后会话完整加载，该句不再显示。最终稳定页面无可见错误提示。浏览器控制台另有重复 CSP 错误原文：Loading a manifest from 'https://gemini.google.com/_/BardChatUi/manifest.json' violates the following Content Security Policy directive: "manifest-src 'none'". The action has been blocked.
+生成状态：已结束；可见“重做”按钮，没有“停止生成”按钮，也没有“加载回答可能需要一些时间”提示或流式光标。
+A/B 面板：未见“哪个回答更实用？”对比面板，也未见选项 A/B 标签。页面只显示一个“Gemini 说”回复，因此不能将它归为 A 或 B；未虚构选项标签。
+完整性：唯一可见回复有实质正文，包含第 1 至第 7 节（另含第 0 节信息边界），第 7 节包含五条反对意见及二阶影响/应对，末尾有明确收束；没有截断。该原文保存在 GEMINI_RAW_UNLABELED.md，GEMINI_PROPOSAL.md 保存同一份单独原稿及来源说明。未创建 A/B 命名文件，因为网页没有 A/B 选项。
+
+执行操作：先查看标签，初始只有 about:blank；仅导航到指定精确 URL。等待会话内容自然加载；只读取页面文本/快照、滚动查看中段与结尾、截图并保存可见原文。没有进行会改变生成结果的操作。
+明确未做：没有输入/粘贴提示，没有发送、重试、重新生成、修改后提交，没有点击偏好或“答得好/答得不好”，没有登录其他账号、切换模型、上传文件、购买或修改付费锁定。
+
+截图：
+- /workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v03/gemini_evidence/v03_deadline_state.png
+- /workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v03/gemini_evidence/v03_deadline_state_p2.png
+- /workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v03/gemini_evidence/v03_deadline_state_p3.png
+- /workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v03/gemini_evidence/v03_deadline_state_p4.png
+
+SHA-256：
+dd8a2ea8df9bac04434be78ee71660caaab8e649e04018fc20c4f0a582e8b1ed  /workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v03/gemini_evidence/GEMINI_RAW_UNLABELED.md
+3824e22c988f4849ebf85b97574762ee761fae7721d1df9d0d917ac4c5e2a06c  /workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v03/GEMINI_PROPOSAL.md
+a7040dc01dea333ec6a6ef3f8b2384467d804e8ad732fd3076c95acc9f7fc1bc  /workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v03/gemini_evidence/v03_deadline_state.png
+39c42b77065a2770683714a77dfeb4b36298bc081012b5c16be65723533da262  /workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v03/gemini_evidence/v03_deadline_state_p2.png
+1b12a961fa2065b215e81f3b715cb102fa11978a0ead2a75e3adcc69081b975d  /workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v03/gemini_evidence/v03_deadline_state_p3.png
+d8742eeb5ca8efb2ad47577e6f8af193ba387a8d8a7638a2d8006993fff2993e  /workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v03/gemini_evidence/v03_deadline_state_p4.png

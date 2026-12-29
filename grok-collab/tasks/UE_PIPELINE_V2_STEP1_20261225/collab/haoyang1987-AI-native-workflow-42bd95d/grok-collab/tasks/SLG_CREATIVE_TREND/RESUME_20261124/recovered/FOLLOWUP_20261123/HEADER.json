@@ -1,0 +1,49 @@
+{
+  "header": "HEADER_OK",
+  "state": "running",
+  "thread": "01a07190-b4f6-77d1-8dae-fec4f1f4e7c0",
+  "turn_id": "01a20819-1440-7ca1-8b80-a63ef2af7f73",
+  "pid": 69637,
+  "pid_role": "本阶段真实锁与心跳进程",
+  "hop": 1,
+  "started_at": "2026-11-23T19:12:01+08:00",
+  "deadline": "2026-11-23T20:42:01+08:00",
+  "timezone": "Asia/Shanghai",
+  "requested": {
+    "model": "gpt-6.2-astra",
+    "effort": "ultra",
+    "service_tier": "default"
+  },
+  "actual": {
+    "model": "gpt-6.2-astra",
+    "effort": "max",
+    "service_tier": null,
+    "speed_evidence": "本轮元数据与本机线程记录均无速度字段；未见显式加速配置，实际速度未披露"
+  },
+  "metadata": {
+    "timestamp": "2026-11-23T11:09:54.010Z",
+    "turn_id": "01a20819-1440-7ca1-8b80-a63ef2af7f73",
+    "model": "gpt-6.2-astra",
+    "effort": "max",
+    "service_tier_present": false,
+    "service_tier": null,
+    "cwd": "/Users/zhaohaoyang/Documents/Codex/2026-11-19/slg-ai-slg",
+    "event_sha256": "f8ef35a78ef1257528d51e30404783cfe4b2479e7ad456757258839f0a96b28c"
+  },
+  "metadata_source": "/Users/zhaohaoyang/.codex/sessions/2026/09/05/rollout-2026-09-05T20-35-04-01a07190-b4f6-77d1-8dae-fec4f1f4e7c0.jsonl",
+  "queue_excluded": true,
+  "brief_sha256": "51cc0c4030c8f51ae2a4a2ab09c6a0f41585194307e072b2707a3b9df3c63915",
+  "baseline_sha256": "d4f8091c9de3752c918ff1179fb0bb657bdd20e9decd3e23ba000b6d6a0664aa",
+  "publication": {
+    "source": "01_主课题_主流素材与年度趋势.html",
+    "source_sha256": "d4f8091c9de3752c918ff1179fb0bb657bdd20e9decd3e23ba000b6d6a0664aa",
+    "report_id": "f3652357-7257-4c3a-9279-11ba04fec02e",
+    "version": 3,
+    "url": "https://adclaw.funplus.com.cn/creativeplus/html_report/f3652357-7257-4c3a-9279-11ba04fec02e/v3.html",
+    "published_bytes": 476602,
+    "published_sha256": "5f7c6edbc310b9c5a9bfe91695b752f0084dc3260ec47200aa14b6f84f42c2c1",
+    "http_status": 200
+  },
+  "source_receipt_sha256": "fda14e387a865b10c759c7e858780d625e2cb3c9c660e5a193fdf35517a1c984",
+  "existing_stage": "上一轮已完成，输出目录仅有派发与诊断材料；未发现本阶段先前 HEADER、EXIT 或活锁"
+}

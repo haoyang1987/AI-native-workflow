@@ -1,0 +1,56 @@
+{
+  "state": "prepared_not_started",
+  "stage": "G1_FLAIL_r16",
+  "prepared_at": "2026-11-24T14:30:00+08:00",
+  "header_ok": null,
+  "deadline": null,
+  "session": null,
+  "runner_pid": null,
+  "codex_pid": null,
+  "reason_not_started": [
+    "all desktop machines offline at prepare time, including BJQJPC-0853",
+    "007 RG5 official EXIT not collected; must recheck occupancy before any 006 start"
+  ],
+  "authorization": {
+    "user_message_id": "t1292s5760",
+    "at": "2026-11-24T14:24:00+08:00",
+    "quote": "继续改：只在新副本里调整办公椅松开时机，并让家具碎块落在地面范围内"
+  },
+  "planned_w": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r16",
+  "start_blend_sha256": "d43e611edfe26617cb717e63e413328b7eb1314b901d76257b810c9e046c6ac7",
+  "planned_model": "gpt-6.2-astra",
+  "planned_effort": "ultra",
+  "planned_speed": "default",
+  "files": {
+    "brief": {
+      "path": "/workspace/tasks/K2_006A01/BRIEF_G1_FLAIL_r16.md",
+      "sha256": "fd253ade077cfeedde72690d7309965e5bb6d01024e920beda91cdd5ab1527ad"
+    },
+    "brief_copy": {
+      "path": "/workspace/tasks/K2_006A01/_pc_stage_g1_flail_r16/BRIEF.md",
+      "sha256": "fd253ade077cfeedde72690d7309965e5bb6d01024e920beda91cdd5ab1527ad"
+    },
+    "input_locks": {
+      "path": "/workspace/tasks/K2_006A01/_pc_stage_g1_flail_r16/INPUT_LOCKS_r16.json",
+      "sha256": "5e0966e8acc9b1c821fef2d3bf06302656bfb2a36ca54827721a72eee1e60bbb"
+    },
+    "prompt": {
+      "path": "/workspace/tasks/K2_006A01/_pc_stage_g1_flail_r16/prompt_r16.txt",
+      "sha256": "8ea17961af5dcd515b8f648d1bd49af95445e013f92cbc45c7c180f9af7fbfdc"
+    },
+    "handoff": {
+      "path": "/workspace/tasks/K2_006A01/_pc_stage_g1_flail_r16/HANDOFF_r16.md",
+      "sha256": "52884dd54d618acdcf3dcb58a0df7a19039717933a2b2844985e2d24d0279dde"
+    },
+    "sha256sums": {
+      "path": "/workspace/tasks/K2_006A01/_pc_stage_g1_flail_r16/SHA256SUMS.txt",
+      "sha256": "e6c27755b8e8ff4ffc1a4843e67b309363f5fd0045cbd00af195a789c6a1d84c"
+    }
+  },
+  "untouched": {
+    "task_md_sha256_at_prepare": "48febe9a85a181406bfdec1272b8cf6db9223fea3628ac4bb8181e7e1253487d",
+    "r15_waiting_ask_lock_sha256": "2dc05daa7deb5a0de344863fd37b36dc48eb1a6e4ddcf3fffca4cef3d61f0c8c",
+    "007_rg5_box_lock_sha256": "4ce523284ecbf70a8f5c56f678531bcb0d74cc1dbdce227c94c8d98d1b5882b9",
+    "agents_sha256": "62a20e2fb0109303223de45dca7b905c019bdee96cb6f3757e47e9ca1a3e3acd"
+  }
+}

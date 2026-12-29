@@ -1,0 +1,7 @@
+[
+  ["https://projects.blender.org/api/v1/repos/blender/blender/contents/source/blender/makesrna/intern/rna_object_force.cc?ref=cd5dc428cce1993a4b35986f227c6a24e42a365c", "source/blender/makesrna/intern/rna_object_force.cc", "makesrna CMakeLists.txt:71 指向的物理 RNA；定位 PointCache.is_outdated 和 name 更新函数", "contents_api"],
+  ["https://projects.blender.org/api/v1/repos/blender/blender/contents/source/blender/blenkernel/BKE_pointcache.h?ref=cd5dc428cce1993a4b35986f227c6a24e42a365c", "source/blender/blenkernel/BKE_pointcache.h", "pointcache.cc:66 直接依赖：定位缓存状态位和读结果常量定义，不泛读其他头", "contents_api"],
+  ["https://projects.blender.org/api/v1/repos/blender/blender/contents/source/blender/blenkernel/intern/object_update.cc?ref=cd5dc428cce1993a4b35986f227c6a24e42a365c", "source/blender/blenkernel/intern/object_update.cc", "deg_builder_nodes.cc:1168 引入 BKE_object_eval_ptcache_reset：核对依赖图失效触发", "contents_api"],
+  ["https://projects.blender.org/api/v1/repos/blender/blender/contents/source/blender/windowmanager/intern/wm_files.cc?ref=cd5dc428cce1993a4b35986f227c6a24e42a365c", "source/blender/windowmanager/intern/wm_files.cc", "r10 save/open 记录引入：核对保存/读回主入口和读后依赖图求值，不运行 UI", "contents_api"],
+  ["https://projects.blender.org/api/v1/repos/blender/blender/contents/source/blender/depsgraph/intern/depsgraph_eval.cc?ref=cd5dc428cce1993a4b35986f227c6a24e42a365c", "source/blender/depsgraph/intern/depsgraph_eval.cc", "scene.cc:2867 调用 DEG_evaluate_on_framechange 后如何进入图求值", "contents_api"]
+]

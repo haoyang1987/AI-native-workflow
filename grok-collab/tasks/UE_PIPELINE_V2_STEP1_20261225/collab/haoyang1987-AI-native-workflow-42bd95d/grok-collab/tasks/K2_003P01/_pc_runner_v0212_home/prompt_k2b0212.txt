@@ -1,0 +1,18 @@
+You are Codex on home PC Haoyang. Brand-new session (hop=1). Task: K2_003P01_K2B v0.2.12. ONE phase only: display-layer edit + 05c capture script + npm test + STATUS. Reply and write all docs in Simplified Chinese.
+
+Read ONLY (UTF-8):
+1. C:\Users\Admin\Documents\Codex\k2b_v0_2_12\RULES_AGENTS_s6.md
+2. C:\Users\Admin\Documents\Codex\k2b_v0_2_12\RULES_K2.md
+3. C:\Users\Admin\Documents\Codex\k2b_v0_2_12\BRIEF_v0212.md  (authoritative scope)
+You may read (not edit) tools_k2b_v0212\acc_v0212.mjs and acc_v0212_base.mjs to see assertions, and src\v12\logic.ts to understand state.
+Do NOT read TASK.md, older BRIEF/TASK_CODEX, runner logs, or any file >1MB in full.
+Project = C:\Users\Admin\playable_k2\k2b_v0_2_12. Runner dir = C:\Users\Admin\Documents\Codex\k2b_v0_2_12 (read-only for you).
+
+Editable: src\v12\thief.ts, actors.ts, art.ts, scene.ts (display only), tools_k2b_v0212\shots_v0212.mjs, STATUS_K2_003P01_K2B_v0.2.12.md, PROGRESS_v0212.md.
+Everything else is SHA-guarded by the runner watchdog (edit = kill + FAIL), including src\config.ts (1C83BC65C1CFF0C0F12242ED44A93BD0848D9C499A4B04C449B50DF524D582AA), logic.ts, tools\*, acc_*, cfg_*, refs_*, runner dir, k2b_v0_2_11 and older, and other tasks (echo_merge, echo_s5a_design, ai_board_s2).
+
+Goals (see BRIEF section 3): (1) after roar the target wolf turns away and visibly runs out past the fence, red ! hidden after turning; (2) meat flies back from wolf position to the table along an arc, >=1 piece airborne mid-flight; (3) 05c main + 2-3 candidate frames K2B0212_05c_cand1..3.png taken mid-flee; every 05c log entry has fleeDisp (number, body lengths), wolfBodyLen, meatAirborne (int), redMark (bool), computed from real runtime state.
+Natural gameplay polling only; no staging/state writes. No CONFIG/value changes.
+
+Finish: npm test once (exit 0); write STATUS (FULL dist SHA as printed by Get-FileHash, FULL CONFIG SHA, changed files, facts/assumptions/to-verify, gaps cta_slow + readability); append ALL_DONE <time Asia/Shanghai> to PROGRESS_v0212.md. Never fake PASS.
+Rules: no installs, uploads, publishing, messaging, push; do not kill processes you did not start; no wait/sleep polling for long jobs; do not run bot. Session hard-killed at 88 min; finish STATUS + ALL_DONE before minute 80.

@@ -11,7 +11,7 @@
 | C8、C9 | 不编数据、无假 PASS | 保留在 box：[AGENTS §2](AGENTS.md) |
 | C10 | CONFIG 改值流程 | main `workflow/lines/web-playable.md#制作规矩`；“可用”模板预批范围内的改值不用再批，其他照旧，见 main `workflow/lines/templates.md#参数范围预批`。（2026-12-22 浩洋批准参数范围预批） |
 | C11 | 布局示意图先行 | main `workflow/lines/web-playable.md`「步骤」与 `workflow/lines/ue.md`「步骤」：只在新玩法、新场景时先出；换皮、改数值、改镜头参数不需要。（2026-12-22 13:47 浩洋在拍板卡选建议方案）box [layout-first](skills/layout-first/SKILL.md) 按此收窄 |
-| C12 | 复刻以 GitHub 为准 | 保留在 box：main `reference/playable-reference/`，试玩读 `playable_reference_dismantle_reverse_workflow_v1.md`，视频读 `playable_ad_video_understanding_blender_seedance_workflow_v1.md` |
+| C12 | 复刻以 GitHub 为准 | 保留在 box：main `reference/playable-reference/`，试玩读 `playable_reference_dismantle_reverse_workflow_v1.md`；视频原文档 `playable_ad_video_understanding_blender_seedance_workflow_v1.md`（Blender 灰模 + Seedance 线路当前**暂停**，仅作追溯） |
 | C13 | 细节放最后 | main `workflow/lines/web-playable.md#制作规矩` |
 | C14、C15 | 授权、Jarvis 拍板边界 | 保留在 box：[AGENTS §3](AGENTS.md) |
 | C16 | Blender 任务交 Codex | 保留在 box：[AGENTS §4](AGENTS.md)，**暂停** |

@@ -1,0 +1,3934 @@
+{
+  "host": "WIN-GBFB1H6D049",
+  "now": "2026-11-17T13:03:16.616591+08:00",
+  "root": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r10",
+  "session_expected": "01a1e788-b72c-7c91-8e29-47e7a2971d48",
+  "lock_pids": {
+    "runner": 47836,
+    "codex": 46436,
+    "wrapper": 52268,
+    "mcp_host": 41732,
+    "mcp_blender": 36552
+  },
+  "sha_checks": [
+    {
+      "tag": "W_WORK_BLEND",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r10\\work\\K2_006A01_greybox_g1_flail.blend",
+      "exists": true,
+      "sha256": "16f6627be1a01c2941d1824fd63d0773867688a6db290d3351fa7f402900d6a8",
+      "exp": null,
+      "exp_ok": null,
+      "size": 1374991
+    },
+    {
+      "tag": "R9_WORK_BLEND",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r9\\work\\K2_006A01_greybox_g1_flail.blend",
+      "exists": true,
+      "sha256": "517e044d0979af35621e41b8b4980dc3ba70675a0924c631b1654d4ee50b6c10",
+      "exp": "517e044d0979af35621e41b8b4980dc3ba70675a0924c631b1654d4ee50b6c10",
+      "exp_ok": true,
+      "size": 1375009
+    },
+    {
+      "tag": "W_G5",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r10\\ref\\run_live_playback.py",
+      "exists": true,
+      "sha256": "80383522af79042d8f4c1fec4b000f80b01ed9ae7038df4bef2f982c88211fd3",
+      "exp": "80383522af79042d8f4c1fec4b000f80b01ed9ae7038df4bef2f982c88211fd3",
+      "exp_ok": true,
+      "size": 15532
+    },
+    {
+      "tag": "W_BRIEF",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r10\\BRIEF.md",
+      "exists": true,
+      "sha256": "cd7e340d59d9539484a5ca637096f38036eb859e09ccf6bb984640b8253346fb",
+      "exp": null,
+      "exp_ok": null,
+      "size": 9388
+    },
+    {
+      "tag": "R6_COLLISION",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r6\\_mcp\\r6_collision.py",
+      "exists": true,
+      "sha256": "3f7cf956ff03008ff4e001d887542241d52ce82b09d92c47feb24eb169596902",
+      "exp": "3f7cf956ff03008ff4e001d887542241d52ce82b09d92c47feb24eb169596902",
+      "exp_ok": true,
+      "size": 21901
+    },
+    {
+      "tag": "W_R6_COPY",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r10\\ref\\collision_validator\\r6_collision.py",
+      "exists": true,
+      "sha256": "3f7cf956ff03008ff4e001d887542241d52ce82b09d92c47feb24eb169596902",
+      "exp": "3f7cf956ff03008ff4e001d887542241d52ce82b09d92c47feb24eb169596902",
+      "exp_ok": true,
+      "size": 21901
+    },
+    {
+      "tag": "W_AGENTS",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r10\\_rules\\AGENTS.md",
+      "exists": true,
+      "sha256": "d2b1993858b8baf4b8aa4027d0868ae471ca7c3ef298b973931657bbc3aeca96",
+      "exp": "d2b1993858b8baf4b8aa4027d0868ae471ca7c3ef298b973931657bbc3aeca96",
+      "exp_ok": true,
+      "size": 23087
+    },
+    {
+      "tag": "W_K2",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r10\\_rules\\K2.md",
+      "exists": true,
+      "sha256": "6e0eb753a21f6647ee2fbc77847f207b21dfcc562028434f976cd2dfc40c6505",
+      "exp": "6e0eb753a21f6647ee2fbc77847f207b21dfcc562028434f976cd2dfc40c6505",
+      "exp_ok": true,
+      "size": 2884
+    },
+    {
+      "tag": "R9_EXIT",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r9\\EXIT_G1_FLAIL_r9.json",
+      "exists": true,
+      "sha256": "baf6953d5b727ff729482ee56aadad9baa50e86a80ec04084c6de4c3553dd579",
+      "exp": "baf6953d5b727ff729482ee56aadad9baa50e86a80ec04084c6de4c3553dd579",
+      "exp_ok": true,
+      "size": 5621
+    }
+  ],
+  "manifest": [
+    {
+      "rel": "EXIT_G1_FLAIL_r10.json",
+      "exists": true,
+      "size": 9780,
+      "mtime": "2026-11-17 11:36:20",
+      "sha256": "d075157b1ce2c9858fd943f3405bfb5cb4774c834a87fb9eb463bd18fefd271a"
+    },
+    {
+      "rel": "EXIT_G1_FLAIL_r10.validation.json",
+      "exists": true,
+      "size": 28825,
+      "mtime": "2026-11-17 11:37:21",
+      "sha256": "1fa47b8390ef448a4cbb9be3557d38c010ce65c126b60998f228f8c9efd86304"
+    },
+    {
+      "rel": "STATUS.md",
+      "exists": true,
+      "size": 3936,
+      "mtime": "2026-11-17 11:36:20",
+      "sha256": "ee634bd326ded9af0925b5902d6934d77ff603dae6d954c129300e65843c4bb0"
+    },
+    {
+      "rel": "ASK_G1_FLAIL_r10.json",
+      "exists": true,
+      "size": 911,
+      "mtime": "2026-11-17 11:37:18",
+      "sha256": "39c15693d193fe27896bb6ed1e6d2ab6c29782c8bd6189b45894872d4f28a1ea"
+    },
+    {
+      "rel": "RUNNING.lock",
+      "exists": true,
+      "size": 528,
+      "mtime": "2026-11-17 11:37:21",
+      "sha256": "a3abf68806a00933801c1ba44ea417852ee99cc69cb25ae414406e5b1f3b6d52"
+    },
+    {
+      "rel": "BRIEF.md",
+      "exists": true,
+      "size": 9388,
+      "mtime": "2026-11-17 11:36:20",
+      "sha256": "cd7e340d59d9539484a5ca637096f38036eb859e09ccf6bb984640b8253346fb"
+    },
+    {
+      "rel": "TASK.md",
+      "exists": true,
+      "size": 84652,
+      "mtime": "2026-11-17 11:23:10",
+      "sha256": "7179d926bcf8d0c8d5e71f16cc2fefd61c91bbafbf3923286870369aa54090a9"
+    },
+    {
+      "rel": "qa/K2_006A01_g1_flail_collision_summary.json",
+      "exists": true,
+      "size": 27757,
+      "mtime": "2026-11-17 11:32:30",
+      "sha256": "3943e0b7e2ab7ac3d51bcd25427078a5a5cd0c24e4db3c182022bd514c9c09f7"
+    },
+    {
+      "rel": "qa/K2_006A01_g1_flail_collision_frames.csv",
+      "exists": true,
+      "size": 25626,
+      "mtime": "2026-11-17 11:34:36",
+      "sha256": "5d596bf99f1516bcf0e57b2524fb7d15228a504833664b07b9d57d99607b651f"
+    },
+    {
+      "rel": "qa/collision_validator_manifest.json",
+      "exists": true,
+      "size": 2799,
+      "mtime": "2026-11-17 11:28:03",
+      "sha256": "4837a157c8058b90fd3ab2816a7d4812c4995ed8fdc57215a5cf21e354004508"
+    },
+    {
+      "rel": "qa/capsule_definition_provenance.json",
+      "exists": true,
+      "size": 1883,
+      "mtime": "2026-11-17 11:28:03",
+      "sha256": "6faf4f7d5a34f4341553e9622aa1e9b22e94667ec715a9c8c33f44d804608368"
+    },
+    {
+      "rel": "qa/wall_impact.json",
+      "exists": false
+    },
+    {
+      "rel": "qa/skeleton06_offset.json",
+      "exists": true,
+      "size": 369,
+      "mtime": "2026-11-17 11:34:36",
+      "sha256": "e06749216a2a892bc06de3188a44cae3f0d4f9c0307feea2b75a3032f4f8686d"
+    },
+    {
+      "rel": "qa/hero_wall_mesh_overlap.json",
+      "exists": false
+    },
+    {
+      "rel": "qa/flail_bake.json",
+      "exists": true,
+      "size": 7260,
+      "mtime": "2026-11-17 11:34:36",
+      "sha256": "38e9acb82a57776e75aea614c14859a5dd9cd25ea4c63c5c23ed00231a60424d"
+    },
+    {
+      "rel": "qa/flail_setup.json",
+      "exists": false
+    },
+    {
+      "rel": "qa/base_sha_before.json",
+      "exists": true,
+      "size": 686,
+      "mtime": "2026-11-17 11:28:03",
+      "sha256": "37f8c6e19db44e6de0c8dda8bcda6d3ccde73ef24197728b3bccc3c0081e2f39"
+    },
+    {
+      "rel": "qa/base_sha_after.json",
+      "exists": true,
+      "size": 686,
+      "mtime": "2026-11-17 11:36:20",
+      "sha256": "e6eeda4814faed797a47052b785530b9663e95e9bb8d3e93fabdd1fddc22e880"
+    },
+    {
+      "rel": "qa/cache_immediate_save_probe.json",
+      "exists": false
+    },
+    {
+      "rel": "qa/cache_reopen_probe.json",
+      "exists": false
+    },
+    {
+      "rel": "qa/disk_cache_manifest.json",
+      "exists": false
+    },
+    {
+      "rel": "qa/furniture_break.json",
+      "exists": false
+    },
+    {
+      "rel": "qa/greybox_review.json",
+      "exists": false
+    },
+    {
+      "rel": "qa/g5_playback.json",
+      "exists": false
+    },
+    {
+      "rel": "qa/camera_vs_ref.json",
+      "exists": false
+    },
+    {
+      "rel": "qa/blender_version.json",
+      "exists": true,
+      "size": 713,
+      "mtime": "2026-11-17 11:30:02",
+      "sha256": "008eb91f33a8900a74eac760f1adca378b02c5f889e1d4b7e7232ce350a921f2"
+    },
+    {
+      "rel": "logs/RUNNER_G1_FLAIL_r10_DONE.flag",
+      "exists": true,
+      "size": 44,
+      "mtime": "2026-11-17 11:37:21",
+      "sha256": "6573ee3ac92c7d8425ae44ae1843f0c964aed9c8ca46a38b6d9cc6ad80e3f09d"
+    },
+    {
+      "rel": "logs/VALIDATE.out.log",
+      "exists": true,
+      "size": 16,
+      "mtime": "2026-11-17 11:37:21",
+      "sha256": "75bda73da054ac1c83fc322f6a6256c438b36d4e6ef82960cfd217dac0a9137c"
+    },
+    {
+      "rel": "logs/VALIDATE.err.log",
+      "exists": true,
+      "size": 0,
+      "mtime": "2026-11-17 11:37:20",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "rel": "logs/POST.out.log",
+      "exists": true,
+      "size": 24,
+      "mtime": "2026-11-17 11:37:20",
+      "sha256": "66b5c323b22b7f5b0745e36ada1a1511c04eb173421d3d47ab90b88e784cb155"
+    },
+    {
+      "rel": "logs/POST.err.log",
+      "exists": true,
+      "size": 0,
+      "mtime": "2026-11-17 11:37:19",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "rel": "logs/runner_stdout.log",
+      "exists": true,
+      "size": 866,
+      "mtime": "2026-11-17 11:37:21",
+      "sha256": "9dbc9a0b5bd68ce8469ce951e8b01cb0909c39fca9144c9d0994a87ebd3a5c6f"
+    },
+    {
+      "rel": "logs/runner_launch.txt",
+      "exists": true,
+      "size": 67,
+      "mtime": "2026-11-17 11:24:08",
+      "sha256": "ca6dd65d03dd21a5d3cbf9846f5c8dc35624a2ae3f17d337a4311fbae9e6c3c6"
+    },
+    {
+      "rel": "logs/HEADER_G1_FLAIL_r10.txt",
+      "exists": true,
+      "size": 192,
+      "mtime": "2026-11-17 11:25:12",
+      "sha256": "cdc2903577d47f58819db3473e375aeccfc2780f497abecb7e75eb713cfa3d19"
+    },
+    {
+      "rel": "logs/SESSION_G1_FLAIL_r10_START.txt",
+      "exists": true,
+      "size": 35,
+      "mtime": "2026-11-17 11:24:08",
+      "sha256": "44e3ba6aa4a604cc7cc16ca904f7553c0bcdf3c2cfd549dfe90e8340be5d6381"
+    },
+    {
+      "rel": "ref/run_live_playback.py",
+      "exists": true,
+      "size": 15532,
+      "mtime": "2026-11-17 11:23:25",
+      "sha256": "80383522af79042d8f4c1fec4b000f80b01ed9ae7038df4bef2f982c88211fd3"
+    },
+    {
+      "rel": "qa/BRIEF_before_close.md",
+      "exists": true,
+      "size": 8097,
+      "mtime": "2026-11-17 11:36:20",
+      "sha256": "b051e72116345c3686fef0cbd4f24ec8ffd3f2a2482dfc2555b20c389755daf7"
+    },
+    {
+      "rel": "qa/cache_after_rebake.json",
+      "exists": true,
+      "size": 150559,
+      "mtime": "2026-11-17 11:30:19",
+      "sha256": "4b533b0dcd8aeb4a55a4af3f509a88696e2221ec1598a9d95e7a2e9a70036e6d"
+    },
+    {
+      "rel": "qa/cache_before_rebake.json",
+      "exists": true,
+      "size": 150560,
+      "mtime": "2026-11-17 11:29:42",
+      "sha256": "f099e76b4ee32e465cd9943da97cafbccf677e91000850d1a3acf6f928f11b99"
+    },
+    {
+      "rel": "qa/cache_empty_directory_rebake.json",
+      "exists": true,
+      "size": 177417,
+      "mtime": "2026-11-17 11:31:25",
+      "sha256": "b6ba747e4213140b4b5245b56220c1f9fa285c24569bb6aa5c0797873dd952cd"
+    },
+    {
+      "rel": "qa/cache_fresh_bake.json",
+      "exists": true,
+      "size": 151099,
+      "mtime": "2026-11-17 11:30:52",
+      "sha256": "9e10ea8a196ec74c218b6aa5a7972a5f778f2db7869b920fd917d149d7f801f7"
+    },
+    {
+      "rel": "qa/cache_fresh_rebake_operation.json",
+      "exists": true,
+      "size": 901,
+      "mtime": "2026-11-17 11:30:44",
+      "sha256": "473faf6642ec6ee997bd8f331748cde8d62b6139f1e46d3168e85f0dbb343146"
+    },
+    {
+      "rel": "qa/cache_initial_observation.json",
+      "exists": true,
+      "size": 416,
+      "mtime": "2026-11-17 11:30:02",
+      "sha256": "12c0fb88f6228fc9db1951aa67893428110a0cb1dfacedd56b52b63c5d4581b7"
+    },
+    {
+      "rel": "qa/cache_matrices_after_rebake.json",
+      "exists": true,
+      "size": 8114049,
+      "mtime": "2026-11-17 11:30:18",
+      "sha256": "7090a787615ac132a2ce44deecb1d2d446f8b3a93685dcc5ef9d323df6f9497e"
+    },
+    {
+      "rel": "qa/cache_matrices_before_rebake.json",
+      "exists": true,
+      "size": 8114049,
+      "mtime": "2026-11-17 11:29:42",
+      "sha256": "7090a787615ac132a2ce44deecb1d2d446f8b3a93685dcc5ef9d323df6f9497e"
+    },
+    {
+      "rel": "qa/cache_matrices_fresh_bake.json",
+      "exists": true,
+      "size": 8114049,
+      "mtime": "2026-11-17 11:30:52",
+      "sha256": "7090a787615ac132a2ce44deecb1d2d446f8b3a93685dcc5ef9d323df6f9497e"
+    },
+    {
+      "rel": "qa/cache_matrices_rebuilt.json",
+      "exists": true,
+      "size": 8127493,
+      "mtime": "2026-11-17 11:31:39",
+      "sha256": "558d3897f7f951431b6e79352193672f4afc02a2d7fa409d93fa9ab5ad75d804"
+    },
+    {
+      "rel": "qa/cache_matrices_reopened.json",
+      "exists": true,
+      "size": 8127493,
+      "mtime": "2026-11-17 11:32:23",
+      "sha256": "558d3897f7f951431b6e79352193672f4afc02a2d7fa409d93fa9ab5ad75d804"
+    },
+    {
+      "rel": "qa/cache_matrix_comparison.json",
+      "exists": true,
+      "size": 3801,
+      "mtime": "2026-11-17 11:34:36",
+      "sha256": "efff1d6ef2fa2a113a63cece3a06179aeca68d1535ce628b700ecea1f7849b09"
+    },
+    {
+      "rel": "qa/cache_rebake_operation.json",
+      "exists": true,
+      "size": 815,
+      "mtime": "2026-11-17 11:30:03",
+      "sha256": "52c2b1953450569d621907431ed817c0de53559fe83ccbb9801d376b2c611c7e"
+    },
+    {
+      "rel": "qa/cache_rebuilt.json",
+      "exists": true,
+      "size": 151096,
+      "mtime": "2026-11-17 11:31:39",
+      "sha256": "1915e0dbb870cc8d4a4a586ebb2b6c07abf4e61a8056ed0c7b0501f834135f6f"
+    },
+    {
+      "rel": "qa/cache_reopened.json",
+      "exists": true,
+      "size": 151307,
+      "mtime": "2026-11-17 11:32:23",
+      "sha256": "6dcf2f7c5e7e64e8a710f89f53225b36175a8404904c5f07b2b38a0df1f467ab"
+    },
+    {
+      "rel": "qa/cache_reopen_immediate.json",
+      "exists": true,
+      "size": 767,
+      "mtime": "2026-11-17 11:31:49",
+      "sha256": "40d039a5f8fe406707df44fb554559fc348f223ef8283e33df8c842dbfeca38a"
+    },
+    {
+      "rel": "qa/cache_save.json",
+      "exists": true,
+      "size": 790,
+      "mtime": "2026-11-17 11:31:39",
+      "sha256": "3c14c06699d3793bbd318380b3481c64afb06c75377bd60eddb871fd5c69baf5"
+    },
+    {
+      "rel": "qa/collision_algorithm_equivalence.json",
+      "exists": true,
+      "size": 4140,
+      "mtime": "2026-11-17 11:32:23",
+      "sha256": "d6fd961281589d33ec38bda8ecbde29e90efe96e158c736b7ae223ffd81c5eec"
+    },
+    {
+      "rel": "qa/diagnostic_stage_gate.json",
+      "exists": true,
+      "size": 557,
+      "mtime": "2026-11-17 11:34:36",
+      "sha256": "fe2808ccbd0a7e483e9971ccf3c66aa3661ead0a15d1b1fe44c1007a04879b7c"
+    },
+    {
+      "rel": "qa/finalize_r10.py",
+      "exists": true,
+      "size": 9463,
+      "mtime": "2026-11-17 11:36:20",
+      "sha256": "b2d2938fe1f46816247dc7c95fd4d4fbad1998b6a521e6c974ed9427963722c4"
+    },
+    {
+      "rel": "qa/frozen_inputs_after.json",
+      "exists": true,
+      "size": 1675,
+      "mtime": "2026-11-17 11:36:20",
+      "sha256": "4f1e50e57172bd83591362d10ea03afd8241942e416e6807a9521ae80881bbce"
+    },
+    {
+      "rel": "qa/frozen_scene_after_rebake.json",
+      "exists": true,
+      "size": 260071,
+      "mtime": "2026-11-17 11:30:19",
+      "sha256": "9c2d468b1e535a9ec3de9976847a65dc4d07569e4a789f3ed05d7c6ecfb47262"
+    },
+    {
+      "rel": "qa/frozen_scene_before_rebake.json",
+      "exists": true,
+      "size": 260071,
+      "mtime": "2026-11-17 11:29:42",
+      "sha256": "9c2d468b1e535a9ec3de9976847a65dc4d07569e4a789f3ed05d7c6ecfb47262"
+    },
+    {
+      "rel": "qa/frozen_scene_comparison.json",
+      "exists": true,
+      "size": 669,
+      "mtime": "2026-11-17 11:34:36",
+      "sha256": "5f9a7017be1ea42ae1e015cda701bf1fb75ca6821412377d4e1ea5c9cf143149"
+    },
+    {
+      "rel": "qa/frozen_scene_fresh_bake.json",
+      "exists": true,
+      "size": 260072,
+      "mtime": "2026-11-17 11:30:52",
+      "sha256": "8cf82b42e40ac11d06e9aa291ed57e0fe562d367c796b4f1de35dfd09daf68c8"
+    },
+    {
+      "rel": "qa/frozen_scene_rebuilt.json",
+      "exists": true,
+      "size": 260072,
+      "mtime": "2026-11-17 11:31:39",
+      "sha256": "8cf82b42e40ac11d06e9aa291ed57e0fe562d367c796b4f1de35dfd09daf68c8"
+    },
+    {
+      "rel": "qa/frozen_scene_reopened.json",
+      "exists": true,
+      "size": 260072,
+      "mtime": "2026-11-17 11:32:23",
+      "sha256": "8cf82b42e40ac11d06e9aa291ed57e0fe562d367c796b4f1de35dfd09daf68c8"
+    },
+    {
+      "rel": "qa/mcp_listen_check.json",
+      "exists": true,
+      "size": 98,
+      "mtime": "2026-11-17 11:24:12",
+      "sha256": "023ce6904806f2f8c6edd921ced99e10c18ec2c73059960d87c8166c5e9630cd"
+    },
+    {
+      "rel": "qa/prepare_validator.py",
+      "exists": true,
+      "size": 4791,
+      "mtime": "2026-11-17 11:28:03",
+      "sha256": "045eaea9897862e639ea5acc7a3fdcdf7c18b83229d2635d248bfb1ef15f1352"
+    },
+    {
+      "rel": "qa/r10_cache_diagnostic.py",
+      "exists": true,
+      "size": 5026,
+      "mtime": "2026-11-17 11:29:41",
+      "sha256": "de321fc5f2e686d92206619e4ec35227d5c950689ba608bb35ac065a6300e7f5"
+    },
+    {
+      "rel": "qa/r10_collision_entry.py",
+      "exists": true,
+      "size": 4675,
+      "mtime": "2026-11-17 11:28:03",
+      "sha256": "6322c8da6ceaf66b118a9cb9bb3d36a5e3245fc78cfa2d45111e022211d4d10c"
+    },
+    {
+      "rel": "qa/runner_input_sha.json",
+      "exists": true,
+      "size": 1309,
+      "mtime": "2026-11-17 11:24:09",
+      "sha256": "0cb231a2c5552068fb9a1d44106ceefb07391f56efa77ecbc18cbafb1341e6af"
+    },
+    {
+      "rel": "qa/summarize_diagnostics.py",
+      "exists": true,
+      "size": 7286,
+      "mtime": "2026-11-17 11:34:35",
+      "sha256": "9fbd728cac835d1df2a9129312bb8c2887f7fa7e2c55833e45585dba81d0c791"
+    },
+    {
+      "rel": "logs/blender_cli_version.log",
+      "exists": true,
+      "size": 2862,
+      "mtime": "2026-11-17 11:26:06",
+      "sha256": "fe6ab1d30b3848d6b386a867519720c40f107221a147d1ebce53a82555db136d"
+    },
+    {
+      "rel": "logs/codex_G1_FLAIL_r10_exec.log",
+      "exists": true,
+      "size": 336801,
+      "mtime": "2026-11-17 11:37:21",
+      "sha256": "7cbc7924bf01571d9fa6a4f2a1cebed544d40bb645f67d2a78eae969dc3ebb2f"
+    },
+    {
+      "rel": "logs/codex_G1_FLAIL_r10_prompt_final.txt",
+      "exists": true,
+      "size": 14997,
+      "mtime": "2026-11-17 11:24:08",
+      "sha256": "395873ff6c93ba326b2b675935aa5751e28456405ad52d8a053f829062d9ca29"
+    },
+    {
+      "rel": "logs/codex_G1_FLAIL_r10_try.log",
+      "exists": true,
+      "size": 302127,
+      "mtime": "2026-11-17 11:37:18",
+      "sha256": "27ea76a42881c5859a256d9a0e80c4f705c805a7f7b0ea0af13fd5a44af59e6a"
+    },
+    {
+      "rel": "logs/mcp_host_20261117_112410.log",
+      "exists": true,
+      "size": 21712,
+      "mtime": "2026-11-17 11:37:20",
+      "sha256": "7fd662fa55894228f35a3f7237af4e82b1bd4e22b2906c56b84e04bf15d08077"
+    },
+    {
+      "rel": "logs/official_exit_validation.log",
+      "exists": true,
+      "size": 34,
+      "mtime": "2026-11-17 11:36:31",
+      "sha256": "b8323b7ec8cdde7131d05ffd30fca18068cf1686b469cfa9eb6f732e1394e4b9"
+    },
+    {
+      "rel": "logs/PRE.err.log",
+      "exists": true,
+      "size": 0,
+      "mtime": "2026-11-17 11:24:08",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "rel": "logs/PRE.out.log",
+      "exists": true,
+      "size": 2055,
+      "mtime": "2026-11-17 11:24:12",
+      "sha256": "2ec11c4508471f30ba9e939d9b96e258fd624c0ce0710b4faacf28d51541e2b3"
+    },
+    {
+      "rel": "logs/prompt_G1_FLAIL_r10.txt",
+      "exists": true,
+      "size": 14368,
+      "mtime": "2026-11-17 11:23:23",
+      "sha256": "ddc0b59dd4e77482396eaecae6804841024ccb360429bdfb280ec0df91f7cf6b"
+    },
+    {
+      "rel": "logs/runner_stderr.log",
+      "exists": true,
+      "size": 0,
+      "mtime": "2026-11-17 11:24:08",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "rel": "ref/collision_validator/r6_collision.py",
+      "exists": true,
+      "size": 21901,
+      "mtime": "2026-11-17 11:28:03",
+      "sha256": "3f7cf956ff03008ff4e001d887542241d52ce82b09d92c47feb24eb169596902"
+    }
+  ],
+  "listing": [
+    {
+      "rel": "ASK_G1_FLAIL_r10.json",
+      "size": 911,
+      "mtime": "2026-11-17 11:37:18"
+    },
+    {
+      "rel": "BRIEF.md",
+      "size": 9388,
+      "mtime": "2026-11-17 11:36:20"
+    },
+    {
+      "rel": "EXIT_G1_FLAIL_r10.json",
+      "size": 9780,
+      "mtime": "2026-11-17 11:36:20"
+    },
+    {
+      "rel": "EXIT_G1_FLAIL_r10.validation.json",
+      "size": 28825,
+      "mtime": "2026-11-17 11:37:21"
+    },
+    {
+      "rel": "RUNNING.lock",
+      "size": 528,
+      "mtime": "2026-11-17 11:37:21"
+    },
+    {
+      "rel": "STATUS.md",
+      "size": 3936,
+      "mtime": "2026-11-17 11:36:20"
+    },
+    {
+      "rel": "TASK.md",
+      "size": 84652,
+      "mtime": "2026-11-17 11:23:10"
+    },
+    {
+      "rel": "qa\\base_sha_after.json",
+      "size": 686,
+      "mtime": "2026-11-17 11:36:20"
+    },
+    {
+      "rel": "qa\\base_sha_before.json",
+      "size": 686,
+      "mtime": "2026-11-17 11:28:03"
+    },
+    {
+      "rel": "qa\\blender_version.json",
+      "size": 713,
+      "mtime": "2026-11-17 11:30:02"
+    },
+    {
+      "rel": "qa\\blender_version.json.bak_20261117_113002_914244",
+      "size": 318,
+      "mtime": "2026-11-17 11:30:02"
+    },
+    {
+      "rel": "qa\\BRIEF_before_close.md",
+      "size": 8097,
+      "mtime": "2026-11-17 11:36:20"
+    },
+    {
+      "rel": "qa\\cache_after_rebake.json",
+      "size": 150559,
+      "mtime": "2026-11-17 11:30:19"
+    },
+    {
+      "rel": "qa\\cache_before_rebake.json",
+      "size": 150560,
+      "mtime": "2026-11-17 11:29:42"
+    },
+    {
+      "rel": "qa\\cache_empty_directory_rebake.json",
+      "size": 177417,
+      "mtime": "2026-11-17 11:31:25"
+    },
+    {
+      "rel": "qa\\cache_fresh_bake.json",
+      "size": 151099,
+      "mtime": "2026-11-17 11:30:52"
+    },
+    {
+      "rel": "qa\\cache_fresh_rebake_operation.json",
+      "size": 901,
+      "mtime": "2026-11-17 11:30:44"
+    },
+    {
+      "rel": "qa\\cache_initial_observation.json",
+      "size": 416,
+      "mtime": "2026-11-17 11:30:02"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000001_00.bphys",
+      "size": 1022,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000002_00.bphys",
+      "size": 1124,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000003_00.bphys",
+      "size": 1189,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000004_00.bphys",
+      "size": 1186,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000005_00.bphys",
+      "size": 1189,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000006_00.bphys",
+      "size": 1194,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000007_00.bphys",
+      "size": 1189,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000008_00.bphys",
+      "size": 1185,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000009_00.bphys",
+      "size": 1210,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000010_00.bphys",
+      "size": 1207,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000011_00.bphys",
+      "size": 1198,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000012_00.bphys",
+      "size": 1202,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000013_00.bphys",
+      "size": 1193,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000014_00.bphys",
+      "size": 1198,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000015_00.bphys",
+      "size": 1195,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000016_00.bphys",
+      "size": 1202,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000017_00.bphys",
+      "size": 1185,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000018_00.bphys",
+      "size": 1198,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000019_00.bphys",
+      "size": 1208,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000020_00.bphys",
+      "size": 1208,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000021_00.bphys",
+      "size": 1204,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000022_00.bphys",
+      "size": 1191,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000023_00.bphys",
+      "size": 1194,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000024_00.bphys",
+      "size": 1424,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000025_00.bphys",
+      "size": 1413,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000026_00.bphys",
+      "size": 1420,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000027_00.bphys",
+      "size": 1427,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000028_00.bphys",
+      "size": 1447,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000029_00.bphys",
+      "size": 1456,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000030_00.bphys",
+      "size": 1440,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000031_00.bphys",
+      "size": 1471,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000032_00.bphys",
+      "size": 1426,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000033_00.bphys",
+      "size": 1589,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000034_00.bphys",
+      "size": 1584,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000035_00.bphys",
+      "size": 1581,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000036_00.bphys",
+      "size": 1596,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000037_00.bphys",
+      "size": 1601,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000038_00.bphys",
+      "size": 1606,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000039_00.bphys",
+      "size": 1611,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000040_00.bphys",
+      "size": 1618,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000041_00.bphys",
+      "size": 1606,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000042_00.bphys",
+      "size": 1600,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000043_00.bphys",
+      "size": 1610,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000044_00.bphys",
+      "size": 1611,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000045_00.bphys",
+      "size": 1615,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000046_00.bphys",
+      "size": 1628,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000047_00.bphys",
+      "size": 1621,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000048_00.bphys",
+      "size": 1837,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000049_00.bphys",
+      "size": 1799,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000050_00.bphys",
+      "size": 1812,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000051_00.bphys",
+      "size": 1845,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000052_00.bphys",
+      "size": 1818,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000053_00.bphys",
+      "size": 1842,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000054_00.bphys",
+      "size": 1832,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000055_00.bphys",
+      "size": 1852,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000056_00.bphys",
+      "size": 1849,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000057_00.bphys",
+      "size": 1848,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000058_00.bphys",
+      "size": 1832,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000059_00.bphys",
+      "size": 1821,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000060_00.bphys",
+      "size": 1825,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000061_00.bphys",
+      "size": 1814,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000062_00.bphys",
+      "size": 1832,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000063_00.bphys",
+      "size": 1849,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000064_00.bphys",
+      "size": 1822,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000065_00.bphys",
+      "size": 1820,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000066_00.bphys",
+      "size": 1815,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000067_00.bphys",
+      "size": 1805,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000068_00.bphys",
+      "size": 1983,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000069_00.bphys",
+      "size": 1954,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000070_00.bphys",
+      "size": 1967,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000071_00.bphys",
+      "size": 1988,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000072_00.bphys",
+      "size": 1961,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000073_00.bphys",
+      "size": 1986,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000074_00.bphys",
+      "size": 1978,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000075_00.bphys",
+      "size": 2007,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000076_00.bphys",
+      "size": 1994,
+      "mtime": "2026-11-16 21:26:47"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000077_00.bphys",
+      "size": 1981,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000078_00.bphys",
+      "size": 1974,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000079_00.bphys",
+      "size": 1998,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000080_00.bphys",
+      "size": 2001,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000081_00.bphys",
+      "size": 2002,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000082_00.bphys",
+      "size": 1970,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000083_00.bphys",
+      "size": 1988,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000084_00.bphys",
+      "size": 2007,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000085_00.bphys",
+      "size": 1990,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000086_00.bphys",
+      "size": 1969,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000087_00.bphys",
+      "size": 1973,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000088_00.bphys",
+      "size": 1959,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000089_00.bphys",
+      "size": 2000,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000090_00.bphys",
+      "size": 1979,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000091_00.bphys",
+      "size": 1981,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000092_00.bphys",
+      "size": 1962,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000093_00.bphys",
+      "size": 1958,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000094_00.bphys",
+      "size": 1957,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000095_00.bphys",
+      "size": 1968,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000096_00.bphys",
+      "size": 1970,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000097_00.bphys",
+      "size": 1960,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000098_00.bphys",
+      "size": 1976,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000099_00.bphys",
+      "size": 1973,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000100_00.bphys",
+      "size": 1961,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000101_00.bphys",
+      "size": 1960,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000102_00.bphys",
+      "size": 1972,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000103_00.bphys",
+      "size": 1996,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000104_00.bphys",
+      "size": 1981,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000105_00.bphys",
+      "size": 1960,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000106_00.bphys",
+      "size": 3003,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000107_00.bphys",
+      "size": 3030,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000108_00.bphys",
+      "size": 3057,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000109_00.bphys",
+      "size": 3041,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000110_00.bphys",
+      "size": 3071,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000111_00.bphys",
+      "size": 3101,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000112_00.bphys",
+      "size": 3112,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000113_00.bphys",
+      "size": 3115,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000114_00.bphys",
+      "size": 3115,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000115_00.bphys",
+      "size": 3160,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000116_00.bphys",
+      "size": 3156,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000117_00.bphys",
+      "size": 3108,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000118_00.bphys",
+      "size": 3124,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000119_00.bphys",
+      "size": 3165,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000120_00.bphys",
+      "size": 3176,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000121_00.bphys",
+      "size": 3162,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000122_00.bphys",
+      "size": 3197,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000123_00.bphys",
+      "size": 3195,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000124_00.bphys",
+      "size": 3168,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000125_00.bphys",
+      "size": 3196,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000126_00.bphys",
+      "size": 3190,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000127_00.bphys",
+      "size": 3174,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000128_00.bphys",
+      "size": 3181,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000129_00.bphys",
+      "size": 3168,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000130_00.bphys",
+      "size": 3180,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000131_00.bphys",
+      "size": 3188,
+      "mtime": "2026-11-16 21:26:48"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000132_00.bphys",
+      "size": 3176,
+      "mtime": "2026-11-16 21:26:49"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000133_00.bphys",
+      "size": 3173,
+      "mtime": "2026-11-16 21:26:49"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000134_00.bphys",
+      "size": 3190,
+      "mtime": "2026-11-16 21:26:49"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000135_00.bphys",
+      "size": 3197,
+      "mtime": "2026-11-16 21:26:49"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000136_00.bphys",
+      "size": 3171,
+      "mtime": "2026-11-16 21:26:49"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000137_00.bphys",
+      "size": 3200,
+      "mtime": "2026-11-16 21:26:49"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000138_00.bphys",
+      "size": 3176,
+      "mtime": "2026-11-16 21:26:49"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000139_00.bphys",
+      "size": 3210,
+      "mtime": "2026-11-16 21:26:49"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000140_00.bphys",
+      "size": 3227,
+      "mtime": "2026-11-16 21:26:49"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000141_00.bphys",
+      "size": 3202,
+      "mtime": "2026-11-16 21:26:49"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000142_00.bphys",
+      "size": 3216,
+      "mtime": "2026-11-16 21:26:49"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000143_00.bphys",
+      "size": 3214,
+      "mtime": "2026-11-16 21:26:49"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000144_00.bphys",
+      "size": 3243,
+      "mtime": "2026-11-16 21:26:49"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000145_00.bphys",
+      "size": 3221,
+      "mtime": "2026-11-16 21:26:49"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000146_00.bphys",
+      "size": 3218,
+      "mtime": "2026-11-16 21:26:49"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000147_00.bphys",
+      "size": 3235,
+      "mtime": "2026-11-16 21:26:49"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000148_00.bphys",
+      "size": 3227,
+      "mtime": "2026-11-16 21:26:49"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000149_00.bphys",
+      "size": 3224,
+      "mtime": "2026-11-16 21:26:49"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000150_00.bphys",
+      "size": 3257,
+      "mtime": "2026-11-16 21:26:49"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000151_00.bphys",
+      "size": 3218,
+      "mtime": "2026-11-16 21:26:49"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000152_00.bphys",
+      "size": 3215,
+      "mtime": "2026-11-16 21:26:49"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000153_00.bphys",
+      "size": 3260,
+      "mtime": "2026-11-16 21:26:49"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000154_00.bphys",
+      "size": 3209,
+      "mtime": "2026-11-16 21:26:49"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000155_00.bphys",
+      "size": 3230,
+      "mtime": "2026-11-16 21:26:49"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000156_00.bphys",
+      "size": 3207,
+      "mtime": "2026-11-16 21:26:49"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000157_00.bphys",
+      "size": 3220,
+      "mtime": "2026-11-16 21:26:49"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000158_00.bphys",
+      "size": 3219,
+      "mtime": "2026-11-16 21:26:49"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000159_00.bphys",
+      "size": 3219,
+      "mtime": "2026-11-16 21:26:49"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000160_00.bphys",
+      "size": 3209,
+      "mtime": "2026-11-16 21:26:49"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000161_00.bphys",
+      "size": 3180,
+      "mtime": "2026-11-16 21:26:49"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000162_00.bphys",
+      "size": 3220,
+      "mtime": "2026-11-16 21:26:49"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000163_00.bphys",
+      "size": 3227,
+      "mtime": "2026-11-16 21:26:49"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000164_00.bphys",
+      "size": 3193,
+      "mtime": "2026-11-16 21:26:49"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000165_00.bphys",
+      "size": 3188,
+      "mtime": "2026-11-16 21:26:49"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000166_00.bphys",
+      "size": 3219,
+      "mtime": "2026-11-16 21:26:49"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000167_00.bphys",
+      "size": 3210,
+      "mtime": "2026-11-16 21:26:49"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000168_00.bphys",
+      "size": 3212,
+      "mtime": "2026-11-16 21:26:49"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000169_00.bphys",
+      "size": 3210,
+      "mtime": "2026-11-16 21:26:49"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000170_00.bphys",
+      "size": 3205,
+      "mtime": "2026-11-16 21:26:49"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000171_00.bphys",
+      "size": 3214,
+      "mtime": "2026-11-16 21:26:49"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000172_00.bphys",
+      "size": 3228,
+      "mtime": "2026-11-16 21:26:49"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000173_00.bphys",
+      "size": 3221,
+      "mtime": "2026-11-16 21:26:49"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000174_00.bphys",
+      "size": 3241,
+      "mtime": "2026-11-16 21:26:49"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000175_00.bphys",
+      "size": 3223,
+      "mtime": "2026-11-16 21:26:49"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000176_00.bphys",
+      "size": 3213,
+      "mtime": "2026-11-16 21:26:49"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000177_00.bphys",
+      "size": 3188,
+      "mtime": "2026-11-16 21:26:49"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000178_00.bphys",
+      "size": 3203,
+      "mtime": "2026-11-16 21:26:49"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000179_00.bphys",
+      "size": 3198,
+      "mtime": "2026-11-16 21:26:50"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000180_00.bphys",
+      "size": 3203,
+      "mtime": "2026-11-16 21:26:50"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000181_00.bphys",
+      "size": 3205,
+      "mtime": "2026-11-16 21:26:50"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000182_00.bphys",
+      "size": 3195,
+      "mtime": "2026-11-16 21:26:50"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000183_00.bphys",
+      "size": 3209,
+      "mtime": "2026-11-16 21:26:50"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000184_00.bphys",
+      "size": 3193,
+      "mtime": "2026-11-16 21:26:50"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000185_00.bphys",
+      "size": 3201,
+      "mtime": "2026-11-16 21:26:50"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000186_00.bphys",
+      "size": 3201,
+      "mtime": "2026-11-16 21:26:50"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000187_00.bphys",
+      "size": 3200,
+      "mtime": "2026-11-16 21:26:50"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000188_00.bphys",
+      "size": 3194,
+      "mtime": "2026-11-16 21:26:50"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000189_00.bphys",
+      "size": 3215,
+      "mtime": "2026-11-16 21:26:50"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000190_00.bphys",
+      "size": 3213,
+      "mtime": "2026-11-16 21:26:50"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000191_00.bphys",
+      "size": 3206,
+      "mtime": "2026-11-16 21:26:50"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000192_00.bphys",
+      "size": 3209,
+      "mtime": "2026-11-16 21:26:50"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000193_00.bphys",
+      "size": 3200,
+      "mtime": "2026-11-16 21:26:50"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000194_00.bphys",
+      "size": 3239,
+      "mtime": "2026-11-16 21:26:50"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000195_00.bphys",
+      "size": 3222,
+      "mtime": "2026-11-16 21:26:50"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000196_00.bphys",
+      "size": 3217,
+      "mtime": "2026-11-16 21:26:50"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000197_00.bphys",
+      "size": 3217,
+      "mtime": "2026-11-16 21:26:50"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000198_00.bphys",
+      "size": 3210,
+      "mtime": "2026-11-16 21:26:50"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000199_00.bphys",
+      "size": 3204,
+      "mtime": "2026-11-16 21:26:50"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000200_00.bphys",
+      "size": 3195,
+      "mtime": "2026-11-16 21:26:50"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000201_00.bphys",
+      "size": 3192,
+      "mtime": "2026-11-16 21:26:50"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000202_00.bphys",
+      "size": 3207,
+      "mtime": "2026-11-16 21:26:50"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000203_00.bphys",
+      "size": 3194,
+      "mtime": "2026-11-16 21:26:50"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000204_00.bphys",
+      "size": 3179,
+      "mtime": "2026-11-16 21:26:50"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000205_00.bphys",
+      "size": 3165,
+      "mtime": "2026-11-16 21:26:50"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000206_00.bphys",
+      "size": 3176,
+      "mtime": "2026-11-16 21:26:50"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000207_00.bphys",
+      "size": 3173,
+      "mtime": "2026-11-16 21:26:50"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000208_00.bphys",
+      "size": 3180,
+      "mtime": "2026-11-16 21:26:50"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000209_00.bphys",
+      "size": 3156,
+      "mtime": "2026-11-16 21:26:50"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000210_00.bphys",
+      "size": 3180,
+      "mtime": "2026-11-16 21:26:50"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000211_00.bphys",
+      "size": 3208,
+      "mtime": "2026-11-16 21:26:50"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000212_00.bphys",
+      "size": 3208,
+      "mtime": "2026-11-16 21:26:50"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000213_00.bphys",
+      "size": 3176,
+      "mtime": "2026-11-16 21:26:50"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000214_00.bphys",
+      "size": 3187,
+      "mtime": "2026-11-16 21:26:50"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000215_00.bphys",
+      "size": 3187,
+      "mtime": "2026-11-16 21:26:50"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000216_00.bphys",
+      "size": 3193,
+      "mtime": "2026-11-16 21:26:50"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000217_00.bphys",
+      "size": 3205,
+      "mtime": "2026-11-16 21:26:50"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000218_00.bphys",
+      "size": 3209,
+      "mtime": "2026-11-16 21:26:50"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000219_00.bphys",
+      "size": 3180,
+      "mtime": "2026-11-16 21:26:50"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000220_00.bphys",
+      "size": 3202,
+      "mtime": "2026-11-16 21:26:50"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000221_00.bphys",
+      "size": 3192,
+      "mtime": "2026-11-16 21:26:51"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000222_00.bphys",
+      "size": 3209,
+      "mtime": "2026-11-16 21:26:51"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000223_00.bphys",
+      "size": 3178,
+      "mtime": "2026-11-16 21:26:51"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000224_00.bphys",
+      "size": 3210,
+      "mtime": "2026-11-16 21:26:51"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000225_00.bphys",
+      "size": 3201,
+      "mtime": "2026-11-16 21:26:51"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000226_00.bphys",
+      "size": 3181,
+      "mtime": "2026-11-16 21:26:51"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000227_00.bphys",
+      "size": 3202,
+      "mtime": "2026-11-16 21:26:51"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000228_00.bphys",
+      "size": 3191,
+      "mtime": "2026-11-16 21:26:51"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000229_00.bphys",
+      "size": 3186,
+      "mtime": "2026-11-16 21:26:51"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000230_00.bphys",
+      "size": 3202,
+      "mtime": "2026-11-16 21:26:51"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000231_00.bphys",
+      "size": 3182,
+      "mtime": "2026-11-16 21:26:51"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000232_00.bphys",
+      "size": 3196,
+      "mtime": "2026-11-16 21:26:51"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000233_00.bphys",
+      "size": 3206,
+      "mtime": "2026-11-16 21:26:51"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000234_00.bphys",
+      "size": 3199,
+      "mtime": "2026-11-16 21:26:51"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000235_00.bphys",
+      "size": 3212,
+      "mtime": "2026-11-16 21:26:51"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000236_00.bphys",
+      "size": 3209,
+      "mtime": "2026-11-16 21:26:51"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000237_00.bphys",
+      "size": 3204,
+      "mtime": "2026-11-16 21:26:51"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000238_00.bphys",
+      "size": 3203,
+      "mtime": "2026-11-16 21:26:51"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000239_00.bphys",
+      "size": 3354,
+      "mtime": "2026-11-16 21:26:51"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000240_00.bphys",
+      "size": 3352,
+      "mtime": "2026-11-16 21:26:51"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000241_00.bphys",
+      "size": 3365,
+      "mtime": "2026-11-16 21:26:51"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000242_00.bphys",
+      "size": 3370,
+      "mtime": "2026-11-16 21:26:51"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000243_00.bphys",
+      "size": 3350,
+      "mtime": "2026-11-16 21:26:51"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000244_00.bphys",
+      "size": 3363,
+      "mtime": "2026-11-16 21:26:51"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000245_00.bphys",
+      "size": 3358,
+      "mtime": "2026-11-16 21:26:51"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000246_00.bphys",
+      "size": 3334,
+      "mtime": "2026-11-16 21:26:51"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000247_00.bphys",
+      "size": 3378,
+      "mtime": "2026-11-16 21:26:51"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000248_00.bphys",
+      "size": 3364,
+      "mtime": "2026-11-16 21:26:51"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000249_00.bphys",
+      "size": 3331,
+      "mtime": "2026-11-16 21:26:51"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000250_00.bphys",
+      "size": 3380,
+      "mtime": "2026-11-16 21:26:51"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000251_00.bphys",
+      "size": 3375,
+      "mtime": "2026-11-16 21:26:51"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000252_00.bphys",
+      "size": 3369,
+      "mtime": "2026-11-16 21:26:51"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000253_00.bphys",
+      "size": 3360,
+      "mtime": "2026-11-16 21:26:51"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000254_00.bphys",
+      "size": 3372,
+      "mtime": "2026-11-16 21:26:51"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000255_00.bphys",
+      "size": 3366,
+      "mtime": "2026-11-16 21:26:51"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000256_00.bphys",
+      "size": 3358,
+      "mtime": "2026-11-16 21:26:51"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000257_00.bphys",
+      "size": 3365,
+      "mtime": "2026-11-16 21:26:51"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000258_00.bphys",
+      "size": 3354,
+      "mtime": "2026-11-16 21:26:51"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000259_00.bphys",
+      "size": 3366,
+      "mtime": "2026-11-16 21:26:51"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000260_00.bphys",
+      "size": 3350,
+      "mtime": "2026-11-16 21:26:51"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000261_00.bphys",
+      "size": 3353,
+      "mtime": "2026-11-16 21:26:52"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000262_00.bphys",
+      "size": 3351,
+      "mtime": "2026-11-16 21:26:52"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000263_00.bphys",
+      "size": 3343,
+      "mtime": "2026-11-16 21:26:52"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000264_00.bphys",
+      "size": 3356,
+      "mtime": "2026-11-16 21:26:52"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000265_00.bphys",
+      "size": 3362,
+      "mtime": "2026-11-16 21:26:52"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000266_00.bphys",
+      "size": 3328,
+      "mtime": "2026-11-16 21:26:52"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000267_00.bphys",
+      "size": 3346,
+      "mtime": "2026-11-16 21:26:52"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000268_00.bphys",
+      "size": 3328,
+      "mtime": "2026-11-16 21:26:52"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000269_00.bphys",
+      "size": 3347,
+      "mtime": "2026-11-16 21:26:52"
+    },
+    {
+      "rel": "qa\\cache_input_preserved\\K2_G1_FLAIL_r10_000270_00.bphys",
+      "size": 3356,
+      "mtime": "2026-11-16 21:26:52"
+    },
+    {
+      "rel": "qa\\cache_matrices_after_rebake.json",
+      "size": 8114049,
+      "mtime": "2026-11-17 11:30:18"
+    },
+    {
+      "rel": "qa\\cache_matrices_before_rebake.json",
+      "size": 8114049,
+      "mtime": "2026-11-17 11:29:42"
+    },
+    {
+      "rel": "qa\\cache_matrices_fresh_bake.json",
+      "size": 8114049,
+      "mtime": "2026-11-17 11:30:52"
+    },
+    {
+      "rel": "qa\\cache_matrices_rebuilt.json",
+      "size": 8127493,
+      "mtime": "2026-11-17 11:31:39"
+    },
+    {
+      "rel": "qa\\cache_matrices_reopened.json",
+      "size": 8127493,
+      "mtime": "2026-11-17 11:32:23"
+    },
+    {
+      "rel": "qa\\cache_matrix_comparison.json",
+      "size": 3801,
+      "mtime": "2026-11-17 11:34:36"
+    },
+    {
+      "rel": "qa\\cache_rebake_operation.json",
+      "size": 815,
+      "mtime": "2026-11-17 11:30:03"
+    },
+    {
+      "rel": "qa\\cache_rebuilt.json",
+      "size": 151096,
+      "mtime": "2026-11-17 11:31:39"
+    },
+    {
+      "rel": "qa\\cache_reopen_immediate.json",
+      "size": 767,
+      "mtime": "2026-11-17 11:31:49"
+    },
+    {
+      "rel": "qa\\cache_reopened.json",
+      "size": 151307,
+      "mtime": "2026-11-17 11:32:23"
+    },
+    {
+      "rel": "qa\\cache_save.json",
+      "size": 790,
+      "mtime": "2026-11-17 11:31:39"
+    },
+    {
+      "rel": "qa\\capsule_definition_provenance.json",
+      "size": 1883,
+      "mtime": "2026-11-17 11:28:03"
+    },
+    {
+      "rel": "qa\\collision_algorithm_equivalence.json",
+      "size": 4140,
+      "mtime": "2026-11-17 11:32:23"
+    },
+    {
+      "rel": "qa\\collision_algorithm_equivalence.json.bak_20261117_113223_604484",
+      "size": 4140,
+      "mtime": "2026-11-17 11:32:23"
+    },
+    {
+      "rel": "qa\\collision_validator_manifest.json",
+      "size": 2799,
+      "mtime": "2026-11-17 11:28:03"
+    },
+    {
+      "rel": "qa\\diagnostic_stage_gate.json",
+      "size": 557,
+      "mtime": "2026-11-17 11:34:36"
+    },
+    {
+      "rel": "qa\\finalize_r10.py",
+      "size": 9463,
+      "mtime": "2026-11-17 11:36:20"
+    },
+    {
+      "rel": "qa\\flail_bake.json",
+      "size": 7260,
+      "mtime": "2026-11-17 11:34:36"
+    },
+    {
+      "rel": "qa\\frozen_inputs_after.json",
+      "size": 1675,
+      "mtime": "2026-11-17 11:36:20"
+    },
+    {
+      "rel": "qa\\frozen_scene_after_rebake.json",
+      "size": 260071,
+      "mtime": "2026-11-17 11:30:19"
+    },
+    {
+      "rel": "qa\\frozen_scene_before_rebake.json",
+      "size": 260071,
+      "mtime": "2026-11-17 11:29:42"
+    },
+    {
+      "rel": "qa\\frozen_scene_comparison.json",
+      "size": 669,
+      "mtime": "2026-11-17 11:34:36"
+    },
+    {
+      "rel": "qa\\frozen_scene_fresh_bake.json",
+      "size": 260072,
+      "mtime": "2026-11-17 11:30:52"
+    },
+    {
+      "rel": "qa\\frozen_scene_rebuilt.json",
+      "size": 260072,
+      "mtime": "2026-11-17 11:31:39"
+    },
+    {
+      "rel": "qa\\frozen_scene_reopened.json",
+      "size": 260072,
+      "mtime": "2026-11-17 11:32:23"
+    },
+    {
+      "rel": "qa\\K2_006A01_g1_flail_collision_frames.csv",
+      "size": 25626,
+      "mtime": "2026-11-17 11:34:36"
+    },
+    {
+      "rel": "qa\\K2_006A01_g1_flail_collision_frames.csv.bak_20261117_113223_608477",
+      "size": 25897,
+      "mtime": "2026-11-17 11:32:23"
+    },
+    {
+      "rel": "qa\\K2_006A01_g1_flail_collision_summary.json",
+      "size": 27757,
+      "mtime": "2026-11-17 11:32:30"
+    },
+    {
+      "rel": "qa\\K2_006A01_g1_flail_collision_summary.json.bak_20261117_112816_666111",
+      "size": 27250,
+      "mtime": "2026-11-17 11:28:16"
+    },
+    {
+      "rel": "qa\\K2_006A01_g1_flail_collision_summary.json.bak_20261117_113223_607270",
+      "size": 27757,
+      "mtime": "2026-11-17 11:32:23"
+    },
+    {
+      "rel": "qa\\K2_006A01_g1_flail_collision_summary.json.bak_20261117_113230_310887",
+      "size": 27250,
+      "mtime": "2026-11-17 11:32:30"
+    },
+    {
+      "rel": "qa\\mcp_listen_check.json",
+      "size": 98,
+      "mtime": "2026-11-17 11:24:12"
+    },
+    {
+      "rel": "qa\\prepare_validator.py",
+      "size": 4791,
+      "mtime": "2026-11-17 11:28:03"
+    },
+    {
+      "rel": "qa\\r10_cache_diagnostic.py",
+      "size": 5026,
+      "mtime": "2026-11-17 11:29:41"
+    },
+    {
+      "rel": "qa\\r10_collision_entry.py",
+      "size": 4675,
+      "mtime": "2026-11-17 11:28:03"
+    },
+    {
+      "rel": "qa\\runner_input_sha.json",
+      "size": 1309,
+      "mtime": "2026-11-17 11:24:09"
+    },
+    {
+      "rel": "qa\\skeleton06_offset.json",
+      "size": 369,
+      "mtime": "2026-11-17 11:34:36"
+    },
+    {
+      "rel": "qa\\summarize_diagnostics.py",
+      "size": 7286,
+      "mtime": "2026-11-17 11:34:35"
+    },
+    {
+      "rel": "qa\\work_before_cache_diagnosis.blend",
+      "size": 1375009,
+      "mtime": "2026-11-17 11:30:02"
+    },
+    {
+      "rel": "logs\\blender_cli_version.log",
+      "size": 2862,
+      "mtime": "2026-11-17 11:26:06"
+    },
+    {
+      "rel": "logs\\codex_G1_FLAIL_r10_exec.log",
+      "size": 336801,
+      "mtime": "2026-11-17 11:37:21"
+    },
+    {
+      "rel": "logs\\codex_G1_FLAIL_r10_prompt_final.txt",
+      "size": 14997,
+      "mtime": "2026-11-17 11:24:08"
+    },
+    {
+      "rel": "logs\\codex_G1_FLAIL_r10_try.log",
+      "size": 302127,
+      "mtime": "2026-11-17 11:37:18"
+    },
+    {
+      "rel": "logs\\HEADER_G1_FLAIL_r10.txt",
+      "size": 192,
+      "mtime": "2026-11-17 11:25:12"
+    },
+    {
+      "rel": "logs\\mcp_host_20261117_112410.log",
+      "size": 21712,
+      "mtime": "2026-11-17 11:37:20"
+    },
+    {
+      "rel": "logs\\mcp_host_20261117_112410.log.err",
+      "size": 0,
+      "mtime": "2026-11-17 11:24:10"
+    },
+    {
+      "rel": "logs\\official_exit_validation.log",
+      "size": 34,
+      "mtime": "2026-11-17 11:36:31"
+    },
+    {
+      "rel": "logs\\POST.err.log",
+      "size": 0,
+      "mtime": "2026-11-17 11:37:19"
+    },
+    {
+      "rel": "logs\\POST.out.log",
+      "size": 24,
+      "mtime": "2026-11-17 11:37:20"
+    },
+    {
+      "rel": "logs\\PRE.err.log",
+      "size": 0,
+      "mtime": "2026-11-17 11:24:08"
+    },
+    {
+      "rel": "logs\\PRE.out.log",
+      "size": 2055,
+      "mtime": "2026-11-17 11:24:12"
+    },
+    {
+      "rel": "logs\\prompt_G1_FLAIL_r10.txt",
+      "size": 14368,
+      "mtime": "2026-11-17 11:23:23"
+    },
+    {
+      "rel": "logs\\RUNNER_G1_FLAIL_r10_DONE.flag",
+      "size": 44,
+      "mtime": "2026-11-17 11:37:21"
+    },
+    {
+      "rel": "logs\\runner_launch.txt",
+      "size": 67,
+      "mtime": "2026-11-17 11:24:08"
+    },
+    {
+      "rel": "logs\\runner_stderr.log",
+      "size": 0,
+      "mtime": "2026-11-17 11:24:08"
+    },
+    {
+      "rel": "logs\\runner_stdout.log",
+      "size": 866,
+      "mtime": "2026-11-17 11:37:21"
+    },
+    {
+      "rel": "logs\\SESSION_G1_FLAIL_r10_START.txt",
+      "size": 35,
+      "mtime": "2026-11-17 11:24:08"
+    },
+    {
+      "rel": "logs\\VALIDATE.err.log",
+      "size": 0,
+      "mtime": "2026-11-17 11:37:20"
+    },
+    {
+      "rel": "logs\\VALIDATE.out.log",
+      "size": 16,
+      "mtime": "2026-11-17 11:37:21"
+    },
+    {
+      "rel": "ref\\1614_3588154883786494088.mp4",
+      "size": 5935383,
+      "mtime": "2026-11-12 01:58:57"
+    },
+    {
+      "rel": "ref\\capsule_definition_provenance_r8.json",
+      "size": 4598,
+      "mtime": "2026-11-17 11:23:11"
+    },
+    {
+      "rel": "ref\\collision_validator\\r6_collision.py",
+      "size": 21901,
+      "mtime": "2026-11-17 11:28:03"
+    },
+    {
+      "rel": "ref\\K2_006A01_g1_flail_r2_L7.mp4",
+      "size": 1996379,
+      "mtime": "2026-11-14 01:51:16"
+    },
+    {
+      "rel": "ref\\K2_006A01_g1_phys_L7.mp4",
+      "size": 1770112,
+      "mtime": "2026-11-12 10:44:55"
+    },
+    {
+      "rel": "ref\\K2_006A01_shotlist.json",
+      "size": 20346,
+      "mtime": "2026-11-11 23:56:14"
+    },
+    {
+      "rel": "ref\\playback_path_diff.json",
+      "size": 491,
+      "mtime": "2026-11-17 11:23:19"
+    },
+    {
+      "rel": "ref\\run_live_playback.py",
+      "size": 15532,
+      "mtime": "2026-11-17 11:23:25"
+    },
+    {
+      "rel": "work\\assets\\C18\\CHR-0001_zhujiao_Rig.blend",
+      "size": 258374,
+      "mtime": "2026-10-28 12:55:12"
+    },
+    {
+      "rel": "work\\assets\\C18\\CHR-0001_zhujiao_Rig_skeleton.fbx",
+      "size": 59356,
+      "mtime": "2026-10-28 12:27:43"
+    },
+    {
+      "rel": "work\\assets\\C18\\CHR-0004_kulou01.blend",
+      "size": 235248,
+      "mtime": "2026-10-28 12:55:12"
+    },
+    {
+      "rel": "work\\assets\\C18\\CHR-0004_kulou01_skeleton.fbx",
+      "size": 44892,
+      "mtime": "2026-10-28 12:27:44"
+    },
+    {
+      "rel": "work\\assets\\C18\\CHR-0005_kulou02.blend",
+      "size": 207076,
+      "mtime": "2026-10-28 12:55:12"
+    },
+    {
+      "rel": "work\\assets\\C18\\CHR-0005_kulou02_skeleton.fbx",
+      "size": 44812,
+      "mtime": "2026-10-28 12:27:44"
+    },
+    {
+      "rel": "work\\assets\\C18\\CHR-0010_Model_basketball_leader_monster.blend",
+      "size": 253521,
+      "mtime": "2026-10-28 12:55:12"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000001_00.bphys",
+      "size": 1022,
+      "mtime": "2026-11-17 11:31:19"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000002_00.bphys",
+      "size": 1124,
+      "mtime": "2026-11-17 11:31:19"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000003_00.bphys",
+      "size": 1189,
+      "mtime": "2026-11-17 11:31:19"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000004_00.bphys",
+      "size": 1186,
+      "mtime": "2026-11-17 11:31:19"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000005_00.bphys",
+      "size": 1189,
+      "mtime": "2026-11-17 11:31:19"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000006_00.bphys",
+      "size": 1194,
+      "mtime": "2026-11-17 11:31:19"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000007_00.bphys",
+      "size": 1189,
+      "mtime": "2026-11-17 11:31:19"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000008_00.bphys",
+      "size": 1185,
+      "mtime": "2026-11-17 11:31:19"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000009_00.bphys",
+      "size": 1210,
+      "mtime": "2026-11-17 11:31:19"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000010_00.bphys",
+      "size": 1207,
+      "mtime": "2026-11-17 11:31:19"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000011_00.bphys",
+      "size": 1198,
+      "mtime": "2026-11-17 11:31:19"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000012_00.bphys",
+      "size": 1202,
+      "mtime": "2026-11-17 11:31:19"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000013_00.bphys",
+      "size": 1193,
+      "mtime": "2026-11-17 11:31:19"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000014_00.bphys",
+      "size": 1198,
+      "mtime": "2026-11-17 11:31:19"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000015_00.bphys",
+      "size": 1195,
+      "mtime": "2026-11-17 11:31:19"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000016_00.bphys",
+      "size": 1202,
+      "mtime": "2026-11-17 11:31:19"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000017_00.bphys",
+      "size": 1185,
+      "mtime": "2026-11-17 11:31:19"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000018_00.bphys",
+      "size": 1198,
+      "mtime": "2026-11-17 11:31:19"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000019_00.bphys",
+      "size": 1208,
+      "mtime": "2026-11-17 11:31:19"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000020_00.bphys",
+      "size": 1208,
+      "mtime": "2026-11-17 11:31:19"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000021_00.bphys",
+      "size": 1204,
+      "mtime": "2026-11-17 11:31:19"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000022_00.bphys",
+      "size": 1191,
+      "mtime": "2026-11-17 11:31:19"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000023_00.bphys",
+      "size": 1194,
+      "mtime": "2026-11-17 11:31:19"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000024_00.bphys",
+      "size": 1403,
+      "mtime": "2026-11-17 11:31:19"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000025_00.bphys",
+      "size": 1427,
+      "mtime": "2026-11-17 11:31:19"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000026_00.bphys",
+      "size": 1422,
+      "mtime": "2026-11-17 11:31:19"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000027_00.bphys",
+      "size": 1424,
+      "mtime": "2026-11-17 11:31:19"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000028_00.bphys",
+      "size": 1447,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000029_00.bphys",
+      "size": 1443,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000030_00.bphys",
+      "size": 1444,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000031_00.bphys",
+      "size": 1484,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000032_00.bphys",
+      "size": 1435,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000033_00.bphys",
+      "size": 1605,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000034_00.bphys",
+      "size": 1598,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000035_00.bphys",
+      "size": 1588,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000036_00.bphys",
+      "size": 1600,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000037_00.bphys",
+      "size": 1593,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000038_00.bphys",
+      "size": 1605,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000039_00.bphys",
+      "size": 1618,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000040_00.bphys",
+      "size": 1607,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000041_00.bphys",
+      "size": 1592,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000042_00.bphys",
+      "size": 1603,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000043_00.bphys",
+      "size": 1610,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000044_00.bphys",
+      "size": 1616,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000045_00.bphys",
+      "size": 1608,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000046_00.bphys",
+      "size": 1598,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000047_00.bphys",
+      "size": 1602,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000048_00.bphys",
+      "size": 1827,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000049_00.bphys",
+      "size": 1820,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000050_00.bphys",
+      "size": 1812,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000051_00.bphys",
+      "size": 1841,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000052_00.bphys",
+      "size": 1821,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000053_00.bphys",
+      "size": 1841,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000054_00.bphys",
+      "size": 1830,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000055_00.bphys",
+      "size": 1851,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000056_00.bphys",
+      "size": 1844,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000057_00.bphys",
+      "size": 1841,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000058_00.bphys",
+      "size": 1843,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000059_00.bphys",
+      "size": 1826,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000060_00.bphys",
+      "size": 1809,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000061_00.bphys",
+      "size": 1827,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000062_00.bphys",
+      "size": 1833,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000063_00.bphys",
+      "size": 1820,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000064_00.bphys",
+      "size": 1834,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000065_00.bphys",
+      "size": 1801,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000066_00.bphys",
+      "size": 1827,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000067_00.bphys",
+      "size": 1837,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000068_00.bphys",
+      "size": 1977,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000069_00.bphys",
+      "size": 1954,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000070_00.bphys",
+      "size": 1973,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000071_00.bphys",
+      "size": 1992,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000072_00.bphys",
+      "size": 1990,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000073_00.bphys",
+      "size": 1956,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000074_00.bphys",
+      "size": 1983,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000075_00.bphys",
+      "size": 1975,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000076_00.bphys",
+      "size": 1981,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000077_00.bphys",
+      "size": 1991,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000078_00.bphys",
+      "size": 1978,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000079_00.bphys",
+      "size": 1970,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000080_00.bphys",
+      "size": 1995,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000081_00.bphys",
+      "size": 1999,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000082_00.bphys",
+      "size": 1985,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000083_00.bphys",
+      "size": 2011,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000084_00.bphys",
+      "size": 2004,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000085_00.bphys",
+      "size": 1974,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000086_00.bphys",
+      "size": 1970,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000087_00.bphys",
+      "size": 1983,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000088_00.bphys",
+      "size": 1965,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000089_00.bphys",
+      "size": 1993,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000090_00.bphys",
+      "size": 1971,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000091_00.bphys",
+      "size": 1987,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000092_00.bphys",
+      "size": 1976,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000093_00.bphys",
+      "size": 1983,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000094_00.bphys",
+      "size": 1987,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000095_00.bphys",
+      "size": 1985,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000096_00.bphys",
+      "size": 1988,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000097_00.bphys",
+      "size": 1968,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000098_00.bphys",
+      "size": 1957,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000099_00.bphys",
+      "size": 1977,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000100_00.bphys",
+      "size": 1988,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000101_00.bphys",
+      "size": 1967,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000102_00.bphys",
+      "size": 1993,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000103_00.bphys",
+      "size": 1986,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000104_00.bphys",
+      "size": 1965,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000105_00.bphys",
+      "size": 2002,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000106_00.bphys",
+      "size": 2996,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000107_00.bphys",
+      "size": 3000,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000108_00.bphys",
+      "size": 3069,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000109_00.bphys",
+      "size": 3091,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000110_00.bphys",
+      "size": 3083,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000111_00.bphys",
+      "size": 3113,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000112_00.bphys",
+      "size": 3076,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000113_00.bphys",
+      "size": 3133,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000114_00.bphys",
+      "size": 3124,
+      "mtime": "2026-11-17 11:31:20"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000115_00.bphys",
+      "size": 3115,
+      "mtime": "2026-11-17 11:31:21"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000116_00.bphys",
+      "size": 3121,
+      "mtime": "2026-11-17 11:31:21"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000117_00.bphys",
+      "size": 3104,
+      "mtime": "2026-11-17 11:31:21"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000118_00.bphys",
+      "size": 3122,
+      "mtime": "2026-11-17 11:31:21"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000119_00.bphys",
+      "size": 3156,
+      "mtime": "2026-11-17 11:31:21"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000120_00.bphys",
+      "size": 3141,
+      "mtime": "2026-11-17 11:31:21"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000121_00.bphys",
+      "size": 3130,
+      "mtime": "2026-11-17 11:31:21"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000122_00.bphys",
+      "size": 3149,
+      "mtime": "2026-11-17 11:31:21"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000123_00.bphys",
+      "size": 3150,
+      "mtime": "2026-11-17 11:31:21"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000124_00.bphys",
+      "size": 3168,
+      "mtime": "2026-11-17 11:31:21"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000125_00.bphys",
+      "size": 3154,
+      "mtime": "2026-11-17 11:31:21"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000126_00.bphys",
+      "size": 3160,
+      "mtime": "2026-11-17 11:31:21"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000127_00.bphys",
+      "size": 3145,
+      "mtime": "2026-11-17 11:31:21"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000128_00.bphys",
+      "size": 3142,
+      "mtime": "2026-11-17 11:31:21"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000129_00.bphys",
+      "size": 3177,
+      "mtime": "2026-11-17 11:31:21"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000130_00.bphys",
+      "size": 3164,
+      "mtime": "2026-11-17 11:31:21"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000131_00.bphys",
+      "size": 3144,
+      "mtime": "2026-11-17 11:31:21"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000132_00.bphys",
+      "size": 3133,
+      "mtime": "2026-11-17 11:31:21"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000133_00.bphys",
+      "size": 3120,
+      "mtime": "2026-11-17 11:31:21"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000134_00.bphys",
+      "size": 3129,
+      "mtime": "2026-11-17 11:31:21"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000135_00.bphys",
+      "size": 3173,
+      "mtime": "2026-11-17 11:31:21"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000136_00.bphys",
+      "size": 3153,
+      "mtime": "2026-11-17 11:31:21"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000137_00.bphys",
+      "size": 3175,
+      "mtime": "2026-11-17 11:31:21"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000138_00.bphys",
+      "size": 3201,
+      "mtime": "2026-11-17 11:31:21"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000139_00.bphys",
+      "size": 3182,
+      "mtime": "2026-11-17 11:31:21"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000140_00.bphys",
+      "size": 3172,
+      "mtime": "2026-11-17 11:31:21"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000141_00.bphys",
+      "size": 3173,
+      "mtime": "2026-11-17 11:31:21"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000142_00.bphys",
+      "size": 3187,
+      "mtime": "2026-11-17 11:31:21"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000143_00.bphys",
+      "size": 3199,
+      "mtime": "2026-11-17 11:31:21"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000144_00.bphys",
+      "size": 3190,
+      "mtime": "2026-11-17 11:31:21"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000145_00.bphys",
+      "size": 3221,
+      "mtime": "2026-11-17 11:31:21"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000146_00.bphys",
+      "size": 3202,
+      "mtime": "2026-11-17 11:31:21"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000147_00.bphys",
+      "size": 3184,
+      "mtime": "2026-11-17 11:31:21"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000148_00.bphys",
+      "size": 3205,
+      "mtime": "2026-11-17 11:31:21"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000149_00.bphys",
+      "size": 3211,
+      "mtime": "2026-11-17 11:31:21"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000150_00.bphys",
+      "size": 3187,
+      "mtime": "2026-11-17 11:31:21"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000151_00.bphys",
+      "size": 3197,
+      "mtime": "2026-11-17 11:31:21"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000152_00.bphys",
+      "size": 3223,
+      "mtime": "2026-11-17 11:31:21"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000153_00.bphys",
+      "size": 3209,
+      "mtime": "2026-11-17 11:31:21"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000154_00.bphys",
+      "size": 3205,
+      "mtime": "2026-11-17 11:31:22"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000155_00.bphys",
+      "size": 3234,
+      "mtime": "2026-11-17 11:31:22"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000156_00.bphys",
+      "size": 3219,
+      "mtime": "2026-11-17 11:31:22"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000157_00.bphys",
+      "size": 3216,
+      "mtime": "2026-11-17 11:31:22"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000158_00.bphys",
+      "size": 3215,
+      "mtime": "2026-11-17 11:31:22"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000159_00.bphys",
+      "size": 3161,
+      "mtime": "2026-11-17 11:31:22"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000160_00.bphys",
+      "size": 3196,
+      "mtime": "2026-11-17 11:31:22"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000161_00.bphys",
+      "size": 3186,
+      "mtime": "2026-11-17 11:31:22"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000162_00.bphys",
+      "size": 3190,
+      "mtime": "2026-11-17 11:31:22"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000163_00.bphys",
+      "size": 3186,
+      "mtime": "2026-11-17 11:31:22"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000164_00.bphys",
+      "size": 3198,
+      "mtime": "2026-11-17 11:31:22"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000165_00.bphys",
+      "size": 3211,
+      "mtime": "2026-11-17 11:31:22"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000166_00.bphys",
+      "size": 3208,
+      "mtime": "2026-11-17 11:31:22"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000167_00.bphys",
+      "size": 3209,
+      "mtime": "2026-11-17 11:31:22"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000168_00.bphys",
+      "size": 3208,
+      "mtime": "2026-11-17 11:31:22"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000169_00.bphys",
+      "size": 3221,
+      "mtime": "2026-11-17 11:31:22"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000170_00.bphys",
+      "size": 3204,
+      "mtime": "2026-11-17 11:31:22"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000171_00.bphys",
+      "size": 3214,
+      "mtime": "2026-11-17 11:31:22"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000172_00.bphys",
+      "size": 3233,
+      "mtime": "2026-11-17 11:31:22"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000173_00.bphys",
+      "size": 3214,
+      "mtime": "2026-11-17 11:31:22"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000174_00.bphys",
+      "size": 3222,
+      "mtime": "2026-11-17 11:31:22"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000175_00.bphys",
+      "size": 3239,
+      "mtime": "2026-11-17 11:31:22"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000176_00.bphys",
+      "size": 3220,
+      "mtime": "2026-11-17 11:31:22"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000177_00.bphys",
+      "size": 3229,
+      "mtime": "2026-11-17 11:31:22"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000178_00.bphys",
+      "size": 3221,
+      "mtime": "2026-11-17 11:31:22"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000179_00.bphys",
+      "size": 3227,
+      "mtime": "2026-11-17 11:31:22"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000180_00.bphys",
+      "size": 3218,
+      "mtime": "2026-11-17 11:31:22"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000181_00.bphys",
+      "size": 3211,
+      "mtime": "2026-11-17 11:31:22"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000182_00.bphys",
+      "size": 3232,
+      "mtime": "2026-11-17 11:31:22"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000183_00.bphys",
+      "size": 3212,
+      "mtime": "2026-11-17 11:31:22"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000184_00.bphys",
+      "size": 3206,
+      "mtime": "2026-11-17 11:31:22"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000185_00.bphys",
+      "size": 3218,
+      "mtime": "2026-11-17 11:31:22"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000186_00.bphys",
+      "size": 3196,
+      "mtime": "2026-11-17 11:31:22"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000187_00.bphys",
+      "size": 3197,
+      "mtime": "2026-11-17 11:31:22"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000188_00.bphys",
+      "size": 3213,
+      "mtime": "2026-11-17 11:31:22"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000189_00.bphys",
+      "size": 3203,
+      "mtime": "2026-11-17 11:31:22"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000190_00.bphys",
+      "size": 3201,
+      "mtime": "2026-11-17 11:31:22"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000191_00.bphys",
+      "size": 3205,
+      "mtime": "2026-11-17 11:31:22"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000192_00.bphys",
+      "size": 3232,
+      "mtime": "2026-11-17 11:31:22"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000193_00.bphys",
+      "size": 3202,
+      "mtime": "2026-11-17 11:31:22"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000194_00.bphys",
+      "size": 3198,
+      "mtime": "2026-11-17 11:31:22"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000195_00.bphys",
+      "size": 3216,
+      "mtime": "2026-11-17 11:31:23"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000196_00.bphys",
+      "size": 3206,
+      "mtime": "2026-11-17 11:31:23"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000197_00.bphys",
+      "size": 3194,
+      "mtime": "2026-11-17 11:31:23"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000198_00.bphys",
+      "size": 3184,
+      "mtime": "2026-11-17 11:31:23"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000199_00.bphys",
+      "size": 3211,
+      "mtime": "2026-11-17 11:31:23"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000200_00.bphys",
+      "size": 3210,
+      "mtime": "2026-11-17 11:31:23"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000201_00.bphys",
+      "size": 3205,
+      "mtime": "2026-11-17 11:31:23"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000202_00.bphys",
+      "size": 3188,
+      "mtime": "2026-11-17 11:31:23"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000203_00.bphys",
+      "size": 3165,
+      "mtime": "2026-11-17 11:31:23"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000204_00.bphys",
+      "size": 3209,
+      "mtime": "2026-11-17 11:31:23"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000205_00.bphys",
+      "size": 3214,
+      "mtime": "2026-11-17 11:31:23"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000206_00.bphys",
+      "size": 3217,
+      "mtime": "2026-11-17 11:31:23"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000207_00.bphys",
+      "size": 3199,
+      "mtime": "2026-11-17 11:31:23"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000208_00.bphys",
+      "size": 3198,
+      "mtime": "2026-11-17 11:31:23"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000209_00.bphys",
+      "size": 3206,
+      "mtime": "2026-11-17 11:31:23"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000210_00.bphys",
+      "size": 3196,
+      "mtime": "2026-11-17 11:31:23"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000211_00.bphys",
+      "size": 3200,
+      "mtime": "2026-11-17 11:31:23"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000212_00.bphys",
+      "size": 3184,
+      "mtime": "2026-11-17 11:31:23"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000213_00.bphys",
+      "size": 3206,
+      "mtime": "2026-11-17 11:31:23"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000214_00.bphys",
+      "size": 3198,
+      "mtime": "2026-11-17 11:31:23"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000215_00.bphys",
+      "size": 3215,
+      "mtime": "2026-11-17 11:31:23"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000216_00.bphys",
+      "size": 3200,
+      "mtime": "2026-11-17 11:31:23"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000217_00.bphys",
+      "size": 3213,
+      "mtime": "2026-11-17 11:31:23"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000218_00.bphys",
+      "size": 3203,
+      "mtime": "2026-11-17 11:31:23"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000219_00.bphys",
+      "size": 3214,
+      "mtime": "2026-11-17 11:31:23"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000220_00.bphys",
+      "size": 3189,
+      "mtime": "2026-11-17 11:31:23"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000221_00.bphys",
+      "size": 3190,
+      "mtime": "2026-11-17 11:31:23"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000222_00.bphys",
+      "size": 3197,
+      "mtime": "2026-11-17 11:31:23"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000223_00.bphys",
+      "size": 3196,
+      "mtime": "2026-11-17 11:31:23"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000224_00.bphys",
+      "size": 3204,
+      "mtime": "2026-11-17 11:31:23"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000225_00.bphys",
+      "size": 3219,
+      "mtime": "2026-11-17 11:31:23"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000226_00.bphys",
+      "size": 3196,
+      "mtime": "2026-11-17 11:31:23"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000227_00.bphys",
+      "size": 3176,
+      "mtime": "2026-11-17 11:31:23"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000228_00.bphys",
+      "size": 3191,
+      "mtime": "2026-11-17 11:31:23"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000229_00.bphys",
+      "size": 3190,
+      "mtime": "2026-11-17 11:31:23"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000230_00.bphys",
+      "size": 3190,
+      "mtime": "2026-11-17 11:31:23"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000231_00.bphys",
+      "size": 3208,
+      "mtime": "2026-11-17 11:31:23"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000232_00.bphys",
+      "size": 3200,
+      "mtime": "2026-11-17 11:31:23"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000233_00.bphys",
+      "size": 3211,
+      "mtime": "2026-11-17 11:31:23"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000234_00.bphys",
+      "size": 3191,
+      "mtime": "2026-11-17 11:31:23"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000235_00.bphys",
+      "size": 3199,
+      "mtime": "2026-11-17 11:31:24"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000236_00.bphys",
+      "size": 3182,
+      "mtime": "2026-11-17 11:31:24"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000237_00.bphys",
+      "size": 3176,
+      "mtime": "2026-11-17 11:31:24"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000238_00.bphys",
+      "size": 3189,
+      "mtime": "2026-11-17 11:31:24"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000239_00.bphys",
+      "size": 3323,
+      "mtime": "2026-11-17 11:31:24"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000240_00.bphys",
+      "size": 3306,
+      "mtime": "2026-11-17 11:31:24"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000241_00.bphys",
+      "size": 3322,
+      "mtime": "2026-11-17 11:31:24"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000242_00.bphys",
+      "size": 3312,
+      "mtime": "2026-11-17 11:31:24"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000243_00.bphys",
+      "size": 3344,
+      "mtime": "2026-11-17 11:31:24"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000244_00.bphys",
+      "size": 3354,
+      "mtime": "2026-11-17 11:31:24"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000245_00.bphys",
+      "size": 3355,
+      "mtime": "2026-11-17 11:31:24"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000246_00.bphys",
+      "size": 3365,
+      "mtime": "2026-11-17 11:31:24"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000247_00.bphys",
+      "size": 3354,
+      "mtime": "2026-11-17 11:31:24"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000248_00.bphys",
+      "size": 3338,
+      "mtime": "2026-11-17 11:31:24"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000249_00.bphys",
+      "size": 3370,
+      "mtime": "2026-11-17 11:31:24"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000250_00.bphys",
+      "size": 3359,
+      "mtime": "2026-11-17 11:31:24"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000251_00.bphys",
+      "size": 3371,
+      "mtime": "2026-11-17 11:31:24"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000252_00.bphys",
+      "size": 3356,
+      "mtime": "2026-11-17 11:31:24"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000253_00.bphys",
+      "size": 3350,
+      "mtime": "2026-11-17 11:31:24"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000254_00.bphys",
+      "size": 3360,
+      "mtime": "2026-11-17 11:31:24"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000255_00.bphys",
+      "size": 3359,
+      "mtime": "2026-11-17 11:31:24"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000256_00.bphys",
+      "size": 3359,
+      "mtime": "2026-11-17 11:31:24"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000257_00.bphys",
+      "size": 3374,
+      "mtime": "2026-11-17 11:31:24"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000258_00.bphys",
+      "size": 3346,
+      "mtime": "2026-11-17 11:31:24"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000259_00.bphys",
+      "size": 3349,
+      "mtime": "2026-11-17 11:31:24"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000260_00.bphys",
+      "size": 3351,
+      "mtime": "2026-11-17 11:31:24"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000261_00.bphys",
+      "size": 3347,
+      "mtime": "2026-11-17 11:31:24"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000262_00.bphys",
+      "size": 3337,
+      "mtime": "2026-11-17 11:31:24"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000263_00.bphys",
+      "size": 3326,
+      "mtime": "2026-11-17 11:31:24"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000264_00.bphys",
+      "size": 3318,
+      "mtime": "2026-11-17 11:31:24"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000265_00.bphys",
+      "size": 3326,
+      "mtime": "2026-11-17 11:31:24"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000266_00.bphys",
+      "size": 3343,
+      "mtime": "2026-11-17 11:31:24"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000267_00.bphys",
+      "size": 3341,
+      "mtime": "2026-11-17 11:31:24"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000268_00.bphys",
+      "size": 3329,
+      "mtime": "2026-11-17 11:31:24"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000269_00.bphys",
+      "size": 3331,
+      "mtime": "2026-11-17 11:31:24"
+    },
+    {
+      "rel": "work\\blendcache_K2_006A01_greybox_g1_flail\\K2_G1_FLAIL_r10_000270_00.bphys",
+      "size": 3346,
+      "mtime": "2026-11-17 11:31:24"
+    },
+    {
+      "rel": "work\\K2_006A01_greybox_g1_flail.blend",
+      "size": 1374991,
+      "mtime": "2026-11-17 11:31:39"
+    },
+    {
+      "rel": "work\\K2_006A01_greybox_g1_flail.blend1",
+      "size": 1375009,
+      "mtime": "2026-11-16 21:26:52"
+    },
+    {
+      "rel": "work\\K2_SCN01_modules_v3e_r9.blend",
+      "size": 545738,
+      "mtime": "2026-10-29 23:24:18"
+    },
+    {
+      "rel": "_mcp\\mcp_bg_host.py",
+      "size": 3643,
+      "mtime": "2026-11-17 11:23:17"
+    },
+    {
+      "rel": "_mcp\\mcp_blender.cmd",
+      "size": 393,
+      "mtime": "2026-11-17 11:23:18"
+    },
+    {
+      "rel": "_mcp\\post.ps1",
+      "size": 140,
+      "mtime": "2026-11-17 11:23:22"
+    },
+    {
+      "rel": "_mcp\\pre.ps1",
+      "size": 19645,
+      "mtime": "2026-11-17 11:23:23"
+    },
+    {
+      "rel": "_mcp\\start_host.ps1",
+      "size": 3276,
+      "mtime": "2026-11-17 11:23:36"
+    },
+    {
+      "rel": "_mcp\\state\\host_exit.json",
+      "size": 106,
+      "mtime": "2026-11-17 11:37:19"
+    },
+    {
+      "rel": "_mcp\\state\\host_heartbeat.json",
+      "size": 100,
+      "mtime": "2026-11-17 11:37:17"
+    },
+    {
+      "rel": "_mcp\\state\\host_ready.json",
+      "size": 457,
+      "mtime": "2026-11-17 11:24:11"
+    },
+    {
+      "rel": "_mcp\\state\\STOP",
+      "size": 0,
+      "mtime": "2026-11-17 11:37:19"
+    },
+    {
+      "rel": "_mcp\\stop_host.ps1",
+      "size": 657,
+      "mtime": "2026-11-17 11:23:36"
+    },
+    {
+      "rel": "_rules\\AGENTS.md",
+      "size": 23087,
+      "mtime": "2026-11-17 11:23:08"
+    },
+    {
+      "rel": "_rules\\K2.md",
+      "size": 2884,
+      "mtime": "2026-11-17 11:23:09"
+    }
+  ],
+  "extra": [
+    {
+      "rel": "qa/work_before_cache_diagnosis.blend",
+      "size": 1375009,
+      "mtime": "2026-11-17 11:30:02",
+      "sha256": "517e044d0979af35621e41b8b4980dc3ba70675a0924c631b1654d4ee50b6c10"
+    },
+    {
+      "rel": "ref/1614_3588154883786494088.mp4",
+      "size": 5935383,
+      "mtime": "2026-11-12 01:58:57",
+      "sha256": "42b4b556de141650619f554216766f2009a2b0a81eb9759b12ba24e71797f671"
+    },
+    {
+      "rel": "ref/K2_006A01_g1_flail_r2_L7.mp4",
+      "size": 1996379,
+      "mtime": "2026-11-14 01:51:16",
+      "sha256": "493ded7df5b940d10173a3c3bf37a8abd0ade8a12ab56bc16d86a551ccac7a50"
+    },
+    {
+      "rel": "ref/K2_006A01_g1_phys_L7.mp4",
+      "size": 1770112,
+      "mtime": "2026-11-12 10:44:55",
+      "sha256": "80e3d7eefd240f2b9fa8b24a11d86195be183ce3fe0f1e820a5a8bf39a0b8823"
+    },
+    {
+      "rel": "work/assets/C18/CHR-0001_zhujiao_Rig.blend",
+      "size": 258374,
+      "mtime": "2026-10-28 12:55:12",
+      "sha256": "ff7f0abccca3e9ef8da7fd45a0c53685c16c2cb0d0cea87b30bb318eb4a6f03a"
+    },
+    {
+      "rel": "work/assets/C18/CHR-0004_kulou01.blend",
+      "size": 235248,
+      "mtime": "2026-10-28 12:55:12",
+      "sha256": "f01e397140390c82c69a27180143aecd858423f8569c8796381a76a9ee68c4f5"
+    },
+    {
+      "rel": "work/assets/C18/CHR-0005_kulou02.blend",
+      "size": 207076,
+      "mtime": "2026-10-28 12:55:12",
+      "sha256": "dbcf40587879b1d3fb1bb78f30ebedf5ea7b2b291d9e179836b42cfd57d9d4ce"
+    },
+    {
+      "rel": "work/assets/C18/CHR-0010_Model_basketball_leader_monster.blend",
+      "size": 253521,
+      "mtime": "2026-10-28 12:55:12",
+      "sha256": "bdddc0d75cb3d6446a54dba80c6e63d392c4f0c2ac8840df834119c1dcd442ad"
+    },
+    {
+      "rel": "work/K2_006A01_greybox_g1_flail.blend",
+      "size": 1374991,
+      "mtime": "2026-11-17 11:31:39",
+      "sha256": "16f6627be1a01c2941d1824fd63d0773867688a6db290d3351fa7f402900d6a8"
+    },
+    {
+      "rel": "work/K2_SCN01_modules_v3e_r9.blend",
+      "size": 545738,
+      "mtime": "2026-10-29 23:24:18",
+      "sha256": "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399"
+    }
+  ]
+}

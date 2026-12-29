@@ -1,0 +1,84 @@
+{
+  "stage": "G1_FLAIL_r3",
+  "session": "01a1d8f4-b7e5-7a20-a735-2dbf6d04e946",
+  "result": "FAIL",
+  "reason": "Mandatory stop: Blender host EXCEPTION_ACCESS_VIOLATION / WinError 10054 during the final cache persistence check.",
+  "silent_playback": {
+    "performed": true,
+    "evidence": "qa/g5_playback.json",
+    "wall_clock_sec": 9.203697,
+    "ffplay_exited": true
+  },
+  "small_screen": {
+    "performed": true,
+    "method": "Inspected the rendered keyframe contact sheet at 240 px per film frame.",
+    "evidence": "qa/keyframe_contact_sheet.png",
+    "observations": "Single large ball and continuous links are readable; visible grip is in the hand; furniture fragments and wall breach are visible."
+  },
+  "keyframe_contact_sheet": {
+    "performed": true,
+    "evidence": "qa/keyframe_contact_sheet.png",
+    "frames": [
+      1,
+      19,
+      24,
+      31,
+      36,
+      47,
+      53,
+      69,
+      75,
+      78,
+      84,
+      106,
+      116,
+      160,
+      210,
+      240,
+      246,
+      257,
+      265,
+      270
+    ]
+  },
+  "greybox": {
+    "image_texture_nodes": 0,
+    "materials": "untextured grayscale",
+    "seedance_called": false
+  },
+  "camera": {
+    "film_camera_class": "oblique_perspective_follow",
+    "is_straight_down_ortho": false,
+    "r2_camera_per_frame_matrix_max_delta": 0
+  },
+  "hand_attachment": true,
+  "grip_to_hand_max_error_m": 0.00022710320810739195,
+  "furniture_hits": 7,
+  "furniture_contact_schedule_consistent_with_final_bake": true,
+  "wall_contact_frame": 106,
+  "wall_contact_sec": 3.5,
+  "collision_hits": 0,
+  "local_clearance_adjustment": {
+    "object": "K2G1_Skeleton_06",
+    "before": [
+      20.399999618530273,
+      6.599999904632568,
+      0.0
+    ],
+    "after": [
+      20.389999389648438,
+      6.610000133514404,
+      0.0
+    ],
+    "delta_m": [
+      -0.01,
+      0.01,
+      0
+    ],
+    "reason": "F1-F20 capsule overlapped DESK_WORK.002 by 0.00472215 m; stationary non-hero actor local clearance correction. Hero approved path unchanged."
+  },
+  "pending": [
+    "Persisted physics cache and reopening the last saved work file were not verified after the host failure.",
+    "Overall stage acceptance remains FAIL, regardless of completed film and G5 evidence."
+  ]
+}

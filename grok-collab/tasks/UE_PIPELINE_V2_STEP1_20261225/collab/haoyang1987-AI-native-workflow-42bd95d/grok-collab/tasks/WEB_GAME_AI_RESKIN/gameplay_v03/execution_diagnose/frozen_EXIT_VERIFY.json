@@ -1,0 +1,50 @@
+{
+  "result": "FAIL",
+  "session": "01a2132e-7901-7de0-81b1-5f3796ac5fef",
+  "stage": "VERIFY",
+  "reason": "LOCAL_BROWSER_GAMEPLAY_BLOCKED",
+  "detail": "Chrome 与 Edge 均报告 GPU 子进程退出（-1073741790）和页面目标崩溃，未获得游戏画面与实拖证据。",
+  "modify_policy_false_positive": true,
+  "evidence": [
+    {
+      "check": "本轮核验结论",
+      "path": "STATUS_VERIFY.md",
+      "sha256": "0bf48e9577a4fcad97b85daeb8d90b5f67d99904ca617d4f29cb2afd9c3f67d1"
+    },
+    {
+      "check": "模型、档位、工作区及权限",
+      "path": "HEADER_VERIFY.json",
+      "sha256": "e57b23dc2c721ffcdde16edd9abb10c59ba575e836cc93f0f11adc45de42c99d"
+    },
+    {
+      "check": "批准配置逐项比对和源文件绑定",
+      "path": "evidence_verify/CONFIG_COMPARE.json",
+      "sha256": "d0ef48de76694b6394607357822b424999812693eaf55c5696ef210ebb096565"
+    },
+    {
+      "check": "三房、双资源、三级球、仓棚、物理与输入重播",
+      "path": "evidence_verify/LOGIC_REPLAY.json",
+      "sha256": "62b424394fa902df7aeb227613b47135ab80b63d63df8053b4d429530eee2cf5"
+    },
+    {
+      "check": "本机服务与 Chrome 实玩故障",
+      "path": "evidence_verify/BROWSER_chrome.json",
+      "sha256": "9e6996a9d3b045b23e018390133dc35c276e4043dd229f453c75e089cd6418cf"
+    },
+    {
+      "check": "本机服务与 Edge 实玩故障",
+      "path": "evidence_verify/BROWSER_edge.json",
+      "sha256": "c05cb64b905f8bac8d6055c32b8c5fcd2519b4ced57983e473ab6ded0d956a2f"
+    },
+    {
+      "check": "浏览器取证步骤",
+      "path": "evidence_verify/browser-probe.mjs",
+      "sha256": "26e12b9c24823141f2027c162ce44456c5b1a1a68c15d35bbe05df0cbd60bdf0"
+    },
+    {
+      "check": "前次正式 MODIFY FAIL 的触发原因及保全哈希",
+      "path": "evidence_verify/MODIFY_FAIL_REVIEW.json",
+      "sha256": "2755a8ebacfdbb6bce298e767faafb5064029d719f9f74bc12ffecd7936cab4c"
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "receipt": "MAC_PRECHECK",
+  "stage": "IMPLEMENT_v1_3_EFFECT_2",
+  "decision": "mac_unavailable_locked_precheck_returned",
+  "implementation_started": false,
+  "workdir_created": false,
+  "brief_written": false,
+  "lock_written": false,
+  "session_started": false,
+  "machine_label": "HaoyangMacBook Pro",
+  "machineId": "1c4e281f-300d-4b31-ae1e-6f044a08cd59",
+  "connected": true,
+  "online": true,
+  "uname": "Darwin HaoyangMacBook-Pro.local 25.6.0 Darwin Kernel Version 25.6.0: Fri Jul 31 19:18:49 PDT 2026; root:xnu-12377.161.14~5/RELEASE_ARM64_T6000 arm64",
+  "whoami": "zhaohaoyang",
+  "user": "zhaohaoyang",
+  "home": "/Users/zhaohaoyang",
+  "checked_at_asia_shanghai": "2026-11-29T08:15:09+08:00",
+  "mac_now_iso": "2026-11-29T08:15:09.033873+08:00",
+  "locked": true,
+  "lock_evidence": {
+    "IOConsoleLocked": "Yes",
+    "CGSSessionScreenIsLocked": "Yes",
+    "CGSSessionScreenLockedTime_raw": 1795785230,
+    "CGSSessionScreenLockedTime_asia_shanghai": "2026-11-27T21:13:50+08:00",
+    "kCGSSessionOnConsoleKey": "Yes",
+    "kCGSessionLoginDoneKey": "Yes",
+    "kCGSSessionUserNameKey": "zhaohaoyang",
+    "kCGSSessionUserIDKey": 501,
+    "kCGSSessionIDKey": 257,
+    "CGSSessionUniqueSessionUUID": "9D3CC698-2733-400A-9FD0-77C5D8FC5BBB",
+    "IOConsoleUsers_record": "{\"kCGSSessionOnConsoleKey\"=Yes,\"kSCSecuritySessionID\"=100023,\"kCGSSessionSystemSafeBoot\"=No,\"kCGSessionLoginDoneKey\"=Yes,\"kCGSSessionIDKey\"=257,\"kCGSSessionUserNameKey\"=\"zhaohaoyang\",\"kCGSSessionGroupIDKey\"=20,\"CGSSessionUniqueSessionUUID\"=\"9D3CC698-2733-400A-9FD0-77C5D8FC5BBB\",\"CGSSessionScreenLockedTime\"=1795785230,\"kCGSessionLongUserNameKey\"=,\"CGSSessionScreenIsLocked\"=Yes,\"kCGSSessionAuditIDKey\"=100023,\"kCGSSessionLoginwindowSafeLogin\"=No,\"kCGSSessionUserIDKey\"=501}",
+    "loginwindow": {
+      "user": "zhaohaoyang",
+      "pid": 436,
+      "started": "21Sep26",
+      "command": "/System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow console"
+    },
+    "ScreenSaverEngine_present": false
+  },
+  "official_cli": {
+    "available": true,
+    "not_used_because": "Mac screen is locked; ruling forbids starting implementation when Mac is locked, even if official CLI exists. Version recorded for precheck only.",
+    "chatgpt_app": {
+      "path": "/Applications/ChatGPT.app",
+      "CFBundleIdentifier": "com.openai.codex",
+      "CFBundleName": "ChatGPT",
+      "CFBundleShortVersionString": "26.1120.50957",
+      "CFBundleVersion": "30866"
+    },
+    "official_exe": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
+    "official_exe_type": "Mach-O 64-bit executable arm64",
+    "official_exe_mtime_local": "2026-11-24 16:50",
+    "official_exe_size_bytes": 298503808,
+    "official_exe_sha256": "e1c3d034b7fd295d160d6ab412357f9c54241c8ed7a2a861f4730b8a4dd88ddb",
+    "official_wrapper": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex",
+    "official_wrapper_type": "POSIX shell script text executable, ASCII text",
+    "official_wrapper_sha256": "50ab38ba21d0d9f8346f32f41848382f15b556190f3c7a07e885a4fb73e379c8",
+    "official_wrapper_points_to": "../CodexCLI.app/Contents/MacOS/codex",
+    "codex_package_json": {
+      "path": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/codex-package.json",
+      "version": "0.171.0-alpha.13.2",
+      "target": "aarch64-apple-darwin",
+      "variant": "codex",
+      "entrypoint": "bin/codex"
+    },
+    "version_command": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex --version",
+    "version_stdout_raw": "codex-cli 0.171.0-alpha.13.2",
+    "wrapper_version_stdout_raw": "codex-cli 0.171.0-alpha.13.2",
+    "other_apps_present_not_used": [
+      "/Applications/ChatGPT Classic.app",
+      "/Applications/Codex Taskboard.app"
+    ]
+  },
+  "rejected_path_codex": {
+    "used": false,
+    "reason": "Ruling forbids ~/.local/bin/codex or unofficial private copies as the official exe.",
+    "which_codex": "/Users/zhaohaoyang/.local/bin/codex",
+    "symlink_target": "../lib/node_modules/@openai/codex/bin/codex.js",
+    "resolved": "/Users/zhaohaoyang/.local/lib/node_modules/@openai/codex/bin/codex.js",
+    "npm_package": "@openai/codex",
+    "npm_version": "0.169.0"
+  },
+  "reason": "Company PC still locked. Mac is online and has official ChatGPT.app Codex CLI (codex-cli 0.171.0-alpha.13.2), but the Mac screen is locked (IOConsoleLocked=Yes, CGSSessionScreenIsLocked=Yes; lock time 2026-11-27 21:13:50 Asia/Shanghai). Per ruling: do not unlock, do not steal foreground, do not start implementation, do not change home-PC sandbox policy, do not start on home PC. Return precheck for Jarvis to decide.",
+  "peer_machines": {
+    "company_pc": {
+      "label": "BJQJPC-0853",
+      "machineId": "d812de87-cbd5-4df2-999c-d02ba6616ca1",
+      "online": true,
+      "locked": true,
+      "checked_at_asia_shanghai": "2026-11-29T08:14:20+08:00",
+      "logonui_pid": 66460,
+      "receipt": "COMPANY_PC_STATUS_20261129T081420.json"
+    },
+    "home_pc": {
+      "label": "WIN-20261115RFX",
+      "machineId": "087ab802-b470-4619-a432-169f1d9776e8",
+      "online": true,
+      "locked": false,
+      "checked_at_asia_shanghai": "2026-11-29T08:15:09+08:00",
+      "implementation_started": false,
+      "receipt": "HOME_PC_STATUS_20261129T081509.json"
+    }
+  },
+  "discipline": {
+    "no_resume_old_sessions": true,
+    "did_not_use_probe_session_01a2249e": true,
+    "did_not_start_on_home_pc": true,
+    "did_not_change_sandbox_policy": true,
+    "did_not_change_global_config": true,
+    "did_not_use_danger_full_access_or_bypass": true,
+    "did_not_unlock_or_steal_foreground": true,
+    "did_not_write_effect2_brief_or_lock": true,
+    "did_not_modify_old_exit_lock_zip_or_probe_originals": true,
+    "did_not_create_routine": true,
+    "did_not_notify_haoyang": true,
+    "did_not_send_to_jarvis": true
+  }
+}

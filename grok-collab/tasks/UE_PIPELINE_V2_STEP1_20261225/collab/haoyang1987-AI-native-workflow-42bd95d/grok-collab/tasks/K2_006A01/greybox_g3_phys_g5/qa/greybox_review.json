@@ -1,0 +1,70 @@
+{
+  "session": "01a1d495-2825-7cf1-bef7-dd49dc2db98a",
+  "stage": "G3_PHYS",
+  "checked_at": "2026-11-13T19:31:24.865375+08:00",
+  "result": "FAIL",
+  "failures": 1,
+  "failed_gate": "G5实时回放末帧截图未完成",
+  "silent_playback": {
+    "performed": false,
+    "result": "FAIL",
+    "evidence": "qa/g5_playback.json",
+    "wall_clock_sec": 16.417879,
+    "frame_log_count": 480,
+    "ffplay_exited": true,
+    "exit_code": 0
+  },
+  "small_screen": {
+    "performed": true,
+    "result": "PASS_WITH_NOTES",
+    "path": "qa/small_screen_contact.png",
+    "actual_tile_size": [
+      160,
+      200
+    ],
+    "notes": "双头链球、英雄、完整墙与碎块变化可辨；S09局部遮挡与大块堆叠保留为软注。"
+  },
+  "keyframes": {
+    "performed": true,
+    "result": "PASS_WITH_NOTES",
+    "path": "qa/keyframe_contact.png",
+    "notes": "查看12格，包含各镜起止、破前、命中和落地；不能替代实时回放硬门。"
+  },
+  "camera": {
+    "result": "PASS_WITH_NOTES",
+    "path": "qa/camera_visual_review.json"
+  },
+  "collision": {
+    "result": "PASS",
+    "hits": 0,
+    "actor_frames": 2400,
+    "minimum": {
+      "frame": 1138,
+      "time_s": 37.9,
+      "actor": "G3_Skeleton_C18_4",
+      "x": 3.845435380935669,
+      "y": 19.89714813232422,
+      "z": 0.3975680470466614,
+      "capsule_radius": 0.18,
+      "capsule_height": 1.33,
+      "min_margin_m": 0.025014,
+      "nearest_obstacle": "G3_CABINET_FILE.002",
+      "hit": 0,
+      "inside": 0,
+      "dynamic_fragments_excluded": true
+    }
+  },
+  "grey_materials": {
+    "image_texture_nodes": 0,
+    "untextured_grayscale": true
+  },
+  "physics": {
+    "unique_targets": 22,
+    "fragments": 261,
+    "skeletons": 4,
+    "source": "Bullet模拟后逐帧矩阵烘焙",
+    "all_targets_have_visible_fall_and_ground_fragments": true
+  },
+  "g5_end_screenshot_missing": true,
+  "eligible_for_next_stage": false
+}

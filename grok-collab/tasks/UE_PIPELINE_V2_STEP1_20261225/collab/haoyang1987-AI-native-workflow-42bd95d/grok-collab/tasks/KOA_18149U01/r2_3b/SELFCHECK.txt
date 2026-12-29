@@ -1,0 +1,39 @@
+KOA_18149U01 r2.3b SELFCHECK (waiver applied)
+
+OVERALL=PASS
+generated_at=2026-10-31T01:32:12+08:00
+phase_C_done=True
+previous_overall=FAIL
+previous_fail_items=10_WALL_DOOR_occluded_frames_zero,seam_gate
+
+1_sha256sums=PASS
+2_ffprobe=PASS
+3_collision_zero=PASS
+4_camera_clearance=PASS
+5_overlay_zero=PASS
+6_paths=PASS
+6b_B_window_12_24s=PASS
+7_shot_png_count=PASS
+8_base_sha=PASS
+9_framing_gate=PASS
+10_WALL_DOOR_occluded_frames_zero=PASS (WAIVED this round)
+11_hidden_and_scene_unchanged=PASS
+12_ref_measure_evidence=PASS
+seam_gate=PASS (WAIVED this round)
+
+WAIVER (r2.3b only; Jarvis 2026-10-31):
+1) WALL_DOOR: DOOR_JAMB* frames marked unavoidable in precheck are waived, total waived frames <= 20. Measured: 18 frames (track2 A R22_A_SOUTH_DOOR_JAMB_E x12 + track2 B R21_B_DOOR_JAMB_N x6). Walls/cages/solid blockers and hits/penetration remain hard = 0. B_BOSS combat occlusion remains acceptable.
+2) Seam: at the portrait-strip -> full-frame cut only, screen-space Δx does not gate. World-space seam is authoritative (track2 PASS). Track1 screen jump (Δx=79.7px vs limit 20.3px) accepted as matching reference A_s05/B_s01 centre difference; recorded as STATUS deviation.
+
+spliced_track1_sha256=3273486095D303F7B050E7C23DCAF27A53CC63BBA564B464C6C161F00278AAD6
+spliced_track2_sha256=BC182F1060A3D81D69CC741B0F3A6D09EC2F232FFA80D4D9B39ACDD37842127A
+WALL_DOOR_frames_measured=[91, 92, 93, 94, 95, 96, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173]
+WALL_DOOR_waived_count=18
+WALL_DOOR_waived_cap=20
+ACTOR_frames_info=[356, 357, 358, 359, 360]
+unavoidable_precheck_items=3
+shot_png_count=14
+shot_params_rows=14
+ref_measure_missing=0
+no_rerender=True
+paths_scene_r9_unchanged=True

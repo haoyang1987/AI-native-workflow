@@ -1,0 +1,246 @@
+{
+    "session":  "01a2264b-3225-7262-a15f-51d6b54a93f5",
+    "stage":  "SEAM_R1",
+    "hop":  2,
+    "official_stitch_exit":  "PASS",
+    "g5":  "PASS",
+    "g5_pass_count":  3,
+    "created_at":  "2026-11-29T16:19:17.914473+08:00",
+    "s07_gate_time":  "2026-11-29T16:14:08.017949+08:00",
+    "host":  "BJQJPC-0853",
+    "working_directory":  "C:\\Users\\Administrator\\k2_replica\\K2_007A01_seam_r1",
+    "output":  "out/K2_007A01_v0_full_seam_r1.mp4",
+    "output_sha256":  "f9ceeb5f178069db3f1ceb0b4179d81d746b4b89ccc885c354e34cd5d1e8070a",
+    "s07":  "out/K2_007A01_v0_S07_seam_r1.mp4",
+    "s07_sha256":  "45915ec71b3c0eeb3de58282cc3e0cef46de44848496e1c0d5d06ede11b06709",
+    "frame_count":  1525,
+    "duration_seconds":  50.833333,
+    "fps":  30,
+    "resolution":  [
+                       720,
+                       900
+                   ],
+    "no_audio":  true,
+    "collision_hits":  0,
+    "failures":  0,
+    "unresolved_ask":  0,
+    "input_sha256":  {
+                         "film_0_26":  "2a1c82f0b319922c5ab62d8c0ac9abb04fae84901a1ab2cfb5561d486d05c169",
+                         "film_rg6":  "e514d241d51f56fcd4bc4c39512dc9fce7470fb4fd4d6b25b8beede0cb05a7f9",
+                         "film_full_preview":  "32ebe4614b250e0a014d326dc662d5b159a9d153dec7062d495d93ea5538907e",
+                         "work_rg6":  "604f8211f606f8e18186d7c94e66f8eee4e672e288e15c4e6c91aaf3e987ea43",
+                         "work_copy":  "604f8211f606f8e18186d7c94e66f8eee4e672e288e15c4e6c91aaf3e987ea43",
+                         "exit_rg6":  "7cb839a735a110c27f2bdf7a16c47976068e2d4f8cafe02cb70cd620f279e21c",
+                         "status_rg6":  "f1719779435d6bb1714f0f850897a0e322efec71babaed35e9636f5a4d7d0908",
+                         "assembled":  "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297",
+                         "modules":  "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399",
+                         "rule_agents":  "e3f6632dcd15fd9e1424f33ef153eacaa3c877259eba537993a3ae39fd83f34b",
+                         "rule_k2":  "6e0eb753a21f6647ee2fbc77847f207b21dfcc562028434f976cd2dfc40c6505",
+                         "dispatch":  "4c68cfada5a884a7c832272cbe6a1f28119b9d0c73430c9a790927360b05602c"
+                     },
+    "working_blend_sha256":  "112b9f0735b29bf3d5c79023d21b8d78364c81d4ca7e5355e34a5cba9fac1d22",
+    "delivery_destination":  "/workspace/tasks/K2_007A01/greybox_seam_r1/",
+    "box_handoff":  "由收口岗拷贝后交 Jarvis 抽查",
+    "evidence":  [
+                     {
+                         "check":  "正式全片",
+                         "path":  "out/K2_007A01_v0_full_seam_r1.mp4",
+                         "sha256":  "f9ceeb5f178069db3f1ceb0b4179d81d746b4b89ccc885c354e34cd5d1e8070a"
+                     },
+                     {
+                         "check":  "已过门的新 S07",
+                         "path":  "out/K2_007A01_v0_S07_seam_r1.mp4",
+                         "sha256":  "45915ec71b3c0eeb3de58282cc3e0cef46de44848496e1c0d5d06ede11b06709"
+                     },
+                     {
+                         "check":  "可编辑工作副本",
+                         "path":  "work/K2_007A01_seam_r1.blend",
+                         "sha256":  "112b9f0735b29bf3d5c79023d21b8d78364c81d4ca7e5355e34a5cba9fac1d22"
+                     },
+                     {
+                         "check":  "开工全量输入 SHA",
+                         "path":  "qa/hop2/base_sha_before.json",
+                         "sha256":  "97450e403817b2a78a87614784f5d5ff0c14a2fd8e12bf75da42c1c530f64bdf"
+                     },
+                     {
+                         "check":  "出片后输入 SHA",
+                         "path":  "qa/hop2/base_sha_after.json",
+                         "sha256":  "43b3cdeab636282c81c2d1eefed600f1acd3848c798843196353d998aa5357fc"
+                     },
+                     {
+                         "check":  "执行机、会话与官方宿主",
+                         "path":  "qa/hop2/production_host.json",
+                         "sha256":  "dbff640fb7b5bbe2a0f83a9a008ccecbbadd79d38c38765e606b72beff0d15ba"
+                     },
+                     {
+                         "check":  "Blender 后台渲染日志",
+                         "path":  "logs/hop2/blender_s07.log",
+                         "sha256":  "50a391646786b1a4c90bd3ffee15901c55f2d5b4ca0e2f66abcf556dba93344f"
+                     },
+                     {
+                         "check":  "Blender 最终渲染范围",
+                         "path":  "qa/hop2/render_final_result.json",
+                         "sha256":  "1d17de1268cf08950a80cc297bcdc3493a2ee0965f0efa6c595ff41cfb1af12f"
+                     },
+                     {
+                         "check":  "接缝段先行验收",
+                         "path":  "qa/hop2/S07_GATE.json",
+                         "sha256":  "1d6aacad5808363acb2023906af417cb0c135d90ca6d88211e05ca91ddef8d64"
+                     },
+                     {
+                         "check":  "S07 视频规格",
+                         "path":  "qa/hop2/ffprobe_S07.json",
+                         "sha256":  "3603533b83915510166e184e16b0fa5816a93c2a4995cdb059c3800b6dfa778c"
+                     },
+                     {
+                         "check":  "全片视频规格",
+                         "path":  "qa/hop2/ffprobe_full.json",
+                         "sha256":  "b4103973531acd155c3691a35f5324b14e0e186367e66dde73137a5e38e8eb3f"
+                     },
+                     {
+                         "check":  "闭合参考帧与编码交接",
+                         "path":  "qa/hop2/S07_codec.json",
+                         "sha256":  "7cc5bd114bd4416e0715596e6821ded3f7eeaaf7781429477c6a9d544d1b7f13"
+                     },
+                     {
+                         "check":  "冻结片段流拷及逐帧解码汇总",
+                         "path":  "qa/hop2/STITCH_provenance.json",
+                         "sha256":  "0d0b9c052e3ce18dddacf433a5903948e4730496a684cdc01e3de1c09b85b39c"
+                     },
+                     {
+                         "check":  "全片逐帧双 SHA 表",
+                         "path":  "qa/hop2/full_frame_provenance.csv",
+                         "sha256":  "30fc223888c83fa6282ecf4a2801fc96c283fd7b2e7a45c1c0ae0deb2e92d4b8"
+                     },
+                     {
+                         "check":  "软件与 D3D11 硬解比对",
+                         "path":  "qa/hop2/hardware_decode.json",
+                         "sha256":  "622e285955e01c9dae29c69fe100d1845ceda005f1dc7a4d708bbc1a19c67e87"
+                     },
+                     {
+                         "check":  "S07 穿插、主角线、向心位移及相机锁",
+                         "path":  "qa/hop2/S07_collision_summary.json",
+                         "sha256":  "8b0fd2689d85233922b43fe477e1f38150f23be85365c879c3d56b152af2aa8b"
+                     },
+                     {
+                         "check":  "180 帧碰撞与动线明细",
+                         "path":  "qa/hop2/S07_collision_frames.csv",
+                         "sha256":  "a9a7fe2016561e4eece9c37699ccacb157a06d1a0527de8924ac13dc10c20384"
+                     },
+                     {
+                         "check":  "前排受击移除与后排前压",
+                         "path":  "qa/hop2/S07_motion.json",
+                         "sha256":  "5b83730a0514f41093cfbbb6a365470046e286271cfb6927586fbce1d966d5f6"
+                     },
+                     {
+                         "check":  "S07 俯视动线",
+                         "path":  "qa/hop2/S07_topview.png",
+                         "sha256":  "5c58a33e5b9cdf64f55b622e7e9c8f2b2783126727cd2315c9f45f36d1e54216"
+                     },
+                     {
+                         "check":  "首帧武器门投影和巨怪边界",
+                         "path":  "qa/hop2/opening_geometry.json",
+                         "sha256":  "ac9efe4aae194e4532ceef05065185fe61c167c5c968c526b351f4156e0b869d"
+                     },
+                     {
+                         "check":  "尸潮距离、灰阶材质与轨迹取样",
+                         "path":  "qa/hop2/shot_evidence.json",
+                         "sha256":  "4faaf9558af5b2d23614277f427c17344515ce70d0a7b8a3504c44a9be068c60"
+                     },
+                     {
+                         "check":  "冻结机位与镜头参数",
+                         "path":  "qa/hop2/camera_shots.csv",
+                         "sha256":  "2a014c8935f8776600a25df1704fbe19045494e7d9caa22bf5d56f1aee44b0a2"
+                     },
+                     {
+                         "check":  "第 781 帧修复对照",
+                         "path":  "qa/hop2/S07_opening_reference.png",
+                         "sha256":  "53602be98944f7ab29042b150f74842219adcf9261f7ec83cc44042391ac4381"
+                     },
+                     {
+                         "check":  "26 秒接缝两侧",
+                         "path":  "qa/hop2/S07_seam_26s.png",
+                         "sha256":  "629a06b32cc4917e4f35edd6a3fcaabd402f99fe30552a0a874e84c3627a6767"
+                     },
+                     {
+                         "check":  "32 秒接缝两侧",
+                         "path":  "qa/hop2/S07_seam_32s.png",
+                         "sha256":  "d9acc9cd49aac4cf1c79dad1b1b073bc785bdeaaab88d46c19a52e68124b1f42"
+                     },
+                     {
+                         "check":  "正式全片两切点对照",
+                         "path":  "qa/hop2/full_cut_comparison.png",
+                         "sha256":  "8ab6a9a0fa656117127a830e84d5a469898e1aa4df0000428975aee257f36b0b"
+                     },
+                     {
+                         "check":  "接缝相邻帧及 RG6 同帧差值",
+                         "path":  "qa/hop2/S07_seam_image_metrics.json",
+                         "sha256":  "049a6ad02bb941fca866afe764c1f2a18fe2ec3490c776cfc7e4b19fe3146436"
+                     },
+                     {
+                         "check":  "S07 静音播放记录",
+                         "path":  "qa/hop2/ffplay_s07.json",
+                         "sha256":  "eeb551ccb3cf97ed2e7131a89b8a9288fdb961b712b963d3d581308d1f443a12"
+                     },
+                     {
+                         "check":  "S07 实际小屏窗口",
+                         "path":  "qa/hop2/ffplay_s07_private_window.png",
+                         "sha256":  "38b27aca92d1b5b744a74a6985a93c02e08287115422735878c4cc44217dc633"
+                     },
+                     {
+                         "check":  "S07 联系表",
+                         "path":  "qa/hop2/S07_contact.png",
+                         "sha256":  "178c97179b4797eb48cf1497bbb1cd202c0a88ecd82f74c5fa25e81ed1e19a0e"
+                     },
+                     {
+                         "check":  "S07 观感复核",
+                         "path":  "qa/hop2/S07_visual_review.json",
+                         "sha256":  "bb9ea407c7f7661d275df9a6280e4d8586a709dddc48e3fc6e68ad24bdb596ec"
+                     },
+                     {
+                         "check":  "G5 三项",
+                         "path":  "qa/greybox_review.json",
+                         "sha256":  "ada7fd5e305c5f11e407ac38e038fa810aed2670a8fa10aab64b6d5f4ad86841"
+                     },
+                     {
+                         "check":  "全片静音播放记录",
+                         "path":  "qa/hop2/ffplay_full.json",
+                         "sha256":  "d1b27fb8972baa7e63cb79e243b8a4b2971b88ecd878dcdff9b8ea6fe989b4bf"
+                     },
+                     {
+                         "check":  "全片 ffplay 日志",
+                         "path":  "logs/hop2/ffplay_full.log",
+                         "sha256":  "2475dd0dfc1181705622041ec688c181ec23095e5e4aa2652b374fa74ff6cb6f"
+                     },
+                     {
+                         "check":  "全片实际小屏窗口留帧",
+                         "path":  "qa/hop2/ffplay_full_private_window.png",
+                         "sha256":  "f1ee47659a2eda4725533d8eb256ab3149b04471e4aac4c2a52eeedaac89f56b"
+                     },
+                     {
+                         "check":  "G5 全片关键帧",
+                         "path":  "qa/hop2/G5_full_contact.png",
+                         "sha256":  "b60f105a545bd0105fbd5a984063836f26c4b6336de3460885a95cf90be9b726"
+                     },
+                     {
+                         "check":  "全片 S07–S10 参考对照",
+                         "path":  "qa/hop2/full_shot_reference.png",
+                         "sha256":  "478bd342ca62d6d6122cdffbddad8ebc8527e3e0be36a623d88263bf0eeb9130"
+                     },
+                     {
+                         "check":  "中文 STATUS UTF-8 回读",
+                         "path":  "STATUS.md",
+                         "sha256":  "e4a97d6399a13b754d558c3e27c56193f4fe6030025ab1c5db5f0d5ea6a40488"
+                     }
+                 ],
+    "result":  "FAIL",
+    "runner_gate_failures":  [
+                                 "missing required evidence out\\K2_007A01_v0_full_seam_r1.mp4",
+                                 "missing required evidence qa\\ffprobe.json",
+                                 "missing required evidence qa\\base_sha_before.json",
+                                 "missing required evidence qa\\base_sha_after.json",
+                                 "missing required evidence qa\\greybox_review.json",
+                                 "missing required evidence STATUS.md",
+                                 "missing required evidence work\\K2_007A01_seam_r1.blend"
+                             ]
+}

@@ -1,0 +1,5 @@
+# 'function AM(' total=1
+
+----- L4577 -----
+"won"?"城门守住了":"防线被突破",it("sgResultText").textContent=`${ht.time.toFixed(1)} 秒 · 主炮击倒 ${ht.mainKills} 人
+${ht.phase==="won"?"剩余耐久 "+ht.hp+" / "+xt.gate.hp:"试着先横扫左路密集敌阵，再补扫中路。"}`,mM!==ht))if(mM=ht,qn){let t=JSON.stringify(jc(ht))===JSON.stringify(bs.result);it("sgCompare").textContent=t?"对照一致：用时、耐久、命中结果与上次相同。":"重播完成；上次记录未到结算，或本次结果不同。",qn=null}else gM(),it("sgCompare").textContent="操作已记录。切换外观后可重播对照。"}function AM(i){let e=Math.min(.06,(i-Jm)/1e3);if(Jm=i,!$r&&!Qn&&ht.phase==="running")for(qh+=e;qh>=Lu;){if(qn)for(;pm<qn.trace.length&&qn.trace[pm].tick<=ht.tick;){let t=qn.trace[pm++];Xm(ht,t.held,t)}aJ(ht),qh-=Lu}BM(),Fo?.render(ht,{guide:$p,reticle:!0}),requestAnimationFrame(AM)}var it,RM,xt,ht,Fo,Qn,$r,Vp,$p,Dm,bs,qn,pm,qh,Jm,dM,Ho,Xp,ul,Dt,Ma,Za,xs,yo,aD,Op,mM,MM=be(()=>{eR();oM();Wp();vo();document.titl

@@ -1,0 +1,91 @@
+{
+  "stage": "STITCH",
+  "method": "stream_copy",
+  "order": [
+    "G1_PHYS",
+    "G2_PHYS",
+    "G3_PHYS"
+  ],
+  "cuts": [
+    {
+      "timestamp": "9.000s",
+      "time_seconds": 9.0,
+      "from": "G1_PHYS",
+      "to": "G2_PHYS",
+      "after_frame_1based": 270,
+      "last_frame_0based": 269,
+      "first_frame_0based": 270,
+      "first_frame_pts": 138240,
+      "first_frame_pts_seconds": 9.0,
+      "description": "已批准切镜：L7→L10"
+    },
+    {
+      "timestamp": "24.000s",
+      "time_seconds": 24.0,
+      "from": "G2_PHYS",
+      "to": "G3_PHYS",
+      "after_frame_1based": 720,
+      "last_frame_0based": 719,
+      "first_frame_0based": 720,
+      "first_frame_pts": 368640,
+      "first_frame_pts_seconds": 24.0,
+      "description": "已批准切镜：L10→L11"
+    }
+  ],
+  "sources": [
+    {
+      "segment": "G1_PHYS",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_stitch_phys\\ref\\K2_006A01_g1_phys_L7.mp4",
+      "original_path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_phys\\out\\K2_006A01_g1_phys_L7.mp4",
+      "sha256_locked": "80e3d7eefd240f2b9fa8b24a11d86195be183ce3fe0f1e820a5a8bf39a0b8823",
+      "sha256_before": "80e3d7eefd240f2b9fa8b24a11d86195be183ce3fe0f1e820a5a8bf39a0b8823",
+      "original_sha256_before": "80e3d7eefd240f2b9fa8b24a11d86195be183ce3fe0f1e820a5a8bf39a0b8823",
+      "start_seconds": 0,
+      "end_seconds": 9,
+      "frame_start_0based": 0,
+      "frame_end_0based": 269,
+      "sha256_after": "80e3d7eefd240f2b9fa8b24a11d86195be183ce3fe0f1e820a5a8bf39a0b8823",
+      "original_sha256_after": "80e3d7eefd240f2b9fa8b24a11d86195be183ce3fe0f1e820a5a8bf39a0b8823"
+    },
+    {
+      "segment": "G2_PHYS",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_stitch_phys\\ref\\K2_006A01_g2_phys_L10.mp4",
+      "original_path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g2_phys\\out\\K2_006A01_g2_phys_L10.mp4",
+      "sha256_locked": "0c5b845c4734b3124ff7f6a1093a751d18b191153ad7127feb23922ebd682237",
+      "sha256_before": "0c5b845c4734b3124ff7f6a1093a751d18b191153ad7127feb23922ebd682237",
+      "original_sha256_before": "0c5b845c4734b3124ff7f6a1093a751d18b191153ad7127feb23922ebd682237",
+      "start_seconds": 9,
+      "end_seconds": 24,
+      "frame_start_0based": 270,
+      "frame_end_0based": 719,
+      "sha256_after": "0c5b845c4734b3124ff7f6a1093a751d18b191153ad7127feb23922ebd682237",
+      "original_sha256_after": "0c5b845c4734b3124ff7f6a1093a751d18b191153ad7127feb23922ebd682237"
+    },
+    {
+      "segment": "G3_PHYS",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_stitch_phys\\ref\\K2_006A01_g3_phys_L11.mp4",
+      "original_path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g3_phys\\out\\K2_006A01_g3_phys_L11.mp4",
+      "sha256_locked": "043a94f720d0a47fc7e5aa2752b910b60495c38da5d1c213a18822aa4579b39a",
+      "sha256_before": "043a94f720d0a47fc7e5aa2752b910b60495c38da5d1c213a18822aa4579b39a",
+      "original_sha256_before": "043a94f720d0a47fc7e5aa2752b910b60495c38da5d1c213a18822aa4579b39a",
+      "start_seconds": 24,
+      "end_seconds": 40,
+      "frame_start_0based": 720,
+      "frame_end_0based": 1199,
+      "sha256_after": "043a94f720d0a47fc7e5aa2752b910b60495c38da5d1c213a18822aa4579b39a",
+      "original_sha256_after": "043a94f720d0a47fc7e5aa2752b910b60495c38da5d1c213a18822aa4579b39a"
+    }
+  ],
+  "source_hashes_unchanged": true,
+  "timeline_check": {
+    "result": "PASS",
+    "packet_count": 1200,
+    "decoded_frame_count": 1200,
+    "time_base": "1/15360",
+    "presentation_grid": "30/1",
+    "presentation_timestamps_unique": true,
+    "presentation_timestamps_complete": true,
+    "decode_timestamps_strictly_increasing": true,
+    "extra_frames": 0
+  }
+}

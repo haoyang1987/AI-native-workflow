@@ -1,0 +1,36 @@
+{
+  "result": "FAIL",
+  "state": "waiting_ask",
+  "stage": "SEAM_R1",
+  "session": "01a22570-c9e8-7b61-b4ff-96a72da44129",
+  "hop": 1,
+  "reason": "Windows 控制台锁屏，执行机路径待 Jarvis 决定。",
+  "halted_at": "preflight",
+  "g5": "not_run",
+  "stitch": "not_run",
+  "full_film_sha256": null,
+  "failures": 1,
+  "input_digest_mismatches": 0,
+  "evidence": [
+    {
+      "check": "输入锁与起点副本 SHA256",
+      "path": "qa/base_sha_before.json",
+      "sha256": "87ccddac0976cd5236432b11e20ca2b001260387f35def3eac2989a7869fde06"
+    },
+    {
+      "check": "执行机、9876 归属及 6.000 秒帧型",
+      "path": "qa/seam_r1_preflight.json",
+      "sha256": "090da8ffb2b3e2b84721b8e18d423871e423b2210193bcd83c89487563b506f3"
+    },
+    {
+      "check": "执行机待决",
+      "path": "ASK_SEAM_R1.json",
+      "sha256": "edac803b43e2c74578c69008e715cefe293cfd9f90fa656e4b617163d8728ac5"
+    },
+    {
+      "check": "预检与交付状态",
+      "path": "STATUS.md",
+      "sha256": "0d0ceb739a206c2159d688025e277dde0ea364a6293e940489b03d8e987a15a0"
+    }
+  ]
+}

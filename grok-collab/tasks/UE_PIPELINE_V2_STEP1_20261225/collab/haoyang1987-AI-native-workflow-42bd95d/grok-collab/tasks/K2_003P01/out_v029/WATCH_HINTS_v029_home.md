@@ -1,0 +1,17 @@
+# WATCH_HINTS K2B v0.2.9（家里 PC 重开，2026-11-04 16:00 Asia/Shanghai）
+- 机：家里 PC Haoyang，machineId=bf0da956-5960-4ecc-9262-e5ad29506691（PowerShell 环境；与 AI_BOARD S1r2 并行，勿碰 C:\Users\Admin\Documents\Codex\ai_board_s1r2\）
+- runner 目录：C:\Users\Admin\Documents\Codex\k2b_v0_2_9\ （run_k2b_v0_2_9.ps1 / start_k2b_v0_2_9.ps1，PS 隐藏 detached）
+- 工程：C:\Users\Admin\playable_k2\k2b_v0_2_9\ （v0.2.7 干净复制；只读底座 C:\Users\Admin\playable_k2\k2b_v0_2_7\；对照 v0.2.4 dist 在 ...\k2b_v0_2_4\dist\）
+- 档：gpt-6.1-sol / max / service_tier=default；满载同档 600s 重试，最多 36 轮，用尽 EXIT FAIL BLOCKED
+- wrapper_pid=18980；session=01a1a592-530c-7741-922a-cc1d0332da13（HEADER r1 16:00:07）
+- 锁（含 heartbeat，每 600s）：C:\Users\Admin\Documents\Codex\k2b_v0_2_9\RUNNING.lock 与 C:\Users\Admin\playable_k2\k2b_v0_2_9\RUNNING.lock；EXIT 时两锁删除
+- 日志：runner\codex_k2b029.runner.log（看 HEADER/ATTEMPT_END/WAIT/GATE/EXIT 行）；codex_k2b029.log.err 只 tail，勿全读（会很大）
+- PROGRESS：工程根 PROGRESS_v029.md（ALL_DONE 为 Codex 完成标记）
+- EXIT：C:\Users\Admin\Documents\Codex\k2b_v0_2_9\EXIT_k2b029.flag（ASCII；读取一律 utf-8-sig + strip BOM 再判首行）
+- 产物：截图 ...\k2b_v0_2_9\shots_v0_2_9\（K2B029_05a/05b/05c、shots_log.json、acc_v029_base.json、acc_v029.json、bot_v029.json）；STATUS 工程根 STATUS_K2_003P01_K2B_v0.2.9.md
+- zip：C:\Users\Admin\Documents\Codex\k2b_v0_2_9\box_sync\xfer_k2b029.zip + box_sync_manifest.json（仅硬门过才生成）
+- 拉回：EXIT 出现后 CopyToBox(machineId 上, computer_path=上述 zip) → box /workspace/tasks/K2_003P01/out_v029/xfer_k2b029_home.zip；同时拉 EXIT flag、runner.log、gate_summary_k2b029.txt；box 解压核 manifest sha。不要覆盖旧包。
+- 快查命令（PC PowerShell）：Get-Content C:\Users\Admin\Documents\Codex\k2b_v0_2_9\codex_k2b029.runner.log -Tail 15; Get-Process -Id 18980
+- 家里版与公司版差异：路径 Administrator→Admin、runner 目录换到 Documents\Codex；保护清单剪到家里 PC 实有的 38 个文件；runtime/acc_base/shots/bot 的 puppeteer 路径改写后重算锁 SHA（改写前与公司锁逐一核对一致）；Codex 前加 BOM 门禁自检（BOM+FAIL 必 FAIL）。硬门其余原样。
+- prev 留档：box out_v029/prev_EXIT_k2b029.flag、out_v029/prev_companypc/；公司 PC C:\Users\Administrator\k2b_v0_2_9\prev_EXIT_k2b029.flag；box 旧锁 RUNNING.lock.v029_companypc_fail.bak
+- box 副本：/workspace/tasks/K2_003P01/_pc_runner_v029_home/（home_stage/ 为下发版，build_home.py/adapt_runner.py 为改编脚本，company/ 为公司版原件）

@@ -1,0 +1,30 @@
+{
+  "receipt": "COMPANY_PC_STATUS_20261129T081420",
+  "note": "Live recheck for IMPLEMENT_v1_3_EFFECT_2. Does not overwrite COMPANY_PC_STATUS.json (08:03:35 original).",
+  "machine_label": "BJQJPC-0853",
+  "machineId": "d812de87-cbd5-4df2-999c-d02ba6616ca1",
+  "connected": true,
+  "online": true,
+  "checked_at_asia_shanghai": "2026-11-29T08:14:20+08:00",
+  "checked_at_iso": "2026-11-29T08:14:20.6513206+08:00",
+  "whoami": "win-gbfb1h6d049\\administrator",
+  "computername": "WIN-GBFB1H6D049",
+  "command": "powershell -NoProfile -Command 'Get-Date -Format o; $env:COMPUTERNAME; whoami; tasklist /FI ''IMAGENAME eq LogonUI.exe'''",
+  "tasklist_raw": [
+    "Image Name                     PID Session Name        Session#    Mem Usage",
+    "========================= ======== ================ =========== ============",
+    "LogonUI.exe                  66460 Console                    1     80,868 K"
+  ],
+  "logonui_present": true,
+  "logonui": {
+    "image": "LogonUI.exe",
+    "pid": 66460,
+    "session_name": "Console",
+    "session": 1,
+    "mem": "80,868 K"
+  },
+  "same_pid_as_080335": true,
+  "locked": true,
+  "implementation_started": false,
+  "reason": "Company PC still locked (LogonUI.exe PID 66460). Per ruling: do not unlock, do not steal foreground, do not start IMPLEMENT_v1_3_EFFECT_2 on company PC. Switch to Mac precheck."
+}

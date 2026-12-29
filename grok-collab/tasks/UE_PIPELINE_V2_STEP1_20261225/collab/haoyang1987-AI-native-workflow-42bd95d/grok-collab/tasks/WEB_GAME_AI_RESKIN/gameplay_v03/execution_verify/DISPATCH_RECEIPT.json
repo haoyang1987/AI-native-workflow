@@ -1,0 +1,90 @@
+{
+  "stage": "VERIFY",
+  "status": "HEADER_OK_ENQUEUED",
+  "note": "本阶段只入队并实核HEADER后交回；未等完整核验，未出包，未录屏，未重开制作，未自建例程，未换机，未启T-2。父端须按HEADER_OK建立唯一90分钟截止并交Jarvis。",
+  "machine": "BJQJPC-0853",
+  "machineId": "d812de87-cbd5-4df2-999c-d02ba6616ca1",
+  "workdir": "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v03_T3_r2",
+  "session_id": "01a2132e-7901-7de0-81b1-5f3796ac5fef",
+  "new_session_not_resume": true,
+  "official_exe": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1120.5083.0_x64__2p2nqsd0c76g0\\app\\resources\\codex.exe",
+  "official_version": "codex-cli 0.171.0-alpha.13.2",
+  "cli_version_header": "0.171.0-alpha.13.2",
+  "launch_flags": {
+    "ignore_user_config": true,
+    "sandbox_cli": "workspace-write",
+    "windows_sandbox": "elevated",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra",
+    "service_tier": "default",
+    "priority_forbidden": true,
+    "network_access_override": false,
+    "danger_full_access": false,
+    "bypass_approvals": false,
+    "project_doc_max_bytes": 0
+  },
+  "runner_pid": 31844,
+  "codex_pid": 24824,
+  "runner_alive_at_receipt": true,
+  "codex_alive_at_receipt": true,
+  "header_ok_time": "2026-11-25T22:49:06+08:00",
+  "deadline_time": "2026-11-26T00:19:06+08:00",
+  "timezone": "Asia/Shanghai",
+  "deadline_rule": "unique 90 minutes from HEADER_OK; do not invent; parent creates the only fallback routine",
+  "verified": {
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra",
+    "service_tier": "default",
+    "service_tier_rollout": "default",
+    "sandbox_type": "workspace-write",
+    "network_access": false,
+    "permission_profile_type": "managed",
+    "workdir_write": true,
+    "approval_policy": "never",
+    "header_sha256": "e57b23dc2c721ffcdde16edd9abb10c59ba575e836cc93f0f11adc45de42c99d",
+    "err_log_bytes_at_short_check": 0,
+    "header_block_file_present": false,
+    "real_policy_rejection_at_short_check": false,
+    "early_commands": "Get-Content BRIEF/HEADER/APPROVAL and other reads exit_code=0; one later command exit_code=1 looks like rg-not-in-PATH style, not CreateProcess rejection"
+  },
+  "brief_backup": {
+    "path": "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v03_T3_r2\\BRIEF_MODIFY_r2.md",
+    "sha256": "46c1a8fc263d88a513a6f51ec8a54f8a3b73a5cb288f8599eaefad8824850d37",
+    "created_before_verify_brief_transfer": true,
+    "approval_modify_r2_backup_sha256": "ab815148a6ebf3da47791d05019aeef787026c7fe662036f3f3716b374734d6c"
+  },
+  "verify_brief_pre_deadline_sha256": "9807960f8762eb52164d264b603d5c09b3ae627bbb423c91aa008a8fdd913ab0",
+  "verify_brief_after_deadline_append_sha256": "8b26d8cb9ed775309ee12318c5ff5ff46ccc321fbc2a17203f70e90c6e2366f6",
+  "verify_approval_sha256": "ba0137e2ff9c557a2e828b968f844c2ca30a9c766187d1cc7ad11ed07dedfb06",
+  "new_runner": {
+    "run_verify_py": "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v03_T3_r2\\runner\\run_verify.py",
+    "run_verify_sha256": "54a062043542776d4e10b1566bf85502ea5a87e72de51f191518ef519612a9c3",
+    "start_verify_ps1": "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v03_T3_r2\\runner\\start_verify.ps1",
+    "start_verify_sha256": "7d047e6b7c093c8511e779b07de340af933a8dcab2df6e7ba58e6b612d07db0b",
+    "prompt_verify_sha256": "60dab482872ce6bb79a39d6ce6e22e15b8f7d8e30df6c7203d4a4a20547a6d46",
+    "old_run_modify_py_unchanged_sha256": "a1dbffd8e22a694e288f0f6cf337883e8ac539aec3701a2cf0facd16235b9f74"
+  },
+  "official_old_exits_unchanged": {
+    "EXIT_MODIFY.json": "75cb1a93e5a84a3389f5ce08ca128bdf68ce8b6943bf315ffcbf941b136b6ba1",
+    "EXIT_MODIFY.codex_before_runner_fail.json": "d6b436f4210e29b223a922d3198c2bbfb550718b58ce08c392aa73b295229279",
+    "CONFIG_APPROVED_SNAPSHOT.json": "90f61c67fe504c87a9a97a12175599a48a90c1f75df4ec43c38de57ec270862e"
+  },
+  "lock": {
+    "present": true,
+    "stage": "VERIFY",
+    "hop": 1,
+    "pid": 31844,
+    "codex_pid": 24824,
+    "prior_r2_lock_absent_at_preflight": true,
+    "prior_pids_58984_20640_dead": true
+  },
+  "rollout_path": "C:\\Users\\Administrator\\.codex\\sessions\\2026\\11\\25\\rollout-2026-11-25T22-49-03-01a2132e-7901-7de0-81b1-5f3796ac5fef.jsonl",
+  "started_at_shanghai": "2026-11-25T22:49:04.351000+08:00",
+  "authorization": {
+    "jarvis_session": "5e70bd5f-a81f-454e-ae5d-468c4aafcecc",
+    "question_card_position": 6482,
+    "shown": "2026-11-25T14:12:15.479Z",
+    "user_answer": "先核验现状，确认能玩再出包录屏",
+    "parent_readtranscript_verified": true
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "task": "T-3",
+  "version": "006-v0.3",
+  "approval_attachment_sha256": "6c33a3b99d4f387011d025bbbd3a904d1a8c329371c838ea624b4173564c9ee7",
+  "effective_chain_length_m": 2.16,
+  "effective_chain_measure": "handBody握把锚点→ballBody球心的串联总有效约束长，不含手臂reach/球半径；节数待技术验证",
+  "engine": "Three.js + Rapier 0.19.3",
+  "fixed_dt_seconds": 0.016666666666666666,
+  "input_fields": [
+    "x",
+    "z",
+    "swing"
+  ],
+  "rooms": 3,
+  "skeletons_per_room": 2,
+  "refugees_per_room": 1,
+  "unique_wall_units": 12,
+  "coin_per_skeleton": 6,
+  "ball_upgrade_coin_costs": [
+    10,
+    12
+  ],
+  "ball_radii_m": [
+    0.34,
+    0.425,
+    0.51
+  ],
+  "ball_mass_kg_per_level": [
+    2.8,
+    2.8,
+    2.8
+  ],
+  "brick_per_wall_unit": 3,
+  "warehouse_count": 1,
+  "warehouse_upgrade_brick_costs": [
+    8,
+    12
+  ],
+  "brick_capacities": [
+    8,
+    12,
+    16
+  ],
+  "visible_brick_layers_max": 6,
+  "encumbrance_speed_penalty": false,
+  "pickup_radius_m": 0.65,
+  "rescue_trigger_radius_m": 1.1,
+  "follower_distance_m": 0.83,
+  "rescue_count_requires_base_arrival": true,
+  "pad_confirmation_seconds": 0.7,
+  "coin_purchase": "足额原子购买一次入圈一级；不足/空间不够/满级不扣",
+  "brick_deposit": "可部分交付至本级所缺；不一次跨级；满级拒收",
+  "debris_lateral_displacement_target_m": [
+    0.15,
+    0.45
+  ],
+  "debris_pickable_after_seconds": 0.4,
+  "debris_settle_target_seconds": 0.6,
+  "player_hp_system": false,
+  "death_drop_system": false,
+  "base_player_damage_prohibition": false,
+  "freeze_existing_baselines": true,
+  "base_old_values": {
+    "hero_speed_mps": 2.25,
+    "ball_speed_gate_mps": 4,
+    "old_wall_impulse_gate_Ns": 1.15,
+    "gravity_y": -12,
+    "solver_iterations": 8,
+    "max_ccd_substeps": 2,
+    "ball_ccd": true
+  },
+  "technical_values_to_determine_inside_approved_bounds": [
+    "链节数/单节精确长度与约束稳定性，不改变总有效2.16m",
+    "物理碰撞连续接触去重与怪物/多击墙阈值采样：初级约两击/最大约一击的调试目标；不虚写绝对冲量",
+    "三房空间坐标与必经净空、平滑跟随镜头，在已批概念布局内落实",
+    "移动真机性能待测，不伪造已通过"
+  ],
+  "limits": "这些未给绝对数值的技术项可在已批边界内验证落实，不另造审批门；若需修改已批数值先集中报父端，不默改",
+  "not_runtime_config": true
+}

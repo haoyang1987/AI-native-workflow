@@ -1,0 +1,27 @@
+PRE dist_v0.2.12(version-only)=616A943DC4F337F205597323F0ED308772B0D5375439C7391DCF2EC0DE8DBEA7 expect=616A943DC4F337F205597323F0ED308772B0D5375439C7391DCF2EC0DE8DBEA7
+PRE config_sha=1C83BC65C1CFF0C0F12242ED44A93BD0848D9C499A4B04C449B50DF524D582AA (recomputed)
+PRE tools_snapshot=build_v12.mjs=D22BE7FE7CC2FDCEC9DB5EAD538BC0EEF728F955C966B23EEA569A91BE91846A;runtime_v12.mjs=BE2CA08A73F25F17D70674D61C66945CC4DC22F421788169A9F7C709206C8A2E;three_inline.mjs=12BB6CA13CBD2C8315CE10FD4F453C9D51FC73A0422CDF0AB18923B7252540D7
+GATE_SELFTEST bom_json_fail_bits=1 json_ok=True bom_flag_first=[EXIT FAIL selftest] flag_ok=True
+GATE_SELFTEST2 bom_pass41_bits=0 ok=True bom_total40_bits=1 ok=True bom_flag_pass_first=[EXIT PASS selftest] ok=True fixture_has_bom_bytes=True
+HEADER r1 model=gpt-6-astra reasoning_effort=max session=01a1a76e-9ac8-7ef3-a0eb-a16f4f3e420f 2026-11-05T00:40:21.0027739+08:00
+GATE_RUN shots1 exit=0 sec=65
+SHOTS ok=True
+GATE_RUN acc_base exit=0 sec=80
+GATE_RUN acc_new exit=0 sec=0
+GATE_RUN bot_v0212_par1 exit=0 sec=1846
+GATE_RUN bot_ctrl_v024_par1 exit=0 sec=1847
+JSONGATE ACC_BASE OK pass=true total=41 min=41 passed=41 failed=0
+JSONGATE ACC_NEW OK pass=true total=33 min=20 passed=33 failed=0
+JSONGATE BOT OK par=1 guard=5/5 cutter=5/5
+JSONGATE BOT_guard cta_avg=180.9 t300_avg=170.8 lost_avg=34.6 shoo_avg=1.0 d2ToSettle=5/5
+JSONGATE BOT_cutter cta_avg=181.8 t300_avg=171.4 lost_avg=39.6 shoo_avg=0.8 d2ToSettle=5/5
+JSONGATE CTA_SPEED SLOW(>180s avg; gap only, not FAIL)
+ATTRIB CTA_ATTRIB written v25=true v24ctrl=true
+CANDGATE CAND K2B0212_05c_wolf_flee.png fleeDisp=1.0091038719999494 meatAirborne=3 redMark=false file=true -> OK
+CANDGATE CAND K2B0212_05c_cand1.png fleeDisp=1.124580351999932 meatAirborne=3 redMark=false file=true -> OK
+CANDGATE CAND K2B0212_05c_cand2.png fleeDisp=1.2421534720001222 meatAirborne=3 redMark=false file=true -> OK
+CANDGATE CAND K2B0212_05c_cand3.png fleeDisp=1.3625893119999604 meatAirborne=3 redMark=false file=true -> OK
+CANDGATE CAND_COUNT 4 need>=2 OK
+GATE codex_exit=0 npm_test=True tools_unchanged=True protected_watch=OK dist_sha=4DC38B9D2FF0EA7B56CDC2FB59265BA09017ADD6396CC9951ACDAF788231413E size=924265 le_2000000=True version=True meta_cfg=True ext_links=0 config_sha=1C83BC65C1CFF0C0F12242ED44A93BD0848D9C499A4B04C449B50DF524D582AA shots=True acc_base=True acc_new=True bot=True cta_slow=True status=True 2026-11-05T02:17:29.4763145+08:00
+DIST K2_003P01_K2B_v0.2.10.html 922516 BC539BCFD49598DEF5B5C56DEF31C2050AB629C3596EFAE0BDE4FDD797EE32FC
+DIST K2_003P01_K2B_v0.2.12.html 924265 4DC38B9D2FF0EA7B56CDC2FB59265BA09017ADD6396CC9951ACDAF788231413E

@@ -1,0 +1,21 @@
+.edition{background:#f3f6f8}
+.edition-line{font-size:13px;color:#c9dcd3;margin:8px 0 0;line-height:1.7}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:3px;margin:0 6px 6px 0;font-weight:700;letter-spacing:.2px}
+.badge-main{background:#def0e6;color:#12614d}
+.badge-grok{background:#fff0d7;color:#825a17}
+.badge-gemini{background:#e5eafa;color:#4a5d95}
+.badge-merge{background:#f3e8f6;color:#6a3a75}
+.indep{background:#f5f7fb;border:1px solid #d5dceb;border-radius:8px;padding:4px 4px 8px;margin:8px 0 20px}
+.src-note{font-size:13px;color:#5c6f66;background:#f4f7f2;padding:12px 16px;border-radius:6px;margin:12px 0 18px}
+.align-yes{border-left:3px solid #137d70;background:#eef7f1;padding:12px 16px;margin:14px 0}
+.align-split{border-left:3px solid #dc8848;background:#fff7ec;padding:12px 16px;margin:14px 0}
+.keep-gap{border-left:3px solid #8a6b8f;background:#f8f2f8;padding:12px 16px;margin:14px 0}
+.layers{font-size:13px;color:#4d665b;margin:0 0 12px}
+#gemini{background:#f8f9fc}
+#merge{background:#fcfbf8}
+@media print{
+  #summary{break-after:page}
+  #gemini, #newproducts, #merge{break-before:page}
+  .indep,.align-yes,.align-split,.keep-gap{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media print{details{display:block}details>summary{display:block}details .details-body,details>:not(summary){display:block!important}}

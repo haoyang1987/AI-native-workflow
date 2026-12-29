@@ -1,0 +1,11 @@
+# 'mDownload' total=2
+
+----- L121 -----
+ers{display:none}#mChoices{margin:4px 0}.march-map{display:none}#mShop{top:62px;width:150px;padding:8px}.march-vitals{padding:6px 9px}.march-top{top:8px;left:8px;right:8px}#mNotice{bottom:8px;font-size:11px}}
+.march-aside>p{font-size:14px}.march-aside #mShop button:disabled{opacity:.65;cursor:default}#mShop button:disabled{opacity:.65;cursor:default}.m-stats b{font-size:17px}
+.march-aside footer #mDownload{grid-column:span 2;text-align:center;font-size:14px;color:#315f4e;padding:5px}
+@media(max-width:570px){.march-aside footer{order:-2}.m-status{order:-1}.march-aside>p{font-size:13px;margin:3px 0}.march-aside{padding:9px 12px}.march-board{height:52dvh;min-height:280px}}
+.march-settings{max-width:540px;width:calc(100vw - 30px);max-height:90dvh;border:1px solid #a9b8a4;border-radius:16px;padding:24px
+
+----- L8967 -----
+mGold"></b></div><div><small>随行军</small><b id="mArmy"></b></div></div><div id="mChapters"></div><footer><button id="mDemo" class="dark">自动演示</button><button id="mRetry" class="btn">重新试玩</button><button id="mBack" class="btn">返回编辑</button></footer></aside>',_t("playZone").after(e);let t=xD("录制演示",()=>{},"btn");t.id="mRecord",_t("mBack").before(t);let n=document.createElement("a");n.hidden=!0,n.id="mDownload",n.textContent="下载上次录屏",n.download="晨湾远征_完整脚本实机.webm",e.querySelector("footer").append(n);let r=_t("marchStage"),s=_t("mChoices"),a=_t("mShop"),l=_t("mResult"),o,c,h,f=0,u=0,d="",m=null,p=null,g=null;function D(){o.auto=!1}function R(Z){D(),Yo(o,Z,Z.id),J()}function J(){if(!o)return;let Z=o,S=Ut(Z),E=Z.hero,Q=su(Z),w=_n(Z),V=tu(Z),T=Z.status==="won",$=[Z.index,Z.status,Z.order,w.map(b=>b.id).join

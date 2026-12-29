@@ -1,0 +1,42 @@
+你是公司 PC BJQJPC-0853 上的 Codex。任务：K2_002P01 v3.7 击退改包（单变量）。全程简体中文写日志与 STATUS。
+
+## 0. 只读范围（新会话）
+- 只读：本目录 RULES_AGENTS_S6.md（AGENTS §6）、K2_v3_7_knockback_rules.html、BRIEF_K2_002P01_v3.7.md、本 prompt。
+- 不读 TASK.md 历史；不读 runner *.ps1 / 大日志；大文件分段读、小块 apply_patch。
+- 断点：工程根 PROGRESS_k2002_v37.md；存在则续做，勿重做已有证据步骤。
+- 不联网下载、不装软件、不发消息；勿杀其它 runner（Inc-B / K2B 等）。
+
+## 1. 路径
+- 新工程（执行端已自 v3.6.9.2 工程复制）：C:\Users\Administrator\playable_k2\k2_phaser_v3_7
+- 底座工程只读：C:\Users\Administrator\playable_k2\k2_phaser_v3_6_9_2\（config SHA 69BF31D887E9F8EE81B4D29BB4406D87F77A301ABB2537F20D6FB4BFC96EC190；包 dist\K2_002P01_v3.6.9.2.html SHA 4D9C02524E2C60C586F893D69E35EFCBB417A310C493F7A5D568968AB86AC075）
+- runner：C:\Users\Administrator\k2_002_v3_7\
+- 输出：dist\K2_002P01_v3.7.html；$env:K2_OUT='K2_002P01_v3.7.html'
+- 版本串：`K2_002P01 v3.7 (CONFIG <新SHA前8大写>)` 写入 main.ts / index.html / meta；不得残留 v3.6.9.2 完整版本串作为本包标识。
+
+## 2. 本轮只做
+1) 在 src\config.ts **仅新增**顶层 knockback 块（其余键字节级保持与底座一致）：
+```
+knockback: {
+  dist: { grunt: 16, heavy: 8, boss: 0 },
+  duration: 0.10,
+  cooldown: 0.12,
+  interruptAttack: false,
+  flashWhite: 0.08,
+  sources: ['soldier','mg','cannon']
+}
+```
+若代码里英雄有直伤，sources 并入 'hero'。改完后对新 config 算 SHA256 全长，写入 STATUS。
+2) 实现击退逻辑（main 或独立模块）：我方 sources 伤害命中 → 沿「来源→怪」推开；duration 缓出归零；同怪 cooldown 内不叠；interruptAttack=false 不取消攻击/DPS；boss dist=0；表达=闪白≤0.08s + 1 帧压扁弹回；禁击飞出屏/连续抖/新飘字。
+3) 用 runner 自带 cfg_diff_k2002_v37.cjs 对照底座 config：只允许新增 knockback.*；禁改移速/血量/波次/地贴/扩圈/金币/vis/布局/wall/fixedCam 等。
+4) npm test；npm run build 出 v3.7 包；外链 0；Phaser.CANVAS；file:// 可开。
+5) 自测：至少 smoke（boot/version/configHasKnockback/size 合理/noPageErrors/noExternal）。若工程有 selftest 可改编为 v37（击退无关软项不挡）。
+6) 截图（真实流程，禁止摆拍）shots_v3_7\：贴怪近战/士兵命中前后、机枪连射「一顿一顿推」至少 1 组；写 STATUS。
+7) STATUS_v3_7.md（UTF-8 中文）：包 SHA/字节、新 CONFIG SHA 全长、knockback 值、实现要点、禁改自证、静音可读结论、截图清单。deliverables_v37.txt。PROGRESS 末行 `ALL_DONE <时间> dist_sha=<SHA> config_sha=<SHA>`。
+
+## 3. 红线
+- 不叠美术；不改击退以外 CONFIG；不覆盖已交付包/旧工程。
+- 不得真实上传/提交/发布。
+- 本阶段不交创意、不发卡。
+
+## 4. 收尾自查
+硬：npm test；包存在且版本串对；cfg_diff 仅 knockback；新 CONFIG ≠ 69BF31D8…；外链 0；STATUS 有全长 SHA。软：截图+deliverables。完成后结束会话（runner 写 EXIT）。

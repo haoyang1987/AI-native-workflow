@@ -1,0 +1,281 @@
+{
+  "schema_version": 3,
+  "generated_at": "2026-11-05T12:00:00+08:00",
+  "source_root": "in/tasks_snapshot",
+  "stage_order": [
+    "信息",
+    "选题",
+    "方案",
+    "布局图",
+    "Codex制作",
+    "门禁",
+    "创意审",
+    "浩洋实拖",
+    "已交付",
+    "暂停"
+  ],
+  "status_columns": [
+    "Codex 运行中",
+    "等浩洋",
+    "已交付",
+    "暂停",
+    "其他进行中"
+  ],
+  "counts": {
+    "Codex 运行中": 0,
+    "等浩洋": 0,
+    "已交付": 0,
+    "暂停": 0,
+    "其他进行中": 1
+  },
+  "state_counts": {
+    "异常": 1,
+    "等你拍板": 0,
+    "运行中": 0,
+    "已完成": 0,
+    "暂停": 0,
+    "其他进行中": 0
+  },
+  "group_order": [
+    "K1",
+    "K2",
+    "NEO",
+    "孵化",
+    "发行提效",
+    "AI应用",
+    "学习"
+  ],
+  "group_counts": {
+    "K1": 0,
+    "K2": 0,
+    "NEO": 0,
+    "孵化": 0,
+    "发行提效": 0,
+    "AI应用": 1,
+    "学习": 0
+  },
+  "pipeline_steps": [
+    "布局图待审",
+    "Codex制作",
+    "EXIT自测",
+    "创意审",
+    "等浩洋实拖/拍板",
+    "未知"
+  ],
+  "pipeline_counts": {
+    "布局图待审": 0,
+    "Codex制作": 0,
+    "EXIT自测": 0,
+    "创意审": 0,
+    "等浩洋实拖/拍板": 1,
+    "未知": 0
+  },
+  "tasks": [
+    {
+      "id": "AI_BOARD",
+      "project": "AI应用",
+      "status_column": "其他进行中",
+      "stage": "Codex制作",
+      "version": "v0 文字版在线（board.haoyang-lab.org + Access）；S1 风格图已出但 EXIT FAIL 留档；S1r2 重设计待跑",
+      "owner": "Web前端开发（派活/验收）；执行：Codex（gpt-6-astra ultra / default）；数据层与部署：Jarvis（box）",
+      "next_step": "1. Web 派 Codex 跑 S1r2（astra ultra），交 out_S1r2/ 两张 PNG + STATUS + EXIT → Jarvis 发卡浩洋选。",
+      "status_text": "S2 已批开工（2026-11-04 23:18 浩洋），派 Web前端开发→Codex astra max；S1r3 风格图已出待浩洋选 A/B",
+      "updated_at": "2026-11-05T11:37:20+08:00",
+      "stale_days": 0,
+      "lock": {
+        "state": "FINISHED_PASS",
+        "session": "01a1a77a-c197-7502-9f59-3e465f85fbbb",
+        "pid": null,
+        "heartbeat_at": "2026-11-05T01:19:54+08:00",
+        "heartbeat_age_min": 640,
+        "residual": false
+      },
+      "latest_status": {
+        "file": "AI_BOARD/_pc_runner_S3/seg/in/tasks_snapshot/AI_BOARD/_pc_runner_S3/seg/in/tasks_snapshot/AI_BOARD/_pc_runner_S3/seg/in/tasks_snapshot/AI_BOARD/out_S2/runner/STATUS_runner_ai_board_s2.md",
+        "mtime": "2026-11-05T00:53:52+08:00",
+        "excerpt": "# STATUS（runner）ai_board_s2\n- 开始：2026-11-04T23:27:07+08:00（Asia/Shanghai）｜模型 gpt-6-astra｜推理 max｜service_tier=default（未开 priority/fast）｜新会话不 resume｜--disable memories --disable hooks｜hop=1\n- runner：/c/Users/Admin/Documents/Codex/ai_board_s2/runner/run_seg_home_s2.sh（PID 9232，Windows PID 22628）｜段目录 [本机路径已隐藏] Haoyang\n- preflight：SHA 全部一致（BRIEF bbf6318a…）；三个设计 S"
+      },
+      "task_md_path": "/workspace/tasks/AI_BOARD/TASK.md",
+      "needs_haoyang": false,
+      "pending_decisions": [],
+      "exit_flags": [
+        "AI_BOARD/_pc_runner_S3/seg/in/tasks_snapshot/AI_BOARD/_pc_runner_S3/seg/in/tasks_snapshot/AI_BOARD/_pc_runner_S3/seg/in/tasks_snapshot/AI_BOARD/out_S1r3/runner/EXIT_runner_ai_board_s1r3.flag",
+        "AI_BOARD/_pc_runner_S3/seg/in/tasks_snapshot/AI_BOARD/_pc_runner_S3/seg/in/tasks_snapshot/AI_BOARD/out_S1r3/runner/EXIT_runner_ai_board_s1r3.flag",
+        "AI_BOARD/_pc_runner_S3/seg/in/tasks_snapshot/AI_BOARD/out_S1r3/runner/EXIT_runner_ai_board_s1r3.flag",
+        "AI_BOARD/out_S1r3/runner/EXIT_runner_ai_board_s1r3.flag",
+        "AI_BOARD/_pc_runner_S3/seg/in/tasks_snapshot/AI_BOARD/_pc_runner_S3/seg/in/tasks_snapshot/AI_BOARD/_pc_runner_S3/seg/in/tasks_snapshot/AI_BOARD/out_S1r3/EXIT_AI_BOARD_S1r3.flag",
+        "AI_BOARD/_pc_runner_S3/seg/in/tasks_snapshot/AI_BOARD/_pc_runner_S3/seg/in/tasks_snapshot/AI_BOARD/out_S1r3/EXIT_AI_BOARD_S1r3.flag",
+        "AI_BOARD/_pc_runner_S3/seg/in/tasks_snapshot/AI_BOARD/out_S1r3/EXIT_AI_BOARD_S1r3.flag",
+        "AI_BOARD/out_S1r3/EXIT_AI_BOARD_S1r3.flag",
+        "AI_BOARD/_pc_runner_S3/seg/in/tasks_snapshot/AI_BOARD/_pc_runner_S3/seg/in/tasks_snapshot/AI_BOARD/_pc_runner_S3/seg/in/tasks_snapshot/AI_BOARD/out_S1r3/EXIT_S1r3.flag",
+        "AI_BOARD/_pc_runner_S3/seg/in/tasks_snapshot/AI_BOARD/_pc_runner_S3/seg/in/tasks_snapshot/AI_BOARD/out_S1r3/EXIT_S1r3.flag",
+        "AI_BOARD/_pc_runner_S3/seg/in/tasks_snapshot/AI_BOARD/out_S1r3/EXIT_S1r3.flag",
+        "AI_BOARD/out_S1r3/EXIT_S1r3.flag",
+        "AI_BOARD/_pc_runner_S3/seg/in/tasks_snapshot/AI_BOARD/_pc_runner_S3/seg/in/tasks_snapshot/AI_BOARD/_pc_runner_S3/seg/in/tasks_snapshot/AI_BOARD/out_S2/out_S2/fixtures/case2/EXIT_case2.flag",
+        "AI_BOARD/_pc_runner_S3/seg/in/tasks_snapshot/AI_BOARD/_pc_runner_S3/seg/in/tasks_snapshot/AI_BOARD/out_S2/out_S2/fixtures/case2/EXIT_case2.flag",
+        "AI_BOARD/_pc_runner_S3/seg/in/tasks_snapshot/AI_BOARD/out_S2/out_S2/fixtures/case2/EXIT_case2.flag",
+        "AI_BOARD/out_S2/out_S2/fixtures/case2/EXIT_case2.flag",
+        "AI_BOARD/_pc_runner_S3/seg/in/tasks_snapshot/AI_BOARD/_pc_runner_S3/seg/in/tasks_snapshot/AI_BOARD/_pc_runner_S3/seg/in/tasks_snapshot/AI_BOARD/out_S2/runner/EXIT_runner_ai_board_s2.flag",
+        "AI_BOARD/_pc_runner_S3/seg/in/tasks_snapshot/AI_BOARD/_pc_runner_S3/seg/in/tasks_snapshot/AI_BOARD/out_S2/runner/EXIT_runner_ai_board_s2.flag",
+        "AI_BOARD/_pc_runner_S3/seg/in/tasks_snapshot/AI_BOARD/out_S2/runner/EXIT_runner_ai_board_s2.flag",
+        "AI_BOARD/out_S2/runner/EXIT_runner_ai_board_s2.flag",
+        "AI_BOARD/_pc_runner_S3/seg/in/tasks_snapshot/AI_BOARD/_pc_runner_S3/seg/in/tasks_snapshot/AI_BOARD/_pc_runner_S3/seg/in/tasks_snapshot/AI_BOARD/out_S2/EXIT_runner_ai_board_s2.flag",
+        "AI_BOARD/_pc_runner_S3/seg/in/tasks_snapshot/AI_BOARD/_pc_runner_S3/seg/in/tasks_snapshot/AI_BOARD/out_S2/EXIT_runner_ai_board_s2.flag",
+        "AI_BOARD/_pc_runner_S3/seg/in/tasks_snapshot/AI_BOARD/out_S2/EXIT_runner_ai_board_s2.flag",
+        "AI_BOARD/out_S2/EXIT_runner_ai_board_s2.flag",
+        "AI_BOARD/_pc_runner_S3/seg/in/tasks_snapshot/AI_BOARD/_pc_runner_S3/seg/in/tasks_snapshot/AI_BOARD/_pc_runner_S3/seg/in/tasks_snapshot/AI_BOARD/out_S2/EXIT_AI_BOARD_S2.flag",
+        "AI_BOARD/_pc_runner_S3/seg/in/tasks_snapshot/AI_BOARD/_pc_runner_S3/seg/in/tasks_snapshot/AI_BOARD/out_S2/EXIT_AI_BOARD_S2.flag",
+        "AI_BOARD/_pc_runner_S3/seg/in/tasks_snapshot/AI_BOARD/out_S2/EXIT_AI_BOARD_S2.flag",
+        "AI_BOARD/out_S2/EXIT_AI_BOARD_S2.flag"
+      ],
+      "group": "AI应用",
+      "state4": "异常",
+      "version_current": "v0 文字版在线（board.haoyang-lab.org + Access）；S1 风格图已出但 EXIT FAIL 留档；S1r2 重设计待跑",
+      "version_chain": [
+        "S1",
+        "S1r2",
+        "v0",
+        "s1r3",
+        "S1r3",
+        "s2",
+        "S2",
+        "s1r2",
+        "s1"
+      ],
+      "run": {
+        "lock_file": "RUNNING.lock",
+        "file": "AI_BOARD/RUNNING.lock",
+        "fields": {
+          "task": "AI_BOARD_S2",
+          "state": "FINISHED_PASS",
+          "session": "01a1a77a-c197-7502-9f59-3e465f85fbbb",
+          "session_r1": "01a1a72b-d5a8-7a72-b49e-0600b46611f5",
+          "stage": "ai_board_s2",
+          "hop": "1",
+          "model": "gpt-6-astra",
+          "effort": "max",
+          "tier": "default",
+          "host": "haoyang-home-pc",
+          "machineId": "bf0da956-5960-4ecc-9262-e5ad29506691",
+          "seg_dir": "C:\\Users\\Admin\\Documents\\Codex\\ai_board_s2",
+          "started": "2026-11-04T23:27:07+08:00",
+          "finished": "2026-11-05T00:53:53+08:00",
+          "why": "SKILL_NOT_LOADED_EARLY(el=15s html=yes) after capacity #1/36 reopen r2",
+          "evidence": "/workspace/tasks/AI_BOARD/out_S2/box_sync_ai_board_s2.zip",
+          "zip_sha256": "369e9efa5a2696e610c74bdd605fc1a8bfc9d0427f61159d81446e39a86ecea9",
+          "flag": "/workspace/tasks/AI_BOARD/out_S2/EXIT_runner_ai_board_s2.flag",
+          "flag_sha256": "82bc3caa3f83248ee4b1ab57825b0452119e0e05dbc7dd0ee38e0722b4319105",
+          "pc_lock": "cleared",
+          "note": "与 ECHO S5a 同型：r1 已出产物+三 skill 已加载；满载重开 r2 因 out 已有 html 被早门误杀。未部署未 push。看守例程已删。",
+          "synced": "2026-11-05T01:19:30+08:00",
+          "result": "PASS Jarvis验收r1（早门误杀不计）"
+        },
+        "state_raw": "FINISHED_PASS",
+        "state_norm": "finished_pass",
+        "phase": null,
+        "pid": null,
+        "session": "01a1a77a-c197-7502-9f59-3e465f85fbbb",
+        "host": "haoyang-home-pc",
+        "hop": 1,
+        "heartbeat_at": "2026-11-05T01:19:54+08:00",
+        "heartbeat_src": "mtime",
+        "age_min": 640,
+        "started_at": "2026-11-04T23:27:07+08:00",
+        "capacity_retries": null,
+        "capacity_marker": true,
+        "is_primary": true
+      },
+      "exit_latest": {
+        "verdict": "PASS",
+        "reason_class": "capacity",
+        "file": "AI_BOARD/out_S2/EXIT_AI_BOARD_S2.flag",
+        "at": "2026-11-05T01:19:54+08:00",
+        "summary": "S2 PASS"
+      },
+      "taskboard_id": null,
+      "decision": {
+        "since": "2026-11-05T11:37:20+08:00",
+        "since_src": "mtime",
+        "one_line": "开始：2026-11-04T23:27:07+08:00（Asia/Shanghai）｜模型 gpt-6-astra｜推理 max｜service_tier=default（未开 priority/fast）｜新会话不 resume｜--d…",
+        "card_link": "tasks/AI_BOARD/TASK.md",
+        "session_short": "01a1a77a",
+        "feishu_pushed": false
+      },
+      "tb": {
+        "identifier": null,
+        "status": null,
+        "lease_phase": null,
+        "last_event_at": null
+      },
+      "stuck_role": "haoyang-home-pc",
+      "alerts": [
+        {
+          "type": "status_exit_conflict",
+          "task_id": "AI_BOARD",
+          "text": "STATUS 与 EXIT 结论冲突",
+          "age_min": 666,
+          "stuck_role": "haoyang-home-pc",
+          "evidence_file": "AI_BOARD/_pc_runner_S3/seg/in/tasks_snapshot/AI_BOARD/_pc_runner_S3/seg/in/tasks_snapshot/AI_BOARD/_pc_runner_S3/seg/in/tasks_snapshot/AI_BOARD/out_S2/runner/STATUS_runner_ai_board_s2.md"
+        }
+      ],
+      "pipeline_step": "等浩洋实拖/拍板",
+      "dwell_min": 640,
+      "next_actor": "浩洋",
+      "runs": [
+        {
+          "lock_file": "RUNNING.lock",
+          "file": "AI_BOARD/RUNNING.lock",
+          "fields": {
+            "task": "AI_BOARD_S2",
+            "state": "FINISHED_PASS",
+            "session": "01a1a77a-c197-7502-9f59-3e465f85fbbb",
+            "session_r1": "01a1a72b-d5a8-7a72-b49e-0600b46611f5",
+            "stage": "ai_board_s2",
+            "hop": "1",
+            "model": "gpt-6-astra",
+            "effort": "max",
+            "tier": "default",
+            "host": "haoyang-home-pc",
+            "machineId": "bf0da956-5960-4ecc-9262-e5ad29506691",
+            "seg_dir": "C:\\Users\\Admin\\Documents\\Codex\\ai_board_s2",
+            "started": "2026-11-04T23:27:07+08:00",
+            "finished": "2026-11-05T00:53:53+08:00",
+            "why": "SKILL_NOT_LOADED_EARLY(el=15s html=yes) after capacity #1/36 reopen r2",
+            "evidence": "/workspace/tasks/AI_BOARD/out_S2/box_sync_ai_board_s2.zip",
+            "zip_sha256": "369e9efa5a2696e610c74bdd605fc1a8bfc9d0427f61159d81446e39a86ecea9",
+            "flag": "/workspace/tasks/AI_BOARD/out_S2/EXIT_runner_ai_board_s2.flag",
+            "flag_sha256": "82bc3caa3f83248ee4b1ab57825b0452119e0e05dbc7dd0ee38e0722b4319105",
+            "pc_lock": "cleared",
+            "note": "与 ECHO S5a 同型：r1 已出产物+三 skill 已加载；满载重开 r2 因 out 已有 html 被早门误杀。未部署未 push。看守例程已删。",
+            "synced": "2026-11-05T01:19:30+08:00",
+            "result": "PASS Jarvis验收r1（早门误杀不计）"
+          },
+          "state_raw": "FINISHED_PASS",
+          "state_norm": "finished_pass",
+          "phase": null,
+          "pid": null,
+          "session": "01a1a77a-c197-7502-9f59-3e465f85fbbb",
+          "host": "haoyang-home-pc",
+          "hop": 1,
+          "heartbeat_at": "2026-11-05T01:19:54+08:00",
+          "heartbeat_src": "mtime",
+          "age_min": 640,
+          "started_at": "2026-11-04T23:27:07+08:00",
+          "capacity_retries": null,
+          "capacity_marker": true,
+          "is_primary": true
+        }
+      ]
+    }
+  ],
+  "alerts": [
+    {
+      "type": "status_exit_conflict",
+      "task_id": "AI_BOARD",
+      "text": "STATUS 与 EXIT 结论冲突",
+      "age_min": 666,
+      "stuck_role": "haoyang-home-pc",
+      "evidence_file": "AI_BOARD/_pc_runner_S3/seg/in/tasks_snapshot/AI_BOARD/_pc_runner_S3/seg/in/tasks_snapshot/AI_BOARD/_pc_runner_S3/seg/in/tasks_snapshot/AI_BOARD/out_S2/runner/STATUS_runner_ai_board_s2.md"
+    }
+  ]
+}

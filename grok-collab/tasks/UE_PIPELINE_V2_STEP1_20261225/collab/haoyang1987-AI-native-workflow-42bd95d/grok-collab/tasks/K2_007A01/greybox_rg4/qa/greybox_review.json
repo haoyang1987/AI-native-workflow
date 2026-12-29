@@ -1,0 +1,44 @@
+{
+  "stage": "RG4",
+  "film_sha256": "c964da9eff1d40a488f16907b3d4ee64ca72123e8c28f3f6fb894df3e94a9dea",
+  "result": "PASS",
+  "silent_playback": {
+    "result": "PASS",
+    "observation": "ffplay 从 0 到 744 顺序解码，1.0 倍、无音轨、禁丢帧。重播实测墙钟 24.948 秒，8 次采样均取得前景可见窗口。真实窗口截图与附近解码帧亮度匹配。",
+    "evidence": [
+      "qa/g5_playback.json",
+      "logs/ffplay.log"
+    ]
+  },
+  "small_screen": {
+    "result": "PASS",
+    "observation": "360×450 窗口中，开场右侧射迹指向前排，队伍展开后仍能分辨横排、扫击、最后两人、失败面板及摩托切镜。远景人群较密，单体识别用原尺寸局部对照。",
+    "evidence": [
+      "qa/playback_contact.png"
+    ]
+  },
+  "keyframe_contact": {
+    "result": "PASS",
+    "observation": "编码后的联系表覆盖 F781 衔接、前排离场、扫击、倒地、回血、失败、F1454/1455 切镜及末样本 F1525。四镜三方同刻图已回看。",
+    "evidence": [
+      "qa/keyframe_contact.png",
+      "qa/camera_comparison.json"
+    ]
+  },
+  "front_elimination": {
+    "result": "PASS",
+    "observation": "ID 3379 的枪线在道路中线附近接触前排，目标随即压低并从白线前方消失。ID 1407 在 Boss 肢体右侧被击中，F1090 时圈内露出路面。左右相邻个体仍在场。",
+    "evidence": [
+      "qa/front_elim_visual.png",
+      "qa/horde_front_elim_events.json"
+    ]
+  },
+  "rear_advance": {
+    "result": "PASS",
+    "observation": "F1261 到 F1317，Boss 两侧的 ID 2724 与 78 都沿道路朝英雄移动。画面中两处头部投影均向近景移动，取样分别为 +2.760 和 +2.718 米。",
+    "evidence": [
+      "qa/rear_advance_visual.png",
+      "qa/horde_rear_advance_stats.json"
+    ]
+  }
+}

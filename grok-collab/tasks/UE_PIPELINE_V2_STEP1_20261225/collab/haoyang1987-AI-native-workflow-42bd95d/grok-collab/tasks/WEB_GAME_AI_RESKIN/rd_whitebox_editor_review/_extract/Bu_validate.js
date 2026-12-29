@@ -1,0 +1,2 @@
+function Bu(i){if(Rm(i),ei(i)){if(!Number.isInteger(i.whitebox?.chapter)||i.whitebox.chapter<0||i.whitebox.chapter>6)throw Error("白盒段落无效");let e=Wh(i.whitebox.level);if(e.length)throw Error(e.join(`
+`))}return i}

@@ -1,0 +1,43 @@
+{
+  "stage": "G1_FLAIL_r3",
+  "session": "01a1d8f4-b7e5-7a20-a735-2dbf6d04e946",
+  "result": "FAIL",
+  "recorded_at": "2026-11-14T15:57:24.356164+08:00",
+  "observed_crash_local": "2026-11-14T15:54:52+08:00",
+  "mcp_error": "Connection to Blender lost: [WinError 10054] 远程主机强迫关闭了一个现有的连接。",
+  "host_log_error": "EXCEPTION_ACCESS_VIOLATION",
+  "host_pid_observed_before_failure": 28764,
+  "operation": "After final rendering, G5 and saved blend: attempted to snapshot rendered rigid-body matrices, free the bake and enable a persistent disk cache, then compare and save. The command did not return successfully.",
+  "exact_failing_statement": "unverified; execution completion markers were not returned",
+  "blender_operations_stopped_immediately": true,
+  "second_blender_started": false,
+  "host_restarted": false,
+  "other_processes_killed": false,
+  "running_lock_modified": false,
+  "saved_work_before_failure": "work\\K2_006A01_greybox_g1_flail.blend",
+  "saved_work_sha256": "c92de9eed1212011a131653e5346112c8ae8a9a18390e6a7656e56e180a6e93a",
+  "saved_work_local": "2026-11-14T15:52:41+08:00",
+  "persistent_cache_check_completed": false,
+  "logs": [
+    {
+      "path": "logs/mcp_host_20261114_152750.log",
+      "sha256": "494415c554b3d0cefa4410a2c172fc4d705b45ce5d4c0fc225818428579789a0"
+    },
+    {
+      "path": "logs/mcp_host_20261114_152750.log.err",
+      "sha256": "dbfa8252b71f3e2cd9e2d8d2a18f6a47335147ab594fe4660d03f70177ffc979"
+    },
+    {
+      "path": "logs/host_failure_stdout_snapshot.log",
+      "sha256": "494415c554b3d0cefa4410a2c172fc4d705b45ce5d4c0fc225818428579789a0"
+    },
+    {
+      "path": "logs/host_failure_stderr_snapshot.log",
+      "sha256": "dbfa8252b71f3e2cd9e2d8d2a18f6a47335147ab594fe4660d03f70177ffc979"
+    },
+    {
+      "path": "logs/host_failure_crash.txt",
+      "sha256": "40ab4fe8cb5564c97ae6515289fa9667a5dcf53a29cdf2c290c21a833de76dae"
+    }
+  ]
+}

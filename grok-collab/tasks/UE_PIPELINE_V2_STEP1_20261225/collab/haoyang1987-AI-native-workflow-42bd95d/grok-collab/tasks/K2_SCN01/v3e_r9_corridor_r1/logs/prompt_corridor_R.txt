@@ -1,0 +1,21 @@
+KOA / K2_SCN01 v3e_r9_corridor_r1 phase R (walkthrough render + SELFCHECK). Tier: gpt-6.1-sol max.
+Roots: R=C:\Users\Administrator\k2_scn01 ; W=R\v3e_r9_corridor_r1. v3e_r9_build and v3e_build READ-ONLY. No Seedance, no process killing, no sleep/wait/polling. Blender only "--background --factory-startup" with logs in W\logs. If W\logs\PHASE_C_DONE.flag missing: write W\SELFCHECK.txt OVERALL=FAIL reason=phase_C_incomplete and stop. Do not redesign corridor geometry unless a hard gate fails; then fix minimally and note deviations.
+
+Steps:
+1. Re-verify source mother SHA still dd325ecd... / 17e24117... into W\qa\base_sha_after.json. FAIL overall if changed.
+2. In W\K2_SCN01_assembled_v3e_r9_corridor_r1.blend: create a walk-through camera (eye height ~1.6m) along the path from corridor entrance to R1C_CHAIN_DOOR_*, duration <=15s at 30fps (<=450 frames), 1280x720. Animate the camera (and optional R1C_PROXY_AGENT capsule) without penetrating walls. Render frames to W\walk_frames\ then encode W\qa\walkthrough_eye.mp4 (h264 yuv420p 30fps). Also render one still W\qa\corridor_plan_topdown.png if missing/outdated and W\qa\path_overlay_walk.png (path + walls).
+3. Full collision audit: every rendered walk frame, BVH find_nearest of agent capsule vs wall/door/furniture meshes (exclude ground). Write W\qa\collision_summary.json + collision_frame_report.csv. Hard gate: hits=0, tight=0 preferred; report min_clearance_m.
+4. Overlay crossing check for the walk path (XY projection of solid obstacles): solid crossings = 0 -> W\qa\overlay_crossing_check.json.
+5. Confirm layout still has: 1 main corridor, >=2 side openings, >=1 chest, >=1 chain door (names R1C_*). List all R1C_* object names in W\qa\r1c_object_list.json.
+6. W\SHA256SUMS.txt format "SHA256  relative/path  bytes" for deliverables (blends copies, walkthrough mp4, plan/overlay pngs, qa json). Exclude frames dirs, logs, __pycache__, .blend1, RUNNING.lock, *.flag, SELFCHECK.*.
+7. Read-only SELFCHECK -> W\SELFCHECK.json + W\SELFCHECK.txt (ASCII):
+   1 mother SHA unchanged (assembled dd325ecd..., modules 17e24117...)
+   2 copy blends exist and differ from mother (corridor objects present)
+   3 collision hits=0
+   4 overlay solid crossings=0
+   5 layout: corridor + >=2 side openings + chest>=1 + chain door>=1
+   6 walkthrough exists, duration <=15.05s, 1280x720, 30fps
+   7 plan + path overlay images exist
+   8 SHA256SUMS re-verify
+   OVERALL=PASS only if all pass. Do not write Chinese STATUS (Grok will).
+Final message: concise ASCII English summary with OVERALL, walkthrough SHA, mother SHA proof, key paths.

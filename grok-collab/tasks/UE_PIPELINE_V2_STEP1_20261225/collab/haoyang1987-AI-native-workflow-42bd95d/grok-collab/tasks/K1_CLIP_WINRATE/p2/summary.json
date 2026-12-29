@@ -1,0 +1,90 @@
+{
+ "generated_at": "2026-11-10 18:53:29 +0800",
+ "materials": 769,
+ "families": 105,
+ "coverage": {
+  "切片完成": 763,
+  "caption无分段": 6
+ },
+ "materials_with_segments": 763,
+ "segments": 4147,
+ "segments_per_material": 5.44,
+ "edit_ops": {
+  "拆分": 1125,
+  "保留": 2606,
+  "合并": 416
+ },
+ "incomplete_segments": 13,
+ "ts_estimated_segments": 1128,
+ "repeat_gt1": 227,
+ "func_label_dist": {
+  "冲突": 912,
+  "反馈": 579,
+  "玩法": 921,
+  "卖点": 531,
+  "CTA": 161,
+  "钩子": 363,
+  "成长": 591,
+  "UI": 77,
+  "节奏": 12
+ },
+ "by_family_role": {
+  "只改钩子组家族": {
+   "materials": 17,
+   "with_segments": 17
+  },
+  "对照家族（P1配对）": {
+   "materials": 304,
+   "with_segments": 300
+  },
+  "跨编号线索（P2_notes b）": {
+   "materials": 2,
+   "with_segments": 2
+  },
+  "胜出家族": {
+   "materials": 446,
+   "with_segments": 444
+  }
+ },
+ "lineage": {
+  "基准": 102,
+  "是": 302,
+  "无法判断": 175,
+  "否": 187,
+  "基准(单成员族)": 3
+ },
+ "new_families": 73,
+ "members_split_out": 302,
+ "origin_families_with_split": 49,
+ "cross_number": {
+  "threshold": 0.45,
+  "material_pairs": 0,
+  "family_pairs": 0,
+  "sens_0_35": 0,
+  "sens_0_55": 0,
+  "lead_16680B02": [
+   {
+    "pair": "KOA_16680B02~KOA_16678A01",
+    "n": 0,
+    "max_sim": 0
+   },
+   {
+    "pair": "KOA_16680B02~KOA_16678A02",
+    "n": 0,
+    "max_sim": 0
+   }
+  ]
+ },
+ "dual_source_caption": {
+  "一致": 763,
+  "两源都无": 6
+ },
+ "hard_gates": {
+  "all_materials_have_status": true,
+  "no_unsplit_with_caption": true,
+  "cause_action_result_nonempty": true,
+  "vocab_ok": true,
+  "lineage_judged": true,
+  "caption_call_failures_zero": true
+ }
+}

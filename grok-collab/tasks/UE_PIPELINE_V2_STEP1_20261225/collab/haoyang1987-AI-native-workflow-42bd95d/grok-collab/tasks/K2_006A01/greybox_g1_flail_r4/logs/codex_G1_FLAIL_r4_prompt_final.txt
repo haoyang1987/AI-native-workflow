@@ -1,0 +1,88 @@
+﻿NEW SESSION. Read ONLY: C:\Users\Administrator\k2_replica\K2_006A01_greybox_g1_flail_r4\BRIEF.md ; C:\Users\Administrator\k2_replica\K2_006A01_greybox_g1_flail_r4\_rules\AGENTS.md section 6 ; project rules in C:\Users\Administrator\k2_replica\K2_006A01_greybox_g1_flail_r4\_rules\K2.md. Do NOT read TASK.md or previous session history. Do not sleep, wait or poll processes inside this session. NOTE: C:\Users\Administrator\k2_replica\K2_006A01_greybox_g1_flail_r4\RUNNING.lock is held by THIS runner (runner_pid 45320) for this session; it is NOT another runner. Do not stop because of it and do not delete or edit it.
+
+你是公司 PC 上的 Codex，只执行 K2_006A01 灰模 G1_FLAIL_r4（0–9s，S01–S03，单头链球甩击修订第四轮）。只读 BRIEF.md、_rules/AGENTS.md 第6节、_rules/K2.md，以及 BRIEF 写明的流程 skill 口径（codex-dispatch、blender-greybox-delivery）。不要读 TASK 历史。不要等/sleep 轮询；本会话做完本阶段。hop=1。全新会话，不要 resume 任何旧会话，尤其禁止续 r3 会话 01a1d8f4-b7e5-7a20-a735-2dbf6d04e946，禁止续 r2 会话 01a1d5f0-f940-7b82-bba3-521837043812，也禁止续 r1 会话 01a1d58c-2245-7892-9d0c-7973c65159f5。
+
+工作目录 W = C:\Users\Administrator\k2_replica\K2_006A01_greybox_g1_flail_r4
+工作文件只有 W\work\K2_006A01_greybox_g1_flail.blend（runner pre 已从已核 r2 工作副本重拷，含 work\assets\C18\；起始 sha256 必须是 d0c042943e6b75f41995e60ef2d16b1a6f2e351f26605e30d1b60bd03e7c1ab2；先核 SHA 再改）。禁止使用 r3 工作副本 c92de9eed1212011a131653e5346112c8ae8a9a18390e6a7656e56e180a6e93a。不要从 G1_PHYS（3ad2ac9b…）、r3 或 r1 重绑。只改本 r4 树。
+
+浩洋 2026-11-15 12:15 Asia/Shanghai 批开 r4。改点仍是 2026-11-14 15:18（照办，不扩范围，不改 CONFIG）：①铁链要从手里抡出，不要像从头上长出来；②铁球实际撞到的家具也要打碎。r3 已官方 FAIL（保存后做持久化检查时宿主崩溃，EXIT d84d8054…、成片 d192e3b1… 不得当 PASS，也禁止覆写）。起点必须用已核 r2 工作副本 d0c04294…（r2 成片 493ded7d…、EXIT e96af016…）。本轮只改上述两点，保留 r2 链球物理、相机、已批动线和授权墙碎裂。
+
+禁止写入或改动：
+- 母版 C:\Users\Administrator\k2_scn01\v3e_r9_build\（assembled 必须保持 9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297，modules 必须保持 17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399）
+- r2 目录 C:\Users\Administrator\k2_replica\K2_006A01_greybox_g1_flail_r2（只读）：工作副本必须保持 d0c042943e6b75f41995e60ef2d16b1a6f2e351f26605e30d1b60bd03e7c1ab2；成片 out\K2_006A01_g1_flail_L7.mp4 必须保持 493ded7df5b940d10173a3c3bf37a8abd0ade8a12ab56bc16d86a551ccac7a50；EXIT_G1_FLAIL_r2.json 必须保持 e96af016f5339ab3bbdaef45019372c6097596a9e4074894611fd0c83f9ce748。对照片已拷到 W\ref\K2_006A01_g1_flail_r2_L7.mp4，不要回写 r2 树。
+- r3 目录 C:\Users\Administrator\k2_replica\K2_006A01_greybox_g1_flail_r3（只读，禁止写入）：FAIL EXIT_G1_FLAIL_r3.json 必须保持 d84d805432b0cdc330b105ab4688addec7ac872b4878c8714e9f03a10eef5ce7；成片 out\K2_006A01_g1_flail_L7.mp4 必须保持 d192e3b1aa9c76aed98bb450c32565a7d86458f3bec1122a84e0575fb23b5578；工作副本必须保持 c92de9eed1212011a131653e5346112c8ae8a9a18390e6a7656e56e180a6e93a。不要用这份未核完的工作副本当起点，不要回写 r3 树。
+- r1 目录 C:\Users\Administrator\k2_replica\K2_006A01_greybox_g1_flail（只读）：EXIT_G1_FLAIL.json 必须保持 24b4ae88e1277a0ee8250a9a86a36d168ddf00f2cad51b7dd8bbe46e40857c9d
+- 旧目录 K2_006A01_greybox_g1、greybox_g1_phys（G1_PHYS blend 必须保持 3ad2ac9b571f0cf181189b59293a002b5a73c6cf2080002a43cc7e7582387c23，成片 80e3d7eefd240f2b9fa8b24a11d86195be183ce3fe0f1e820a5a8bf39a0b8823）、greybox_g2、greybox_g2_phys、greybox_g3、greybox_g3_phys、greybox_g3_phys_g5
+- 已有 STITCH / stitch_phys 目录；不要再拼 0–40s
+- K2_007A01 任何目录、KOA_18149U01、SCN01 MCP r2
+- 不上传、不发布（C14）；不开 Seedance；不渲 9s 之后；不改 CONFIG 数值；不改 ~/.codex/config.toml；本轮不改 G2/G3 甩击。
+
+先起的全新 MCP 宿主已打开本 r4 工作复制件。缓存键用 bpy.app.driver_namespace['k2_g1_flail_r4']。不要续 r3/r2 会话，不要另起第二份 Blender。清理或改约束须分步、可回退，每步确认宿主仍活。保存后须完成磁盘缓存持久化检查并可重开核验，未完成不得写 PASS；建议保存后先退出该宿主再重开核验。若再遇 EXCEPTION_ACCESS_VIOLATION 或 WinError 10054，立即停、不得再开第二份 Blender，写 FAIL + 宿主日志（qa\host_failure.json 与 W\logs 里的 mcp 日志）后收尾。
+
+本轮硬改点：
+
+4.1 手抡铁链
+- 可见握持点必须在英雄手上；手柄（如 R2_FlailHandle / R2_GripShaft）父级只能接手或手骨骼，禁止父接头、颈、肩或身体中心。开场到命中前，链的近端都要从手读出，不能像从头顶或头肩长出。r2 运动参数 z=0.9（接近头高），本轮须改到手部高度，让抡臂/抡手可读。不得再用「父接身体」凑驱动。
+- 仍为手柄运动学驱动，链节与球用 Bullet 约束，球由链带动；禁止球位置关键帧；本段链长固定，禁止中途拉长或改动线凑 PASS。够不到墙则停、写入 STATUS，不得因此写 PASS，不得擅自改 BRIEF。
+- 写 qa\flail_setup.json：必须含 grip_parent、grip_world_height_m、hand_attachment=true、shot_length_changed=false、ball_location_keyframes=false；并写 qa\flail_bake.json（必须含 persistent_disk_cache_verification_completed、saved_work_reopen_verified，且均为 true 才能写 PASS）。
+
+4.2 铁球撞到的家具打碎
+- 「家具」指桌、椅、显示器、箱子等室内摆件，不含角色/幸存者，也不另砸未授权墙段。仅打碎铁球实际碰到的对象，禁止改动线、拉长链或把未碰到的家具整屋砸碎。被砸家具须砸前完整、命中后可见刚体碎块崩开落地，不得只隐藏或缩小消失。
+- 写 qa\furniture_break.json：列出被砸对象名、首次接触帧/秒、碎裂是否可见；若未碰到任何家具，写 hits=0 并在 STATUS 说明，不得假造碰撞或打碎。授权墙约 3.5s（约 F106）碎裂时序仍保留。
+
+链球其余硬门（必须全部满足，保留 r2 已过项）：
+1. 可见一条连续链子，连接手/手柄与单头铁球；禁止再用几颗断开的点充当链子。
+2. 铁球体量在成片里一眼能认出，接近参考片中铁球相对人物的大小；不得再用几乎看不见的小点。
+3. 本段内链长固定。禁止为够到目标中途拉长、缩短，或把铁球瞬移到目标上。
+4. 链节与铁球用 Bullet 刚体约束解算，手柄或手为运动学驱动；铁球须由被甩动的链子带动，能看出从手里抡起、惯性滞后、绕身弧线、拉直砸击和命中后回弹或带随。禁止把球的位置关键帧直接对准墙。
+5. 对照参考 0–3.5s：边跑边抡长链，铁球绕身走弧，约 3.5s（约 F106）砸墙。本段须在约 3.5s 由甩出的铁球命中授权墙段，不得直线捅刺。
+6. 开场铁球须挂在链子上，不得单独搁在家具上与角色脱节。
+7. 解算后烘焙。
+8. 若固定链长在已批动线上够不到墙，不得拉长链或改动线，写入 STATUS，不得因此写 PASS。
+
+冻结路线（不得改；穿插=0 优先，局部微调写入 STATUS）：
+S01 英雄 [21.8,4.2]→[18.2,4.2]
+S02 [18.2,4.2]→[16.5,8.2]
+S03 [16.5,8.2]→[18.5,10.5]
+
+相机硬门：成片相机必须保持 r2 / G1_PHYS 的斜俯视透视跟拍，禁止改回正下方 ORTHO。并排图两侧都应是斜俯视。写出 qa\camera_vs_ref.json，必须含字段：
+  film_camera_class（字符串，不得含 ortho；建议 oblique_perspective_follow）
+  is_straight_down_ortho（必须为 false）
+  可选 shots[]，每项同样两个字段，并写关键参数与和参考的差异。
+
+物理碰撞（保持授权墙，并按 4.2 处理实际碰到的家具）：S02 对象 WALL_BREACH_3M_INST_000、WALL_BREACH_DEBRIS_INST_000、BREACH_FRAME_INST_000 砸前完整，命中后刚体碎块可见落地。未授权墙段不得另砸。碎块以命中可读、崩开落地为准。
+
+穿插：hits 必须为 0。被砸碎的墙段和已碎家具要从静态固体里退出。动态碎块与链球不要放进胶囊体固体 BVH，但仍要与地面和未砸墙碰撞。写 qa\K2_006A01_g1_flail_collision_summary.json（含 hits）+ 逐帧 CSV（qa\K2_006A01_g1_flail_collision_frames.csv）。
+
+成片规格：9.0s / 270 帧 / 30fps / 800×1000，路径 out\K2_006A01_g1_flail_L7.mp4，H.264 High，无音轨，内容为参考时间轴 0–9s（Blender 1–270 帧或等价）。不要先拼 G2/G3，不要覆盖旧 r3 / r2 / G1_PHYS 成片，不要写入 r3 / r2 / r1 树。
+
+还要交付（EXIT 证据，check 名与路径必须如下，全部写入 EXIT.evidence）：
+- 全片视频：out\K2_006A01_g1_flail_L7.mp4
+- flail_setup：qa\flail_setup.json
+- flail_bake：qa\flail_bake.json
+- furniture_break：qa\furniture_break.json
+- 穿插摘要：qa\K2_006A01_g1_flail_collision_summary.json
+- 穿插逐帧：qa\K2_006A01_g1_flail_collision_frames.csv
+- 俯视S01 / S02 / S03 / 总览：out\K2_006A01_g1_flail_top_S01.png、_S02.png、_S03.png、out\K2_006A01_g1_flail_top_overview.png（俯视验收可用 ORTHO，与成片相机分开）
+- 并排S01 / S02 / S03：out\compare\K2_006A01_g1_flail_S01_sidebyside.png、_S02_sidebyside.png、_S03_sidebyside.png（两边须同为斜俯视）
+- qa\greybox_review.json、qa\camera_vs_ref.json
+- qa\g5_playback.json、qa\g5_playback\start.png、qa\g5_playback\end.png
+- 工作复制件：work\K2_006A01_greybox_g1_flail.blend
+- 母文件开工前/收尾后 SHA：qa\base_sha_before.json、qa\base_sha_after.json（须含母版 assembled 与 modules sha，且等于冻结值）
+- 阶段状态：STATUS.md（简体中文，UTF-8，回读无 ?；session 写本会话真实 id，不要 unknown，也不要写成 G1_PHYS / G2_PHYS / G3_PHYS / G3_PHYS_G5 / STITCH / G1_FLAIL r1 / G1_FLAIL r2 / G1_FLAIL r3 会话号）
+
+参考片 W\ref\1614_3588154883786494088.mp4 sha256=42b4b556de141650619f554216766f2009a2b0a81eb9759b12ba24e71797f671（本段只用 0–9s）。已核 r2 成片只对照：W\ref\K2_006A01_g1_flail_r2_L7.mp4 = 493ded7df5b940d10173a3c3bf37a8abd0ade8a12ab56bc16d86a551ccac7a50。已核 G1_PHYS 成片只对照：W\ref\K2_006A01_g1_phys_L7.mp4 = 80e3d7eefd240f2b9fa8b24a11d86195be183ce3fe0f1e820a5a8bf39a0b8823。
+
+G5 实时静音回放为硬项：必须用已放好的 W\ref\run_live_playback.py（不要另写替代脚本，不要再改计时条件和阈值；脚本只把工作目录改到本 r4 工程，9.0s/270 帧与计时条件与 r3/r2/r1/G3_PHYS_G5 官方脚本一致，argv 无 -autoexit）。命令：
+C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe W\ref\run_live_playback.py --expected-sha256 <成片全长sha> --session-id <本会话真实 id>
+ffplay 在 C:\Users\Administrator\AppData\Local\Microsoft\WinGet\Links\ffplay.exe。参数必须含 -an -volume 0 -sync video -noframedrop，禁止带 -autoexit。可见窗口，实时 1.0x，不跳播，不加速。脚本按原条件（媒体钟到 9.0s 且首截图后再过 9.0s）采到 end.png 之后，用已有 reap_ffplay / 墙钟+60s 超时回收关 ffplay。end.png 必须是真实 PNG。qa\g5_playback.json 至少含：player/command/argv（无 -autoexit，有上述静音同步参数）；muted=true；Asia/Shanghai 起止墙钟；wall_clock_sec >= 9.0；start_screenshot 与 end_screenshot；silent_playback.performed=true 仅当这次实时回放真正完成；script_sha256_before 与 script_sha256_after（脚本会自己写入，均应等于已放好脚本的 SHA 6fd0c55999ce09cf561c4f27699f5eab061b8d585af0b12a95144a26208ef97d；相对 r3 脚本 2c46302d041c536066c5f85b607d79bb08bc87eb531c5d8f43f6a360f2020fbd 只改了 W 路径到 r4，计时/门槛未改）。环境拒绝就如实写 FAIL，不得用解码或连帧图冒充，不要为 G5 去杀其他任务进程。回放结束后确认 ffplay 已退出再收尾。
+
+MCP：宿主已由 pre 在 127.0.0.1:9876 拉起（全新进程，只打开本 r4 工作复制件）。不要再开第二个 Blender。不要杀其他任务或遗留进程（ChatGPT/Codex 桌面、Echo、pid 20640/36816 等）。Python 用 C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe；ffmpeg/ffprobe/ffplay 用 WinGet Links 绝对路径。Blender 是 5.2：C:\Program Files\Blender Foundation\Blender 5.2\blender.exe。需要命令行跑 Blender 时用 --background --factory-startup 并写日志到 W\logs。MCP 超时 180s，重活分块；Workbench 不可用时用纯灰 + EEVEE。
+
+灰模口径：无贴图灰阶，禁 ImageTexture，禁「贴图去色」；UI/FX 只留锚点。
+
+EXIT：写 W\EXIT_G1_FLAIL_r4.json，stage 必须是 "G1_FLAIL_r4"。session 必须用本会话 HEADER 里的真实 session id，禁止 unknown，禁止复用 G1_PHYS（01a1cd90-ea40-7052-940b-faa91d4be9e1）、G2_PHYS（01a1d427-6b87-7762-8011-300dd92734bc）、G3_PHYS（01a1d495-2825-7cf1-bef7-dd49dc2db98a）、G3_PHYS_G5（01a1d4f8-7005-7180-9965-20a2f116f3bb）、STITCH（01a1d55e-799e-7fb1-9148-0449626d62df）、G1_FLAIL r1（01a1d58c-2245-7892-9d0c-7973c65159f5）、G1_FLAIL r2（01a1d5f0-f940-7b82-bba3-521837043812）、G1_FLAIL r3（01a1d8f4-b7e5-7a20-a735-2dbf6d04e946）的 session。一次写成合法 UTF-8 无 BOM JSON。须含上述全部证据项。写完后跑官方校验器（脚本为 UTF-8 带 BOM，勿另存无 BOM 副本）：
+powershell -NoProfile -ExecutionPolicy Bypass -File W\_runner\validate_exit.ps1 -Root W -Phase G1_FLAIL_r4 -SessionStart <W\logs\SESSION_G1_FLAIL_r4_START.txt 里的时间>
+校验器会在覆盖前备份本轮 EXIT（只在 r4 树内）。不要自己另写一套校验去覆盖官方结果，不要去改 r3 / r2 / r1 EXIT。注意：runner finally 里会再跑一次同一校验器并覆写 EXIT_G1_FLAIL_r4.validation.json，这是预期行为，不要因此再改 EXIT 或重写校验器。未完成不要写 PASS，不要 Fin-only 充数。缺 G5 不得写 PASS。furniture_break hits=0 若属实可写进 STATUS，不得假造。将近 1.5 小时或约 150 次调用须在完整子交付处收尾，不续旧会话。截止为自 HEADER_OK 起约 1.5 小时，到期不续。
+
+不要做 Seedance，不要再拼 0–40s，不要开 007 L4 / KOA r3 / SCN01 MCP r2，不要开 G2/G3 甩击。

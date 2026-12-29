@@ -1,0 +1,59 @@
+{
+  "ok": true,
+  "turn_id": "turn_149e2c07-d47b-40f5-9426-c49f9874e3e2",
+  "status": "queued",
+  "session_id": "session_31fc26f2-a277-4461-8c81-5862b093cc52",
+  "canvas_id": "ff14c6be-00f0-45af-8e67-c078a59e7d49",
+  "user_email": "haoyang.zhao@funplus.com",
+  "input": {
+    "message": "$omni-video-swap\n\nK2_007A01 COLOR_R1 同一轮重抽第 1 段（0.000–12.000s / 帧 0–359）。不是新开 COLOR_R2，也不要开始第 2 段。\n\n附件约定（与上次相同，请直接复用这些 file_id，不要改用已否决的成片）：\n- Video1 = seg01_00-12.mp4（tQBD6Q.mp4）：全灰阶底片第 1 段，720×900，30 fps，360 帧，12.000s\n- Image1 = ref_hero_plaid.png（8RKBLo.png）：K2 正式主角，格子衫，美式卡通身份与材质\n- Image2 = ref_cast_roster.png（GKOIy2.png）：K2 角色总览；只取与底片人数/身份相符者，不要把总览里未出场的机甲、闲角加进画面\n- Image3 = ref_skeleton_minion.png（tAPVHj.png）：K2 正式骷髅小兵，用于道路上的尸潮\n\n【画幅硬门——上次已否决，必须先改接口参数再生成】\n上一轮成片全部是 834×1112（3:4）@24fps，与底片 720×900（4:5）@30fps 不一致，已否决：\n- 5fFDjX.mp4：12.000s / 288 帧，不得当接续尾帧，不得拼进全片\n- D0mTyD.mp4：3.000s / 72 帧（从 15s 成片裁掉的尾 3s），仅作对照，不得使用\n- XR6C3v.mp4：约 15.104s / 361 帧（未裁的 15s 生成），不得裁成 4:5 凑合，也不得再拿来切段\n原因：上次走了 generate-seedance，且未传 width/height；skill 默认 aspect_ratio=\"adaptive\"，接口自己选了 3:4。同时上次提示里误写了「竖屏 9:16」，与底片 4:5 冲突，这次删除，只认 720×900（4:5）。\n\n这次必须：\n1. 走 omni-video-swap Step 4 官方接口：POST https://tool.fpai.io/unified-utils ，body 为 type=\"any2video\"，models=[\"ultra-seedance-2-omni\"]。不要再用未指定画幅的 generate-seedance。\n2. seedance-handler 若 load 失败（上次 not_found），不要停，不要改用其他模型；仍按这条 unified-utils payload 调用。\n3. 把 aspect_ratio 从 \"adaptive\" 改成 \"4:5\"。同时在 input 里传 width=720、height=900（像素 720×900=648000，落在 409600–2086876 合规区间）。尽量 30 fps。允许同比例更高清晰度（例如 1080×1350），但比例必须是精确 4:5。\n4. 禁止 aspect_ratio=\"adaptive\" / \"3:4\" / \"9:16\" 或其他非 4:5 比例。禁止再输出 834×1112。不要把 3:4 或 9:16 的结果裁成 4:5。\n5. 若接口拒绝 4:5 或 720×900、只接受 3:4 或 9:16：立刻停止，把接口原文错误交回。不要自行改成 3:4 或 9:16，不要裁切凑合。\n6. duration 只能填 5/10/15：本段实际 12.000s，传 15，生成后只裁回前 12.000s；裁切必须保持 720×900（或同比例更高清晰度），不得在裁切时改画幅。return_last_frame=true。\n7. @Video1 已是切好的 12.000s 段，不要再对它或对否决成片做自动 15s 切割。本 turn 只交第 1 段。生成完成后先报告实际宽高、帧率、时长、file_id；确认是 720×900（4:5）或同比例更高清晰度后再结束。若不是，不要进入第 2 段。\n\n【替换内容，与上次内容约束相同】\n1. Follow @Video1 for camera path and blocking only; do not copy grey materials, blockout poses, or placeholder proportions.\n2. 用 @Image1 / @Image2 / @Image3 的 K2 美式卡通画风与正式资产身份，把灰模替换成正式皮。建筑比例若出现，须与原 K2 美术一致。\n3. 保持场景布局、对象数量与身份、运动路径与方向、事件时间、镜头轴线完全一致。不要新增或删除物体，不改变路线、胜负或交互状态。\n4. 本段是一条纵深道路走廊，灰模两侧基本没有建筑体块。不要为了参考图去两侧新增大楼、基地或城市街区。路面、路沿、标线按 K2 美式卡通材质上色即可。\n5. 文字、数字、UI、HUD、血条、水印、字幕、按钮、Logo 一律不要生成。道路上的门板/拾取装置保留几何位置与块面，但不要重绘其上的文字或数字。这些留给合成层后叠。\n   No text, no digits, no subtitles, no watermark, no captions, no labels, no HUD, no UI overlay of any kind.\n\n请按上述画幅硬门重抽第 1 段并交付成片。\n",
+    "file_ids": [
+      "tQBD6Q.mp4",
+      "8RKBLo.png",
+      "GKOIy2.png",
+      "tAPVHj.png"
+    ]
+  },
+  "assistant_message": null,
+  "artifacts": [],
+  "artifact_summary": {
+    "count": 0,
+    "file_ids": []
+  },
+  "tool_trace": [],
+  "tool_summary": {
+    "count": 0,
+    "names": [],
+    "calls": []
+  },
+  "error": null,
+  "interrupt": null,
+  "created_at": "2026-11-30T05:01:36.096702Z",
+  "updated_at": "2026-11-30T05:01:36.096717Z",
+  "roles": [
+    {
+      "role": "@video1",
+      "input": "tQBD6Q.mp4",
+      "file_id": "tQBD6Q.mp4",
+      "file_type": "video"
+    },
+    {
+      "role": "@image1",
+      "input": "8RKBLo.png",
+      "file_id": "8RKBLo.png",
+      "file_type": "image"
+    },
+    {
+      "role": "@image2",
+      "input": "GKOIy2.png",
+      "file_id": "GKOIy2.png",
+      "file_type": "image"
+    },
+    {
+      "role": "@image3",
+      "input": "tAPVHj.png",
+      "file_id": "tAPVHj.png",
+      "file_type": "image"
+    }
+  ]
+}

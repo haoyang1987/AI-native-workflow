@@ -1,0 +1,538 @@
+{
+  "version": 1,
+  "scenario": "rescue006",
+  "name": "006 · 裂巷救援",
+  "start": {
+    "x": 0,
+    "z": 4.4
+  },
+  "objects": [
+    {
+      "id": "boundary",
+      "name": "裂巷外墙",
+      "role": "boundary",
+      "kind": "ridge",
+      "team": "neutral",
+      "angle": 0,
+      "x": 0,
+      "z": -7.25,
+      "halfWidth": 4.9,
+      "south": 8,
+      "north": -22.5
+    },
+    {
+      "id": "gate",
+      "name": "营地牌楼",
+      "role": "gate",
+      "kind": "camp",
+      "team": "neutral",
+      "angle": 0,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "id": "shed",
+      "name": "仓棚",
+      "role": "shed",
+      "kind": "dock",
+      "team": "blue",
+      "angle": 0,
+      "x": -3.25,
+      "z": 3.6,
+      "width": 2.8,
+      "depth": 3.2
+    },
+    {
+      "id": "unload",
+      "name": "卸货",
+      "role": "unload",
+      "kind": "marker",
+      "team": "neutral",
+      "angle": 0,
+      "x": -1.4,
+      "z": 3.6
+    },
+    {
+      "id": "shed-pad",
+      "name": "投砖升棚",
+      "role": "shed-pad",
+      "kind": "plot",
+      "team": "neutral",
+      "angle": 0,
+      "x": -1.15,
+      "z": 1.25
+    },
+    {
+      "id": "ball-pad",
+      "name": "投币升球",
+      "role": "ball-pad",
+      "kind": "plot",
+      "team": "neutral",
+      "angle": 0,
+      "x": 3.1,
+      "z": 4.0
+    },
+    {
+      "id": "home",
+      "name": "归营区",
+      "role": "home",
+      "kind": "marker",
+      "team": "blue",
+      "angle": 0,
+      "x": 0,
+      "z": 4,
+      "width": 2.8,
+      "depth": 4
+    },
+    {
+      "id": "A-front",
+      "name": "A 房 · 入口墙",
+      "role": "wall",
+      "kind": "ridge",
+      "team": "neutral",
+      "angle": 0,
+      "x": 0,
+      "z": -0.48,
+      "room": "A",
+      "side": "front",
+      "span": 6.62
+    },
+    {
+      "id": "A-back",
+      "name": "A 房 · 后墙",
+      "role": "wall",
+      "kind": "ridge",
+      "team": "neutral",
+      "angle": 0,
+      "x": 0,
+      "z": -6.88,
+      "room": "A",
+      "side": "back",
+      "span": 6.62
+    },
+    {
+      "id": "A-left",
+      "name": "A 房 · 左墙",
+      "role": "wall",
+      "kind": "ridge",
+      "team": "neutral",
+      "angle": 0,
+      "x": -3.31,
+      "z": -4.44,
+      "room": "A",
+      "side": "left",
+      "span": 4.88
+    },
+    {
+      "id": "A-right",
+      "name": "A 房 · 右墙",
+      "role": "wall",
+      "kind": "ridge",
+      "team": "neutral",
+      "angle": 0,
+      "x": 3.31,
+      "z": -4.44,
+      "room": "A",
+      "side": "right",
+      "span": 4.88
+    },
+    {
+      "id": "A-skel-1",
+      "name": "A 房 · 骷髅 1",
+      "role": "enemy",
+      "kind": "guard",
+      "team": "red",
+      "angle": 0,
+      "x": -0.74,
+      "z": -1.04,
+      "room": "A"
+    },
+    {
+      "id": "A-skel-2",
+      "name": "A 房 · 骷髅 2",
+      "role": "enemy",
+      "kind": "guard",
+      "team": "red",
+      "angle": 0,
+      "x": 1.4,
+      "z": -4.8,
+      "room": "A"
+    },
+    {
+      "id": "A-survivor",
+      "name": "A 房 · 待救者",
+      "role": "survivor",
+      "kind": "spawn",
+      "team": "blue",
+      "angle": 0,
+      "x": 0.66,
+      "z": -1.04,
+      "room": "A"
+    },
+    {
+      "id": "A-table",
+      "name": "A 房 · 左侧长凳",
+      "role": "table",
+      "kind": "plot",
+      "team": "neutral",
+      "angle": 0,
+      "x": -2.1,
+      "z": -5.3,
+      "room": "A"
+    },
+    {
+      "id": "A-pillar",
+      "name": "A 房 · 承重柱",
+      "role": "pillar",
+      "kind": "ridge",
+      "team": "neutral",
+      "angle": 0,
+      "x": 2.3,
+      "z": -3.1,
+      "room": "A"
+    },
+    {
+      "id": "B-front",
+      "name": "B 房 · 入口墙",
+      "role": "wall",
+      "kind": "ridge",
+      "team": "neutral",
+      "angle": 0,
+      "x": 0,
+      "z": -9.0,
+      "room": "B",
+      "side": "front",
+      "span": 6.62
+    },
+    {
+      "id": "B-back",
+      "name": "B 房 · 后墙",
+      "role": "wall",
+      "kind": "ridge",
+      "team": "neutral",
+      "angle": 0,
+      "x": 0,
+      "z": -13.88,
+      "room": "B",
+      "side": "back",
+      "span": 6.62
+    },
+    {
+      "id": "B-left",
+      "name": "B 房 · 左墙",
+      "role": "wall",
+      "kind": "ridge",
+      "team": "neutral",
+      "angle": 0,
+      "x": -3.31,
+      "z": -11.44,
+      "room": "B",
+      "side": "left",
+      "span": 4.88
+    },
+    {
+      "id": "B-right",
+      "name": "B 房 · 右墙",
+      "role": "wall",
+      "kind": "ridge",
+      "team": "neutral",
+      "angle": 0,
+      "x": 3.31,
+      "z": -11.44,
+      "room": "B",
+      "side": "right",
+      "span": 4.88
+    },
+    {
+      "id": "B-skel-1",
+      "name": "B 房 · 骷髅 1",
+      "role": "enemy",
+      "kind": "guard",
+      "team": "red",
+      "angle": 0,
+      "x": -1.2,
+      "z": -11.0,
+      "room": "B"
+    },
+    {
+      "id": "B-skel-2",
+      "name": "B 房 · 骷髅 2",
+      "role": "enemy",
+      "kind": "guard",
+      "team": "red",
+      "angle": 0,
+      "x": 1.4,
+      "z": -11.8,
+      "room": "B"
+    },
+    {
+      "id": "B-survivor",
+      "name": "B 房 · 待救者",
+      "role": "survivor",
+      "kind": "spawn",
+      "team": "blue",
+      "angle": 0,
+      "x": 0.6,
+      "z": -12.9,
+      "room": "B"
+    },
+    {
+      "id": "B-table",
+      "name": "B 房 · 左侧木桌",
+      "role": "table",
+      "kind": "plot",
+      "team": "neutral",
+      "angle": 0,
+      "x": -2.1,
+      "z": -12.3,
+      "room": "B"
+    },
+    {
+      "id": "B-pillar",
+      "name": "B 房 · 承重柱",
+      "role": "pillar",
+      "kind": "ridge",
+      "team": "neutral",
+      "angle": 0,
+      "x": 2.3,
+      "z": -10.1,
+      "room": "B"
+    },
+    {
+      "id": "C-front",
+      "name": "C 房 · 入口墙",
+      "role": "wall",
+      "kind": "ridge",
+      "team": "neutral",
+      "angle": 0,
+      "x": 0,
+      "z": -16.0,
+      "room": "C",
+      "side": "front",
+      "span": 6.62
+    },
+    {
+      "id": "C-back",
+      "name": "C 房 · 后墙",
+      "role": "wall",
+      "kind": "ridge",
+      "team": "neutral",
+      "angle": 0,
+      "x": 0,
+      "z": -20.88,
+      "room": "C",
+      "side": "back",
+      "span": 6.62
+    },
+    {
+      "id": "C-left",
+      "name": "C 房 · 左墙",
+      "role": "wall",
+      "kind": "ridge",
+      "team": "neutral",
+      "angle": 0,
+      "x": -3.31,
+      "z": -18.44,
+      "room": "C",
+      "side": "left",
+      "span": 4.88
+    },
+    {
+      "id": "C-right",
+      "name": "C 房 · 右墙",
+      "role": "wall",
+      "kind": "ridge",
+      "team": "neutral",
+      "angle": 0,
+      "x": 3.31,
+      "z": -18.44,
+      "room": "C",
+      "side": "right",
+      "span": 4.88
+    },
+    {
+      "id": "C-skel-1",
+      "name": "C 房 · 骷髅 1",
+      "role": "enemy",
+      "kind": "guard",
+      "team": "red",
+      "angle": 0,
+      "x": -1.2,
+      "z": -18.0,
+      "room": "C"
+    },
+    {
+      "id": "C-skel-2",
+      "name": "C 房 · 骷髅 2",
+      "role": "enemy",
+      "kind": "guard",
+      "team": "red",
+      "angle": 0,
+      "x": 1.4,
+      "z": -18.8,
+      "room": "C"
+    },
+    {
+      "id": "C-survivor",
+      "name": "C 房 · 待救者",
+      "role": "survivor",
+      "kind": "spawn",
+      "team": "blue",
+      "angle": 0,
+      "x": 0.6,
+      "z": -19.9,
+      "room": "C"
+    },
+    {
+      "id": "C-table",
+      "name": "C 房 · 左侧木桌",
+      "role": "table",
+      "kind": "plot",
+      "team": "neutral",
+      "angle": 0,
+      "x": -2.1,
+      "z": -19.3,
+      "room": "C"
+    },
+    {
+      "id": "C-pillar",
+      "name": "C 房 · 承重柱",
+      "role": "pillar",
+      "kind": "ridge",
+      "team": "neutral",
+      "angle": 0,
+      "x": 2.3,
+      "z": -17.1,
+      "room": "C"
+    }
+  ],
+  "steps": [
+    {
+      "id": "swing",
+      "title": "握把起甩",
+      "action": "reach",
+      "targets": [
+        "gate"
+      ],
+      "mode": "all",
+      "effect": "none",
+      "effectTarget": "",
+      "part": "armor",
+      "count": 1
+    },
+    {
+      "id": "breach",
+      "title": "砸开裂墙",
+      "action": "destroy",
+      "targets": [
+        "A-front",
+        "B-front",
+        "C-front"
+      ],
+      "mode": "all",
+      "effect": "none",
+      "effectTarget": "",
+      "part": "armor",
+      "count": 1
+    },
+    {
+      "id": "carry",
+      "title": "背砖回营",
+      "action": "collect",
+      "targets": [
+        "unload"
+      ],
+      "mode": "all",
+      "effect": "none",
+      "effectTarget": "",
+      "part": "armor",
+      "count": 1
+    },
+    {
+      "id": "warehouse",
+      "title": "停稳升棚",
+      "action": "build",
+      "targets": [
+        "shed-pad"
+      ],
+      "mode": "all",
+      "effect": "none",
+      "effectTarget": "",
+      "part": "armor",
+      "count": 1
+    },
+    {
+      "id": "combat",
+      "title": "清场收币",
+      "action": "clear",
+      "targets": [
+        "A-skel-1",
+        "A-skel-2",
+        "B-skel-1",
+        "B-skel-2",
+        "C-skel-1",
+        "C-skel-2"
+      ],
+      "mode": "all",
+      "effect": "none",
+      "effectTarget": "",
+      "part": "armor",
+      "count": 1
+    },
+    {
+      "id": "weapon",
+      "title": "停稳升球",
+      "action": "upgrade",
+      "targets": [
+        "ball-pad"
+      ],
+      "mode": "all",
+      "effect": "none",
+      "effectTarget": "",
+      "part": "armor",
+      "count": 1
+    },
+    {
+      "id": "rescue",
+      "title": "救人归营",
+      "action": "reach",
+      "targets": [
+        "home"
+      ],
+      "mode": "all",
+      "effect": "none",
+      "effectTarget": "",
+      "part": "armor",
+      "count": 1
+    }
+  ],
+  "islands": [
+    {
+      "id": "alley",
+      "name": "营地与纵向三房",
+      "points": [
+        {
+          "x": -4.9,
+          "z": 8
+        },
+        {
+          "x": 4.9,
+          "z": 8
+        },
+        {
+          "x": 4.9,
+          "z": -22.5
+        },
+        {
+          "x": -4.9,
+          "z": -22.5
+        }
+      ]
+    }
+  ],
+  "rescue": {
+    "revision": 1,
+    "techPlanSha256": "c4b227eefd02d6edbedea0f1ce759f104f90d4aa326e464c39e06d1ac8e0cb49",
+    "configSha256": "90f61c67fe504c87a9a97a12175599a48a90c1f75df4ec43c38de57ec270862e"
+  }
+}

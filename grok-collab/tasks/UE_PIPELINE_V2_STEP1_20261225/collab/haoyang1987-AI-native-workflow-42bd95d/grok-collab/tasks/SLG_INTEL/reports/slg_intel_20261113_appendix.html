@@ -1,0 +1,695 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>SLG_INTEL P0 日报附录 · 2026-11-13</title><style>
+@page{size:A4;margin:14mm 12mm}
+body{font-family:'Noto Sans CJK SC','Noto Serif CJK SC',sans-serif;color:#1f2329;line-height:1.65;font-size:14px;max-width:880px;margin:0 auto;padding:24px}
+h1{font-size:24px;border-bottom:3px solid #3370ff;padding-bottom:8px}
+h2{font-size:19px;color:#3370ff;margin-top:28px;border-left:4px solid #3370ff;padding-left:8px}
+h3{font-size:16px;margin-top:18px}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:12.5px;page-break-inside:auto}
+th,td{border:1px solid #dee0e3;padding:6px 8px;vertical-align:top;word-break:break-word}
+th{background:#f0f4ff}tr:nth-child(even) td{background:#fafbfc}
+a{color:#3370ff;word-break:break-all}code{background:#f2f3f5;padding:1px 4px;border-radius:3px}
+blockquote{border-left:3px solid #c9cdd4;margin:8px 0;padding:2px 12px;color:#646a73}
+</style></head><body><h1 id="slg_intel-p0-2026-11-13">SLG_INTEL P0 日报附录 · 2026-11-13</h1>
+<h2 id="_1">五维分数与分级</h2>
+<p>本轮只有 Top Lords、Top Force 达到 B 级且通过 actionable_gate。按 FORMAT_v2.md 的最低成稿门槛，合格对象不足 3 个，正文只写「今日无重点」；两项候选保留在本附录，不拆成多卡，不生成 SEL 选题。</p>
+<p><strong>硬筛与去重口径</strong>：仅使用指定输入及 work/raw 中已抓记录。先核对启停、reject、id 和昨日变化，再做 topics 硬筛。商店原始 <code>type=app_update</code> 且 <code>changed=true</code>，按结构化语义归一到 <code>competitor／版本更新</code> 监测话题；这只是话题命中，不证明实际升级。仅版本字段补齐的记录仍列入低分审查，防止把快照可见性变化写成新机制。创作者标题和简介未命中 topics 的记录不评分；不以英文单词内部的 <code>ua</code> 等子串制造命中，也不靠新增建议反向制造命中。</p>
+<p><strong>评分判断</strong>：D1=素材试玩下一步，D2=新机制新形态，D3=竞品读数，D4=AI 工作流可抄，D5=海外 UA 语境；各 0–2。下列分数是本轮分析判断，不是外部观测数字。D1 均为 0：虽有产品／UX 研究动作，但没有足够依据形成素材或试玩方案；D2=1 表示更新说明有具体功能名或操作描述，机制效果未验证；D3=2 表示有明确的功能文案差异，D3=1 仅有版本／日期／占位文案差异，D3=0 仅补字段。D4 均为 0；D5=1 仅依据 US 英文商店语境，不代表已有投放效果证据。</p>
+<p>分级按配置：S 为合计 ≥8 且 D1 或 D4=2；A 为 6–7；B 为 4–5；C 为 &lt;4。写不出具体下一步直接降 C；本轮低分项均未通过 actionable_gate，维持 C，不用「继续观察」充当具体动作。</p>
+<table>
+<thead>
+<tr>
+<th>对象</th>
+<th>源</th>
+<th>D1 / D2 / D3 / D4 / D5；合计</th>
+<th>级</th>
+<th>是否进正文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://play.google.com/store/apps/details?id=com.gamespark.topking.gp&amp;hl=en&amp;gl=US">Top Lords（江娱）</a></td>
+<td>store_public</td>
+<td>0 / 1 / 2 / 0 / 1；4</td>
+<td>B</td>
+<td>否；B 级候选仅留附录</td>
+</tr>
+<tr>
+<td><a href="https://play.google.com/store/apps/details?id=com.project.idle.cd&amp;hl=en&amp;gl=US">Top Force: Commander（点点）</a></td>
+<td>store_public</td>
+<td>0 / 1 / 2 / 0 / 1；4</td>
+<td>B</td>
+<td>否；B 级候选仅留附录</td>
+</tr>
+<tr>
+<td><a href="https://play.google.com/store/apps/details?id=com.phs.global&amp;hl=en&amp;gl=US">Last Asylum: Plague</a></td>
+<td>store_public</td>
+<td>0 / 0 / 1 / 0 / 1；2</td>
+<td>C</td>
+<td>否；C 级，行动门槛未通过</td>
+</tr>
+<tr>
+<td><a href="https://play.google.com/store/apps/details?id=com.zroute.global&amp;hl=en&amp;gl=US">Z Route: Redemption（三七）</a></td>
+<td>store_public</td>
+<td>0 / 0 / 1 / 0 / 1；2</td>
+<td>C</td>
+<td>否；C 级，行动门槛未通过</td>
+</tr>
+<tr>
+<td><a href="https://play.google.com/store/apps/details?id=com.iyagames.flotshelter&amp;hl=en&amp;gl=US">Wild Water World / 疯狂水世界（益世界）</a></td>
+<td>store_public</td>
+<td>0 / 0 / 1 / 0 / 1；2</td>
+<td>C</td>
+<td>否；C 级，行动门槛未通过</td>
+</tr>
+<tr>
+<td><a href="https://play.google.com/store/apps/details?id=com.fynx.frontier.gp&amp;hl=en&amp;gl=US">Frontier War（江娱）</a></td>
+<td>store_public</td>
+<td>0 / 0 / 1 / 0 / 1；2</td>
+<td>C</td>
+<td>否；C 级，行动门槛未通过</td>
+</tr>
+<tr>
+<td><a href="https://play.google.com/store/apps/details?id=com.goodgamestudios.empiretitansdragons&amp;hl=en&amp;gl=US">Empire: Titans &amp; Dragons（Goodgame）</a></td>
+<td>store_public</td>
+<td>0 / 0 / 1 / 0 / 1；2</td>
+<td>C</td>
+<td>否；C 级，行动门槛未通过</td>
+</tr>
+<tr>
+<td><a href="https://play.google.com/store/apps/details?id=com.readygo.barrel.gp&amp;hl=en&amp;gl=US">Last Z: Survival Shooter</a></td>
+<td>store_public</td>
+<td>0 / 0 / 0 / 0 / 1；1</td>
+<td>C</td>
+<td>否；C 级，行动门槛未通过</td>
+</tr>
+<tr>
+<td><a href="https://play.google.com/store/apps/details?id=com.topgamesinc.evony&amp;hl=en&amp;gl=US">Evony</a></td>
+<td>store_public</td>
+<td>0 / 0 / 0 / 0 / 1；1</td>
+<td>C</td>
+<td>否；C 级，行动门槛未通过</td>
+</tr>
+<tr>
+<td><a href="https://play.google.com/store/apps/details?id=com.readygo.dark.gp&amp;hl=en&amp;gl=US">Dark War: Survival</a></td>
+<td>store_public</td>
+<td>0 / 0 / 0 / 0 / 1；1</td>
+<td>C</td>
+<td>否；C 级，行动门槛未通过</td>
+</tr>
+<tr>
+<td><a href="https://play.google.com/store/apps/details?id=com.avenue.zombie.gp&amp;hl=en&amp;gl=US">Last Human: Final Stand（江娱）</a></td>
+<td>store_public</td>
+<td>0 / 0 / 0 / 0 / 1；1</td>
+<td>C</td>
+<td>否；C 级，行动门槛未通过</td>
+</tr>
+<tr>
+<td><a href="https://play.google.com/store/apps/details?id=com.cww.laststronghold&amp;hl=en&amp;gl=US">Last Stronghold: Idle Survival</a></td>
+<td>store_public</td>
+<td>0 / 0 / 0 / 0 / 1；1</td>
+<td>C</td>
+<td>否；C 级，行动门槛未通过</td>
+</tr>
+<tr>
+<td><a href="https://play.google.com/store/apps/details?id=com.Hitica.FightForAmerica&amp;hl=en&amp;gl=US">Fight For America: Country War</a></td>
+<td>store_public</td>
+<td>0 / 0 / 0 / 0 / 1；1</td>
+<td>C</td>
+<td>否；C 级，行动门槛未通过</td>
+</tr>
+</tbody>
+</table>
+<p><strong>自家对照组单列</strong>（不占竞品 TopN）：</p>
+<table>
+<thead>
+<tr>
+<th>对象</th>
+<th>源</th>
+<th>D1 / D2 / D3 / D4 / D5；合计</th>
+<th>级</th>
+<th>是否进正文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://play.google.com/store/apps/details?id=com.funplus.ts.global&amp;hl=en&amp;gl=US">Tiles Survive!</a></td>
+<td>store_public</td>
+<td>0 / 0 / 0 / 0 / 1；1</td>
+<td>C</td>
+<td>否；仅补版本字段，旧更新说明不重复当今日机制</td>
+</tr>
+</tbody>
+</table>
+<p>同对象聚簇按监测清单产品名合并同类商店更新，平台和包名／App ID 保留在原始记录；Top Lords、Z Route、Wild Water World 的平台记录分别合并，不重复占名额。聚簇只合并引用，不改原文。</p>
+<p>TopN 在分级和行动门槛后执行：本轮合格候选总计 2／上限 12，竞品 2／上限 5，creator_play 0／上限 3，工具 0／上限 3；正文入选为 0。评分审计表不是 TopN 入选清单，C 级记录仅供追溯。配置窗口为 7 天；本轮可核对的是 raw 内昨日基线元数据和本轮 id，完整 7 天 seen 历史未作为输入提供，跨日覆盖标为待验证。</p>
+<p>reject 已逐条检查：大模型八卦／融资、国内短视频带货、非 SLG 品类买量且无迁移点、AI 写作变现／情绪鸡汤、无链接且无可标注来源的转述均不纳入。当前标题与简介不能提供迁移依据的普通新品和行业消息在 topics 层拒收；不把这些消息硬判成「非 SLG 买量」。监测清单中 Last Stronghold、Fight For America 的 SLG 判定仍为待判，本轮也没有新机制依据。</p>
+<p>创作者硬筛记录（不赋 D1–D5 分数）：</p>
+<table>
+<thead>
+<tr>
+<th>对象／已抓主题</th>
+<th>源与链接</th>
+<th>硬筛结果</th>
+<th>原始记录</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Poppy Playtime 新章节发售</td>
+<td>creator_play · <a href="https://x.com/PocketGamer/status/2120940333466788212">Pocket Gamer</a></td>
+<td>topics 未命中，不进入评分</td>
+<td><code>work/raw/creator_play/20261113.jsonl:1</code></td>
+</tr>
+<tr>
+<td>PUBG Mobile Flash 安装体积宣传</td>
+<td>creator_play · <a href="https://x.com/PocketGamer/status/2120914988831281152">Pocket Gamer</a></td>
+<td>topics 未命中，不进入评分</td>
+<td><code>work/raw/creator_play/20261113.jsonl:2</code></td>
+</tr>
+<tr>
+<td>Umamusume 与日本大奖赛联动</td>
+<td>creator_play · <a href="https://x.com/PocketGamer/status/2120896014257148281">Pocket Gamer</a></td>
+<td>topics 未命中，不进入评分</td>
+<td><code>work/raw/creator_play/20261113.jsonl:3</code></td>
+</tr>
+<tr>
+<td>Inside 计划登陆 Android</td>
+<td>creator_play · <a href="https://x.com/PocketGamer/status/2120879938001572295">Pocket Gamer</a></td>
+<td>topics 未命中，不进入评分</td>
+<td><code>work/raw/creator_play/20261113.jsonl:4</code></td>
+</tr>
+<tr>
+<td>Transformers: Eternal War 上线</td>
+<td>creator_play · <a href="https://x.com/PocketGamer/status/2120861885268418866">Pocket Gamer</a></td>
+<td>topics 未命中，不进入评分</td>
+<td><code>work/raw/creator_play/20261113.jsonl:5</code></td>
+</tr>
+<tr>
+<td>Playnest 关闭消息</td>
+<td>creator_play · <a href="https://x.com/mobilegamerbiz/status/2120909068424425818">mobilegamer.biz</a></td>
+<td>topics 未命中，不进入评分</td>
+<td><code>work/raw/creator_play/20261113.jsonl:6</code></td>
+</tr>
+<tr>
+<td>欧盟法案相关评论</td>
+<td>creator_play · <a href="https://x.com/mobilegamerbiz/status/2120836620564021403">mobilegamer.biz</a></td>
+<td>topics 未命中，不进入评分</td>
+<td><code>work/raw/creator_play/20261113.jsonl:7</code></td>
+</tr>
+<tr>
+<td>移动游戏行业播客摘要</td>
+<td>creator_play · <a href="https://x.com/mobilegamerbiz/status/2120826648333525352">mobilegamer.biz</a></td>
+<td>topics 未命中，不进入评分</td>
+<td><code>work/raw/creator_play/20261113.jsonl:8</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="_2">抓取统计</h2>
+<p>【事实】原始总条数为 54：store_public 46、creator_play 8。商店成功覆盖 31／31 款，其中 Google Play 29 条、App Store 17 条；14 款被标记有变化（含自家对照组），其中 7 款仅补版本字段。上述数字来自 work/fetch_summary.md 和各源 status.json，并与本轮 JSONL 本地计数核对。</p>
+<p>统计口径：采集数为 JSONL 条数；入报数为正文采用的原始记录数；拒收数为未变化、topics 不通过或 C 级记录；B 级但因正文不足最低卡数而保留附录的记录另计。附录中的拒收审计记录不算入报。下表筛选数为本轮本地计数，不是外部业务指标。</p>
+<table>
+<thead>
+<tr>
+<th>源</th>
+<th style="text-align: right;">采集数</th>
+<th style="text-align: right;">入报数</th>
+<th style="text-align: right;">拒收数</th>
+<th style="text-align: right;">合格但仅留附录</th>
+<th>状态或失败原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>store_public</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">43</td>
+<td style="text-align: right;">3</td>
+<td>成功，有局部缺口；合格记录聚簇后为 2 个对象</td>
+</tr>
+<tr>
+<td>creator_play</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0</td>
+<td>成功；均未命中 topics；仅采公开标题简介</td>
+</tr>
+<tr>
+<td>sensortower_public</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>未采：非周一不跑</td>
+</tr>
+<tr>
+<td>x_public</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>未采：账号清单待补</td>
+</tr>
+<tr>
+<td>industry_news</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>未采：RSS 列表待补</td>
+</tr>
+<tr>
+<td>ad_library_public</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>未采：见飞书周报，本轮不抓</td>
+</tr>
+<tr>
+<td>feishu_internal</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>未采：P0 不接登录态源</td>
+</tr>
+<tr>
+<td>datalens_creative</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>未采：P0 不接登录态源</td>
+</tr>
+<tr>
+<td>adclaw_sensortower</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>未采：P0 不接登录态源</td>
+</tr>
+<tr>
+<td>xiaohongshu</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>未采：P0 不接登录态源</td>
+</tr>
+<tr>
+<td>agg</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>未采：P0 不接登录态源</td>
+</tr>
+<tr>
+<td>ux_insights</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>未采：P0 不接登录态源</td>
+</tr>
+<tr>
+<td>own_perf</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>未采：P0 不接登录态源</td>
+</tr>
+<tr>
+<td>合计</td>
+<td style="text-align: right;">54</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">3</td>
+<td>采集数 = 入报数 + 拒收数 + 合格但仅留附录</td>
+</tr>
+</tbody>
+</table>
+<p>停用源的状态只列在「未采到的源」。46 条商店记录中，29 条 changed=false，不进入评分；17 条 changed=true，合并为 14 个对象，分为 2 个 B 级对象和 12 个 C 级对象。C 级对应 14 条平台记录。8 条创作者记录均在 topics 硬筛拒收；本轮 id／URL 重复数均为 0。</p>
+<p>相对昨日基线：使用已抓 <code>metrics.baseline_ref=20261112</code> 与 <code>baseline_values</code>，逐平台比较版本、完整 What's new 和更新日期；基线指向 <code>run_20261112/work/raw/store_public/20261112.jsonl</code>，不是版式示例中的旧日期。只把 changed=true 的对象纳入变化审查；本阶段未另读昨日目录或联网核对。</p>
+<p>Total Battle、Puzzles &amp; Survival 的 App Store 条目标记 baseline_missing=true，阶段 A 仅按更新日期是否落在 2026-11-12 或 2026-11-13 回退；对应日期为 2026-11-09、2026-11-11，changed=false，均不纳入。各平台在 US 区分别比较，不把 GP 与 App Store 的版本差异当作跨日变化。</p>
+<p>creator_play 的时间下界为 2026-11-12T07:30:16+08:00，严格晚于下界且不晚于抓取时刻；沿用阶段 A 的昨日 URL 去重。YouTube 的 TouchArcade、DroidCrunch、Liftoff Mobile 均新增 0；X 的 Pocket Gamer 新增 5、mobilegamer.biz 新增 3，TouchArcade、Sensor Tower、GameRefinery 新增 0。X 仅本次公开单页可见内容，不代表完整时间线。独立 x_public 插件未采，与 creator_play 内的 X 账号采集口径不同。</p>
+<p>本阶段链接轻量访问为 0；未联网补抓。收入、榜单、在投素材：见飞书周报。</p>
+<h2 id="_3">未采到的源</h2>
+<table>
+<thead>
+<tr>
+<th>源／对象</th>
+<th>状态与原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>github</td>
+<td>停用，未抓（停用不抓）</td>
+</tr>
+<tr>
+<td>TapTap 安卓预约榜</td>
+<td>creators_disabled，未抓（停用不抓）</td>
+</tr>
+<tr>
+<td>Apk Gaming</td>
+<td>creators_disabled，未抓（停用不抓）</td>
+</tr>
+<tr>
+<td>Deconstructor of Fun</td>
+<td>creators_disabled，未抓（停用不抓）</td>
+</tr>
+<tr>
+<td>sensortower_public</td>
+<td>未采；非周一不跑</td>
+</tr>
+<tr>
+<td>x_public</td>
+<td>未采；账号清单待补</td>
+</tr>
+<tr>
+<td>industry_news</td>
+<td>未采；RSS 列表待补</td>
+</tr>
+<tr>
+<td>ad_library_public</td>
+<td>未采；在投素材见飞书周报，本轮不抓</td>
+</tr>
+<tr>
+<td>feishu_internal</td>
+<td>未采（P0 不接登录态源）</td>
+</tr>
+<tr>
+<td>datalens_creative</td>
+<td>未采（P0 不接登录态源）</td>
+</tr>
+<tr>
+<td>adclaw Sensor Tower（adclaw_sensortower）</td>
+<td>未采（P0 不接登录态源）</td>
+</tr>
+<tr>
+<td>小红书（xiaohongshu）</td>
+<td>未采（P0 不接登录态源）</td>
+</tr>
+<tr>
+<td>AGG（agg）</td>
+<td>未采（P0 不接登录态源）</td>
+</tr>
+<tr>
+<td>UX Insights（ux_insights）</td>
+<td>未采（P0 不接登录态源）</td>
+</tr>
+<tr>
+<td>own_perf</td>
+<td>未采（P0 不接登录态源）</td>
+</tr>
+<tr>
+<td>Age of Apes／App Store</td>
+<td>采集失败：SSL UNEXPECTED_EOF_WHILE_READING；GP 已有成功记录</td>
+</tr>
+<tr>
+<td>Total Battle: War Strategy／Google Play</td>
+<td>未采：输入缺少链接；已有 App Store 成功记录</td>
+</tr>
+<tr>
+<td>Puzzles &amp; Survival／Google Play</td>
+<td>未采：输入缺少链接；已有 App Store 成功记录</td>
+</tr>
+<tr>
+<td>creator_play／Reddit r/iosgaming</td>
+<td>未采：本轮仅 YouTube RSS／X 公开页，该平台不在本轮范围</td>
+</tr>
+<tr>
+<td>creator_play／Reddit r/AndroidGaming</td>
+<td>未采：本轮仅 YouTube RSS／X 公开页，该平台不在本轮范围</td>
+</tr>
+<tr>
+<td>creator_play／Bilibili SLG军师玖月</td>
+<td>未采：本轮仅 YouTube RSS／X 公开页，该平台不在本轮范围</td>
+</tr>
+<tr>
+<td>creator_play／Bilibili SLG伯约</td>
+<td>未采：本轮仅 YouTube RSS／X 公开页，该平台不在本轮范围</td>
+</tr>
+<tr>
+<td>creator_play／其余非 P0 账号</td>
+<td>阶段 A 汇总记录 27 行未请求；本阶段不补采、不评价其内容</td>
+</tr>
+</tbody>
+</table>
+<p>以上仅记录采集状态，依据 work/fetch_summary.md 及 work/raw 下各源 status.json／error；未采内容不作质量评价。</p>
+<h2 id="ux">用到的 UX 理论清单条目</h2>
+<p>实际用于候选判断与证据边界的是 (9)(11)(13)(14)(15)(16)；(6)(10)(12) 已做适用性检查，缺少相应数据，未据其推导效果。清单其余条目的未用原因如下。</p>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>条目</th>
+<th>本轮使用或未用原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>用户任务理论</td>
+<td>未用；更新说明不足以确认玩家任务</td>
+</tr>
+<tr>
+<td>2</td>
+<td>玩家类型</td>
+<td>未用；没有玩家行为样本，不推定人群类型</td>
+</tr>
+<tr>
+<td>3</td>
+<td>动机模型</td>
+<td>未用；只有功能名称，不能给动机标签赋权</td>
+</tr>
+<tr>
+<td>4</td>
+<td>MDA</td>
+<td>未用；没有实机动态与体验证据，不由系统名推导体验</td>
+</tr>
+<tr>
+<td>5</td>
+<td>核心循环拆解</td>
+<td>未用；没有实机循环与付费点证据</td>
+</tr>
+<tr>
+<td>6</td>
+<td>下载估算有偏差</td>
+<td>已检查；未引用估算数据，收入等见飞书周报</td>
+</tr>
+<tr>
+<td>7</td>
+<td>评论数代理</td>
+<td>未用；没有销量估算任务或评论数证据</td>
+</tr>
+<tr>
+<td>8</td>
+<td>买量与自然量区分</td>
+<td>未用；不引用榜单数字，不推断自然爆款</td>
+</tr>
+<tr>
+<td>9</td>
+<td>三角验证</td>
+<td>已用作限制；同一产品的两个商店仍属同一发布方，未满足独立来源交叉印证，效果结论待验证</td>
+</tr>
+<tr>
+<td>10</td>
+<td>先产品后素材</td>
+<td>已检查；缺少当前产品留存及承接证据，不生成 SEL 素材候选</td>
+</tr>
+<tr>
+<td>11</td>
+<td>事实／假设／待验证分开</td>
+<td>已用；原文事实、设计假设、验证缺口分别列示</td>
+</tr>
+<tr>
+<td>12</td>
+<td>幸存者偏差</td>
+<td>已检查；没有成败样本对照，不用更新频率或功能名推断成功率</td>
+</tr>
+<tr>
+<td>13</td>
+<td>样本偏差</td>
+<td>已用；样本是商店自述及公开单页标题简介，不代表玩家反馈或完整市场</td>
+</tr>
+<tr>
+<td>14</td>
+<td>时间窗口</td>
+<td>已用；昨日基线、同地区同平台分别比较；各平台发布日期单列</td>
+</tr>
+<tr>
+<td>15</td>
+<td>实机体验优先</td>
+<td>已用作边界；本轮未实机，不认定机制细节、体验收益或效果已证实</td>
+</tr>
+<tr>
+<td>16</td>
+<td>可执行结论</td>
+<td>已用；仅两项候选能写出负责人及草图／走查任务，其余门槛未通过</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_4">原文摘录</h2>
+<h3 id="_5">【事实】</h3>
+<p>下列均为已抓快照及其基线元数据，不是本阶段重新访问结果。英文仅保留原文摘录；原文中的版本、日期和数字原样引用。所有评分对象均可回到下面的 URL 与 JSONL 行号；商店内容只证明发布方如此表述。</p>
+<p><strong>Top Lords（江娱）</strong>：新增文案在 GP 与 App Store 一致，平台差异仍分别保留；用于评分的原文如下。(9)(11)(14)(15)</p>
+<p>来源：<a href="https://play.google.com/store/apps/details?id=com.gamespark.topking.gp&amp;hl=en&amp;gl=US">Google Play</a>，<code>work/raw/store_public/20261113.jsonl:24</code>；<a href="https://apps.apple.com/us/app/id6767834940">App Store</a>，<code>work/raw/store_public/20261113.jsonl:25</code>。</p>
+<blockquote>
+<p>Added the [Retainer] System.
+Added the [Praise King] feature.
+Added the [Merchant Ship] feature.
+Added Auto-Translate. You can turn it on or off in chat.</p>
+</blockquote>
+<p><strong>Top Force: Commander（点点）</strong>：仅 GP 的本轮文案变化用于评分；App Store 记录未变，不用其旧内容凑新条目。(9)(11)(14)(15)</p>
+<p>来源：<a href="https://play.google.com/store/apps/details?id=com.project.idle.cd&amp;hl=en&amp;gl=US">Google Play</a>，<code>work/raw/store_public/20261113.jsonl:26</code>。</p>
+<blockquote>
+<p>【New Features and Improvements】
+1. Added an extra confirmation prompt when starting "Joint Exercise".
+2. After cross-server raiding unlocks, a prompt warns when raiding a Covert Mission on your own server.
+3. Added local/server time switching for some events; scheduling automatically shows local time based on the selected server time.
+4. Increased the Presidential Mail character limit.</p>
+</blockquote>
+<p><strong>各评分对象的字段原值与变化证据</strong>（版本字段 null→可见值仅称补齐；下列均来自 changed=true 的原始记录）：</p>
+<table>
+<thead>
+<tr>
+<th>对象与平台</th>
+<th>字段原值：昨日 → 本轮</th>
+<th>评分使用的内容边界</th>
+<th>raw 行号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://play.google.com/store/apps/details?id=com.readygo.barrel.gp&amp;hl=en&amp;gl=US">Last Z: Survival Shooter／Google Play</a></td>
+<td><code>version</code>：<code>null</code> → <code>1.250.732</code></td>
+<td>仅补版本字段；更新说明、更新日期未变，不复用旧机制</td>
+<td><code>work/raw/store_public/20261113.jsonl:12</code></td>
+</tr>
+<tr>
+<td><a href="https://play.google.com/store/apps/details?id=com.phs.global&amp;hl=en&amp;gl=US">Last Asylum: Plague／Google Play</a></td>
+<td><code>version</code>：<code>null</code> → <code>1.0.115</code>；<code>updated_on</code>：<code>2026-11-06</code> → <code>2026-11-11</code></td>
+<td>“New Update.” 未变；没有机制说明</td>
+<td><code>work/raw/store_public/20261113.jsonl:15</code></td>
+</tr>
+<tr>
+<td><a href="https://play.google.com/store/apps/details?id=com.topgamesinc.evony&amp;hl=en&amp;gl=US">Evony／Google Play</a></td>
+<td><code>version</code>：<code>null</code> → <code>5.38.0</code></td>
+<td>仅补版本字段；更新说明、更新日期未变，不复用旧机制</td>
+<td><code>work/raw/store_public/20261113.jsonl:17</code></td>
+</tr>
+<tr>
+<td><a href="https://play.google.com/store/apps/details?id=com.readygo.dark.gp&amp;hl=en&amp;gl=US">Dark War: Survival／Google Play</a></td>
+<td><code>version</code>：<code>null</code> → <code>1.250.671</code></td>
+<td>仅补版本字段；更新说明、更新日期未变，不复用旧机制</td>
+<td><code>work/raw/store_public/20261113.jsonl:20</code></td>
+</tr>
+<tr>
+<td><a href="https://play.google.com/store/apps/details?id=com.gamespark.topking.gp&amp;hl=en&amp;gl=US">Top Lords（江娱）／Google Play</a></td>
+<td><code>version</code>：<code>null</code> → <code>1.0.45</code>；<code>whats_new</code>：已变化，本轮全文见上方原文块，旧值保留在 baseline_values；<code>updated_on</code>：<code>2026-11-04</code> → <code>2026-11-11</code></td>
+<td>只据商店自述评价文案新增；机制效果未验证</td>
+<td><code>work/raw/store_public/20261113.jsonl:24</code></td>
+</tr>
+<tr>
+<td><a href="https://apps.apple.com/us/app/id6767834940">Top Lords（江娱）／App Store</a></td>
+<td><code>version</code>：<code>1.0.44</code> → <code>1.0.45</code>；<code>whats_new</code>：已变化，本轮全文见上方原文块，旧值保留在 baseline_values；<code>updated_on</code>：<code>2026-11-05</code> → <code>2026-11-12</code></td>
+<td>只据商店自述评价文案新增；机制效果未验证</td>
+<td><code>work/raw/store_public/20261113.jsonl:25</code></td>
+</tr>
+<tr>
+<td><a href="https://play.google.com/store/apps/details?id=com.project.idle.cd&amp;hl=en&amp;gl=US">Top Force: Commander（点点）／Google Play</a></td>
+<td><code>version</code>：<code>null</code> → <code>3.5.3</code>；<code>whats_new</code>：已变化，本轮全文见上方原文块，旧值保留在 baseline_values；<code>updated_on</code>：<code>2026-11-04</code> → <code>2026-11-12</code></td>
+<td>只据商店自述评价文案新增；机制效果未验证</td>
+<td><code>work/raw/store_public/20261113.jsonl:26</code></td>
+</tr>
+<tr>
+<td><a href="https://play.google.com/store/apps/details?id=com.zroute.global&amp;hl=en&amp;gl=US">Z Route: Redemption（三七）／Google Play</a></td>
+<td><code>version</code>：<code>null</code> → <code>1.42.01</code>；<code>whats_new</code>：（空串）→ “New Version.”</td>
+<td>本轮文案 “New Version.”；未说明具体机制</td>
+<td><code>work/raw/store_public/20261113.jsonl:28</code></td>
+</tr>
+<tr>
+<td><a href="https://apps.apple.com/us/app/id6762268182">Z Route: Redemption（三七）／App Store</a></td>
+<td><code>version</code>：<code>1.41.01</code> → <code>1.42.01</code>；<code>updated_on</code>：<code>2026-11-04</code> → <code>2026-11-12</code></td>
+<td>本轮文案 “New Version.”；未说明具体机制</td>
+<td><code>work/raw/store_public/20261113.jsonl:29</code></td>
+</tr>
+<tr>
+<td><a href="https://play.google.com/store/apps/details?id=com.iyagames.flotshelter&amp;hl=en&amp;gl=US">Wild Water World / 疯狂水世界（益世界）／Google Play</a></td>
+<td><code>version</code>：<code>null</code> → <code>1.4.4</code></td>
+<td>GP 文案为空；App Store 文案 “System optimization and bug fixes.” 未变</td>
+<td><code>work/raw/store_public/20261113.jsonl:30</code></td>
+</tr>
+<tr>
+<td><a href="https://apps.apple.com/us/app/id6780387121">Wild Water World / 疯狂水世界（益世界）／App Store</a></td>
+<td><code>version</code>：<code>1.2.4</code> → <code>1.2.5</code>；<code>updated_on</code>：<code>2026-11-02</code> → <code>2026-11-12</code></td>
+<td>GP 文案为空；App Store 文案 “System optimization and bug fixes.” 未变</td>
+<td><code>work/raw/store_public/20261113.jsonl:31</code></td>
+</tr>
+<tr>
+<td><a href="https://play.google.com/store/apps/details?id=com.fynx.frontier.gp&amp;hl=en&amp;gl=US">Frontier War（江娱）／Google Play</a></td>
+<td><code>updated_on</code>：<code>2026-11-06</code> → <code>2026-11-13</code></td>
+<td>更新说明为空；仅记录日期变化</td>
+<td><code>work/raw/store_public/20261113.jsonl:32</code></td>
+</tr>
+<tr>
+<td><a href="https://play.google.com/store/apps/details?id=com.avenue.zombie.gp&amp;hl=en&amp;gl=US">Last Human: Final Stand（江娱）／Google Play</a></td>
+<td><code>version</code>：<code>null</code> → <code>2.50.16</code></td>
+<td>仅补版本字段；更新说明、更新日期未变，不复用旧机制</td>
+<td><code>work/raw/store_public/20261113.jsonl:34</code></td>
+</tr>
+<tr>
+<td><a href="https://play.google.com/store/apps/details?id=com.goodgamestudios.empiretitansdragons&amp;hl=en&amp;gl=US">Empire: Titans &amp; Dragons（Goodgame）／Google Play</a></td>
+<td><code>updated_on</code>：<code>2026-11-04</code> → <code>2026-11-11</code></td>
+<td>更新说明为空；仅记录日期变化</td>
+<td><code>work/raw/store_public/20261113.jsonl:41</code></td>
+</tr>
+<tr>
+<td><a href="https://play.google.com/store/apps/details?id=com.cww.laststronghold&amp;hl=en&amp;gl=US">Last Stronghold: Idle Survival／Google Play</a></td>
+<td><code>version</code>：<code>null</code> → <code>1.11.0</code></td>
+<td>仅补版本字段；更新说明、更新日期未变，不复用旧机制</td>
+<td><code>work/raw/store_public/20261113.jsonl:42</code></td>
+</tr>
+<tr>
+<td><a href="https://play.google.com/store/apps/details?id=com.Hitica.FightForAmerica&amp;hl=en&amp;gl=US">Fight For America: Country War／Google Play</a></td>
+<td><code>version</code>：<code>null</code> → <code>3.45.3</code></td>
+<td>仅补版本字段；更新说明、更新日期未变，不复用旧机制</td>
+<td><code>work/raw/store_public/20261113.jsonl:44</code></td>
+</tr>
+<tr>
+<td><a href="https://play.google.com/store/apps/details?id=com.funplus.ts.global&amp;hl=en&amp;gl=US">Tiles Survive!／Google Play</a></td>
+<td><code>version</code>：<code>null</code> → <code>2.6.400</code></td>
+<td>仅补版本字段；更新说明、更新日期未变，不复用旧机制</td>
+<td><code>work/raw/store_public/20261113.jsonl:45</code></td>
+</tr>
+</tbody>
+</table>
+<p>仅版本字段补齐的 7 款为 Last Z、Evony、Dark War、Last Human、Last Stronghold、Fight For America、Tiles Survive!；本轮不据此声称它们实际升级。其余 C 级对象即使有真实版本号或日期差异，也没有足以支撑产品／素材下一步的具体文案。未变化对象的旧机制不列入变化条目。</p>
+<h3 id="_6">【假设】</h3>
+<p>以下是候选研究建议，不是已执行任务或已证实的产品收益，也不代表浩洋已拍板。K2／孵化的现有功能与需求本轮没有核实，适配关系须先核对。</p>
+<p><strong>Top Lords → K2／孵化</strong>：可开关的聊天自动翻译可能降低跨语言协作的理解成本。UX 与产品策划为 K2／孵化的跨语言协作方案画出聊天自动翻译开关流程；将原文查看与关闭入口作为我方设计建议，并用误译后回看原文的任务走查。先核对项目是否存在该需求。 验证方法：在我方流程草图中走查能否发现开关、关闭翻译并回看原文；原文查看是我方建议，不能写成竞品已有功能。新增 Retainer、Praise King、Merchant Ship 仅知名称，暂不推断玩法、奖励或商业效果。(9)(11)(13)(15)(16)</p>
+<p><strong>Top Force → K2／孵化</strong>：确认提示与时间切换可能减少误发起及排期理解错误。UX 与产品策划为 K2／孵化中适用的活动排期及发起操作画流程草图，明确服务器时间、本地时间、确认与取消；用选错服务器时间和误发起的任务走查，并先核对现有项目入口。 验证方法：按既有方案与草图分别完成相同操作任务，记录是否理解时间、识别提醒和取消操作；本轮未开展走查，没有错误率或效果数字。(9)(11)(13)(15)(16)</p>
+<h3 id="_7">【待验证】</h3>
+<ul>
+<li>商店说明与实际客户端入口、解锁条件和操作行为是否一致；本轮未进行实机体验。</li>
+<li>Top Lords 新系统的完整机制，以及两项候选对我方具体项目的适配、体验收益与后端承接；本轮缺少独立实机、评论或实验佐证。</li>
+<li>7 天完整跨日指纹去重：本轮只核对已提供 raw 内的昨日基线元数据与本轮 id／URL；未宣称完成全窗口 seen 检查。</li>
+<li>昨日商店比较使用阶段 A 留存的 baseline_values，并在本地复算 changed_fields；没有在阶段 B 独立读取昨日文件或补访网页。</li>
+<li>收入、榜单、在投素材及产品表现需要时见飞书周报；本轮没有该数据，不推断产品成功、投放强弱或排名变化。</li>
+</ul>
+<h2 id="_8">配置版本</h2>
+<ul>
+<li>filter_rules.yaml：version 0.1；Python hashlib.sha256 实算 <code>687c8b0c480663e50427304bfc3f8321ec8da3d5ee8f323f7886effdfdc29fb2</code>；与 BRIEF 一致，相对昨日未变。</li>
+<li>sources.yaml：version 0.2；Python hashlib.sha256 实算 <code>c52d2ffc2950767d6e57b045c407062f0332c3fe9c9ba2df36c7a905cd45e41e</code>；与 BRIEF 一致，相对昨日未变；启停与 creators_disabled 按本轮配置执行。</li>
+<li>正文／附录使用 inputs/FORMAT_v2.md；只沿用 inputs/plan_v2_s2_s4.md 的 §3 筛选，不使用七节旧正文。</li>
+<li>监测范围依据 inputs/competitor_watchlist_v1.csv 的监测清单及自家对照组；理论编号依据 inputs/UX_theory_checklist.md。</li>
+<li>外部事实数字只取指定输入／raw 原值；评分、筛选计数和文件 SHA 是本轮本地计算或判断，已与外部事实区分。</li>
+<li>完整逐记录筛选去向、聚簇引用和输入完整性校验见 work/write_selection_20261113.json；复核脚本为 work/write_stage_b.py。</li>
+<li>本阶段 hop=1，无转派、无联网补抓、无轻量访问、无登录、无消息、无上传；指定只读输入与 raw 未改动。</li>
+</ul></body></html>

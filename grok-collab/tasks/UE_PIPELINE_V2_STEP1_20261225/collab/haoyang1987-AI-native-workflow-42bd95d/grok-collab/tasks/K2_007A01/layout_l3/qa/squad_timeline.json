@@ -1,0 +1,235 @@
+{
+  "session": "01a1ce77-2661-7480-9d75-71c1dcf90092",
+  "counts": [
+    {
+      "time_s": 0,
+      "count": 1
+    },
+    {
+      "time_s": 1,
+      "count": 2
+    },
+    {
+      "time_s": 2,
+      "count": 2
+    },
+    {
+      "time_s": 3,
+      "count": 2
+    },
+    {
+      "time_s": 4,
+      "count": 2
+    },
+    {
+      "time_s": 5,
+      "count": 2
+    },
+    {
+      "time_s": 6,
+      "count": 2
+    },
+    {
+      "time_s": 7,
+      "count": 2
+    },
+    {
+      "time_s": 8,
+      "count": 2
+    },
+    {
+      "time_s": 9,
+      "count": 2
+    },
+    {
+      "time_s": 10,
+      "count": 2
+    },
+    {
+      "time_s": 11,
+      "count": 2
+    },
+    {
+      "time_s": 12,
+      "count": 2
+    },
+    {
+      "time_s": 13,
+      "count": 2
+    },
+    {
+      "time_s": 14,
+      "count": 4
+    },
+    {
+      "time_s": 15,
+      "count": 4
+    },
+    {
+      "time_s": 16,
+      "count": 4
+    },
+    {
+      "time_s": 17,
+      "count": 4
+    },
+    {
+      "time_s": 18,
+      "count": 4
+    },
+    {
+      "time_s": 19,
+      "count": 4
+    },
+    {
+      "time_s": 20,
+      "count": 4
+    },
+    {
+      "time_s": 21,
+      "count": 4
+    },
+    {
+      "time_s": 22,
+      "count": 7
+    },
+    {
+      "time_s": 23,
+      "count": 7
+    },
+    {
+      "time_s": 24,
+      "count": 7
+    },
+    {
+      "time_s": 25,
+      "count": 7
+    },
+    {
+      "time_s": 26,
+      "count": 7
+    }
+  ],
+  "events": [
+    {
+      "name": "加一门",
+      "reference_pickup_interval_s": [
+        0.5,
+        0.75
+      ],
+      "layout_time_s": 0.65,
+      "count_before": 1,
+      "count_after": 2,
+      "layout_frame": 21,
+      "actual_keyframe_time_s": 0.6666666666666666
+    },
+    {
+      "name": "首件武器",
+      "reference_pickup_interval_s": [
+        3.25,
+        3.5
+      ],
+      "layout_time_s": 3.4,
+      "count_after": 2,
+      "layout_frame": 103,
+      "actual_keyframe_time_s": 3.4
+    },
+    {
+      "name": "加二门",
+      "reference_pickup": "未见拾取，绕开",
+      "layout_pickup": false
+    },
+    {
+      "name": "倍增门",
+      "reference_pickup_interval_s": [
+        13.5,
+        13.75
+      ],
+      "layout_time_s": 13.65,
+      "count_before": 2,
+      "count_after": 4,
+      "layout_frame": 411,
+      "actual_keyframe_time_s": 13.666666666666666
+    },
+    {
+      "name": "加三门",
+      "reference_pickup_interval_s": [
+        21.5,
+        21.75
+      ],
+      "layout_time_s": 21.65,
+      "count_before": 4,
+      "count_after": 7,
+      "layout_frame": 651,
+      "actual_keyframe_time_s": 21.666666666666668
+    },
+    {
+      "name": "末端两件武器",
+      "reference_pickup": "0–26秒内未见拾取",
+      "layout_pickup": false
+    }
+  ],
+  "motion_x_m": [
+    31.0,
+    32.0,
+    31.1,
+    29.900000000000002,
+    28.900000000000002,
+    30.150000000000002,
+    29.05,
+    27.85,
+    26.450000000000003,
+    24.950000000000003,
+    23.650000000000002,
+    21.650000000000002,
+    20.250000000000004,
+    19.050000000000004,
+    18.050000000000004,
+    17.250000000000004,
+    18.850000000000005,
+    17.850000000000005,
+    16.550000000000004,
+    17.050000000000004,
+    15.850000000000005,
+    14.050000000000004,
+    12.850000000000005,
+    11.750000000000005,
+    10.350000000000005,
+    9.150000000000006,
+    8.150000000000006
+  ],
+  "motion_y_m": [
+    29.395,
+    29.395,
+    30.5,
+    33.0,
+    32.3,
+    29.4,
+    26.1,
+    25.9,
+    26.2,
+    29.3,
+    29.4,
+    30.4,
+    33.0,
+    33.1,
+    31.0,
+    29.4,
+    29.4,
+    26.6,
+    26.6,
+    29.4,
+    30.3,
+    29.5,
+    29.4,
+    29.4,
+    29.4,
+    29.4,
+    29.4
+  ],
+  "proxy_height_m": 1.026,
+  "anchors_only": true,
+  "formal_triggers": false,
+  "timing_note": "0.25秒抽帧区间内选取代表时刻；布局锚点随观察时序移动，不构建正式玩法触发器。",
+  "reference_timeline": "qa/ref_timeline.json"
+}

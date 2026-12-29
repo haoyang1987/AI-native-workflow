@@ -97,3 +97,9 @@
 - 不开 UE，不碰 `D:\K2_AssetLib\_queue\ue.lock`，不打断公司 PC 上其他正在运行的会话或进程。
 - 不加人声，不出三尺寸。
 - 不要对 `D:\` 做全盘递归搜索；需要的历史目录都在 `D:\orca\playable-studio\` 下。
+
+## 完成记录
+- 结束时间：2026-12-25 19:08:07（北京时间），EXIT 写入时间。
+- 结果：PASS。
+- 交付路径：公司 PC `D:\orca\playable-studio\ue_koa_19136_truck_audio_v4_20261225\`。报告 `REPORT_audio_v4.md`；听审页 `review\BC.html`；B/C 轻量审看片 `review\KOA_19136U01_truck_audio_v4_B_540x960.mp4`、`review\KOA_19136U01_truck_audio_v4_C_540x960.mp4`；高清主片 `review\KOA_19136U01_truck_audio_v4_B_9x16.mp4`、`review\KOA_19136U01_truck_audio_v4_C_9x16.mp4`。
+- 待浩洋看：B/C 两版 9:16 听审。画面、音效和时长相同，只换配乐。报告建议先听 B（Infraction《Space Wars》），再对比 C（Cold Cinema《Shooting》），决定保留 B 还是改用 C。建议对比 12.07 秒第一波冲锋、24.10 秒合围，以及 26.8 秒起的连续击飞、撞门、炸车到结算。视频稍后补发。

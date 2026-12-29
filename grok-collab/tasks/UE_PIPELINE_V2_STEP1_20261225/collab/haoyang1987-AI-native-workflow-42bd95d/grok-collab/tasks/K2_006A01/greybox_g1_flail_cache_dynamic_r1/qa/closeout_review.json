@@ -1,0 +1,22 @@
+{
+    "reviewed_at":  "2026-11-17T17:55:12.9368163+08:00",
+    "session":  "01a1e8e5-aa44-7650-b61f-6355d81e7619",
+    "script":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_cache_dynamic_r1_20261117_1726\\qa\\closeout.py",
+    "sha256":  "39f9250ceac6dd5f93189aaa896448dff622896a6e001a0ec38334089d33c4e6",
+    "verdict":  "PASS",
+    "reviewers":  [
+                      "/root/review_isolation",
+                      "/root"
+                  ],
+    "scope":  "Static ASK closeout and end-manifest generation",
+    "checks":  [
+                   "Only W new-file writes",
+                   "Source/copy hashes read-only",
+                   "No process creation or wait/sleep",
+                   "Zero loads and F2 logged",
+                   "Official validation remains pending",
+                   "Lock untouched",
+                   "ASK backup created before runner handoff"
+               ],
+    "command":  "python -B qa/closeout.py"
+}

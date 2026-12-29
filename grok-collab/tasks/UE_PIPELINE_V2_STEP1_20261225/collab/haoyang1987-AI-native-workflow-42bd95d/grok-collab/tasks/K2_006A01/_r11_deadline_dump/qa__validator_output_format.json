@@ -1,0 +1,26 @@
+{
+  "scope": "JSON serialization line endings only",
+  "validation_conditions_changed": false,
+  "script_utf8_bom_preserved": true,
+  "reversible_byte_comparison_passed": true,
+  "before_sha256": "df6d03f0c13828578cad72308acfaf7af26cdff2be47193d6fe5d21d71ec4889",
+  "after_sha256": "e80c0e37fa4ce4a0ceec7e6e8257351bd27517732d59fdaa95d9d29ec45e4625",
+  "backup": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r11\\backups\\20261117_215221_822154\\_runner\\validate_exit.ps1",
+  "replacements": [
+    {
+      "old": "($res | ConvertTo-Json -Depth 8)",
+      "new": "(($res | ConvertTo-Json -Depth 8) -replace \"`r`n\", \"`n\")",
+      "count": 2
+    },
+    {
+      "old": "($j | ConvertTo-Json -Depth 8)",
+      "new": "(($j | ConvertTo-Json -Depth 8) -replace \"`r`n\", \"`n\")",
+      "count": 1
+    },
+    {
+      "old": "($out | ConvertTo-Json -Depth 8)",
+      "new": "(($out | ConvertTo-Json -Depth 8) -replace \"`r`n\", \"`n\")",
+      "count": 1
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+function KD(i){return ei(i)?Wh(i.whitebox.level).map(e=>({text:e})):Gh(i)}

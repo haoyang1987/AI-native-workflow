@@ -1,0 +1,113 @@
+{
+  "shots": [
+    {
+      "shot": "S07",
+      "range": [
+        781,
+        960
+      ],
+      "frame": 931,
+      "time_s": 31.0,
+      "camera": "K2_L3_纵向连续透视",
+      "type": "PERSP",
+      "location": [
+        2.0637035369873047,
+        29.399999618530273,
+        8.979999542236328
+      ],
+      "rotation_euler_rad": [
+        0.7853982448577881,
+        3.893860878179112e-08,
+        1.5707964897155762
+      ],
+      "lens_mm": 31.799999237060547,
+      "position_delta_vs_plan_m": 0,
+      "rotation_delta_vs_plan_rad": 0,
+      "lens_delta_vs_plan_mm": 0,
+      "deviation": "英雄已展开，枪口到前沿可见细灰射迹，前沿各处深浅不齐。参考片横道位于队伍下方，灰模横道在脚下。",
+      "comparison": "out/compare/K2_007A01_rg4_S07_sidebyside.png"
+    },
+    {
+      "shot": "S08",
+      "range": [
+        961,
+        1140
+      ],
+      "frame": 1051,
+      "time_s": 35.0,
+      "camera": "K2_L3_纵向连续透视",
+      "type": "PERSP",
+      "location": [
+        1.484999656677246,
+        29.399999618530273,
+        8.979999542236328
+      ],
+      "rotation_euler_rad": [
+        0.7853982448577881,
+        3.893860878179112e-08,
+        1.5707964897155762
+      ],
+      "lens_mm": 31.799999237060547,
+      "position_delta_vs_plan_m": 0,
+      "rotation_delta_vs_plan_rad": 0,
+      "lens_delta_vs_plan_mm": 0,
+      "deviation": "尸潮前排在 Boss 两侧仍可见，中部受肢体遮挡。参考扫带宽且伴随地面残迹，灰模保留窄弧线。",
+      "comparison": "out/compare/K2_007A01_rg4_S08_sidebyside.png"
+    },
+    {
+      "shot": "S09",
+      "range": [
+        1141,
+        1400
+      ],
+      "frame": 1291,
+      "time_s": 43.0,
+      "camera": "K2_L3_纵向连续透视",
+      "type": "PERSP",
+      "location": [
+        5.016976356506348,
+        29.399999618530273,
+        8.979999542236328
+      ],
+      "rotation_euler_rad": [
+        0.7853982448577881,
+        3.893860878179112e-08,
+        1.5707964897155762
+      ],
+      "lens_mm": 31.799999237060547,
+      "position_delta_vs_plan_m": 0,
+      "rotation_delta_vs_plan_rad": 0,
+      "lens_delta_vs_plan_mm": 0,
+      "deviation": "回血环带后方仍有后排，两侧 ID 可追踪。灰模两名幸存者间距较大，参考旋涡对躯干的遮挡较密。",
+      "comparison": "out/compare/K2_007A01_rg4_S09_sidebyside.png"
+    },
+    {
+      "shot": "S10",
+      "range": [
+        1401,
+        1525
+      ],
+      "frame": 1519,
+      "time_s": 50.6,
+      "camera": "K2_L4_宣传棚透视机位",
+      "type": "PERSP",
+      "location": [
+        302.54998779296875,
+        295.79998779296875,
+        1.8600000143051147
+      ],
+      "rotation_euler_rad": [
+        1.4772531986236572,
+        -5.8138748926239714e-08,
+        0.5421669483184814
+      ],
+      "lens_mm": 54.0,
+      "position_delta_vs_plan_m": 0,
+      "rotation_delta_vs_plan_rad": 0,
+      "lens_delta_vs_plan_mm": 0,
+      "deviation": "F1519 的双行标志、两枚商店徽标和车手构图沿用 RG3。参考为正式标志与角色，灰模使用既有占位造型。",
+      "comparison": "out/compare/K2_007A01_rg4_S10_sidebyside.png"
+    }
+  ],
+  "method": "每镜按成片和 RG3 的全局帧减 781、参考片的全局帧减 1 抽取。机位偏差由 Blender 实测相对冻结计划计算；参考片原始内参未知。"
+}

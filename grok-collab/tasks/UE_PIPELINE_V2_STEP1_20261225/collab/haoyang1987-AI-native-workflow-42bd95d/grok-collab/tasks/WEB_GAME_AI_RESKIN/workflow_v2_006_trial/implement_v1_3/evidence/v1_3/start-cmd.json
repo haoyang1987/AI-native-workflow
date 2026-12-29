@@ -1,0 +1,34 @@
+{
+  "launcher": "start.cmd",
+  "url": "http://127.0.0.1:53358",
+  "default_port": 8066,
+  "fallback_port_observed": 53358,
+  "http": [
+    {
+      "path": "/",
+      "status": 200,
+      "sha256": "04a26693201e9ed98a81222c08f7f4678362fa98cab7f7fc9f477b2d77908ee2"
+    },
+    {
+      "path": "/audit/build",
+      "status": 200,
+      "sha256": "03a7492866c29b8062146b9fbfd594f0c89b520af10252b9a715b8babfc2a56f"
+    },
+    {
+      "path": "/assets/k2/hero.glb",
+      "status": 200,
+      "sha256": "997a6027266ba1fc5ec71d61007cc9e08473a3a4535d264e8fded1927561472f"
+    },
+    {
+      "path": "/assets/k2/survivor.glb",
+      "status": 200,
+      "sha256": "99d852d24a8520440306b5563520cf43a55f7067d7d26548ee0a460a3d6a09f6"
+    },
+    {
+      "path": "/inputs/CONFIG_APPROVED_SNAPSHOT.json",
+      "status": 200,
+      "sha256": "90f61c67fe504c87a9a97a12175599a48a90c1f75df4ec43c38de57ec270862e"
+    }
+  ],
+  "direct_browser_launch_from_shell": "os.startfile raised OSError in current sandbox; loopback server continued"
+}

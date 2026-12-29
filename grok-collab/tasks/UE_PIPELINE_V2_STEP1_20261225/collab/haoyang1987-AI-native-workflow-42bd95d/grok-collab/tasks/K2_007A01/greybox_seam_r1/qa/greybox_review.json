@@ -1,0 +1,48 @@
+{
+  "stage": "G5",
+  "result": "PASS",
+  "session": "01a2264b-3225-7262-a15f-51d6b54a93f5",
+  "time": "2026-11-29T16:19:17.671961+08:00",
+  "file": "out/K2_007A01_v0_full_seam_r1.mp4",
+  "sha256": "f9ceeb5f178069db3f1ceb0b4179d81d746b4b89ccc885c354e34cd5d1e8070a",
+  "pass_count": 3,
+  "checks": [
+    {
+      "check": "静音完整播放",
+      "result": "PASS",
+      "played_frames": 1525,
+      "duration_seconds": 50.833333,
+      "rate": 1.0,
+      "audio_streams": 0,
+      "frame_drops": 0,
+      "evidence": [
+        "qa/hop2/ffplay_full.json",
+        "logs/hop2/ffplay_full.log"
+      ]
+    },
+    {
+      "check": "小屏可读性",
+      "result": "PASS",
+      "viewport": [
+        288,
+        360
+      ],
+      "method": "公司 PC 的独立 Windows 桌面运行 ffplay，未切换当前桌面。已查阅真实播放器窗口留帧。",
+      "observation": "开场两侧武器门可辨，小队与尸潮前沿留有间距。巨怪随跟拍自然入画。32 秒队列、横道和巨怪延续原动作，片尾面板与摩托画面可辨。",
+      "evidence": [
+        "qa/hop2/ffplay_full_private_window.png",
+        "qa/hop2/full_cut_comparison.png"
+      ]
+    },
+    {
+      "check": "关键帧联系表",
+      "result": "PASS",
+      "reviewed": "首帧、26 秒接缝、S07 双翼收口、32 秒交接、横扫、减员、回血、团灭与宣传棚片尾",
+      "evidence": [
+        "qa/hop2/G5_full_contact.png",
+        "qa/hop2/full_shot_reference.png",
+        "qa/hop2/S07_contact.png"
+      ]
+    }
+  ]
+}

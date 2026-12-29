@@ -1,0 +1,945 @@
+========== BEGIN C:\Users\Administrator\codex-runs\006_gameplay_v04_scale\EXIT_MODIFY_V04.json ==========
+{
+  "result": "PASS",
+  "session": "01a21738-2150-7820-a0f6-b8f0ae06db6e",
+  "stage": "MODIFY_V04",
+  "hop": 1,
+  "scope": "Local 006 v0.4 proportion change, world-metre measurements, and comparison plates for parent review by Jarvis.",
+  "baseline": {
+    "version": "v0.3",
+    "build": "006-v0.3-5e9a02611304cdf9",
+    "zip_sha256": "d848109d5b2b28067ea2520df80f72c63ac13071991c24f7e93381405f38b899",
+    "app_config_sha256": "82b5c6442a70a293a0fcddb06b057b99671802dfb9bf43f2ea4fd404e9c5d4ed"
+  },
+  "new_config_sha256": "9e049b67073ae10849943f6ebe5340948a79127bbb07cb03ff0e764844b524d3",
+  "approved_runtime_keys": {
+    "matched": 37,
+    "sha256": "6692bf2eeac58582bce9ae276c38056c47527b664e3a574d97722a8a1259a096"
+  },
+  "changed_files": [
+    "app/config.json",
+    "app/src/art.js",
+    "app/src/layout.js",
+    "app/src/sim.js"
+  ],
+  "in_app_build_label": {
+    "retained_from_baseline": true,
+    "local_scale_revision": "v0.4"
+  },
+  "world_meters": {
+    "hero_idle_frame_1": 1.965968,
+    "hero_rest": 2.014715,
+    "wall_height": {
+      "v03_nominal": 1.65,
+      "v03_visible": 1.641,
+      "v04_collision_and_visible": 1.8,
+      "count": 12,
+      "courses": 2,
+      "course_pitch": 0.84,
+      "net_stone_height": 0.822,
+      "coping": 0.12
+    },
+    "room_sign_tops": {
+      "A": 2.94,
+      "B": 2.94,
+      "C": 2.94,
+      "new_colliders": 0
+    },
+    "camp_street_houses": [
+      {
+        "center_xz_m": [
+          -3.65,
+          14.38
+        ],
+        "wall_top_m": 2.55,
+        "roof_top_m": 2.67
+      },
+      {
+        "center_xz_m": [
+          2.1,
+          14.44
+        ],
+        "wall_top_m": 2.68,
+        "roof_top_m": 2.8
+      }
+    ],
+    "street_house_new_colliders": 0,
+    "warehouse": {
+      "shared_function": "shedDimensions(tier) in app/src/layout.js",
+      "call_sites": [
+        "art.js warehouse()",
+        "sim.js createSimulation() initial fixed boxes",
+        "sim.js raiseShed()"
+      ],
+      "post_height_formula": "h = 2.79 + 0.42 * tier",
+      "roof_center_formula": "h + 0.10",
+      "roof_thickness_m": 0.22,
+      "roof_upper_edge_formula": "3.00 + 0.42 * tier",
+      "v03_tier_0_roof_slab_top_m": 2.21,
+      "v04_all_tiers": [
+        {
+          "tier": 0,
+          "post_visual_m": [
+            2.79
+          ],
+          "post_physical_m": [
+            2.79
+          ],
+          "roof_upper_visual_m": 3,
+          "roof_upper_physical_m": 3,
+          "roof_ornament_top_m": 3.0325
+        },
+        {
+          "tier": 1,
+          "post_visual_m": [
+            3.21
+          ],
+          "post_physical_m": [
+            3.21
+          ],
+          "roof_upper_visual_m": 3.42,
+          "roof_upper_physical_m": 3.42,
+          "roof_ornament_top_m": 3.4525
+        },
+        {
+          "tier": 2,
+          "post_visual_m": [
+            3.63
+          ],
+          "post_physical_m": [
+            3.63
+          ],
+          "roof_upper_visual_m": 3.84,
+          "roof_upper_physical_m": 3.84,
+          "roof_ornament_top_m": 3.8725
+        }
+      ]
+    }
+  },
+  "measurement_method": "World +Y in metres. K2 original skinned vertices from soles to top of hair at Idle t=0, excluding game accessories. Top faces of masonry/coping, principal roof slab, sign and street-house wall bodies; roof strips listed separately.",
+  "camera": {
+    "camera_follow_rate": 7.5,
+    "camera_max_level_retreat": 0.55,
+    "camera_offset": [
+      1.7,
+      15,
+      12
+    ],
+    "camera_width": 10.8
+  },
+  "comparison_plates": {
+    "wall": "evidence_v04/plates/room_wall_comparison.png",
+    "camp": "evidence_v04/plates/camp_shed_comparison.png"
+  },
+  "plate_kind": "Orthographic metric elevations sampled from local scene geometry and original K2 GLB, with the same 90 pixels per world vertical metre.",
+  "original_regression": {
+    "command": "node app/tests/modify.mjs",
+    "node_version": "24.20.0",
+    "exit_code": 0,
+    "upgrade_route_ticks": 6142,
+    "initial_ball_only_ticks": 7380,
+    "rescued": 3,
+    "large_ball_corner_route_end_tick": 5176,
+    "large_ball_corner_crossings": 0
+  },
+  "desktop_capture": {
+    "outcome": "BROWSER_EXITED_BEFORE_CAPTURE",
+    "attempts": 1,
+    "frames": 0,
+    "gpu_child_exit_code": -1073741790,
+    "wall_photo_available": false,
+    "camp_photo_available": false,
+    "playability_verified": false,
+    "gpu_investigation_resumed": false
+  },
+  "v03_pc_exit_flags_read_only_sha256": {
+    "EXIT_MODIFY.json": "75cb1a93e5a84a3389f5ce08ca128bdf68ce8b6943bf315ffcbf941b136b6ba1",
+    "EXIT_VERIFY.json": "545ec17ddf8cb2916dd4262e9d7bc6d3d9a8cfcbef2e7de140788bbe73b31ff2"
+  },
+  "mac_workdir_touched": false,
+  "package_built": false,
+  "recording_created": false,
+  "unresolved_ask": [],
+  "next": "Parent to present the two measurement plates to Jarvis; visual approval is pending.",
+  "evidence": [
+    {
+      "check": "Verified session, model, effort, service tier and writable workspace",
+      "path": "HEADER_MODIFY_V04.json",
+      "sha256": "cba06d2604941e122aa80feeaa8008a95f1047dca10af1a6b480937321446d11"
+    },
+    {
+      "check": "Chinese review summary and measurement table",
+      "path": "STATUS_MODIFY_V04.md",
+      "sha256": "616bdc4561ec8274f52fbff0c1f0de68aff11c52e3b4455d3a851cf22f2b9123"
+    },
+    {
+      "check": "Room wall and hero, two-version same-scale plate",
+      "path": "evidence_v04/plates/room_wall_comparison.png",
+      "sha256": "efd29d17353dde2c7178d1d7147d9d08ab04ee3eac485c5bda7c9d23e66a9f5e"
+    },
+    {
+      "check": "Camp shed, cottages and hero, two-version same-scale plate",
+      "path": "evidence_v04/plates/camp_shed_comparison.png",
+      "sha256": "a313ea3cdf63a5d1485abf2c177ed30b007143ee0ff6acd810101943f4b6acd1"
+    },
+    {
+      "check": "Measured Three.js instances, Rapier colliders, all roof tiers, posed GLB vertices",
+      "path": "evidence_v04/probe/measurements.json",
+      "sha256": "c4aa27206a008918811bf04836f88461c3a3a8f5b47a1748f90b85a5cf69141a"
+    },
+    {
+      "check": "Repeatable geometry, collider and figure probe",
+      "path": "evidence_v04/probe/measure.mjs",
+      "sha256": "448fa8a074f66f7d216092fd9f74233142472434117531fbaa4eb4947ff01180"
+    },
+    {
+      "check": "Approved config projection, camera and asset hashes, whole-app manifest",
+      "path": "evidence_v04/CONFIG_DIFF.json",
+      "sha256": "3cf3bd354fc03492ce3c2e8589f7169f3fef60e9e16075269d743cbc2a14498d"
+    },
+    {
+      "check": "Ordinary desktop Chrome attempt and first-frame gap",
+      "path": "evidence_v04/desktop/desktop_capture.json",
+      "sha256": "bafebb242fea5e24781390f112c42853af51546fbc7c7a2d4fb1bd70b366e13b"
+    },
+    {
+      "check": "Two-version scene and pose sampling for plates",
+      "path": "evidence_v04/plates/sample-scene.mjs",
+      "sha256": "2610a425251640e9bc8043d6c7de9088023dfc6e5c9dfc81c6e939d85e7a47b1"
+    },
+    {
+      "check": "Reproducible metric plate construction",
+      "path": "evidence_v04/plates/draw-plates.py",
+      "sha256": "3bd4670b99bede9c262e52834f8efa03335f515acb7cf90b982348b49902992f"
+    },
+    {
+      "check": "1.80 m wall height",
+      "path": "app/config.json",
+      "sha256": "9e049b67073ae10849943f6ebe5340948a79127bbb07cb03ff0e764844b524d3"
+    },
+    {
+      "check": "Shared shed dimensions",
+      "path": "app/src/layout.js",
+      "sha256": "7cda0b2651f8b06755e19b5095d1a79156cd5abb75d6110b3ac5f819a83d802d"
+    },
+    {
+      "check": "Large courses and coping, room signs, camp buildings, and upgraded shed",
+      "path": "app/src/art.js",
+      "sha256": "2a8eb85c3e5cd4f083a261c83f7b8a2536e85e275f4de651aea0d410314a92d4"
+    },
+    {
+      "check": "Initial and upgraded real shed colliders",
+      "path": "app/src/sim.js",
+      "sha256": "68ba969e08278bde2120b40ee4a0c7f4a2015015be541a5f26373d0f2b8400e4"
+    }
+  ]
+}
+
+========== END C:\Users\Administrator\codex-runs\006_gameplay_v04_scale\EXIT_MODIFY_V04.json ==========
+
+========== BEGIN C:\Users\Administrator\codex-runs\006_gameplay_v04_scale\runner\EXIT_runner_MODIFY_V04.flag ==========
+{
+  "result": "PASS",
+  "stage": "MODIFY_V04",
+  "session": "01a21738-2150-7820-a0f6-b8f0ae06db6e",
+  "time": "2026-11-26T17:49:30+08:00",
+  "exit_path": "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v04_scale\\EXIT_MODIFY_V04.json",
+  "exit_sha256": "4d948e8140e43af989c744a0c23d402bece7b47b00173be218d145dd376b40f0",
+  "frozen_after": []
+}
+
+========== END C:\Users\Administrator\codex-runs\006_gameplay_v04_scale\runner\EXIT_runner_MODIFY_V04.flag ==========
+
+========== BEGIN C:\Users\Administrator\codex-runs\006_gameplay_v04_scale\runner\STATUS_runner_MODIFY_V04.md ==========
+# runner收尾 MODIFY_V04
+结果：PASS
+会话：01a21738-2150-7820-a0f6-b8f0ae06db6e
+EXIT：C:\Users\Administrator\codex-runs\006_gameplay_v04_scale\EXIT_MODIFY_V04.json
+
+========== END C:\Users\Administrator\codex-runs\006_gameplay_v04_scale\runner\STATUS_runner_MODIFY_V04.md ==========
+
+========== BEGIN C:\Users\Administrator\codex-runs\006_gameplay_v04_scale\runner\last_message_modify_v04.md ==========
+**006 v0.4 比例改动已完成，`MODIFY_V04 / hop=1` 米制核验通过。** 两张同尺对照图已备好，供父端转 Jarvis 审阅。
+
+| 世界米制 | v0.3 | v0.4 |
+|---|---:|---:|
+| 英雄身高，Idle 首帧含发 | 1.966 m | 1.966 m |
+| 房墙顶 | 1.65 m | 1.80 m，两皮大砌石加压顶，视觉与碰撞齐平 |
+| 三间房的牌楼顶 | 无 | 每座 2.94 m |
+| 0 级仓棚屋顶上沿 | 2.21 m | 3.00 m |
+| 营地街屋墙身 | 无 | 2.55 / 2.68 m，均无碰撞 |
+
+仓棚显示与碰撞共用公式 `屋顶上沿 = 3.00 + 0.42 × 等级`，三档实测为 **3.00、3.42、3.84 m**。配置仅改了墙高；相机、K2 资产及 37 个已批运行键均已核对一致。
+
+[英雄贴墙对照图](C:/Users/Administrator/codex-runs/006_gameplay_v04_scale/evidence_v04/plates/room_wall_comparison.png) · [营地仓棚旁对照图](C:/Users/Administrator/codex-runs/006_gameplay_v04_scale/evidence_v04/plates/camp_shed_comparison.png)
+
+桌面 Chrome 的 GPU 子进程在首帧前退出，实拍为 0 帧。交付图由实际场景网格和 K2 首帧生成，桌面可玩性仍未验证。全程未触碰 Mac 核验包，未出包、未录屏。
+
+[STATUS_MODIFY_V04.md](C:/Users/Administrator/codex-runs/006_gameplay_v04_scale/STATUS_MODIFY_V04.md) · [EXIT_MODIFY_V04.json](C:/Users/Administrator/codex-runs/006_gameplay_v04_scale/EXIT_MODIFY_V04.json)
+========== END C:\Users\Administrator\codex-runs\006_gameplay_v04_scale\runner\last_message_modify_v04.md ==========
+
+========== BEGIN C:\Users\Administrator\codex-runs\006_gameplay_v04_scale\runner\runner_modify_v04.log ==========
+2026-11-26T17:38:04+08:00 START attempt=1
+2026-11-26T17:38:07+08:00 HEADER_OK 2026-11-26T17:38:07+08:00 01a21738-2150-7820-a0f6-b8f0ae06db6e
+2026-11-26T17:49:30+08:00 EXIT PASS
+
+========== END C:\Users\Administrator\codex-runs\006_gameplay_v04_scale\runner\runner_modify_v04.log ==========
+
+========== BEGIN C:\Users\Administrator\codex-runs\006_gameplay_v04_scale\NOTIFICATION_PENDING_MODIFY_V04.json ==========
+{
+  "result": "PASS",
+  "time": "2026-11-26T17:49:30+08:00",
+  "exit": "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v04_scale\\EXIT_MODIFY_V04.json",
+  "reason": "未验通webhook，待父端唯一截止收口；未发送外部通知；本岗未自建例程"
+}
+
+========== END C:\Users\Administrator\codex-runs\006_gameplay_v04_scale\NOTIFICATION_PENDING_MODIFY_V04.json ==========
+
+========== BEGIN C:\Users\Administrator\codex-runs\006_gameplay_v04_scale\STATUS_MODIFY_V04.md ==========
+# 006 v0.4 建筑比例交审
+
+**MODIFY_V04 · hop 1 · PASS（比例改动与世界米制核验）。** 英雄维持 1.966 m。贴墙时，发顶比墙顶高 0.166 m；站在营地时，0 级仓棚屋顶比发顶高 1.034 m。三间房背墙各有一座 2.94 m 牌楼。桌面 Chrome 在首帧前退出，本次可交审的是两张同尺立面量测图，实拍帧数为 0。
+
+[英雄贴着房间墙 · v0.3 / v0.4](evidence_v04/plates/room_wall_comparison.png)　｜　[英雄站在营地仓棚旁 · v0.3 / v0.4](evidence_v04/plates/camp_shed_comparison.png)
+
+## 同尺测量
+
+按原比例报告第 2 节取世界坐标，Y 向上，单位为米。两张图来自各版实际 Three.js 网格和同一 K2 模型。英雄取 Idle 首帧，从鞋底量到含发头顶，排除阴影、武器、铁球和任务标识。墙从地面量到顶面，仓棚量屋顶主体上沿，街屋分别量墙身和屋顶。[测量明细](evidence_v04/probe/measurements.json) · [原报告](inputs/PROPORTION_REPORT.md)
+
+| 测量位置 | v0.3 | v0.4 |
+|---|---:|---:|
+| 英雄 Idle 首帧 / 静息包络 | 1.966 / 2.015 | 1.966 / 2.015 |
+| 房间墙高，配置与碰撞顶 | 1.650 | 1.800 |
+| 墙的实际可见上沿 | 1.641（顶层砖缝内收） | 1.800（压顶上沿） |
+| 背墙牌楼实体顶，A / B / C 房 | 无 | 每座 2.940 |
+| 0 级仓棚柱顶 / 屋顶主体上沿 | 2.000 / 2.210 | 2.790 / 3.000 |
+| 营地西 / 东街屋墙身 | 无 | 2.550 / 2.680 |
+| 营地西 / 东街屋含屋盖总高 | 无 | 2.670 / 2.800 |
+
+英雄身高与房墙标高之比由 1.19 降至 1.09，与 0 级仓棚屋顶之比由 0.89 降至 0.66。旧墙三皮的皮距为 0.55 m；现为两皮错缝砌石，皮距 0.84 m、单块净高 0.822 m，顶部另有 0.12 m 压顶。12 段墙的可见顶与碰撞顶全部重合。牌楼跟随各自背墙显示和拆除。街屋位于营地街尾，牌楼和街屋均为纯显示几何。两版全部 32 个碰撞体的分类和 18 个固定碰撞体的平面位置、占地相同。
+
+## 仓棚升级公式
+
+渲染的 `warehouse()`、初始物理构造和升级的 `raiseShed()` 共用 `shedDimensions(tier)`。柱高 `h = 2.79 + 0.42 × tier`，屋顶中心为 `h + 0.10`，屋顶厚 0.22，主体上沿为 **`3.00 + 0.42 × tier`**。原有装饰肋另高 0.0325 m，单列计量。[几何公式](app/src/layout.js) · [显示](app/src/art.js) · [碰撞](app/src/sim.js)
+
+| 仓棚等级 | 柱高 | 主体上沿，显示 / 碰撞 | 饰条最高点 |
+|---|---:|---:|---:|
+| 0 | 2.79 | 3.00 / 3.00 | 3.0325 |
+| 1 | 3.21 | 3.42 / 3.42 | 3.4525 |
+| 2 | 3.63 | 3.84 / 3.84 | 3.8725 |
+
+## 基线与核验
+
+工作副本位于 `006_gameplay_v04_scale/app/`。动手前已核输入 zip SHA-256 为 `d848109d5b2b28067ea2520df80f72c63ac13071991c24f7e93381405f38b899`，解压的 28 个应用文件全部与 zip 成员逐字节相同。配置修改前 SHA-256 为 `82b5c6442a70a293a0fcddb06b057b99671802dfb9bf43f2ea4fd404e9c5d4ed`，修改后为 `9e049b67073ae10849943f6ebe5340948a79127bbb07cb03ff0e764844b524d3`。改动仅在 `config.json`、`art.js`、`layout.js`、`sim.js`。[差异与逐文件 SHA-256](evidence_v04/CONFIG_DIFF.json)
+
+- 配置只有 `wall_height` 一处差异。批准快照内 37 个运行键在快照、v0.3 和 v0.4 间逐值一致，统一序列化后的 SHA-256 同为 `6692bf2eeac58582bce9ae276c38056c47527b664e3a574d97722a8a1259a096`。链长 2.16 m，三档球半径、质量、升级成本、容量、拾取和救援等参数均保持批准值。
+- 相机基础宽 10.8 m，全部相机配置与跟随、投影代码一致。两个 K2 GLB、加载器和骨骼驱动逐字节相同，英雄静息和 Idle 首帧均分别复测。
+- 本轮沿用底座的应用内版本字样和构建标识。识别这份 v0.4 比例副本可用工作目录与上述新配置 SHA-256。
+- 几何探针读取两版 Three.js 实例顶点与 Rapier 实体，用现有经济接口交砖升到 1、2 级，再量各档屋顶。项目原有 `node app/tests/modify.mjs` 返回 0，升级路线在 6,142 tick 救回 3 人，仅用初级球的路线为 7,380 tick，最大球转角检查记录 0 次穿墙。[可复跑测量探针](evidence_v04/probe/measure.mjs)
+- 公司 PC 的 v0.3 正式旗按只读方式复核，`EXIT_MODIFY.json` 与 `EXIT_VERIFY.json` 的 SHA-256 均与 BRIEF 一致。本轮只操作 v0.4 工作副本，未写入、占用或中止 Mac 核验，未出包、录屏或上传。
+
+## 桌面实拍与交接
+
+本次用独立配置启动一次普通桌面 Chrome 158，GPU 子进程在第一处 v0.3 贴墙场景出帧前退出，日志退出码为 `-1073741790`。两版都没有取得本轮实拍，采集到此停止。两张立面图用于判断比例，桌面可玩性仍未验证。[采集原始记录](evidence_v04/desktop/desktop_capture.json)
+
+本地会话 `01a21738-2150-7820-a0f6-b8f0ae06db6e`，阶段 `MODIFY_V04`，hop 1。父端可将上述两图转 Jarvis 审阅。下一阶段由 Jarvis 决定。[执行头](HEADER_MODIFY_V04.json) · [阶段结果](EXIT_MODIFY_V04.json)
+
+========== END C:\Users\Administrator\codex-runs\006_gameplay_v04_scale\STATUS_MODIFY_V04.md ==========
+
+========== BEGIN C:\Users\Administrator\codex-runs\006_gameplay_v04_scale\evidence_v04\CONFIG_DIFF.json ==========
+{
+  "stage": "MODIFY_V04",
+  "hop": 1,
+  "result": "PASS",
+  "baseline": {
+    "zip": "WEB_GAME_AI_RESKIN_006_v0.3_app.zip",
+    "sha256": "d848109d5b2b28067ea2520df80f72c63ac13071991c24f7e93381405f38b899",
+    "config_zip_sha256": "82b5c6442a70a293a0fcddb06b057b99671802dfb9bf43f2ea4fd404e9c5d4ed",
+    "before_edit_extracted_config_sha256": "82b5c6442a70a293a0fcddb06b057b99671802dfb9bf43f2ea4fd404e9c5d4ed",
+    "before_edit_all_28_extracted_files_equal_zip_members": true,
+    "archive_member_sha256_map_digest": "d5ed572cdc45efa35d5a3e1a747f9d5be68306db4855bd306ed6643e812281f0"
+  },
+  "new_config_sha256": "9e049b67073ae10849943f6ebe5340948a79127bbb07cb03ff0e764844b524d3",
+  "config_changes": {
+    "wall_height": {
+      "v03": 1.65,
+      "v04": 1.8
+    }
+  },
+  "approved_snapshot": {
+    "path": "inputs/CONFIG_APPROVED_SNAPSHOT.json",
+    "file_sha256": "90f61c67fe504c87a9a97a12175599a48a90c1f75df4ec43c38de57ec270862e",
+    "runtime_keys_compared": 37,
+    "keys_only_in_approval_notes": [
+      "limits",
+      "not_runtime_config",
+      "technical_values_to_determine_inside_approved_bounds"
+    ],
+    "canonicalization": "UTF-8 JSON, keys sorted recursively, unescaped Unicode, no whitespace",
+    "runtime_subset_sha256_for_snapshot_v03_and_v04": "6692bf2eeac58582bce9ae276c38056c47527b664e3a574d97722a8a1259a096",
+    "verified_values": {
+      "approval_attachment_sha256": "6c33a3b99d4f387011d025bbbd3a904d1a8c329371c838ea624b4173564c9ee7",
+      "ball_mass_kg_per_level": [
+        2.8,
+        2.8,
+        2.8
+      ],
+      "ball_radii_m": [
+        0.34,
+        0.425,
+        0.51
+      ],
+      "ball_upgrade_coin_costs": [
+        10,
+        12
+      ],
+      "base_old_values": {
+        "hero_speed_mps": 2.25,
+        "ball_speed_gate_mps": 4,
+        "old_wall_impulse_gate_Ns": 1.15,
+        "gravity_y": -12,
+        "solver_iterations": 8,
+        "max_ccd_substeps": 2,
+        "ball_ccd": true
+      },
+      "base_player_damage_prohibition": false,
+      "brick_capacities": [
+        8,
+        12,
+        16
+      ],
+      "brick_deposit": "可部分交付至本级所缺；不一次跨级；满级拒收",
+      "brick_per_wall_unit": 3,
+      "coin_per_skeleton": 6,
+      "coin_purchase": "足额原子购买一次入圈一级；不足/空间不够/满级不扣",
+      "death_drop_system": false,
+      "debris_lateral_displacement_target_m": [
+        0.15,
+        0.45
+      ],
+      "debris_pickable_after_seconds": 0.4,
+      "debris_settle_target_seconds": 0.6,
+      "effective_chain_length_m": 2.16,
+      "effective_chain_measure": "handBody握把锚点→ballBody球心的串联总有效约束长，不含手臂reach/球半径；节数待技术验证",
+      "encumbrance_speed_penalty": false,
+      "engine": "Three.js + Rapier 0.19.3",
+      "fixed_dt_seconds": 0.016666666666666666,
+      "follower_distance_m": 0.83,
+      "freeze_existing_baselines": true,
+      "input_fields": [
+        "x",
+        "z",
+        "swing"
+      ],
+      "pad_confirmation_seconds": 0.7,
+      "pickup_radius_m": 0.65,
+      "player_hp_system": false,
+      "refugees_per_room": 1,
+      "rescue_count_requires_base_arrival": true,
+      "rescue_trigger_radius_m": 1.1,
+      "rooms": 3,
+      "skeletons_per_room": 2,
+      "task": "T-3",
+      "unique_wall_units": 12,
+      "version": "006-v0.3",
+      "visible_brick_layers_max": 6,
+      "warehouse_count": 1,
+      "warehouse_upgrade_brick_costs": [
+        8,
+        12
+      ]
+    }
+  },
+  "camera": {
+    "unchanged_values": {
+      "camera_follow_rate": 7.5,
+      "camera_max_level_retreat": 0.55,
+      "camera_offset": [
+        1.7,
+        15,
+        12
+      ],
+      "camera_width": 10.8
+    },
+    "unchanged_art_js_tail_from_createWorldScene_body_sha256": "17fc23ca27a7f9eb64a87abf8bde928a6a48e380b37ba266d323db8ca60cdfe5"
+  },
+  "file_count_each": 28,
+  "added": [],
+  "removed": [],
+  "changed_files": [
+    "app/config.json",
+    "app/src/art.js",
+    "app/src/layout.js",
+    "app/src/sim.js"
+  ],
+  "file_hashes": {
+    "app/README.md": {
+      "v03_sha256": "4bd75e7cf0a82450c2603b52a160d183de2cfbec17340df547cc97f30c115ff0",
+      "v04_sha256": "4bd75e7cf0a82450c2603b52a160d183de2cfbec17340df547cc97f30c115ff0"
+    },
+    "app/assets/k2/SOURCES.json": {
+      "v03_sha256": "ca2db533e71aa3f2842f51c143036f62f61c963804ef62dc0d948e5e71dff72e",
+      "v04_sha256": "ca2db533e71aa3f2842f51c143036f62f61c963804ef62dc0d948e5e71dff72e"
+    },
+    "app/assets/k2/hero.glb": {
+      "v03_sha256": "3fc28f69a80a08b964f2bd13fa3e19b20d09c3de279bcf3330ef21429472ffea",
+      "v04_sha256": "3fc28f69a80a08b964f2bd13fa3e19b20d09c3de279bcf3330ef21429472ffea"
+    },
+    "app/assets/k2/survivor.glb": {
+      "v03_sha256": "9047bb1168057192db910a75af50ee9815e38d1102e607098a8ff559dddbbe85",
+      "v04_sha256": "9047bb1168057192db910a75af50ee9815e38d1102e607098a8ff559dddbbe85"
+    },
+    "app/config.json": {
+      "v03_sha256": "82b5c6442a70a293a0fcddb06b057b99671802dfb9bf43f2ea4fd404e9c5d4ed",
+      "v04_sha256": "9e049b67073ae10849943f6ebe5340948a79127bbb07cb03ff0e764844b524d3"
+    },
+    "app/index.html": {
+      "v03_sha256": "ac9b76d8777e070c35148f54793094b41714cd35c1370b3f7dd70bbdeb083e8d",
+      "v04_sha256": "ac9b76d8777e070c35148f54793094b41714cd35c1370b3f7dd70bbdeb083e8d"
+    },
+    "app/licenses/Apache-2.0.txt": {
+      "v03_sha256": "7fab1461b41970ff376f1c9303a637076bfaaeb71cd12dd3a1c44aaf59a1a2b9",
+      "v04_sha256": "7fab1461b41970ff376f1c9303a637076bfaaeb71cd12dd3a1c44aaf59a1a2b9"
+    },
+    "app/licenses/NOTICE.txt": {
+      "v03_sha256": "67d1a50c00142c5bad911b9581b57fe0bb5733c69b792945bdd163ee1309c421",
+      "v04_sha256": "67d1a50c00142c5bad911b9581b57fe0bb5733c69b792945bdd163ee1309c421"
+    },
+    "app/licenses/Three-MIT.txt": {
+      "v03_sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601",
+      "v04_sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601"
+    },
+    "app/package.json": {
+      "v03_sha256": "22802ade42810124df68198d61f78dad4f00458457dec8fdcbe3fce2b19f3887",
+      "v04_sha256": "22802ade42810124df68198d61f78dad4f00458457dec8fdcbe3fce2b19f3887"
+    },
+    "app/serve.mjs": {
+      "v03_sha256": "092f9d10fe06afacc6a3ad10b3a3aaf15c2c57855f81af4e88fdcd5e7900dced",
+      "v04_sha256": "092f9d10fe06afacc6a3ad10b3a3aaf15c2c57855f81af4e88fdcd5e7900dced"
+    },
+    "app/src/art.js": {
+      "v03_sha256": "43e627e93806a04c858a8d40f0fa53e7d91b9b99bd85e103952282e7fb7383bc",
+      "v04_sha256": "2a8eb85c3e5cd4f083a261c83f7b8a2536e85e275f4de651aea0d410314a92d4"
+    },
+    "app/src/bot.js": {
+      "v03_sha256": "d962dc1335f155905df520687773b271daef6352e71c74bc25063f38b1001121",
+      "v04_sha256": "d962dc1335f155905df520687773b271daef6352e71c74bc25063f38b1001121"
+    },
+    "app/src/characters.js": {
+      "v03_sha256": "f3a5ff67533d18e0ea15f467f9fd224594e4611ba17ce3cac718fe6e11e7e7cd",
+      "v04_sha256": "f3a5ff67533d18e0ea15f467f9fd224594e4611ba17ce3cac718fe6e11e7e7cd"
+    },
+    "app/src/economy.js": {
+      "v03_sha256": "9ec862e9bb34301127a9d55f7f479b2713e044bd670ee004ffe69819f6d3cead",
+      "v04_sha256": "9ec862e9bb34301127a9d55f7f479b2713e044bd670ee004ffe69819f6d3cead"
+    },
+    "app/src/figures.js": {
+      "v03_sha256": "9c05fec757fe5f31742fe905abbf20ce709c6cb0726b4748051829b5be315aa5",
+      "v04_sha256": "9c05fec757fe5f31742fe905abbf20ce709c6cb0726b4748051829b5be315aa5"
+    },
+    "app/src/growth.js": {
+      "v03_sha256": "86e8aea225adebdac17d8ad3532e0dbaf5fbc6d56f2b6f3fe78023056ea9e00d",
+      "v04_sha256": "86e8aea225adebdac17d8ad3532e0dbaf5fbc6d56f2b6f3fe78023056ea9e00d"
+    },
+    "app/src/input.js": {
+      "v03_sha256": "055b394ad48af9d77d10d00f65d3696635306a508c69760ec97df521d29bb120",
+      "v04_sha256": "055b394ad48af9d77d10d00f65d3696635306a508c69760ec97df521d29bb120"
+    },
+    "app/src/layout.js": {
+      "v03_sha256": "09c1d23b49cd384b42094cf34cbb96dd284f4f927137044fbc2a9aeae52d9ab8",
+      "v04_sha256": "7cda0b2651f8b06755e19b5095d1a79156cd5abb75d6110b3ac5f819a83d802d"
+    },
+    "app/src/main.js": {
+      "v03_sha256": "25e08924eb0562985087a5f4fc2f14931be3adf872b17b98a7ac0b03f460c028",
+      "v04_sha256": "25e08924eb0562985087a5f4fc2f14931be3adf872b17b98a7ac0b03f460c028"
+    },
+    "app/src/record.js": {
+      "v03_sha256": "c19844995b2fa28d8cf0c918477b1e8be1be0d88452941358ab567bc7e478eee",
+      "v04_sha256": "c19844995b2fa28d8cf0c918477b1e8be1be0d88452941358ab567bc7e478eee"
+    },
+    "app/src/sim.js": {
+      "v03_sha256": "45e0694dcce3e1fb0de093aa6fdd1994fa63ac3a3f383ad41cdf47943e314930",
+      "v04_sha256": "68ba969e08278bde2120b40ee4a0c7f4a2015015be541a5f26373d0f2b8400e4"
+    },
+    "app/src/style.css": {
+      "v03_sha256": "484f2065e34f0324c47c5564cbb008b24a4ed3aa2ab006ae21d780a6b2f69323",
+      "v04_sha256": "484f2065e34f0324c47c5564cbb008b24a4ed3aa2ab006ae21d780a6b2f69323"
+    },
+    "app/src/version.js": {
+      "v03_sha256": "11d775874f5febba103c782246e41dab3e54f58f1d779727035d7beb2daa00da",
+      "v04_sha256": "11d775874f5febba103c782246e41dab3e54f58f1d779727035d7beb2daa00da"
+    },
+    "app/tests/modify.mjs": {
+      "v03_sha256": "63711c4bbf7871e12df8bf9e8b5a2e7cf011c24c847179538c889268bf5f3f49",
+      "v04_sha256": "63711c4bbf7871e12df8bf9e8b5a2e7cf011c24c847179538c889268bf5f3f49"
+    },
+    "app/vendor/k2-rig.mjs": {
+      "v03_sha256": "5d04a9caee44b71d719423d756d6c36dfa27872b893d1eeadf293ddad2caf049",
+      "v04_sha256": "5d04a9caee44b71d719423d756d6c36dfa27872b893d1eeadf293ddad2caf049"
+    },
+    "app/vendor/rapier.mjs": {
+      "v03_sha256": "d35213199eb05fcb557f28692b290303bd700efba7d8d3c208f66a6ef3c8f1dd",
+      "v04_sha256": "d35213199eb05fcb557f28692b290303bd700efba7d8d3c208f66a6ef3c8f1dd"
+    },
+    "app/vendor/three.mjs": {
+      "v03_sha256": "b16b4c0f969a22c20249b0e8a0783741f947f88919e69f2d0570217ad9f08b6f",
+      "v04_sha256": "b16b4c0f969a22c20249b0e8a0783741f947f88919e69f2d0570217ad9f08b6f"
+    }
+  }
+}
+
+========== END C:\Users\Administrator\codex-runs\006_gameplay_v04_scale\evidence_v04\CONFIG_DIFF.json ==========
+
+========== BEGIN C:\Users\Administrator\codex-runs\006_gameplay_v04_scale\app\config.json ==========
+{
+  "task": "T-3",
+  "version": "006-v0.3",
+  "approval_attachment_sha256": "6c33a3b99d4f387011d025bbbd3a904d1a8c329371c838ea624b4173564c9ee7",
+  "effective_chain_length_m": 2.16,
+  "effective_chain_measure": "handBody握把锚点→ballBody球心的串联总有效约束长，不含手臂reach/球半径；节数待技术验证",
+  "engine": "Three.js + Rapier 0.19.3",
+  "fixed_dt_seconds": 0.016666666666666666,
+  "input_fields": [
+    "x",
+    "z",
+    "swing"
+  ],
+  "rooms": 3,
+  "skeletons_per_room": 2,
+  "refugees_per_room": 1,
+  "unique_wall_units": 12,
+  "coin_per_skeleton": 6,
+  "ball_upgrade_coin_costs": [
+    10,
+    12
+  ],
+  "ball_radii_m": [
+    0.34,
+    0.425,
+    0.51
+  ],
+  "ball_mass_kg_per_level": [
+    2.8,
+    2.8,
+    2.8
+  ],
+  "brick_per_wall_unit": 3,
+  "warehouse_count": 1,
+  "warehouse_upgrade_brick_costs": [
+    8,
+    12
+  ],
+  "brick_capacities": [
+    8,
+    12,
+    16
+  ],
+  "visible_brick_layers_max": 6,
+  "encumbrance_speed_penalty": false,
+  "pickup_radius_m": 0.65,
+  "rescue_trigger_radius_m": 1.1,
+  "follower_distance_m": 0.83,
+  "rescue_count_requires_base_arrival": true,
+  "pad_confirmation_seconds": 0.7,
+  "coin_purchase": "足额原子购买一次入圈一级；不足/空间不够/满级不扣",
+  "brick_deposit": "可部分交付至本级所缺；不一次跨级；满级拒收",
+  "debris_lateral_displacement_target_m": [
+    0.15,
+    0.45
+  ],
+  "debris_pickable_after_seconds": 0.4,
+  "debris_settle_target_seconds": 0.6,
+  "player_hp_system": false,
+  "death_drop_system": false,
+  "base_player_damage_prohibition": false,
+  "freeze_existing_baselines": true,
+  "base_old_values": {
+    "hero_speed_mps": 2.25,
+    "ball_speed_gate_mps": 4,
+    "old_wall_impulse_gate_Ns": 1.15,
+    "gravity_y": -12,
+    "solver_iterations": 8,
+    "max_ccd_substeps": 2,
+    "ball_ccd": true
+  },
+  "chain_links": 6,
+  "link_total_mass_kg": 2.48,
+  "internal_pgs_iterations": 4,
+  "chain_additional_solver_iterations": 4,
+  "wall_height": 1.80,
+  "wall_thickness": 0.42,
+  "room_half_width": 3.1,
+  "room_half_depth": 2.65,
+  "room_centres_z": [
+    0,
+    -7.9,
+    -15.8
+  ],
+  "street_half_width": 10.5,
+  "street_z": [
+    -23,
+    14
+  ],
+  "hero_spawn": [
+    0,
+    7.75
+  ],
+  "safe_point": [
+    0,
+    8.45
+  ],
+  "safe_radius": 1.65,
+  "coin_pad": [
+    -2.65,
+    8.35
+  ],
+  "brick_pad": [
+    2.65,
+    8.35
+  ],
+  "pad_radius": 0.86,
+  "shed_center": [
+    4.65,
+    10.65
+  ],
+  "enemy_hp": 2,
+  "wall_hp": 2,
+  "hit_impulse_floor": 1.15,
+  "double_damage_impulse_by_level": [
+    null,
+    22,
+    6
+  ],
+  "release_gap_ticks": 3,
+  "hit_rearm_ticks": 10,
+  "hero_body_radius": 0.3,
+  "camera_width": 10.8,
+  "camera_max_level_retreat": 0.55,
+  "camera_offset": [
+    1.7,
+    15,
+    12
+  ],
+  "camera_follow_rate": 7.5,
+  "ball_contact_prediction_m": 0.8,
+  "link_swing_damping": 0.65,
+  "ball_swing_damping": 1.25,
+  "follower_speed_mps": 1.9,
+  "guard_patrol": {
+    "spawn_offsets": [
+      [
+        -1.33,
+        0.52
+      ],
+      [
+        1.22,
+        -0.55
+      ]
+    ],
+    "half_height": 0.46,
+    "radius": 0.31,
+    "center_y": 0.77,
+    "x_span": 0.32,
+    "z_span": 0.21,
+    "x_frequency": 0.95,
+    "z_frequency": 0.73
+  },
+  "hero_motion": {
+    "velocity_blend": 0.27,
+    "controller_skin": 0.012,
+    "body_half_height": 0.49,
+    "body_center_y": 0.8,
+    "curb_inset": 1.05
+  },
+  "rig": {
+    "link_radius": 0.046,
+    "link_friction": 0.25,
+    "link_angular_damping": 0.16,
+    "release_damping": 1.5,
+    "ball_restitution": 0.17,
+    "ball_friction": 0.43,
+    "ball_angular_damping": 0.14,
+    "grip_reach_rest": 0.46,
+    "grip_reach_active": 0.72,
+    "grip_tangent_offset": 0.12,
+    "grip_height_rest": 1.5,
+    "grip_height_active": 1.36,
+    "grip_lift": 0.46,
+    "swing_omega": 7.6,
+    "swing_accel": 12,
+    "swing_brake": 16,
+    "face_return": 4.2,
+    "grip_clearance": 0.075,
+    "spawn_floor_gap": 0.03
+  },
+  "contact_distance_tolerance": 0.014,
+  "growth": {
+    "floor_skin": 0.002,
+    "max_floor_slop": 0.035,
+    "max_link_slop": 0.015
+  }
+}
+
+========== END C:\Users\Administrator\codex-runs\006_gameplay_v04_scale\app\config.json ==========
+
+========== BEGIN C:\Users\Administrator\codex-runs\006_gameplay_v04_scale\inputs\CONFIG_APPROVED_SNAPSHOT.json ==========
+{
+  "task": "T-3",
+  "version": "006-v0.3",
+  "approval_attachment_sha256": "6c33a3b99d4f387011d025bbbd3a904d1a8c329371c838ea624b4173564c9ee7",
+  "effective_chain_length_m": 2.16,
+  "effective_chain_measure": "handBody握把锚点→ballBody球心的串联总有效约束长，不含手臂reach/球半径；节数待技术验证",
+  "engine": "Three.js + Rapier 0.19.3",
+  "fixed_dt_seconds": 0.016666666666666666,
+  "input_fields": [
+    "x",
+    "z",
+    "swing"
+  ],
+  "rooms": 3,
+  "skeletons_per_room": 2,
+  "refugees_per_room": 1,
+  "unique_wall_units": 12,
+  "coin_per_skeleton": 6,
+  "ball_upgrade_coin_costs": [
+    10,
+    12
+  ],
+  "ball_radii_m": [
+    0.34,
+    0.425,
+    0.51
+  ],
+  "ball_mass_kg_per_level": [
+    2.8,
+    2.8,
+    2.8
+  ],
+  "brick_per_wall_unit": 3,
+  "warehouse_count": 1,
+  "warehouse_upgrade_brick_costs": [
+    8,
+    12
+  ],
+  "brick_capacities": [
+    8,
+    12,
+    16
+  ],
+  "visible_brick_layers_max": 6,
+  "encumbrance_speed_penalty": false,
+  "pickup_radius_m": 0.65,
+  "rescue_trigger_radius_m": 1.1,
+  "follower_distance_m": 0.83,
+  "rescue_count_requires_base_arrival": true,
+  "pad_confirmation_seconds": 0.7,
+  "coin_purchase": "足额原子购买一次入圈一级；不足/空间不够/满级不扣",
+  "brick_deposit": "可部分交付至本级所缺；不一次跨级；满级拒收",
+  "debris_lateral_displacement_target_m": [
+    0.15,
+    0.45
+  ],
+  "debris_pickable_after_seconds": 0.4,
+  "debris_settle_target_seconds": 0.6,
+  "player_hp_system": false,
+  "death_drop_system": false,
+  "base_player_damage_prohibition": false,
+  "freeze_existing_baselines": true,
+  "base_old_values": {
+    "hero_speed_mps": 2.25,
+    "ball_speed_gate_mps": 4,
+    "old_wall_impulse_gate_Ns": 1.15,
+    "gravity_y": -12,
+    "solver_iterations": 8,
+    "max_ccd_substeps": 2,
+    "ball_ccd": true
+  },
+  "technical_values_to_determine_inside_approved_bounds": [
+    "链节数/单节精确长度与约束稳定性，不改变总有效2.16m",
+    "物理碰撞连续接触去重与怪物/多击墙阈值采样：初级约两击/最大约一击的调试目标；不虚写绝对冲量",
+    "三房空间坐标与必经净空、平滑跟随镜头，在已批概念布局内落实",
+    "移动真机性能待测，不伪造已通过"
+  ],
+  "limits": "这些未给绝对数值的技术项可在已批边界内验证落实，不另造审批门；若需修改已批数值先集中报父端，不默改",
+  "not_runtime_config": true
+}
+
+========== END C:\Users\Administrator\codex-runs\006_gameplay_v04_scale\inputs\CONFIG_APPROVED_SNAPSHOT.json ==========
+
+========== BEGIN C:\Users\Administrator\codex-runs\006_gameplay_v04_scale\evidence_v04\desktop\desktop_capture.json ==========
+{
+  "capture": "Attempted one ordinary desktop Chrome launch with its default GPU configuration and an isolated profile. No game frame was returned.",
+  "stage": "MODIFY_V04",
+  "hop": 1,
+  "started": "2026-11-26T17:43:05.058520+08:00",
+  "exe": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "host": "WIN-GBFB1H6D049",
+  "baseline_zip_sha256": "d848109d5b2b28067ea2520df80f72c63ac13071991c24f7e93381405f38b899",
+  "render_source_sha256": {
+    "v03": {
+      "src/art.js": "43e627e93806a04c858a8d40f0fa53e7d91b9b99bd85e103952282e7fb7383bc",
+      "src/layout.js": "09c1d23b49cd384b42094cf34cbb96dd284f4f927137044fbc2a9aeae52d9ab8",
+      "src/sim.js": "45e0694dcce3e1fb0de093aa6fdd1994fa63ac3a3f383ad41cdf47943e314930",
+      "config.json": "82b5c6442a70a293a0fcddb06b057b99671802dfb9bf43f2ea4fd404e9c5d4ed",
+      "assets/k2/hero.glb": "3fc28f69a80a08b964f2bd13fa3e19b20d09c3de279bcf3330ef21429472ffea",
+      "src/characters.js": "f3a5ff67533d18e0ea15f467f9fd224594e4611ba17ce3cac718fe6e11e7e7cd"
+    },
+    "v04": {
+      "src/art.js": "2a8eb85c3e5cd4f083a261c83f7b8a2536e85e275f4de651aea0d410314a92d4",
+      "src/layout.js": "7cda0b2651f8b06755e19b5095d1a79156cd5abb75d6110b3ac5f819a83d802d",
+      "src/sim.js": "68ba969e08278bde2120b40ee4a0c7f4a2015015be541a5f26373d0f2b8400e4",
+      "config.json": "9e049b67073ae10849943f6ebe5340948a79127bbb07cb03ff0e764844b524d3",
+      "assets/k2/hero.glb": "3fc28f69a80a08b964f2bd13fa3e19b20d09c3de279bcf3330ef21429472ffea",
+      "src/characters.js": "f3a5ff67533d18e0ea15f467f9fd224594e4611ba17ce3cac718fe6e11e7e7cd"
+    }
+  },
+  "gameplay_verified": false,
+  "screenshots": [],
+  "observations": [
+    {
+      "browser_returncode": 2147483651
+    }
+  ],
+  "controls": {
+    "wall": "Seed 606. For ticks 1..168 walk toward -Z, then idle up to 240, A front wall.",
+    "camp": "Seed 606. For ticks 1..78 walk +X, ticks 79..151 walk +Z, then idle up to 240 beside the left-hand shed posts.",
+    "state": "Each independently initialised with createSimulation and createArt; capture after Idle at fixed tick 240. Default game view, no overlay or camera parameters injected."
+  },
+  "switches": [
+    "--user-data-dir=<dedicated temporary profile>",
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--disable-background-networking",
+    "--disable-sync",
+    "--new-window"
+  ],
+  "pid": 12820,
+  "outcome": "BROWSER_EXITED_BEFORE_CAPTURE",
+  "browser_messages": [
+    "[12820:14120:1126/174305.627:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790",
+    "[12820:11648:1126/174305.627:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:157] Failed to open persistent cache files in directory \"C:\\Users\\Administrator\\AppData\\Local\\Temp\\006_v04_chrome_3le7fiwj\\profile\\GPUPersistentCache\\DawnGraphiteCache\\NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX\", error: 0: 另一个程序正在使用此文件，进程无法访问。 (0x20)",
+    "[12820:14120:1126/174305.654:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790",
+    "[12820:14120:1126/174305.686:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790",
+    "[12820:50736:1126/174305.686:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:157] Failed to open persistent cache files in directory \"C:\\Users\\Administrator\\AppData\\Local\\Temp\\006_v04_chrome_3le7fiwj\\profile\\GPUPersistentCache\\DawnGraphiteCache\\NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX\", error: 0: 另一个程序正在使用此文件，进程无法访问。 (0x20)",
+    "[12820:14120:1126/174305.702:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790",
+    "[12820:11648:1126/174305.734:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:157] Failed to open persistent cache files in directory \"C:\\Users\\Administrator\\AppData\\Local\\Temp\\006_v04_chrome_3le7fiwj\\profile\\GPUPersistentCache\\DawnGraphiteCache\\NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX\", error: 0: 另一个程序正在使用此文件，进程无法访问。 (0x20)",
+    "[12820:14120:1126/174305.734:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790",
+    "[12820:11648:1126/174305.734:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:157] Failed to open persistent cache files in directory \"C:\\Users\\Administrator\\AppData\\Local\\Temp\\006_v04_chrome_3le7fiwj\\profile\\GPUPersistentCache\\DawnGraphiteCache\\NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX\", error: 0: 另一个程序正在使用此文件，进程无法访问。 (0x20)"
+  ],
+  "requested_game_resources": [
+    "/v03/wall"
+  ],
+  "ended": "2026-11-26T17:43:06.156514+08:00",
+  "chrome_product_version": "158.0.8127.37",
+  "captured_frames": 0,
+  "planned_scenes": [
+    "v03/wall",
+    "v04/wall",
+    "v03/camp",
+    "v04/camp"
+  ],
+  "conclusion_zh": "普通桌面 Chrome 在首帧前退出。浏览器报告 GPU 子进程意外退出。采集服务只收到 /v03/wall 页面请求，四帧均未取得。"
+}
+
+========== END C:\Users\Administrator\codex-runs\006_gameplay_v04_scale\evidence_v04\desktop\desktop_capture.json ==========
+

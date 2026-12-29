@@ -1,0 +1,68 @@
+{
+    "session":  "01a26515-9a9d-7093-9412-cb581c59f2fa",
+    "evidence":  [
+                     {
+                         "check":  "STATUS.md",
+                         "path":  "STATUS.md",
+                         "sha256":  "2808c961d753eb7ac80ccd29a300dd552614d5b62c86ee0c5b246395e61048f0"
+                     },
+                     {
+                         "check":  "CHANGES.md",
+                         "path":  "CHANGES.md",
+                         "sha256":  "12c1106fa78b5ffaa8caa4bce0be9b6adeb4432c2661aa7c6973eeea0c76b36a"
+                     },
+                     {
+                         "check":  "app/index.html",
+                         "path":  "app/index.html",
+                         "sha256":  "40b8a47d97d145ba0d4f1f37d74a705986a71420c8059ae51773ed3b692c455a"
+                     },
+                     {
+                         "check":  "app/server.py",
+                         "path":  "app/server.py",
+                         "sha256":  "e7b77e12d435a51f77a801a3f09156e5cdba286f6459ada40a1a172f561de84c"
+                     },
+                     {
+                         "check":  "首页、切换与页面脚本回归（9 项通过）",
+                         "path":  "evidence_FIX/ui_results.json",
+                         "sha256":  "7961adb86878404eaf5ed31c3396855f20a40086ef0690567c8db3fcfe7fa4a7"
+                     },
+                     {
+                         "check":  "产品周期、素材排序、请求限制及单次建表回归",
+                         "path":  "evidence_FIX/backend_results.json",
+                         "sha256":  "5ed10e7374d34e5183b998cd19c8b16d7422b497e97555cd12f109e90723e717"
+                     },
+                     {
+                         "check":  "离线页面回归脚本",
+                         "path":  "evidence_FIX/verify_ui.mjs",
+                         "sha256":  "ee1b4743dc3c955a0afb1d5bd2d9a666390c3470dab41146dac7f9bafc0e43fc"
+                     },
+                     {
+                         "check":  "离线服务端回归脚本",
+                         "path":  "evidence_FIX/check_backend.py",
+                         "sha256":  "d3e087620ced15f48dc38be0007cd9a0d5d2c66eb20c83f5bc8451ca5f19c9f9"
+                     },
+                     {
+                         "check":  "修改前页面与 BRIEF 锁定值一致",
+                         "path":  "backup_FIX/index.html",
+                         "sha256":  "aa0a074b2eb7037716aaf21ed05a23d775e58e81e6c314cb628f6c9c0bb92b0e"
+                     },
+                     {
+                         "check":  "修改前服务端与 BRIEF 锁定值一致",
+                         "path":  "backup_FIX/server.py",
+                         "sha256":  "3c1f5f16d33725cbe9b5e62f91e8b0b65b2f1b08f11d89984e515ed1f453d98a"
+                     },
+                     {
+                         "check":  "冻结数据库与 BRIEF 锁定值一致",
+                         "path":  "data/workbench.sqlite",
+                         "sha256":  "6dbd2eacc2af6c189944cd2dbfb8ef1db848078d9b1c2ddb1152a80414bfa96a"
+                     }
+                 ],
+    "result":  "FAIL",
+    "stage":  "FIX",
+    "validator_fails":  [
+                            "stale (older than session) backup_FIX/index.html",
+                            "stale (older than session) backup_FIX/server.py",
+                            "stale (older than session) data/workbench.sqlite",
+                            "STATUS.md not listed in evidence"
+                        ]
+}

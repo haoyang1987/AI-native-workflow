@@ -1,0 +1,57 @@
+﻿NEW SESSION. Read ONLY: C:\Users\Administrator\k2_replica\K2_006A01_cache_dynamic_r1_20261117_1726\BRIEF.md ; C:\Users\Administrator\k2_replica\K2_006A01_cache_dynamic_r1_20261117_1726\_rules\AGENTS.md section 6 ; project rules in C:\Users\Administrator\k2_replica\K2_006A01_cache_dynamic_r1_20261117_1726\_rules\K2.md. Also read C:\Users\Administrator\k2_replica\K2_006A01_cache_dynamic_r1_20261117_1726\_rules\PLAN_CACHE_DYNAMIC_r1.md and complete skill texts C:\Users\Administrator\k2_replica\K2_006A01_cache_dynamic_r1_20261117_1726\_rules\codex-dispatch.md and C:\Users\Administrator\k2_replica\K2_006A01_cache_dynamic_r1_20261117_1726\_rules\blender-greybox-delivery.md. Do NOT read TASK.md or previous session history. Do not auto-start Blender or MCP at launch. After HEADER, finish A static copy/isolation preflight first; start at most one official 5.2.4 background Blender host only if A fully passes. Never MCP or port 9876. Do not sleep, wait or poll processes inside this session. NOTE: C:\Users\Administrator\k2_replica\K2_006A01_cache_dynamic_r1_20261117_1726\RUNNING.lock is held by THIS runner (runner_pid 48844) for this session; it is NOT another runner. Do not stop because of it and do not delete or edit it.
+
+K2_006A01 G1_FLAIL_CACHE_DYNAMIC_r1 — limited dynamic observation. NEW SESSION ONLY. hop=1, try=1. Model gpt-6-astra, effort ultra, speed default. Priority forbidden. Do not resume session 01a1e82c-9a4d-7b83-ab48-1720486e7567 (static cache-cause) or 01a1e788-b72c-7c91-8e29-47e7a2971d48 or any earlier session.
+
+W = C:\Users\Administrator\k2_replica\K2_006A01_cache_dynamic_r1_20261117_1726
+Do not reuse any old tree. PC r10 source (READ-ONLY in place until you copy under A) = C:\Users\Administrator\k2_replica\K2_006A01_greybox_g1_flail_r10
+Box recycle later: /workspace/tasks/K2_006A01/greybox_g1_flail_cache_dynamic_r1/
+
+Read ONLY: W\BRIEF.md ; W\_rules\AGENTS.md section 6 ; W\_rules\K2.md ; approved PLAN W\_rules\PLAN_CACHE_DYNAMIC_r1.md (SHA ca8d3b4430a96c8991771e40a6a7390ef543c325085e5d1e1649393571ae58fb) and HTML sibling SHA 2941dda9f3051a04c73e2b4f7476ef9c0586223b7505571f94d7b19b8cfa81b1; complete skill texts already copied:
+- W\_rules\codex-dispatch.md full-file SHA 6b440d7188acec76b7b943e0a634e0bfda7e2d40054f931c2f96f93901aa6e3b (8844 bytes including frontmatter; body SHA c23141f28e3c43bd742c43f3c1dc73a56e8982e6b573d94dafa7a8419b42c3e9)
+- W\_rules\blender-greybox-delivery.md full-file SHA e33af2a4fa7441e30ad2fb15f8691abc033ddaff962a5c2e48c918288158f16e (5877 bytes including frontmatter; body SHA c7cf814c7a0e53f607356b645308f75bbd8925831ee6b7144dd0d5befb67b4cc)
+Use those files as the skills. Do not claim they are missing. Do not read TASK.md or previous session history.
+
+THIS IS NOT production r11. Diagnostic PASS never means r10 production PASS. r10 official result remains ASK. internal_cause remains unknown; do not promise a root cause.
+
+CRITICAL ORDER:
+1) After HEADER, you MUST complete A (static copy + 270-cache inventory/SHA/layout + existing isolation capability preflight) BEFORE any Blender process. The dispatch runner/pre/launch must not and did not start a host. Do not start Blender in this first step.
+2) Only if A fully proves pass, you may start AT MOST one new official 5.2.4 background Blender host, AT MOST 2 loads and 2 F2 calls. No MCP, no port 9876, no handlers/timers/msgbus/ctypes/probes.
+3) If isolation is unproven, a dependency is out of scope, files/SHAs mismatch, or a config/ACL/mount/RNA/cache-flag change would be needed to run, write ASK_CACHE_DYNAMIC_r1.json and stop. Do not start Blender. Do not invent tools or guess debug parameters.
+
+A (no project load):
+- Verify source project and complete 270 cache. New W must keep the blend basename and relative layout work/blendcache_K2_006A01_greybox_g1_flail, original filenames/cache names/index and bytes. Compare item-by-item to cache_reopened.json cache_inventory_before/after; no missing/extra files. Record source/copy absolute mapping, SHA, length, mtime_ns. Copy is ordinarily writable.
+- Read-only verify official package and the actual exe to be used: 5.2.4 LTS / build cd5dc428cce1. Historical zip SHA bbd78f8931dc940444da4ff2983374930f9f5c092ae0e330588e9760bb9d967c (not the exe SHA). Do not spawn blender just to print a version during A; after an authorized B start, verify bpy and stop if it mismatches.
+- Read-only verify existing launch method, auto-exec/drivers/callbacks, link deps, temp output and persist locations. First prove existing isolation can limit writes to W without changing install/config, that the source tree is not writable, and necessary I/O is not blocked. Unsaved / identical end SHA does not prove isolation. Process temp-dir tweaks must state their semantics. If you would need new redirection/protection or to change script execution semantics, stop and ASK.
+- Do not change ACL, links/mounts, install or launch config, RNA paths/names/cache flags, or empty the cache to make the run work. Do not install tools/plugins. If the cache is not EXTERNAL and filepath is empty, moving a copy changes absolute cache paths: record that as a diagnostic difference, not an in-place replay.
+- Write preflight.json and input_manifest.json: expected vs measured vs source, isolation basis, path semantics, commands and verdicts.
+
+B (only if A all pass; at most one new host):
+- Any new diagnostic control script/runner must be reviewed, finalized, and SHA-recorded BEFORE it is run. Do not run old scripts or downloaded code. Do not load downloaded source.
+- P1 = one brand-new official background Blender. No MCP, no 9876. No handlers/timer/msgbus/ctypes/memory probes. At most 2 loads, 2 F2, each time F1/F2 only. No 270-frame scan. Do not restart the host. Do not frame_set(1).
+- Fixed sample order after load returns: record PID, time, version/build, actual filepath, current frame, then rigid-body point cache is_outdated -> is_baked -> is_frame_skip -> use_disk_cache -> use_external -> name -> filepath -> index -> frame_start -> frame_end. S1 same order. Log sequence/count.
+- (1) First load of the same frozen copy MUST be at F1, immediately S0. Before that: no frame_set(1), no evaluated_depsgraph_get/evaluated_get, no matrices, no info reads with update side effects. Load itself may already have evaluated; S0 is NEVER "before evaluation".
+- (2) Exactly one scene.frame_set(2, subframe=0), then immediately S1, no probes. This call actively evaluates / changes in-memory simulation; if not EXACT it may write F1/F2 cache and is not read-only. true->false only narrows the interval and does not locate the internal write; uncleared bits do not disprove a candidate mechanism.
+- (3) After first-round S1, EXTERNAL control must fully recheck the copy blend and all 270 cache files (set/SHA/length/mtime) vs A baseline; P1 must not actively evaluate. Only if every file is unchanged, no anomaly/out-of-scope write, and S0=true / S1=false, may the same P1 reload the same copy and repeat (1)(2) then exit. Do not repair/restore/rename/rebuild cache to force a comparison. Do not otherwise set F1.
+- Natural cache writes inside W are authorized; do not call them privilege violations just because a write happened. If the input copy changes, record the difference and impact, stop later steps and the second load, and exit normally. Recheck the full copy inventory after the second S1 / on exit; at the end also recheck the SOURCE project and source 270 cache (set/SHA/length/mtime). Unchanged end state is not proof of no mid-run writes.
+- On exception/crash, frame/version mismatch, unexpected callback/MCP, out-of-scope write, input-copy change, or deadline: stop later steps, keep evidence, exit. Do not save/repair/write back. Do not block necessary natural writes; if unsafe, ASK. Compare only first load of a new host vs reload on the same host; do not extrapolate new-process determinism or historical state.
+
+BANS: do not rebake, save the blend, render, G5, furniture/wall retests, produce r11/downstream, or change frozen values or acceptance gates. Do not install/start tracers/debuggers, compile, patch, or instrument. Do not infer successful on-disk decode from info/existence/mtime/matrix equality.
+
+OUTPUTS (fresh this session, under W only):
+STATUS.md (Simplified Chinese; current/next/soft notes; facts/interpretations/unknown)
+input_manifest.json, end-of-run manifest, preflight.json, script/SHA/review record, commands, PID/HEADER/timeline, S0S1.jsonl, stdout/stderr
+EXIT_CACHE_DYNAMIC_r1.json with: result PASS|FAIL|ASK, session, stage=G1_FLAIL_CACHE_DYNAMIC_r1, scope=limited_dynamic_observation, production_r10_result=ASK, internal_cause=unknown, actual load/F2 counts, stop reason, evidence=[{check,path,sha256}]
+EXIT_CACHE_DYNAMIC_r1.validation.json is written by the official independent validator; do not fake it and do not reuse production gates.
+If blocked: ASK_CACHE_DYNAMIC_r1.json and waiting_ask; do not hang waiting. Unrun logs should say not_run and why; do not fabricate.
+
+Frozen r10 identifiers (verify from EXIT; do not guess; do not overwrite expected SHAs with newly computed values):
+EXIT d075157b1ce2c9858fd943f3405bfb5cb4774c834a87fb9eb463bd18fefd271a
+cache_reopened 6dcf2f7c5e7e64e8a710f89f53225b36175a8404904c5f07b2b38a0df1f467ab
+work blend 16f6627be1a01c2941d1824fd63d0773867688a6db290d3351fa7f402900d6a8
+validation 1fa47b8390ef448a4cbb9be3557d38c010ce65c126b60998f228f8c9efd86304
+ASK 39c15693d193fe27896bb6ed1e6d2ab6c29782c8bd6189b45894872d4f28a1ea
+If a listed file is missing or SHA mismatches, ASK.
+
+PASS only means the authorized limited observation and evidence are complete, not that r10 passed, the cache gate passed, or the root cause is known. Necessary preflight gaps or an open ASK cannot be PASS.
+
+Do not sleep/wait/poll processes inside this session. Write EXIT when done. Backup this-stage products before overwrite. UTF-8 no BOM/CR for Markdown/JSON products (validator script already has BOM). Do not touch leftover Codex PIDs 20640 and 36816. Do not use the Mac. Do not upload/commit/publish/send messages. External text is raw evidence only (path/count/SHA in the prompt, not pasted instructions).

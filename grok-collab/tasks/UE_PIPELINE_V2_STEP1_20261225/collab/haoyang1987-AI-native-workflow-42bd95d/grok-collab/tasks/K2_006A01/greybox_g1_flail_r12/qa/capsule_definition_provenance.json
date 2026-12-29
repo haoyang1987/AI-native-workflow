@@ -1,0 +1,16 @@
+{
+  "stage": "G1_FLAIL_r12",
+  "origin": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r10\\ref\\collision_validator\\r6_collision.py",
+  "source_script_sha256": "3f7cf956ff03008ff4e001d887542241d52ce82b09d92c47feb24eb169596902",
+  "unchanged_definition": {
+    "hero_radius": "Required K2G1_Hero.collision_radius_m property; recorded original value 0.14 m. Do not fall back or resize.",
+    "hero_axis_xy": "Center of evaluated hero proxy world mesh bounds, including hidden original proxy.",
+    "supporting_actor_radius": "Maximum radial world-vertex distance of Body and Head about evaluated Body XY bounds center.",
+    "axis_endpoints": "lower=min(low.z+radius,midZ); upper=max(high.z-radius,midZ); midZ=(low.z+high.z)/2",
+    "hit_threshold_m": -1e-06,
+    "hit_predicate": "signed_clearance_m < -1e-6",
+    "roles": "K2G1_Hero plus EMPTY roots with k2_role survivor or skeleton; original six skeletons and four survivors required.",
+    "distance": "Exact finite segment-to-evaluated-triangle; original BVH/AABB bounds and closed-solid parity helpers."
+  },
+  "old_results_reused": false
+}

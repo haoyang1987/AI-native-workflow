@@ -1,0 +1,1 @@
+只执行BRIEF.md本RG3阶段，读取规定规则及两个skill，不读长TASK历史。所有Blender操作由你做，先复制r3工作副本及依赖到新W再启动本W MCP host，不动旧路径。先基于RG2模板实现本阶段validate_rg3.ps1再生产；不能更改gate wrapper/runner/INPUT_LOCKS_RG3.json/规则，模板旧阶段值不能冒充本阶段要求。完成写EXIT；真正缺口ASK退出。不sleep/wait轮询，不另开会话、不外发。

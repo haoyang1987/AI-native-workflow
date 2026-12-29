@@ -1,0 +1,80 @@
+ 161|
+ 162|  $pb = Join-Path $Root 'qa\g5_playback.json'
+ 163|  $performed = $false
+ 164|  $wall = 0.0
+ 165|  if (Test-Path $pb) {
+ 166|    try {
+ 167|      $pj2 = Get-Content $pb -Raw -Encoding UTF8 | ConvertFrom-Json
+ 168|      $sp = $pj2.silent_playback
+ 169|      if (-not $sp) { $sp = $pj2 }
+ 170|      if ($sp.performed -eq $true -or [string]$sp.performed -eq 'true') { $performed = $true }
+ 171|      $wallField = $null
+ 172|      foreach ($n in @('wall_clock_sec','wall_clock_seconds','duration_sec','elapsed_sec','wallclock_sec')) {
+ 173|        if ($sp.PSObject.Properties.Name -contains $n) { $wallField = $sp.$n; break }
+ 174|        if ($pj2.PSObject.Properties.Name -contains $n) { $wallField = $pj2.$n; break }
+ 175|      }
+ 176|      if ($null -eq $wallField) { [void]$fails.Add('g5_playback missing wall_clock_sec') }
+ 177|      else { $wall = [double]$wallField }
+ 178|      $player = $null
+ 179|      foreach ($n in @('player','player_name','app')) {
+ 180|        if ($sp.PSObject.Properties.Name -contains $n -and $sp.$n) { $player = [string]$sp.$n; break }
+ 181|        if ($pj2.PSObject.Properties.Name -contains $n -and $pj2.$n) { $player = [string]$pj2.$n; break }
+ 182|      }
+ 183|      $cmd = $null
+ 184|      foreach ($n in @('command','player_command','cmdline')) {
+ 185|        if ($sp.PSObject.Properties.Name -contains $n -and $sp.$n) { $cmd = [string]$sp.$n; break }
+ 186|        if ($pj2.PSObject.Properties.Name -contains $n -and $pj2.$n) { $cmd = [string]$pj2.$n; break }
+ 187|      }
+ 188|      if (-not $player -and -not $cmd) { [void]$fails.Add('g5_playback missing player name/command') }
+ 189|      else {
+ 190|        $blob = ((([string]$player) + ' ' + ([string]$cmd)).ToLower())
+ 191|        if ($blob -notmatch 'ffplay') { [void]$fails.Add('g5_playback player is not ffplay') }
+ 192|      }
+ 193|      $muted = $false
+ 194|      foreach ($n in @('muted','silent','mute')) {
+ 195|        if ($sp.PSObject.Properties.Name -contains $n -and ($sp.$n -eq $true -or [string]$sp.$n -eq 'true')) { $muted = $true }
+ 196|        if ($pj2.PSObject.Properties.Name -contains $n -and ($pj2.$n -eq $true -or [string]$pj2.$n -eq 'true')) { $muted = $true }
+ 197|      }
+ 198|      if (-not $muted) { [void]$fails.Add('g5_playback muted/silent not true') }
+ 199|      $shots = @()
+ 200|      foreach ($n in @('start_screenshot','end_screenshot','screenshot_start','screenshot_end','start_image','end_image')) {
+ 201|        $v = $null
+ 202|        if ($sp.PSObject.Properties.Name -contains $n) { $v = $sp.$n }
+ 203|        elseif ($pj2.PSObject.Properties.Name -contains $n) { $v = $pj2.$n }
+ 204|        if ($v -is [string] -and $v) { $shots += [string]$v }
+ 205|        elseif ($v -and $v.path) { $shots += [string]$v.path }
+ 206|      }
+ 207|      if ($pj2.screenshots) { foreach ($s in @($pj2.screenshots)) { if ($s.path) { $shots += [string]$s.path } elseif ($s -is [string]) { $shots += [string]$s } } }
+ 208|      if ($sp.screenshots) { foreach ($s in @($sp.screenshots)) { if ($s.path) { $shots += [string]$s.path } elseif ($s -is [string]) { $shots += [string]$s } } }
+ 209|      if ($pj2.start_capture -and $pj2.start_capture.path) { $shots += [string]$pj2.start_capture.path }
+ 210|      if ($pj2.end_capture -and $pj2.end_capture.path) { $shots += [string]$pj2.end_capture.path }
+ 211|      $shots = @($shots | Where-Object { $_ } | Select-Object -Unique)
+ 212|      if ($shots.Count -lt 2) { [void]$fails.Add('g5_playback needs start and end screenshots') }
+ 213|      foreach ($s in $shots) {
+ 214|        $fp = $s
+ 215|        if (-not [IO.Path]::IsPathRooted($fp)) { $fp = Join-Path $Root $fp }
+ 216|        if (-not (Test-Path -LiteralPath $fp)) { [void]$fails.Add("missing screenshot $fp") }
+ 217|        elseif ((Get-Item -LiteralPath $fp).LastWriteTime -le $start) { [void]$fails.Add("stale screenshot $fp") }
+ 218|      }
+ 219|      if (-not $performed) { [void]$fails.Add('g5 silent_playback.performed is not true') }
+ 220|      if ($wall -lt 26.0) { [void]$fails.Add("wall_clock_sec=$wall < 26.0") }
+ 221|    } catch { [void]$fails.Add("g5_playback unreadable: $_") }
+ 222|  } else { [void]$fails.Add('qa\g5_playback.json missing') }
+ 223|
+ 224|  $stfile = Join-Path $Root 'STATUS.md'
+ 225|  if (Test-Path $stfile) {
+ 226|    $s = [IO.File]::ReadAllText($stfile,[Text.Encoding]::UTF8)
+ 227|    if ($s -notmatch '[\u4e00-\u9fff]') { [void]$fails.Add('STATUS has no Chinese (UTF-8 broken?)') }
+ 228|    if ($s -match '\?{3,}') { [void]$fails.Add('STATUS contains ??? (Chinese lost)') }
+ 229|  }
+ 230|}
+ 231|
+ 232|function Find-NewWrites([string]$tree, [string]$label){
+ 233|  if (-not (Test-Path $tree)) { [void]$fails.Add("$label tree missing: $tree"); return }
+ 234|  $hits = @()
+ 235|  Get-ChildItem -LiteralPath $tree -Recurse -File -Force -ErrorAction SilentlyContinue | ForEach-Object {
+ 236|    if ($_.LastWriteTime -gt $start) { $hits += ($_.FullName + ' mtime=' + $_.LastWriteTime.ToString('s')) }
+ 237|  }
+ 238|  if ($hits.Count -gt 0) {
+ 239|    $show = $hits | Select-Object -First 8
+ 240|    [void]$fails.Add(("$label tree has {0} write(s) after session start: {1}" -f $hits.Count, ($show -join ' ; ')))

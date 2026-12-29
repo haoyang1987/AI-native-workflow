@@ -1,0 +1,125 @@
+{
+  "task": "006-expand-combat",
+  "version": "006-v1.4",
+  "approved_at": "2026-11-30T17:17:00+08:00",
+  "approved_by": "浩洋",
+  "supersedes": "只覆盖本文件列出的项；未列出的仍认 inputs/CONFIG_APPROVED_SNAPSHOT.json 与 TECH_PLAN.md / TECH_PLAN_v1_3.md",
+  "do_not_modify_snapshot": "/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/inputs/CONFIG_APPROVED_SNAPSHOT.json",
+  "unchanged": {
+    "effective_chain_length_m": 2.16,
+    "rooms": 3,
+    "skeletons_per_room": 2,
+    "refugees_per_room": 1,
+    "unique_wall_units": 12,
+    "coin_per_skeleton": 6,
+    "ball_upgrade_coin_costs": [
+      10,
+      12
+    ],
+    "ball_radii_m": [
+      0.34,
+      0.425,
+      0.51
+    ],
+    "ball_mass_kg_per_level": [
+      2.8,
+      2.8,
+      2.8
+    ],
+    "brick_per_wall_unit": 3,
+    "warehouse_upgrade_brick_costs": [
+      8,
+      12
+    ],
+    "brick_capacities": [
+      8,
+      12,
+      16
+    ],
+    "base_old_values": {
+      "hero_speed_mps": 2.25,
+      "ball_speed_gate_mps": 4,
+      "old_wall_impulse_gate_Ns": 1.15,
+      "gravity_y": -12,
+      "solver_iterations": 8,
+      "max_ccd_substeps": 2,
+      "ball_ccd": true
+    },
+    "layout_coordinates": "仍认 TECH_PLAN.md 第 3 节既有实例坐标，不得默改",
+    "wall_height_m": 2.4,
+    "door_clear_width_m": 3.0,
+    "door_clear_height_m": 2.3
+  },
+  "changed_or_added": {
+    "wall_hp_bar": false,
+    "wall_break_requires_speed_and_impulse_and_tier": true,
+    "wall_tier_required": {
+      "A-front": 1,
+      "A-back": 1,
+      "A-left": 1,
+      "A-right": 1,
+      "B-left": 1,
+      "B-right": 1,
+      "C-left": 1,
+      "C-right": 1,
+      "B-front": 2,
+      "B-back": 2,
+      "C-front": 3,
+      "C-back": 3
+    },
+    "ordinary_breakable_wall_ids": [
+      "A-front",
+      "A-back",
+      "A-left",
+      "A-right",
+      "B-left",
+      "B-right",
+      "C-left",
+      "C-right"
+    ],
+    "gated_wall_ids": {
+      "tier_2": [
+        "B-front",
+        "B-back"
+      ],
+      "tier_3": [
+        "C-front",
+        "C-back"
+      ]
+    },
+    "ordinary_brick_total": 24,
+    "high_tier_brick_total": 12,
+    "warehouse_upgrade_accepts": "ordinary_brick_only",
+    "high_tier_bricks_store_after_max_warehouse": true,
+    "end_state_shelf": {
+      "ordinary_spent": 20,
+      "ordinary_on_shelf": 4,
+      "high_tier_on_shelf": 12,
+      "shelf_filled": 16
+    },
+    "skeleton_hp": 30,
+    "ball_damage_per_tier": [
+      10,
+      15,
+      30
+    ],
+    "combat_hit_uses_wall_gates": true,
+    "damage_number_on_valid_hit_only": true,
+    "boss": {
+      "id": "C-boss",
+      "count": 1,
+      "hp": 90,
+      "coin_drop": 12,
+      "foot_xz_m": [
+        0.0,
+        -17.2
+      ],
+      "facing": "+Z",
+      "room": "C"
+    },
+    "coin_total": 48,
+    "survivors_take_no_damage": true,
+    "room_C_rescue_requires_boss_cleared": true,
+    "rescue_requires_all_hostiles_in_room_cleared": true
+  }
+}

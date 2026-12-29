@@ -1,0 +1,53 @@
+{
+  "checked_at": "2026-11-24T21:53:49.307794+08:00",
+  "rechecked_queue_db_at": "2026-11-24T21:54:20+08:00",
+  "thread": "01a07190-b4f6-77d1-8dae-fec4f1f4e7c0",
+  "queue_message_id": "01a20dd4-4a10-7880-94f9-c2d2a280a240",
+  "result": "QUEUE_OK",
+  "observation_window_seconds": 70,
+  "task_started": false,
+  "header_ok": false,
+  "header_ok_at": null,
+  "deadline_90min": null,
+  "turn_id": null,
+  "pid": null,
+  "running_lock_path": null,
+  "events": [],
+  "latest_event": null,
+  "rollout_path": "/Users/zhaohaoyang/.codex/sessions/2026/09/05/rollout-2026-09-05T20-35-04-01a07190-b4f6-77d1-8dae-fec4f1f4e7c0.jsonl",
+  "rollout_before_size": 399691380,
+  "rollout_after_size": 399691380,
+  "rollout_mtime_shanghai": "2026-11-24T19:24:40.471773+08:00",
+  "rollout_grew": false,
+  "files": {
+    "HEADER.json": null,
+    "RUNNING.lock": null,
+    "STATUS.md": null,
+    "EXIT_RESUME.json": null
+  },
+  "queue_db_status": {
+    "path": "/Users/zhaohaoyang/.codex/queue_1.sqlite",
+    "item_still_pending": true,
+    "item_id": "01a20dd4-4a10-7880-94f9-c2d2a280a240",
+    "thread_id": "01a07190-b4f6-77d1-8dae-fec4f1f4e7c0",
+    "created_at_ms": 1795528346128,
+    "thread_revision": 91
+  },
+  "requested": {
+    "model": "gpt-6.2-astra",
+    "effort": "ultra",
+    "service_tier": "default"
+  },
+  "actual_this_turn": null,
+  "last_verified_on_same_thread": {
+    "source": "previous HEADER.json + turn_context 2026-11-24T10:32:47.273Z",
+    "model": "gpt-6.2-astra",
+    "effort": "max",
+    "service_tier": null
+  },
+  "model_override_attempted": false,
+  "model_downgrade_succeeded": false,
+  "model_note": "未降档，尚未启动故无法核本轮实际 HEADER。codex queue 不支持 --model，未另开线程、未 exec resume。若该可见线程启动，预计继承上次实际 astra/max，但不把继承写成已核实的本轮 HEADER。",
+  "do_not_poll_exit": true,
+  "note": "短暂观察窗内无 task_started / HEADER，rollout 未增长；消息仍在 queue_1.sqlite queued_items。按授权交 QUEUE_OK，不停等 90 分钟，不轮询 EXIT，不建例程。"
+}

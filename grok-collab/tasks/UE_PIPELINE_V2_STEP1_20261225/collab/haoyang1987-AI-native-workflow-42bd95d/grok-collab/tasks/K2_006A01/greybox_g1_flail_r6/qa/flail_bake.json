@@ -1,0 +1,57 @@
+{
+  "session": "01a1e336-31dd-75d0-8d4d-93a63d65a9ee",
+  "stage": "4.2_final_fail_handoff",
+  "status": "PERSISTENCE_VERIFIED_BUT_WALL_IMPACT_FAILED",
+  "persistent_disk_cache_verification_completed": true,
+  "saved_work_reopen_verified": true,
+  "final_engineering_verification_completed": false,
+  "phase41": {
+    "completed": true,
+    "disk_files": 270,
+    "sample_frames": [
+      1,
+      30,
+      60,
+      106,
+      150,
+      270
+    ],
+    "active_objects": 64,
+    "cache_hashes_identical": true,
+    "maximum_matrix_error": 0.0,
+    "ball_position_span_m": [
+      5.394315719604492,
+      8.057437419891357,
+      1.1389633417129517
+    ],
+    "initialized_metadata_fresh_process_reopen": true,
+    "baked_work_reopen_method": "bpy.ops.wm.open_mainfile in host 3788",
+    "observed_is_outdated_after_reopen": true,
+    "outdated_explanation": "Official v5.2.4 rigidbody.cc BKE_rigidbody_rebuild_world marks cache outdated when runtime physics_world is absent after load; BKE_rigidbody_do_simulation permits exact baked-cache reads without runtime world. Observed transforms and disk hashes match. No boolean was modified.",
+    "source": "https://raw.githubusercontent.com/blender/blender/v5.2.4/source/blender/blenkernel/intern/rigidbody.cc",
+    "evidence_before": "qa/cache_phase41_before_reopen.json",
+    "evidence_after": "qa/cache_phase41_after_reopen.json"
+  },
+  "final": {
+    "persistence_completed": true,
+    "work_sha256": "c9e24c716adb8532ce81b53b30a459a81d1221a39993697183efcc21e81de466",
+    "active_objects": 118,
+    "disk_files": 270,
+    "sample_frames": [
+      270,
+      30,
+      150,
+      60,
+      106,
+      1
+    ],
+    "cache_hashes_identical": true,
+    "maximum_matrix_error": 0.0,
+    "observed_is_outdated_after_reopen": true,
+    "before_evidence": "qa/cache_final_before_reopen.json",
+    "after_evidence": "qa/cache_final_after_reopen.json",
+    "work_reopen_method": "bpy.ops.wm.open_mainfile",
+    "overall_result": "FAIL",
+    "reason": "Actual authorized-wall shard gap at F106 is 0.252732675 m. No final film or G5 playback."
+  }
+}

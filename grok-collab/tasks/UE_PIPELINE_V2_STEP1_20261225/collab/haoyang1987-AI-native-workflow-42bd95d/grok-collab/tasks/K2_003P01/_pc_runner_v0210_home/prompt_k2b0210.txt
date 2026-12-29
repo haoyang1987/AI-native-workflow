@@ -1,0 +1,36 @@
+You are Codex on home PC Haoyang. Brand-new session (hop=1). Task: K2_003P01_K2B v0.2.10. ONE phase only: (1) display-layer fix so recovered flying meat has clear horizontal travel toward the counter after leaving the wolf mouth; (2) retarget tools_k2b_v0210\shots_v0210.mjs 05c capture condition; (3) write STATUS. Reply and write all docs in Simplified Chinese.
+
+Read ONLY (UTF-8):
+1. C:\Users\Admin\Documents\Codex\k2b_v0_2_10\RULES_AGENTS_s6.md
+2. C:\Users\Admin\Documents\Codex\k2b_v0_2_10\RULES_K2.md
+3. C:\Users\Admin\Documents\Codex\k2b_v0_2_10\BRIEF_v0210.md
+Do NOT read TASK.md, older BRIEF/TASK_CODEX, runner logs (*.runner.log, codex_k2b0210.log*), or any file >1MB in full.
+Project = C:\Users\Admin\playable_k2\k2b_v0_2_10. Runner dir = C:\Users\Admin\Documents\Codex\k2b_v0_2_10 (read-only except you may read BRIEF/RULES/prompt).
+
+Facts (creative mute on v0.2.9, Asia/Shanghai 2026-11-04):
+- v0.2.9 dist SHA 88314972D920B7CA499516C0988A3D3D4EFE989EF199D970343D38D474CC25C1 failed mute only on 05c: flyingMeat stacked on wolf xz with y lift only; wolves still at table corner S~ (28.2,2.8), fleeAway=false; waitedGameSec~0.06 via dropBackFlyMid.
+- Root cause of stack: v12ThiefDropRecovered calls v12Transit([wolf.x,wolf.z], V12ThiefCfg.route.steal, ...) — when wolf is already at steal, from≈to so only Y arc is visible.
+- CONFIG src\config.ts SHA must stay 1C83BC65C1CFF0C0F12242ED44A93BD0848D9C499A4B04C449B50DF524D582AA (frozen; do not touch any CONFIG key / CTA numbers).
+- Version strings already bumped to v0.2.10 (build/test/dist name). npm test currently passes on version-only package; you MUST still change display so final dist SHA differs from PRE.
+
+Step A — display layer (allowed edit: src\v12\thief.ts ONLY among src\**):
+- In v12ThiefDropRecovered, change the transit destination so meat flies horizontally toward the counter/table (e.g. V12Cfg.stations.counter_shoumaizhuo or an equivalent counter/pile xz already used elsewhere), NOT route.steal when that equals current wolf xz.
+- Keep duration from V12ThiefCfg.pace.dropBackFly (read-only). Do not change gameplay numbers, bite/flee speeds, or CONFIG.
+- Optional tiny stagger of multi-meat start offsets is OK if it improves readability; do not loosen assertions.
+- Do NOT edit chain.ts / art.ts / other src unless absolutely required; prefer thief.ts only. Watchdog kills on protected SHA changes.
+
+Step B — shots 05c (edit tools_k2b_v0210\shots_v0210.mjs only among tools_k2b_v0210; acc_* and cfg_* are LOCKED):
+- Replace 05c condition: require (meat has horizontal leave from wolf OR already landed/readable on table) AND (fleeAway=true OR xz leave-table displacement clearly visible vs table corner). Prefer single wolf.
+- Do NOT rely only on dropBackFlyMid early frames (~0.06s). Raise 05c wait to 12–15 game minutes if needed.
+- Keep 05a/05b behavior. Natural gameplay polling only — no state writes, no staging, no grantCash, no pause-and-pose.
+- Output files stay K2B0210_05a/05b/05c under shots_v0_2_10\. Do NOT run the full shots/acc/bot yourself (runner will); one smoke <=3 min optional.
+
+Step C — STATUS + PROGRESS:
+- Write C:\Users\Admin\playable_k2\k2b_v0_2_10\STATUS_K2_003P01_K2B_v0.2.10.md in Chinese UTF-8 with: version; FULL dist SHA after your rebuild; FULL CONFIG SHA 1C83BC65C1CFF0C0F12242ED44A93BD0848D9C499A4B04C449B50DF524D582AA; changed file list (thief.ts + shots_v0210.mjs + any other); how 05c condition changed; facts/assumptions/to-verify separated; known gap cta_slow (gap only, not tuned). Never fake PASS.
+- Run `npm test` once in the project (<=3 min) so dist reflects thief.ts; confirm exit 0 and CONFIG still 1C83BC65…; record new dist SHA in STATUS.
+- Append steps to PROGRESS_v0210.md; when done append `ALL_DONE <time Asia/Shanghai>`.
+
+Hard rules (violation = runner FAIL / watchdog kill):
+- Do NOT edit src\config.ts, tools\build_v12.mjs, tools\test_v12.mjs, tools\runtime_v12.mjs, tools\three_inline.mjs, tools_k2b_v0210\acc_*, tools_k2b_v0210\cfg_*, refs_*, runner dir, or any other project/package (ECHO/AI_BOARD/Inc-B/K2_002/k2b_v0_2_9/…).
+- No installs, uploads, publishing, messaging; do not kill processes you did not start; no wait/sleep polling for long jobs; do not run bot.
+- Session hard-killed at 88 min. Finish STATUS + ALL_DONE before minute 80.

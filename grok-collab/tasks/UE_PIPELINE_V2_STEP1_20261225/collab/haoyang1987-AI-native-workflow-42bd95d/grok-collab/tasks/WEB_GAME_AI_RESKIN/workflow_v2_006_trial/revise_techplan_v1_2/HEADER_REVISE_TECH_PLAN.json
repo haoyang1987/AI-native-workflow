@@ -1,0 +1,124 @@
+{
+  "stage": "REVISE_TECH_PLAN",
+  "header_ok_time": "2026-11-28T14:30:13+08:00",
+  "deadline_time": "2026-11-28T16:00:13+08:00",
+  "timezone": "Asia/Shanghai",
+  "model": "gpt-6.2-astra",
+  "reasoning_effort": "ultra",
+  "service_tier": "default",
+  "service_tier_rollout": "default",
+  "service_tier_evidence": "explicit CLI override service_tier=default; no priority flag; --ignore-user-config because user config.toml has model=gpt-6.2-astra, model_reasoning_effort=max, and sandbox_mode=danger-full-access; no windows.sandbox on Mac; thread_settings_applied.service_tier verified",
+  "priority_open": false,
+  "session_id": "01a220d8-cf51-7a03-a371-b4e88fa2a182",
+  "runner_pid": 19741,
+  "codex_pid": 19744,
+  "workdir": "/Users/zhaohaoyang/Documents/Codex/2026-11-28/006_workflow_v2_revise_techplan_v1_2",
+  "machineId": "1c4e281f-300d-4b31-ae1e-6f044a08cd59",
+  "machine": "HaoyangMacBook Pro",
+  "sandbox": {
+    "type": "workspace-write",
+    "network_access": false,
+    "exclude_tmpdir_env_var": false,
+    "exclude_slash_tmp": false
+  },
+  "permission_profile": {
+    "type": "managed",
+    "file_system": {
+      "type": "restricted",
+      "entries": [
+        {
+          "path": {
+            "type": "special",
+            "value": {
+              "kind": "root"
+            }
+          },
+          "access": "read"
+        },
+        {
+          "path": {
+            "type": "path",
+            "path": "/Users/zhaohaoyang/Documents/Codex/2026-11-28/006_workflow_v2_revise_techplan_v1_2"
+          },
+          "access": "write"
+        },
+        {
+          "path": {
+            "type": "special",
+            "value": {
+              "kind": "slash_tmp"
+            }
+          },
+          "access": "write"
+        },
+        {
+          "path": {
+            "type": "special",
+            "value": {
+              "kind": "tmpdir"
+            }
+          },
+          "access": "write"
+        },
+        {
+          "path": {
+            "type": "path",
+            "path": "/Users/zhaohaoyang/Documents/Codex/2026-11-28/006_workflow_v2_revise_techplan_v1_2/.git"
+          },
+          "access": "read",
+          "missing_path_behavior": "skip"
+        },
+        {
+          "path": {
+            "type": "path",
+            "path": "/Users/zhaohaoyang/Documents/Codex/2026-11-28/006_workflow_v2_revise_techplan_v1_2/.agents"
+          },
+          "access": "read",
+          "missing_path_behavior": "skip"
+        },
+        {
+          "path": {
+            "type": "path",
+            "path": "/Users/zhaohaoyang/Documents/Codex/2026-11-28/006_workflow_v2_revise_techplan_v1_2/.codex"
+          },
+          "access": "read",
+          "missing_path_behavior": "skip"
+        },
+        {
+          "path": {
+            "type": "path",
+            "path": "/Users/zhaohaoyang/Documents/Codex/2026-11-28/006_workflow_v2_revise_techplan_v1_2/.aws"
+          },
+          "access": "read",
+          "missing_path_behavior": "skip"
+        }
+      ]
+    },
+    "network": "restricted"
+  },
+  "approval_policy": "never",
+  "cli_version": "0.171.0-alpha.13.2",
+  "codex_exe": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
+  "ignore_user_config": true,
+  "ignore_user_config_reason": "Mac ~/.codex/config.toml currently sets model=gpt-6.2-astra, model_reasoning_effort=max, and sandbox_mode=danger-full-access; --ignore-user-config is required to pin gpt-6.2-astra / reasoning ultra / service_tier default / sandbox workspace-write. Global config.toml was not modified.",
+  "rollout_path": "/Users/zhaohaoyang/.codex/sessions/2026/11/28/rollout-2026-11-28T14-30-09-01a220d8-cf51-7a03-a371-b4e88fa2a182.jsonl",
+  "session_started_at_shanghai": "2026-11-28T14:30:10.834000+08:00",
+  "new_session_not_resume": true,
+  "not_resume_of": [
+    "01a21d0f-b664-7963-98d9-84c35a422a37",
+    "01a21db6-078a-7231-a7a1-d6140ac3fc99",
+    "01a21e20-c5bf-7972-a599-7a834fc17977",
+    "01a21fac-eb81-7940-a2a7-f73e088eb90b",
+    "01a21bbb-5f7a-7351-abe4-6502ab9e5dd8",
+    "01a21aff",
+    "01a21738",
+    "01a21712",
+    "01a21735",
+    "01a21746",
+    "01a21797",
+    "01a2132e",
+    "01a21690",
+    "01a21183"
+  ],
+  "machine_change_reason": "公司 PC 本轮留给 007 RG6，006 修订改在 Mac 新目录开工。"
+}

@@ -1,0 +1,16 @@
+{
+  "session": "01a1ddee-e34e-7273-bcce-13f4c35cb4dc",
+  "stage": "G1_FLAIL_r5",
+  "timestamp": "2026-11-15T14:47:11.842525+08:00",
+  "result": "FAIL",
+  "persistent_disk_cache_verification_completed": false,
+  "saved_work_reopen_verified": false,
+  "revision_bake_completed": false,
+  "save_executed": false,
+  "initial_r2_is_baked": true,
+  "initial_cache_info": "270 frames in memory (893 KiB), cache is outdated!",
+  "old_bake_freed_in_memory": true,
+  "disk_cache_enable_attempted": true,
+  "disk_cache_enable_completed": false,
+  "reason": "Blender 5.2.4 LTS 在释放旧 bake 后启用 point_cache.use_disk_cache=True 时发生 EXCEPTION_ACCESS_VIOLATION；MCP 返回 WinError 10054。依用户硬性停机规则终止 Blender 工作。"
+}

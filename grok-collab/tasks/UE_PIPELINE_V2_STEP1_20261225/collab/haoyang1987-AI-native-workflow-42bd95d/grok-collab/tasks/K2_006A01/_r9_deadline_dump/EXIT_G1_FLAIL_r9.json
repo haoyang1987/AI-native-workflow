@@ -1,0 +1,139 @@
+{
+  "result": "ASK",
+  "session": "01a1e482-a9be-7673-9cde-66997152ab18",
+  "stage": "G1_FLAIL_r9",
+  "hop": 1,
+  "base_sha_before": {
+    "assembled": "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297",
+    "modules": "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399"
+  },
+  "base_sha_after": {
+    "assembled": "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297",
+    "modules": "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399"
+  },
+  "evidence": [
+    {
+      "check": "flail_setup",
+      "path": "qa\\flail_setup.json",
+      "sha256": "a63a9522e056772896ecc3bc6b3028efe8f8bcb740671127e5f630762e09bcf7"
+    },
+    {
+      "check": "flail_bake",
+      "path": "qa\\flail_bake.json",
+      "sha256": "a8f6461ce9a42f2a91432f7f17b12fa9308d33cfb406c0bb9c2e0977f0ee6eec"
+    },
+    {
+      "check": "wall_impact",
+      "path": "qa\\wall_impact.json",
+      "sha256": "6ab109ca9d7b4cae223d18024af0ba78a115e1f56da0536b6db0ef1742b61f14"
+    },
+    {
+      "check": "穿插摘要",
+      "path": "qa\\K2_006A01_g1_flail_collision_summary.json",
+      "sha256": "cb4e4999287ffaf9c1510d24880609ca0179a4744ea29d325242e965131aa190"
+    },
+    {
+      "check": "穿插逐帧",
+      "path": "qa\\K2_006A01_g1_flail_collision_frames.csv",
+      "sha256": "7e75b78246c3fc2ab22af97b72ef02a8035e9fcff8564953962c08e8a5cbed14"
+    },
+    {
+      "check": "hero_wall_mesh_overlap",
+      "path": "qa\\hero_wall_mesh_overlap.json",
+      "sha256": "8c79c2a8b19728761028a025a144e843d0fefbdf25bb8f6d393be63a2a34d271"
+    },
+    {
+      "check": "skeleton06_offset",
+      "path": "qa\\skeleton06_offset.json",
+      "sha256": "1e8e6caefdd9d6c7c4ec253be1c0eccdd03583e43f93cb8866d2cf67fc2f212b"
+    },
+    {
+      "check": "camera_vs_ref",
+      "path": "qa\\camera_vs_ref.json",
+      "sha256": "151a13db218cfea3d89420cca8c6020baf8a51cc4b3e4829f3f5e7ee93ade826"
+    },
+    {
+      "check": "工作复制件",
+      "path": "work\\K2_006A01_greybox_g1_flail.blend",
+      "sha256": "517e044d0979af35621e41b8b4980dc3ba70675a0924c631b1654d4ee50b6c10"
+    },
+    {
+      "check": "母文件开工前 SHA",
+      "path": "qa\\base_sha_before.json",
+      "sha256": "9a34a357cd0a9491b9c7e617a4aea410c603eae23263436c857bfc8386d26bec"
+    },
+    {
+      "check": "母文件收尾后 SHA",
+      "path": "qa\\base_sha_after.json",
+      "sha256": "9bdb3fc57326309a96ed996d4475f9f5cc5e22432bb188b5f52a663eaf7eb923"
+    },
+    {
+      "check": "阶段状态",
+      "path": "STATUS.md",
+      "sha256": "e287d54fb4b914b1af179c6da1aec2b85748ba6d33985fc6045c376cf4a9d554"
+    },
+    {
+      "check": "本轮缓存清单",
+      "path": "qa\\disk_cache_manifest.json",
+      "sha256": "bd08f1701322ee03da566ac952cd583ad213033f7f94843bc402f880a5704584"
+    },
+    {
+      "check": "缓存立即保存重开诊断",
+      "path": "qa\\cache_immediate_save_probe.json",
+      "sha256": "dc153b076ae23db5990e99c3120aa28cb411317d4549f1ee571132d0080728cc"
+    },
+    {
+      "check": "初次重开缓存诊断",
+      "path": "qa\\cache_reopen_probe.json",
+      "sha256": "d34898abc74d8d533d7f9104b4332457699be3dc36a88cb0adca7a12e3532756"
+    },
+    {
+      "check": "对象初始定义",
+      "path": "qa\\scene_definition_before.json",
+      "sha256": "ae2d7236efbb68fef0205ff42b9dd3f23802ff7e9b2ee476b6a34cdf1eead9c5"
+    },
+    {
+      "check": "重开比对基线",
+      "path": "qa\\reopen_baseline.json",
+      "sha256": "f5cc42a7223cfc21bba1d2c8497675dc3ea9895aa3fc19e31e3e379170498fc7"
+    },
+    {
+      "check": "几何诊断脚本",
+      "path": "qa\\revalidate_geometry_r9.py",
+      "sha256": "9371877d0eba5641675847a472d15494139b97ca31f0a68a4e737a0cb4608be2"
+    },
+    {
+      "check": "Blender版本",
+      "path": "qa\\blender_version.json",
+      "sha256": "58c181f2ec2807d6f9146036cd40c44446fbbd39ae1956f1fd2c637590b5beb7"
+    }
+  ],
+  "unresolved_ask": {
+    "ask": [
+      {
+        "id": "K2_006A01-G1_FLAIL_r9-01",
+        "title": "是否补充原胶囊检测定义的只读来源",
+        "facts": "已完成批准站位、重烘焙保存重开及墙接触复验。当前工程缺原胶囊轴端点、骷髅/幸存者半径与检测算法，不能证明原口径 hits=0。证据：qa/K2_006A01_g1_flail_collision_summary.json；另 qa/flail_bake.json 保留重开时 is_outdated=true 的未结项。",
+        "options": [
+          "仅解冻原检测定义的读取范围：由 runner 将原冻结检测脚本及必要依赖复制至 r9/ref/collision_validator 并记录 SHA，授权只读审查并仅在 r9 工程运行检测；不运行旧回放、不改任何冻结参数。随后在新会话继续胶囊实测与缓存状态诊断。",
+          "由派活方提供原检测算法及完整冻结参数（各角色胶囊半径、轴端点、坐标空间和障碍集合规则）到 r9，来源核清后新会话复验；保持所有场景冻结项。",
+          "保留当前 r9 ASK 与诊断工程，停止后续制作。"
+        ],
+        "recommend": 0,
+        "after": "新会话按 BRIEF"
+      }
+    ]
+  },
+  "blockers": [
+    "original_capsule_definition_unavailable",
+    "disk_cache_outdated_flag_after_reopen_unresolved"
+  ],
+  "not_performed": [
+    "4.3 furniture visual verification",
+    "full film render",
+    "top and side-by-side images",
+    "G5 playback"
+  ],
+  "work_sha256": "517e044d0979af35621e41b8b4980dc3ba70675a0924c631b1654d4ee50b6c10",
+  "created_at": "2026-11-16T21:29:24.497533+08:00"
+}

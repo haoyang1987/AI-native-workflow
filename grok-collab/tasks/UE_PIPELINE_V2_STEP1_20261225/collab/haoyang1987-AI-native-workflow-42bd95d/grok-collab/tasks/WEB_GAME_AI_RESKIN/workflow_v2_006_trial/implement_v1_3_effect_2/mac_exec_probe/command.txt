@@ -1,0 +1,20 @@
+official_exe=/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex
+used_local_bin=false
+rejected_path=/Users/zhaohaoyang/.local/bin/codex
+official_version=codex-cli 0.171.0-alpha.13.2
+official_exe_sha256=e1c3d034b7fd295d160d6ab412357f9c54241c8ed7a2a861f4730b8a4dd88ddb
+workdir=/Users/zhaohaoyang/Documents/Codex/2026-11-29/006_exec_probe_mac
+machine=HaoyangMacBook Pro
+machineId=1c4e281f-300d-4b31-ae1e-6f044a08cd59
+user=zhaohaoyang
+home=/Users/zhaohaoyang
+flags=--ignore-user-config --skip-git-repo-check -s workspace-write -m gpt-6.2-sol -c model_reasoning_effort="max" -c service_tier="default" -c project_doc_max_bytes=0 -C "/Users/zhaohaoyang/Documents/Codex/2026-11-29/006_exec_probe_mac" --json --color never -o last_message.md
+windows.sandbox_passed=false
+prompt=Run exactly this shell command and then stop: echo probe. Do not edit, create, or delete any files. Do not install anything. Do not start any other task.
+not_resume=true
+no_danger_full_access=true
+no_bypass=true
+no_priority=true
+no_global_config_change=true
+no_implement_session=true
+purpose=shortest non-implementation codex exec probe while Mac remains locked; success only if echo probe actually runs

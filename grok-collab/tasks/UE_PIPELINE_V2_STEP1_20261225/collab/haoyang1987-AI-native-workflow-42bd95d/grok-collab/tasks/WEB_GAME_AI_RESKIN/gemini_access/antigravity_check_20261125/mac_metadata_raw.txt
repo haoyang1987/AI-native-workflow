@@ -1,0 +1,28 @@
+Source: native Shell on machine 1c4e281f-300d-4b31-ae1e-6f044a08cd59
+Overall Shell exit code: 0
+checked_at=2026-11-25T17:42:29.657738+08:00
+APPLICATION_ROOT /Applications
+{"path": "/Applications/Gemini.app", "CFBundleIdentifier": "com.google.GeminiMacOS", "CFBundleShortVersionString": "1.150.3.1601", "CFBundleVersion": "1.150.3.1601", "CFBundleExecutable": "Gemini"}
+COMMAND codesign -dv --verbose=2 /Applications/Gemini.app EXIT 0
+Executable=/Applications/Gemini.app/Contents/MacOS/Gemini
+Identifier=com.google.GeminiMacOS
+Format=app bundle with Mach-O thin (arm64)
+CodeDirectory v=20500 size=2345250 flags=0x10000(runtime) hashes=73278+7 location=embedded
+Signature size=8990
+Authority=Developer ID Application: Google LLC (EQHXZ8M8AV)
+Authority=Developer ID Certification Authority
+Authority=Apple Root CA
+Timestamp=Nov 25, 2026 at 10:38:10
+Info.plist entries=40
+TeamIdentifier=EQHXZ8M8AV
+Runtime Version=27.0.0
+Sealed Resources version=2 rules=13 files=3179
+Internal requirements count=1 size=184
+
+APPLICATION_ROOT /Users/zhaohaoyang/Applications
+{"cli_path": "/Users/zhaohaoyang/.local/bin/agy", "exists": true, "realpath": "/Users/zhaohaoyang/.local/bin/agy"}
+{"cli_path": "/opt/homebrew/bin/agy", "exists": false, "realpath": null}
+{"cli_path": "/usr/local/bin/agy", "exists": false, "realpath": null}
+{"cli_path": "/opt/homebrew/bin/gemini", "exists": false, "realpath": null}
+{"cli_path": "/usr/local/bin/gemini", "exists": false, "realpath": null}
+{"cli_path": "/Users/zhaohaoyang/.local/bin/gemini", "exists": false, "realpath": null}

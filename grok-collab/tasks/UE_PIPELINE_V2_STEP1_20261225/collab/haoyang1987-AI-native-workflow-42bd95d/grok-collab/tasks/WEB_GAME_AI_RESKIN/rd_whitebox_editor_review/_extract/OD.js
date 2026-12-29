@@ -1,0 +1,1 @@
+function OD(){let i=KD(we);if(!i.length)return hi("检查通过，可以试玩"),!0;let e=Pe("issues");e.replaceChildren();for(let t of i){let n=Xs(t.text,()=>{Pe("issuesDialog").close(),t.id?(vr({type:"step",id:t.id}),_m(t.id)):RE()},"issue");e.append(n)}return Pe("issuesDialog").showModal(),!1}

@@ -1,0 +1,53 @@
+{
+  "session": "01a1ddee-e34e-7273-bcce-13f4c35cb4dc",
+  "stage": "G1_FLAIL_r5",
+  "timestamp": "2026-11-15T14:47:11.842525+08:00",
+  "result": "FAIL",
+  "host_pid": 47672,
+  "host_running_at_single_post_failure_check": false,
+  "binary_path": "C:\\Users\\Administrator\\blender\\blender-5.2.4-windows-x64\\blender.exe",
+  "cli_version": "Blender 5.2.4 LTS",
+  "bpy_app_version_string": "5.2.4 LTS",
+  "bpy_app_version": [
+    5,
+    2,
+    4
+  ],
+  "build_hash": "cd5dc428cce1",
+  "opened_work": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r5\\work\\K2_006A01_greybox_g1_flail.blend",
+  "operation": "scene.rigidbody_world.point_cache.use_disk_cache = True",
+  "preceding_operation": "bpy.ops.ptcache.free_bake()",
+  "preceding_operation_result": "{'FINISHED'}",
+  "is_baked_after_free_bake": false,
+  "exception": "EXCEPTION_ACCESS_VIOLATION (0xc0000005)",
+  "mcp_error": "Connection to Blender lost: [WinError 10054] 远程主机强迫关闭了一个现有的连接。",
+  "attempt_timestamp": "2026-11-15T14:43:59.608099+08:00",
+  "native_stack": [
+    "blender.exe         :0x00007FF784FBE0C0  blender::ptcache_filepath",
+    "blender.exe         :0x00007FF784FBD120  blender::BKE_ptcache_id_clear",
+    "blender.exe         :0x00007FF784FC1AF0  blender::BKE_ptcache_toggle_disk_cache",
+    "blender.exe         :0x00007FF786B59790  blender::rna_Cache_toggle_disk_cache"
+  ],
+  "host_logs": [
+    {
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r5\\logs\\mcp_host_20261115_143932.log",
+      "sha256": "b828d5fa4616f96d2f3131ef8b215adc9586d1cfbfbe583db8e9b52ca6439a41"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r5\\logs\\mcp_host_20261115_143932.log.err",
+      "sha256": "ba8e2665256b9da0243408ad118b9ecf289074efb648308e9170f16730761a40"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r5\\logs\\blender_5.2.4_r5_access_violation.crash.txt",
+      "sha256": "5b8685f0adc904396e29986ff0c9cd5e63c605d38296aa260267b2785d538ca9"
+    }
+  ],
+  "halted_after_error": true,
+  "host_restarted": false,
+  "second_blender_started": false,
+  "save_executed": false,
+  "full_render_executed": false,
+  "g5_executed": false,
+  "work_file_unchanged": true,
+  "reason": "Blender 5.2.4 LTS 在释放旧 bake 后启用 point_cache.use_disk_cache=True 时发生 EXCEPTION_ACCESS_VIOLATION；MCP 返回 WinError 10054。依用户硬性停机规则终止 Blender 工作。"
+}

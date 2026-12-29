@@ -1,0 +1,19 @@
+# COMIC_SCENE_STYLE gate-only re-run (copied 2026-11-14T22:43:55+08:00)
+
+## 结论（本岗自报，等 Jarvis 独立核收）
+- 修订 gate 只跑官方门，未新开 Codex，未改站点文件，未部署，未覆盖 out_comic_scene_style/
+- runner 旗首行：PASS comic_scene_style_gate_fix gate_ok 2026-11-14T22:43:05+08:00
+- 日志两行：GATE_FULL=PASS / GATE_WHY=none（原始字节含 CRLF，BRIEF 允许）
+- r1 旗仍为 sha256=c3972f2defbfaecc391b8941786dc13d45b3f3c79c7d8074acd1f25a4a7fa09c（未改）
+- 锁值（跑前跑后一致）：干净包 e2d37d20…、app 865feb27…、render 89e673ad…、styles 1fee7545…、comic-scene ff3f40a2…、风格 BRIEF 1479d58a…、底座 69956cac…
+
+## SHA（box 收回后重算，与家里一致=True）
+d5304f768444506cd281fdcfd0172c887a84cb6cb448fb77f13258c00b30c9f8  EXIT_runner_comic_scene_style_gate_fix.flag  size=951  match_home=True
+e3afac7dbed62260931c78dc51ebba79c10a0bb1f8aabcc8fd5611551cb22b26  STATUS_runner_comic_scene_style_gate_fix.md  size=303  match_home=True
+a2ea86fc04c3cd175e468a779537a86c4b964a7823e89bc575e21c49491e5424  gate_full_comic_scene_style_gate_fix.log  size=31  match_home=True
+97d31077d7aedc61fbf93c22e5d86b1bed32aff6621baf411609fa3ea0b8737d  comic_scene_style_gate_fix.runner.log  size=328  match_home=True
+
+## 所用文件 SHA
+- BRIEF_COMIC_SCENE_STYLE_GATE_FIX.md sha256=660d4122e5526dcebd738ea685d6a00b5e574e3eac3e127b7ae8dccc5078b9a5
+- 风格 BRIEF_COMIC_SCENE_STYLE.md sha256=1479d58af14c8329cf67e578c7cb9458dbccd728054f7e7df886c3e84ce2e23d
+- gate_comic_scene_style.py sha256=54b568e4752c0adce6d8210e3e9102b0a978d158dfb1a4222ced8ac9ea61b3b2

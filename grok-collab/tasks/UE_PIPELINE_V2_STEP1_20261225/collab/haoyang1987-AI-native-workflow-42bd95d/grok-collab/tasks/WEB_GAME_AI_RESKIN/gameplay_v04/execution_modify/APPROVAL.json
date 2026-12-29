@@ -1,0 +1,51 @@
+{
+  "stage": "MODIFY_V04",
+  "timezone": "Asia/Shanghai",
+  "new_version": "v0.4",
+  "baseline": {
+    "version": "v0.3",
+    "build": "006-v0.3-5e9a02611304cdf9",
+    "zip_sha256": "d848109d5b2b28067ea2520df80f72c63ac13071991c24f7e93381405f38b899",
+    "app_config_sha256": "82b5c6442a70a293a0fcddb06b057b99671802dfb9bf43f2ea4fd404e9c5d4ed"
+  },
+  "user_authorizations": [
+    {
+      "jarvis_session_id": "5e70bd5f-a81f-454e-ae5d-468c4aafcecc",
+      "transcript_position": 6934,
+      "user_answer": "这角色和建筑的比例不对啊",
+      "note": "在被告知 v0.3 出画面截图之后的口头反馈。"
+    },
+    {
+      "jarvis_session_id": "5e70bd5f-a81f-454e-ae5d-468c4aafcecc",
+      "transcript_position": 6965,
+      "kind": "question_card",
+      "prompt": "比例按哪种方式改？",
+      "options": ["加回高参照，墙和仓棚也加高", "先只加回高参照，先不动数值"],
+      "user_answer": "加回高参照，墙和仓棚也加高",
+      "note": "选择卡前一条已向浩洋说明完整改法：加回约 3 米视觉参照，墙加到至少 1.80 米，仓棚顶加到约 3 米，相机先不动。选定后下一条当面确认：墙 1.80 米、仓棚顶约 3 米、约 3 米视觉参照，相机/链长/已批战斗数值不动，Mac 核验不碰，改动另开一版。"
+    }
+  ],
+  "approved_changes": {
+    "wall_height": {"from": 1.65, "to": 1.80, "note": "回到 v0.2 物理墙；墙本身仍可略低于 1.97m 英雄，高参照靠牌楼/街屋"},
+    "warehouse_tier0_roof_m": {"from": 2.21, "to": 3.0, "note": "约 3.0m，落在 2.8–3.2 内；warehouse() 与 raiseShed 公式一起改，升级档仍要看得出在长高"},
+    "visual_paifang_or_sign_m": {"about": [2.8, 3.0], "collision": false},
+    "wall_visual": "加压顶，砌法回到 v0.2 偏大砌石",
+    "camp_street_houses_m": {"about": [2.5, 2.8], "collision": false},
+    "camera_width": "do_not_change",
+    "do_not_change": [
+      "effective_chain_length_m 2.16",
+      "ball_radii_m",
+      "ball_mass_kg_per_level",
+      "warehouse_upgrade_brick_costs",
+      "brick_capacities",
+      "unique_wall_units",
+      "K2 character scale / GLB"
+    ]
+  },
+  "venue": {
+    "preferred_machine": "BJQJPC-0853",
+    "machineId": "d812de87-cbd5-4df2-999c-d02ba6616ca1",
+    "do_not_use_mac_until_verify_done": true,
+    "do_not_write": "/Users/zhaohaoyang/Documents/Codex/2026-11-26/web_game_ai_reskin_006_demo_v03/app/"
+  }
+}

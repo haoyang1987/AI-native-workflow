@@ -1,0 +1,333 @@
+{
+  "来源": "S1a 本机只读检查、S0 V1.4与旧清单v1.1",
+  "统计用途": "非主分母",
+  "时区": "Asia/Shanghai",
+  "核验日": "2026-11-16",
+  "主来源": "https://funplus.feishu.cn/base/PCalb0fWfa2mxmshomtcxznHnNe?table=blkiGf7GzC8lSoOO",
+  "主池去重产品数": null,
+  "主池状态": "未冻结；记录读取未进入，未判定表内或表外",
+  "产品历史试取对象及范围": "Kingshot，历史素材来源可用性探针，非主分母；无需读取我方投放经营或跨包指标。",
+  "检验步骤": {
+    "lark_url": {
+      "checked_at": "2026-11-16T16:48:30+08:00",
+      "exit": 0,
+      "json": true,
+      "block_id": "blkiGf7GzC8lSoOO",
+      "resource_type": "bitable",
+      "selection_source": "url_query",
+      "ok": true,
+      "identity": "user"
+    },
+    "lark_user": {
+      "checked_at": "2026-11-16T16:48:30+08:00",
+      "exit": 0,
+      "json": true,
+      "status": "missing",
+      "available": false,
+      "userName": "赵浩洋"
+    },
+    "lark_block": {
+      "checked_at": "2026-11-16T16:48:30+08:00",
+      "exit": 3,
+      "json": true,
+      "ok": false,
+      "identity": "user",
+      "error_type": "authentication",
+      "subtype": "token_missing",
+      "message": "need_user_authorization"
+    },
+    "schema": {
+      "checked_at": "2026-11-16T16:48:33+08:00",
+      "exit": 0,
+      "json": true,
+      "ok": true,
+      "success": true,
+      "row_count": 0,
+      "has_more": false,
+      "truncated": false,
+      "columns": [
+        "id",
+        "adv_id",
+        "advertiser_app_id",
+        "android_app_id",
+        "ios_app_id",
+        "unified_app_id",
+        "advertiser_app_name",
+        "url",
+        "network",
+        "first_seen",
+        "last_seen",
+        "impressions",
+        "dimension",
+        "type",
+        "formats",
+        "phashion_group",
+        "creatives",
+        "date_start",
+        "date_end",
+        "duration",
+        "md5",
+        "oss_url",
+        "create_time",
+        "platform"
+      ],
+      "error_code": null
+    },
+    "watermark": {
+      "checked_at": "2026-11-16T16:48:34+08:00",
+      "exit": 0,
+      "json": true,
+      "ok": true,
+      "success": true,
+      "row_count": 11,
+      "has_more": false,
+      "truncated": false,
+      "columns": [
+        "observation_month",
+        "observed_week_starts",
+        "earliest_week_start",
+        "latest_week_start"
+      ],
+      "error_code": null,
+      "rows": [
+        {
+          "observation_month": "2025-12",
+          "observed_week_starts": 1,
+          "earliest_week_start": "2025-12-29",
+          "latest_week_start": "2025-12-29"
+        },
+        {
+          "observation_month": "2026-01",
+          "observed_week_starts": 4,
+          "earliest_week_start": "2026-01-05",
+          "latest_week_start": "2026-01-26"
+        },
+        {
+          "observation_month": "2026-02",
+          "observed_week_starts": 4,
+          "earliest_week_start": "2026-02-02",
+          "latest_week_start": "2026-02-23"
+        },
+        {
+          "observation_month": "2026-03",
+          "observed_week_starts": 5,
+          "earliest_week_start": "2026-03-02",
+          "latest_week_start": "2026-03-30"
+        },
+        {
+          "observation_month": "2026-04",
+          "observed_week_starts": 4,
+          "earliest_week_start": "2026-04-06",
+          "latest_week_start": "2026-04-27"
+        },
+        {
+          "observation_month": "2026-05",
+          "observed_week_starts": 4,
+          "earliest_week_start": "2026-05-04",
+          "latest_week_start": "2026-05-25"
+        },
+        {
+          "observation_month": "2026-06",
+          "observed_week_starts": 5,
+          "earliest_week_start": "2026-06-01",
+          "latest_week_start": "2026-06-29"
+        },
+        {
+          "observation_month": "2026-07",
+          "observed_week_starts": 4,
+          "earliest_week_start": "2026-07-06",
+          "latest_week_start": "2026-07-27"
+        },
+        {
+          "observation_month": "2026-08",
+          "observed_week_starts": 5,
+          "earliest_week_start": "2026-08-03",
+          "latest_week_start": "2026-08-31"
+        },
+        {
+          "observation_month": "2026-09",
+          "observed_week_starts": 4,
+          "earliest_week_start": "2026-09-07",
+          "latest_week_start": "2026-09-28"
+        },
+        {
+          "observation_month": "2026-10",
+          "observed_week_starts": 4,
+          "earliest_week_start": "2026-10-05",
+          "latest_week_start": "2026-10-26"
+        }
+      ]
+    },
+    "idcheck": {
+      "checked_at": "2026-11-16T16:53:41+08:00",
+      "exit": 0,
+      "json": true,
+      "ok": true,
+      "success": true,
+      "row_count": 1,
+      "has_more": false,
+      "truncated": false,
+      "columns": [
+        "observation_month",
+        "observed_week_starts",
+        "earliest_week_start",
+        "latest_week_start"
+      ],
+      "error_code": null,
+      "rows": [
+        {
+          "observation_month": "2025-12",
+          "observed_week_starts": 1,
+          "earliest_week_start": "2025-12-29",
+          "latest_week_start": "2025-12-29"
+        }
+      ]
+    },
+    "oldsample": {
+      "checked_at": "2026-11-16T16:49:49+08:00",
+      "exit": 0,
+      "json": true,
+      "ok": true,
+      "success": true,
+      "row_count": 1,
+      "has_more": false,
+      "truncated": false,
+      "columns": [
+        "advertiser_app_name",
+        "adv_id",
+        "md5",
+        "network",
+        "platform",
+        "type",
+        "date_start",
+        "date_end",
+        "first_seen",
+        "last_seen",
+        "media_locator_present"
+      ],
+      "error_code": null,
+      "rows": [
+        {
+          "advertiser_app_name": "Kingshot",
+          "adv_id": "0002fba95b30ea70",
+          "md5": null,
+          "network": "Instagram",
+          "platform": null,
+          "type": "video",
+          "date_start": "2025-12-29",
+          "date_end": "2026-01-04",
+          "first_seen": "2025-12-25",
+          "last_seen": "2026-02-06",
+          "media_locator_present": false
+        }
+      ]
+    },
+    "datalens": {
+      "checked_at": "2026-11-16T16:48:32+08:00",
+      "exit": 1,
+      "json": false,
+      "root_type": "dict",
+      "fields": [],
+      "metadata": [],
+      "error": "✘ 资源不存在\n"
+    },
+    "public": {
+      "meta": {
+        "url": "https://www.facebook.com/ads/library/",
+        "method": "HEAD / follow redirects / no login",
+        "exit": 16,
+        "http": "403",
+        "probe_time": "2026-11-16T16:52:50+08:00"
+      },
+      "google": {
+        "url": "https://adstransparency.google.com/",
+        "method": "HEAD / follow redirects / no login",
+        "exit": 0,
+        "http": "200",
+        "probe_time": "2026-11-16T16:52:45+08:00"
+      },
+      "tt_library": {
+        "url": "https://library.tiktok.com/ads",
+        "method": "HEAD / follow redirects / no login",
+        "exit": 0,
+        "http": "200",
+        "probe_time": "2026-11-16T16:52:45+08:00"
+      },
+      "tt_top": {
+        "url": "https://ads.tiktok.com/business/creativecenter/inspiration/topads/pc/en",
+        "method": "HEAD / follow redirects / no login",
+        "exit": 0,
+        "http": "200",
+        "probe_time": "2026-11-16T16:52:45+08:00"
+      },
+      "st_docs": {
+        "url": "https://sensortower.com/product/mobile-app/app-advertising-insights",
+        "method": "HEAD / follow redirects / no login",
+        "exit": 0,
+        "http": "200",
+        "probe_time": "2026-11-16T16:52:47+08:00"
+      },
+      "appgrowing": {
+        "url": "https://appgrowing-global.youcloud.com/",
+        "method": "HEAD / follow redirects / no login",
+        "exit": 0,
+        "http": "200",
+        "probe_time": "2026-11-16T16:52:45+08:00"
+      }
+    }
+  },
+  "主表记录读取": {
+    "执行": false,
+    "原因": "区块目录读取返回认证缺失，底层结构未解析，字段/视图/记录未请求。"
+  },
+  "AdClaw执行SQL": {
+    "schema": "SELECT * FROM rs_dw.ad_tech.v_koa_creativeplus_competitor_materials_sensortower LIMIT 0\n",
+    "watermark": "SELECT date_format(date_start,'yyyy-MM') AS observation_month,\n       COUNT(DISTINCT date_start) AS observed_week_starts,\n       MIN(date_start) AS earliest_week_start,\n       MAX(date_start) AS latest_week_start\nFROM rs_dw.ad_tech.v_koa_creativeplus_competitor_materials_sensortower\nWHERE advertiser_app_name = 'Kingshot'\n  AND date_start >= '2025-11-01' AND date_start < '2026-11-01'\nGROUP BY date_format(date_start,'yyyy-MM')\nORDER BY observation_month\nLIMIT 12\n",
+    "idcheck": "SELECT date_format(date_start,'yyyy-MM') AS observation_month, COUNT(DISTINCT date_start) AS observed_week_starts, MIN(date_start) AS earliest_week_start, MAX(date_start) AS latest_week_start\nFROM rs_dw.ad_tech.v_koa_creativeplus_competitor_materials_sensortower\nWHERE (unified_app_id='67bb93ed47b43a18952ffdfc' OR android_app_id='com.run.tower.defense' OR CAST(ios_app_id AS STRING)='6739554056')\n  AND date_start >= '2025-11-01' AND date_start < '2026-01-01'\nGROUP BY date_format(date_start,'yyyy-MM') ORDER BY observation_month LIMIT 2\n",
+    "oldsample": "SELECT advertiser_app_name, adv_id, md5, network, platform, type, date_start, date_end, first_seen, last_seen,\n       CASE WHEN oss_url IS NOT NULL AND length(oss_url)>0 THEN true ELSE false END AS media_locator_present\nFROM rs_dw.ad_tech.v_koa_creativeplus_competitor_materials_sensortower\nWHERE advertiser_app_name='Kingshot' AND date_start='2025-12-29'\nORDER BY adv_id, md5, network, platform, id\nLIMIT 1\n"
+  },
+  "身份检查": {
+    "AdClaw": "whoami联网成功；不留个人字段",
+    "DataLens": "whoami联网成功；不留个人字段",
+    "飞书": "用户态，未切bot；缺少本地用户令牌"
+  },
+  "DataLens页面": {
+    "url": "https://dataai.funplus.com/drawing/d964f797-1f18-48ad-aa54-ccc439c57873?tab=task-a6f4c168-8dd5-4f4b-9ce3-b77d9401a60c-exec-8722e05a-121d-4de7-8026-e6c24f838624",
+    "观察": "11/10已生成只读报告。统计期11/02–08，全球WW×全设备×全商店，固定19款，收入/下载，另附近8周。浏览器可读，与CLI历史资源错误并列。"
+  },
+  "本机文件定位": {
+    "文件名": "competitor_list_draft",
+    "方法": "macOS Spotlight名称查询；检查指定research与inputs；Documents、桌面、下载、Codex工作树文件名检索；另核可见CloudStorage与iCloud Drive目录。",
+    "结果": "无文件名命中。284款/SLG 58行仅为线索；未验证文件存在、版本、行数或名单。",
+    "周报": "目标KOA周报HTML及指定创意精选在上述定向文件检索中未定位；旧清单保留周报引文。"
+  },
+  "旧档交叉核对": {
+    "正式旧清单": 30,
+    "确定SLG": 28,
+    "待判": 2,
+    "GP": 28,
+    "iOS": 17,
+    "双端": 15,
+    "至少一端": 30,
+    "ST统一ID已明示": 15
+  },
+  "分区": {
+    "监测清单": 30,
+    "自家对照组": 1,
+    "超额移出（待判）": 6,
+    "候选区": 4
+  },
+  "交叉核对方法": "逐行核MD和CSV的产品原名、GP包名与iOS ID。旧档标注的200/404来自11月4日。本轮未重新访问商店。",
+  "官方说明": [
+    "https://support.google.com/adspolicy/answer/13733850?hl=en",
+    "https://developers.tiktok.com/products/commercial-content-api/",
+    "https://ads.tiktok.com/business/creativecenter/inspiration/topads/pc/en"
+  ],
+  "运行档位": {
+    "派单": "gpt-6-astra / ultra / default",
+    "主会话本地记录": "gpt-6-astra / xhigh",
+    "独立核验本地记录": "gpt-6-astra / ultra",
+    "优先级": "本轮未请求 priority；无服务端计费档回执。"
+  },
+  "已执行范围": "一次可用性核验。未执行正式去重冻结、30条试标、正式采样，未调用付费产品检索。"
+}

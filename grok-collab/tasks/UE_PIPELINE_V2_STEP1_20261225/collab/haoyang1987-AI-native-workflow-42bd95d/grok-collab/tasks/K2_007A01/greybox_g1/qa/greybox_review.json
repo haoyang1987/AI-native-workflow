@@ -1,0 +1,95 @@
+{
+  "stage": "G5",
+  "result": "FAIL",
+  "reason": "g5_silent_playback_unverified",
+  "session": "01a1cd63-aa7c-7803-829b-23ebe248bf1a",
+  "silent_playback": {
+    "performed": true,
+    "status": "完整可见播放器实时静音回放已完成；本轮官方 G1_r2 校验为 PASS",
+    "technical_full_decode": true,
+    "decoded_frames": 480,
+    "audio_streams": 0,
+    "browser_attempt": "Chrome 控制宿主不可用，未成功打开视频标签页",
+    "native_attempt": "文件资源管理器无可用辅助功能状态；首次输入返回 GetCursorPos 拒绝访问 0x80070005",
+    "evidence_boundary": "本次依据可见 ffplay 实时播放及起止窗口截图；480 帧日志、旧全片解码和 17 张静帧不单独构成回放通过。末帧正常播放后约保持 0.3 秒用于结束截图。",
+    "session": "01a1cdb0-ed28-7ce3-a1af-302a55bfdf1d",
+    "stage": "G1_r2",
+    "player": "ffplay",
+    "command": "C:\\Users\\Administrator\\AppData\\Local\\Microsoft\\WinGet\\Links\\ffplay.exe -loglevel info -stats -an -sn -volume 0 -sync video -noframedrop -vf showinfo -window_title \"K2 G5 realtime silent playback r2\" -left 80 -top 70 -x 720 -y 900 C:\\Users\\Administrator\\k2_replica\\K2_007A01_greybox_g1\\out\\K2_007A01_g1_S01-S04.mp4",
+    "muted": true,
+    "start_local": "2026-11-12T11:05:10.522655+08:00",
+    "end_local": "2026-11-12T11:05:26.710650+08:00",
+    "timezone": "Asia/Shanghai",
+    "wall_clock_sec": 16.187995,
+    "start_screenshot": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_greybox_g1\\qa\\g5_playback_r2\\start.png",
+    "end_screenshot": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_greybox_g1\\qa\\g5_playback_r2\\end.png",
+    "film_sha256": "182246d2c166a437b4adb8778a13d127475814cf6309ad90fcb2c65fce36168b",
+    "playback_evidence": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_greybox_g1\\qa\\g5_playback_r2.json",
+    "playback_evidence_sha256": "521b33d8d127bcc5046d1f4a58096cd2d57b67a0bf36ca050caa0533a1aee1e1",
+    "failed_attempts_this_session": 1,
+    "previous_session_attempt_fields": "browser_attempt 与 native_attempt 保留原 G1 会话失败事实；本轮使用可见 ffplay，旧解码与静帧结果未改写为实时回放。"
+  },
+  "small_screen_check": {
+    "performed": true,
+    "size_per_shot": [
+      180,
+      225
+    ],
+    "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_greybox_g1\\qa\\visual_review\\small_screen_contact.png",
+    "conclusion": "小队数量与移动可见；主体偏暗，人形辨识弱。门横杆可辨；武器锚点偏小，文字及武器语义在小屏下较弱。"
+  },
+  "keyframe_contact_table": {
+    "performed": true,
+    "sample_times_s": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      15.966666666666667
+    ],
+    "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_greybox_g1\\qa\\visual_review\\keyframe_contact.png",
+    "conclusion": "逐秒与末帧静帧检查中未见明显相机跳切；16秒仍为连续分段边界。"
+  },
+  "reference_comparison": {
+    "performed": true,
+    "shots": [
+      "S01",
+      "S02",
+      "S03",
+      "S04"
+    ],
+    "conclusion": "主角中心约0.64H与参考构图接近；受母版实体和通道限制，36个尸潮形成窄队列，与参考宽密阵形有明显差距。门/武器触发时序未作等同验证。"
+  },
+  "collision": {
+    "hits": 0,
+    "min_clearance_m": 0.06055852505895824,
+    "scope": "角色配置胶囊对母版墙门家具等实体，非所有伸出手臂或持枪网格的逐面互撞"
+  },
+  "media_checks": {
+    "codec_h264": true,
+    "duration_16s": true,
+    "frames_480": true,
+    "fps_30": true,
+    "resolution_720x900": true,
+    "no_audio": true,
+    "full_decode_ok": true,
+    "no_duplicate_decoded_frames": true,
+    "all_rendered_frames_grayscale": true,
+    "no_blank_frames": true
+  },
+  "stop_after": "G5",
+  "seedance_called": false,
+  "human_acceptance": "待后续人工审阅，未代表镜头或触发时序已获批准"
+}

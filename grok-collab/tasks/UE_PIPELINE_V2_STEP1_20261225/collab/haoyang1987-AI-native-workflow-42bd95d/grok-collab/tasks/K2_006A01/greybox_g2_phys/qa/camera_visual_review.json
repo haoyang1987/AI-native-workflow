@@ -1,0 +1,97 @@
+{
+  "scope": "Visual inspection of three supplied final-camera keyframes against same-time reference stills; no Blender state edits.",
+  "reviewed_utc": "2026-11-13T09:20:06.209715+00:00",
+  "evidence_stage": "Final-camera still renders; final MP4 matching is assigned to the main agent and is not verified here.",
+  "all_three_comparisons_visually_inspected": true,
+  "both_sides_oblique": true,
+  "perspective_camera_data_inspected": false,
+  "projection_evidence_limit": "Images establish obliqueness. Authoritative PERSP lens/camera values belong in camera_vs_ref.json and must come from Blender.",
+  "composition_match": "Same broad oblique-follow class with material framing and clutter differences; not an exact match.",
+  "common_differences": [
+    "Greybox has more empty upper-frame ground; reference has northern perimeter, road and pickup in the upper field.",
+    "Greybox appears slightly steeper downward by visual judgement; no calibrated angle was measured from these images.",
+    "The reference hero silhouette and alternating two-ball weapon remain clearer against open ground. Greybox S05/S06 debris partially occludes the hero and lower flail head.",
+    "Greybox character, wall and debris proportions differ from reference and are placeholders."
+  ],
+  "recommendation": "Record remaining composition and occlusion differences in STATUS. Do not claim exact reference framing or unobstructed action across all three sampled shots.",
+  "output_dimensions": [
+    1624,
+    1056
+  ],
+  "source_image_dimensions": [
+    800,
+    1000
+  ],
+  "source_aspect_preserved": true,
+  "shots": [
+    {
+      "id": "S04",
+      "reference_sec": 10.5,
+      "greybox_scene_frame": 316,
+      "comparison_path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g2_phys\\out\\compare\\K2_006A01_g2_phys_S04_sidebyside.png",
+      "comparison_sha256": "98ad8a0cb689ac468c125b867836c08ae5603ceacd661aee2832f4408e887d0e",
+      "reference_path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g2_phys\\qa\\reference_review\\ref_10.5s.png",
+      "reference_sha256": "bafc97eb6a18d5fc3585e8e3b0a4485f43ef2da1547e299b3233b560d17c1bd3",
+      "greybox_keyframe_path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g2_phys\\qa\\final_key_0316.png",
+      "greybox_keyframe_sha256": "8f52ffd9bce6fb332c36a1fb70d530184807f4948fa5d68f0addca04fd71a4e7",
+      "visually_inspected": true,
+      "both_sides_visibly_oblique": true,
+      "straight_down_visual_match": false,
+      "greybox_hero_screen_center_estimate": [
+        0.52,
+        0.7
+      ],
+      "observations": [
+        "Hero and both dark flail heads remain identifiable in front of the debris.",
+        "Greybox already shows a broad wall-break debris field while the sampled reference inner enclosure is largely intact.",
+        "Greybox wall side faces and ground depth are visible; view is oblique."
+      ]
+    },
+    {
+      "id": "S05",
+      "reference_sec": 15.5,
+      "greybox_scene_frame": 466,
+      "comparison_path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g2_phys\\out\\compare\\K2_006A01_g2_phys_S05_sidebyside.png",
+      "comparison_sha256": "fe34b63d27b029e25a3c2d25b259c4f0f1c381d4ca42eb3c6342eebc0ca204e5",
+      "reference_path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g2_phys\\qa\\reference_review\\ref_15.5s.png",
+      "reference_sha256": "3821447ffa578608b1407404c81aed6c034bf0a342003d399c5f1fd3a58ab28c",
+      "greybox_keyframe_path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g2_phys\\qa\\final_key_0466.png",
+      "greybox_keyframe_sha256": "4ea4f74f3b60ec35b3deba4f4c19d34dc77e9f217288af928833fd461b562747",
+      "visually_inspected": true,
+      "both_sides_visibly_oblique": true,
+      "straight_down_visual_match": false,
+      "greybox_hero_screen_center_estimate": [
+        0.52,
+        0.7
+      ],
+      "observations": [
+        "Hero and both flail heads are present, but surrounding blocks overlap parts of the torso and lower head/chain.",
+        "Greybox presents a dense rubble field while reference uses much more open ground around the hero.",
+        "Greybox wall side faces and receding floor remain visible."
+      ]
+    },
+    {
+      "id": "S06",
+      "reference_sec": 20.5,
+      "greybox_scene_frame": 616,
+      "comparison_path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g2_phys\\out\\compare\\K2_006A01_g2_phys_S06_sidebyside.png",
+      "comparison_sha256": "1002e574777c3e63c5e40eecff5b1a14f1a512f7742dcb6cbcd8cd34d2906245",
+      "reference_path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g2_phys\\qa\\reference_review\\ref_20.5s.png",
+      "reference_sha256": "686660673e3ed16d0d5c2bcd8edcb6b41ccf3e7d86f2dd34faea61a1de9d33d6",
+      "greybox_keyframe_path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g2_phys\\qa\\final_key_0616.png",
+      "greybox_keyframe_sha256": "da37960fabd0a504b544fa8739da1dfeb226745c0c62e320ba64c1169ad05443",
+      "visually_inspected": true,
+      "both_sides_visibly_oblique": true,
+      "straight_down_visual_match": false,
+      "greybox_hero_screen_center_estimate": [
+        0.52,
+        0.7
+      ],
+      "observations": [
+        "Hero is within a dense rubble field; some foreground fragments overlap the lower flail head and character.",
+        "Reference has a clear airborne guard reaction beside the hero; greybox uses simplified large-head character placeholders.",
+        "Greybox has substantially more empty upper-frame floor than the reference."
+      ]
+    }
+  ]
+}

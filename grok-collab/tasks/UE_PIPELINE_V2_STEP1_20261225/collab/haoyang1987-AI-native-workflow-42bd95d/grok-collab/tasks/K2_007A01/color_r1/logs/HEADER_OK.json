@@ -1,0 +1,69 @@
+{
+  "result": "HEADER_OK",
+  "task": "K2_007A01_COLOR_R1",
+  "header_ok_at_asia_shanghai": "2026-11-30 11:19:21",
+  "header_ok_at_utc": "2026-11-30T03:19:21.155229Z",
+  "machine": "HaoyangMacBook Pro",
+  "machineId": "1c4e281f-300d-4b31-ae1e-6f044a08cd59",
+  "tool": "ignis CLI 0.12.3",
+  "skill": "omni-video-swap",
+  "account": "haoyang.zhao@funplus.com",
+  "turn_id": "turn_de53ac12-7410-4a32-8935-882d18dad539",
+  "session_id": "session_31fc26f2-a277-4461-8c81-5862b093cc52",
+  "canvas_id": "ff14c6be-00f0-45af-8e67-c078a59e7d49",
+  "ask_status": "queued",
+  "plate_verified_on_mac": true,
+  "plate_path_mac": "/Users/zhaohaoyang/Documents/Codex/2026-11-30/K2_007A01_color_r1/plate/K2_007A01_v0_full_seam_r1.mp4",
+  "plate_sha256": "f9ceeb5f178069db3f1ceb0b4179d81d746b4b89ccc885c354e34cd5d1e8070a",
+  "plate_bytes": 32423725,
+  "brief_sha256": "17248ac6c27d308e82dced3aaca81f05de81a580e1b76cab7c53118f84d37d32",
+  "prompt_seg01_sha256": "e881f157084cd8d0cff1c589e99f294f5c0add46e3864513e0573240fbd52262",
+  "seg01_sha256": "3d4f06ba0f95fbb9bba35a2e1c4f2be75bd7177c4261cdd2d356051735be5d42",
+  "file_ids": [
+    "tQBD6Q.mp4",
+    "8RKBLo.png",
+    "GKOIy2.png",
+    "tAPVHj.png"
+  ],
+  "segments": [
+    {
+      "i": 1,
+      "range": "0.000-12.000",
+      "frames": "0-359",
+      "dur": 12.0,
+      "file": "seg01_00-12.mp4",
+      "sha256": "3d4f06ba0f95fbb9bba35a2e1c4f2be75bd7177c4261cdd2d356051735be5d42",
+      "submitted": true
+    },
+    {
+      "i": 2,
+      "range": "12.000-26.000",
+      "frames": "360-779",
+      "dur": 14.0,
+      "file": "seg02_12-26.mp4",
+      "sha256": "b093c2a6c879a836943efd06a5ca7461dfa06fa0c011f51e5f1e745f6c2811da",
+      "submitted": false
+    },
+    {
+      "i": 3,
+      "range": "26.000-38.000",
+      "frames": "780-1139",
+      "dur": 12.0,
+      "file": "seg03_26-38.mp4",
+      "sha256": "38e47ce4e8064de09f2f5bae0a248d48962fcd10b04ad678a3f9100d3f72478c",
+      "submitted": false
+    },
+    {
+      "i": 4,
+      "range": "38.000-50.833",
+      "frames": "1140-1524",
+      "dur": 12.833,
+      "file": "seg04_38-end.mp4",
+      "sha256": "e76f803ae8f3d1ab381f89068ea4da34ab175f27ee73c51b717704c276bb3b3b",
+      "submitted": false
+    }
+  ],
+  "why_not_two_parts": "omni-video-swap duration only 5/10/15; 0-26 and 26-end both exceed 15s",
+  "cut_rule": "26s is a segment boundary; 32s kept inside seg3 (same continuous camera); 12s is the only official 0-26 beat that yields two parts both <=15s",
+  "no_self_routine": true
+}

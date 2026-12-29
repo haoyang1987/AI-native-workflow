@@ -1,0 +1,758 @@
+{
+  "engine": "Blender Bullet rigid body",
+  "piece_count": 50,
+  "impact_frame": 106,
+  "impact_time_s": 3.5,
+  "dynamic_release_frame": 109,
+  "preimpact_state": "three closed masonry volumes",
+  "impulse": "kinematic impact over F105-F108, then dynamic Bullet motion",
+  "collision_shapes": "convex hull debris; mesh unchanged walls; box ground",
+  "substeps": 8,
+  "solver_iterations": 25,
+  "baked": true,
+  "all_pieces_landed_or_stacked_at_270": true,
+  "grounded_pieces": 45,
+  "stacked_pieces": 5,
+  "pieces": [
+    {
+      "object": "GP_Shard_WALL_BREACH_DEBRIS_INST_000_00_00",
+      "source_target": "WALL_BREACH_DEBRIS_INST_000",
+      "peak_center_z": 0.7965488433837891,
+      "final_bottom_z": 0.10399999469518661,
+      "final_center": [
+        14.79354476928711,
+        10.914674758911133,
+        0.25049999356269836
+      ],
+      "last_10_frames_displacement_m": 0.0,
+      "landed_on_ground": true,
+      "landed_or_stacked": true
+    },
+    {
+      "object": "GP_Shard_WALL_BREACH_DEBRIS_INST_000_00_01",
+      "source_target": "WALL_BREACH_DEBRIS_INST_000",
+      "peak_center_z": 0.921224057674408,
+      "final_bottom_z": 0.10399755835533142,
+      "final_center": [
+        14.594481468200684,
+        12.301270484924316,
+        0.2504991590976715
+      ],
+      "last_10_frames_displacement_m": 0.0015446112450850237,
+      "landed_on_ground": true,
+      "landed_or_stacked": true
+    },
+    {
+      "object": "GP_Shard_WALL_BREACH_DEBRIS_INST_000_00_02",
+      "source_target": "WALL_BREACH_DEBRIS_INST_000",
+      "peak_center_z": 1.2072242498397827,
+      "final_bottom_z": 0.10399996489286423,
+      "final_center": [
+        14.708964347839355,
+        12.821989059448242,
+        0.25049999356269836
+      ],
+      "last_10_frames_displacement_m": 0.0,
+      "landed_on_ground": true,
+      "landed_or_stacked": true
+    },
+    {
+      "object": "GP_Shard_WALL_BREACH_DEBRIS_INST_000_00_03",
+      "source_target": "WALL_BREACH_DEBRIS_INST_000",
+      "peak_center_z": 1.1657155752182007,
+      "final_bottom_z": 0.10399998724460602,
+      "final_center": [
+        15.273747444152832,
+        11.105335235595703,
+        0.25599998235702515
+      ],
+      "last_10_frames_displacement_m": 0.0,
+      "landed_on_ground": true,
+      "landed_or_stacked": true
+    },
+    {
+      "object": "GP_Shard_WALL_BREACH_DEBRIS_INST_000_00_04",
+      "source_target": "WALL_BREACH_DEBRIS_INST_000",
+      "peak_center_z": 1.0874186754226685,
+      "final_bottom_z": 0.10399998724460602,
+      "final_center": [
+        16.273767471313477,
+        10.440945625305176,
+        0.25599998235702515
+      ],
+      "last_10_frames_displacement_m": 0.0,
+      "landed_on_ground": true,
+      "landed_or_stacked": true
+    },
+    {
+      "object": "GP_Shard_WALL_BREACH_DEBRIS_INST_000_00_05",
+      "source_target": "WALL_BREACH_DEBRIS_INST_000",
+      "peak_center_z": 1.0760430097579956,
+      "final_bottom_z": 0.10399980843067169,
+      "final_center": [
+        16.25503158569336,
+        11.859484672546387,
+        0.2504999041557312
+      ],
+      "last_10_frames_displacement_m": 3.820397357727617e-06,
+      "landed_on_ground": true,
+      "landed_or_stacked": true
+    },
+    {
+      "object": "GP_Shard_WALL_BREACH_DEBRIS_INST_000_00_06",
+      "source_target": "WALL_BREACH_DEBRIS_INST_000",
+      "peak_center_z": 1.1302359104156494,
+      "final_bottom_z": 0.10399998724460602,
+      "final_center": [
+        17.476545333862305,
+        11.129783630371094,
+        0.25599998235702515
+      ],
+      "last_10_frames_displacement_m": 0.0,
+      "landed_on_ground": true,
+      "landed_or_stacked": true
+    },
+    {
+      "object": "GP_Shard_WALL_BREACH_DEBRIS_INST_000_00_07",
+      "source_target": "WALL_BREACH_DEBRIS_INST_000",
+      "peak_center_z": 1.1207740306854248,
+      "final_bottom_z": 0.10399998724460602,
+      "final_center": [
+        17.948402404785156,
+        11.486659049987793,
+        0.25599998235702515
+      ],
+      "last_10_frames_displacement_m": 8.541110585234603e-05,
+      "landed_on_ground": true,
+      "landed_or_stacked": true
+    },
+    {
+      "object": "GP_Shard_WALL_BREACH_DEBRIS_INST_000_00_08",
+      "source_target": "WALL_BREACH_DEBRIS_INST_000",
+      "peak_center_z": 0.853707492351532,
+      "final_bottom_z": 0.10399991273880005,
+      "final_center": [
+        18.013294219970703,
+        9.874134063720703,
+        0.25599998235702515
+      ],
+      "last_10_frames_displacement_m": 0.0,
+      "landed_on_ground": true,
+      "landed_or_stacked": true
+    },
+    {
+      "object": "GP_Shard_WALL_BREACH_DEBRIS_INST_000_00_09",
+      "source_target": "WALL_BREACH_DEBRIS_INST_000",
+      "peak_center_z": 0.9115100502967834,
+      "final_bottom_z": 0.10399995744228363,
+      "final_center": [
+        19.96969223022461,
+        12.803956031799316,
+        0.25599998235702515
+      ],
+      "last_10_frames_displacement_m": 0.0,
+      "landed_on_ground": true,
+      "landed_or_stacked": true
+    },
+    {
+      "object": "GP_Shard_WALL_BREACH_3M_INST_000_00_00",
+      "source_target": "WALL_BREACH_3M_INST_000",
+      "peak_center_z": 1.1801434755325317,
+      "final_bottom_z": 0.10399997979402542,
+      "final_center": [
+        13.182217597961426,
+        10.548267364501953,
+        0.25049999356269836
+      ],
+      "last_10_frames_displacement_m": 0.0,
+      "landed_on_ground": true,
+      "landed_or_stacked": true
+    },
+    {
+      "object": "GP_Shard_WALL_BREACH_3M_INST_000_00_01",
+      "source_target": "WALL_BREACH_3M_INST_000",
+      "peak_center_z": 1.5208170413970947,
+      "final_bottom_z": 0.10399999469518661,
+      "final_center": [
+        13.896687507629395,
+        12.998355865478516,
+        0.22599999606609344
+      ],
+      "last_10_frames_displacement_m": 0.0,
+      "landed_on_ground": true,
+      "landed_or_stacked": true
+    },
+    {
+      "object": "GP_Shard_WALL_BREACH_3M_INST_000_00_02",
+      "source_target": "WALL_BREACH_3M_INST_000",
+      "peak_center_z": 1.4810174703598022,
+      "final_bottom_z": 0.10399997979402542,
+      "final_center": [
+        14.159317970275879,
+        13.36186695098877,
+        0.25049999356269836
+      ],
+      "last_10_frames_displacement_m": 0.0,
+      "landed_on_ground": true,
+      "landed_or_stacked": true
+    },
+    {
+      "object": "GP_Shard_WALL_BREACH_3M_INST_000_00_03",
+      "source_target": "WALL_BREACH_3M_INST_000",
+      "peak_center_z": 1.6885877847671509,
+      "final_bottom_z": 0.10399994999170303,
+      "final_center": [
+        15.87056827545166,
+        12.639507293701172,
+        0.22599999606609344
+      ],
+      "last_10_frames_displacement_m": 0.0,
+      "landed_on_ground": true,
+      "landed_or_stacked": true
+    },
+    {
+      "object": "GP_Shard_WALL_BREACH_3M_INST_000_00_04",
+      "source_target": "WALL_BREACH_3M_INST_000",
+      "peak_center_z": 1.7193779945373535,
+      "final_bottom_z": 0.10399927943944931,
+      "final_center": [
+        16.249027252197266,
+        13.012956619262695,
+        0.22599972784519196
+      ],
+      "last_10_frames_displacement_m": 0.0036134414553461616,
+      "landed_on_ground": true,
+      "landed_or_stacked": true
+    },
+    {
+      "object": "GP_Shard_WALL_BREACH_3M_INST_000_00_05",
+      "source_target": "WALL_BREACH_3M_INST_000",
+      "peak_center_z": 1.5930705070495605,
+      "final_bottom_z": 0.10399948805570602,
+      "final_center": [
+        16.81563377380371,
+        13.193819999694824,
+        0.22599977254867554
+      ],
+      "last_10_frames_displacement_m": 0.002753108220653551,
+      "landed_on_ground": true,
+      "landed_or_stacked": true
+    },
+    {
+      "object": "GP_Shard_WALL_BREACH_3M_INST_000_00_06",
+      "source_target": "WALL_BREACH_3M_INST_000",
+      "peak_center_z": 1.4697118997573853,
+      "final_bottom_z": 0.10399861633777618,
+      "final_center": [
+        16.924190521240234,
+        12.694576263427734,
+        0.25049930810928345
+      ],
+      "last_10_frames_displacement_m": 0.002476899900676455,
+      "landed_on_ground": true,
+      "landed_or_stacked": true
+    },
+    {
+      "object": "GP_Shard_WALL_BREACH_3M_INST_000_00_07",
+      "source_target": "WALL_BREACH_3M_INST_000",
+      "peak_center_z": 1.9637037515640259,
+      "final_bottom_z": 0.10399996489286423,
+      "final_center": [
+        17.93070411682129,
+        13.261889457702637,
+        0.25049999356269836
+      ],
+      "last_10_frames_displacement_m": 0.0,
+      "landed_on_ground": true,
+      "landed_or_stacked": true
+    },
+    {
+      "object": "GP_Shard_WALL_BREACH_3M_INST_000_00_08",
+      "source_target": "WALL_BREACH_3M_INST_000",
+      "peak_center_z": 2.1072216033935547,
+      "final_bottom_z": 0.10399995744228363,
+      "final_center": [
+        19.907543182373047,
+        13.11870288848877,
+        0.22599999606609344
+      ],
+      "last_10_frames_displacement_m": 8.092194914091653e-06,
+      "landed_on_ground": true,
+      "landed_or_stacked": true
+    },
+    {
+      "object": "GP_Shard_WALL_BREACH_3M_INST_000_00_09",
+      "source_target": "WALL_BREACH_3M_INST_000",
+      "peak_center_z": 1.3092362880706787,
+      "final_bottom_z": 0.10399999469518661,
+      "final_center": [
+        18.69491195678711,
+        10.673436164855957,
+        0.22599999606609344
+      ],
+      "last_10_frames_displacement_m": 0.0,
+      "landed_on_ground": true,
+      "landed_or_stacked": true
+    },
+    {
+      "object": "GP_Shard_WALL_BREACH_3M_INST_000_01_00",
+      "source_target": "WALL_BREACH_3M_INST_000",
+      "peak_center_z": 1.7354563474655151,
+      "final_bottom_z": 0.10399999469518661,
+      "final_center": [
+        13.317352294921875,
+        12.511536598205566,
+        0.25049999356269836
+      ],
+      "last_10_frames_displacement_m": 0.0,
+      "landed_on_ground": true,
+      "landed_or_stacked": true
+    },
+    {
+      "object": "GP_Shard_WALL_BREACH_3M_INST_000_01_01",
+      "source_target": "WALL_BREACH_3M_INST_000",
+      "peak_center_z": 2.143839120864868,
+      "final_bottom_z": 0.10399997234344482,
+      "final_center": [
+        13.167412757873535,
+        13.35965347290039,
+        0.3479999899864197
+      ],
+      "last_10_frames_displacement_m": 0.0,
+      "landed_on_ground": true,
+      "landed_or_stacked": true
+    },
+    {
+      "object": "GP_Shard_WALL_BREACH_3M_INST_000_01_02",
+      "source_target": "WALL_BREACH_3M_INST_000",
+      "peak_center_z": 1.89535391330719,
+      "final_bottom_z": 0.10399386286735535,
+      "final_center": [
+        15.693792343139648,
+        13.20196533203125,
+        0.22599810361862183
+      ],
+      "last_10_frames_displacement_m": 0.0008592797274714289,
+      "landed_on_ground": true,
+      "landed_or_stacked": true
+    },
+    {
+      "object": "GP_Shard_WALL_BREACH_3M_INST_000_01_03",
+      "source_target": "WALL_BREACH_3M_INST_000",
+      "peak_center_z": 2.3541085720062256,
+      "final_bottom_z": 0.10399807244539261,
+      "final_center": [
+        14.945145606994629,
+        12.467464447021484,
+        0.3603796362876892
+      ],
+      "last_10_frames_displacement_m": 0.001301552425193589,
+      "landed_on_ground": true,
+      "landed_or_stacked": true
+    },
+    {
+      "object": "GP_Shard_WALL_BREACH_3M_INST_000_01_04",
+      "source_target": "WALL_BREACH_3M_INST_000",
+      "peak_center_z": 2.5308430194854736,
+      "final_bottom_z": 0.35399869084358215,
+      "final_center": [
+        16.088428497314453,
+        13.074645042419434,
+        0.476000040769577
+      ],
+      "last_10_frames_displacement_m": 0.0005781693433818805,
+      "landed_on_ground": false,
+      "landed_or_stacked": true
+    },
+    {
+      "object": "GP_Shard_WALL_BREACH_3M_INST_000_01_05",
+      "source_target": "WALL_BREACH_3M_INST_000",
+      "peak_center_z": 2.445462465286255,
+      "final_bottom_z": 0.20935453474521637,
+      "final_center": [
+        16.591960906982422,
+        13.362754821777344,
+        0.4771045744419098
+      ],
+      "last_10_frames_displacement_m": 0.015451592789575589,
+      "landed_on_ground": false,
+      "landed_or_stacked": true
+    },
+    {
+      "object": "GP_Shard_WALL_BREACH_3M_INST_000_01_06",
+      "source_target": "WALL_BREACH_3M_INST_000",
+      "peak_center_z": 2.097115993499756,
+      "final_bottom_z": 0.10399998724460602,
+      "final_center": [
+        18.121356964111328,
+        12.857425689697266,
+        0.3479999899864197
+      ],
+      "last_10_frames_displacement_m": 0.0,
+      "landed_on_ground": true,
+      "landed_or_stacked": true
+    },
+    {
+      "object": "GP_Shard_WALL_BREACH_3M_INST_000_01_07",
+      "source_target": "WALL_BREACH_3M_INST_000",
+      "peak_center_z": 2.5943901538848877,
+      "final_bottom_z": 0.10399999469518661,
+      "final_center": [
+        18.732879638671875,
+        13.261499404907227,
+        0.22599999606609344
+      ],
+      "last_10_frames_displacement_m": 0.0,
+      "landed_on_ground": true,
+      "landed_or_stacked": true
+    },
+    {
+      "object": "GP_Shard_WALL_BREACH_3M_INST_000_01_08",
+      "source_target": "WALL_BREACH_3M_INST_000",
+      "peak_center_z": 3.0022330284118652,
+      "final_bottom_z": 0.10399998724460602,
+      "final_center": [
+        20.687753677368164,
+        12.408439636230469,
+        0.25049999356269836
+      ],
+      "last_10_frames_displacement_m": 0.0,
+      "landed_on_ground": true,
+      "landed_or_stacked": true
+    },
+    {
+      "object": "GP_Shard_WALL_BREACH_3M_INST_000_01_09",
+      "source_target": "WALL_BREACH_3M_INST_000",
+      "peak_center_z": 2.5334393978118896,
+      "final_bottom_z": 0.10399999469518661,
+      "final_center": [
+        22.420616149902344,
+        13.313420295715332,
+        0.22599999606609344
+      ],
+      "last_10_frames_displacement_m": 0.0,
+      "landed_on_ground": true,
+      "landed_or_stacked": true
+    },
+    {
+      "object": "GP_Shard_WALL_BREACH_3M_INST_000_02_00",
+      "source_target": "WALL_BREACH_3M_INST_000",
+      "peak_center_z": 2.320977210998535,
+      "final_bottom_z": 0.10399999469518661,
+      "final_center": [
+        12.33230972290039,
+        12.060362815856934,
+        0.3479999899864197
+      ],
+      "last_10_frames_displacement_m": 0.0,
+      "landed_on_ground": true,
+      "landed_or_stacked": true
+    },
+    {
+      "object": "GP_Shard_WALL_BREACH_3M_INST_000_02_01",
+      "source_target": "WALL_BREACH_3M_INST_000",
+      "peak_center_z": 2.4113264083862305,
+      "final_bottom_z": 0.10399997979402542,
+      "final_center": [
+        13.5624418258667,
+        13.34713363647461,
+        0.3479999899864197
+      ],
+      "last_10_frames_displacement_m": 9.5367431640625e-07,
+      "landed_on_ground": true,
+      "landed_or_stacked": true
+    },
+    {
+      "object": "GP_Shard_WALL_BREACH_3M_INST_000_02_02",
+      "source_target": "WALL_BREACH_3M_INST_000",
+      "peak_center_z": 2.6677234172821045,
+      "final_bottom_z": 0.10400000214576721,
+      "final_center": [
+        14.731164932250977,
+        13.263704299926758,
+        0.22599999606609344
+      ],
+      "last_10_frames_displacement_m": 0.0,
+      "landed_on_ground": true,
+      "landed_or_stacked": true
+    },
+    {
+      "object": "GP_Shard_WALL_BREACH_3M_INST_000_02_03",
+      "source_target": "WALL_BREACH_3M_INST_000",
+      "peak_center_z": 2.970846652984619,
+      "final_bottom_z": 0.10399880260229111,
+      "final_center": [
+        15.199845314025879,
+        12.848851203918457,
+        0.22600007057189941
+      ],
+      "last_10_frames_displacement_m": 0.0013179382581841332,
+      "landed_on_ground": true,
+      "landed_or_stacked": true
+    },
+    {
+      "object": "GP_Shard_WALL_BREACH_3M_INST_000_02_04",
+      "source_target": "WALL_BREACH_3M_INST_000",
+      "peak_center_z": 2.9460110664367676,
+      "final_bottom_z": 0.19456641376018524,
+      "final_center": [
+        16.07710075378418,
+        13.371999740600586,
+        0.46510234475135803
+      ],
+      "last_10_frames_displacement_m": 0.006172158367368366,
+      "landed_on_ground": false,
+      "landed_or_stacked": true
+    },
+    {
+      "object": "GP_Shard_WALL_BREACH_3M_INST_000_02_05",
+      "source_target": "WALL_BREACH_3M_INST_000",
+      "peak_center_z": 2.930488109588623,
+      "final_bottom_z": 0.10399998724460602,
+      "final_center": [
+        16.34726905822754,
+        12.365053176879883,
+        0.25049999356269836
+      ],
+      "last_10_frames_displacement_m": 0.0,
+      "landed_on_ground": true,
+      "landed_or_stacked": true
+    },
+    {
+      "object": "GP_Shard_WALL_BREACH_3M_INST_000_02_06",
+      "source_target": "WALL_BREACH_3M_INST_000",
+      "peak_center_z": 2.620046615600586,
+      "final_bottom_z": 0.35399946570396423,
+      "final_center": [
+        17.430667877197266,
+        12.354286193847656,
+        0.47599971294403076
+      ],
+      "last_10_frames_displacement_m": 4.8290210346878675e-05,
+      "landed_on_ground": false,
+      "landed_or_stacked": true
+    },
+    {
+      "object": "GP_Shard_WALL_BREACH_3M_INST_000_02_07",
+      "source_target": "WALL_BREACH_3M_INST_000",
+      "peak_center_z": 2.7421071529388428,
+      "final_bottom_z": 0.1039995551109314,
+      "final_center": [
+        17.591758728027344,
+        12.424285888671875,
+        0.2259998321533203
+      ],
+      "last_10_frames_displacement_m": 1.9637356073354723e-05,
+      "landed_on_ground": true,
+      "landed_or_stacked": true
+    },
+    {
+      "object": "GP_Shard_WALL_BREACH_3M_INST_000_02_08",
+      "source_target": "WALL_BREACH_3M_INST_000",
+      "peak_center_z": 2.7671144008636475,
+      "final_bottom_z": 0.10399999469518661,
+      "final_center": [
+        24.018762588500977,
+        17.575910568237305,
+        0.22599999606609344
+      ],
+      "last_10_frames_displacement_m": 0.0,
+      "landed_on_ground": true,
+      "landed_or_stacked": true
+    },
+    {
+      "object": "GP_Shard_WALL_BREACH_3M_INST_000_02_09",
+      "source_target": "WALL_BREACH_3M_INST_000",
+      "peak_center_z": 1.790714144706726,
+      "final_bottom_z": 0.10399998724460602,
+      "final_center": [
+        21.6742000579834,
+        14.023544311523438,
+        0.25049999356269836
+      ],
+      "last_10_frames_displacement_m": 6.397441799640054e-06,
+      "landed_on_ground": true,
+      "landed_or_stacked": true
+    },
+    {
+      "object": "GP_Shard_BREACH_FRAME_INST_000_00_00",
+      "source_target": "BREACH_FRAME_INST_000",
+      "peak_center_z": 4.602290630340576,
+      "final_bottom_z": 0.10399997979402542,
+      "final_center": [
+        11.961968421936035,
+        21.48284339904785,
+        0.22599999606609344
+      ],
+      "last_10_frames_displacement_m": 2.132480599880018e-06,
+      "landed_on_ground": true,
+      "landed_or_stacked": true
+    },
+    {
+      "object": "GP_Shard_BREACH_FRAME_INST_000_00_01",
+      "source_target": "BREACH_FRAME_INST_000",
+      "peak_center_z": 3.948374032974243,
+      "final_bottom_z": 0.10400000214576721,
+      "final_center": [
+        12.348531723022461,
+        12.436249732971191,
+        0.22599999606609344
+      ],
+      "last_10_frames_displacement_m": 0.0,
+      "landed_on_ground": true,
+      "landed_or_stacked": true
+    },
+    {
+      "object": "GP_Shard_BREACH_FRAME_INST_000_00_02",
+      "source_target": "BREACH_FRAME_INST_000",
+      "peak_center_z": 5.284243583679199,
+      "final_bottom_z": 0.10400000214576721,
+      "final_center": [
+        14.59677505493164,
+        15.46519660949707,
+        0.22599999606609344
+      ],
+      "last_10_frames_displacement_m": 0.0,
+      "landed_on_ground": true,
+      "landed_or_stacked": true
+    },
+    {
+      "object": "GP_Shard_BREACH_FRAME_INST_000_00_03",
+      "source_target": "BREACH_FRAME_INST_000",
+      "peak_center_z": 3.5510222911834717,
+      "final_bottom_z": 0.1638617217540741,
+      "final_center": [
+        15.365099906921387,
+        13.190699577331543,
+        0.45871880650520325
+      ],
+      "last_10_frames_displacement_m": 0.0017743960415052926,
+      "landed_on_ground": false,
+      "landed_or_stacked": true
+    },
+    {
+      "object": "GP_Shard_BREACH_FRAME_INST_000_00_04",
+      "source_target": "BREACH_FRAME_INST_000",
+      "peak_center_z": 4.3474202156066895,
+      "final_bottom_z": 0.10399997979402542,
+      "final_center": [
+        14.509471893310547,
+        18.002334594726562,
+        0.22599999606609344
+      ],
+      "last_10_frames_displacement_m": 0.0,
+      "landed_on_ground": true,
+      "landed_or_stacked": true
+    },
+    {
+      "object": "GP_Shard_BREACH_FRAME_INST_000_00_05",
+      "source_target": "BREACH_FRAME_INST_000",
+      "peak_center_z": 5.063778400421143,
+      "final_bottom_z": 0.10399999469518661,
+      "final_center": [
+        15.373915672302246,
+        17.46143341064453,
+        0.22599999606609344
+      ],
+      "last_10_frames_displacement_m": 0.0,
+      "landed_on_ground": true,
+      "landed_or_stacked": true
+    },
+    {
+      "object": "GP_Shard_BREACH_FRAME_INST_000_00_06",
+      "source_target": "BREACH_FRAME_INST_000",
+      "peak_center_z": 4.302515983581543,
+      "final_bottom_z": 0.10399997979402542,
+      "final_center": [
+        13.451018333435059,
+        18.877378463745117,
+        0.22599999606609344
+      ],
+      "last_10_frames_displacement_m": 0.0,
+      "landed_on_ground": true,
+      "landed_or_stacked": true
+    },
+    {
+      "object": "GP_Shard_BREACH_FRAME_INST_000_00_07",
+      "source_target": "BREACH_FRAME_INST_000",
+      "peak_center_z": 5.895158767700195,
+      "final_bottom_z": 0.10399999469518661,
+      "final_center": [
+        13.06131362915039,
+        17.105527877807617,
+        0.22599999606609344
+      ],
+      "last_10_frames_displacement_m": 0.0,
+      "landed_on_ground": true,
+      "landed_or_stacked": true
+    },
+    {
+      "object": "GP_Shard_BREACH_FRAME_INST_000_00_08",
+      "source_target": "BREACH_FRAME_INST_000",
+      "peak_center_z": 3.120528221130371,
+      "final_bottom_z": 0.10399999469518661,
+      "final_center": [
+        17.36046600341797,
+        13.117806434631348,
+        0.22599999606609344
+      ],
+      "last_10_frames_displacement_m": 0.0,
+      "landed_on_ground": true,
+      "landed_or_stacked": true
+    },
+    {
+      "object": "GP_Shard_BREACH_FRAME_INST_000_00_09",
+      "source_target": "BREACH_FRAME_INST_000",
+      "peak_center_z": 5.773054122924805,
+      "final_bottom_z": 0.10399998724460602,
+      "final_center": [
+        31.815645217895508,
+        21.84630012512207,
+        0.25049999356269836
+      ],
+      "last_10_frames_displacement_m": 0.0,
+      "landed_on_ground": true,
+      "landed_or_stacked": true
+    }
+  ],
+  "static_walls": [
+    "GP_PhysicsFloor",
+    "WALL_STR_2M_INST_000",
+    "WALL_WIN_2M_INST_000",
+    "WALL_DOOR_2M_INST_000",
+    "WALL_DOOR_2M_INST_001",
+    "WALL_WIN_2M_INST_001",
+    "WALL_STR_2M_INST_001",
+    "WALL_STR_2M_INST_002",
+    "WALL_STR_2M_INST_003",
+    "WALL_STR_2M_INST_004",
+    "WALL_STR_2M_INST_005",
+    "WALL_STR_2M_INST_006",
+    "WALL_STR_2M_INST_007",
+    "WALL_STR_2M_INST_008",
+    "WALL_STR_2M_INST_009",
+    "WALL_STR_2M_INST_010",
+    "WALL_STR_2M_INST_011",
+    "WALL_STR_2M_INST_012",
+    "WALL_STR_2M_INST_013",
+    "WALL_WIN_2M_INST_002",
+    "WALL_STR_2M_INST_014",
+    "WALL_STR_2M_INST_015",
+    "WALL_STR_2M_INST_016",
+    "WALL_WIN_2M_INST_003",
+    "WALL_STR_2M_INST_017",
+    "WALL_STR_2M_INST_018",
+    "WALL_STR_1M_INST_000",
+    "WALL_STR_2M_INST_019",
+    "WALL_STR_2M_INST_020",
+    "WALL_STR_2M_INST_021",
+    "WALL_STR_1M_INST_001",
+    "WALL_STR_2M_INST_022",
+    "WALL_STR_1M_INST_002",
+    "WALL_STR_2M_INST_023",
+    "WALL_STR_2M_INST_024",
+    "DOOR_SINGLE_INST_000",
+    "DOOR_DOUBLE_INST_000"
+  ],
+  "asset_note": "本地 C18 没有可复用破墙件；使用50块灰模占位刚体。"
+}

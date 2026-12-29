@@ -1,0 +1,41 @@
+{
+  "ok": true,
+  "src": "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v04_scale",
+  "dst": "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v05_wall",
+  "src_unmodified": true,
+  "baseline_shas": {
+    "app/config.json": "9e049b67073ae10849943f6ebe5340948a79127bbb07cb03ff0e764844b524d3",
+    "app/src/layout.js": "7cda0b2651f8b06755e19b5095d1a79156cd5abb75d6110b3ac5f819a83d802d",
+    "app/src/art.js": "2a8eb85c3e5cd4f083a261c83f7b8a2536e85e275f4de651aea0d410314a92d4",
+    "app/src/sim.js": "68ba969e08278bde2120b40ee4a0c7f4a2015015be541a5f26373d0f2b8400e4"
+  },
+  "overlay_shas": {
+    "BRIEF.md": "62039eb95117461b2fbbf5cc3b075b7b1f7241013cc0ec5dcc242fd3547cc110",
+    "APPROVAL.json": "39484f6f6808ebece59b71294427aad84e60114da4ed47f91dac78bd161e137c",
+    "PROMPT.md": "0d4a18cda391bcb6de09bc36db246b67038776747c917a6f378abc4f4b3b53de",
+    "inputs/CONFIG_V04.json": "9e049b67073ae10849943f6ebe5340948a79127bbb07cb03ff0e764844b524d3",
+    "inputs/EXIT_MODIFY_V04.json": "4d948e8140e43af989c744a0c23d402bece7b47b00173be218d145dd376b40f0",
+    "inputs/CONFIG_APPROVED_SNAPSHOT.json": "90f61c67fe504c87a9a97a12175599a48a90c1f75df4ec43c38de57ec270862e",
+    "inputs/MEASUREMENTS_V04.json": "c4aa27206a008918811bf04836f88461c3a3a8f5b47a1748f90b85a5cf69141a",
+    "inputs/room_wall_comparison.png": "efd29d17353dde2c7178d1d7147d9d08ab04ee3eac485c5bda7c9d23e66a9f5e"
+  },
+  "parked_into_from_v04_readonly": [
+    "APPROVAL.json",
+    "BRIEF.md",
+    "PROMPT.md",
+    "BRIEF_DEADLINE_APPEND.json",
+    "EXIT_MODIFY_V04.json",
+    "HEADER_MODIFY_V04.json",
+    "LAUNCH_MODIFY_V04.json",
+    "MODEL_AVAILABILITY_MODIFY_V04.json",
+    "NOTIFICATION_PENDING_MODIFY_V04.json",
+    "SETUP_WORKDIR.json",
+    "STATUS_MODIFY_V04.md",
+    "runner"
+  ],
+  "errors": [],
+  "runner_sha256": "ae8a79d9bcbb169c01f4cba94d0e2674bce4e4d4280742fb3d97d9c6f935e5b3",
+  "start_ps1_sha256": "4d91e77cb76649dbc6ab01f05b2569bbcbdc7fc93b6b0d586536389f05ff85be",
+  "poll_sha256": "e4b18df11c08a76b88b49936416e1e2f7b4bddfaad30d1f45706cf0877008cd5",
+  "note": "Read-only copy of v0.4 workdir plus v0.5 overlay. Source was not written. Did not unzip v0.3 pack over app/. Did not touch board_next."
+}

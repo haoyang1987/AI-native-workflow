@@ -1,0 +1,28 @@
+{
+  "result": "HEADER_OK",
+  "checked_at": "2026-11-24T22:00:50+08:00",
+  "header_ok_at": "2026-11-24T22:00:17+08:00",
+  "deadline_90min": "2026-11-24T23:30:17+08:00",
+  "thread": "01a07190-b4f6-77d1-8dae-fec4f1f4e7c0",
+  "turn_id": "01a20dda-4547-77a2-885b-c8179276e160",
+  "session": "01a07190-b4f6-77d1-8dae-fec4f1f4e7c0",
+  "queue_message_id": "01a20dd4-4a10-7880-94f9-c2d2a280a240",
+  "requested": {
+    "model": "gpt-6.2-astra",
+    "effort": "ultra",
+    "service_tier": "default"
+  },
+  "actual": {
+    "model": "gpt-6.2-astra",
+    "effort": "max",
+    "service_tier": null
+  },
+  "speed_evidence": "本轮 turn_context 未披露速度",
+  "brief_sha256": "6c71db8cb42129aa08b2d404209e37cd35f38449a24da27a55100ff01ee5298c",
+  "header_sha256": "78a19ac8923b0a4f5685ad29ab1c7e66745f84cd992032fd4a6f7d97b2bacdc3",
+  "status_sha256": "e873ebee853f451cd26f7ffc7bfceb7e23aa6dc32327c3aabe1797eaecbd3364",
+  "lock_sha256": "56db93ba995c8ffec01110677e12e88f5ae857b1a088af2241c00acbf2427128",
+  "lock_pid": 83449,
+  "do_not_poll_exit": true,
+  "note": "21:52 入队后未被消费；触发原可见会话 resume 后于 22:00:17 HEADER_OK。未另开线程改档，本轮实际继承 astra/max。父端已建一次性截止例程，到点只核一次。"
+}

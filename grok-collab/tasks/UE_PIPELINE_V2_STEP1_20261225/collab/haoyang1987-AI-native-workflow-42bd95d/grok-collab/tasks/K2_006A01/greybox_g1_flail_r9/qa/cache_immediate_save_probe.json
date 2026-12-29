@@ -1,0 +1,28 @@
+{
+  "reason": "diagnose outdated flag by saving immediately after rebake without reading later frames",
+  "pre": {
+    "info": "270 frames on disk, cache is outdated!",
+    "is_outdated": true
+  },
+  "bake_seconds": 4.920868500019424,
+  "immediate_after_bake": {
+    "info": "270 frames on disk.",
+    "is_outdated": false,
+    "frame": 1,
+    "is_baked": true
+  },
+  "immediate_after_save": {
+    "info": "270 frames on disk.",
+    "is_outdated": false,
+    "frame": 1,
+    "is_baked": true
+  },
+  "saved_sha256": "517e044d0979af35621e41b8b4980dc3ba70675a0924c631b1654d4ee50b6c10",
+  "immediate_reopen": {
+    "info": "270 frames on disk.",
+    "is_outdated": true,
+    "frame": 1,
+    "is_baked": true,
+    "use_disk_cache": true
+  }
+}

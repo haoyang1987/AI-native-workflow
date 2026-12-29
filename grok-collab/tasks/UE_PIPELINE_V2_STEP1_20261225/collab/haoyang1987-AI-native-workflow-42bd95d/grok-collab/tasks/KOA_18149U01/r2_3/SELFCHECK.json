@@ -1,0 +1,543 @@
+{
+  "schema": "koa_r2_3_selfcheck_v1",
+  "checks": [
+    {
+      "id": "1",
+      "name": "SHA256SUMS reverify",
+      "result": "PASS",
+      "measured": 149
+    },
+    {
+      "id": "2",
+      "name": "ffprobe six videos and match r2.2 codec settings",
+      "result": "PASS",
+      "measured": {
+        "video_fields": {
+          "track1/greybox_A.mp4": true,
+          "track1/greybox_B.mp4": true,
+          "track1/greybox_spliced.mp4": true,
+          "track2/greybox_A.mp4": true,
+          "track2/greybox_B.mp4": true,
+          "track2/greybox_spliced.mp4": true
+        },
+        "codec_settings_match_r2_2": {
+          "track1/greybox_A.mp4": {
+            "codec_name": {
+              "r2_2": "h264",
+              "r2_3": "h264",
+              "pass": true
+            },
+            "profile": {
+              "r2_2": "High",
+              "r2_3": "High",
+              "pass": true
+            },
+            "level": {
+              "r2_2": 31,
+              "r2_3": 31,
+              "pass": true
+            },
+            "width": {
+              "r2_2": 1280,
+              "r2_3": 1280,
+              "pass": true
+            },
+            "height": {
+              "r2_2": 720,
+              "r2_3": 720,
+              "pass": true
+            },
+            "pix_fmt": {
+              "r2_2": "yuv420p",
+              "r2_3": "yuv420p",
+              "pass": true
+            },
+            "r_frame_rate": {
+              "r2_2": "30/1",
+              "r2_3": "30/1",
+              "pass": true
+            },
+            "all_pass": true
+          },
+          "track1/greybox_B.mp4": {
+            "codec_name": {
+              "r2_2": "h264",
+              "r2_3": "h264",
+              "pass": true
+            },
+            "profile": {
+              "r2_2": "High",
+              "r2_3": "High",
+              "pass": true
+            },
+            "level": {
+              "r2_2": 31,
+              "r2_3": 31,
+              "pass": true
+            },
+            "width": {
+              "r2_2": 1280,
+              "r2_3": 1280,
+              "pass": true
+            },
+            "height": {
+              "r2_2": 720,
+              "r2_3": 720,
+              "pass": true
+            },
+            "pix_fmt": {
+              "r2_2": "yuv420p",
+              "r2_3": "yuv420p",
+              "pass": true
+            },
+            "r_frame_rate": {
+              "r2_2": "30/1",
+              "r2_3": "30/1",
+              "pass": true
+            },
+            "all_pass": true
+          },
+          "track1/greybox_spliced.mp4": {
+            "codec_name": {
+              "r2_2": "h264",
+              "r2_3": "h264",
+              "pass": true
+            },
+            "profile": {
+              "r2_2": "High",
+              "r2_3": "High",
+              "pass": true
+            },
+            "level": {
+              "r2_2": 31,
+              "r2_3": 31,
+              "pass": true
+            },
+            "width": {
+              "r2_2": 1280,
+              "r2_3": 1280,
+              "pass": true
+            },
+            "height": {
+              "r2_2": 720,
+              "r2_3": 720,
+              "pass": true
+            },
+            "pix_fmt": {
+              "r2_2": "yuv420p",
+              "r2_3": "yuv420p",
+              "pass": true
+            },
+            "r_frame_rate": {
+              "r2_2": "30/1",
+              "r2_3": "30/1",
+              "pass": true
+            },
+            "all_pass": true
+          },
+          "track2/greybox_A.mp4": {
+            "codec_name": {
+              "r2_2": "h264",
+              "r2_3": "h264",
+              "pass": true
+            },
+            "profile": {
+              "r2_2": "High",
+              "r2_3": "High",
+              "pass": true
+            },
+            "level": {
+              "r2_2": 31,
+              "r2_3": 31,
+              "pass": true
+            },
+            "width": {
+              "r2_2": 1280,
+              "r2_3": 1280,
+              "pass": true
+            },
+            "height": {
+              "r2_2": 720,
+              "r2_3": 720,
+              "pass": true
+            },
+            "pix_fmt": {
+              "r2_2": "yuv420p",
+              "r2_3": "yuv420p",
+              "pass": true
+            },
+            "r_frame_rate": {
+              "r2_2": "30/1",
+              "r2_3": "30/1",
+              "pass": true
+            },
+            "all_pass": true
+          },
+          "track2/greybox_B.mp4": {
+            "codec_name": {
+              "r2_2": "h264",
+              "r2_3": "h264",
+              "pass": true
+            },
+            "profile": {
+              "r2_2": "High",
+              "r2_3": "High",
+              "pass": true
+            },
+            "level": {
+              "r2_2": 31,
+              "r2_3": 31,
+              "pass": true
+            },
+            "width": {
+              "r2_2": 1280,
+              "r2_3": 1280,
+              "pass": true
+            },
+            "height": {
+              "r2_2": 720,
+              "r2_3": 720,
+              "pass": true
+            },
+            "pix_fmt": {
+              "r2_2": "yuv420p",
+              "r2_3": "yuv420p",
+              "pass": true
+            },
+            "r_frame_rate": {
+              "r2_2": "30/1",
+              "r2_3": "30/1",
+              "pass": true
+            },
+            "all_pass": true
+          },
+          "track2/greybox_spliced.mp4": {
+            "codec_name": {
+              "r2_2": "h264",
+              "r2_3": "h264",
+              "pass": true
+            },
+            "profile": {
+              "r2_2": "High",
+              "r2_3": "High",
+              "pass": true
+            },
+            "level": {
+              "r2_2": 31,
+              "r2_3": 31,
+              "pass": true
+            },
+            "width": {
+              "r2_2": 1280,
+              "r2_3": 1280,
+              "pass": true
+            },
+            "height": {
+              "r2_2": 720,
+              "r2_3": 720,
+              "pass": true
+            },
+            "pix_fmt": {
+              "r2_2": "yuv420p",
+              "r2_3": "yuv420p",
+              "pass": true
+            },
+            "r_frame_rate": {
+              "r2_2": "30/1",
+              "r2_3": "30/1",
+              "pass": true
+            },
+            "all_pass": true
+          }
+        }
+      }
+    },
+    {
+      "id": "3",
+      "name": "collision hits/tight/floor zero",
+      "result": "PASS",
+      "measured": {
+        "hits": 0,
+        "tight": 0,
+        "floor": 0
+      }
+    },
+    {
+      "id": "4",
+      "name": "camera clearance >= 0.30m",
+      "result": "PASS",
+      "measured": [
+        {
+          "track": "track1",
+          "segment": "A",
+          "min_clearance_m": 72.67520904541016
+        },
+        {
+          "track": "track1",
+          "segment": "B",
+          "min_clearance_m": 152.42926025390625
+        },
+        {
+          "track": "track2",
+          "segment": "A",
+          "min_clearance_m": 57.86652755737305
+        },
+        {
+          "track": "track2",
+          "segment": "B",
+          "min_clearance_m": 137.88201904296875
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "overlay solid crossings zero",
+      "result": "PASS",
+      "measured": {
+        "solid_obstacle_crossings": 0,
+        "ground_only_crossings": true,
+        "crossed_object_names": [
+          "A_FLOOR_IN",
+          "A_GROUND_OUT",
+          "B_FLOOR_ARENA",
+          "B_FLOOR_ATRIUM",
+          "B_FLOOR_CORR",
+          "INDOOR_FLOOR_SLAB_main",
+          "R22_A_SOUTH_DOOR_MARKER",
+          "ROAD_MID_S",
+          "ROAD_MOUTH",
+          "ROAD_SOUTH",
+          "SITE_SIDEWALK"
+        ]
+      }
+    },
+    {
+      "id": "6",
+      "name": "hero path and seam gates",
+      "result": "PASS",
+      "measured": {
+        "paths": {
+          "track1_A": 11.610770849459827,
+          "track1_B": 21.000952359243893,
+          "track2_A": 15.383757687150853,
+          "track2_B": 11.779643473484088
+        },
+        "track2_A_max_turn_deg": 53.74590070039025,
+        "seams": {
+          "track1_screen": true,
+          "track2_world": true
+        }
+      }
+    },
+    {
+      "id": "6b",
+      "name": "B window source 12-24s",
+      "result": "PASS",
+      "measured": {
+        "source_window_s": [
+          12.0,
+          24.0
+        ],
+        "local_clip_offset_s": 2.0,
+        "reference_shots_used": [
+          "B_s01",
+          "B_s02"
+        ],
+        "rendered_local_window_s": [
+          0.0,
+          12.0
+        ],
+        "pass": true
+      }
+    },
+    {
+      "id": "7",
+      "name": "shot PNG count equals shot_params rows",
+      "result": "PASS",
+      "measured": {
+        "png_count": 14,
+        "shot_params_rows": 14
+      }
+    },
+    {
+      "id": "8",
+      "name": "r9 base SHA",
+      "result": "PASS",
+      "measured": {
+        "schema": "koa_r2_3_base_sha_r9_v1",
+        "expected": {
+          "assembled": "DD325ECD673F4404AC8D58695F8DEBDCDC03703E4FC4253FE68CECA817DFD13B",
+          "modules": "17E241179EF0CD9B2159E9E69E403F71504FA2DCD8AA0C8245082CE009A5D399"
+        },
+        "files": [
+          {
+            "key": "assembled",
+            "name": "K2_SCN01_assembled_v3e_r9.blend",
+            "path": "C:\\Users\\Administrator\\koa_18149u01\\base\\K2_SCN01_assembled_v3e_r9.blend",
+            "sha256": "DD325ECD673F4404AC8D58695F8DEBDCDC03703E4FC4253FE68CECA817DFD13B",
+            "bytes": 685956,
+            "expected_sha256": "DD325ECD673F4404AC8D58695F8DEBDCDC03703E4FC4253FE68CECA817DFD13B",
+            "pass": true
+          },
+          {
+            "key": "modules",
+            "name": "K2_SCN01_modules_v3e_r9.blend",
+            "path": "C:\\Users\\Administrator\\koa_18149u01\\base\\K2_SCN01_modules_v3e_r9.blend",
+            "sha256": "17E241179EF0CD9B2159E9E69E403F71504FA2DCD8AA0C8245082CE009A5D399",
+            "bytes": 545738,
+            "expected_sha256": "17E241179EF0CD9B2159E9E69E403F71504FA2DCD8AA0C8245082CE009A5D399",
+            "pass": true
+          }
+        ],
+        "all_pass": true
+      }
+    },
+    {
+      "id": "9",
+      "name": "FRAMING GATE median within +/-30 percent",
+      "result": "PASS",
+      "measured": [
+        {
+          "track": "track1",
+          "segment": "A",
+          "shot": "sh01",
+          "ref": 0.045,
+          "gb": 0.044927507638931274,
+          "ratio": 0.9983890586429173,
+          "pass": true
+        },
+        {
+          "track": "track1",
+          "segment": "A",
+          "shot": "sh02",
+          "ref": 0.04,
+          "gb": 0.04000002145767212,
+          "ratio": 1.000000536441803,
+          "pass": true
+        },
+        {
+          "track": "track1",
+          "segment": "A",
+          "shot": "sh03",
+          "ref": 0.05,
+          "gb": 0.04993364214897156,
+          "ratio": 0.9986728429794312,
+          "pass": true
+        },
+        {
+          "track": "track1",
+          "segment": "A",
+          "shot": "sh04",
+          "ref": 0.045,
+          "gb": 0.04500001668930054,
+          "ratio": 1.0000003708733454,
+          "pass": true
+        },
+        {
+          "track": "track1",
+          "segment": "A",
+          "shot": "sh05",
+          "ref": 0.048,
+          "gb": 0.04800000786781311,
+          "ratio": 1.0000001639127731,
+          "pass": true
+        },
+        {
+          "track": "track1",
+          "segment": "B",
+          "shot": "sh01",
+          "ref": 0.018,
+          "gb": 0.018000006675720215,
+          "ratio": 1.0000003708733454,
+          "pass": true
+        },
+        {
+          "track": "track1",
+          "segment": "B",
+          "shot": "sh02",
+          "ref": 0.02,
+          "gb": 0.019977331161499023,
+          "ratio": 0.9988665580749512,
+          "pass": true
+        },
+        {
+          "track": "track2",
+          "segment": "A",
+          "shot": "sh01",
+          "ref": 0.045,
+          "gb": 0.04499995708465576,
+          "ratio": 0.9999990463256836,
+          "pass": true
+        },
+        {
+          "track": "track2",
+          "segment": "A",
+          "shot": "sh02",
+          "ref": 0.04,
+          "gb": 0.04000002145767212,
+          "ratio": 1.000000536441803,
+          "pass": true
+        },
+        {
+          "track": "track2",
+          "segment": "A",
+          "shot": "sh03",
+          "ref": 0.05,
+          "gb": 0.04986743628978729,
+          "ratio": 0.9973487257957458,
+          "pass": true
+        },
+        {
+          "track": "track2",
+          "segment": "A",
+          "shot": "sh04",
+          "ref": 0.045,
+          "gb": 0.04500001668930054,
+          "ratio": 1.0000003708733454,
+          "pass": true
+        },
+        {
+          "track": "track2",
+          "segment": "A",
+          "shot": "sh05",
+          "ref": 0.048,
+          "gb": 0.04799997806549072,
+          "ratio": 0.9999995430310566,
+          "pass": true
+        },
+        {
+          "track": "track2",
+          "segment": "B",
+          "shot": "sh01",
+          "ref": 0.018,
+          "gb": 0.018000006675720215,
+          "ratio": 1.0000003708733454,
+          "pass": true
+        },
+        {
+          "track": "track2",
+          "segment": "B",
+          "shot": "sh02",
+          "ref": 0.02,
+          "gb": 0.019969016313552856,
+          "ratio": 0.9984508156776428,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "name": "hidden set and scene unchanged vs r2.2",
+      "result": "PASS",
+      "measured": {
+        "hidden": true,
+        "scene_unchanged": true
+      }
+    }
+  ],
+  "overall": "PASS",
+  "spliced_sha256": {
+    "track1/greybox_spliced.mp4": "419F5CE463011190BBACCC9AA93BB5AAB10C9A4751F1E320881C2DDE3193E348",
+    "track2/greybox_spliced.mp4": "1C908DB233534EA6293F5EB48309037A516FBE6A198BD2729520D4A370C97B5A"
+  }
+}

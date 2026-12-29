@@ -1,0 +1,33 @@
+{
+  "stage": "STITCH",
+  "method": "stream_copy",
+  "argv": [
+    "C:\\Users\\Administrator\\AppData\\Local\\Microsoft\\WinGet\\Links\\ffmpeg.exe",
+    "-hide_banner",
+    "-nostdin",
+    "-n",
+    "-f",
+    "concat",
+    "-safe",
+    "0",
+    "-i",
+    "C:\\Users\\Administrator\\k2_replica\\K2_007A01_stitch\\qa\\concat_rg1_rg2.txt",
+    "-map",
+    "0:v:0",
+    "-an",
+    "-sn",
+    "-dn",
+    "-c:v",
+    "copy",
+    "-movflags",
+    "+faststart",
+    "C:\\Users\\Administrator\\k2_replica\\K2_007A01_stitch\\out\\K2_007A01_full_0-26.mp4"
+  ],
+  "started_at": "2026-11-13T00:53:41.213275+08:00",
+  "returncode": 0,
+  "output": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_stitch\\out\\K2_007A01_full_0-26.mp4",
+  "output_sha256": "2a1c82f0b319922c5ab62d8c0ac9abb04fae84901a1ab2cfb5561d486d05c169",
+  "fades": false,
+  "dissolves": false,
+  "camera_cut_count": 0
+}

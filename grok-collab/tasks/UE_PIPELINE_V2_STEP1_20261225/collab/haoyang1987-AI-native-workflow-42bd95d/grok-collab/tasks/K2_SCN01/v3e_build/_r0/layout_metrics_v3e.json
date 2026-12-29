@@ -1,0 +1,102 @@
+{
+  "version": "v3e",
+  "instances": 1020,
+  "furniture_inventory": {
+    "DESK_EXEC": 3,
+    "CHAIR_OFFICE": 16,
+    "MONITOR_DESK": 13,
+    "DESK_WORK": 9,
+    "CABINET_FILE": 7,
+    "WATER_COOLER": 1,
+    "SOFA_3S": 2,
+    "TABLE_COFFEE": 3,
+    "RUG_RECT": 2,
+    "SHELF_TALL": 15,
+    "SAFE_OPEN": 3,
+    "BOX_STACK": 8,
+    "PROP_CLUTTER": 3
+  },
+  "loot_inventory": {
+    "LOOT_CRATE_M": 7,
+    "LOOT_CRATE_L": 3,
+    "LOOT_CRATE_H": 3
+  },
+  "buildings": {
+    "main_house_v2_3": {
+      "origin": [
+        12.0,
+        0.0
+      ],
+      "size": [
+        10,
+        14
+      ],
+      "frozen": true
+    },
+    "police": {
+      "approx_bbox": [
+        2,
+        17,
+        16,
+        29
+      ],
+      "rooms": [
+        "lobby",
+        "corridor",
+        "office",
+        "interrogation",
+        "monitor",
+        "locker"
+      ]
+    },
+    "warehouse": {
+      "approx_bbox": [
+        24,
+        6,
+        38,
+        18
+      ],
+      "rooms": [
+        "shelf_hall",
+        "side_A",
+        "side_B"
+      ]
+    },
+    "clinic": {
+      "approx_bbox": [
+        0,
+        3,
+        10,
+        11
+      ],
+      "rooms": [
+        "waiting",
+        "consult",
+        "pharmacy"
+      ]
+    }
+  },
+  "camera": {
+    "location": [
+      67.6831,
+      -4.8111,
+      79.0481
+    ],
+    "target": [
+      16,
+      14,
+      0.5
+    ],
+    "type": "ORTHO",
+    "ortho_scale": 52.0,
+    "depression_deg": 55.0,
+    "azimuth_deg": -20.0
+  },
+  "gray": {
+    "wall_G1": 0.78,
+    "wall_G2": 0.66,
+    "floor_G3": 0.38,
+    "floor_G4": 0.3
+  },
+  "notes": "enemy paths not modeled (schematic only); no textures; cutaway no roofs"
+}

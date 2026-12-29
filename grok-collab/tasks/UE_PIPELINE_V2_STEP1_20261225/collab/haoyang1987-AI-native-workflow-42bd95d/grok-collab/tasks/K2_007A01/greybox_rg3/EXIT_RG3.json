@@ -1,0 +1,309 @@
+{
+  "result": "PASS",
+  "session": "01a1f1ad-d647-76c0-8e51-7bcd72cb1f9f",
+  "stage": "RG3",
+  "failures": 0,
+  "completed_at": "2026-11-19T10:59:09.407927+08:00",
+  "base_sha_before": {
+    "assembled": "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297",
+    "modules": "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399",
+    "reference": "2bcd92ac3923ec8585099c152d9ae6d2967934519b8fdefaa20bcc72b65fa79f"
+  },
+  "base_sha_after": {
+    "assembled": "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297",
+    "modules": "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399",
+    "reference": "2bcd92ac3923ec8585099c152d9ae6d2967934519b8fdefaa20bcc72b65fa79f"
+  },
+  "evidence": [
+    {
+      "check": "RG3 H.264 成片",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\out\\K2_007A01_v0_rg3_S07-S10.mp4",
+      "sha256": "6b82433e9657af6ef0b179dca0fe8d8c8447026b428706000cc4688d439f1cca"
+    },
+    {
+      "check": "RG3 可编辑 Blender 工作副本",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\work\\K2_007A01_rerender_rg3.blend",
+      "sha256": "96adceda99eb0040d872922494cd3598e94bfc32e6e3d7fb9626bacadba08b48"
+    },
+    {
+      "check": "33 项输入开工校验",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\qa\\input_locks_before.json",
+      "sha256": "99f14ebde228ac0eadd45856e8aae5299a46d775de692e0818c6aa2821c11536"
+    },
+    {
+      "check": "33 项输入收尾校验",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\qa\\input_locks_after.json",
+      "sha256": "b58c5c42ff12c6bbd2b9435b397bcb004b465c5360624a4d55005c70a841ca78"
+    },
+    {
+      "check": "母版与参考片开工 SHA",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\qa\\base_sha_before.json",
+      "sha256": "93d0575160d369d86c9a3ba7613fd473ce797839a98cd71e8557927fb42bd227"
+    },
+    {
+      "check": "母版与参考片收尾 SHA",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\qa\\base_sha_after.json",
+      "sha256": "11ea8a59ce9c713148f772c612b3623022a298bf195049ee13cd664068303d51"
+    },
+    {
+      "check": "初次复制的工程与依赖",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\qa\\src_copy_sha_before.json",
+      "sha256": "dff7e2318ccb6417fa4c38827cf4de33a7eccdfb62ca2d0963072cffc827d688"
+    },
+    {
+      "check": "C18 资产与动作盘点",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\qa\\c18_inventory.json",
+      "sha256": "a21a3dd958d96f1793bcbdacea499ef54a7989a951c9638b50f318ee2d7c0aa4"
+    },
+    {
+      "check": "全场景材质检查",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\qa\\grey_materials.json",
+      "sha256": "d2fee457ce4f13621702f43d4439c1c9492409f52fa0707fd06345ea0dedb7ce"
+    },
+    {
+      "check": "成片实测规格",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\qa\\ffprobe.json",
+      "sha256": "bd5fd3434d645a8524651c7aaa4f88a7c566e28c74ac8045aa8ac3251523c418"
+    },
+    {
+      "check": "逐帧相机与衔接切点",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\qa\\camera_vs_l4.json",
+      "sha256": "336d879b4f9ebda8c60d21baaeab919da7173c0b803db9c080e3752a5136ca31"
+    },
+    {
+      "check": "逐帧人数、脚圈、倒地及隐藏",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\qa\\squad_vs_l4.json",
+      "sha256": "9d9eccb62490125c1905ea3d594a56e4cb5dc9acae84b7f14ad9202c8f543907"
+    },
+    {
+      "check": "Boss 动作、血条、失败与宣传锚点",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\qa\\boss_cta_vs_l4.json",
+      "sha256": "c4766f4c236385406aa145a54140b667b0041ebc05a1c997cf62d6b796e82d55"
+    },
+    {
+      "check": "BVH 最小净空与具名障碍",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\qa\\K2_007A01_rg3_collision_summary.json",
+      "sha256": "4d6d4449e2200fc156a74290cd9c9fe02fdfb27bc065789b8310a11bf8b94870"
+    },
+    {
+      "check": "745 帧碰撞明细",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\qa\\K2_007A01_rg3_collision_per_frame.csv",
+      "sha256": "cdcd117b96e5d96281b09c667c977026fe2ce8dbd774baa6c8ced663820ea665"
+    },
+    {
+      "check": "世界坐标动线取样",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\qa\\motion_geometry.json",
+      "sha256": "1c8725cfe6a362dfe2b82db9b3f937ff64f772c77da2a006715420663d85d99f"
+    },
+    {
+      "check": "俯视图的实体投影",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\qa\\obstacle_plan_meshes.json",
+      "sha256": "b2a6ab3e69d5fe32c4de48f135ea6f642b7584953ed1a40e8734f330d085763e"
+    },
+    {
+      "check": "四镜参数与实测偏差表",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\qa\\camera_comparison.json",
+      "sha256": "148bd6311eeab91fdba203bff11e303c6512fc54d0f1acc71c0d7211745b108f"
+    },
+    {
+      "check": "G5 三项观察",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\qa\\greybox_review.json",
+      "sha256": "ca5e38f128dbe59fd0a5d1a840214631bdce57c6431432164227a0d760a62fd7"
+    },
+    {
+      "check": "可见静音全速播放",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\qa\\g5_playback.json",
+      "sha256": "3cc3f95f84bcdbf712a53cab3e5331fe465f2d0d06b34612ea708e7298770ccf"
+    },
+    {
+      "check": "渲染前置关键帧审阅",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\qa\\keyframe_contact.png",
+      "sha256": "5c4a09dfb1ac8051a0ef2b67947c160a5abebe3d06e3d14749d5a63353ce62b6"
+    },
+    {
+      "check": "四镜与切点参考对照",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\qa\\compare_contact.png",
+      "sha256": "d39e2ecf8fa91701e55084fe01b8823ee067992ceb5c286f36d87b85a6de1eb4"
+    },
+    {
+      "check": "小屏实际播放窗口截取",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\qa\\playback_contact.png",
+      "sha256": "e38ebfb65ecbfc9bbf8d7cb42d8d337752a7ce7b36402fbb4ee6f9b9b3ee68f4"
+    },
+    {
+      "check": "本会话重写的上游计划或参考测量",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\qa\\camera_plan.json",
+      "sha256": "29854b7c7bc6cfa819f0b6cd2f28c5bf534ee96e55b2b51822db16b4dd8ce0a1"
+    },
+    {
+      "check": "本会话重写的上游计划或参考测量",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\qa\\squad_timeline_26-end.json",
+      "sha256": "44517bdbe3dc9c7577d4b5c0268cdfd82cec71ee7959e82e26a856eedc17b202"
+    },
+    {
+      "check": "本会话重写的上游计划或参考测量",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\qa\\boss_cta_plan.json",
+      "sha256": "54d19c2e59ab10201071636c4f9ddab20796ed40ccf59fe1561fc37476670941"
+    },
+    {
+      "check": "本会话重写的上游计划或参考测量",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\qa\\ref_timeline_26-end.json",
+      "sha256": "640d45486b15fa1424502d2d17f8015f17816c885f7336b9bb7770be6872df1f"
+    },
+    {
+      "check": "本会话重写的上游计划或参考测量",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\qa\\ref_contact_26-end.png",
+      "sha256": "b2ad55e17be7c9c0d2a319512ce8fcdfc897a3ff6ee52811ef140bb95f0ede18"
+    },
+    {
+      "check": "S07 俯视动线",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\out\\K2_007A01_rg3_top_S07.png",
+      "sha256": "32cf01d05aee12b9424e81e9c15eb58edd319450bd1360b1d8a6ffd1deb1270e"
+    },
+    {
+      "check": "S08 俯视动线",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\out\\K2_007A01_rg3_top_S08.png",
+      "sha256": "28198e14f50e9446e38d1ade9e95fe54b31db6af98a47f8217df24d5de99486d"
+    },
+    {
+      "check": "S09 俯视动线",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\out\\K2_007A01_rg3_top_S09.png",
+      "sha256": "1063fb8df353a67d8e1dc336fae402869306f703adf8dc4d9c6a642cc60e3866"
+    },
+    {
+      "check": "S10 俯视动线",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\out\\K2_007A01_rg3_top_S10.png",
+      "sha256": "df01045b056fb45d4e00f38a116374e8ca1bb57ad9327b3bfbde3e56f133ea79"
+    },
+    {
+      "check": "overview 俯视动线",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\out\\K2_007A01_rg3_top_overview.png",
+      "sha256": "3adce762a9513beb836cc2cc52237e89f98ea6baabd56b35ff97c9f8d9247001"
+    },
+    {
+      "check": "S07 同刻参考与成片",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\out\\compare\\K2_007A01_rg3_S07_sidebyside.png",
+      "sha256": "720ae8e359213072cbaa90650c01c73e4ead8235d69e8dc71bc49b0372cbc947"
+    },
+    {
+      "check": "S08 同刻参考与成片",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\out\\compare\\K2_007A01_rg3_S08_sidebyside.png",
+      "sha256": "815bcff18cfe620edd3835a2775ee35f8bb0660418b26203c0a0cd08e520bb69"
+    },
+    {
+      "check": "S09 同刻参考与成片",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\out\\compare\\K2_007A01_rg3_S09_sidebyside.png",
+      "sha256": "ae24f87db73a4bdfd839ef7022ea4d0785ee1fb64aa9748baf7fa4d0a662a267"
+    },
+    {
+      "check": "S10 同刻参考与成片",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\out\\compare\\K2_007A01_rg3_S10_sidebyside.png",
+      "sha256": "bf3577993e8fcbd32f14caf395f2a1be05c0e75a86606b8cdda61f10b6986086"
+    },
+    {
+      "check": "切镜两侧同刻对照",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\out\\compare\\cut_1454.png",
+      "sha256": "449e5bfd1d8bf1a9bc4e0adf4454e889b4cbbdcf268842143d9c933b7a189086"
+    },
+    {
+      "check": "切镜两侧同刻对照",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\out\\compare\\cut_1455.png",
+      "sha256": "856f70665f8f7a3123ac43ec8cdb120cbd96b9f018cb5be732bcf0a25d2936d2"
+    },
+    {
+      "check": "可见小屏播放窗口",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\qa\\playback\\ffplay_010.png",
+      "sha256": "f85b8f95ec2cd2515595cf996f425addbec92112a269bbc22975ce86caa61e25"
+    },
+    {
+      "check": "可见小屏播放窗口",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\qa\\playback\\ffplay_140.png",
+      "sha256": "9a0ed110e07948af528d08ead31930e3f76690338d61be7ceafbce5c16383530"
+    },
+    {
+      "check": "可见小屏播放窗口",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\qa\\playback\\ffplay_300.png",
+      "sha256": "233c4d0d7037dc200e4f472f5f429a207010cc27da96a6cca5c644c89cf6854d"
+    },
+    {
+      "check": "可见小屏播放窗口",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\qa\\playback\\ffplay_401.png",
+      "sha256": "2d9d4080cf15f074da5af3ae544b8cad6bdffdeae5e1eb79037b8e361ec96217"
+    },
+    {
+      "check": "可见小屏播放窗口",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\qa\\playback\\ffplay_511.png",
+      "sha256": "b8a089cafaaa5a46d05970818d038f97396500a0840ad2fdcf729f879e25fc58"
+    },
+    {
+      "check": "可见小屏播放窗口",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\qa\\playback\\ffplay_650.png",
+      "sha256": "2294cb831267e4d0168e9ad4068a58788d99277e2d3b0aa5bef7825755847738"
+    },
+    {
+      "check": "可见小屏播放窗口",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\qa\\playback\\ffplay_700.png",
+      "sha256": "3216976332a6d66d7946912fa01c07f08a6e7647c606e6120cd11ac722cff308"
+    },
+    {
+      "check": "可见小屏播放窗口",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\qa\\playback\\ffplay_742.png",
+      "sha256": "6fb43bcbf6038a92710082c08482ed61a239b7cd184c8bc984433b2f5f455a7c"
+    },
+    {
+      "check": "ffplay 顺序解码现场记录",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\logs\\ffplay.log",
+      "sha256": "243060e42cf097ad85b8b370a6bd77bdc4d7bc0381e5eda638fd066570aa70b8"
+    },
+    {
+      "check": "会话 HEADER",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\logs\\HEADER_RG3.txt",
+      "sha256": "1c772e348df5319531e934b3d58de87fab9d7d04f00690a694c7cca06688fcf8"
+    },
+    {
+      "check": "RG3 专用验证器",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\_runner\\validate_rg3.ps1",
+      "sha256": "1ff7537040e5e80d3b98dad51e4f11e520ed1ec75ca6fce5eae79bb51d928312"
+    },
+    {
+      "check": "RG3 实现或证据生成脚本",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\work\\prepare_rg3.py",
+      "sha256": "e8b93d01aab875480d7bd32a22adab22ccc2e73bed3932353961f9b5a123263a"
+    },
+    {
+      "check": "RG3 实现或证据生成脚本",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\work\\audit_scene.py",
+      "sha256": "c1ae37e14e6ad7f885e88773fc7c0f9f4a09b8d102edf383005acd4350a64fce"
+    },
+    {
+      "check": "RG3 实现或证据生成脚本",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\work\\render_rg3.py",
+      "sha256": "5eb99f56168219cabf94992c4ad68707e86a34a3298ce4b7d3cad8b99f60e608"
+    },
+    {
+      "check": "RG3 实现或证据生成脚本",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\work\\plot_routes.py",
+      "sha256": "d5b22a4d4fca0e35b5ec5b1072d4dba6073cddf7d680144ce5017727c338e43e"
+    },
+    {
+      "check": "RG3 实现或证据生成脚本",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\work\\compare_frames.py",
+      "sha256": "b2cd710eedb5e5f61e51ed81338a7361e4ba2c30a77519f88ab1fbeabeaa8d80"
+    },
+    {
+      "check": "RG3 实现或证据生成脚本",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\work\\play_g5.py",
+      "sha256": "fe44a1ab4b1263ab1bc88a193504b3a3facdc0be01e597e52db62f4add250ad4"
+    },
+    {
+      "check": "RG3 实现或证据生成脚本",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\work\\finish_rg3.py",
+      "sha256": "c0420fe30b30c768c2011652d92ddbcc7d01e7e41937d6b2496dfd8b787adaaf"
+    },
+    {
+      "check": "简体中文交付状态",
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg3\\STATUS.md",
+      "sha256": "6fb107402691cd8dd6ace044f86458af56814304d84a9aed3b74c61afe7f9dd4"
+    }
+  ]
+}

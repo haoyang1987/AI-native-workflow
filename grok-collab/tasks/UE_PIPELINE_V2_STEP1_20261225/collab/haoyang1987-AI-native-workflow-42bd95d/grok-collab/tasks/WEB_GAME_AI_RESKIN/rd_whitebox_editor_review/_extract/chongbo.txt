@@ -1,0 +1,37 @@
+# '重播' total=10 showing=10
+
+----- L4576 off=2757712 -----
+wait Fo.rebuild(xt,ht)}catch(i){Yn("画面资源未载入："+i.message)}}function hl(i=!1){gM(),ht=$m(xt),Dm=[],qn=i?bs:null,pm=0,$r=!1,qh=0,Jm=performance.now(),it("sgCompare").textContent=i?"正在重播同一段操作…":"先完成一局，再切换外观重播对照。",nD(),BM()}function Uo(i,e=!0){let t=structuredClone(xt);i(t);try{Mc(t)}catch(n){return Yn(n.message),Yh(),!1}return JSON.stringify(t)===JSON.stringify(xt
+
+----- L4576 off=2757734 -----
+}catch(i){Yn("画面资源未载入："+i.message)}}function hl(i=!1){gM(),ht=$m(xt),Dm=[],qn=i?bs:null,pm=0,$r=!1,qh=0,Jm=performance.now(),it("sgCompare").textContent=i?"正在重播同一段操作…":"先完成一局，再切换外观重播对照。",nD(),BM()}function Uo(i,e=!0){let t=structuredClone(xt);i(t);try{Mc(t)}catch(n){return Yn(n.message),Yh(),!1}return JSON.stringify(t)===JSON.stringify(xt)?!1:(Ho.push(structur
+
+----- L4576 off=2762055 -----
+hp),it("sgMainKills").textContent=ht.mainKills,it("sgSupportKills").textContent=ht.supportKills,it("sgBreaches").textContent=ht.breaches,it("sgStatus").textContent=Qn?"编辑预览":qn?"操作重播中":ht.held?"主炮扫射中":ht.phase==="running"?"按住接管主炮":"主炮待命",it("sgWave").textContent=ht.time<xt.waves[1].delay?"第一股敌军已抵达":"第二股敌军已进场",it("sgTeaching").hidden=!$p||ht.takenControl||Qn||!
+
+----- L4577 off=2763005 -----
+ht.hp+" / "+xt.gate.hp:"试着先横扫左路密集敌阵，再补扫中路。"}`,mM!==ht))if(mM=ht,qn){let t=JSON.stringify(jc(ht))===JSON.stringify(bs.result);it("sgCompare").textContent=t?"对照一致：用时、耐久、命中结果与上次相同。":"重播完成；上次记录未到结算，或本次结果不同。",qn=null}else gM(),it("sgCompare").textContent="操作已记录。切换外观后可重播对照。"}function AM(i){let e=Math.min(.06,(i-Jm)/1e3);if(Jm=i,!$r&&!Qn&&ht.phase==="running")for(qh+
+
+----- L4577 off=2763088 -----
+ngify(jc(ht))===JSON.stringify(bs.result);it("sgCompare").textContent=t?"对照一致：用时、耐久、命中结果与上次相同。":"重播完成；上次记录未到结算，或本次结果不同。",qn=null}else gM(),it("sgCompare").textContent="操作已记录。切换外观后可重播对照。"}function AM(i){let e=Math.min(.06,(i-Jm)/1e3);if(Jm=i,!$r&&!Qn&&ht.phase==="running")for(qh+=e;qh>=Lu;){if(qn)for(;pm<qn.trace.length&&qn.trace[pm].tick<=ht.tick;){let t=qn.tr
+
+----- L4580 off=2764568 -----
+div></div><button id="sgStart" class="sg-primary">开始守城</button><button id="sgRetry" class="sg-button sg-wide">重新开始</button><button id="sgReplay" class="sg-button sg-wide" disabled>重播上次操作</button><p id="sgCompare" class="sg-note">先完成一局，再切换外观重播对照。</p><div class="sg-version">可交互白模 · 第一轮<br><span>构图与手感验证 / 非最终美术</span></div></aside>
+<section class="sg-stage-area">
+
+----- L4580 off=2764628 -----
+on><button id="sgRetry" class="sg-button sg-wide">重新开始</button><button id="sgReplay" class="sg-button sg-wide" disabled>重播上次操作</button><p id="sgCompare" class="sg-note">先完成一局，再切换外观重播对照。</p><div class="sg-version">可交互白模 · 第一轮<br><span>构图与手感验证 / 非最终美术</span></div></aside>
+<section class="sg-stage-area"><div class="sg-stage-heading"><span id="sgStageLabel">草地防线</
+
+----- L4582 off=2766859 -----
+"sgMainKills">0</dd></div><div><dt>支援击倒</dt><dd id="sgSupportKills">0</dd></div><div><dt>突破防线</dt><dd id="sgBreaches">0</dd></div></dl><p class="sg-note">外观切换不改变波次和伤害。完成一局后，可用同一段操作重播对照。</p></section>
+<section id="sgEditorPanel" hidden><div class="sg-panel-title"><h2>关卡设置</h2><span>自动保存</span></div><p class="sg-note">拖动下图中的主炮、支援点、入口和路线终点；拖动城墙线调整防线。</p><canvas i
+
+----- L4595 off=2810399 -----
+ 节奏优化 v3</strong><span>36.2 秒镜头复现 · 分段可接管</span></div><nav><button id="demo">▶ 按原片演示</button><button id="manual">接管当前段</button><button id="pause">暂停</button><button id="restart">从头重播</button><button id="compare" aria-pressed="false">原片同屏对照</button><button id="palette" aria-pressed="false">参考色块</button><button id="sound" aria-pressed="false">音效：关</button><butto
+
+----- L4602 off=2815194 -----
+eadJson">读取 JSON</button><button id="save">保存草稿</button><button id="load">载入草稿</button><button id="export">导出 JSON</button><button id="defaults">默认副本</button><button id="apply">应用并重播</button></div><pre id="validation"></pre></dialog>\r
+<script>(function(root){\r
+const level={version:2,name:'移动城堡 · 白盒节奏优化 v3',duration:36.2,seed:18123,\r
+ camera:{height:19.6,ele

@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="多 Agent 与 Codex 协作指挥台，只读状态视图">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='32' height='32' rx='8' fill='%2311181e'/%3E%3Cpath d='M8 21h16M8 16h11M8 11h7' stroke='%23d6a24a' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <title>AI BOARD · 执行指挥台</title>
+  <style>
+    :root{
+      color-scheme:dark;
+      --bg:#0f151a;
+      --bg-deep:#0b1014;
+      --panel:#172127;
+      --panel-raised:#1d2a30;
+      --panel-soft:#141e23;
+      --line:#34454b;
+      --line-soft:rgba(132,157,160,.18);
+      --text:#f0f4f1;
+      --muted:#c0ccca;
+      --dim:#94a6a6;
+      --faint:#6c7d80;
+      --signal:#56d3c1;
+      --signal-soft:rgba(86,211,193,.14);
+      --amber:#d6a24a;
+      --amber-soft:rgba(214,162,74,.15);
+      --alert:#ff7b72;
+      --alert-soft:rgba(255,123,114,.14);
+      --done:#8ed39e;
+      --pause:#9aa6ad;
+      --shadow:0 22px 60px rgba(0,0,0,.26);
+      font-family:"Inter","Microsoft YaHei","微软雅黑","PingFang SC",sans-serif;
+    }
+    *{box-sizing:border-box}
+    html{background:var(--bg-deep);scroll-padding-top:16px}
+    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 85% 0%,rgba(69,105,97,.12),transparent 47%),linear-gradient(120deg,#111a1f,#0f161b 55%,#10181c);color:var(--text);font-size:14px;line-height:1.5}
+    a{color:inherit;text-decoration:none}a:hover{color:var(--signal)}
+    :focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+    h1,h2,h3,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}
+    h1{font-size:clamp(25px,3vw,37px);line-height:1.2;letter-spacing:-.035em}
+    h2{font-size:20px;letter-spacing:-.035em}h3{font-size:15px}
+    .number,.id,time,.file{font-family:"Cascadia Mono","Consolas","Microsoft YaHei",monospace;font-variant-numeric:tabular-nums}
+    .id,.file{overflow-wrap:anywhere}.id{font-weight:600;letter-spacing:-.015em}
+    .dim,.file{color:var(--dim)}.quiet{color:var(--dim);font-size:13px}
+    .top{border-bottom:1px solid var(--line);background:rgba(12,19,23,.86)}
+    .nav,.shell{width:min(100% - 64px,1344px);margin:auto}
+    .nav{display:flex;align-items:stretch;gap:30px;min-height:52px}
+    .brand{display:inline-flex;align-items:center;gap:10px;font:700 16px "Inter","Segoe UI",sans-serif;letter-spacing:.08em}
+    .mark{width:18px;height:20px;display:inline-grid;align-content:center;gap:3px;transform:skewY(-12deg)}
+    .mark i{display:block;height:3px;background:var(--signal);border-radius:1px}.mark i:nth-child(2){width:76%}.mark i:nth-child(3){width:50%}
+    .navlinks{display:flex;align-items:stretch;gap:24px;font-size:13px}
+    .navlinks a{display:flex;align-items:center;color:var(--dim);border-bottom:2px solid transparent;padding-top:2px}
+    .navlinks a[aria-current=page]{border-color:var(--signal);color:var(--text)}
+    .readonly{margin-left:auto;align-self:center;font-size:12px;color:var(--dim)}
+    .shell{padding:21px 0 20px}.hero,.section-head,.machine-head,.queue-title,.split,.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .hero{margin-bottom:20px;min-height:53px}.hero h1.id{font-size:clamp(20px,2.6vw,33px)}
+    .stamp{text-align:right;color:var(--dim);font-size:11px}.stamp time{display:block;color:var(--muted);font-size:14px}
+    .section-head{margin:0 0 9px}.section-head .quiet{font-size:12px}
+    .machines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .machine,.panel,.queue,.brief,.attention,.archive{border:1px solid var(--line);border-radius:12px;background:rgba(22,32,38,.83)}
+    .machine{min-width:0;min-height:125px;padding:15px 17px 13px;display:flex;flex-direction:column;gap:12px;position:relative}
+    .machine.active{border-color:#3e7b71;background:linear-gradient(118deg,#1b3736,#172a2e 70%)}
+    .machine-head{align-items:baseline}.machine h3{font-size:16px}.machine h3 span{display:inline-block}
+    .idle{color:var(--dim);font-size:15px;margin-top:auto}
+    .pill{display:inline-flex;align-items:center;gap:6px;align-self:start;width:max-content;max-width:100%;padding:2px 8px;border-radius:5px;background:var(--tag-bg,#263036);color:var(--tag,#c2cece);font-size:11.5px;font-weight:600;white-space:nowrap}
+    .pill:before,.pulse{content:"";display:inline-block;width:6px;height:6px;background:currentColor;border-radius:50%;flex:none}
+    .run{--tag:#85dfcc;--tag-bg:#234740}.review{--tag:#accdf5;--tag-bg:#263d53}.wait{--tag:#e8bf78;--tag-bg:#443929}
+    .red{--tag:#ffaca6;--tag-bg:#512f31}.done{--tag:#a5dcb0;--tag-bg:#293e30}.active .pulse{color:var(--signal)}
+    .run-link{font-size:16px}.run-link:after,.go:after{content:" ↗";color:var(--dim);font-size:12px}
+    .run-stage{color:#c6d9d5;font-size:12px;margin-top:2px}.run-meta{display:flex;gap:4px 14px;flex-wrap:wrap;color:var(--dim);font-size:12px;margin-top:auto}.run-meta span{white-space:nowrap}
+    .extras{font-size:12px;color:var(--muted)}summary{cursor:pointer}.extras li{margin-top:5px}.unknown{margin:7px 3px 0}
+    .attention{margin:15px 0;padding:12px 16px;display:grid;grid-template-columns:minmax(150px,23%) minmax(0,1fr);align-items:center;gap:14px}
+    .attention h2{font-size:16px}.count{display:inline-block;margin-left:6px;color:var(--dim);font-size:12px;font-weight:500;font-variant-numeric:tabular-nums}
+    .attention.incident{border-color:#79494a;background:#251f24}.incident h2{color:#ffb2aa}
+    .alarm-list{max-height:125px;overflow:auto}.alarm-list li+li{border-top:1px solid rgba(241,161,155,.14)}
+    .alarm-list a,.recent a{display:flex;align-items:baseline;gap:8px 15px;padding:4px 0;flex-wrap:wrap}.alarm-list strong{font-size:13px}.alarm-list small{color:#e9b5ae}
+    .recent{display:flex;gap:7px 13px;align-items:center;flex-wrap:wrap;color:var(--dim);font-size:12px}
+    .queues{display:grid;grid-template-columns:1fr 1fr;gap:12px}.queue{min-width:0;overflow:hidden}
+    .queue-title{padding:10px 15px;border-bottom:1px solid var(--line-soft);color:var(--amber)}.queue-title.blue{color:#9fc3e9}
+    .queue-list{max-height:clamp(142px,23vh,240px);overflow:auto;scrollbar-width:thin;scrollbar-color:#4a6066 transparent}
+    .queue li+li,.audit-list li+li{border-top:1px solid var(--line-soft)}
+    .queue-row{min-height:32px;padding:6px 15px;display:grid;grid-template-columns:minmax(120px,.9fr) minmax(0,1fr) 14px;gap:8px;align-items:baseline}
+    .queue-row .id{font-size:12.5px}.queue-row .desc{color:var(--muted);font-size:12px;overflow-wrap:anywhere}.queue-row .arr{color:var(--faint);text-align:right}
+    .queue-row:hover,.archive a:hover{background:rgba(91,139,139,.10)}
+    .empty-row{padding:12px 15px;color:var(--dim)}.title-line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    .back{display:inline-block;margin-bottom:7px;font-size:12px;color:var(--dim)}
+    .brief{margin:0 0 16px}.brief summary{padding:12px 16px;font-size:14px;color:var(--text);overflow-wrap:anywhere}
+    .version{color:var(--signal);font-size:12px;margin-left:12px}.brief-body{border-top:1px solid var(--line-soft);padding:12px 16px;display:grid;gap:6px}
+    .brief-body b{color:var(--dim);margin-right:16px}.brief-body a,.asset-link{color:var(--signal);text-decoration:underline;text-underline-offset:3px}
+    .workspace{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,7fr);gap:16px;align-items:start}
+    .panel{min-width:0;overflow:hidden}.panel-head{padding:13px 17px;border-bottom:1px solid var(--line-soft)}
+    .panel-head h2{font-size:17px}.panel-head .quiet{font-size:12px}.timeline{padding:16px 17px}
+    .event{position:relative;padding:0 0 19px 18px;border-left:1px solid var(--line);margin-left:3px;overflow-wrap:anywhere}
+    .event:last-child{padding-bottom:0;border-left-color:transparent}.event:before{content:"";position:absolute;left:-4px;top:6px;border:2px solid #7d9c9d;width:4px;height:4px;border-radius:50%;background:var(--panel)}
+    .event.gate:before,.event.exit:before{border-color:#a6c2e5}.event time{font-size:11px;color:var(--dim)}
+    .event .title-line{gap:6px;margin:3px 0}.event .file{font-size:10.5px}.event p{font-size:12px;color:var(--muted);margin:3px 0}
+    .evidence{padding:15px 17px;display:grid;gap:12px}.asset-main,.asset-mini{border:1px solid var(--line-soft);border-radius:8px;background:#172328;overflow:hidden}
+    .asset-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 13px;font-size:13px}
+    .asset-top h3{font-size:14px}.asset-link{font-size:12px}.asset-text{white-space:pre-line;overflow-wrap:anywhere;padding:14px 15px;border-top:1px solid var(--line-soft);color:#dce8e4;line-height:1.75}
+    .asset-main img{display:block;max-width:100%;max-height:310px;object-fit:contain;margin:auto}.asset-main iframe,.asset-main video{display:block;border:0;width:100%;height:270px;background:#10191c}
+    .asset-mini .empty-row,.asset-main .empty-row{padding:4px 13px 11px;font-size:12px}
+    .asset-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gate-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:2px 13px 12px}.gate-row .file{font-size:11.5px}
+    .audit-list{margin-top:16px;padding:0 15px;border:1px solid var(--line-soft);border-radius:8px}
+    .audit-list summary{padding:9px 0;color:var(--dim)}.audit-list li{padding:7px 0}
+    .archive{overflow:hidden}.archive li+li{border-top:1px solid var(--line-soft)}.archive a{display:grid;grid-template-columns:minmax(0,1.3fr) 96px minmax(0,1fr) 95px;align-items:center;gap:10px;padding:10px 16px}
+    .archive .id{font-size:13px}.archive .quiet{font-size:12px}.archive .stale{color:#b8a88e}
+    .loading,.error{margin:30px 0;color:var(--muted)}
+    @media(min-width:1000px) and (max-height:740px){.shell{padding-top:16px}.hero{margin-bottom:13px}.machine{min-height:113px}.queue-list{max-height:150px}}
+    @media(max-width:960px){.nav,.shell{width:calc(100% - 36px)}.queue-row{grid-template-columns:1fr 12px;gap:1px 8px}.queue-row .desc{grid-row:2;grid-column:1/3}.queue-row .arr{grid-column:2;grid-row:1}.machine{padding:12px}.workspace{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)}}
+    @media(max-width:680px){.nav,.shell{width:calc(100% - 26px)}.nav{gap:13px;min-height:45px;flex-wrap:wrap}.navlinks{gap:14px;font-size:12px}.readonly{font-size:10px}.brand{font-size:13px}.shell{padding-top:14px}.hero{gap:8px;margin-bottom:14px}.stamp time{font-size:11.5px}.stamp{font-size:10px}
+      .machines{grid-template-columns:1fr;gap:7px}.machine{min-height:42px;gap:6px;padding:10px 12px}.machine:not(.active){flex-direction:row;align-items:center;justify-content:space-between}.idle{margin:0;font-size:13px}.machine h3{font-size:14px}.attention{grid-template-columns:1fr;gap:5px;margin:10px 0}.queues,.workspace{grid-template-columns:1fr}.queue-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 10px;gap:7px}.queue-row .desc,.queue-row .arr{grid-column:auto;grid-row:auto}
+      .workspace{gap:12px}.asset-grid{grid-template-columns:1fr 1fr}.archive a{grid-template-columns:minmax(0,1fr) 78px}.archive .stamp-cell{display:none}.archive .quiet{grid-column:1/-1}
+    }
+    @media(max-width:410px){.readonly{margin-left:0}.nav{gap:5px 12px}.navlinks{margin-left:auto}.readonly{width:100%;padding-bottom:5px}.asset-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header class="top"><div class="nav">
+    <a href="#/" class="brand" aria-label="AI BOARD 首页"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>AI BOARD</a>
+    <nav class="navlinks" aria-label="主导航"><a href="#/" id="home-nav">指挥台</a><a href="#/archive" id="archive-nav">课题档案（只读）</a></nav>
+    <span class="readonly">只读，不派活、不写回</span>
+  </div></header>
+  <main class="shell" id="app"><div class="loading" role="status">正在读取数据…</div></main>
+  <script>
+    (() => {
+      "use strict";
+      const app = document.getElementById("app");
+      const names = [["company-pc","公司 PC BJQJPC-0853"],["home-pc","家里电脑 Haoyang"],["mac","Mac"]];
+      const list = value => Array.isArray(value) ? value : [];
+      const esc = value => String(value ?? "未写").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+      const idLink = id => "#/t/" + encodeURIComponent(id);
+      const basename = file => String(file || "").split("/").pop();
+      const badge = (label, style) => `<span class="pill ${style}">${esc(label)}</span>`;
+      const statusOf = task => task.waiting_kind === "review" ? "待验收" : task.waiting_kind === "decision" ? "待拍板" : task.state4 || "未写";
+      const statusBadge = task => {
+        const label = statusOf(task);
+        return badge(label, ({"待验收":"review","待拍板":"wait","等你拍板":"wait","运行中":"run","异常":"red","已完成":"done"})[label] || "");
+      };
+      const formatter = new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Shanghai",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false});
+      const prettyTime = (value, short=false) => {
+        if (!value || !Number.isFinite(Date.parse(value))) return "未写";
+        const full = formatter.format(new Date(value));
+        return short ? full.slice(5,16) : full;
+      };
+      const duration = m => m < 60 ? m+" 分钟" : m < 1440 ? Math.floor(m/60)+" 小时" : Math.floor(m/1440)+" 天";
+      function snapshotNow() {
+        const snap = Date.parse(data && data.generated_at);
+        return Number.isFinite(snap) ? snap : NaN;
+      }
+      function timeSince(value) {
+        const now = snapshotNow(), then = Date.parse(value);
+        return Number.isFinite(now) && Number.isFinite(then) ? duration(Math.max(0, Math.floor((now-then)/60000))) : "未写";
+      }
+      function timeNode(value, type) {
+        if (!value) return "";
+        return `<span data-clock="${type}" data-time="${esc(value)}"></span>`;
+      }
+      function updateClocks() {
+        app.querySelectorAll("[data-clock]").forEach(node => {
+          const value = node.dataset.time, kind = node.dataset.clock;
+          if (!Number.isFinite(Date.parse(value)) || !Number.isFinite(snapshotNow())) {node.textContent = "时间未写"; return;}
+          if (kind === "deadline") {
+            const left = (Date.parse(value)-snapshotNow())/60000;
+            node.textContent = left >= 0 ? "距截止 "+duration(Math.ceil(left)) : "已过截止 "+duration(Math.floor(-left));
+          } else {
+            node.textContent = kind === "heartbeat" ? "心跳 "+timeSince(value)+"前" : "已跑 "+timeSince(value);
+          }
+          node.title = prettyTime(value) + " Asia/Shanghai";
+        });
+      }
+      let data = {}, tasks = [], byId = new Map();
+      const stamp = () => `<div class="stamp">数据截至 · Asia/Shanghai<time datetime="${esc(data.generated_at || "")}">${prettyTime(data.generated_at)}</time></div>`;
+      const go = (id, label) => `<a class="go id" href="${esc(idLink(id))}">${esc(label || id)}</a>`;
+      function machineCard(id, displayName) {
+        const found = list(data.machines).find(m => m && m.id === id);
+        const run = found?.occupancy, extras = list(found?.extras);
+        if (!run) return `<article class="machine" data-slot="${id}"><div class="machine-head"><h3>${esc(displayName)}</h3></div><div class="idle">${found ? "空闲" : "未写"}</div></article>`;
+        const retry = run.capacity_retries || run.capacity_marker;
+        const additional = extras.length ? `<details class="extras"><summary>另有 ${extras.length} 个</summary><ul>${extras.map(x=>`<li>${go(x.task_id)}</li>`).join("")}</ul></details>` : "";
+        return `<article class="machine active" data-slot="${id}" data-task="${esc(run.task_id)}">
+          <div class="machine-head"><h3>${esc(displayName)}</h3>${badge("运行中","run")}</div>
+          <div><a class="run-link id" href="${esc(idLink(run.task_id))}">${esc(run.task_id)}</a>
+            <div class="run-stage">阶段 <b>${esc(run.stage || "未写")}</b> ${retry ? badge(run.capacity_retries ? "满载重试 "+run.capacity_retries+" 轮" : "满载重试","wait") : ""}</div></div>
+          <div class="run-meta">${run.deadline ? timeNode(run.deadline,"deadline") : timeNode(run.started_at,"elapsed")}${run.heartbeat_at ? timeNode(run.heartbeat_at,"heartbeat") : "<span>心跳未写</span>"}</div>${additional}</article>`;
+      }
+      function attention() {
+        const all = list(data.home_alerts ?? data.alerts).filter(a=>a && a.scope==="home" && a.level==="red");
+        let content;
+        if (all.length) {
+          content = `<ul class="alarm-list">${all.map(a=>`<li data-task="${esc(a.task_id)}"><a href="${esc(idLink(a.task_id))}"><strong class="id">${esc(a.task_id)}</strong><small>${esc(a.text)}</small></a></li>`).join("")}</ul>`;
+        } else {
+          const closed = list(data.recent_closed).filter(r=>byId.get(r.task_id)?.state4==="已完成").slice(0,3);
+          content = closed.length ? `<div class="recent"><span>近 24 小时已收口</span>${closed.map(r=>go(r.task_id)).join("")}</div>` : '<p class="quiet">当前没有需要立刻处理的异常</p>';
+        }
+        return `<section class="attention ${all.length ? "incident":""}" id="home-alerts" aria-labelledby="alert-title"><h2 id="alert-title">严格真异常 <span class="count">${all.length}</span></h2>${content}</section>`;
+      }
+      function queue(kind) {
+        const review = kind === "review", rows = tasks.filter(t=>t.waiting_kind===kind);
+        const items = rows.map(t=>{
+          const line = review ? t.goal || t.status_text || "未写" : t.decision?.one_line || list(t.pending_decisions)[0] || "未写";
+          const href = idLink(t.id) + (review ? "?view=artifacts" : "");
+          return `<li><a class="queue-row" href="${esc(href)}"><span class="id">${esc(t.id)}</span><span class="desc">${esc(line)}</span><span aria-hidden="true" class="arr">↗</span></a></li>`;
+        }).join("");
+        return `<section class="queue" data-waiting="${kind}"><div class="queue-title ${review ? "blue":""}"><h3>${review ? "待验收":"待拍板"}</h3><span class="number">${rows.length}</span></div>
+          ${items ? `<ul class="queue-list">${items}</ul>` : '<p class="empty-row">无</p>'}</section>`;
+      }
+      function home() {
+        const machines = list(data.machines), occupied = machines.filter(m=>m?.occupancy).length;
+        const unknown = list(data.unmapped_runs);
+        return `<div class="hero"><h1>执行指挥台</h1>${stamp()}</div>
+          <section id="executors"><div class="section-head"><h2>执行机槽位</h2><span class="quiet">${occupied} / 3 台在跑</span></div>
+          <div class="machines">${names.map(([id,label])=>machineCard(id,label)).join("")}</div>
+          ${unknown.length ? `<div class="unknown quiet">未识别主机：${unknown.map(r=>go(r.task_id,(r.host || "未写")+" · "+r.task_id)).join("　")}</div>` : ""}</section>
+          ${attention()}
+          <section id="waiting"><div class="section-head"><h2>待你出场</h2></div><div class="queues">${queue("decision")}${queue("review")}</div></section>`;
+      }
+      const publicAsset = (row, id) => {
+        const url = row?.url, prefix = "artifacts/"+id+"/";
+        return typeof url === "string" && url.startsWith(prefix) && /^[A-Za-z0-9_-][A-Za-z0-9_.-]*$/.test(url.slice(prefix.length)) ? url : null;
+      };
+      function cardHref(task) {
+        const root = "tasks/"+task.id+"/TASK.";
+        return /^[\w-]+$/.test(task.id) && [root+"md",root+"html"].includes(task.decision?.card_link) ? root+"html" : null;
+      }
+      const verdictBadge = v => v === "PASS" || v === "DONE" ? badge("待验收","review") : v === "FAIL" ? badge("未通过","red") : "";
+      function timeline(t) {
+        const events = list(t.events);
+        return `<section class="panel" id="timeline"><div class="panel-head"><h2>本趟事件轨迹</h2><span class="quiet">${events.length} 条</span></div>
+          ${events.length ? `<ol class="timeline">${events.map(e=>`<li class="event ${["exit","gate"].includes(e.kind) ? e.kind : ""}"><time datetime="${esc(e.at || "")}">${e.at ? prettyTime(e.at,true) : "时间未写"}</time>
+            <div class="title-line"><strong>${esc(e.label)}</strong>${verdictBadge(e.verdict)}</div>${e.detail ? `<p>${esc(e.detail)}</p>` : ""}<div class="file">${esc(basename(e.file))}</div></li>`).join("")}</ol>` : '<p class="empty-row">无</p>'}</section>`;
+      }
+      function assetGroup(task, kind, label, large=false) {
+        const rows = list(task.artifacts).filter(r=>r.kind===kind && publicAsset(r,task.id));
+        const blocks = rows.map(r=>{
+          const url = esc(r.url), link = `<a class="asset-link" href="${url}" target="_blank" rel="noopener">查看副本 ↗</a>`;
+          if (kind === "gate") return `<div class="gate-row">${verdictBadge(r.verdict)}<span class="file">${prettyTime(r.at,true)}</span>${link}</div>`;
+          if (kind === "screenshot") return `<a href="${url}" aria-label="查看截图原图"><img loading="lazy" src="${url}" alt="${esc(r.label || "截图")}"></a>`;
+          if (/\.html?$/i.test(r.url)) return `<iframe src="${url}" sandbox="allow-scripts" loading="lazy" title="${esc(label)}"></iframe>`;
+          if (/\.(mp4|webm)$/i.test(r.url)) return `<video controls preload="metadata" src="${url}"></video>`;
+          return `${r.excerpt ? `<div class="asset-text">${esc(r.excerpt)}</div>` : ""}<div class="gate-row">${link}</div>`;
+        });
+        return `<div class="${large || rows.length ? "asset-main":"asset-mini"}" data-kind="${kind}"><div class="asset-top"><h3>${label}</h3></div>${blocks.join("") || '<div class="empty-row">无</div>'}</div>`;
+      }
+      function detail(t) {
+        const card = cardHref(t), notes = list(t.alerts).filter(a=>a.scope);
+        return `<div class="hero"><div><a class="back" href="#/">← 执行指挥台</a><div class="title-line"><h1 class="id">${esc(t.id)}</h1>${statusBadge(t)}</div></div>${stamp()}</div>
+          <details class="brief" id="brief"><summary>${esc(t.goal || "目标未写")}<span class="version">${esc(t.version_current || "版本未写")}</span></summary>
+          <div class="brief-body"><p><b>约束</b>${esc(list(t.constraints).join(" · ") || "未写")}</p><p><b>下一步</b>${esc(t.next_step || "未写")}</p>${card ? `<p><a href="${esc(card)}">阅读任务卡 ↗</a></p>` : "<p>任务卡未写</p>"}</div></details>
+          <div class="workspace">${timeline(t)}<section class="panel" id="artifacts" tabindex="-1"><div class="panel-head"><h2>产物审视</h2></div>
+          <div class="evidence">${assetGroup(t,"draft","独立稿",true)}${assetGroup(t,"gate","机器门证据")}
+          <div class="asset-grid">${assetGroup(t,"screenshot","截图")}${assetGroup(t,"playable","可试玩／成片")}</div></div></section></div>
+          ${notes.length ? `<details class="audit-list"><summary>课题提示 · ${notes.length}</summary><ul>${notes.map(a=>`<li>${esc(a.text)} <small class="file">${esc(basename(a.evidence_file))}</small></li>`).join("")}</ul></details>` : ""}`;
+      }
+      function archive() {
+        return `<div class="hero"><div><a class="back" href="#/">← 执行指挥台</a><h1>课题档案 <span class="count">${tasks.length} 项</span></h1></div>${stamp()}</div>
+          <ul class="archive">${tasks.map(t=>`<li><a href="${esc(idLink(t.id))}"><span class="id">${esc(t.id)}</span>${statusBadge(t)}
+            <span class="quiet">${esc(t.status_text || "未写")}</span><span class="quiet stamp-cell ${t.stale_days>=5 ? "stale":""}">${t.stale_days>=5 ? esc(t.stale_days)+" 天无活动" : prettyTime(t.updated_at,true)}</span></a></li>`).join("") || '<li class="empty-row">无</li>'}</ul>`;
+      }
+      function route() {
+        const [path, query] = location.hash.slice(1).split("?",2);
+        const onArchive = path === "/archive", taskRoute = (path || "").match(/^\/t\/([A-Za-z0-9_-]+)$/);
+        const target = taskRoute ? byId.get(taskRoute[1]) : null;
+        app.innerHTML = onArchive ? archive() : taskRoute ? target ? detail(target) : '<p>未找到该课题，<a class="asset-link" href="#/archive">查看课题档案</a></p>' : home();
+        document.title = (target?.id || (onArchive ? "课题档案" : "执行指挥台"))+" · AI BOARD";
+        for (const [id, active] of [["home-nav",!onArchive && !taskRoute],["archive-nav",onArchive]]) {
+          const nav = document.getElementById(id);
+          if (active) nav.setAttribute("aria-current","page"); else nav.removeAttribute("aria-current");
+        }
+        updateClocks();
+        if (target && new URLSearchParams(query).get("view")==="artifacts") document.getElementById("artifacts").focus();
+        else window.scrollTo(0,0);
+      }
+      async function start() {
+        try {
+          if (window.__BOARD_PREVIEW__) data = window.__BOARD_PREVIEW__;
+          else {
+            const response = await fetch("data.json",{cache:"no-store"});
+            if (!response.ok) throw new Error("data");
+            data = await response.json();
+          }
+          tasks = list(data?.tasks).filter(t=>t && typeof t.id==="string");
+          byId = new Map(tasks.map(t=>[t.id,t]));
+          route();
+          window.addEventListener("hashchange",route);
+          window.setInterval(updateClocks,60000);
+        } catch {
+          app.innerHTML = '<div class="error" role="alert">无法读取同目录的 data.json。</div>';
+        }
+      }
+      start();
+    })();
+  </script>
+</body>
+</html>

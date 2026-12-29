@@ -1,0 +1,90 @@
+{
+  "session": "01a1cf51-0841-7c50-abeb-b5a3fdee5c88",
+  "samples": [
+    {
+      "frame_pair": [
+        481,
+        482
+      ],
+      "moving_instances": 4438,
+      "non_wrapping_instances": 4438,
+      "recycling_at_faded_boundary": 3,
+      "world_x_step_min_m": 0.04167366027832031,
+      "world_x_step_max_m": 0.05500030517578125,
+      "toward_squad_relative_step_min_m": 0.07500648498535156,
+      "bob_max_step_m": 0.01021645963191986
+    },
+    {
+      "frame_pair": [
+        541,
+        542
+      ],
+      "moving_instances": 4434,
+      "non_wrapping_instances": 4434,
+      "recycling_at_faded_boundary": 7,
+      "world_x_step_min_m": 0.09167098999023438,
+      "world_x_step_max_m": 0.1049957275390625,
+      "toward_squad_relative_step_min_m": 0.07500457763671875,
+      "bob_max_step_m": 0.010220691561698914
+    },
+    {
+      "frame_pair": [
+        631,
+        632
+      ],
+      "moving_instances": 4436,
+      "non_wrapping_instances": 4436,
+      "recycling_at_faded_boundary": 5,
+      "world_x_step_min_m": 0.03500652313232422,
+      "world_x_step_max_m": 0.04833412170410156,
+      "toward_squad_relative_step_min_m": 0.07500648498535156,
+      "bob_max_step_m": 0.010208308696746826
+    },
+    {
+      "frame_pair": [
+        650,
+        651
+      ],
+      "moving_instances": 4439,
+      "non_wrapping_instances": 4439,
+      "recycling_at_faded_boundary": 2,
+      "world_x_step_min_m": 0.045006752014160156,
+      "world_x_step_max_m": 0.0583343505859375,
+      "toward_squad_relative_step_min_m": 0.07500648498535156,
+      "bob_max_step_m": 0.010208845138549805
+    },
+    {
+      "frame_pair": [
+        691,
+        692
+      ],
+      "moving_instances": 4432,
+      "non_wrapping_instances": 4432,
+      "recycling_at_faded_boundary": 9,
+      "world_x_step_min_m": 0.028339385986328125,
+      "world_x_step_max_m": 0.04166603088378906,
+      "toward_squad_relative_step_min_m": 0.07500648498535156,
+      "bob_max_step_m": 0.01021711528301239
+    },
+    {
+      "frame_pair": [
+        779,
+        780
+      ],
+      "moving_instances": 4431,
+      "non_wrapping_instances": 4431,
+      "recycling_at_faded_boundary": 10,
+      "world_x_step_min_m": 0.04167366027832031,
+      "world_x_step_max_m": 0.05500030517578125,
+      "toward_squad_relative_step_min_m": 0.07500648498535156,
+      "bob_max_step_m": 0.010211139917373657
+    }
+  ],
+  "method": "实测同名实例相邻帧世界位移；正X为朝小队，根节点跟随 L3 小队的纵向移动。循环边界使用原有缩放淡出淡入。",
+  "walk_action_reused": false,
+  "animation": "沿用 RG1 位移加轻微起伏与扰动驱动",
+  "driver_speed_range_mps": [
+    2.2501934209068106,
+    2.6499688610397567
+  ]
+}

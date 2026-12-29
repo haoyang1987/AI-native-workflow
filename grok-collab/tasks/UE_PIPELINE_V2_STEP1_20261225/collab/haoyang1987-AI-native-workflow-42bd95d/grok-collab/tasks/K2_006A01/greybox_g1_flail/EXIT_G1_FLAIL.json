@@ -1,0 +1,231 @@
+{
+    "result":  "FAIL",
+    "session":  "01a1d58c-2245-7892-9d0c-7973c65159f5",
+    "stage":  "G1_FLAIL",
+    "hop":  1,
+    "base_sha_before":  {
+                            "assembled":  "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297",
+                            "modules":  "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399"
+                        },
+    "base_sha_after":  {
+                           "assembled":  "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297",
+                           "modules":  "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399"
+                       },
+    "evidence":  [
+                     {
+                         "check":  "全片视频",
+                         "path":  "out\\K2_006A01_g1_flail_L7.mp4",
+                         "sha256":  null,
+                         "exists":  false,
+                         "status":  "MISSING"
+                     },
+                     {
+                         "check":  "flail_setup",
+                         "path":  "qa\\flail_setup.json",
+                         "sha256":  "c8b46be75cae65d45ed86fb1433263e6bd683cad21ca43621404f50ea26bb90e",
+                         "exists":  true,
+                         "status":  "PRESENT_NOT_PASS"
+                     },
+                     {
+                         "check":  "flail_bake",
+                         "path":  "qa\\flail_bake.json",
+                         "sha256":  "cadbe46bb16e6e33e267b48216cf4407d966a5504705f6916dd0bbfab13c0718",
+                         "exists":  true,
+                         "status":  "PRESENT_NOT_PASS"
+                     },
+                     {
+                         "check":  "穿插摘要",
+                         "path":  "qa\\K2_006A01_g1_flail_collision_summary.json",
+                         "sha256":  "e966efd092156c97e329c7caca72d46fb9665377d7290b3763247e4aeb5790db",
+                         "exists":  true,
+                         "status":  "PRESENT_NOT_PASS"
+                     },
+                     {
+                         "check":  "穿插逐帧",
+                         "path":  "qa\\K2_006A01_g1_flail_collision_frames.csv",
+                         "sha256":  null,
+                         "exists":  false,
+                         "status":  "MISSING"
+                     },
+                     {
+                         "check":  "俯视S01",
+                         "path":  "out\\K2_006A01_g1_flail_top_S01.png",
+                         "sha256":  null,
+                         "exists":  false,
+                         "status":  "MISSING"
+                     },
+                     {
+                         "check":  "俯视S02",
+                         "path":  "out\\K2_006A01_g1_flail_top_S02.png",
+                         "sha256":  null,
+                         "exists":  false,
+                         "status":  "MISSING"
+                     },
+                     {
+                         "check":  "俯视S03",
+                         "path":  "out\\K2_006A01_g1_flail_top_S03.png",
+                         "sha256":  null,
+                         "exists":  false,
+                         "status":  "MISSING"
+                     },
+                     {
+                         "check":  "俯视总览",
+                         "path":  "out\\K2_006A01_g1_flail_top_overview.png",
+                         "sha256":  null,
+                         "exists":  false,
+                         "status":  "MISSING"
+                     },
+                     {
+                         "check":  "并排S01",
+                         "path":  "out\\compare\\K2_006A01_g1_flail_S01_sidebyside.png",
+                         "sha256":  null,
+                         "exists":  false,
+                         "status":  "MISSING"
+                     },
+                     {
+                         "check":  "并排S02",
+                         "path":  "out\\compare\\K2_006A01_g1_flail_S02_sidebyside.png",
+                         "sha256":  null,
+                         "exists":  false,
+                         "status":  "MISSING"
+                     },
+                     {
+                         "check":  "并排S03",
+                         "path":  "out\\compare\\K2_006A01_g1_flail_S03_sidebyside.png",
+                         "sha256":  null,
+                         "exists":  false,
+                         "status":  "MISSING"
+                     },
+                     {
+                         "check":  "greybox_review",
+                         "path":  "qa\\greybox_review.json",
+                         "sha256":  "ff5d36023bd83eea4ad03cf01f40673235676ea3e488cdd3808f4e2dd2eb6011",
+                         "exists":  true,
+                         "status":  "PRESENT_NOT_PASS"
+                     },
+                     {
+                         "check":  "camera_vs_ref",
+                         "path":  "qa\\camera_vs_ref.json",
+                         "sha256":  "14c13471edb7c91b5be494f79c68c176afd26731388fd31eed466b31f23db568",
+                         "exists":  true,
+                         "status":  "PRESENT_NOT_PASS"
+                     },
+                     {
+                         "check":  "g5_playback",
+                         "path":  "qa\\g5_playback.json",
+                         "sha256":  "38e6861c48e774877ab7bf69993b91955140dd7d7406fa8503dcae05da8fffe6",
+                         "exists":  true,
+                         "status":  "PRESENT_NOT_PASS"
+                     },
+                     {
+                         "check":  "g5_start",
+                         "path":  "qa\\g5_playback\\start.png",
+                         "sha256":  null,
+                         "exists":  false,
+                         "status":  "MISSING"
+                     },
+                     {
+                         "check":  "g5_end",
+                         "path":  "qa\\g5_playback\\end.png",
+                         "sha256":  null,
+                         "exists":  false,
+                         "status":  "MISSING"
+                     },
+                     {
+                         "check":  "工作复制件",
+                         "path":  "work\\K2_006A01_greybox_g1_flail.blend",
+                         "sha256":  "3ad2ac9b571f0cf181189b59293a002b5a73c6cf2080002a43cc7e7582387c23",
+                         "exists":  true,
+                         "status":  "PRESENT_NOT_PASS"
+                     },
+                     {
+                         "check":  "母文件开工前 SHA",
+                         "path":  "qa\\base_sha_before.json",
+                         "sha256":  "527e7d641ae1fca2bea1f097bd8bfe57128b033ba3cec6064634db3a12d25d8c",
+                         "exists":  true,
+                         "status":  "PRESENT_NOT_PASS"
+                     },
+                     {
+                         "check":  "母文件收尾后 SHA",
+                         "path":  "qa\\base_sha_after.json",
+                         "sha256":  "0756f344a771a3c24471d1148252026d7cb443809ac5145abe0a48c726c3e28b",
+                         "exists":  true,
+                         "status":  "PRESENT_NOT_PASS"
+                     },
+                     {
+                         "check":  "阶段状态",
+                         "path":  "STATUS.md",
+                         "sha256":  "8618c0663c93e9908ffcaaf1fb3642fa61abbbb9c94801e10dd684289108fd3e",
+                         "exists":  true,
+                         "status":  "PRESENT_NOT_PASS"
+                     },
+                     {
+                         "check":  "宿主错误证据",
+                         "path":  "qa\\host_failure.json",
+                         "sha256":  "4b3cf7ee4384c23ce7934d707d2bfffecb80d298120f4c9a41b7826b25f409fc",
+                         "exists":  true
+                     },
+                     {
+                         "check":  "宿主日志",
+                         "path":  "logs\\mcp_host_20261113_233451.log",
+                         "sha256":  "60c6cba26e67ff25e38fb301456177c194dd6377d2e90f8651e4b26e254eda2a",
+                         "exists":  true
+                     },
+                     {
+                         "check":  "宿主错误日志",
+                         "path":  "logs\\mcp_host_20261113_233451.log.err",
+                         "sha256":  "1f5856c81bb994656fff3b572ea0fd7f5f477f0b9cb6b3dce69cc90ee9aa4990",
+                         "exists":  true
+                     }
+                 ],
+    "failures":  [
+                     "Blender host crashed during setup; work file unchanged.",
+                     "Flail simulation, bake, film and G5 were not completed."
+                 ],
+    "missing_evidence":  [
+                             "out/K2_006A01_g1_flail_L7.mp4",
+                             "qa/K2_006A01_g1_flail_collision_frames.csv",
+                             "out/K2_006A01_g1_flail_top_S01.png",
+                             "out/K2_006A01_g1_flail_top_S02.png",
+                             "out/K2_006A01_g1_flail_top_S03.png",
+                             "out/K2_006A01_g1_flail_top_overview.png",
+                             "out/compare/K2_006A01_g1_flail_S01_sidebyside.png",
+                             "out/compare/K2_006A01_g1_flail_S02_sidebyside.png",
+                             "out/compare/K2_006A01_g1_flail_S03_sidebyside.png",
+                             "qa/g5_playback/start.png",
+                             "qa/g5_playback/end.png"
+                         ],
+    "finished_at":  "2026-11-13T23:41:34.044206+08:00",
+    "runner_fail_reasons":  [
+                                "codex result=FAIL",
+                                "missing C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail\\out\\K2_006A01_g1_flail_L7.mp4",
+                                "missing C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail\\qa\\K2_006A01_g1_flail_collision_frames.csv",
+                                "missing C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail\\out\\K2_006A01_g1_flail_top_S01.png",
+                                "missing C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail\\out\\K2_006A01_g1_flail_top_S02.png",
+                                "missing C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail\\out\\K2_006A01_g1_flail_top_S03.png",
+                                "missing C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail\\out\\K2_006A01_g1_flail_top_overview.png",
+                                "missing C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail\\out\\compare\\K2_006A01_g1_flail_S01_sidebyside.png",
+                                "missing C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail\\out\\compare\\K2_006A01_g1_flail_S02_sidebyside.png",
+                                "missing C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail\\out\\compare\\K2_006A01_g1_flail_S03_sidebyside.png",
+                                "missing C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail\\qa\\g5_playback\\start.png",
+                                "missing C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail\\qa\\g5_playback\\end.png",
+                                "stale (older than session) C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail\\work\\K2_006A01_greybox_g1_flail.blend",
+                                "required file missing: out\\K2_006A01_g1_flail_L7.mp4",
+                                "required file missing: qa\\K2_006A01_g1_flail_collision_frames.csv",
+                                "required file missing: out\\K2_006A01_g1_flail_top_S01.png",
+                                "required file missing: out\\K2_006A01_g1_flail_top_S02.png",
+                                "required file missing: out\\K2_006A01_g1_flail_top_S03.png",
+                                "required file missing: out\\K2_006A01_g1_flail_top_overview.png",
+                                "required file missing: out\\compare\\K2_006A01_g1_flail_S01_sidebyside.png",
+                                "required file missing: out\\compare\\K2_006A01_g1_flail_S02_sidebyside.png",
+                                "required file missing: out\\compare\\K2_006A01_g1_flail_S03_sidebyside.png",
+                                "required file missing: qa\\g5_playback\\start.png",
+                                "required file missing: qa\\g5_playback\\end.png",
+                                "collision summary missing hits",
+                                "g5 command missing required mute/sync flags",
+                                "g5_playback muted/silent not true",
+                                "g5_playback needs start and end screenshots",
+                                "g5 silent_playback.performed is not true",
+                                "wall_clock_sec=0 \u003c 9.0"
+                            ]
+}

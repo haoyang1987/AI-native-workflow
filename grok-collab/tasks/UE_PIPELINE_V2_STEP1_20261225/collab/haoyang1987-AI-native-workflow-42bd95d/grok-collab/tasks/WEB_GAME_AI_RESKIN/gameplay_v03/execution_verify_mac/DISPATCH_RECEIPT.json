@@ -1,0 +1,121 @@
+{
+  "stage": "VERIFY_MAC",
+  "status": "HEADER_OK_ENQUEUED",
+  "note": "本阶段只入队并实核HEADER后交回；未等完整核验，未出包，未录屏，未重开制作，未自建例程，未换回公司PC，未启T-2。这是入队收据，不是能玩结论。父端须按HEADER_OK建立唯一90分钟截止并交Jarvis。",
+  "machine": "HaoyangMacBook Pro",
+  "machineId": "1c4e281f-300d-4b31-ae1e-6f044a08cd59",
+  "workdir": "/Users/zhaohaoyang/Documents/Codex/2026-11-26/web_game_ai_reskin_006_demo_v03/verify_mac",
+  "package_path_readonly": "/Users/zhaohaoyang/Documents/Codex/2026-11-26/web_game_ai_reskin_006_demo_v03/app/",
+  "build": "006-v0.3-5e9a02611304cdf9",
+  "session_id": "01a21712-3dba-7711-8144-63918b931be0",
+  "new_session_not_resume": true,
+  "not_resume_of": [
+    "01a2132e-7901-7de0-81b1-5f3796ac5fef",
+    "01a21690-6238-7802-8833-26732f344957",
+    "01a21183-1952-73e0-a5c8-a4a4b260f731"
+  ],
+  "codex_exe": "/Users/zhaohaoyang/.local/bin/codex",
+  "codex_version": "codex-cli 0.169.0",
+  "cli_version_header": "0.169.0",
+  "launch_command": "codex exec -m gpt-6.2-astra -c model_reasoning_effort=\"ultra\" -c service_tier=\"default\" -C /Users/zhaohaoyang/Documents/Codex/2026-11-26/web_game_ai_reskin_006_demo_v03/verify_mac -s workspace-write --skip-git-repo-check",
+  "launch_flags": {
+    "exec": true,
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra",
+    "service_tier": "default",
+    "sandbox_cli": "workspace-write",
+    "skip_git_repo_check": true,
+    "priority_forbidden": true,
+    "windows_sandbox": false,
+    "danger_full_access": false,
+    "bypass_approvals": false,
+    "ignore_user_config": false,
+    "network_access_override": false
+  },
+  "runner_pid": 41881,
+  "codex_pid": 41946,
+  "runner_alive_at_receipt": true,
+  "codex_alive_at_receipt": true,
+  "header_ok_time": "2026-11-26T16:56:46+08:00",
+  "deadline_time": "2026-11-26T18:26:46+08:00",
+  "timezone": "Asia/Shanghai",
+  "deadline_rule": "unique 90 minutes from HEADER_OK; do not invent; parent creates the only fallback routine; this agent did not create a routine",
+  "verified": {
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra",
+    "service_tier": "default",
+    "service_tier_source": "rollout",
+    "sandbox": "workspace-write [workdir, /tmp, $TMPDIR]",
+    "sandbox_type": "workspace-write",
+    "workdir_write": true,
+    "not_readonly": true,
+    "not_danger_full_access": true,
+    "approval": "never",
+    "header_ok": true,
+    "header_errors": [],
+    "header_sha256": "b0157d54456a44fc050ab0940d11114bded2fe32a8f9cef531083b34d702321b",
+    "rollout_path": "/Users/zhaohaoyang/.codex/sessions/2026/11/26/rollout-2026-11-26T16-56-44-01a21712-3dba-7711-8144-63918b931be0.jsonl",
+    "mcp_authrequired_errors_present": true,
+    "mcp_authrequired_note": "与既有 Mac K2_SKIN 同类 Cloudflare MCP AuthRequired 日志；会话已继续读取 BRIEF/APPROVAL，不视为 HEADER 失败或策略拒绝。"
+  },
+  "brief": {
+    "pre_deadline_sha256": "169b0c67d5f2662bcb1f8bd01a03ac1d141463cccbcedaeb1dec03d25980b505",
+    "after_deadline_append_sha256": "4b6993284d6176c027a7ce2503f85e615e90d32cd4546cc88f576bae18873476",
+    "body_unchanged_except_deadline_append": true,
+    "approval_sha256": "8dc833e0ff33f178fffe64c53c6f5a5d6a6d2ad1f8b87395ef40576f8beedc12",
+    "prompt_sha256": "7a8045d3fd92e51d01dedd2735f6c20ef8c938c39bb740374983889a6972a9d6",
+    "config_approved_snapshot_sha256": "90f61c67fe504c87a9a97a12175599a48a90c1f75df4ec43c38de57ec270862e",
+    "v03_loop_acceptance_sha256": "950cfeadd414648690f56552aa25788781567524389aaaa3d06bea94a0c73ef9"
+  },
+  "runner": {
+    "run_verify_mac_sh": "/Users/zhaohaoyang/Documents/Codex/2026-11-26/web_game_ai_reskin_006_demo_v03/verify_mac/runner/run_verify_mac.sh",
+    "run_verify_mac_sha256": "edb0a616fd0d19c132ea25ac0915bf3c97d3579d5ed83f6afc86e9356c6e3681",
+    "header_verify_py_sha256": "aad58e0dde21219771884d7afdfaeb3b75921a6e35bc992e101e0365e8ea907e",
+    "preflight_app_py_sha256": "4494cc06934cea9ea4e3b454ffeb6003489960cbe88cd29963b237137ab018bd",
+    "exit_validate_py_sha256": "a6669cdb3d61b855dbcb0af55217a5bea3a421f68eb18f987e2f68083fc56b45",
+    "old_run_modify_py_not_used": true,
+    "old_run_verify_py_not_used": true
+  },
+  "app_sha_unchanged": {
+    "config.json": "82b5c6442a70a293a0fcddb06b057b99671802dfb9bf43f2ea4fd404e9c5d4ed",
+    "serve.mjs": "092f9d10fe06afacc6a3ad10b3a3aaf15c2c57855f81af4e88fdcd5e7900dced",
+    "index.html": "ac9b76d8777e070c35148f54793094b41714cd35c1370b3f7dd70bbdeb083e8d",
+    "src/version.js": "11d775874f5febba103c782246e41dab3e54f58f1d779727035d7beb2daa00da",
+    "src/main.js": "25e08924eb0562985087a5f4fc2f14931be3adf872b17b98a7ac0b03f460c028",
+    "zip": "d848109d5b2b28067ea2520df80f72c63ac13071991c24f7e93381405f38b899"
+  },
+  "official_old_exits_not_rewritten": {
+    "note": "本轮未触碰公司 PC 正式旗",
+    "EXIT_MODIFY.json": "75cb1a93e5a84a3389f5ce08ca128bdf68ce8b6943bf315ffcbf941b136b6ba1",
+    "EXIT_VERIFY.json": "545ec17ddf8cb2916dd4262e9d7bc6d3d9a8cfcbef2e7de140788bbe73b31ff2"
+  },
+  "lock": {
+    "stale_k2skin_pids_confirmed_dead": [
+      "83082",
+      "83114"
+    ],
+    "stale_lock_backup": "/workspace/tasks/WEB_GAME_AI_RESKIN/RUNNING.lock.stale_k2skin_20261126_165250",
+    "stale_lock_backup_sha256": "d05eb7d7c7def43f8b1e0ef9dcdc54f34cbd6379d2e0d79005545b9a28562412",
+    "stale_session": "01a21183-1952-73e0-a5c8-a4a4b260f731",
+    "box_lock": "/workspace/tasks/WEB_GAME_AI_RESKIN/RUNNING.lock",
+    "mac_lock": "/Users/zhaohaoyang/Documents/Codex/2026-11-26/web_game_ai_reskin_006_demo_v03/verify_mac/RUNNING.lock",
+    "stage": "VERIFY_MAC",
+    "hop": 1,
+    "unrelated_stale_mac_lock": "/Users/zhaohaoyang/Documents/Codex/2026-11-19/NETPUB_GATE_COURSE/RUNNING.lock (stage S0, heartbeat 2026-11-19, pid 12940 dead; not taken over)",
+    "no_live_lock_in_verify_mac_before_start": true,
+    "v02_dir_not_overwritten": "/Users/zhaohaoyang/Documents/Codex/2026-11-25/web_game_ai_reskin_006_demo_v02_k2skin/"
+  },
+  "authorization": {
+    "jarvis_session_id": "5e70bd5f-a81f-454e-ae5d-468c4aafcecc",
+    "transcript_positions": [
+      6482,
+      6914
+    ],
+    "user_answers": [
+      "先核验现状，确认能玩再出包录屏。",
+      "别诊断了，继续推进吧"
+    ],
+    "venue": "Mac only; not company PC",
+    "parent_readtranscript_checked": true
+  }
+}

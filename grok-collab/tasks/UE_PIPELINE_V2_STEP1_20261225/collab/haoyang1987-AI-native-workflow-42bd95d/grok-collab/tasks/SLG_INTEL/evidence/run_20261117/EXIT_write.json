@@ -1,0 +1,33 @@
+{
+  "result": "PASS",
+  "session": "slg20261117_write",
+  "stage": "write",
+  "evidence": [
+    {
+      "check": "日报正文",
+      "path": "C:\\Users\\Administrator\\slg_intel\\run_20261117\\reports\\slg_intel_20261117.md",
+      "sha256": "c151cc6f14c5ca284cd2ea622a2eea8d02579a92d399af0192a1d1c72575fc72"
+    },
+    {
+      "check": "日报附录",
+      "path": "C:\\Users\\Administrator\\slg_intel\\run_20261117\\reports\\slg_intel_20261117_appendix.md",
+      "sha256": "5acca66188074ce3d20c53e6493b65c8b407ec6d623804d3690734189ef8a0e4"
+    },
+    {
+      "check": "自检",
+      "path": "C:\\Users\\Administrator\\slg_intel\\run_20261117\\reports\\selfcheck_20261117.txt",
+      "sha256": "2236d8f2a6549e1074bd7ab428c7ba5c4dd5f31acb4f06e33ab13e7853eaff2b"
+    },
+    {
+      "check": "观看链接核验",
+      "path": "C:\\Users\\Administrator\\slg_intel\\run_20261117\\work\\write_evidence\\link_checks.json",
+      "sha256": "b0208351e93c05ef7e6c0683e4d8d8f6a24f763da40edac837990dd6aada1650"
+    },
+    {
+      "check": "筛选与去重台账",
+      "path": "C:\\Users\\Administrator\\slg_intel\\run_20261117\\work\\write_evidence\\selection_audit.json",
+      "sha256": "4cbf5dd5b43d7dd4a5598b483356c488bdc494d4aed9a2bd21cfe1f83dafc517"
+    }
+  ],
+  "notes": "执行时机器时间：2026-11-17T07:37:18.020379+08:00；日报 7 条，其中已核可打开的视频原型 7 条；正文与附录均已落盘，自检全部通过；无转派、无周报、无补抓，仅对已抓候选做观看页轻量核验。"
+}

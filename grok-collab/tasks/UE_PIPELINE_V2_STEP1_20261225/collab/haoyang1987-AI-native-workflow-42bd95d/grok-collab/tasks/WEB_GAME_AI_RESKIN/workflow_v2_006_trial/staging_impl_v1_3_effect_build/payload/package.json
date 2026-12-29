@@ -1,0 +1,20 @@
+{
+  "name": "006-split-alley-implement",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "verify": "node tools/verify.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "0.19.3",
+    "three": "0.179.1"
+  },
+  "devDependencies": {
+    "playwright-core": "1.58.2"
+  }
+}

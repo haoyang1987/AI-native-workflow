@@ -1,0 +1,23 @@
+K2_SCN01 v3e_r9_corridor_r1 PROMOTE phase C (backup + clearance fix + promote assembled into mother). Tier: gpt-6-astra ultra.
+Roots: R=C:\Users\Administrator\k2_scn01 ; W=R\v3e_r9_corridor_r1 ; M=R\v3e_r9_build .
+Authority: W\BRIEF.md (hao yang 2026-11-01: corridor r1 PASS and promote into mother).
+READ-ONLY: R\v3e_build\, D:\K2_AssetLib\_src, D:\k2_unpack, any _UE source. Do NOT touch KOA track2 outputs. No Seedance. Never kill processes. Blender only "--background --factory-startup" with logs in W\logs. No sleep/wait/polling.
+
+Known facts:
+- Mother assembled currently SHA dd325ecd673f4404ac8d58695f8debdcdc03703e4fc4253fe68ceca817dfd13b at M\K2_SCN01_assembled_v3e_r9.blend
+- Mother modules SHA 17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399 at M\K2_SCN01_modules_v3e_r9.blend (UNCHANGED this round: corridor geometry lives only in assembled; do NOT modify modules)
+- Corridor working copy W\K2_SCN01_assembled_v3e_r9_corridor_r1.blend SHA CEAC41F026EFB6D2CDD2EF3BD3FA084414C757F14E844D5EC0DB32FDFC5EF801
+- Prior min clearance 0.072m at end vs R1C_CHAIN_DOOR_LOCK; target >=0.15m (capsule radius 0.35m; use same clearance definition as prior collision_summary)
+
+Steps:
+1. Verify mother SHA still dd325ecd... / 17e24117... Write W\qa\promote_base_sha_before.json. Abort if mismatch.
+2. Backup mother assembled (copy, do not move) to BOTH:
+   - M\_backup_pre_corridor\K2_SCN01_assembled_v3e_r9_pre_corridor.blend
+   - W\backup\K2_SCN01_assembled_v3e_r9_pre_corridor.blend
+   Record SHA+bytes+paths in W\qa\promote_backup.json.
+3. Clearance fix ON A WORKING COPY first: copy corridor assembled to W\K2_SCN01_assembled_v3e_r9_corridor_r1_promote.blend. Adjust walk end / camera end / agent end so min clearance to R1C_CHAIN_DOOR_LOCK (and other solids) along the walk path is >=0.15m every sample. Prefer shortening the path stop about 0.1-0.2m before the lock (do NOT move street/frozen route objects; do NOT expand perimeter). Optionally nudge lock/door only if path stop alone cannot reach 0.15m. Grey materials only. Keep all R1C_* objects.
+4. Collision precheck on the promote blend (same capsule r=0.35 h=1.7, samples along path): hits=0, tight=0, min_clearance_m >=0.15. Write W\qa\collision_precheck_promote.json. Iterate up to 3 times if needed.
+5. Promote: ONLY after precheck passes, copy W\K2_SCN01_assembled_v3e_r9_corridor_r1_promote.blend over M\K2_SCN01_assembled_v3e_r9.blend (overwrite mother assembled). Do NOT overwrite modules. Do NOT delete the backup.
+6. Write W\qa\promote_base_sha_after_copy.json with new mother assembled SHA and confirm modules SHA still 17e24117.... Write W\logs\PHASE_PROMOTE_C_DONE.flag text "done".
+7. Do not write Chinese STATUS. Do not start Seedance. Do not render long walkthrough in this phase (phase R does that).
+Final message: ASCII English summary with backup path, old/new assembled SHA, modules unchanged proof, min_clearance after fix.

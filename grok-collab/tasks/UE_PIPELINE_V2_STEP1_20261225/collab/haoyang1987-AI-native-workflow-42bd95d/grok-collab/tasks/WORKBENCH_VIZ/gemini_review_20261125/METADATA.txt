@@ -1,0 +1,74 @@
+GEMINI_PUBLIC_BRIEF 去敏与来源说明
+目录：/workspace/tasks/WORKBENCH_VIZ/gemini_review_20261125/
+稿件：GEMINI_PUBLIC_BRIEF.txt
+用途：仅供粘贴到外部模型做独立评审；本文件不粘贴给外部模型。
+日期：2026-11-25（Asia/Shanghai）
+范围：只写稿，未提交、未开浏览器、未改现网看板、未改规则。
+
+一、来源清单（只读）
+
+1. 用户原话与意图（本轮对话，2026-11-25）
+   - 不是要做扣子那类可视化应用工作流；在思考自身工作流的优化与迭代。
+   - 「之前我们做的监控看板说实话并不直观，我也没怎么看过」。
+   - 参考形态：扣子工作流画布（节点状态/耗时、右侧实时输出、试运行）、AI 短剧画布、模拟 AI 执行过程的可视化网站。
+   - 要求把历史背景和工作流模式一并送审。
+
+2. 规则与协作模式
+   - /workspace/tasks/_rules/AGENTS.md（升级规则、授权、模型路由与重活交 Codex、沟通与飞书推送、任务卡为准、完成后通知与一次性截止例程、机器满载换机、抽查与定稿）
+   - /workspace/tasks/_rules/README.md（四层结构、读取矩阵、技能用途）
+   - /workspace/tasks/_rules/TRIAL_20261118.md（统一入口、通知与阅读负担、程序通过不等于业务完成、不撤并岗位）
+   - /workspace/tasks/_rules/START.md（三层规则入口，仅作背景）
+   - /workspace/tasks/_rules/CHANGELOG.md（每日课题汇总入规则、一次性通知等补记）
+   - /workspace/tasks/_rules/skills/codex-dispatch/SKILL.md（派活、一次截止、禁周期征询）
+   - /workspace/tasks/_rules/skills/haoyang-decision-card/SKILL.md（拍板走对话选择卡，即时通讯卡片不放选择按钮）
+   - /workspace/digest/daily/FORMAT.md（每日课题汇总版式；约早上 10 点的时点核自 daily/topic_*.md 的例程窗口，如 10:00 / 09:51）
+   - /workspace/gh/AI-native-workflow/grok-collab/roles/README.md（岗位与课题群名单，公开稿只用通用职能名）
+
+3. 看板与工作台
+   - /workspace/tasks/AI_BOARD/TASK.md（定位三问、用户原话、S2/S3 上线过程；卡内记录止于 2026-11-05 14:25 部署）
+   - /workspace/tasks/AI_BOARD/DATA_SCHEMA.md、BRIEF_AI_BOARD_S2.md、BRIEF_AI_BOARD_S3.md
+   - /workspace/tasks/AI_APP_LANDSCAPE/workbench_S2_spec.md（只读指挥台规格、三区结构、刷新、不做派活）
+   - /workspace/side-tools/ai-board/public/index.html 与 data.json（只提取页面文案、分区结构和顶层计数；不把任务编号、会话、路径写入公开稿）
+   - /workspace/digest/daily/topic_20261106.md（仅核「已上线并完成后续分段显示部署」这一事实）
+
+4. 近期原则与模型分工
+   - /workspace/tasks/WEB_GAME_AI_RESKIN/agent_setup/ROLE.md（调研/创意/灵感/UI 由外部模型独立出稿再择优合并；Codex 偏实现校验；不把某轮过门或阶段结束当最终交付）
+   - /workspace/tasks/SLG_CREATIVE_TREND/TASK.md 中 2026-11-24 21:48 条（总控须以第一性原理看待任务，持续推进直到达成目标；不把停在本轮边界当成交付）
+
+5. 外部信息消化试点（公开稿只点到「与指挥台不是同一件事」）
+   - /workspace/tasks/AI_APP_LANDSCAPE/inputs/reports/digest_pilot_learn_biz_20261103.md
+
+6. 参考格式（只学结构，不照抄话题）
+   - /workspace/side-tools/eng-echo/gemini_review_20261125/GEMINI_PUBLIC_BRIEF.txt
+
+二、去敏说明（公开稿已做）
+
+- 不写公司名、员工姓名、邮箱、open_id、机器 ID、会话 ID、SHA、token、内网地址、即时通讯群 ID。
+- 用户在内部的称呼改为「用户」；总控与各岗位只用职能名。
+- 域名、加锁访问方式和具体账号不写；只写「已有一个加锁的个人网页看板」。
+- 未发布游戏/素材的具体玩法、内部项目代号的展开、投放数据、ROI、内部文档或 UX 报告摘要不写。长任务只用通用类型。
+- 快照中的任务列表、负责人、结论原文、异常正文未写入公开稿；仅用约数说明库存密度（约二十条事项、异常条数与事项总数相当、当时运行中很少）。
+- 机器写作「公司台式电脑 / 家里电脑 / 笔记本」，不写主机名或路径。
+- 即时通讯产品在公开稿写「即时通讯」；对话选择卡不绑定具体聊天产品品牌（稿中保留「扣子」「Codex」等用户已主动作为参照的通用工具名）。
+- 「过门当成交付」在公开稿表述为：停在阶段边界或机器验收通过，都不等于已经交付。这是对任务卡原话与既有规则（程序通过不等于业务完成、技术通过不代替视觉验收或定稿）的合并转述，不是单条逐字引用。
+
+三、本次没有写入公开稿的敏感项或过细项
+
+- 看板域名、访问控制配置、部署脚本、回滚版本与刷新脚本路径。
+- 任何机器名、machineId、用户目录、会话 UUID、PID、SHA、飞书 message_id / open_id、邮箱。
+- 各课题真实编号、未发布玩法名称、参考片与包名、市场调研对象与榜单细节、投放/ROI/样本量表。
+- 岗位人员 id、课题群 id、内部仓库名与同步脚本。
+- Gemini 档位、限额分钟数、账号类型，以及其它外部模型会话地址（公开稿只写「独立的外部模型」和「额度偏紧」）。
+- 外部信息消化试点的信源清单、业务口径与公司背景句。
+- 现网 data.json 里的单卡字段值、异常文案、任务卡 HTML 正文。
+- 旧风格图、设计 skill 名称、未采用的另一套任务系统接入方案的实现细节。
+- 用户本人姓名与联系方式。
+
+四、资料缺口（未核到则未编造）
+
+- 上线后的打开次数/停留等使用数据：未找到。
+- 「为什么不好用」的正式复盘：除用户本次口头反馈外，任务卡在后续功能部署之后没有再记新的界面结论。
+- 「笔记本专门跑需用户身份的事」并无单条逐字规则；公开稿按实际用法概括为：重执行优先公司电脑，登录态或需接到用户已有会话的工作常见放在家里电脑或笔记本。
+- 即时通讯「总看板」的当前页面未在本次直读，只依据规则条文（只放链接和一句结论）。
+- 用户提到的短剧画布、执行可视化网站，本次未打开、未点名具体产品；请评审模型按公开常识借鉴，不要把未给的产品细节当成已核实材料。
+- 每日简报「约早上 10 点」来自例程窗口记录，不是写死在 FORMAT.md 里的一条钟点规定。

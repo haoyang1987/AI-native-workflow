@@ -1,0 +1,49 @@
+# BRIEF · K2_006A01 G1_FLAIL r18（仅开放七块椅碎片释放后轨迹使其落地，保留 F238 接触、F239 释放及原验收门）
+## 0 目标／授权／当前状态
+浩洋于 2026-11-24 23:10 Asia/Shanghai 亲自回答选择卡 t1321s5993，原话：「仅开放 CHAIR_OFFICE.004 的 000、001、100、101、111、200、201 七块释放后轨迹，使其落地。保留 F238 接触、F239 释放及原验收门。」父端已写入本卡。授权据此接续 r18。允许在这七块释放后落地轨迹内挑选合理最小改值，不把同一范围内的技术选值再变成非必要审批。若需改墙、角色、铁球、完整椅或其未碎装配位置、其它家具松开时机、已落地四块的落点、母版或任何验收阈值，立即停写最小 ASK，不能自己批。
+r17 官方截止核收为 ASK（2026-11-24 22:56 Asia/Shanghai），不得改口 PASS。ASK id=006-G1_FLAIL-r17-01。r10/r11/r12/r13/r14/r15/r16/r17 官方 ASK 全部保留。本轮选择卡答复的是放开这七块释放后落地轨迹，不是把 r17 改口为 PASS。
+owner=Jarvis，hop=1，阶段 G1_FLAIL r18。拟新 W=`C:\Users\Administrator\k2_replica\K2_006A01_greybox_g1_flail_r18`。新 session，禁 resume r17 `01a20dbb-60c0-76a1-bc94-b785b648408c` 或更早会话。拟选模型 6.2 astra ultra（原因：家具碎块飞出/坠地属物理修复，与 r17 同档），禁 priority，速度 default；实际模型标识待用目标机清单核 HEADER，不猜标识、不静默降级。HEADER speed 字段若为 not_in_header，以 runner -Speed default 与 lock/service_tier 交叉确认为准，不得声称 HEADER 自身显示了 default。
+只读本 BRIEF、AGENTS§6、K2、两 skill 全文，不读 TASK 全历史。规则`/workspace/tasks/_rules/AGENTS.md`=62a20e2fb0109303223de45dca7b905c019bdee96cb6f3757e47e9ca1a3e3acd；`K2.md`=6e0eb753a21f6647ee2fbc77847f207b21dfcc562028434f976cd2dfc40c6505；`codex-dispatch`=bc55aa87a2de7cccb840165f002cc3d5ac76e53f219069322bd1c700b23d1729；`blender-greybox-delivery`=e33af2a4fa7441e30ad2fb15f8691abc033ddaff962a5c2e48c918288158f16e。不改中央规则/repo/母版。停在本轮 9 秒手机 H.264 灰模 G5；不开 Seedance、不拼整片/其它关卡、不上传发布。不动 007 副本或宿主。007 RG6 已准备但不在本轮启动。
+截止自 HEADER_OK 起 90 分钟，到时仅一个一次性例程由父端建。派活岗不轮询 EXIT、不自建例程、不发用户/岗位消息。
+## 1 启动前资源与锁
+r17 官方结果 ASK。EXIT=e5adbf3cfd0efe8477fbd1b890e071764fab8b80e920258e630feb6b132f026a；ASK=10e9648dd94a1e722cd34aba8666298b2fbeb7dddde2c9f14d60cb6231975629；validation=111c0ea725fffac0c54ff6239bb5fb179f4844b3ed7745c8ce60e9cea66251ca；STATUS=654b3c259b747bf2f7867a363966e5877e2b94424261dd2cd2393481f7d14e39；runner_gate=f3007461ff5159de40c90a7a20238930b0e406a6911d1e676bd1b27e940b2986。核收副本`/workspace/tasks/K2_006A01/_review_r17_20261124_2305/`。session=`01a20dbb-60c0-76a1-bc94-b785b648408c`，HEADER_OK=2026-11-24 21:26:13 Asia/Shanghai，EXIT 21:35:56、ASK 21:36:58、runner DONE 21:37:01（rc=0，exit=ASK），早于当时 22:56:13 截止。
+r17 锁仍为 waiting_ask，是心跳权威，在 preflight 通过前不得改写、删除：PC `C:\Users\Administrator\k2_replica\K2_006A01_greybox_g1_flail_r17\RUNNING.lock`，SHA=82a6a3faa7d923b65d4d758e0e818cbcc632bc4138c8005b0d5bc1ef4bf62197，心跳 2026-11-24 21:37:01 Asia/Shanghai。浩洋已回答该 ASK，预检通过后按批准 rename-only 唯一名归档（PC 与如有 box 镜像同一后缀，字节不得改写），然后写新 W 锁。r16 归档锁 SHA 仍为 a9934cc9ec1a145b8cbb0699c1028fbd81d43e03adfe8cfb4fb8b607924da2df，不得回写。box 核收包里的 RUNNING.lock 是副本，不得当成活锁改写。
+007 必须先核占用，再开 006：只读核 `C:\Users\Administrator\k2_replica\K2_007A01_rerender_rg5` 与拟议 RG6 目录的 EXIT/ASK/STATUS、9876 监听、Blender、006/007 命令行活进程。r17 截止核收时 runner 45788、codex 56144、宿主 5320 均已退出且 9876 无监听，但仍须现场重核。若 007 仍占 9876/Blender，或进程归属不明，006 不得启动、不得抢端口、不得强杀未知活进程，只报父端。006 与 007 不得双开单例 MCP。本轮不得启动 007 RG6。
+启动前还须现场确认：BJQJPC-0853（d812de87-cbd5-4df2-999c-d02ba6616ca1，HOST WIN-GBFB1H6D049）在线；无 Blender；006 无活任务实例；新 W 不存在；r17 锁仍为上述 SHA/state/session；起点工作副本 SHA=9e2391245935758d68f8e1358a8b073db6a9709b62578b946df0ce85d26d9f20；模型清单含 gpt-6.2-astra / ultra，service_tier default。
+## 2 输入锁与起点
+输入锁：准备主本`/workspace/tasks/K2_006A01/_pc_stage_g1_flail_r18/INPUT_LOCKS_r18.json`；拷入新 W `ref/INPUT_LOCKS_r18.json`，preflight 重核所有带 pc_path 项。可从 r17 锁表派生，路径/阶段改为 r18，冻结 SHA 不得改；起点工作副本改为 r17 修复版 SHA。
+权威起点（PC，box 不是完整镜像）：`C:\Users\Administrator\k2_replica\K2_006A01_greybox_g1_flail_r17\work\K2_006A01_greybox_g1_flail.blend`=9e2391245935758d68f8e1358a8b073db6a9709b62578b946df0ce85d26d9f20（r17 修复版：完整椅已平移，F238 已接触，F239 已释放，四块已落地停稳）。只读复制 r17 工作树及依赖到新 W，先核源/副本 SHA 再操作；禁止写入、覆盖、移动 r17/r16/r15/r14/r13/r12/r11/r10 及更早工程与缓存。
+历史冻结（现场复核）：r17 修复版 9e2391245935758d68f8e1358a8b073db6a9709b62578b946df0ce85d26d9f20；r16/r15 工作副本 d43e611edfe26617cb717e63e413328b7eb1314b901d76257b810c9e046c6ac7；r14 工作副本 2ca173ffe1cb24d26491506b4c0a71f3f46f1140547fbd8991d300c5ba0c01dc；r13/r12 工作副本 86ac8612dd276e859da6eca91cb12b2e29bdb5de4408bec1645515c72a03b3cb；r10/r11 转换前备份 16f6627be1a01c2941d1824fd63d0773867688a6db290d3351fa7f402900d6a8。r17 waiting_ask 锁 SHA 见 §1。r16 归档锁=a9934cc9ec1a145b8cbb0699c1028fbd81d43e03adfe8cfb4fb8b607924da2df。r15 归档锁=2dc05daa7deb5a0de344863fd37b36dc48eb1a6e4ddcf3fffca4cef3d61f0c8c。
+矩阵回归分三组，见 §4.3。原`world_matrices.npy`=9e157bfa02d7c6dca4af9aebebffabd415d46ffcaedb97c2ee22ef8bc75b7ea0 的原字节仍须拷入新 W/qa/pre_keyframe_matrices/，禁重采样覆盖该 pre。r17 post=`qa/post_keyframe_matrices.npy`=e2fcfa4a47a9d41951c5562851854e775e2197de6dec401ce70e9d4557a09f17，只读拷入作为 r17 已批变化的冻结对照，禁改写。本轮 post 必须对 r18 修复版实际求值。
+母版只读：assembled=9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297；modules=17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399。参考片=42b4b556de141650619f554216766f2009a2b0a81eb9759b12ba24e71797f671。
+Blender 5.2.4 LTS：`C:\Users\Administrator\blender\blender-5.2.4-windows-x64\blender.exe`，exe SHA=ece17e3783653d1cccb809526fb52637d86b934ca0a31716e446fcf79787c436，官方包 SHA=bbd78f8931dc940444da4ff2983374930f9f5c092ae0e330588e9760bb9d967c。Codex 新 W 宿主 --background --factory-startup；ACCESS_VIOLATION/WinError10054 立即 FAIL 留日志，不重开，禁回退 5.2.1。
+原胶囊检测只读源：r6_collision.py=3f7cf956ff03008ff4e001d887542241d52ce82b09d92c47feb24eb169596902。家具接触定义只读源：r7_contact.py=3fb6a9217c9c34ed7713d49933cf1eddf12d8030b2693601a23d9ff4369579ef（球心到原家具表面距离减 0.52 m，间隙 ≤0 为接触）。
+r17 只读实测，必须在新 W 保持：完整椅 CHAIR_OFFICE.004 沿最近点方向平移 25.670307 mm（世界位移 0.000000, -24.529150, 7.568716 mm）；F238 间隙 -0.002344 mm，零容差三角形相交 0 对，碎块 0/12；F239 释放 12/12，释放通道未改。已落地四块不得回退：R6_Shard_DESK_WORK.001_201（F93）、R6_Shard_DESK_EXEC.001_001（F126）、R6_Shard_CHAIR_OFFICE.004_011（F269）、R6_Shard_CHAIR_OFFICE.004_211（F268），底面 Z=0.102 m，末速 0。墙击保持 r17：F104 间隙 +0.860214 mm，F105 相交 14 对、碎块 0/30，F106 释放 30/30。完整墙保持已落地值：迎球面 6.78974723815918 m，背面 7.5 m。主墙 30 块碎块静止迎球面 6.79574728012085 m，背面 7.49399995803833 m，F105 接缝 6.000041962 mm。本轮不得再改墙、这些碎块、完整椅位置或松开时机。
+## 3 冻结项／已批最小改动
+墙、角色、铁球尺寸与轨迹、相机、完整墙、主墙/DEBRIS/FRAME 碎块、母版、检测定义与精度阈值全冻结。Skeleton06 仍为 X=20.393 m（float32=20.39299964904785）、Y=6.599999904632568、Z=0。动线 S01[21.8,4.2]→[18.2,4.2]；S02→[16.5,8.2]；S03→[18.5,10.5]。相机斜俯视 PERSP 跟拍，禁 ORTHO。hand_attachment=true、grip_parent=GP_HeroRig/Wrist_R、shot_length_changed=false。不以 is_outdated 作出片硬门，也不关磁盘缓存或重仿真/手 K 来凑门。另外四件家具的接触/释放基线保持不变：DESK_WORK.002 F23/24，DESK_WORK.001 F32/33，CHAIR_OFFICE.003 F47/48，DESK_EXEC.001 F67/68。
+r17 已落地且本轮冻结：完整椅及其未碎装配的位置（平移 25.670307 mm 保持原值）；CHAIR_OFFICE.004 的松开时机（F238 接触、F239 释放 12/12，释放通道不改）；上述已落地四块的落点。不得借本轮落地修复去改椅位、松开时机或这四块。
+只允许下列一项，且只写在新 W 隔离副本。
+3.1 仅开放 CHAIR_OFFICE.004 的 000、001、100、101、111、200、201 七块在释放之后的轨迹，使其落地。对象全名：R6_Shard_CHAIR_OFFICE.004_000 / 001 / 100 / 101 / 111 / 200 / 201。r17 实测这七块沿用 r16 轨迹，F270 仍在空中且在运动：底面高出重叠地板 0.969 / 1.134 / 1.963 / 3.876 / 11.284 / 2.544 / 6.542 m，末速 5.423 / 9.239 / 10.648 / 6.971 / 10.028 / 6.542 / 5.742 m/s。抽查依据 `qa/end_support_r17.json`。
+落地判定沿用既有口径，不得放宽：XY 与至少一块地板重叠，且底面不得落到全部地板底面之下、也不得在无地板 XY 重叠时悬在全部地板顶面之上；F270 须落在地面范围内并基本静止。优先落到与来源家具相符的室内地面。参考已过门四块的落点形态（底面 Z=0.102 m，末速 0），具体落点只要满足范围、来源房间并基本静止，即为范围内技术选值，不必再批。
+只改这七块在释放之后的位置/旋转轨迹；释放前须保持 r17 已核状态（完整椅砸前完整，F239 才释放）。已过门的墙碎块、已落地四块、其余已在地面范围内的家具碎块、完整椅、角色、相机、铁球不得改。若最小所需改动会破坏 F238 接触、F239 释放、墙击/胶囊/其它冻结项，或必须改未授权对象才能落地，停止写最小 ASK，说明这七块的末态、拟议改动与冲突项，不得自行移动铁球、角色、墙、完整椅或改松开时机。
+写 qa/furniture_landing_r18.json，记录改前/改后对象、帧、落点、末速，以及对象矩阵/通道是否仅触及这七块的释放后轨迹。
+## 4 当前一步与验收（原有硬门不删不放宽）
+4.1 007 占用核清后：只读复制 r17 工作树到新 W，核源 SHA=9e2391245935758d68f8e1358a8b073db6a9709b62578b946df0ce85d26d9f20 及清单内冻结项未变；经本 W `_mcp/start_host.ps1` 自起 5.2.4 宿主。复制后、改碎块前先留工作副本 SHA，并复核完整椅平移、F238/F239、已落地四块、完整墙与主墙 30 块碎块静止迎球面仍为 §2 已落地值。
+4.2 仅按 §3.1 改这七块释放后轨迹，使其落地。
+4.3 轨迹转换回归：171 对象 × F1–270 世界矩阵本轮实际求值；上限仍为 3.814697265625e-06。必须区分三组，不得用「全部 171 对象矩阵冻结」去抵消本次已批七块运动，也不得放宽未授权对象的原硬门，更不得让 r17 已批变化在本轮回退。
+- 本轮已授权可变组：仅上述七块在释放后的运动。
+- r17 已批、本轮冻结组：完整椅及其未碎装配，以及已落地四块等 r17 已改对象；须与 r17 post（e2fcfa4a…）在上限内一致，不得回退。
+- 从未授权组：墙、角色、相机、铁球轨迹、另外四件家具的完整件与已过门碎块等；仍须相对原 pre 字节 9e157bfa… 不超过原上限。
+若未授权对象超限、r17 已批冻结组回退、非有限或缺样，不得 PASS，应 ASK。在 qa/matrix_scope_r18.json 列出三组对象名与 171 索引。派生 check_matrix 时，不改阈值本身。keyframe_bake 须如实给覆盖与 provenance，resimulated/hand_keyed 不得为 true。
+4.4 原胶囊回归：F1–270、11 角色，summary+270 行 CSV 每帧数字 hits=0，报最小净空/对象/帧；旧结果/null 不替代。hero 半径 0.14 m，命中 signed_clearance_m<-1e-6。主角对未碎授权墙相交帧=0。Skeleton06 坐标保持冻结。若因本轮已批碎块改动导致胶囊失门，停止 ASK，不缩代理、不加豁免、不改阈值。
+4.5 墙击保持已核时序，不得回退：F104 仍无提前破碎且约有 +0.86 mm 量级间隙（r17 为 0.860214 mm、0 对）；F105/3.4667s 真实相交且墙仍完整（14 对、碎块 0/30）；F106/3.5s 才释放（30/30）。contact_then_break_verified 须为 true。写 wall_impact.json。
+4.6 碎块贴合：授权墙仅 WALL_BREACH_3M_INST_000、WALL_BREACH_DEBRIS_INST_000、BREACH_FRAME_INST_000；砸前完整，接触后碎块与原墙位置衔接，主墙 30 块静止迎球面与约 6 mm 原接缝保持已落地值。本轮不得再改墙碎块。
+4.7 家具：另外四件保持原接触/释放基线且须再次实测通过。CHAIR_OFFICE.004 须保持 r17 已核：F238 真实接触之后、F239 才释放，禁止提前碎，释放通道不改。全片实证砸前完整/真实碎裂/落地；F270 全部可见家具碎块须在地面范围内并实际落地基本静止（含本轮七块与已落地四块）；furniture_break.json 的 visual_verification_completed 与 all_fragments_landed_verified 须实证 true。接触定义与落地判定不得放宽。
+4.8 链球硬门不变：可见连续单链接手柄/单头球，链长固定不瞬移；原 Bullet 抡起/惯性滞后/弧线/拉直命中回弹，禁捅刺。铁球轨迹不得改。无贴图灰阶，禁 ImageTexture。
+4.9 只有当前新修复版通过 4.3–4.8 全部前置门才渲染；不续失败版下游，不以旧视频充新，r17 因未过门故无官方 mp4 可沿用。出本轮`out/K2_006A01_g1_flail_L7.mp4`，F1–270，9.0s/270 帧/30fps/800×1000/H.264 High/无音轨（9 秒手机比例灰模），ffprobe 实测；俯视/并排/camera_vs_ref 与 greybox_review 仍按原口径，止于 G5。
+4.10 G5 派生`run_live_playback.py`仅路径改到 r18，逆向替换后须与 r15 脚本（sha256=1ada70ced4cebb06a67fc28a71cd4939eff7db1b64e7b646b469144ff9469d78）字节一致，禁改计时门/-autoexit。可见静音 1.0x 全片，媒体钟 9.0s 且首截后约 9s 墙钟，end.png 真 PNG。
+## 5 EXIT 机器门／软注／下一步
+STATUS 简体中文 UTF-8，列事实/假设/待验证、门数值/failures、路径/全 SHA、当前一步/下一步软注。
+EXIT_G1_FLAIL_r18.json 含 result/session/stage/base_sha_before/after/evidence[{check,path,sha256}]。runner 机器校验存在、SHA、mtime 晚于会话开始、与 STATUS 一致；未结 ASK 不得 PASS。ASK 另写 ASK_G1_FLAIL_r18.json，锁 state=waiting_ask 退出。
+当前一步：现场核 007/9876/Blender 占用；清空后 rename-only 归档 r17 waiting_ask 锁，在 r18 隔离副本仅按 §3.1 改七块释放后轨迹使其落地，复核 F238 接触、F239 释放、墙击、贴合、分组矩阵、胶囊及其它原门；全部通过才出 9 秒 H.264 灰模与 G5。下一步：本轮止于 G5；FAIL/ASK 由父端截止核收，不自动下一轮，不改口历史 ASK，不自动开 007 RG6。
+软注：r10–r17 官方 ASK 事实沿用，不得改口 PASS。工程起点 9e239124…。本轮不得改完整椅位置或松开时机。

@@ -1,0 +1,14 @@
+{
+  "scene_id": "KOA_12933A05_B_12_28_v01",
+  "source_ref": "KOA_12933A05",
+  "timeline": {"duration_sec": 16, "fps": 30, "canvas": "1920x1080", "frame_start": 1, "frame_end": 480, "maps_source_tc": "12.0-28.0"},
+  "camera": {"type": "isometric_follow", "axis_locked": true, "pitch_deg": 55, "yaw_deg": 45, "ortho_scale": 12.5},
+  "module_gauge_m": {"wall_h": 2.4, "door_w": 1.2, "corridor_w": 3.0, "hero_h": 1.75},
+  "events": [
+    {"id":"b01","t":0.0,"type":"splice_in"},
+    {"id":"b02","t":5.0,"type":"atrium_cleared"},
+    {"id":"b03","t":8.0,"type":"corridor_push"},
+    {"id":"b04","t":16.0,"type":"boss_threshold"}
+  ],
+  "seedance_forbidden_changes": ["object_count","topology","route","event_time","camera_axis","ui_text"]
+}

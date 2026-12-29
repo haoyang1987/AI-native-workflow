@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 素材周报 2026-W52（12 月 21 日–27 日）</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--ink:#1f2328;--muted:#5b6470;--line:#e3e6ea;--accent:#1f5fbf;--ask:#b45309;--askbg:#fff7ed;--note:#0f5132;--notebg:#eef8f1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:15px;line-height:1.65;-webkit-text-size-adjust:100%}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 48px}
+header.top{background:linear-gradient(135deg,#1f3a68,#1f5fbf);color:#fff;border-radius:14px;padding:22px 22px 18px;margin-bottom:16px}
+header.top h1{margin:0 0 6px;font-size:24px;line-height:1.3}
+header.top .sub{opacity:.9;font-size:14px}
+.badge{display:inline-block;background:#fbbf24;color:#3b2a00;font-weight:600;border-radius:999px;padding:2px 10px;font-size:13px;margin-left:6px;vertical-align:middle}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:16px}
+h2{font-size:19px;margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--line)}
+h3{font-size:16px;margin:20px 0 8px;color:#243b63}
+p{margin:8px 0}
+ul,ol{margin:6px 0 10px;padding-left:22px}
+li{margin:3px 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:#f0f2f5;border-radius:4px;padding:1px 5px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pcard{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fafbfc}
+.pcard .name{font-weight:700;font-size:17px}
+.pcard .st{font-size:13px;color:var(--muted);margin-top:2px}
+.pcard ul{padding-left:18px;margin:8px 0 0;font-size:14px}
+.ok{color:#166534;font-weight:600}.pend{color:var(--ask);font-weight:600}
+.ask{border:1px solid #f3c58b;background:var(--askbg)}
+.ask h2{border-color:#f3c58b;color:var(--ask)}
+.ask ol{padding-left:22px}
+.ask li{margin:8px 0}
+.notes{border:1px solid #b7dfc4;background:var(--notebg)}
+.notes h2{border-color:#b7dfc4;color:var(--note)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 12px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;background:#fff}
+th,td{border-bottom:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top;white-space:nowrap}
+th{background:#f0f3f8;font-weight:600;color:#243b63;position:sticky;top:0}
+td[style*="right"],th[style*="right"]{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr:nth-child(even){background:#fafbfc}
+td:not([style*="right"]){white-space:normal}
+th:first-child,td:first-child{white-space:nowrap;min-width:0}
+.tag{display:inline-block;background:#dbeafe;color:#1e40af;border-radius:4px;padding:0 6px;font-size:12px}
+.tag.warn{background:#fee2e2;color:#991b1b}
+.toc{font-size:14px;margin-top:10px}
+.toc a{color:#fff;text-decoration:underline;margin-right:14px;white-space:nowrap}
+.src{color:var(--muted);font-size:13px}
+.hint{display:none;color:var(--muted);font-size:12.5px;margin:4px 0 0}
+footer{color:var(--muted);font-size:12.5px;text-align:center;margin-top:8px}
+@media (max-width:720px){
+ body{font-size:14.5px}
+ .wrap{padding:12px 8px 32px}
+ header.top{padding:16px 14px;border-radius:10px}
+ header.top h1{font-size:20px}
+ section{padding:14px 12px;border-radius:10px}
+ .cards{grid-template-columns:1fr}
+ table{font-size:12.5px}
+ th,td{padding:5px 7px}
+ .hint{display:block}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <h1>AI 素材周报 · 2026-W52 <span class="badge">等待确认</span></h1>
+  <div class="sub">统计窗口：2026-12-21 至 2026-12-27（北京时间）｜项目：K1、K2、K3｜抓数：2026-12-28 上午（北京时间）</div>
+  <div class="toc"><a href="#overview">总览</a><a href="#ask">需确认的两件事</a><a href="#k2">K2 周报</a><a href="#k1">K1 状态</a><a href="#k3">K3 状态</a></div>
+</header>
+
+<section id="overview">
+  <h2>总览</h2>
+  <p>上周三份周报已写好并推到各自项目分支。K2 抓到了投放明细；K1 因为还没定包体，没有查数；K3 本地没有登记的方向标签，远端也没查。</p>
+  <div class="cards">
+    <div class="pcard"><div class="name">K1</div><div class="st pend">包体范围待补，未查询</div>
+      <ul><li>未调用 AdClaw，未选取或合并任何包体</li><li>台账只有表头，待回填 0 条</li><li>分支 <code>project/K1</code> · <code>a8a3ba6</code></li></ul></div>
+    <div class="pcard"><div class="name">K2</div><div class="st ok">已抓到投放明细</div>
+      <ul><li>原始明细 4,199 行，4 批均未截断</li><li>本周启动广告涉及 39 个素材 ID；23–26 日合计花费 63,492.78，校准安装 10,103</li><li>门槛未定，只排名，不判输赢</li><li>分支 <code>project/K2</code> · <code>81b1e20</code></li></ul></div>
+    <div class="pcard"><div class="name">K3</div><div class="st pend">本地标签筛选 0 行，远端未查</div>
+      <ul><li>台账和创意单中没有已登记的 K3 方向标签</li><li>台账只有表头，待回填 0 条</li><li>分支 <code>project/K3</code> · <code>631ea57</code></li></ul></div>
+  </div>
+  <p class="src">三个项目的台账都只有表头，待回填 0 条只表示台账内没有待办，不能据此判断实际投放量。</p>
+</section>
+
+<section id="ask" class="ask">
+  <h2>需要你确认的两件事</h2>
+  <ol>
+    <li><b>K1 包体范围：</b>本周 K1 要查哪些包体？可选 Global、当前军团包、历史军团包、PC，或其他你指定的包体。K1 项目规则写明包体不设默认值、不默认合并，确定后才能补抓。</li>
+    <li><b>K3 方向标签与取数来源：</b>如果本周有已上线或仍在观察的 K3 素材，请给出正式方向标签，以及能按标签取数的来源。</li>
+  </ol>
+</section>
+
+<section class="notes">
+  <h2>看 K2 周报时注意</h2>
+  <ul>
+    <li><b>12 月 27 日缺成本：</b>27 日只有安装回传等 KPI，花费、展示和点击没有返回，所以前端排名只用 23–26 日的数据。本周启动的广告在 27 日回传 350 次安装，另有旧广告 1 次，都不进入 23–26 日的 IPM、CPI。</li>
+    <li><b>3 秒播放率留空：</b>Facebook 扩展视图（<code>v_k2_agg_facebook_ext</code>）未授权，没有改用其他项目或基础表。</li>
+    <li><b>67 个素材未匹配方向标签：</b>39 个本周 ID 和 35 个旧 ID 中有 7 个重合，去重后 67 个，在 K2 标签视图和有效绑定中都没有匹配到方向，暂时无法归到创意单或制作线路，也不判输赢。</li>
+  </ul>
+</section>
+
+<section id="k2">
+  <h2>K2 周报 2026-W52</h2>
+  <p class="hint">表格较宽时，可左右滑动查看完整列。</p>
+  <p class="src">以下为 <code>project/K2</code> 分支 <code>weekly/2026-W52.md</code> 原文，未改动数字。</p>
+  <h2>抓数信息</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>项</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>抓取时间</td>
+<td>2026-12-28 10:18–10:21（Asia/Shanghai）</td>
+</tr>
+<tr>
+<td>范围</td>
+<td>12 月 21–27 日，K2 项目。按广告启动日区分本周测试与旧广告回传。仅见 CreativeTest FB · Android，归因窗口 D7。</td>
+</tr>
+<tr>
+<td>数据源</td>
+<td>AdClaw 只读单源，<code>gamecode=k2</code>。未做放量决定。</td>
+</tr>
+<tr>
+<td>行数 / 是否截断</td>
+<td>原始明细 4,199 行，4 批均未截断，无未取分页。12 月 27 日缺成本行，3 秒播放率缺权限。</td>
+</tr>
+<tr>
+<td>原始导出</td>
+<td>源数据 · 查询说明 · 分地区明细 · 分素材明细</td>
+</tr>
+</tbody>
+</table></div>
+<h2>结论（3 行以内）</h2>
+<ul>
+<li>本周启动的广告涉及 39 个素材 ID。12 月 23–26 日有花费和安装回传，合计花费 63,492.78，校准安装 10,103，CTR 0.83%，IPM 2.83，CPI 6.28。</li>
+<li>按 IPM 排名，<code>KOA_18723U01</code> 第一（7.98），仅 3 次安装。第三名 <code>KOA_16245U01</code> 有 578 次安装，IPM 4.56，CPI 2.79。门槛未定，暂不判输赢。</li>
+<li>35 个旧广告素材 ID 另有 84 次安装回传，其中 7 个 ID 本周复投。67 个去重 ID 都没有匹配到方向标签，无法归到创意单或制作线路。</li>
+</ul>
+<h2>线路漏斗</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>线路</th>
+<th>做出</th>
+<th>过质检</th>
+<th>已提交</th>
+<th>已上线</th>
+<th>数据够判断</th>
+<th>跑赢对照</th>
+<th>每条上线成本</th>
+<th>每条赢家成本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WEB</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>UE</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>台账只有表头，未登记线路、制作或质检数据。空白表示缺失、未成熟或无法计算。未从素材编号推断 WEB 或 UE。</p>
+<h2>方向排行（按 label）</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>label</th>
+<th>素材数</th>
+<th>花费</th>
+<th>CTR</th>
+<th>IPM</th>
+<th>CPI</th>
+<th>后端指标</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>在 K2 标签视图与有效绑定中均未匹配到方向，不将未标注素材合成一个方向。</p>
+<h2>单条素材</h2>
+<p>同周同渠道按 <strong>12 月 23–26 日</strong> 已返回的成本与安装计算。27 日的 350 次新广告安装另列在明细中。花费和 CPI 沿用源表金额单位，币种待核实。素材 ID 按 K2 源表原值展示，台账中的内部编号、正式编号、label 和线路关联均未确认。</p>
+<p><strong>临时对照</strong>选同渠道花费最高的 <code>KOA_12933A05</code>，花费 25,500.48，占 40.16%，IPM 2.55，CPI 6.08。项目尚未指定正式主力。下表按未舍入的 IPM 降序排列，39 个 ID 中 35 个可排，4 个缺少安装记录。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th style="text-align: right;">IPM 排名</th>
+<th>素材 ID</th>
+<th style="text-align: right;">花费</th>
+<th style="text-align: right;">展示</th>
+<th style="text-align: right;">点击</th>
+<th style="text-align: right;">安装</th>
+<th style="text-align: right;">CTR</th>
+<th style="text-align: right;">IPM</th>
+<th style="text-align: right;">CPI</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td><code>KOA_18723U01</code></td>
+<td style="text-align: right;">3.45</td>
+<td style="text-align: right;">376</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1.86%</td>
+<td style="text-align: right;">7.98</td>
+<td style="text-align: right;">1.15</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td><code>KOA_17597U01</code></td>
+<td style="text-align: right;">303.05</td>
+<td style="text-align: right;">7,395</td>
+<td style="text-align: right;">154</td>
+<td style="text-align: right;">43</td>
+<td style="text-align: right;">2.08%</td>
+<td style="text-align: right;">5.81</td>
+<td style="text-align: right;">7.05</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td><code>KOA_16245U01</code></td>
+<td style="text-align: right;">1,614.50</td>
+<td style="text-align: right;">126,876</td>
+<td style="text-align: right;">1,569</td>
+<td style="text-align: right;">578</td>
+<td style="text-align: right;">1.24%</td>
+<td style="text-align: right;">4.56</td>
+<td style="text-align: right;">2.79</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td><code>KOA_19107U01</code></td>
+<td style="text-align: right;">10.02</td>
+<td style="text-align: right;">1,140</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1.14%</td>
+<td style="text-align: right;">4.39</td>
+<td style="text-align: right;">2.00</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td><code>KOA_16701A02</code></td>
+<td style="text-align: right;">4,079.34</td>
+<td style="text-align: right;">172,372</td>
+<td style="text-align: right;">1,774</td>
+<td style="text-align: right;">738</td>
+<td style="text-align: right;">1.03%</td>
+<td style="text-align: right;">4.28</td>
+<td style="text-align: right;">5.53</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td><code>KOA_18267U01</code></td>
+<td style="text-align: right;">2.13</td>
+<td style="text-align: right;">250</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.40%</td>
+<td style="text-align: right;">4.00</td>
+<td style="text-align: right;">2.13</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td><code>KOA_18905U01</code></td>
+<td style="text-align: right;">23.27</td>
+<td style="text-align: right;">2,548</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">1.18%</td>
+<td style="text-align: right;">3.92</td>
+<td style="text-align: right;">2.33</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td><code>KOA_18133A01</code></td>
+<td style="text-align: right;">1,870.72</td>
+<td style="text-align: right;">51,756</td>
+<td style="text-align: right;">624</td>
+<td style="text-align: right;">202</td>
+<td style="text-align: right;">1.21%</td>
+<td style="text-align: right;">3.90</td>
+<td style="text-align: right;">9.26</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td><code>KOA_18518B01</code></td>
+<td style="text-align: right;">6.20</td>
+<td style="text-align: right;">514</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.78%</td>
+<td style="text-align: right;">3.89</td>
+<td style="text-align: right;">3.10</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td><code>KOA_18887G01</code></td>
+<td style="text-align: right;">10.56</td>
+<td style="text-align: right;">1,304</td>
+<td style="text-align: right;">39</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2.99%</td>
+<td style="text-align: right;">3.83</td>
+<td style="text-align: right;">2.11</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td><code>KOA_19178U01</code></td>
+<td style="text-align: right;">10.34</td>
+<td style="text-align: right;">1,116</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1.88%</td>
+<td style="text-align: right;">3.58</td>
+<td style="text-align: right;">2.59</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td><code>KOA_18764U01</code></td>
+<td style="text-align: right;">205.02</td>
+<td style="text-align: right;">8,429</td>
+<td style="text-align: right;">84</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">1.00%</td>
+<td style="text-align: right;">3.56</td>
+<td style="text-align: right;">6.83</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td><code>KOA_18709U01</code></td>
+<td style="text-align: right;">13.61</td>
+<td style="text-align: right;">1,436</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1.25%</td>
+<td style="text-align: right;">3.48</td>
+<td style="text-align: right;">2.72</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td><code>KOA_17301A01</code></td>
+<td style="text-align: right;">1,915.89</td>
+<td style="text-align: right;">137,071</td>
+<td style="text-align: right;">1,639</td>
+<td style="text-align: right;">464</td>
+<td style="text-align: right;">1.20%</td>
+<td style="text-align: right;">3.39</td>
+<td style="text-align: right;">4.13</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td><code>KOA_18672U01</code></td>
+<td style="text-align: right;">352.00</td>
+<td style="text-align: right;">18,734</td>
+<td style="text-align: right;">174</td>
+<td style="text-align: right;">61</td>
+<td style="text-align: right;">0.93%</td>
+<td style="text-align: right;">3.26</td>
+<td style="text-align: right;">5.77</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td><code>KOA_12933A01</code></td>
+<td style="text-align: right;">2,741.16</td>
+<td style="text-align: right;">261,077</td>
+<td style="text-align: right;">2,069</td>
+<td style="text-align: right;">834</td>
+<td style="text-align: right;">0.79%</td>
+<td style="text-align: right;">3.19</td>
+<td style="text-align: right;">3.29</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">17</td>
+<td><code>KOA_18762U01</code></td>
+<td style="text-align: right;">12.87</td>
+<td style="text-align: right;">1,583</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1.01%</td>
+<td style="text-align: right;">3.16</td>
+<td style="text-align: right;">2.57</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">18</td>
+<td><code>KOA_18010A02</code></td>
+<td style="text-align: right;">37.30</td>
+<td style="text-align: right;">4,125</td>
+<td style="text-align: right;">53</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">1.28%</td>
+<td style="text-align: right;">3.15</td>
+<td style="text-align: right;">2.87</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">19</td>
+<td><code>KOA_19089U01</code></td>
+<td style="text-align: right;">2.62</td>
+<td style="text-align: right;">325</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1.85%</td>
+<td style="text-align: right;">3.08</td>
+<td style="text-align: right;">2.62</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td><code>KOA_18238A02</code></td>
+<td style="text-align: right;">13.75</td>
+<td style="text-align: right;">1,302</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.92%</td>
+<td style="text-align: right;">3.07</td>
+<td style="text-align: right;">3.44</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">21</td>
+<td><code>KOA_14532A03</code></td>
+<td style="text-align: right;">241.89</td>
+<td style="text-align: right;">20,364</td>
+<td style="text-align: right;">156</td>
+<td style="text-align: right;">62</td>
+<td style="text-align: right;">0.77%</td>
+<td style="text-align: right;">3.04</td>
+<td style="text-align: right;">3.90</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">22</td>
+<td><code>KOA_18486A01</code></td>
+<td style="text-align: right;">324.71</td>
+<td style="text-align: right;">25,748</td>
+<td style="text-align: right;">256</td>
+<td style="text-align: right;">78</td>
+<td style="text-align: right;">0.99%</td>
+<td style="text-align: right;">3.03</td>
+<td style="text-align: right;">4.16</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">23</td>
+<td><code>KOA_18517B01</code></td>
+<td style="text-align: right;">11.52</td>
+<td style="text-align: right;">1,012</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1.19%</td>
+<td style="text-align: right;">2.96</td>
+<td style="text-align: right;">3.84</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">24</td>
+<td><code>KOA_16204U01</code></td>
+<td style="text-align: right;">1,112.85</td>
+<td style="text-align: right;">58,863</td>
+<td style="text-align: right;">675</td>
+<td style="text-align: right;">169</td>
+<td style="text-align: right;">1.15%</td>
+<td style="text-align: right;">2.87</td>
+<td style="text-align: right;">6.58</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">25</td>
+<td><code>KOA_18196A01</code></td>
+<td style="text-align: right;">2,697.84</td>
+<td style="text-align: right;">63,491</td>
+<td style="text-align: right;">594</td>
+<td style="text-align: right;">170</td>
+<td style="text-align: right;">0.94%</td>
+<td style="text-align: right;">2.68</td>
+<td style="text-align: right;">15.87</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">26</td>
+<td><code>KOA_18356A01</code></td>
+<td style="text-align: right;">2,657.56</td>
+<td style="text-align: right;">159,013</td>
+<td style="text-align: right;">1,340</td>
+<td style="text-align: right;">422</td>
+<td style="text-align: right;">0.84%</td>
+<td style="text-align: right;">2.65</td>
+<td style="text-align: right;">6.30</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">27</td>
+<td><code>KOA_14286A07</code></td>
+<td style="text-align: right;">5,376.57</td>
+<td style="text-align: right;">276,822</td>
+<td style="text-align: right;">2,200</td>
+<td style="text-align: right;">710</td>
+<td style="text-align: right;">0.79%</td>
+<td style="text-align: right;">2.56</td>
+<td style="text-align: right;">7.57</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">28</td>
+<td><code>KOA_18356A02</code></td>
+<td style="text-align: right;">2,331.06</td>
+<td style="text-align: right;">78,096</td>
+<td style="text-align: right;">668</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">0.86%</td>
+<td style="text-align: right;">2.56</td>
+<td style="text-align: right;">11.66</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">29</td>
+<td><code>KOA_12933A05</code></td>
+<td style="text-align: right;">25,500.48</td>
+<td style="text-align: right;">1,642,085</td>
+<td style="text-align: right;">11,327</td>
+<td style="text-align: right;">4,193</td>
+<td style="text-align: right;">0.69%</td>
+<td style="text-align: right;">2.55</td>
+<td style="text-align: right;">6.08</td>
+<td><span class="tag">临时对照</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">30</td>
+<td><code>KOA_18722G01</code></td>
+<td style="text-align: right;">2,145.50</td>
+<td style="text-align: right;">59,801</td>
+<td style="text-align: right;">691</td>
+<td style="text-align: right;">149</td>
+<td style="text-align: right;">1.16%</td>
+<td style="text-align: right;">2.49</td>
+<td style="text-align: right;">14.40</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">31</td>
+<td><code>KOA_14286A06</code></td>
+<td style="text-align: right;">7,443.80</td>
+<td style="text-align: right;">359,027</td>
+<td style="text-align: right;">3,104</td>
+<td style="text-align: right;">894</td>
+<td style="text-align: right;">0.86%</td>
+<td style="text-align: right;">2.49</td>
+<td style="text-align: right;">8.33</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">32</td>
+<td><code>KOA_18549B01</code></td>
+<td style="text-align: right;">18.16</td>
+<td style="text-align: right;">2,190</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.96%</td>
+<td style="text-align: right;">2.28</td>
+<td style="text-align: right;">3.63</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">33</td>
+<td><code>KOA_13692A01</code></td>
+<td style="text-align: right;">212.92</td>
+<td style="text-align: right;">12,704</td>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">1.01%</td>
+<td style="text-align: right;">2.28</td>
+<td style="text-align: right;">7.34</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">34</td>
+<td><code>KOA_19172B01</code></td>
+<td style="text-align: right;">45.55</td>
+<td style="text-align: right;">3,982</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">1.16%</td>
+<td style="text-align: right;">2.01</td>
+<td style="text-align: right;">5.69</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">35</td>
+<td><code>KOA_12933A06</code></td>
+<td style="text-align: right;">133.03</td>
+<td style="text-align: right;">5,954</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.25%</td>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">44.34</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;"></td>
+<td><code>KOA_13627A01</code></td>
+<td style="text-align: right;">7.95</td>
+<td style="text-align: right;">407</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">0.74%</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td><span class="tag warn">缺安装记录</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"></td>
+<td><code>KOA_18311A03</code></td>
+<td style="text-align: right;">1.01</td>
+<td style="text-align: right;">106</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">0.94%</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td><span class="tag warn">缺安装记录</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"></td>
+<td><code>KOA_18497A01</code></td>
+<td style="text-align: right;">0.80</td>
+<td style="text-align: right;">73</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">1.37%</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td><span class="tag warn">缺安装记录</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"></td>
+<td><code>KOA_19351A01</code></td>
+<td style="text-align: right;">1.78</td>
+<td style="text-align: right;">165</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">0.61%</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td><span class="tag warn">缺安装记录</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3>地区和后端指标</h3>
+<p>下表列出有成本记录的地区。分地区明细 保留各素材的 366 个本周组合及 66 个旧广告组合。23–26 日有 221 次安装只见于缺成本行的素材与地区组合，整体指标按各端实际回传计算。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>地区</th>
+<th style="text-align: right;">花费</th>
+<th style="text-align: right;">展示</th>
+<th style="text-align: right;">点击</th>
+<th style="text-align: right;">安装</th>
+<th style="text-align: right;">CTR</th>
+<th style="text-align: right;">IPM</th>
+<th style="text-align: right;">CPI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>US</td>
+<td style="text-align: right;">36,289.08</td>
+<td style="text-align: right;">1,196,656</td>
+<td style="text-align: right;">11,318</td>
+<td style="text-align: right;">4,436</td>
+<td style="text-align: right;">0.95%</td>
+<td style="text-align: right;">3.71</td>
+<td style="text-align: right;">8.18</td>
+</tr>
+<tr>
+<td>GB</td>
+<td style="text-align: right;">8,079.97</td>
+<td style="text-align: right;">539,130</td>
+<td style="text-align: right;">4,073</td>
+<td style="text-align: right;">1,334</td>
+<td style="text-align: right;">0.76%</td>
+<td style="text-align: right;">2.47</td>
+<td style="text-align: right;">6.06</td>
+</tr>
+<tr>
+<td>DE</td>
+<td style="text-align: right;">6,433.41</td>
+<td style="text-align: right;">424,392</td>
+<td style="text-align: right;">3,981</td>
+<td style="text-align: right;">1,115</td>
+<td style="text-align: right;">0.94%</td>
+<td style="text-align: right;">2.63</td>
+<td style="text-align: right;">5.77</td>
+</tr>
+<tr>
+<td>FR</td>
+<td style="text-align: right;">5,456.78</td>
+<td style="text-align: right;">900,434</td>
+<td style="text-align: right;">6,094</td>
+<td style="text-align: right;">1,737</td>
+<td style="text-align: right;">0.68%</td>
+<td style="text-align: right;">1.93</td>
+<td style="text-align: right;">3.14</td>
+</tr>
+<tr>
+<td>CA</td>
+<td style="text-align: right;">4,351.62</td>
+<td style="text-align: right;">337,095</td>
+<td style="text-align: right;">2,722</td>
+<td style="text-align: right;">881</td>
+<td style="text-align: right;">0.81%</td>
+<td style="text-align: right;">2.61</td>
+<td style="text-align: right;">4.94</td>
+</tr>
+<tr>
+<td>AU</td>
+<td style="text-align: right;">2,881.92</td>
+<td style="text-align: right;">171,925</td>
+<td style="text-align: right;">1,358</td>
+<td style="text-align: right;">379</td>
+<td style="text-align: right;">0.79%</td>
+<td style="text-align: right;">2.20</td>
+<td style="text-align: right;">7.60</td>
+</tr>
+</tbody>
+</table></div>
+<p>本周启动广告按数仓已关窗队列计算。各窗口覆盖的安装日不同，后续回传可能修订。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>安装日</th>
+<th style="text-align: right;">分子 / 分母</th>
+<th style="text-align: right;">截至抓取时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1 留存</td>
+<td>12 月 23–26 日</td>
+<td style="text-align: right;">2,795 / 10,103</td>
+<td style="text-align: right;">27.67%</td>
+</tr>
+<tr>
+<td>D3 留存</td>
+<td>12 月 23–24 日</td>
+<td style="text-align: right;">364 / 3,045</td>
+<td style="text-align: right;">11.95%</td>
+</tr>
+<tr>
+<td>D3 ROI</td>
+<td>12 月 23–24 日</td>
+<td style="text-align: right;">847.7342 / 10,635.1673</td>
+<td style="text-align: right;">7.97%</td>
+</tr>
+<tr>
+<td>D7 LTV</td>
+<td>尚无成熟队列</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table></div>
+<h2>效率五个数</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>线路</th>
+<th>首条用时</th>
+<th>人工分钟</th>
+<th>AI 轮次和费用</th>
+<th>一次通过率</th>
+<th>变体用时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WEB</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>UE</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>按模板</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>模板号</th>
+<th>版本</th>
+<th>出片数</th>
+<th>一次通过率</th>
+<th>变体用时</th>
+<th>已上线</th>
+<th>赢家数</th>
+<th>建议（多用 / 修 / 停）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>数据问题</h2>
+<ul>
+<li>待回填编号：0 条。台账无提交记录可匹配。67 个源 ID 未确认归属，未新增台账行。</li>
+<li>测试无效数量待核实。27 日只有 KPI 行。4 个本周 ID 只有成本行，IPM、CPI 留空。Facebook 扩展视图未授权，视频 3 秒播放率留空。</li>
+<li>未成熟指标包括 27 日的 D1、25–27 日的 D3 和全周 D7。按源表日期统计，无法通过原始时间戳复核上海零点边界。</li>
+<li>旧广告按本周仍有回传列为观察候选，实际观察期未登记。旧广告无本周成本行，未纳入本周启动广告的排名。</li>
+</ul>
+<h2>需要浩洋决定（最多 3 项）</h2>
+<ol>
+<li>请确认同渠道主力对照，以及哪些旧素材仍在观察期。</li>
+<li>若这批投放包含本工作流提交的素材，请提供对应的提交清单和已定稿的方向标签，便于核对线路及正式编号。</li>
+</ol>
+</section>
+
+<section id="k1">
+  <h2>K1 周报 2026-W52 · 状态与下一步</h2>
+  <p class="src">以下为 <code>project/K1</code> 分支 <code>weekly/2026-W52.md</code> 原文。</p>
+  <h2>抓数信息</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>项</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>抓取时间</td>
+<td>未抓取。2026-12-28 10:14:33（Asia/Shanghai）核对范围和台账。</td>
+</tr>
+<tr>
+<td>范围</td>
+<td>包体范围：待补。计划覆盖 2026-12-21 至 2026-12-27（Asia/Shanghai）上线的测试素材和仍在观察期的老素材。</td>
+</tr>
+<tr>
+<td>数据源</td>
+<td>未调用 AdClaw。编号核对依据为 K1 台账。</td>
+</tr>
+<tr>
+<td>行数 / 是否截断</td>
+<td>返回行数、截断和分页均不适用，未发起查询。</td>
+</tr>
+<tr>
+<td>原始导出</td>
+<td>无。见抓数记录。</td>
+</tr>
+</tbody>
+</table></div>
+<h2>结论（3 行以内）</h2>
+<p>本周尚未指定包体，无法对方向或素材排名，也无法判断输赢。台账尚无记录，以下空白项均表示数据缺失。</p>
+<h2>线路漏斗</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>线路</th>
+<th>做出</th>
+<th>过质检</th>
+<th>已提交</th>
+<th>已上线</th>
+<th>数据够判断</th>
+<th>跑赢对照</th>
+<th>每条上线成本</th>
+<th>每条赢家成本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WEB</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>UE</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>方向排行（按 label）</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>label</th>
+<th>素材数</th>
+<th>花费</th>
+<th>CTR</th>
+<th>IPM</th>
+<th>CPI</th>
+<th>后端指标</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>单条素材</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>内部编号</th>
+<th>正式编号</th>
+<th>label</th>
+<th>线路</th>
+<th>主指标</th>
+<th>对照</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>效率五个数</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>线路</th>
+<th>首条用时</th>
+<th>人工分钟</th>
+<th>AI 轮次和费用</th>
+<th>一次通过率</th>
+<th>变体用时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WEB</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>UE</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>按模板</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>模板号</th>
+<th>版本</th>
+<th>出片数</th>
+<th>一次通过率</th>
+<th>变体用时</th>
+<th>已上线</th>
+<th>赢家数</th>
+<th>建议（多用 / 修 / 停）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>数据问题</h2>
+<ul>
+<li>待回填编号：0 条。台账只有表头，尚无提交记录可供匹配。</li>
+<li>测试无效数量待核实。当前无法确认上线情况或测试有效性。</li>
+<li>未取得安装队列和回传时间，D1、D3 留存及 D3 ROI 的成熟度无法核实，指标留空。</li>
+</ul>
+<h2>需要浩洋决定（最多 3 项）</h2>
+<ol>
+<li>请指定本周 K1 的包体范围，可选 Global、当前军团包、历史军团包、PC 或其他明确包体。</li>
+</ol>
+  <h3>下一步</h3>
+  <p>等你指定 K1 包体范围后，按指定包体补抓 2026-W52 数据并更新周报；不默认合并包体。</p>
+</section>
+
+<section id="k3">
+  <h2>K3 周报 2026-W52 · 状态与下一步</h2>
+  <p class="src">以下为 <code>project/K3</code> 分支 <code>weekly/2026-W52.md</code> 原文。</p>
+  <h2>抓数信息</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>项</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>抓取时间</td>
+<td>2026-12-28 10:18:56（Asia/Shanghai）完成本地筛选。远端未抓取。</td>
+</tr>
+<tr>
+<td>范围</td>
+<td>只取 <code>label_name</code> 以 <code>K3-</code> 开头的已登记素材，覆盖 2026-12-21 至 2026-12-27 上线的测试素材和仍在观察期的老素材。</td>
+</tr>
+<tr>
+<td>数据源</td>
+<td>K3 台账和本分支创意单。AdClaw 未找到无需项目身份的标签查询入口。</td>
+</tr>
+<tr>
+<td>行数 / 是否截断</td>
+<td>本地筛选 0 行，未截断，无分页。远端未查询，行数、截断和分页不适用。</td>
+</tr>
+<tr>
+<td>原始导出</td>
+<td>本地筛选结果 · 查询记录</td>
+</tr>
+</tbody>
+</table></div>
+<h2>结论（3 行以内）</h2>
+<p>台账和创意单中没有已登记的 K3 方向标签，实际投放量仍待核实。
+缺少上线记录和效果数据，本周无法排名或判断输赢。下表空白表示缺少数据。</p>
+<h2>线路漏斗</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>线路</th>
+<th>做出</th>
+<th>过质检</th>
+<th>已提交</th>
+<th>已上线</th>
+<th>数据够判断</th>
+<th>跑赢对照</th>
+<th>每条上线成本</th>
+<th>每条赢家成本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WEB</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>UE</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>方向排行（按 label）</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>label</th>
+<th>素材数</th>
+<th>花费</th>
+<th>CTR</th>
+<th>IPM</th>
+<th>CPI</th>
+<th>后端指标</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>单条素材</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>内部编号</th>
+<th>正式编号</th>
+<th>label</th>
+<th>线路</th>
+<th>主指标</th>
+<th>对照</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>效率五个数</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>线路</th>
+<th>首条用时</th>
+<th>人工分钟</th>
+<th>AI 轮次和费用</th>
+<th>一次通过率</th>
+<th>变体用时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WEB</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>UE</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>按模板</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>模板号</th>
+<th>版本</th>
+<th>出片数</th>
+<th>一次通过率</th>
+<th>变体用时</th>
+<th>已上线</th>
+<th>赢家数</th>
+<th>建议（多用 / 修 / 停）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>数据问题</h2>
+<ul>
+<li>待回填编号：0 条。台账仅有表头，无提交记录可匹配。</li>
+<li>测试无效数量待核实。未取得远端明细，无法判断素材是否实际投放。</li>
+<li>未取得安装队列和回传时间，D1、D3 留存、D3 ROI 和 D7 LTV 的成熟度无法核实，均留空。</li>
+</ul>
+<h2>需要浩洋决定（最多 3 项）</h2>
+<ol>
+<li>若本周有已上线或仍在观察的 K3 素材，请确认其正式方向标签和可按标签取数的数据来源。</li>
+</ol>
+  <h3>下一步</h3>
+  <p>如果你确认本周有已上线或仍在观察的 K3 素材，并给出正式方向标签和可按标签取数的来源，再按标签补抓；在此之前不借用其他项目查询。</p>
+</section>
+
+<footer>来源：haoyang1987/AI-native-workflow 项目分支 K1 <code>a8a3ba6</code>、K2 <code>81b1e20</code>、K3 <code>631ea57</code>，以及公司 PC 交付说明 STATUS.md。空白表示数据缺失、未成熟或无法计算，不代表 0。</footer>
+</div>
+</body>
+</html>

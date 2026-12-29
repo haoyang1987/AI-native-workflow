@@ -1,0 +1,325 @@
+{
+  "schema": "koa_ref_shots_v1",
+  "reference_id": "KOA_12933A05",
+  "source": "r2_2/ref/KOA_12933A05_t10-26_720p30_lite.mp4",
+  "analysis_window": {
+    "tc_in": "00:12.000",
+    "tc_out": "00:24.000",
+    "source_fps": 30,
+    "canvas": "1280x720",
+    "local_clip_window": "00:02.000..00:14.000",
+    "note": "Requested B window is source 12-24s; B_s01 and B_s02 are the in-window shots. B_s03 is retained from the old structure for traceability but is outside the requested window and is not measured in r2.3b.",
+    "fps": 30,
+    "timebase": {
+      "source_time_s": "clip_time_s + 10.0",
+      "b_local_time_s": "clip_time_s - 2.0",
+      "clip_time_s": "b_local_time_s + 2.0"
+    },
+    "visible_picture": "full 1280x720 frame"
+  },
+  "method": {
+    "evidence": [
+      "r2_2/ref/reference_breakdown_B.json",
+      "r2_2/ref/reference_notes_B.md",
+      "r2_2/ref/shot_list_B.csv",
+      "r2_2/qa/_ref_work/B/s01.png..s02.png",
+      "r2_2/qa/_ref_work/Bprobe_sheet.jpg"
+    ],
+    "timestamps": "B local time is measured in the requested source window 12-24s; clip time = B local time + 2.0s (the lite clip starts at source 10s).",
+    "confidence_legend": {
+      "O": "directly observed",
+      "I": "inferred from geometry/probe",
+      "H": "assumption"
+    }
+  },
+  "shots": [
+    {
+      "shot_id": "B_s01",
+      "tc_in": "00:12.000",
+      "tc_out": "00:18.000",
+      "local_tc_in": "00:02.000",
+      "local_tc_out": "00:08.000",
+      "view_type": "wide_isometric_courtyard_combat",
+      "pitch_deg": 48,
+      "yaw_deg": 45,
+      "focal_est_mm": 42,
+      "projection": "perspective_weak_orthographic_like",
+      "hero_fraction": 0.13472222222222222,
+      "hero_center_xy": [
+        0.471875,
+        0.5201388888888889
+      ],
+      "motion": "mostly_locked_follow; sustained firing and enemy approach",
+      "confidence": "O",
+      "motion_window": {
+        "type": "locked_follow",
+        "start_s": 12.0,
+        "end_s": 18.0,
+        "amplitude_m_est": 0.4,
+        "amplitude_confidence": "I"
+      },
+      "hero_height_frac": 0.13472222222222222,
+      "pitch_est_deg": 48.0,
+      "visible_px": [
+        1280,
+        720
+      ],
+      "measure_method": "Visible picture only; A cropped source x=656..1263 (608x1080), B full 1280x720 frame. Hero bbox manually traced feet-to-top-of-head, excluding health bar, name tags and FX. Pitch is visual estimate from floor-tile convergence/wall perspective. Sample timestamps are clip time; B local time = clip time - 2.0s.",
+      "samples": [
+        {
+          "sample_index": 1,
+          "time_s": 3.0,
+          "bbox_px": [
+            552,
+            326,
+            650,
+            423
+          ],
+          "hero_height_frac": 0.13472222222222222,
+          "hero_center_xy": [
+            0.46953125,
+            0.5201388888888889
+          ],
+          "visible_px": [
+            1280,
+            720
+          ],
+          "evidence_image": "C:\\Users\\Administrator\\koa_18149u01\\r2_3b\\qa\\ref_measure\\B_s01_03.00.png",
+          "b_local_time_s": 1.0,
+          "pitch_est_deg": 48.0,
+          "source_time_s": 13.0,
+          "clip_time_s": 3.0,
+          "window_relative_time_s": 1.0
+        },
+        {
+          "sample_index": 2,
+          "time_s": 5.0,
+          "bbox_px": [
+            558,
+            327,
+            650,
+            414
+          ],
+          "hero_height_frac": 0.12083333333333333,
+          "hero_center_xy": [
+            0.471875,
+            0.5145833333333333
+          ],
+          "visible_px": [
+            1280,
+            720
+          ],
+          "evidence_image": "C:\\Users\\Administrator\\koa_18149u01\\r2_3b\\qa\\ref_measure\\B_s01_05.00.png",
+          "b_local_time_s": 3.0,
+          "pitch_est_deg": 48.0,
+          "source_time_s": 15.0,
+          "clip_time_s": 5.0,
+          "window_relative_time_s": 3.0
+        },
+        {
+          "sample_index": 3,
+          "time_s": 7.0,
+          "bbox_px": [
+            568,
+            326,
+            652,
+            423
+          ],
+          "hero_height_frac": 0.13472222222222222,
+          "hero_center_xy": [
+            0.4765625,
+            0.5201388888888889
+          ],
+          "visible_px": [
+            1280,
+            720
+          ],
+          "evidence_image": "C:\\Users\\Administrator\\koa_18149u01\\r2_3b\\qa\\ref_measure\\B_s01_07.00.png",
+          "b_local_time_s": 5.0,
+          "pitch_est_deg": 48.0,
+          "source_time_s": 17.0,
+          "clip_time_s": 7.0,
+          "window_relative_time_s": 5.0
+        }
+      ],
+      "median": {
+        "hero_height_frac": 0.13472222222222222,
+        "hero_center_xy": [
+          0.471875,
+          0.5201388888888889
+        ],
+        "pitch_est_deg": 48.0,
+        "visible_px": [
+          1280,
+          720
+        ]
+      },
+      "in_window": true
+    },
+    {
+      "shot_id": "B_s02",
+      "tc_in": "00:18.000",
+      "tc_out": "00:24.000",
+      "local_tc_in": "00:08.000",
+      "local_tc_out": "00:14.000",
+      "view_type": "isometric_corridor_choke",
+      "pitch_deg": 48,
+      "yaw_deg": 45,
+      "focal_est_mm": 42,
+      "projection": "perspective_weak_orthographic_like",
+      "hero_fraction": 0.14166666666666666,
+      "hero_center_xy": [
+        0.474609375,
+        0.49444444444444446
+      ],
+      "motion": "slow forward push up corridor; axis remains locked",
+      "confidence": "O",
+      "motion_window": {
+        "type": "forward_push",
+        "start_s": 18.0,
+        "end_s": 24.0,
+        "amplitude_m_est": 1.2,
+        "amplitude_confidence": "I"
+      },
+      "hero_height_frac": 0.14166666666666666,
+      "pitch_est_deg": 48.0,
+      "visible_px": [
+        1280,
+        720
+      ],
+      "measure_method": "Visible picture only; A cropped source x=656..1263 (608x1080), B full 1280x720 frame. Hero bbox manually traced feet-to-top-of-head, excluding health bar, name tags and FX. Pitch is visual estimate from floor-tile convergence/wall perspective. Sample timestamps are clip time; B local time = clip time - 2.0s.",
+      "samples": [
+        {
+          "sample_index": 1,
+          "time_s": 9.0,
+          "bbox_px": [
+            560,
+            305,
+            655,
+            407
+          ],
+          "hero_height_frac": 0.14166666666666666,
+          "hero_center_xy": [
+            0.474609375,
+            0.49444444444444446
+          ],
+          "visible_px": [
+            1280,
+            720
+          ],
+          "evidence_image": "C:\\Users\\Administrator\\koa_18149u01\\r2_3b\\qa\\ref_measure\\B_s02_09.00.png",
+          "b_local_time_s": 7.0,
+          "pitch_est_deg": 48.0,
+          "source_time_s": 19.0,
+          "clip_time_s": 9.0,
+          "window_relative_time_s": 7.0
+        },
+        {
+          "sample_index": 2,
+          "time_s": 11.0,
+          "bbox_px": [
+            562,
+            316,
+            652,
+            421
+          ],
+          "hero_height_frac": 0.14583333333333334,
+          "hero_center_xy": [
+            0.47421875,
+            0.5118055555555555
+          ],
+          "visible_px": [
+            1280,
+            720
+          ],
+          "evidence_image": "C:\\Users\\Administrator\\koa_18149u01\\r2_3b\\qa\\ref_measure\\B_s02_11.00.png",
+          "b_local_time_s": 9.0,
+          "pitch_est_deg": 48.0,
+          "source_time_s": 21.0,
+          "clip_time_s": 11.0,
+          "window_relative_time_s": 9.0
+        },
+        {
+          "sample_index": 3,
+          "time_s": 13.0,
+          "bbox_px": [
+            606,
+            304,
+            685,
+            404
+          ],
+          "hero_height_frac": 0.1388888888888889,
+          "hero_center_xy": [
+            0.504296875,
+            0.49166666666666664
+          ],
+          "visible_px": [
+            1280,
+            720
+          ],
+          "evidence_image": "C:\\Users\\Administrator\\koa_18149u01\\r2_3b\\qa\\ref_measure\\B_s02_13.00.png",
+          "b_local_time_s": 11.0,
+          "pitch_est_deg": 48.0,
+          "source_time_s": 23.0,
+          "clip_time_s": 13.0,
+          "window_relative_time_s": 11.0
+        }
+      ],
+      "median": {
+        "hero_height_frac": 0.14166666666666666,
+        "hero_center_xy": [
+          0.474609375,
+          0.49444444444444446
+        ],
+        "pitch_est_deg": 48.0,
+        "visible_px": [
+          1280,
+          720
+        ]
+      },
+      "in_window": true
+    },
+    {
+      "shot_id": "B_s03",
+      "tc_in": "00:24.000",
+      "tc_out": "00:28.000",
+      "local_tc_in": "00:14.000",
+      "local_tc_out": "00:18.000",
+      "view_type": "isometric_boss_gate_hold",
+      "pitch_deg": 48,
+      "yaw_deg": 45,
+      "focal_est_mm": 42,
+      "projection": "perspective_weak_orthographic_like",
+      "hero_fraction": 0.02,
+      "hero_center_xy": [
+        0.51,
+        0.56
+      ],
+      "motion": "hold on gate/boss reveal; tail beyond local 16s unobserved",
+      "confidence": "I",
+      "motion_window": {
+        "type": "static_hold",
+        "start_s": 24.0,
+        "end_s": 28.0,
+        "amplitude_m_est": 0.0,
+        "amplitude_confidence": "H"
+      },
+      "in_window": false,
+      "measure_status": "outside_requested_window_not_measured",
+      "hero_height_frac": null,
+      "pitch_est_deg": null,
+      "visible_px": [
+        1280,
+        720
+      ],
+      "measure_method": "Outside requested source window; no valid 3-frame measurement.",
+      "samples": [],
+      "median": null
+    }
+  ],
+  "artifact_root": "C:\\Users\\Administrator\\koa_18149u01\\r2_3b",
+  "timebase": {
+    "description": "A sample time_s is source seconds; B sample time_s is clip seconds, with B local = clip - 2.0s and source = clip + 10.0s."
+  },
+  "measurement_scope": "in-window reference shots only; annotated evidence stored under r2_3b/qa/ref_measure"
+}

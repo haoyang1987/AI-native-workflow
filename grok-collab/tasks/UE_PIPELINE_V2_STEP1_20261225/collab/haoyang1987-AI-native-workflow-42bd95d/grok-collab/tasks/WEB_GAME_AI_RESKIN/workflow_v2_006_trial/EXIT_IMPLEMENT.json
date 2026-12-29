@@ -1,0 +1,35 @@
+{
+    "result":  "FAIL",
+    "session":  "01a21db6-078a-7231-a7a1-d6140ac3fc99",
+    "stage":  "IMPLEMENT",
+    "reason_code":  "frozen_first_screen_visibility_conflict",
+    "reason":  "冻结技术说明第 3、4、7 节的几何约束与首屏门洞可见性要求冲突。45° 正交视线穿过 Z=0 门洞后，到 Z=−2.00 的 A 房完整前墙处高度最多为 0.30 m，落在 2.40 m 前墙内或已被地面截断。无法按创意方案第 III 章第 4 项从门洞辨认骷髅和待救者。",
+    "disposition":  "已停止实现。交回制作线修订技术说明并重新冻结。",
+    "evidence":  [
+                     {
+                         "check":  "implement_status",
+                         "path":  "STATUS_IMPLEMENT.md",
+                         "sha256":  "25317eb8fdde0bb10ae466f19a08aa82cd4d7324984db07822cb71df8b40d9eb"
+                     },
+                     {
+                         "check":  "frozen_layout_and_camera",
+                         "path":  "TECH_PLAN.md",
+                         "sha256":  "dff4ab1ff77a386a364d55d05719f931c5a0733a7d80183b1052dcca29ac3630"
+                     },
+                     {
+                         "check":  "creative_first_screen_target",
+                         "path":  "CREATIVE_PLAN.md",
+                         "sha256":  "931f0ae9557ff55f69cece32a6c522283f6137ab98b784dda690af881f055a6f"
+                     },
+                     {
+                         "check":  "freeze_registration",
+                         "path":  "FREEZE_TECH_PLAN.md",
+                         "sha256":  "13864f8db0b81494c31fcd132518b12bb513571cfb89671d4498ce4734b87d1b"
+                     },
+                     {
+                         "check":  "frozen_config_snapshot",
+                         "path":  "inputs/CONFIG_APPROVED_SNAPSHOT.json",
+                         "sha256":  "90f61c67fe504c87a9a97a12175599a48a90c1f75df4ec43c38de57ec270862e"
+                     }
+                 ]
+}

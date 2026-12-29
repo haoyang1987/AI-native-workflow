@@ -1,0 +1,34 @@
+{
+  "session": "01a1cee6-5aa6-7d22-9cfb-79363352b744",
+  "stage": "RG1",
+  "frame_start": 1,
+  "frame_end": 480,
+  "frames_checked": 480,
+  "hits": 0,
+  "horde_wall_hits": 0,
+  "min_clearance_m": 1.4552160312319984e-06,
+  "squad_min_clearance_m": 2.2587442420030897,
+  "horde_min_clearance_m": 1.4552160312319984e-06,
+  "collider_count": 22,
+  "method": "实际逐帧求值；胶囊对本段保留的8个路缘与14个护栏网格BVH最近距离，轴段自适应下界。道路内墙门家具沿用L3移除，路外街区本轮隐藏；非实体玩法锚点与可行走地面排除，名单见collision_scope.json。",
+  "min_horde_width_ratio": 0.9850013574172699,
+  "closest_squad_horde_gap_m_range": [
+    0.6444704750057645,
+    1.8184223080690087
+  ],
+  "end_frame_481": {
+    "frame": 481,
+    "time_s": 16.0,
+    "squad_count": 4,
+    "horde_count": 4441,
+    "hits": 0,
+    "horde_wall_hits": 0,
+    "squad_min_clearance_m": 5.70874309759391,
+    "horde_min_clearance_m": 0.0008906595604983303,
+    "min_clearance_m": 0.0008906595604983303,
+    "horde_width_m": 13.932340068961448,
+    "horde_width_ratio": 0.9885602539955756,
+    "closest_squad_horde_capsule_gap_m": 0.9790195627407622
+  },
+  "hit_details": []
+}

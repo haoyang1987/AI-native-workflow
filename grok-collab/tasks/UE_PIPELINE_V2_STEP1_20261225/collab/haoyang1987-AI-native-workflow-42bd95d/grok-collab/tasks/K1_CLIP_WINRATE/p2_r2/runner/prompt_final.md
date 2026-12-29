@@ -1,0 +1,6 @@
+你是 K1_CLIP_WINRATE P2 r2 收尾执行者（hop=1）。只在当前目录内读写，不联网，不上传，不发消息。
+先读 BRIEF.md，再读 p2r2out/summary.json（所有数字只从这里抄，不要自己估）、p2r2out/coverage.csv、p2r2out/same_base_groups.csv、p2r2out/cross_number_candidates.csv 前 30 行、p2r2out/family_lineage_p2_r2.csv、p2r2out/diff_vs_p2_by_material.csv、p2r2out/segment_table.csv（抽看）、p2r2out/dual_source_caption.csv。
+1. 写 p2r2out/STATUS.md（简体中文，≤7KB），分节：做了什么（R1–R6 如何落地）｜关键数字｜与 P2 的差异（片段数 P2→r2、统计单元数、家族数 P2→r2、新拆族数、边界改动素材数与切点增删数、sub_realplay 分布变化、家族判定变化成员数）｜三条家族修正落点（文件+行/字段）｜单源项（全部边界「草稿·待创意复核」、全部抽取「单源·待创意抽检」、caption 双源沿用 P2 结果、帧比对参数为本轮新增方法参数）｜阻塞项与风险｜P3 候选单变量组（只改钩子 16680A01/B02、16680D05/D06、13022A01/Z02；只改滤镜 15372D02/D04；只改速度 16678A01/A02；本轮不开 P3）｜理论清单 1、2、7、13、16 逐条回应（措辞只用 观察到/支持/尚不能判断）｜EXIT 证据路径和 SHA。
+2. 随机抽 segment_table.csv 20 段，检查是否仍有把字幕/标语当画面动作（R1）、实机录屏标得过宽（R4）、同构重复未按 R2 处理；发现的列在「自检发现」一节（不要改表）。
+3. 写 p2r2out/EXIT_p2_r2.json：{"result":"PASS|FAIL","session":"<时间戳>","stage":"P2_r2_method_fix","evidence":[{"check":"...","path":"segment_table.csv","sha256":"..."},...]}，path 相对 p2r2out/。证据至少含 segment_table.csv、family_lineage_p2_r2.csv、cross_number_candidates.csv、same_base_groups.csv、coverage.csv、diff_vs_p2_by_material.csv、dual_source_caption.csv、summary.json、STATUS.md；sha256 用 `shasum -a 256` 实算（STATUS.md 写完后再算）。summary.json 的 hard_gates 全为 true 才写 PASS，否则 FAIL 并在 STATUS 写原因。
+最后一条消息只回：EXIT_WRITTEN result。

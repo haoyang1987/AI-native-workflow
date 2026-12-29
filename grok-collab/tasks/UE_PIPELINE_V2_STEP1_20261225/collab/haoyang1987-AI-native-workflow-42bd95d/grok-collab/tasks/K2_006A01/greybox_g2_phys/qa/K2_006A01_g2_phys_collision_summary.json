@@ -1,0 +1,174 @@
+{
+  "stage": "G2_PHYS",
+  "hits": 0,
+  "result": "PASS_STATIC_CAPSULE",
+  "frame_start": 271,
+  "frame_end": 720,
+  "frames_checked": 450,
+  "reference_time_range_s": [
+    9,
+    24
+  ],
+  "fps": 30,
+  "actor_frame_rows": 2250,
+  "skipped_rigidbody_actor_frames": 0,
+  "minimum_clearance": {
+    "frame": 667,
+    "reference_time_s": 22.2,
+    "actor": "G2_Skeleton_C18_4",
+    "nearest_obstacle": "R1C_CHAIN_DOOR_LOCK",
+    "clearance_m": 0.06699665939419042
+  },
+  "hit_records": [],
+  "csv": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g2_phys\\qa\\K2_006A01_g2_phys_collision_frames.csv",
+  "method": "World-space finite capsule-axis to mesh triangle exact distance; BVH ray parity for interior of closed solids; AABB lower-bound pruning",
+  "penetration_tolerance_m": 1e-05,
+  "scope": "Hero and four skeletons for all 450 frames. Knocked skeleton capsule axes follow the evaluated baked Bullet quaternion. All dynamic fragments remain excluded from static solid BVH.",
+  "dynamic_actor_collision_status": "oriented capsules checked after knockback; actual Bullet trajectories in qa/bullet_trajectories.json.gz",
+  "dynamic_fragments_in_static_bvh": false,
+  "intact_static_obstacles": [
+    {
+      "name": "R1C_CORRIDOR_WALL_N_A",
+      "object_name": "G2_R1C_CORRIDOR_WALL_N_A",
+      "closed": true,
+      "removed_at_frame": null
+    },
+    {
+      "name": "R1C_CORRIDOR_WALL_N_B",
+      "object_name": "G2_R1C_CORRIDOR_WALL_N_B",
+      "closed": true,
+      "removed_at_frame": 443
+    },
+    {
+      "name": "R1C_CORRIDOR_WALL_N_C",
+      "object_name": "G2_R1C_CORRIDOR_WALL_N_C",
+      "closed": true,
+      "removed_at_frame": 605
+    },
+    {
+      "name": "R1C_CORRIDOR_WALL_S_A",
+      "object_name": "G2_R1C_CORRIDOR_WALL_S_A",
+      "closed": true,
+      "removed_at_frame": 298
+    },
+    {
+      "name": "R1C_CORRIDOR_WALL_S_B",
+      "object_name": "G2_R1C_CORRIDOR_WALL_S_B",
+      "closed": true,
+      "removed_at_frame": null
+    },
+    {
+      "name": "R1C_SIDE_ROOM_N_W",
+      "object_name": "G2_R1C_SIDE_ROOM_N_W",
+      "closed": true,
+      "removed_at_frame": null
+    },
+    {
+      "name": "R1C_SIDE_ROOM_N_E",
+      "object_name": "G2_R1C_SIDE_ROOM_N_E",
+      "closed": true,
+      "removed_at_frame": 470
+    },
+    {
+      "name": "R1C_SIDE_ROOM_N_BACK",
+      "object_name": "G2_R1C_SIDE_ROOM_N_BACK",
+      "closed": true,
+      "removed_at_frame": null
+    },
+    {
+      "name": "R1C_SIDE_ROOM_S_W",
+      "object_name": "G2_R1C_SIDE_ROOM_S_W",
+      "closed": true,
+      "removed_at_frame": null
+    },
+    {
+      "name": "R1C_SIDE_ROOM_S_E",
+      "object_name": "G2_R1C_SIDE_ROOM_S_E",
+      "closed": true,
+      "removed_at_frame": null
+    },
+    {
+      "name": "R1C_SIDE_ROOM_S_BACK",
+      "object_name": "G2_R1C_SIDE_ROOM_S_BACK",
+      "closed": true,
+      "removed_at_frame": null
+    },
+    {
+      "name": "R1C_CHAIN_DOOR_01",
+      "object_name": "G2_R1C_CHAIN_DOOR_01",
+      "closed": true,
+      "removed_at_frame": 670
+    },
+    {
+      "name": "R1C_CHAIN_DOOR_FRAME_L",
+      "object_name": "G2_R1C_CHAIN_DOOR_FRAME_L",
+      "closed": true,
+      "removed_at_frame": null
+    },
+    {
+      "name": "R1C_CHAIN_DOOR_FRAME_R",
+      "object_name": "G2_R1C_CHAIN_DOOR_FRAME_R",
+      "closed": true,
+      "removed_at_frame": null
+    },
+    {
+      "name": "R1C_CHAIN_DOOR_LOCK",
+      "object_name": "G2_R1C_CHAIN_DOOR_LOCK",
+      "closed": true,
+      "removed_at_frame": 670
+    },
+    {
+      "name": "R1C_CHAIN_DOOR_CHAIN_01",
+      "object_name": "G2_R1C_CHAIN_DOOR_CHAIN_01",
+      "closed": true,
+      "removed_at_frame": 670
+    },
+    {
+      "name": "R1C_CHAIN_DOOR_CHAIN_02",
+      "object_name": "G2_R1C_CHAIN_DOOR_CHAIN_02",
+      "closed": true,
+      "removed_at_frame": 670
+    },
+    {
+      "name": "R1C_CHEST_01_BASE",
+      "object_name": "G2_R1C_CHEST_01_BASE",
+      "closed": true,
+      "removed_at_frame": null
+    },
+    {
+      "name": "R1C_CHEST_01_LID",
+      "object_name": "G2_R1C_CHEST_01_LID",
+      "closed": true,
+      "removed_at_frame": null
+    },
+    {
+      "name": "R1C_CHEST_01_LOCK",
+      "object_name": "G2_R1C_CHEST_01_LOCK",
+      "closed": true,
+      "removed_at_frame": null
+    }
+  ],
+  "excluded_static": [
+    {
+      "name": "SITE_SIDEWALK",
+      "reason": "ground, road, or remote vehicle; not an upright solid"
+    },
+    {
+      "name": "ROAD_BEND_E",
+      "reason": "ground, road, or remote vehicle; not an upright solid"
+    },
+    {
+      "name": "YARD_WH",
+      "reason": "ground, road, or remote vehicle; not an upright solid"
+    },
+    {
+      "name": "R9_VEHICLE_INST_01",
+      "reason": "ground, road, or remote vehicle; not an upright solid"
+    },
+    {
+      "name": "INDOOR_FLOOR_SLAB_warehouse",
+      "reason": "ground, road, or remote vehicle; not an upright solid"
+    }
+  ],
+  "wall_removal_rule": "Each approved target leaves the static set at its declared impact frame, never before."
+}

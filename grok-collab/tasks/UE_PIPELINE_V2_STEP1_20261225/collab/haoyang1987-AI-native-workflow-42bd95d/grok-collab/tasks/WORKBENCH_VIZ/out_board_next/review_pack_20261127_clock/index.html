@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BOARD_NEXT 相对时间补丁 · 盒上预览核验 · 2026-11-27</title>
+  <style>
+    :root { --bg:#f6f4ef; --ink:#1b1e1c; --muted:#5c635f; --line:#d7d2c8; --ok:#1f6b46; --warn:#8a5a00; }
+    * { box-sizing: border-box; }
+    body { margin:0; font:16px/1.55 "Noto Sans CJK SC","Noto Sans",sans-serif; color:var(--ink); background:var(--bg); }
+    main { max-width:1100px; margin:0 auto; padding:32px 24px 64px; }
+    h1 { font-size:28px; margin:0 0 8px; line-height:1.25; }
+    h2 { font-size:20px; margin:36px 0 12px; border-bottom:1px solid var(--line); padding-bottom:6px; }
+    .lede { color:var(--muted); margin:0 0 20px; }
+    .verdict { background:#fff; border:1px solid var(--line); border-left:6px solid var(--ok); padding:16px 18px; border-radius:8px; }
+    .tag { display:inline-block; font-size:12px; font-weight:700; letter-spacing:.04em; padding:2px 8px; border-radius:999px; margin-right:6px; }
+    .tag.ok { background:#e3f4ea; color:var(--ok); }
+    .tag.fact { background:#e8eef7; color:#1d3a66; }
+    table { width:100%; border-collapse:collapse; background:#fff; }
+    th,td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+    th { background:#efece4; font-size:13px; }
+    code, .sha { font-family: ui-monospace, "Noto Sans Mono CJK SC", monospace; font-size:12px; word-break:break-all; }
+    figure { margin:0 0 22px; background:#fff; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+    figcaption { padding:10px 12px 14px; font-size:13px; color:var(--muted); }
+    figcaption strong { color:var(--ink); }
+    img { display:block; width:100%; height:auto; background:#0e1714; }
+    ul.tight li { margin:4px 0; }
+    a { color:#1a4f8b; }
+    .note { font-size:14px; color:var(--muted); }
+  </style>
+</head>
+<body>
+<main>
+  <h1>BOARD_NEXT 评审包：相对时间补丁的盒上预览</h1>
+  <p class="lede">供浩洋审阅。核验时间 2026-11-27 约 11:42 Asia/Shanghai。对照页为 <code>clock_fix_20261127/</code>，夹具仍为 2026-11-26 17:00:00 Asia/Shanghai。本包不宣布可上线。未覆盖上一份 <code>review_pack_20261127/</code>。</p>
+
+  <section class="verdict">
+    <p><span class="tag ok">结论</span>Mac 槽相对时间已按快照时钟显示，符合预期：<strong>已跑 24 分钟</strong>、<strong>心跳 2 分钟前</strong>。页面上未再出现「已跑 18 小时」或「心跳 18 小时前」。本包只做预览截图，未改页面逻辑，未部署、未改现网或封存原件。</p>
+    <ul class="tight">
+      <li>DOM 探测与截图一致。页眉「数据截至」仍为 2026-11-26 17:00:00。</li>
+      <li>三机槽仍为 1/3 在跑：公司 PC / 家里电脑空闲，Mac 占用 WEB_GAME_AI_RESKIN（VERIFY_MAC，运行中）。</li>
+      <li>L2 <code>#/t/WEB_GAME_AI_RESKIN</code> 可打开，徽章「运行中」。该页事件轨迹用绝对短时间（11-26 16:36 / 16:58），没有相对时钟节点，因此也没有 18 小时或 24 分钟文案。</li>
+    </ul>
+  </section>
+
+  <h2>1. 关键核对：Mac 槽相对时间</h2>
+  <table>
+    <thead><tr><th>项</th><th>预期（17:00 夹具）</th><th>盒上实况</th><th>判定</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>已跑</td>
+        <td>started_at 16:36:00 → 已跑 24 分钟</td>
+        <td>「已跑 24 分钟」（title：2026-11-26 16:36:00 Asia/Shanghai）</td>
+        <td><span class="tag ok">符合</span></td>
+      </tr>
+      <tr>
+        <td>心跳</td>
+        <td>heartbeat_at 16:57:40 → 心跳 2 分钟前</td>
+        <td>「心跳 2 分钟前」（title：2026-11-26 16:57:40 Asia/Shanghai）</td>
+        <td><span class="tag ok">符合</span></td>
+      </tr>
+      <tr>
+        <td>旧口径残留</td>
+        <td>不应再出现「18 小时」</td>
+        <td>首页与 L2 的 <code>innerText</code> 均不含「18 小时」</td>
+        <td><span class="tag ok">符合</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="note">Mac 槽完整文案（DOM）：<code>Mac / 运行中 / WEB_GAME_AI_RESKIN / 阶段 VERIFY_MAC / 已跑 24 分钟 / 心跳 2 分钟前</code>。</p>
+
+  <h2>2. 截图</h2>
+  <figure>
+    <img src="screenshots/01_home_full.png" alt="首页全貌，Mac 槽显示已跑 24 分钟、心跳 2 分钟前">
+    <figcaption>
+      <strong>01 首页全貌</strong><br>
+      <code class="sha">screenshots/01_home_full.png</code><br>
+      SHA-256 <code>23d345bd17226ff5e473ba22ec5a853248ad23a3b06754a60b60dc3e99a4265f</code>
+    </figcaption>
+  </figure>
+  <figure>
+    <img src="screenshots/02_home_machines.png" alt="三机槽，Mac 相对时间为 24 分钟与 2 分钟">
+    <figcaption>
+      <strong>02 三机槽</strong><br>
+      <code class="sha">screenshots/02_home_machines.png</code><br>
+      SHA-256 <code>0ef800651fd12f1bb621f5786dfdaa782b5fb958bb87b8262d2d0ddd74ecef8e</code>
+    </figcaption>
+  </figure>
+  <figure>
+    <img src="screenshots/03_home_running_mac.png" alt="Mac 槽特写：已跑 24 分钟，心跳 2 分钟前">
+    <figcaption>
+      <strong>03 Mac 槽特写（关键）</strong> — 已跑 24 分钟，心跳 2 分钟前。<br>
+      <code class="sha">screenshots/03_home_running_mac.png</code><br>
+      SHA-256 <code>096242236a12d7b05388eefe81a0dede1e926059ff6961f2d7e7c2bb64395e1c</code>
+    </figcaption>
+  </figure>
+  <figure>
+    <img src="screenshots/04_l2_WEB_GAME_AI_RESKIN.png" alt="L2 深链 WEB_GAME_AI_RESKIN">
+    <figcaption>
+      <strong>04 L2</strong> — <code>#/t/WEB_GAME_AI_RESKIN</code>。页眉快照时间正确；轨迹为绝对短时间，无相对时钟。<br>
+      <code class="sha">screenshots/04_l2_WEB_GAME_AI_RESKIN.png</code><br>
+      SHA-256 <code>260e9fa3fcec72208774e2614bb17d05b5e2bd238778b48dbf5efe12c619a752</code><br>
+      该 PNG 的 SHA 与上一份评审包中未改相对时间的同页截图相同（L2 本身没有相对时间节点）。
+    </figcaption>
+  </figure>
+
+  <h2>3. 方法与范围（事实）</h2>
+  <ul>
+    <li><span class="tag fact">事实</span>Chrome：<code>/usr/bin/google-chrome</code> 156.0.8078.47，<code>--headless=new --no-sandbox</code>，视口 1440×1100，回环 CDP 截图。未加 <code>--disable-gpu</code>，未上公司 PC，未查 GPU。</li>
+    <li><span class="tag fact">事实</span>临时服务：<code>python3 -m http.server 42735 --bind 127.0.0.1</code>，根目录为 <code>clock_fix_20261127/</code>。核验后已关闭。未用 <code>file://</code>。</li>
+    <li><span class="tag fact">事实</span>对照页 SHA 开核前后一致：<a href="../clock_fix_20261127/index.html"><code>clock_fix_20261127/index.html</code></a> <code>b0799390c27b77390a824c4e2d4a8c8678906db0168b16f204ef6702ab4837a3</code>；<code>data.json</code> 为指向封存原件的符号链接，<code>f6f87ba01d7e6ebe63fbdebd318fb20096e3c72f02ddab92707714b8292d9f6f</code>。改动说明见 <a href="../clock_fix_20261127/PATCH.md">PATCH.md</a>。</li>
+    <li><span class="tag fact">事实</span>封存原件 <code>company_pc/index.html</code> 仍为 <code>0471ef6e5ded78b59945a6d0c5415fbdadf44242f1d6ecb542977cbab00844b2</code>，本包未改。未碰 <code>/workspace/side-tools/ai-board/</code>、未改锁、未进 006、未再改页面逻辑。</li>
+    <li>本包不宣布可上线。公司 PC 官方 EXIT 仍是 FAIL；这只是补丁页的盒上预览。</li>
+  </ul>
+
+  <h2>4. SHA 清单</h2>
+  <p>完整列表见 <a href="SHA256SUMS.txt">SHA256SUMS.txt</a>。方法日志：<a href="chrome_capture_log.txt">chrome_capture_log.txt</a>、<a href="dom_probe.json">dom_probe.json</a>、<a href="capture_meta.json">capture_meta.json</a>。</p>
+</main>
+</body>
+</html>

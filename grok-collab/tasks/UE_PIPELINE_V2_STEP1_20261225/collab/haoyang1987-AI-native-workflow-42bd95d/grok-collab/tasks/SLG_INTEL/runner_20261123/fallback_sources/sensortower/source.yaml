@@ -1,0 +1,7 @@
+name: sensortower
+enabled: trial
+login: true
+frequency: daily
+timeout_seconds: 20
+request_policy: "同一源串行，无重试、无 sleep，不使用 Cookie 或登录态"
+inputs: "RD/inputs（只读）"

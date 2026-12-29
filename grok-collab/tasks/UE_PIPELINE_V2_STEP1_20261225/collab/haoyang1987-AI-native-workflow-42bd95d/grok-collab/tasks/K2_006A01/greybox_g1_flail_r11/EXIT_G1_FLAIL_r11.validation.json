@@ -1,0 +1,232 @@
+{
+    "validated_at":  "2026-11-17T21:54:02+08:00",
+    "session_start":  "2026-11-17T21:38:19.8510958+08:00",
+    "mother_assembled":  "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297",
+    "mother_modules":  "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399",
+    "g1_phys_blend":  "3ad2ac9b571f0cf181189b59293a002b5a73c6cf2080002a43cc7e7582387c23",
+    "g1_phys_film":  "80e3d7eefd240f2b9fa8b24a11d86195be183ce3fe0f1e820a5a8bf39a0b8823",
+    "script_before":  "2470b1a53a23bb3140c9770aaa5c158c0f7d89510dce818b7bd3f2eef21eb1c1",
+    "script_after":  "2470b1a53a23bb3140c9770aaa5c158c0f7d89510dce818b7bd3f2eef21eb1c1",
+    "checked":  [
+                    "W AGENTS d2b1993858b8baf4b8aa4027d0868ae471ca7c3ef298b973931657bbc3aeca96",
+                    "W K2 6e0eb753a21f6647ee2fbc77847f207b21dfcc562028434f976cd2dfc40c6505",
+                    "blender --version 5.2.4 path=C:\\Users\\Administrator\\blender\\blender-5.2.4-windows-x64\\blender.exe",
+                    "host_ready bpy=5.2.4 LTS",
+                    "HAS_ASK present; will not promote to PASS",
+                    {
+                        "check":  "母文件开工前 SHA",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r11\\qa\\base_sha_before.json",
+                        "claimed":  "529d090e14b2d836b1e2d78ac9a88e960cfc7cf84075f4d4b1bb7a607f7adceb",
+                        "actual":  "529d090e14b2d836b1e2d78ac9a88e960cfc7cf84075f4d4b1bb7a607f7adceb",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "母文件收尾后 SHA",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r11\\qa\\base_sha_after.json",
+                        "claimed":  "1a8e2e12fa427a8b1c639b21d9f1e9b15846cd21b28c56d0b965f984133f127c",
+                        "actual":  "1a8e2e12fa427a8b1c639b21d9f1e9b15846cd21b28c56d0b965f984133f127c",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "blender_version",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r11\\qa\\blender_version.json",
+                        "claimed":  "17edf38af3ca150745ec1ba3b71b4b5647fc7e5281be42f48118f69e7772a20b",
+                        "actual":  "17edf38af3ca150745ec1ba3b71b4b5647fc7e5281be42f48118f69e7772a20b",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "pre_keyframe_objects",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r11\\qa\\pre_keyframe_matrices\\objects.json",
+                        "claimed":  "210e76d5791f3ea1e9e97fd7428b1a3bb56342f63026c84629bda13e44e0ea75",
+                        "actual":  "210e76d5791f3ea1e9e97fd7428b1a3bb56342f63026c84629bda13e44e0ea75",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "pre_keyframe_sampling",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r11\\qa\\pre_keyframe_matrices\\sampling.json",
+                        "claimed":  "2ebe25979676567efd361171fbe0b557024f9e4c54b3f6ae4803b61973e61d97",
+                        "actual":  "2ebe25979676567efd361171fbe0b557024f9e4c54b3f6ae4803b61973e61d97",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "pre_keyframe_matrices",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r11\\qa\\pre_keyframe_matrices\\world_matrices.npy",
+                        "claimed":  "9e157bfa02d7c6dca4af9aebebffabd415d46ffcaedb97c2ee22ef8bc75b7ea0",
+                        "actual":  "9e157bfa02d7c6dca4af9aebebffabd415d46ffcaedb97c2ee22ef8bc75b7ea0",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "pre_obstacle_states",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r11\\qa\\pre_keyframe_matrices\\obstacle_states.json",
+                        "claimed":  "f93e3ce64baa71fffc6e14f0c0367ea0a318817da8cb47f52fa4cba123ec90e2",
+                        "actual":  "f93e3ce64baa71fffc6e14f0c0367ea0a318817da8cb47f52fa4cba123ec90e2",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "bone_parent_local_channels",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r11\\qa\\pre_keyframe_matrices\\bone_parent_local_channels.json",
+                        "claimed":  "4b64ddbfe76c3c9262176a3b87421ebf280ecaaed01a4f4d2aecfa67dc629613",
+                        "actual":  "4b64ddbfe76c3c9262176a3b87421ebf280ecaaed01a4f4d2aecfa67dc629613",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "keyframe_bake",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r11\\qa\\keyframe_bake.json",
+                        "claimed":  "8e77551d4097e35459a8a328477ab9a3c840a51b6df066f9249832337ac8005a",
+                        "actual":  "8e77551d4097e35459a8a328477ab9a3c840a51b6df066f9249832337ac8005a",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "post_keyframe_matrices",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r11\\qa\\post_keyframe_matrices.npy",
+                        "claimed":  "45577f8a8154a4e2193a0b6df16d9a0853fa34c3c93378a44ccf3f7cde7125ef",
+                        "actual":  "45577f8a8154a4e2193a0b6df16d9a0853fa34c3c93378a44ccf3f7cde7125ef",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "keyframe_decomposition_roundtrip",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r11\\qa\\keyframe_decomposition_roundtrip_errors.npy",
+                        "claimed":  "7dd15a0c9694dcea311b1ef8ab67af27d9d190dd53ec1c8f9ea76450b4a00147",
+                        "actual":  "7dd15a0c9694dcea311b1ef8ab67af27d9d190dd53ec1c8f9ea76450b4a00147",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "keyframe_mismatch",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r11\\qa\\keyframe_mismatch.json",
+                        "claimed":  "ed2dbf8e5050dc72de43a4819a27d19bab62c3d645e7d3a746939169e3e776d5",
+                        "actual":  "ed2dbf8e5050dc72de43a4819a27d19bab62c3d645e7d3a746939169e3e776d5",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "skeleton06_offset",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r11\\qa\\skeleton06_offset.json",
+                        "claimed":  "3cf1abf7530b00c1c9849c931fc58c0a21089ab218eb8bfa0707fa5b8f4b5776",
+                        "actual":  "3cf1abf7530b00c1c9849c931fc58c0a21089ab218eb8bfa0707fa5b8f4b5776",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "工作复制件",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r11\\work\\K2_006A01_greybox_g1_flail.blend",
+                        "claimed":  "26f6560167a32552a3c76593f7d16b2a3992a3724375c3667da34b997a2ec26b",
+                        "actual":  "26f6560167a32552a3c76593f7d16b2a3992a3724375c3667da34b997a2ec26b",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "cache_conversion_script",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r11\\scripts\\bake_existing_cache_to_keyframes.py",
+                        "claimed":  "039f5799cbd5a40f6889c400b28ca79f7b7d9d0dc20b6c7857b308b9744d6560",
+                        "actual":  "039f5799cbd5a40f6889c400b28ca79f7b7d9d0dc20b6c7857b308b9744d6560",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "pre_sampling_script",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r11\\scripts\\sample_pre_keyframes.py",
+                        "claimed":  "b0fe295d07899c2a97992123d173fb44c1a297d042fac109fbb8dad2eee1b261",
+                        "actual":  "b0fe295d07899c2a97992123d173fb44c1a297d042fac109fbb8dad2eee1b261",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "ASK",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r11\\ASK_G1_FLAIL_r11.json",
+                        "claimed":  "ec42130f6de288fdbbc18bc081e7fa029480eab37409bb179b20cd27a3ff5017",
+                        "actual":  "ec42130f6de288fdbbc18bc081e7fa029480eab37409bb179b20cd27a3ff5017",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "当前交接",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r11\\BRIEF.md",
+                        "claimed":  "f7bd8030b83bbc3dc890f17af53dbfcecec4514e83533c0159654c236f5534d2",
+                        "actual":  "f7bd8030b83bbc3dc890f17af53dbfcecec4514e83533c0159654c236f5534d2",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "阶段状态",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r11\\STATUS.md",
+                        "claimed":  "da57a0860b47274bba62a41f9bab4f6e957fe5fa66dbec7f1250f50082f235b3",
+                        "actual":  "da57a0860b47274bba62a41f9bab4f6e957fe5fa66dbec7f1250f50082f235b3",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "validator_output_format",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r11\\qa\\validator_output_format.json",
+                        "claimed":  "684fe75efe60e00b909cdb5ef86d262f0ea3484cdd39743e2076b20fd7e1bf96",
+                        "actual":  "684fe75efe60e00b909cdb5ef86d262f0ea3484cdd39743e2076b20fd7e1bf96",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    {
+                        "check":  "official_validator",
+                        "path":  "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r11\\_runner\\validate_exit.ps1",
+                        "claimed":  "e80c0e37fa4ce4a0ceec7e6e8257351bd27517732d59fdaa95d9d29ec45e4625",
+                        "actual":  "e80c0e37fa4ce4a0ceec7e6e8257351bd27517732d59fdaa95d9d29ec45e4625",
+                        "fresh":  true,
+                        "ok":  true
+                    },
+                    "G1_PHYS blend frozen ok",
+                    "G1_PHYS film frozen ok",
+                    "G1_PHYS EXIT frozen ok",
+                    "G1_PHYS EXIT_G5 frozen ok",
+                    "G1_PHYS camera_vs_ref frozen ok",
+                    "r1 FAIL EXIT frozen ok",
+                    "r1 validation frozen ok",
+                    "r1 STATUS frozen ok",
+                    "r1 EXIT bak frozen ok",
+                    "r2 work blend frozen ok",
+                    "r2 film frozen ok",
+                    "r2 EXIT frozen ok",
+                    "r2 validation frozen ok",
+                    "r2 STATUS frozen ok",
+                    "r3 FAIL EXIT frozen ok",
+                    "r3 film frozen ok",
+                    "r3 work blend frozen ok",
+                    "r3 validation frozen ok",
+                    "r4 FAIL EXIT frozen ok",
+                    "r4 validation frozen ok",
+                    "r4 work blend frozen ok",
+                    "r5 FAIL EXIT frozen ok",
+                    "r5 validation frozen ok",
+                    "r5 crash log frozen ok",
+                    "r5 work blend frozen ok",
+                    "r6 FAIL EXIT frozen ok",
+                    "r6 validation frozen ok",
+                    "r6 work blend frozen ok",
+                    "r7 FAIL EXIT frozen ok",
+                    "r7 validation frozen ok",
+                    "r7 work blend frozen ok",
+                    "r8 ASK EXIT frozen ok",
+                    "r8 validation frozen ok",
+                    "r8 ASK frozen ok",
+                    "r8 work blend frozen ok",
+                    "r9 ASK EXIT frozen ok",
+                    "r9 validation frozen ok",
+                    "r9 ASK frozen ok",
+                    "r9 work blend frozen ok",
+                    "r10 ASK EXIT frozen ok",
+                    "r10 validation frozen ok",
+                    "r10 ASK frozen ok",
+                    "r10 work blend frozen ok"
+                ],
+    "fails":  [
+
+              ],
+    "verdict":  "ASK"
+}

@@ -1,0 +1,74 @@
+{
+  "frozen_snapshot": {
+    "items": 119,
+    "observations": 0,
+    "metric_points": 0,
+    "snapshot_date": "2026-12-10"
+  },
+  "product_windows": {
+    "as_of": "2027-01-05T12:00:00+08:00",
+    "month_previous_start": "2026-12-01",
+    "month_current_start": "2027-01-01",
+    "week_previous_start": "2026-12-28",
+    "week_current_start": "2027-01-04",
+    "month_score": 0.5,
+    "week_score": 0.5,
+    "zero_base_omitted_from_ranking": [
+      "downloads"
+    ],
+    "partial_product_weights": {
+      "revenue": 0.8,
+      "ad_count": 0.2
+    },
+    "partial_product_score": 0.24
+  },
+  "material_windows": {
+    "ranked": {
+      "h48": [
+        "rise48h",
+        "steady",
+        "decline48h"
+      ],
+      "w1": [
+        "decline48h",
+        "weeklyOnly",
+        "steady",
+        "rise48h"
+      ],
+      "d2": [
+        "rise48h",
+        "steady",
+        "decline48h"
+      ],
+      "d7": [
+        "decline48h",
+        "weeklyOnly",
+        "steady",
+        "rise48h"
+      ]
+    },
+    "weekly_only_48h_percent": null,
+    "zero_start_48h_percent": null
+  },
+  "input_validation": {
+    "rejected": {
+      "nan": 400,
+      "positive_infinity": 400,
+      "negative_infinity": 400,
+      "overflow": 400,
+      "quoted_nonfinite": 400,
+      "above_1_MiB": 413
+    },
+    "rejected_rows_written": 0,
+    "finite_value_status": 201,
+    "accepted_body_bytes": 1048576
+  },
+  "init_schema_calls_through_startup_and_requests": 1,
+  "source_db_sha256_after": "6dbd2eacc2af6c189944cd2dbfb8ef1db848078d9b1c2ddb1152a80414bfa96a",
+  "inputs_sha256": {
+    "app/server.py": "e7b77e12d435a51f77a801a3f09156e5cdba286f6459ada40a1a172f561de84c",
+    "data/workbench.sqlite": "6dbd2eacc2af6c189944cd2dbfb8ef1db848078d9b1c2ddb1152a80414bfa96a",
+    "evidence_FIX/check_backend.py": "d3e087620ced15f48dc38be0007cd9a0d5d2c66eb20c83f5bc8451ca5f19c9f9"
+  },
+  "result": "PASS"
+}

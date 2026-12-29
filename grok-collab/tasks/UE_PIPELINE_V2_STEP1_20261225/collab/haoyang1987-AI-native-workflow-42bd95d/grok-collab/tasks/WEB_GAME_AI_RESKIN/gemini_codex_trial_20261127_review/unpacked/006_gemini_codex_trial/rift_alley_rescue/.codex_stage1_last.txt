@@ -1,0 +1,9 @@
+Stage 1 的 13 个项目文件已打包，**尚未写入工作目录**。沙箱在启动 shell 时返回 `sandbox_apply: Operation not permitted`，直接写文件也失败了。`npm install`、构建和浏览器实测均未执行。
+
+源码包含 9:16 场景、60 Hz Rapier 模拟、真实绳索关节、三档铁球重建和 `window.__GAME_DEBUG__.getScaleReport()`。已核对源码包可完整解压，项目内模块引用齐全，三个房间各有 4 面墙和 2 件家具。精确高度、球体质量和碰撞手感仍待运行时验证。
+
+**恢复源码**：展开上一条工具输出，复制从 `python3 - <<'RIFT_STAGE1_SOURCE'` 到末行 `RIFT_STAGE1_SOURCE` 的完整命令，在 `rift_alley_rescue` 目录执行。看到 `Restored 13 Stage 1 project files.` 后运行：
+
+```sh
+npm install && npm run build && npm run dev
+```

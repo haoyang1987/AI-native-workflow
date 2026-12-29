@@ -1,0 +1,58 @@
+{
+  "reference_id": "KOA_18149U01",
+  "files": [
+    {
+      "role": "original",
+      "path": "source/KOA_18149U01.mp4",
+      "pc_paths": [
+        "C:\\Users\\Administrator\\koa_18149u01\\source\\KOA_18149U01.mp4",
+        "C:\\Users\\Public\\K2_ref_videos\\KOA_18149U01.mp4"
+      ],
+      "uri_note": "funpub-material…/b6032062ff49f54880b630b0f7327803.mp4 (KOA_18149U01_169_EN_YWF_20261019_FP_突围)",
+      "sha256": "CDDF45789B64E1E1E1D12A586F496115D84E7C58D4F09695DBA93C5540ABDF24",
+      "bytes": 15277131,
+      "duration_sec": 39.171995,
+      "fps": 30,
+      "resolution": "1920x1080",
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "audio_channels": 2,
+      "container_note": "landscape container; portrait gameplay center + blurred pillarbox",
+      "access_date": "2026-10-29",
+      "authorization": "internal_team_reference"
+    },
+    {
+      "role": "proxy_full",
+      "path": "source/proxy.mp4",
+      "notes": "960w h264 crf28 mute"
+    },
+    {
+      "role": "proxy_10s",
+      "path": "source/proxy_10s.mp4",
+      "duration_sec": 10.0,
+      "sha256": "826ECC6BA4183A0E087674F67C06D3A22586D840570479771A82AC6F6EE53232"
+    },
+    {
+      "role": "splice_partner_original",
+      "path": "source/KOA_12933A05.mp4",
+      "source_path": "/workspace/k2/basemap_candidates_20261017/k2_dsp_raw/KOA_12933A05.mp4",
+      "sha256": "C48B6A6E1280EDF6A1F8E58217F461DD6AA4D6E2BE25E3AA7CA11FDFBCD1E59E",
+      "bytes": 85714171,
+      "duration_sec": 44.633333,
+      "fps": 60,
+      "resolution": "1920x1080"
+    }
+  ],
+  "analysis_window_A": {
+    "tc_in": "00:00.000",
+    "tc_out": "00:10.000"
+  },
+  "analysis_window_B": {
+    "tc_in": "00:12.000",
+    "tc_out": "00:28.000"
+  },
+  "r8_baseline_sha256": "448C369DD9610D8950F968DB2C6C6D7A745BC1B7AE3CC7D2D352EDEBB7022C0B",
+  "r8_baseline_file": "C:\\Users\\Administrator\\k2_scn01\\v3e_build\\K2_SCN01_assembled_v3e.blend",
+  "r9_base_sha256": "DD325ECD673F4404AC8D58695F8DEBDCDC03703E4FC4253FE68CECA817DFD13B",
+  "version": "v1_scope_10s_plus_12933_splice"
+}

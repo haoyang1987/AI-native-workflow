@@ -1,0 +1,18 @@
+{
+  "start": "2026-11-26T00:11:09+08:00",
+  "finish": "2026-11-26T00:11:16+08:00",
+  "command": [
+    "/Users/zhaohaoyang/.local/bin/datalens",
+    "sql",
+    "WITH b AS (\n  SELECT APP_ID AS app,SHA2(TO_JSON(NAMED_STRUCT('cid',CID,'account_name',ACCOUNT_NAME)),256) AS account, CAST(CAMPAING_ID AS STRING) AS campaign_id,\n         CAST(ADGROUP_ID AS STRING) AS adgroup_id, METIRIAL_ID AS asset_id,\n         SHA2(TO_JSON(NAMED_STRUCT('asset',AD_ASSET,'type',ASSET_TYPE,'field',FIELD_TYPE)),256) AS asset_key,\n         INSTALL_DATE AS dt, COUNT(DISTINCT ASSET_STATUS) AS states, MIN(ASSET_STATUS) AS state,\n         SUM(COST) AS cost,SUM(CONVERSION_VALUE_DAY_7_C) AS d7\n  FROM rs_dw.ad_tech.v_koa_google_bq_asset_report\n  WHERE GAME='koa' AND APP_ID IN ('koa.global.prod','koa.legion_lof02.prod') AND LOWER(OS) IN ('android','ios')\n    AND INSTALL_DATE BETWEEN DATE('2026-09-26') AND DATE('2026-11-24')\n    AND TRIM(CAST(AD_ASSET AS STRING)) NOT IN ('','--','-') AND TRIM(CAST(CAMPAING_ID AS STRING)) NOT IN ('','--','-')\n    AND TRIM(CAST(ADGROUP_ID AS STRING)) NOT IN ('','--','-')\n  GROUP BY 1,2,3,4,5,6,7\n), dated AS (\n  SELECT *, LAG(state) OVER w AS last_state,LAG(states) OVER w AS last_states,LAG(dt) OVER w AS last_dt\n  FROM b WINDOW w AS (PARTITION BY app,account,campaign_id,adgroup_id,asset_id,asset_key ORDER BY dt)\n), steps AS (\n  SELECT * FROM dated WHERE states=1 AND last_states=1 AND dt=DATE_ADD(last_dt,1) AND state<>last_state\n), effect AS (\n  SELECT s.app,s.account,s.campaign_id,s.adgroup_id,s.asset_id,s.asset_key,s.last_dt,s.dt,s.last_state,s.state,\n         COUNT(DISTINCT x.dt) AS following_observed_days,SUM(x.cost) AS following_cost,\n         COUNT(DISTINCT CASE WHEN x.dt<=DATE('2026-11-17') THEN x.dt END) AS m7_days,\n         SUM(CASE WHEN x.dt<=DATE('2026-11-17') THEN x.cost END) AS m7_cost,\n         SUM(CASE WHEN x.dt<=DATE('2026-11-17') THEN x.d7 END) AS m7_rev\n  FROM steps s JOIN b x ON s.app=x.app AND s.account=x.account AND s.campaign_id=x.campaign_id\n    AND s.adgroup_id=x.adgroup_id AND (s.asset_id <=> x.asset_id) AND s.asset_key=x.asset_key\n    AND x.dt BETWEEN s.dt AND DATE_ADD(s.dt,6)\n  GROUP BY 1,2,3,4,5,6,7,8,9,10\n), ranked AS (\n   SELECT *,COUNT(*) OVER (PARTITION BY app) AS app_transitions,\n          ROW_NUMBER() OVER(PARTITION BY app ORDER BY following_cost DESC,dt,account,campaign_id,adgroup_id,asset_id,asset_key) AS rk\n   FROM effect\n)\nSELECT * FROM ranked ORDER BY app,rk",
+    "--max-rows",
+    "10000",
+    "--json"
+  ],
+  "exit_code": 0,
+  "ok": true,
+  "actual": 525,
+  "reported": 525,
+  "has_more": null,
+  "truncated": null
+}

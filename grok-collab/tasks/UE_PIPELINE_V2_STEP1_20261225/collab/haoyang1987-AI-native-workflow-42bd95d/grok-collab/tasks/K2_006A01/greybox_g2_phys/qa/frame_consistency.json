@@ -1,0 +1,72 @@
+{
+  "stage": "G2_PHYS",
+  "film": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g2_phys\\out\\K2_006A01_g2_phys_L10.mp4",
+  "film_sha256": "0c5b845c4734b3124ff7f6a1093a751d18b191153ad7127feb23922ebd682237",
+  "comparison": "decoded final H.264 frame versus same-index source render",
+  "note": "H.264 yuv420p 为有损编码；exact_pixel_match 如实记录，不把压缩后像素相等作为假定。阈值仅判定同帧编码误差，不替代视觉审阅。",
+  "thresholds": {
+    "mean_absolute_error_rgb_max": 3.0,
+    "absolute_error_p99_rgb_max": 14.0,
+    "psnr_db_min": 34.0
+  },
+  "frames": [
+    {
+      "shot": "S04",
+      "blender_frame": 316,
+      "video_frame_index_zero_based": 45,
+      "reference_time_s": 10.5,
+      "video_time_s": 1.5,
+      "source_render": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g2_phys\\out\\frames\\frame_0316.png",
+      "source_sha256": "af654c5fb6c86ff07dcba4ce6a971ab1c25bed68abd7464d153348ee0efd25f6",
+      "decoded_final_keyframe": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g2_phys\\qa\\final_keyframes\\S04_frame_0316.png",
+      "decoded_sha256": "4f79016a68871a5169f5f71efd03bc1a578d630ea7f615521e1582ffd6128c71",
+      "exact_pixel_match": false,
+      "mean_absolute_error_rgb": 0.8740958571434021,
+      "absolute_error_p99_rgb": 5.0,
+      "max_absolute_error_rgb": 23.0,
+      "psnr_db": 45.53855516453457,
+      "psnr_is_infinite": false,
+      "encoding_tolerance_pass": true,
+      "decode_log": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g2_phys\\logs\\20261113_172323_994564_g2_extract_S04.log"
+    },
+    {
+      "shot": "S05",
+      "blender_frame": 466,
+      "video_frame_index_zero_based": 195,
+      "reference_time_s": 15.5,
+      "video_time_s": 6.5,
+      "source_render": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g2_phys\\out\\frames\\frame_0466.png",
+      "source_sha256": "3d3f94dae7f323fc302df932f67af531ea80d16d4be820656c29ce498e579783",
+      "decoded_final_keyframe": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g2_phys\\qa\\final_keyframes\\S05_frame_0466.png",
+      "decoded_sha256": "c95012b2f7a14e6eb18224ed8bec23ba5264215b85dcff6dba8c97f42ae658b1",
+      "exact_pixel_match": false,
+      "mean_absolute_error_rgb": 0.8691333532333374,
+      "absolute_error_p99_rgb": 5.0,
+      "max_absolute_error_rgb": 20.0,
+      "psnr_db": 45.416821694366966,
+      "psnr_is_infinite": false,
+      "encoding_tolerance_pass": true,
+      "decode_log": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g2_phys\\logs\\20261113_172323_994564_g2_extract_S05.log"
+    },
+    {
+      "shot": "S06",
+      "blender_frame": 616,
+      "video_frame_index_zero_based": 345,
+      "reference_time_s": 20.5,
+      "video_time_s": 11.5,
+      "source_render": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g2_phys\\out\\frames\\frame_0616.png",
+      "source_sha256": "cf0e7b1c97bd168f85cb71520774527fe8da3dcc99ba0d28fc7a1a648b768f74",
+      "decoded_final_keyframe": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g2_phys\\qa\\final_keyframes\\S06_frame_0616.png",
+      "decoded_sha256": "370e8ddc2b10440f257e4881a44899b2fc24a505622cad31935b601392ad8f49",
+      "exact_pixel_match": false,
+      "mean_absolute_error_rgb": 0.9254054427146912,
+      "absolute_error_p99_rgb": 6.0,
+      "max_absolute_error_rgb": 24.0,
+      "psnr_db": 44.68593026507649,
+      "psnr_is_infinite": false,
+      "encoding_tolerance_pass": true,
+      "decode_log": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g2_phys\\logs\\20261113_172323_994564_g2_extract_S06.log"
+    }
+  ],
+  "all_encoding_tolerance_passed": true
+}

@@ -1,0 +1,113 @@
+{
+  "note": "RG6按2026-11-27 Gemini正式评审改写后的输入锁；正式开工由Codex写入W\\INPUT_LOCKS_RG6.json并现场全量重核。本文件不构成已派制作。共享宿主/9876占用由父端开工前现场复核，不得沿用11-24的006 r16占用假设。",
+  "basis": {
+    "url": "https://gemini.google.com/app/4848b773224d7b08",
+    "tier": "Neon 高",
+    "authorized": "2026-11-28 浩洋选「按这份评审开 RG6」",
+    "prereview_brief_bak": "/workspace/tasks/K2_007A01/BRIEF_RG6.md.bak_20261124_prereview",
+    "prereview_locks_bak": "/workspace/tasks/K2_007A01/INPUT_LOCKS_RG6.json.bak_20261124_prereview",
+    "role": "开制依据为正式评审，11-24旧稿仅备份对照，不得直接开制"
+  },
+  "gemini_review_rg5_full_reply": {
+    "path": "/workspace/tasks/K2_007A01/gemini_review_rg5_20261127/FULL_REPLY.md",
+    "sha256": "87730de2982dd297cd92cbc77442c036d3f6299fa32db655301496de5fd736e3",
+    "role": "RG6正式观感依据全文"
+  },
+  "gemini_review_rg5_meta": {
+    "path": "/workspace/tasks/K2_007A01/gemini_review_rg5_20261127/META.md",
+    "sha256": "e860cca5ceed8f6dacd937115dc5638e4e65723d2775efacbc31b3e015f05079"
+  },
+  "gemini_review_rg5_instruction": {
+    "path": "/workspace/tasks/K2_007A01/GEMINI_REVIEW_RG5.md",
+    "sha256": "f28d56de8147a48dad59855535d43520fefffd1a2de126b74bbffa559e51448d",
+    "role": "当时交给Gemini的评审说明，含浩洋原话与A/B/C三问"
+  },
+  "work_rg5": {
+    "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg5\\work\\K2_007A01_rerender_rg5.blend",
+    "sha256": "a608ae64e2d1911f31e26c4a669ea439a16cc44a73ec3740a071033fe38073da",
+    "role": "RG6唯一起点，只读复制后先核SHA再改，不得回写"
+  },
+  "film_rg5": {
+    "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg5\\out\\K2_007A01_v0_rg5_S07-S10.mp4",
+    "box_path": "/workspace/tasks/K2_007A01/greybox_rg5/out/K2_007A01_v0_rg5_S07-S10.mp4",
+    "sha256": "1ae0c81c49ce490292222dac9311103a9bf8936ecbae2a7bb528a9d2f4c9d6a9"
+  },
+  "exit_rg5": {
+    "path": "/workspace/tasks/K2_007A01/greybox_rg5/EXIT_RG5.json",
+    "pc_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg5\\EXIT_RG5.json",
+    "sha256": "6cbcc89b7557b4093545e3095f645c3f7416b4bdd0be0b73cb60c4ad815f54ea"
+  },
+  "status_rg5": {
+    "path": "/workspace/tasks/K2_007A01/greybox_rg5/STATUS.md",
+    "sha256": "deaaa6c3bb2687a725c387837beaef0a74484f26d64c803725d5b9423bd8c713"
+  },
+  "top_overview_rg5": {
+    "path": "/workspace/tasks/K2_007A01/greybox_rg5/out/K2_007A01_rg5_top_overview.png",
+    "sha256": "8e88320b8dbf83d69079fffef9e8b118043b32bd12a60a6ce0aee41420e5b584",
+    "role": "评审所据俯视动线图只读对照；约X=-5m停步墙为须消除的失败机制，非冻结值"
+  },
+  "horde_no_overtake_rg5": {
+    "path": "/workspace/tasks/K2_007A01/greybox_rg5/qa/horde_no_overtake_stats.json",
+    "sha256": "8aac690770a5ef5497e23fbd5c1a81a762c782db16455675ffb6832be2451956",
+    "role": "RG5不过线事实只读，须保持不得改坏"
+  },
+  "horde_encircle_review_rg5": {
+    "path": "/workspace/tasks/K2_007A01/greybox_rg5/qa/horde_encircle_review.json",
+    "sha256": "5dce3323aa9748139a93e288861cb481fd395b31839fc6dae5c0e0da320d37fa"
+  },
+  "horde_rear_advance_rg5": {
+    "path": "/workspace/tasks/K2_007A01/greybox_rg5/qa/horde_rear_advance_stats.json",
+    "sha256": "83471a68862dd6ebb366054e6e5d7f89c0fcba8774c75921a8e1a417dc1fba01",
+    "role": "RG5后排前压事实只读，须保持不得改坏"
+  },
+  "horde_front_elim_rg5": {
+    "path": "/workspace/tasks/K2_007A01/greybox_rg5/qa/horde_front_elim_events.json",
+    "sha256": "b0b55b95039b07a69f0781c61391d934c8a69b0092d04794dbb0c27a4c1ad3e7",
+    "role": "RG5前排消灭事实只读，须保持不得改坏"
+  },
+  "rear_pressure_profile_rg5": {
+    "path": "/workspace/tasks/K2_007A01/greybox_rg5/qa/rear_pressure_profile.json",
+    "sha256": "e26d39b2e02fcfcb1019a6152264fa8c301ba16f32e8c4a96584df0ef9e32a87",
+    "role": "近距道路位移变慢的只读事实，非冻结阈值，不再作为本轮主问题定义"
+  },
+  "encircle_per_frame_rg5": {
+    "path": "/workspace/tasks/K2_007A01/greybox_rg5/qa/encircle_per_frame.csv",
+    "sha256": "db63bed7bea8440b07b3744f6de53cdd4e9cfb1325888d662c8177116aa30af1"
+  },
+  "collision_summary_rg5": {
+    "path": "/workspace/tasks/K2_007A01/greybox_rg5/qa/K2_007A01_rg5_collision_summary.json",
+    "sha256": "b5ff68d048486a3cac2b30ce1a6c8f837607849b59f486cdefbe64dbd3da1afc"
+  },
+  "assembled": {
+    "path": "C:\\Users\\Administrator\\k2_scn01\\v3e_r9_build\\K2_SCN01_assembled_v3e_r9.blend",
+    "sha256": "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297"
+  },
+  "modules": {
+    "path": "C:\\Users\\Administrator\\k2_scn01\\v3e_r9_build\\K2_SCN01_modules_v3e_r9.blend",
+    "sha256": "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399"
+  },
+  "reference": {
+    "sha256": "2bcd92ac3923ec8585099c152d9ae6d2967934519b8fdefaa20bcc72b65fa79f"
+  },
+  "camera_plan": {
+    "sha256": "29854b7c7bc6cfa819f0b6cd2f28c5bf534ee96e55b2b51822db16b4dd8ce0a1"
+  },
+  "squad_timeline_26-end": {
+    "sha256": "44517bdbe3dc9c7577d4b5c0268cdfd82cec71ee7959e82e26a856eedc17b202"
+  },
+  "boss_cta_plan": {
+    "sha256": "54d19c2e59ab10201071636c4f9ddab20796ed40ccf59fe1561fc37476670941"
+  },
+  "film_0_26": {
+    "sha256": "2a1c82f0b319922c5ab62d8c0ac9abb04fae84901a1ab2cfb5561d486d05c169"
+  },
+  "rule_agents": {
+    "path": "/workspace/tasks/_rules/AGENTS.md",
+    "sha256": "e3f6632dcd15fd9e1424f33ef153eacaa3c877259eba537993a3ae39fd83f34b",
+    "note": "2026-11-28只读现网；不得回写规则文件。历史：11-24锁62a20e2fb0109303223de45dca7b905c019bdee96cb6f3757e47e9ca1a3e3acd，RG5派活包曾锁9b2e4b358d05dcc5c557595fc87ab5e7f5a840a25aba8cef3320b2b79e764db6"
+  },
+  "rule_k2": {
+    "path": "/workspace/tasks/_rules/K2.md",
+    "sha256": "6e0eb753a21f6647ee2fbc77847f207b21dfcc562028434f976cd2dfc40c6505"
+  }
+}

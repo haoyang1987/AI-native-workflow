@@ -1,0 +1,80 @@
+  81|$codexArgs += '-'
+  82|$cmdLine = '/c ""' + $Codex + '" ' + ($codexArgs -join ' ') + ' < "' + $finalPromptPath + '" > "' + $TryLog + '" 2>&1"'
+  83|
+  84|if ($DryRun) { Say ("DRYRUN cmd.exe " + $cmdLine); Say 'DRYRUN OK'; exit 0 }
+  85|
+  86|[IO.File]::WriteAllText($finalPromptPath, $finalPrompt, (New-Object Text.UTF8Encoding $true))
+  87|Remove-Item $DoneFlag -ErrorAction SilentlyContinue
+  88|$sessionStart = Get-Date
+  89|Set-Content -Path (Join-Path $LogDir ("SESSION_{0}_START.txt" -f $Phase)) -Value $sessionStart.ToString('o') -Encoding ASCII
+  90|Write-Lock
+  91|function Run-Ps([string]$tag, [string[]]$psArgs) {
+  92|  # Start-Process + WaitForExit (process only, not its children) with file redirects:
+  93|  # a detached Blender host started by the script must not hold our stdout pipe open.
+  94|  $o = Join-Path $LogDir ("{0}.out.log" -f $tag); $e = Join-Path $LogDir ("{0}.err.log" -f $tag)
+  95|  $q = $psArgs | ForEach-Object { if ($_ -match '\s') { '"' + $_ + '"' } else { $_ } }
+  96|  $pp = Start-Process -FilePath powershell.exe -ArgumentList (@('-NoProfile','-ExecutionPolicy','Bypass') + $q) -WindowStyle Hidden -PassThru -RedirectStandardOutput $o -RedirectStandardError $e
+  97|  $null = $pp.Handle
+  98|  while (-not $pp.WaitForExit($HeartbeatSec * 1000)) { Write-Lock }
+  99|  Get-Content $o -Encoding UTF8 -ErrorAction SilentlyContinue | ForEach-Object { $null = Say ("{0}> {1}" -f $tag, $_) }
+ 100|  Get-Content $e -Encoding UTF8 -ErrorAction SilentlyContinue | ForEach-Object { $null = Say ("{0}! {1}" -f $tag, $_) }
+ 101|  return $pp.ExitCode
+ 102|}
+ 103|$rc = 1; $exitResult = 'NONE'; $keepLock = $false
+ 104|$ErrorActionPreference = 'Continue'
+ 105|function Check-Header {
+ 106|  $t = Get-Content $TryLog -Raw -ErrorAction SilentlyContinue
+ 107|  if (-not $t) { return $false }
+ 108|  $m = [regex]::Match($t,'(?im)^\s*model:\s*(\S+)'); $e = [regex]::Match($t,'(?im)^\s*reasoning effort:\s*(\S+)'); $s = [regex]::Match($t,'(?im)^\s*session id:\s*(\S+)'); $sp = [regex]::Match($t,'(?im)^\s*(?:speed|service[ _]?tier):\s*(\S+)')
+ 109|  if (-not $m.Success) { return $false }
+ 110|  $ok = ($m.Groups[1].Value -eq $Model) -and ($e.Success -and $e.Groups[1].Value -eq $Effort)
+ 111|  $speedVal = $(if($sp.Success){$sp.Groups[1].Value}else{'not_in_header'})
+ 112|  if ($sp.Success -and ($Speed -eq 'default') -and ($speedVal -notmatch '^(default|standard)$') -and ($speedVal -match 'priority')) { $ok = $false }
+ 113|  if ($s.Success) { $script:lockObj.session = $s.Groups[1].Value }
+ 114|  $h = "checked={0}`r`nmodel={1}`r`neffort={2}`r`nspeed={3}`r`nsession={4}`r`nexpected={5}/{6}/{7}`r`nresult={8}" -f (Now),$m.Groups[1].Value,$e.Groups[1].Value,$speedVal,$script:lockObj.session,$Model,$Effort,$Speed,$(if($ok){'HEADER_OK'}else{'HEADER_MISMATCH'})
+ 115|  Set-Content -Path $HeaderFile -Value $h -Encoding UTF8
+ 116|  Say ("HEADER " + ($h -replace "`r`n",' '))
+ 117|  return $true
+ 118|}
+ 119|try {
+ 120|  if ($PreScript) { Say "PRE $PreScript"; $prc = Run-Ps 'PRE' @('-File',$PreScript); if ($prc -ne 0) { Say "PRE_FAIL rc=$prc"; $rc = 3; throw 'prescript failed' } }
+ 121|  for ($try = 1; $try -le $MaxTries; $try++) {
+ 122|    Say "=== TRY $try/$MaxTries"; $script:lockObj.try = $try
+ 123|    Remove-Item $HeaderFile -ErrorAction SilentlyContinue
+ 124|    $p = Start-Process -FilePath cmd.exe -ArgumentList $cmdLine -WorkingDirectory $Root -WindowStyle Hidden -PassThru
+ 125|    $null = $p.Handle
+ 126|    $script:lockObj.codex_pid = $p.Id; Write-Lock
+ 127|    $hdr = $false
+ 128|    while (-not $p.WaitForExit($HeartbeatSec * 1000)) { if (-not $hdr) { $hdr = Check-Header }; Write-Lock }
+ 129|    if (-not $hdr) { $hdr = Check-Header }
+ 130|    $rc = $p.ExitCode
+ 131|    Get-Content $TryLog -Raw -ErrorAction SilentlyContinue | Add-Content -Path $OutLog -Encoding UTF8
+ 132|    Say "CODEX_EXIT $rc TRY $try"
+ 133|    if ($rc -eq 0) { break }
+ 134|    $t = Get-Content $TryLog -Raw -ErrorAction SilentlyContinue
+ 135|    if ($t -notmatch '(?i)rate limit|429|capacity|overloaded|usage limit|at capacity') { break }
+ 136|    if ($try -ge $MaxTries) { Say "CAPACITY_EXHAUSTED after $MaxTries tries (same model, no downgrade)"; Set-Content -Path (Join-Path $LogDir 'CAPACITY_EXHAUSTED.flag') -Value (Now) -Encoding ASCII; break }
+ 137|    Say "WAIT_$RetryWaitSec (capacity; same model, no downgrade)"
+ 138|    $script:lockObj.codex_pid = $null
+ 139|    $end = (Get-Date).AddSeconds($RetryWaitSec)
+ 140|    while ((Get-Date) -lt $end) { Write-Lock; Start-Sleep -Seconds ([Math]::Min($HeartbeatSec, [Math]::Max(1,($end-(Get-Date)).TotalSeconds))) }
+ 141|  }
+ 142|  # ask block
+ 143|  $t = Get-Content $TryLog -Raw -Encoding UTF8 -ErrorAction SilentlyContinue
+ 144|  if ($t) { $am = [regex]::Matches($t,'(?s)```ask\s*(\{.*?\})\s*```'); if ($am.Count -gt 0) { $askPath = Join-Path $Root ("ASK_{0}.json" -f $Phase); [IO.File]::WriteAllText($askPath, $am[$am.Count-1].Groups[1].Value, (New-Object Text.UTF8Encoding $false)); Say "ASK saved $askPath"; $script:lockObj.state='waiting_ask'; $keepLock = $true } }
+ 145|} catch { Say ("RUNNER_ERROR " + $_) } finally {
+ 146|  if ($PostScript) { [void](Run-Ps 'POST' @('-File',$PostScript)) }
+ 147|  $ex = Join-Path $Root ("EXIT_{0}.json" -f $Phase)
+ 148|  if (-not (Test-Path $ex)) {
+ 149|    $missing = [ordered]@{ result='FAIL'; stage=$Phase; session=$script:lockObj.session; reason='runner_exit_no_flag'; evidence=@() }
+ 150|    [IO.File]::WriteAllText($ex, ($missing | ConvertTo-Json -Depth 5), (New-Object Text.UTF8Encoding $false))
+ 151|    Say "WROTE_MISSING_EXIT $ex reason=runner_exit_no_flag"
+ 152|  }
+ 153|  if ($Validator) { $vargs = @('-File',$Validator,'-Root',$Root,'-Phase',$Phase,'-SessionStart',$sessionStart.ToString('o')); if ($keepLock) { $vargs += '-HasAsk' }; [void](Run-Ps 'VALIDATE' $vargs) }
+ 154|  Say 'NOTIFY_PENDING webhook not verified; collection relies on deadline fallback'
+ 155|  if (Test-Path $ex) { try { $exitResult = (Get-Content $ex -Raw -Encoding UTF8 | ConvertFrom-Json).result } catch { $exitResult = 'UNREADABLE' } }
+ 156|  if ($keepLock) { Write-Lock } else { Remove-Item $Lock -ErrorAction SilentlyContinue }
+ 157|  Say "RUNNER_DONE rc=$rc exit=$exitResult"
+ 158|  Set-Content -Path $DoneFlag -Value ("rc={0} exit={1} at={2}" -f $rc,$exitResult,(Now)) -Encoding ASCII
+ 159|}
+ 160|exit $rc

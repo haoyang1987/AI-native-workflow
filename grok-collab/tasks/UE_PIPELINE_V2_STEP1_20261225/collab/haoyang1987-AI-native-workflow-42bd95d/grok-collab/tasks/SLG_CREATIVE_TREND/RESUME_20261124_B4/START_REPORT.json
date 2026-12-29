@@ -1,0 +1,57 @@
+{
+  "result": "HEADER_OK",
+  "checked_at": "2026-11-25T01:33:22+08:00",
+  "header_ok_at": "2026-11-25T01:31:48+08:00",
+  "deadline_90min": "2026-11-25T03:01:48+08:00",
+  "thread": "01a07190-b4f6-77d1-8dae-fec4f1f4e7c0",
+  "turn_id": "01a20e9c-63fe-7dc0-9581-fc484da6f46a",
+  "session": "01a07190-b4f6-77d1-8dae-fec4f1f4e7c0",
+  "queue_message_id": "01a20e9c-63f8-7003-bfb6-d73e262e3f69",
+  "pid": 4165,
+  "requested": {
+    "model": "gpt-6.2-astra",
+    "effort": "ultra",
+    "service_tier": "default"
+  },
+  "actual": {
+    "model": "gpt-6.2-astra",
+    "effort": "max",
+    "service_tier": null
+  },
+  "speed_evidence": "本轮 turn_context 未披露速度",
+  "brief_sha256": "78c9541ca22aa3055b9baa0af380fc14f4d0450aecebb58f4f33bcd725da8a07",
+  "header_sha256": "8641962094bf7b80eac8b3ba1a44076798ee1fd4f7a6deddf78cad233680b735",
+  "status_sha256": "b97e485dbadbd253d098b039703aaead5162712da2bbdb150ec24541faa3efff",
+  "lock_sha256": "4bf6b5f907297be3c85230feb8c0c94540ac94a507e09884ae7a21d07d6a71d6",
+  "lock_pid": 4165,
+  "frozen_inputs_verified": {
+    "all_match": true,
+    "B1": {
+      "EXIT_RESUME.json": "ce9290df5275d102289bd5c59950be78c88a5f544e9b771b0838f6e5c187b2d5",
+      "RESUME_FINDINGS.html": "38d7a2d6267f7b074bde6f8ff68aaf84570378799de0adec092e95d529efc5c8",
+      "REUSE_GAPS.csv": "3bdc11e310348e2960e704a48bd173d2b410a5a6b13f41fa2debf096a9a51a72"
+    },
+    "B2": {
+      "EXIT_RESUME.json": "3891df3ad7072664218a16489a177c5e836f9ab40e826173fceca40cd96aebc3",
+      "RESUME_FINDINGS.html": "51a36de23ce3fd13b23e9ddf993b608ef2b9c73849ee85b0f26051d2cc430ac9",
+      "REUSE_GAPS.csv": "0220261208318b1727dc77b9a056939335978407b5259d63660633f2bdf8c72d",
+      "REUSE_GAPS.json": "ffd70c8c046552d647b0a130fdfc3f6f04869d1c1c2267f5c9c558a2b6180261",
+      "BRIEF_RESUME_B2_20261124.md": "6c71db8cb42129aa08b2d404209e37cd35f38449a24da27a55100ff01ee5298c",
+      "HEADER.json": "78a19ac8923b0a4f5685ad29ab1c7e66745f84cd992032fd4a6f7d97b2bacdc3",
+      "STATUS.md": "709a37ded2f52007533ecc606255c4c91f7eb5abb7be96118fc92beffe0926ed"
+    },
+    "B3": {
+      "EXIT_RESUME.json": "da6d1ce7391f2e74ddec42a99d32eaa7420715710fac1070e0e25c487c77757c",
+      "RESUME_FINDINGS.html": "9330ccdb907ce9ab02f1eab685bc57afc9ce518319646911968e6cdb9553cfcd",
+      "REUSE_GAPS.csv": "20621504c4b33fe28604f3ac14a901f9022fccea13185fe2c790aa277447506c",
+      "REUSE_GAPS.json": "39d94bcc6abcc6f8f787b51a86588ba1eba1ebd57006e83dd49268dd5fef5cf9",
+      "BRIEF_RESUME_B3_20261124.md": "298828f8dd69c55e84ca3ad8e277397ab2d99ac50ccecd385f64359597d5329f",
+      "HEADER.json": "29ab0a7ee01018b70b11ff65bd9ed6a3f1750788db13d10558ad0efe4556239f",
+      "STATUS.md": "4aeac8dab8b13839ee6fe46fdfc382d5102dcc799c80d83ab699d4571478d51e"
+    },
+    "BRIEF_RESUME_B4_20261124.md": "78c9541ca22aa3055b9baa0af380fc14f4d0450aecebb58f4f33bcd725da8a07"
+  },
+  "do_not_poll_exit": true,
+  "do_not_create_routine": true,
+  "note": "01:30:59 入队后立刻被已有可见会话消费，task_started 同秒；队列库 /Users/zhaohaoyang/.codex/queue_1.sqlite 入队后已无待办。未另开新 resume，本轮未对新进程 SIGSTOP。可见会话 resume PID 83240 仍在，其 Python pty keeper 83239 仍为上轮 SIGSTOP（T）状态。HEADER 锁进程 PID 4165（父进程 56654 为 app-server-daemon 0.172.0）。01:31:48 HEADER_OK。未另开线程改档，本轮实际继承 astra/max。请父端建唯一一次性截止例程，到点只核一次。"
+}

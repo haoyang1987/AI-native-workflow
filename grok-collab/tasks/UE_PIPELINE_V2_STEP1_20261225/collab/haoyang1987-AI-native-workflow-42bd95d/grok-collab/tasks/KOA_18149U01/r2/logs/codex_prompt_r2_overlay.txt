@@ -1,0 +1,8 @@
+﻿续跑（同一会话 01a18ad3），只读核查 + 仅重画俯视图，不改场景、不重渲、不改 mp4。
+问题：qa\path_overlay_track2_A.png 中蓝色主角路径水平穿过一个细长竖矩形（约画面 x≈400–440px，带橙色 inflated no-go 框），并整体落在左侧大灰块内（也带橙框）；track2_B 同样穿过一个竖矩形。这在评审眼里就是“穿墙”。
+请：
+1) 用 Blender --background --factory-startup 只读打开 r2_track2_A/B.blend，列出俯视图里被主角/敌人 2D 路径穿越的每个绘制物体：名称、world bbox (min/max xyz)、是否 ground_classification 中的地面类、是否在 collision_audit 障碍列表里、与胶囊 z 区间(0.10–~1.9m)是否重叠。写 qa\overlay_crossing_check.json。
+2) 若这些物体是地面/路面/slab（顶面 ≤0.05m）→ 修 plan_paths.draw_overlay：地面类画成浅色底图、不画橙色 no-go 框；只有审计障碍才画 no-go。重出四张 path_overlay_*.png（四张都用同一规则）。
+3) 若有任何一个物体是真实立体障碍（与胶囊 z 区间重叠）且被路径穿越 → 停下，不要改场景，如实报告：物体名、帧区间、为何审计没抓到。
+4) 更新 STATUS_r2.md（追加“俯视图核查”一节）和 SHA256SUMS.txt（同格式，STATUS 不嵌自身 SHA）。
+完成后输出：overlay_crossing_check 结论、四张图新 SHA。

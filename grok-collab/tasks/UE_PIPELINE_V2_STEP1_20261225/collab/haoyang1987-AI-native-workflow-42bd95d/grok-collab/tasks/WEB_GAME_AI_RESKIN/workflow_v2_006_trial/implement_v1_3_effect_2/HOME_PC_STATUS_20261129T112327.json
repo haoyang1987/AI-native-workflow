@@ -1,0 +1,141 @@
+{
+  "receipt": "HOME_PC_STATUS_20261129T112327",
+  "note": "Live status for desktop verify r9. Does not overwrite HOME_PC_STATUS_20261129T081509.json or HOME_PC_STATUS_20261129T081915.json.",
+  "machine_label": "WIN-20261115RFX",
+  "machineId": "087ab802-b470-4619-a432-169f1d9776e8",
+  "account": "Administrator",
+  "connected": true,
+  "online": true,
+  "whoami": "win-20261115rfx\\administrator",
+  "computername": "WIN-20261115RFX",
+  "locked": false,
+  "logonui_present": false,
+  "wow_procs": 0,
+  "idle_check": {
+    "time_asia_shanghai": "2026-11-29T11:21:46+08:00",
+    "time_iso": "2026-11-29T11:21:46.0989140+08:00",
+    "idle_ms": 616047,
+    "idle_sec": 616,
+    "fg_pid": 9324,
+    "fg_name": "explorer",
+    "fg_title": "Program Manager",
+    "fg_rect": "-2560,0,2560,1440",
+    "script_IDLE_RESULT": "IDLE_OK",
+    "script_busy": "NO",
+    "note": "idle_check_r9.ps1 treated Program Manager as an idle name, so IDLE_RESULT=IDLE_OK. Visual evidence on the primary display still showed a large Feishu window. Decision did not rely on IDLE_RESULT alone."
+  },
+  "displays": {
+    "primary": {
+      "device": "\\\\.\\DISPLAY12",
+      "bounds": "{X=0,Y=0,Width=2560,Height=1440}",
+      "working": "{X=0,Y=0,Width=2560,Height=1392}",
+      "scale_note": "Previous r8 observed about 150% scale; this trip did not re-measure DPR because Chrome was not launched."
+    },
+    "secondary": {
+      "device": "\\\\.\\DISPLAY11",
+      "bounds": "{X=-2560,Y=0,Width=2560,Height=1440}",
+      "working": "{X=-2560,Y=0,Width=2560,Height=1392}"
+    }
+  },
+  "window_inventory": {
+    "time_asia_shanghai": "2026-11-29T11:23:27+08:00",
+    "time_iso": "2026-11-29T11:23:27.0131713+08:00",
+    "idle_ms": 716859,
+    "idle_increased_since_idle_check": true,
+    "foreground": "explorer / Program Manager, still is_fg=True",
+    "primary_visible_work_window": {
+      "name": "Feishu",
+      "title": "飞书",
+      "pid": 18300,
+      "hwnd": 67484,
+      "rect": "1079,223,2436,1316",
+      "iconic": false,
+      "zoomed": false,
+      "is_fg": false,
+      "primary_overlap_frac": 0.4023,
+      "seen_on_primary_screenshot": true
+    },
+    "secondary_visible": [
+      {
+        "name": "chrome",
+        "title": "哔哩哔哩 (゜-゜)つロ 干杯~-bilibili - Google Chrome",
+        "pid": 7048,
+        "rect": "-2566,0,-847,1398",
+        "primary_overlap_frac": 0,
+        "is_fg": false
+      },
+      {
+        "name": "Grok Bot",
+        "title": "Grok Bot",
+        "pid": 8504,
+        "rect": "-859,0,6,1398",
+        "primary_overlap_frac": 0.0023,
+        "is_fg": false
+      }
+    ],
+    "other": [
+      {
+        "name": "SystemSettings",
+        "title": "设置",
+        "pid": 10604,
+        "rect": "0,1,962,1025",
+        "primary_overlap_frac": 0.2672,
+        "iconic": false,
+        "note": "EnumWindows listed this as visible, but the 11:21:48 primary screenshot shows wallpaper and desktop icons on the left, so this window is probably cloaked and was not treated as a painted occupant."
+      },
+      {
+        "name": "Battle.net",
+        "title": "战网",
+        "pid": 9180,
+        "iconic": true,
+        "rect": "-21333,-21333,-21175,-21307"
+      }
+    ]
+  },
+  "screenshots": {
+    "secondary": "desktop_verify_r9/from_pc/idle_screens_0_x-2560_y0_2560x1440.png",
+    "primary": "desktop_verify_r9/from_pc/idle_screens_1_x0_y0_2560x1440.png"
+  },
+  "chrome": {
+    "exists": true,
+    "version": "Google Chrome 158.0.8127.37"
+  },
+  "edge": {
+    "exists": false
+  },
+  "python3": {
+    "real_python3": false,
+    "store_stubs_only": [
+      "C:\\Users\\Administrator\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe",
+      "C:\\Users\\Administrator\\AppData\\Local\\Microsoft\\WindowsApps\\python3.exe"
+    ],
+    "py_launcher": false,
+    "note": "Recorded only. Not the stop reason. Pack start.cmd is LF-only and requires Python 3; r8 previously used a PowerShell TcpListener fallback."
+  },
+  "ports_free": [
+    18066,
+    18067,
+    18068,
+    18069,
+    18070,
+    18071,
+    9222,
+    9223
+  ],
+  "desktop_verify_started": false,
+  "chrome_verify_launched": false,
+  "temp_server_started": false,
+  "work_copy_extracted": false,
+  "official_zip_copied": false,
+  "foreground_stolen": false,
+  "keys_sent_to_primary": false,
+  "codex_impl_session_started": false,
+  "home_sandbox_modified": false,
+  "work_dir_created": "C:\\Users\\Administrator\\Documents\\Codex\\2026-11-29\\006_v1.3_effect_2_desktop_verify_r9",
+  "work_dir_contents": [
+    "scripts_r9/idle_check_r9.ps1",
+    "scripts_r9/window_inventory_r9.ps1",
+    "capture_r9/*"
+  ],
+  "reason": "Home PC is online and unlocked (no LogonUI), last input ~11.9 minutes at 11:23:27, and Program Manager is the foreground. However the primary display is not a clear idle desktop: a visible Feishu window occupies about 40.23% of the primary screen (screenshot idle_screens_1). Secondary display shows Bilibili Chrome and Grok Bot. Per ruling: if the user is using the main screen, do not steal foreground or send keys to the main screen; stop and return the scene."
+}

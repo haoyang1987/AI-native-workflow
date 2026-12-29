@@ -1,0 +1,11 @@
+SHOTS ok=True (existing, not rerun)
+JSONGATE ACC_BASE OK pass=true total=41 min=41 passed=41 failed=0
+JSONGATE ACC_NEW OK pass=true total=33 min=20 passed=33 failed=0
+JSONGATE BOT OK par=1 guard=5/5 cutter=5/5
+JSONGATE BOT_guard cta_avg=179.3 t300_avg=169.2 lost_avg=34.8 shoo_avg=0.9 d2ToSettle=5/5
+JSONGATE BOT_cutter cta_avg=182.0 t300_avg=171.6 lost_avg=39.0 shoo_avg=0.8 d2ToSettle=5/5
+JSONGATE CTA_SPEED SLOW(>180s avg; gap only, not FAIL)
+ATTRIB not rerun (cta_attrib_k2b0211.md from 00:25 run kept)
+GATE codex_exit=0 npm_test=True tools_unchanged=True protected_watch=OK dist_sha=45F0F8634505D0247FF9D25EB52C51323A7E832991DF5A0114795EF6C1CB7282 size=922516 le_2000000=True version=True meta_cfg=True ext_links=0 config_sha=1C83BC65C1CFF0C0F12242ED44A93BD0848D9C499A4B04C449B50DF524D582AA shots=True acc_base=True acc_new=True bot=True cta_slow=True status=True 2026-11-05T00:32:20.0332801+08:00
+DIST K2_003P01_K2B_v0.2.10.html 922516 BC539BCFD49598DEF5B5C56DEF31C2050AB629C3596EFAE0BDE4FDD797EE32FC
+DIST K2_003P01_K2B_v0.2.11.html 922516 45F0F8634505D0247FF9D25EB52C51323A7E832991DF5A0114795EF6C1CB7282

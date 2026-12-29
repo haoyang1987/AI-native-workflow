@@ -1,0 +1,104 @@
+{
+  "film_camera_class": "oblique_perspective_follow",
+  "is_straight_down_ortho": false,
+  "camera_object": "K2G1_Camera",
+  "reference_sha256": "42b4b556de141650619f554216766f2009a2b0a81eb9759b12ba24e71797f671",
+  "route_unchanged": true,
+  "shots": [
+    {
+      "id": "S01",
+      "frame": 46,
+      "film_camera_class": "oblique_perspective_follow",
+      "is_straight_down_ortho": false,
+      "blender_camera_type": "PERSP",
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "position": [
+        20.669666290283203,
+        -3.4000000953674316,
+        14.449999809265137
+      ],
+      "rotation_degrees": [
+        38.21348772687398,
+        4.403058123268286e-08,
+        3.6411896413462532
+      ],
+      "elevation_down_from_horizontal_deg": 51.786514612110594,
+      "hero_bbox_normalized": [
+        0.38295552134513855,
+        0.6672808527946472,
+        0.5659806132316589,
+        0.7699744254350662
+      ],
+      "residual": "同类斜俯视透视；沿用灰模布局与C18角色，人物轮廓和背景细节与参考有差异。"
+    },
+    {
+      "id": "S02",
+      "frame": 121,
+      "film_camera_class": "oblique_perspective_follow",
+      "is_straight_down_ortho": false,
+      "blender_camera_type": "PERSP",
+      "lens_mm": 42.0,
+      "sensor_width_mm": 36.0,
+      "position": [
+        17.35858726501465,
+        -0.6025562286376953,
+        14.449999809265137
+      ],
+      "rotation_degrees": [
+        38.21348772687398,
+        4.403058123268286e-08,
+        3.6411896413462532
+      ],
+      "elevation_down_from_horizontal_deg": 51.786514612110594,
+      "hero_bbox_normalized": [
+        0.45973798632621765,
+        0.6910602450370789,
+        0.6173896789550781,
+        0.7776528596878052
+      ],
+      "residual": "同类斜俯视透视；沿用灰模布局与C18角色，人物轮廓和背景细节与参考有差异。"
+    },
+    {
+      "id": "S03",
+      "frame": 226,
+      "film_camera_class": "oblique_perspective_follow",
+      "is_straight_down_ortho": false,
+      "blender_camera_type": "PERSP",
+      "lens_mm": 46.0,
+      "sensor_width_mm": 36.0,
+      "position": [
+        17.01685333251953,
+        1.6693811416625977,
+        14.449999809265137
+      ],
+      "rotation_degrees": [
+        38.21348772687398,
+        4.403058123268286e-08,
+        3.6411896413462532
+      ],
+      "elevation_down_from_horizontal_deg": 51.786514612110594,
+      "hero_bbox_normalized": [
+        0.5202915072441101,
+        0.6521883308887482,
+        0.6884340643882751,
+        0.7466529011726379
+      ],
+      "residual": "同类斜俯视透视；沿用灰模布局与C18角色，人物轮廓和背景细节与参考有差异。"
+    }
+  ],
+  "top_acceptance_camera_separate": true,
+  "follow": "follow hero XY; 42-50mm perspective, oblique offset [0.7,-11,14], shot-dependent look-ahead",
+  "impact_time_s": 3.5,
+  "reference_impact_time_estimate_s": 3.5,
+  "reference_parameters_are_visual_estimates": true,
+  "opening_occlusion_adjustment": {
+    "frames": [
+      1,
+      45
+    ],
+    "camera_x_offset_start": -2,
+    "camera_x_offset_end": 0.7,
+    "reason": "开场从墙内侧观看，避免东墙和树遮挡英雄；英雄路线不变"
+  }
+}

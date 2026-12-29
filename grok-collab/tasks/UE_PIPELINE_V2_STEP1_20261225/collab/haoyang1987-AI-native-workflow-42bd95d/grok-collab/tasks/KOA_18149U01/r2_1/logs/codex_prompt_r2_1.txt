@@ -1,0 +1,20 @@
+﻿KOA_18149U01 r2.1 —— 只修轨②（轨①不动）。工作根 C:\Users\Administrator\koa_18149u01。新目录 r2_1\（logs\ track2\ qa\ scene\ scripts\），r2\ 全部只读保留，不要改 r2\ 下任何文件。
+
+背景：r2 轨② 碰撞已 0，但评审（叙事）不过：英雄 22s 一直贴南侧人行道走，A 段（KOA_18149U01 0–10s）没进门突围；B 段（KOA_12933A05 12–24s）没有室内中庭接战。r2 的场景/脚本：r2\scene\r2_track2_A.blend、r2_track2_B.blend；r2\scripts\build_r2.py、plan_paths.py、collision_audit.py（已修正：包围盒仅裁剪，min_clearance=BVHTree.find_nearest 真实距离）、render_r2.py、make_cmp.py；r2\qa\ground_classification.json、paths.json、overlay_crossing_check.json；参考 analysis\reference_breakdown.json、analysis_b\*、script\shot_list.csv、shot_list_B.csv、scene_b\scene_contract.json。轨① r2 做法参考：A_WALL_S1/A_WALL_W 切成带开口的分段墙。
+
+任务：
+1) 从 r2\scene\r2_track2_A/B.blend 复制到 r2_1\scene\r2_1_track2_A.blend / r2_1_track2_B.blend（只改副本）。按轨①做法，把 r9 室内墙/门段切出门洞（删/分段墙模块或 boolean 后 apply，门洞净宽 ≥ 2×胶囊半径+2×0.15m+余量，建议 ≥1.6m，高 ≥2.2m），保持模块读感（门框/门楣代理可加）。
+   - A 段：英雄从街面出发，真的穿过门洞进入/穿出建筑（“突围”），敌人在室内/门口接战，清场后到链门 KOA_CHAIN_DOOR，10s 处接 B。
+   - B 段：英雄从拼接门 KOA_SPLICE_DOOR 进入室内中庭（用 r9 室内 slab 区：INDOOR_FLOOR_SLAB_main/police/warehouse/clinic 之一，挑最大最开阔的当中庭，必要时在副本里清掉中庭内家具/隔墙），与敌人在中庭接战（射击/清场节拍按 shot_list_B），继续推进到 Boss 阈值代理物。
+   - 路径用 plan_paths.py 的 A*+膨胀（clearance = r+0.15），经门洞中线、走廊中线；敌人也在可走区。
+2) 硬门（任何一项不满足不得渲染）：
+   - 用 r2\scripts\collision_audit.py（复制到 r2_1\scripts\，逻辑不放宽）逐帧审计两段：hits=0、tight=0、floor=0；min_clearance 报真实最近面距离，给出每段最小值及 actor→obstacle。输出 r2_1\qa\r2_1_collision_check_track2.csv、r2_1_collision_summary.json。
+   - 俯视图 r2_1\qa\path_overlay_track2_A.png / _B.png（r2 的新绘制规则：地面浅色底、只审计障碍画橙 no-go，门洞要看得出来），并跑 overlay_crossing_check（同 r2 方法：evaluated mesh 三角面 XY 投影 + z 区间），写 r2_1\qa\overlay_crossing_check.json，solid_obstacle_crossings 必须 0、只穿地面类。
+   - 英雄位移：A、B 段各自累计水平位移（路径长度）≥ 8m，另记首末点直线距离；写进 r2_1\logs\hero_displacement.log 与 summary json。
+   - 门洞/中庭被改动的物体清单写 r2_1\qa\scene_edits_track2.json（物体名、操作、门洞尺寸、world 坐标）。
+3) 渲染（Blender 一律 "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" --background --factory-startup --python ... > r2_1\logs\xxx.log 2>&1；同时最多 2 个 Blender；PC 上其他进程一律不动、不结束）：1280×720、30fps、A 300 帧、B 360 帧，PNG 序列 → ffmpeg libx264 yuv420p crf18 → r2_1\track2\greybox_A.mp4、greybox_B.mp4、greybox_spliced.mp4（concat，22.000s、660 帧、接缝 10.000s）。ffprobe 结果写 r2_1\qa\video_probe.json。
+   - B 段室内中庭可见证据：从 B 段抽 3 帧（接战前/中/后）存 r2_1\qa\B_atrium_evidence_f{帧号}.png，并在 json 里说明每帧可见的中庭元素（slab、柱、墙、敌人）。必要时调整 B 段相机，确保镜头在室内看得到中庭。
+   - CMP：r2_1\qa\CMP_r2_vs_r2_1_track2.png（r2 轨② vs r2.1 轨②，同时间点多帧对照 + 两版俯视动线）。
+4) 校验：r9 母版 base\K2_SCN01_assembled_v3e_r9.blend SHA 必须仍为 DD325ECD673F4404AC8D58695F8DEBDCDC03703E4FC4253FE68CECA817DFD13B，modules 17E241179EF0CD9B2159E9E69E403F71504FA2DCD8AA0C8245082CE009A5D399，前后各算一次；不碰 C:\Users\Administrator\k2_scn01\v3e_r9_build、v3e_build、D:\K2_AssetLib\_src、_UE原始、D:\k2_unpack。不开 Seedance。止于 G5。
+5) 写 r2_1\STATUS_r2_1.md（UTF-8 无 BOM）：会话 ID、改动（门洞/中庭/路径/相机）、硬门结果表（hits/tight/floor/min_clearance+actor→obstacle/位移）、overlay 核查、抽帧说明、视频探针、base SHA 前后、偏差。r2_1\SHA256SUMS.txt：格式 "SHA256  r2_1/相对路径  bytes"，排除 *_frames\*.png、logs\、__pycache__；STATUS 不嵌自身 SHA。
+完成后输出：spliced 路径+SHA、hits/tight/floor、A/B 位移、最小余量、动线图与抽帧路径、偏差。

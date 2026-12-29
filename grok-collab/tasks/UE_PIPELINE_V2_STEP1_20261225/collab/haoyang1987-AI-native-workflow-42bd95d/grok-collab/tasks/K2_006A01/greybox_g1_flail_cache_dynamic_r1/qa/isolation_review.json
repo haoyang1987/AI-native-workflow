@@ -1,0 +1,441 @@
+{
+  "stage": "G1_FLAIL_CACHE_DYNAMIC_r1",
+  "scope": "A_existing_isolation_static_review",
+  "session": "01a1e8e5-aa44-7650-b61f-6355d81e7619",
+  "reviewer": "/root/review_isolation",
+  "verdict": "ASK",
+  "observed_at": "2026-11-17T17:47:40.8588789+08:00",
+  "review_completed_at_utc": "2026-11-17T09:49:28.910Z",
+  "inputs": [
+    {
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_cache_dynamic_r1_20261117_1726\\_runner\\run_codex_cache_dynamic_r1.ps1",
+      "sha256": "5b38f3c7de49d7a7cbadb0e89bcb3b55b2e593084519974da52ecb12c3305dd4",
+      "length": 12879
+    },
+    {
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_cache_dynamic_r1_20261117_1726\\_runner\\pre.ps1",
+      "sha256": "a48f9b21eec42d6c9a37cc3f8160f66a2cff09e5479ca149fd62192925cc0325",
+      "length": 1791
+    },
+    {
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_cache_dynamic_r1_20261117_1726\\_runner\\launch.ps1",
+      "sha256": "a3e912da8487938f4e9902ab999d986b662a3069a0cbdbea90300725c2933a3b",
+      "length": 1144
+    },
+    {
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_cache_dynamic_r1_20261117_1726\\_runner\\launch_if_free.ps1",
+      "sha256": "0c6b7f311039ad78e8374ab2755fac35e9a669a0467978cc63c9ba7b9b37a7ca",
+      "length": 611
+    },
+    {
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_cache_dynamic_r1_20261117_1726\\_runner\\post.ps1",
+      "sha256": "20e285c64f7af4f9be90245ce2a253a84eb8c3c671f322fc197c7f638f91c425",
+      "length": 944
+    },
+    {
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_cache_dynamic_r1_20261117_1726\\logs\\HEADER_CACHE_DYNAMIC_r1.txt",
+      "sha256": "e060032610d0d76269fb99145789f5615181dcf05c00e18be1f59def11a12c90",
+      "length": 192
+    }
+  ],
+  "identity": {
+    "observed_at": "2026-11-17T17:47:40.8588789+08:00",
+    "name": "WIN-GBFB1H6D049\\Administrator",
+    "sid": "S-1-5-21-3868510993-2838036091-2975153478-500",
+    "authentication_type": "CloudAP",
+    "impersonation_level": "None",
+    "is_administrator": true,
+    "groups": [
+      "S-1-1-0",
+      "S-1-5-114",
+      "S-1-5-32-544",
+      "S-1-5-32-545",
+      "S-1-5-4",
+      "S-1-2-1",
+      "S-1-5-11",
+      "S-1-5-15",
+      "S-1-11-96-3623454863-58364-18864-2661722203-1597581903-1549947819-3200316867-418891652-2298833436-21598315",
+      "S-1-5-113",
+      "S-1-2-0",
+      "S-1-5-64-36"
+    ]
+  },
+  "acl_evidence": [
+    {
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_cache_dynamic_r1_20261117_1726",
+      "attributes": "Directory",
+      "link_type": null,
+      "link_target": [],
+      "owner": "BUILTIN\\Administrators",
+      "sddl": "O:BAG:LAD:AI(A;OICIID;0x1200a9;;;S-1-5-21-3868510993-2838036091-2975153478-1000)(A;OICIID;FA;;;SY)(A;OICIID;FA;;;BA)(A;OICIID;FA;;;LA)",
+      "access": [
+        {
+          "IdentityReference": {
+            "Value": "WIN-GBFB1H6D049\\CodexSandboxUsers"
+          },
+          "FileSystemRights": 1179817,
+          "AccessControlType": 0,
+          "IsInherited": true,
+          "InheritanceFlags": 3,
+          "PropagationFlags": 0
+        },
+        {
+          "IdentityReference": {
+            "Value": "NT AUTHORITY\\SYSTEM"
+          },
+          "FileSystemRights": 2032127,
+          "AccessControlType": 0,
+          "IsInherited": true,
+          "InheritanceFlags": 3,
+          "PropagationFlags": 0
+        },
+        {
+          "IdentityReference": {
+            "Value": "BUILTIN\\Administrators"
+          },
+          "FileSystemRights": 2032127,
+          "AccessControlType": 0,
+          "IsInherited": true,
+          "InheritanceFlags": 3,
+          "PropagationFlags": 0
+        },
+        {
+          "IdentityReference": {
+            "Value": "WIN-GBFB1H6D049\\Administrator"
+          },
+          "FileSystemRights": 2032127,
+          "AccessControlType": 0,
+          "IsInherited": true,
+          "InheritanceFlags": 3,
+          "PropagationFlags": 0
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r10",
+      "attributes": "Directory",
+      "link_type": null,
+      "link_target": [],
+      "owner": "BUILTIN\\Administrators",
+      "sddl": "O:BAG:LAD:AI(A;OICIID;0x1200a9;;;S-1-5-21-3868510993-2838036091-2975153478-1000)(A;OICIID;FA;;;SY)(A;OICIID;FA;;;BA)(A;OICIID;FA;;;LA)",
+      "access": [
+        {
+          "IdentityReference": {
+            "Value": "WIN-GBFB1H6D049\\CodexSandboxUsers"
+          },
+          "FileSystemRights": 1179817,
+          "AccessControlType": 0,
+          "IsInherited": true,
+          "InheritanceFlags": 3,
+          "PropagationFlags": 0
+        },
+        {
+          "IdentityReference": {
+            "Value": "NT AUTHORITY\\SYSTEM"
+          },
+          "FileSystemRights": 2032127,
+          "AccessControlType": 0,
+          "IsInherited": true,
+          "InheritanceFlags": 3,
+          "PropagationFlags": 0
+        },
+        {
+          "IdentityReference": {
+            "Value": "BUILTIN\\Administrators"
+          },
+          "FileSystemRights": 2032127,
+          "AccessControlType": 0,
+          "IsInherited": true,
+          "InheritanceFlags": 3,
+          "PropagationFlags": 0
+        },
+        {
+          "IdentityReference": {
+            "Value": "WIN-GBFB1H6D049\\Administrator"
+          },
+          "FileSystemRights": 2032127,
+          "AccessControlType": 0,
+          "IsInherited": true,
+          "InheritanceFlags": 3,
+          "PropagationFlags": 0
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r10\\work",
+      "attributes": "Directory",
+      "link_type": null,
+      "link_target": [],
+      "owner": "BUILTIN\\Administrators",
+      "sddl": "O:BAG:LAD:AI(A;OICIID;0x1200a9;;;S-1-5-21-3868510993-2838036091-2975153478-1000)(A;OICIID;FA;;;SY)(A;OICIID;FA;;;BA)(A;OICIID;FA;;;LA)",
+      "access": [
+        {
+          "IdentityReference": {
+            "Value": "WIN-GBFB1H6D049\\CodexSandboxUsers"
+          },
+          "FileSystemRights": 1179817,
+          "AccessControlType": 0,
+          "IsInherited": true,
+          "InheritanceFlags": 3,
+          "PropagationFlags": 0
+        },
+        {
+          "IdentityReference": {
+            "Value": "NT AUTHORITY\\SYSTEM"
+          },
+          "FileSystemRights": 2032127,
+          "AccessControlType": 0,
+          "IsInherited": true,
+          "InheritanceFlags": 3,
+          "PropagationFlags": 0
+        },
+        {
+          "IdentityReference": {
+            "Value": "BUILTIN\\Administrators"
+          },
+          "FileSystemRights": 2032127,
+          "AccessControlType": 0,
+          "IsInherited": true,
+          "InheritanceFlags": 3,
+          "PropagationFlags": 0
+        },
+        {
+          "IdentityReference": {
+            "Value": "WIN-GBFB1H6D049\\Administrator"
+          },
+          "FileSystemRights": 2032127,
+          "AccessControlType": 0,
+          "IsInherited": true,
+          "InheritanceFlags": 3,
+          "PropagationFlags": 0
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r10\\work\\K2_006A01_greybox_g1_flail.blend",
+      "attributes": "Archive",
+      "link_type": null,
+      "link_target": [],
+      "owner": "BUILTIN\\Administrators",
+      "sddl": "O:BAG:LAD:AI(A;ID;0x1200a9;;;S-1-5-21-3868510993-2838036091-2975153478-1000)(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;LA)",
+      "access": [
+        {
+          "IdentityReference": {
+            "Value": "WIN-GBFB1H6D049\\CodexSandboxUsers"
+          },
+          "FileSystemRights": 1179817,
+          "AccessControlType": 0,
+          "IsInherited": true,
+          "InheritanceFlags": 0,
+          "PropagationFlags": 0
+        },
+        {
+          "IdentityReference": {
+            "Value": "NT AUTHORITY\\SYSTEM"
+          },
+          "FileSystemRights": 2032127,
+          "AccessControlType": 0,
+          "IsInherited": true,
+          "InheritanceFlags": 0,
+          "PropagationFlags": 0
+        },
+        {
+          "IdentityReference": {
+            "Value": "BUILTIN\\Administrators"
+          },
+          "FileSystemRights": 2032127,
+          "AccessControlType": 0,
+          "IsInherited": true,
+          "InheritanceFlags": 0,
+          "PropagationFlags": 0
+        },
+        {
+          "IdentityReference": {
+            "Value": "WIN-GBFB1H6D049\\Administrator"
+          },
+          "FileSystemRights": 2032127,
+          "AccessControlType": 0,
+          "IsInherited": true,
+          "InheritanceFlags": 0,
+          "PropagationFlags": 0
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r10\\work\\blendcache_K2_006A01_greybox_g1_flail",
+      "attributes": "Directory",
+      "link_type": null,
+      "link_target": [],
+      "owner": "BUILTIN\\Administrators",
+      "sddl": "O:BAG:LAD:AI(A;OICIID;0x1200a9;;;S-1-5-21-3868510993-2838036091-2975153478-1000)(A;OICIID;FA;;;SY)(A;OICIID;FA;;;BA)(A;OICIID;FA;;;LA)",
+      "access": [
+        {
+          "IdentityReference": {
+            "Value": "WIN-GBFB1H6D049\\CodexSandboxUsers"
+          },
+          "FileSystemRights": 1179817,
+          "AccessControlType": 0,
+          "IsInherited": true,
+          "InheritanceFlags": 3,
+          "PropagationFlags": 0
+        },
+        {
+          "IdentityReference": {
+            "Value": "NT AUTHORITY\\SYSTEM"
+          },
+          "FileSystemRights": 2032127,
+          "AccessControlType": 0,
+          "IsInherited": true,
+          "InheritanceFlags": 3,
+          "PropagationFlags": 0
+        },
+        {
+          "IdentityReference": {
+            "Value": "BUILTIN\\Administrators"
+          },
+          "FileSystemRights": 2032127,
+          "AccessControlType": 0,
+          "IsInherited": true,
+          "InheritanceFlags": 3,
+          "PropagationFlags": 0
+        },
+        {
+          "IdentityReference": {
+            "Value": "WIN-GBFB1H6D049\\Administrator"
+          },
+          "FileSystemRights": 2032127,
+          "AccessControlType": 0,
+          "IsInherited": true,
+          "InheritanceFlags": 3,
+          "PropagationFlags": 0
+        }
+      ]
+    }
+  ],
+  "launch_line_evidence": [
+    {
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_cache_dynamic_r1_20261117_1726\\_runner\\run_codex_cache_dynamic_r1.ps1",
+      "line_number": 22,
+      "line": "  [string]$McpCommand = '',"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_cache_dynamic_r1_20261117_1726\\_runner\\run_codex_cache_dynamic_r1.ps1",
+      "line_number": 38,
+      "line": "$env:PATH = $extra + ';' + $env:PATH"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_cache_dynamic_r1_20261117_1726\\_runner\\run_codex_cache_dynamic_r1.ps1",
+      "line_number": 39,
+      "line": "if (-not $env:USERPROFILE) { $env:USERPROFILE = 'C:\\Users\\Administrator' }"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_cache_dynamic_r1_20261117_1726\\_runner\\run_codex_cache_dynamic_r1.ps1",
+      "line_number": 40,
+      "line": "if (-not $env:HOME) { $env:HOME = $env:USERPROFILE }"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_cache_dynamic_r1_20261117_1726\\_runner\\run_codex_cache_dynamic_r1.ps1",
+      "line_number": 78,
+      "line": "$script:lockObj = [ordered]@{ task='K2_006A01 G1_FLAIL_CACHE_DYNAMIC_r1'; stage=$Phase; state='running'; hop=$Hop; runner_pid=$PID; codex_pid=$null; session='pending'; started=(Now); heartbeat=(Now); model=$Model; effort=$Effort; speed=$Speed; host=$env:COMPUTERNAME; exec_machine='BJQJPC-0853'; stale_after_min=$StaleMin; try=0 }"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_cache_dynamic_r1_20261117_1726\\_runner\\run_codex_cache_dynamic_r1.ps1",
+      "line_number": 81,
+      "line": "$codexArgs = @('exec','-m',$Model,'-c',\"model_reasoning_effort=$Effort\") + $speedArgs + @('-s','danger-full-access','--skip-git-repo-check')"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_cache_dynamic_r1_20261117_1726\\_runner\\run_codex_cache_dynamic_r1.ps1",
+      "line_number": 82,
+      "line": "if ($McpCommand) { Fail 'diagnostic runner forbids McpCommand / Blender host' }"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_cache_dynamic_r1_20261117_1726\\_runner\\run_codex_cache_dynamic_r1.ps1",
+      "line_number": 83,
+      "line": "if ($false) { $codexArgs += @('-c',\"mcp_servers.blender.command='$McpCommand'\",'-c','mcp_servers.blender.startup_timeout_sec=60','-c',\"mcp_servers.blender.tool_timeout_sec=$McpToolTimeoutSec\",'-c',\"mcp_servers.blender.default_tools_approval_mode='approve'\"); foreach ($t in @('execute_blender_code','get_scene_info','get_object_info','get_addon_status')) { $codexArgs += @('-c',\"mcp_servers.blender.tools.$t.approval_mode='approve'\") } }"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_cache_dynamic_r1_20261117_1726\\_runner\\run_codex_cache_dynamic_r1.ps1",
+      "line_number": 95,
+      "line": "  # Start-Process + WaitForExit (process only, not its children) with file redirects:"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_cache_dynamic_r1_20261117_1726\\_runner\\run_codex_cache_dynamic_r1.ps1",
+      "line_number": 99,
+      "line": "  $pp = Start-Process -FilePath powershell.exe -ArgumentList (@('-NoProfile','-ExecutionPolicy','Bypass') + $q) -WindowStyle Hidden -PassThru -RedirectStandardOutput $o -RedirectStandardError $e"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_cache_dynamic_r1_20261117_1726\\_runner\\run_codex_cache_dynamic_r1.ps1",
+      "line_number": 128,
+      "line": "    $p = Start-Process -FilePath cmd.exe -ArgumentList $cmdLine -WorkingDirectory $Root -WindowStyle Hidden -PassThru"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_cache_dynamic_r1_20261117_1726\\_runner\\launch.ps1",
+      "line_number": 6,
+      "line": "$p = Start-Process -FilePath powershell.exe -ArgumentList $a -WorkingDirectory $W -WindowStyle Hidden -PassThru -RedirectStandardOutput \"$W\\logs\\runner_stdout.log\" -RedirectStandardError \"$W\\logs\\runner_stderr.log\""
+    },
+    {
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_cache_dynamic_r1_20261117_1726\\_runner\\launch.ps1",
+      "line_number": 7,
+      "line": "Add-Content \"$W\\logs\\runner_launch.txt\" (\"launch(Start-Process)={0} pid={1}\" -f (Get-Date -Format o), $p.Id)"
+    }
+  ],
+  "findings": [
+    {
+      "id": "source_write_protection",
+      "verdict": "ASK",
+      "fact": "实测身份为本机 Administrator，管理员角色启用。源根、work、源 blend、缓存目录的 ACL 均向该身份及 Administrators 授予 FullControl，记录中所有 ACE 均为 Allow。源 blend 属性为 Archive。",
+      "interpretation": "已核对对象在当前权限上下文中具备写权限，源树不可写前提未成立。此次只读核验未尝试写入源树。"
+    },
+    {
+      "id": "existing_write_confinement",
+      "verdict": "ASK",
+      "fact": "run_codex_cache_dynamic_r1.ps1 第81行使用 -s danger-full-access，第128行通过普通 Start-Process 设置 WorkingDirectory 后启动 cmd.exe。launch.ps1 第6行同样使用普通 Start-Process。",
+      "interpretation": "所读脚本只设置工作目录及日志输出位置，未提供限制子进程其他文件写入的现有机制。没有证明所有持久写入均限于 W。"
+    },
+    {
+      "id": "temporary_and_persistent_paths",
+      "verdict": "ASK",
+      "fact": "所读启动脚本只调整 PATH，并在缺省时补 USERPROFILE/HOME。未设置 TEMP、TMP 或 BLENDER_USER_*，未引用额外隔离配置。",
+      "interpretation": "在已审范围中无法证明 Blender 临时输出、偏好及其他持久化位置被现有隔离约束到 W。"
+    },
+    {
+      "id": "natural_io",
+      "verdict": "unverified",
+      "fact": "本次只读检查没有启动 Blender，也没有执行文件写入探测。",
+      "interpretation": "尚无证据同时证明写入限 W、源树不可写与必要自然 I/O 可成功。"
+    },
+    {
+      "id": "startup_behavior",
+      "verdict": "reviewed",
+      "fact": "pre.ps1、launch.ps1、launch_if_free.ps1、post.ps1 和主 runner 已静态读取。实际可执行启动路径未启动 Blender，McpCommand 被拒绝，含 MCP 配置的分支以 if ($false) 禁用。",
+      "interpretation": "这些脚本自身不提供 Blender 自动执行、驱动、链接数据和加载回调的完整静态核验记录。相关项目依赖仍由父任务检查。"
+    }
+  ],
+  "gaps": [
+    "缺少现有、已配置且可以证明将 Blender 持久写入限制于 W 的启动机制。",
+    "当前源工程及已核源目录 ACL 授予实际用户 FullControl，源树不可写前提未成立。",
+    "临时目录及用户配置等必要写入位置的隔离与可用性尚未证明。"
+  ],
+  "disposition": "A 隔离门为 ASK。依本轮明确停止条件，B 的启动授权前提未满足。补足前提若需新增重定向、保护或改变脚本执行语义，需要另行批准。",
+  "limits": {
+    "read_scope": "仅任务明确列出的当前启动文件与 HEADER，及五个目标的属性、ACL 和当前身份。",
+    "source_write_attempts": 0,
+    "scripts_executed": 0,
+    "blender_starts": 0,
+    "process_queries": 0,
+    "port_connections": 0,
+    "process_polling": 0,
+    "configuration_changes": 0,
+    "lock_changes": 0,
+    "necessary_io": "unverified",
+    "source_all_files_individual_acl": "未逐个核验，已有源 blend 与目录写权限足以使本隔离门不能 PASS。"
+  },
+  "method": [
+    "[IO.File]::ReadAllText 对六个明确文件进行静态读取。",
+    "Get-FileHash -Algorithm SHA256 记录六个来源文件身份。",
+    "[WindowsIdentity]::GetCurrent 与 WindowsPrincipal.IsInRole 记录实际执行身份。",
+    "Get-Item 与 Get-Acl 检查 W、r10 根、work、源 blend、源缓存目录。",
+    "rg 未在 PATH 解析成功，改用 Select-String 对已授权五个脚本提取行号证据。",
+    "首次 JSON 输出包含 PowerShell 扩展属性，造成工具输出过长。已用 [IO.File]::ReadAllText 和标量字段重读，报告仅使用明确标量记录。"
+  ]
+}

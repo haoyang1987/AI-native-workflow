@@ -1,0 +1,13 @@
+{
+  "session": "01a1ddee-e34e-7273-bcce-13f4c35cb4dc",
+  "stage": "G1_FLAIL_r5",
+  "timestamp": "2026-11-15T14:47:11.842525+08:00",
+  "result": "FAIL",
+  "status": "not_evaluated",
+  "hits": null,
+  "frames_checked": 0,
+  "expected_frames": 270,
+  "minimum_clearance_m": null,
+  "per_frame_csv_generated": false,
+  "reason": "Blender 5.2.4 LTS 在释放旧 bake 后启用 point_cache.use_disk_cache=True 时发生 EXCEPTION_ACCESS_VIOLATION；MCP 返回 WinError 10054。依用户硬性停机规则终止 Blender 工作。"
+}

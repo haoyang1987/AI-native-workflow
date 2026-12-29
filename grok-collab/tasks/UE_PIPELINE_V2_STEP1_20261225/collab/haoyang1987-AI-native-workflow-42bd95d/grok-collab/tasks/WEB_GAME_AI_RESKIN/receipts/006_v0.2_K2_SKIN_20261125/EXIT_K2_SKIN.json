@@ -1,0 +1,160 @@
+{
+  "result": "PASS",
+  "session": "01a21183-1952-73e0-a5c8-a4a4b260f731",
+  "stage": "K2_SKIN",
+  "hop": 1,
+  "build": "006-v0.2-e3ee8ce1f8ec",
+  "completed_at": "2026-11-25T15:17:59+08:00",
+  "deadline": "2026-11-25T16:32:16+08:00",
+  "evidence": [
+    {
+      "check": "便携试玩包",
+      "path": "out/WEB_GAME_AI_RESKIN_006_v0.2.zip",
+      "sha256": "a1c7053e6bdecf357d3993d32a624b68f86f657bb83eec4b2a1d89bf7ff01db5"
+    },
+    {
+      "check": "网页入口",
+      "path": "out/index.html",
+      "sha256": "4da194518fca58a878e827fc610eef5913be6723da11938fe5d2bbd5b995c6b9"
+    },
+    {
+      "check": "中文启动说明",
+      "path": "out/README.md",
+      "sha256": "4a196972fe458ad7a12ac298dbb16b74919ef9cbf39b8a4b5b13641da0728fba"
+    },
+    {
+      "check": "同帧皮肤对照与人物放大",
+      "path": "evidence/skin-comparison.png",
+      "sha256": "fc546dac6f9124369211da75fcf047919834906c7e4f42ab4de2e42b64a9375c"
+    },
+    {
+      "check": "清洁 WebM 原件",
+      "path": "evidence/browser/k2-rescue.webm",
+      "sha256": "747d12b8eb6aba9487133e9314e51a6e04752ca84b06d526eeaaa708311fbcca"
+    },
+    {
+      "check": "H.264 预览",
+      "path": "evidence/browser/k2-rescue.mp4",
+      "sha256": "4b0dd518419e4825c094a912c46dc8d789cf4df0b15010b147cdb3de90ceae17"
+    },
+    {
+      "check": "视频四阶段解码抽帧",
+      "path": "evidence/browser/video-stages.jpg",
+      "sha256": "0d9031c201208fd0c8ea24e1a6bfccd088d7ec7402d077ac82edaa3c05cceff6"
+    },
+    {
+      "check": "同输入 v0.1 / v0.2 事件对照",
+      "path": "evidence/browser/v01-v02-event-comparison.json",
+      "sha256": "ccbcc76a5e3d5bfa206d6ec707c4d74b7f724e2813534647b9c094dcdd0c015c"
+    },
+    {
+      "check": "带许可证说明的资产清单",
+      "path": "out/assets/k2/SOURCES.json",
+      "sha256": "ca2db533e71aa3f2842f51c143036f62f61c963804ef62dc0d948e5e71dff72e"
+    },
+    {
+      "check": "正式浏览器验收与单资源失败回退",
+      "path": "evidence/browser/browser-report.json",
+      "sha256": "6265c3f8b44a79032d644a7de6f2c3008e5408afd1021bfc841e45292571daf0"
+    },
+    {
+      "check": "真实模型与动作回读",
+      "path": "evidence/conversion/three_roundtrip.json",
+      "sha256": "e312a95ff5c3bc28f750a729a9580dbe9ebbc146b8bff58b5c96919cc05c3f18"
+    },
+    {
+      "check": "UV 漫反射与原图像像素误差",
+      "path": "evidence/conversion/texture_validation.json",
+      "sha256": "cf0a12a2b87dd0b63a6ca2cbc2cbfd6d20a14f8da8196616fd78c1d38298f692"
+    },
+    {
+      "check": "本地转换与骨骼动作匹配",
+      "path": "evidence/conversion/conversion.json",
+      "sha256": "af8aac17dcf2281c2b613e37d0d447db2a95637f4a0bb8a3a82c182178a5c80a"
+    },
+    {
+      "check": "冻结的物理与操作规则",
+      "path": "evidence/physics-frozen.json",
+      "sha256": "1bb795fe010c2d2c7536cc3de29c2229b3ebe34b71297a9b315542e181f63dd3"
+    },
+    {
+      "check": "底座与源文件初始哈希",
+      "path": "evidence/baseline.json",
+      "sha256": "67ed59ab57956533864baf8ea5e777ff15100a9e8b75bf6a5074d12fbfa2d92e"
+    },
+    {
+      "check": "同帧切回原版的逐像素检验",
+      "path": "evidence/browser/original-visual-comparison.json",
+      "sha256": "a8a4b88c6577ab5abddca139c02d4eb5c0785e0df99b34a032af44e5bb2ae4a6"
+    },
+    {
+      "check": "全网格鞋底和掌锚独立复测",
+      "path": "evidence/alignment/pose-audit.json",
+      "sha256": "febc946e6be3e353842b1008bea6e227b2616f9519854f5b8f408490d2b6742f"
+    },
+    {
+      "check": "解码帧手链和鞋底的画面观察",
+      "path": "evidence/alignment/visual-check.md",
+      "sha256": "9e418382b702173ba6090ffec2afd48abc297004ea5f3420137db42f4fdc8552"
+    },
+    {
+      "check": "正式整局姿态采样",
+      "path": "evidence/browser/pose-samples.json",
+      "sha256": "9e1a85cf9c3b934a2a21c092b8867efb4ae29d247f8cd0a6f768f0fe45b78687"
+    },
+    {
+      "check": "视频全量解码并逐人核对画面",
+      "path": "evidence/browser/media-report.json",
+      "sha256": "d5a516d6006cad3e8e83ffef9abc54c305006e53cc2374aeaa08b3de00368f46"
+    },
+    {
+      "check": "清洁录制输入与活动皮肤记录",
+      "path": "evidence/browser/k2-record-inputs.json",
+      "sha256": "c866b2c6a41dae660062a325d7f16b0fbbc6ba38e2fb3013749939840ef81438"
+    },
+    {
+      "check": "原版同帧截图",
+      "path": "evidence/browser/original-start-same-tick.png",
+      "sha256": "ec7a17b55991c31c021e05e486461c816d8c7795586ca8a9082007551e8c2c1a"
+    },
+    {
+      "check": "K2 同帧截图",
+      "path": "evidence/browser/k2-start-same-tick.png",
+      "sha256": "5dd72a60f7c37575e38a4c9f5d7d67c7c387f5432afc4242ced287ac8e925539"
+    },
+    {
+      "check": "英雄带贴图与动作的 GLB",
+      "path": "out/assets/k2/hero.glb",
+      "sha256": "3fc28f69a80a08b964f2bd13fa3e19b20d09c3de279bcf3330ef21429472ffea"
+    },
+    {
+      "check": "幸存者带贴图的 GLB",
+      "path": "out/assets/k2/survivor.glb",
+      "sha256": "9047bb1168057192db910a75af50ee9815e38d1102e607098a8ff559dddbbe85"
+    },
+    {
+      "check": "便携包解压与 HTTP 检验",
+      "path": "evidence/package-check.json",
+      "sha256": "d45c0cbad4e3d2c4ef5bc21d6d737345fd44779f5332ce7e0a22a355e4421df9"
+    },
+    {
+      "check": "产物和证据的 SHA 清单",
+      "path": "evidence/artifact-sha256.txt",
+      "sha256": "d2d1ec34865d4cf7125ed395776a2e6ab5fbf36d80c4659a6b3c6970ff0ccc67"
+    },
+    {
+      "check": "阶段中文报告",
+      "path": "STATUS.md",
+      "sha256": "d7ce4a1d4d0a118b60666f0ad29fdb63892d4fa9c871d863cefec7048519d541"
+    }
+  ],
+  "remaining_issues": [
+    "幸存者使用静态 A 姿，获救后随位置和朝向跟随。固定俯视机位下两人靠近时有前后遮挡。",
+    "右掌握点追随手锚，左手及手指沿用源动作的持握姿态。逐指扣环、逐道砖缝与倒角的脚底贴合未实现。",
+    "已测 macOS 桌面 Chromium 软件 WebGL2。移动真机手感、跨浏览器表现与不同设备的性能待人工验收。"
+  ],
+  "pending_human_review": [
+    "Jarvis 抽查",
+    "浩洋实拖"
+  ]
+}

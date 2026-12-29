@@ -1,0 +1,56 @@
+{
+  "session": "01a1e8e5-aa44-7650-b61f-6355d81e7619",
+  "checked_at": "2026-11-17T17:51:24.912659+08:00",
+  "expected_version": "5.2.4 LTS",
+  "expected_build": "cd5dc428cce1",
+  "expected_package_sha256": "bbd78f8931dc940444da4ff2983374930f9f5c092ae0e330588e9760bb9d967c",
+  "expected_source": "current_user_request",
+  "package": {
+    "path": "C:\\Users\\Administrator\\blender\\blender-5.2.4-windows-x64.zip",
+    "sha256": "bbd78f8931dc940444da4ff2983374930f9f5c092ae0e330588e9760bb9d967c",
+    "bytes": 405779142,
+    "mtime_ns": 1794724712590055000,
+    "attributes": 32
+  },
+  "executable": {
+    "path": "C:\\Users\\Administrator\\blender\\blender-5.2.4-windows-x64\\blender.exe",
+    "sha256": "ece17e3783653d1cccb809526fb52637d86b934ca0a31716e446fcf79787c436",
+    "bytes": 113049560,
+    "mtime_ns": 1794245770000000000,
+    "attributes": 32
+  },
+  "zip_member": "blender-5.2.4-windows-x64/blender.exe",
+  "zip_member_sha256": "ece17e3783653d1cccb809526fb52637d86b934ca0a31716e446fcf79787c436",
+  "exe_matches_package_member": true,
+  "expected_build_ascii_present": true,
+  "build_string_semantics": "Static byte-string presence only. Runtime bpy identity has not been observed.",
+  "frozen_version_report": {
+    "path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r10\\qa\\blender_version.json",
+    "sha256": "008eb91f33a8900a74eac760f1adca378b02c5f889e1d4b7e7232ce350a921f2",
+    "bytes": 713,
+    "mtime_ns": 1794886202915163700,
+    "attributes": 32
+  },
+  "historical_version": {
+    "path": "C:\\Users\\Administrator\\blender\\blender-5.2.4-windows-x64\\blender.exe",
+    "version": "Blender 5.2.4 LTS",
+    "zip_sha256": "bbd78f8931dc940444da4ff2983374930f9f5c092ae0e330588e9760bb9d967c",
+    "zip_url": "https://download.blender.org/release/Blender5.2/blender-5.2.4-windows-x64.zip",
+    "session": "01a1e788-b72c-7c91-8e29-47e7a2971d48",
+    "bpy_version": "5.2.4 LTS",
+    "bpy_version_tuple": [
+      5,
+      2,
+      4
+    ],
+    "bpy_binary": "C:\\Users\\Administrator\\blender\\blender-5.2.4-windows-x64\\blender.exe",
+    "work_file": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r10\\work\\K2_006A01_greybox_g1_flail.blend",
+    "cli_log": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r10\\logs\\blender_cli_version.log"
+  },
+  "bpy_check": {
+    "status": "not_run",
+    "reason": "Stage A isolation is unproven. Blender was not launched."
+  },
+  "verdict": "PASS",
+  "verdict_scope": "frozen_package_sha_and_installed_executable_mapping_only"
+}

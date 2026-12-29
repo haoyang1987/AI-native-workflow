@@ -1,0 +1,22 @@
+adclaw-cli report
+创建、查找和更新当前认证用户拥有的 HTML 报告。
+
+用法
+  adclaw-cli report <命令> [选项]
+  adclaw-cli help report [命令]
+
+报告命令
+  upload           创建一份个人 HTML 报告
+  list             列出当前用户拥有的报告
+  update <报告UUID>  安全更新一份自有报告
+
+通用选项
+  --json      输出稳定的 {ok,data} JSON
+  -h, --help  显示此帮助
+
+身份与所有权
+  使用 auth login 保存的个人 AdClaw Token。
+  每项操作都仅限当前身份拥有的报告，其他用户的报告不可见。
+
+状态
+  此命令仍处于实验阶段，默认不会出现在顶层帮助中。

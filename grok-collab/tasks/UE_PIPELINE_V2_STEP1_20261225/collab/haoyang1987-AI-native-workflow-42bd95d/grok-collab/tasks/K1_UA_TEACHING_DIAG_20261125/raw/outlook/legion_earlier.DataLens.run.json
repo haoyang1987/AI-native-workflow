@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "/Users/zhaohaoyang/.local/bin/datalens",
+    "sql",
+    "SELECT MIN(INSTALL_DATE) AS first_install_date, MAX(INSTALL_DATE) AS last_install_date,\n       COUNT(*) AS fact_rows, COUNT(DISTINCT INSTALL_DATE) AS days_with_records,\n       SUM(COST) AS net_cost, SUM(NEW_INSTALLS_C) AS installs_c,\n       SUM(D30_REVENUE_C) AS d30_c, SUM(D360_REVENUE_C) AS d360_c\nFROM rs_dw.ad_tech.v_koa_agg_marketing_roi_test_geo\nWHERE GAMECODE='koa' AND APP_ID='koa.legion_lof02.prod'\n  AND COALESCE(CAST(IS_PC AS INT),0)=0 AND INSTALL_DATE<DATE('2025-10-01')",
+    "--max-rows",
+    "10000",
+    "--json"
+  ],
+  "start": "2026-11-26T00:09:46.666808+08:00",
+  "end": "2026-11-26T00:09:52.501378+08:00",
+  "exit_code": 0,
+  "sql_sha256": "b37b4850697d92123ea4efdae2ed7f785fca6f230c18ff58fdc3caa9da09eda7",
+  "ok": true,
+  "metadata": {
+    "rowCount": 1,
+    "executionTime": 3965,
+    "query": "SELECT MIN(INSTALL_DATE) AS first_install_date, MAX(INSTALL_DATE) AS last_install_date,\n       COUNT(*) AS fact_rows, COUNT(DISTINCT INSTALL_DATE) AS days_with_records,\n       SUM(COST) AS net_cost, SUM(NEW_INSTALLS_C) AS installs_c,\n       SUM(D30_REVENUE_C) AS d30_c, SUM(D360_REVENUE_C) AS d360_c\nFROM rs_dw.ad_tech.v_koa_agg_marketing_roi_test_geo\nWHERE GAMECODE='koa' AND APP_ID='koa.legion_lof02.prod'\n  AND COALESCE(CAST(IS_PC AS INT),0)=0 AND INSTALL_DATE<DATE('2025-10-01')",
+    "requestId": "02d0f22e-fdc7-4f07-b569-b750b673398b"
+  },
+  "rows_returned": 1
+}

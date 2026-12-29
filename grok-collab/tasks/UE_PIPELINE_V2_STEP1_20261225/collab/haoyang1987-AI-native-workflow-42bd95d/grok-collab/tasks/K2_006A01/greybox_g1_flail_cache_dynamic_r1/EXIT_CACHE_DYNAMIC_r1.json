@@ -1,0 +1,133 @@
+{
+  "result": "ASK",
+  "state": "waiting_ask",
+  "session": "01a1e8e5-aa44-7650-b61f-6355d81e7619",
+  "stage": "G1_FLAIL_CACHE_DYNAMIC_r1",
+  "scope": "limited_dynamic_observation",
+  "production_r10_result": "ASK",
+  "internal_cause": "unknown",
+  "hop": 1,
+  "try": 1,
+  "completed_at": "2026-11-17T17:55:13.293174+08:00",
+  "header_ok_at": "2026-11-17T17:46:27+08:00",
+  "deadline": "2026-11-17T19:16:27+08:00",
+  "new_host_count": 0,
+  "load_count": 0,
+  "f2_count": 0,
+  "actual_load_count": 0,
+  "actual_f2_count": 0,
+  "stop_reason": "A_ISOLATION_UNPROVEN_SOURCE_WRITABLE",
+  "preflight_all_pass": false,
+  "dynamic_status": "not_run",
+  "source_unchanged_at_end": true,
+  "copy_unchanged_at_end": true,
+  "end_differences": [],
+  "validation_status": "pending_official_runner_after_session_exit",
+  "evidence": [
+    {
+      "check": "input_manifest",
+      "path": "input_manifest.json",
+      "sha256": "3aa289fc69e9f7ec1aeae7df8d8ab89020e7088a7b8d62641aa5522ee65dd903"
+    },
+    {
+      "check": "end_of_run_manifest",
+      "path": "end_of_run_manifest.json",
+      "sha256": "f37be372215a1b77f662019d79ee511166ba08d22e7358a8b0d051b19f6f3464"
+    },
+    {
+      "check": "preflight",
+      "path": "preflight.json",
+      "sha256": "2be9336e5f8b6c96945d9b327fe9148b6269400e82aa926f6d2ec68b8f33e3cf"
+    },
+    {
+      "check": "frozen_identity",
+      "path": "qa/frozen_identity.json",
+      "sha256": "9d32a69045d31d95258ed9959370295392af76a701693839075f59dfaba65c5d"
+    },
+    {
+      "check": "package_identity",
+      "path": "qa/package_identity.json",
+      "sha256": "f4a7400a0ee4a972103987f5190409c2fc0c59def9b98c5d631281acf07c96ec"
+    },
+    {
+      "check": "isolation_review",
+      "path": "qa/isolation_review.json",
+      "sha256": "1a6b9857f1828e76f04237aa9cbf658e03470ec7203814181a298bcd1ad025f4"
+    },
+    {
+      "check": "environment_paths",
+      "path": "qa/environment_paths.json",
+      "sha256": "268b155185bb2518380c67a2b11481c625957a5fff54c1f502a2c38160c93f86"
+    },
+    {
+      "check": "header_pid",
+      "path": "qa/header_pid.json",
+      "sha256": "26cfb45807dde8bd812036d8eacc3b1e3c0f9daa69266afc062082b1199d985f"
+    },
+    {
+      "check": "commands",
+      "path": "qa/commands.json",
+      "sha256": "3ef92150efc97a8dded9fa56bacd2803652da06e2df0dcea02c00c21cc995d13"
+    },
+    {
+      "check": "static_copy_preflight",
+      "path": "qa/static_copy_preflight.py",
+      "sha256": "e17c17c6e78bf28aa061ff8b6a6732f07293db883befc893793faa0fd12e4cf1"
+    },
+    {
+      "check": "script_review",
+      "path": "qa/script_review.json",
+      "sha256": "221b657c61df8ba0bb093efedfc289f7197fa00cf56b44616aad850bd1d36e0d"
+    },
+    {
+      "check": "closeout",
+      "path": "qa/closeout.py",
+      "sha256": "39f9250ceac6dd5f93189aaa896448dff622896a6e001a0ec38334089d33c4e6"
+    },
+    {
+      "check": "closeout_review",
+      "path": "qa/closeout_review.json",
+      "sha256": "5c2be837ad3e8afe68b83ca67d22f3ace67a9950706347b878e3c8ceb7ff86f3"
+    },
+    {
+      "check": "dynamic_script_status",
+      "path": "qa/dynamic_script_status.json",
+      "sha256": "04250351833526c106b14940e087f39b184bdccf9053b703a60a5b86160518ad"
+    },
+    {
+      "check": "runner_handoff",
+      "path": "qa/runner_handoff.json",
+      "sha256": "5c814cd2c7ab1db6fb72b14f7a311341935f4392b0e80ef312eb09c6e81f0876"
+    },
+    {
+      "check": "ASK_CACHE_DYNAMIC_r1.before_runner",
+      "path": "qa/ASK_CACHE_DYNAMIC_r1.before_runner.json",
+      "sha256": "6bb44be75420602faea527b2c0dc3cb24197c66ab6e1836b8702797e33ce05ac"
+    },
+    {
+      "check": "timeline",
+      "path": "timeline.jsonl",
+      "sha256": "fb3bf4bd5e7e3a6e8e40c344b8cfc4ab60551ed9d877e64da82110e28c4e1915"
+    },
+    {
+      "check": "S0S1",
+      "path": "S0S1.jsonl",
+      "sha256": "e1ff9eec6d6a81016ba1be92e16ebf83a4372187935bc424722c05fd9a935878"
+    },
+    {
+      "check": "blender.stdout",
+      "path": "logs/blender.stdout.log",
+      "sha256": "c655b556c935396fc695dbf5346ff31db20d936b81708584e67c288512e28071"
+    },
+    {
+      "check": "blender.stderr",
+      "path": "logs/blender.stderr.log",
+      "sha256": "c655b556c935396fc695dbf5346ff31db20d936b81708584e67c288512e28071"
+    },
+    {
+      "check": "STATUS",
+      "path": "STATUS.md",
+      "sha256": "433145117aabb0af2845ada41c442bccad005c40bd3de57bff1a14bdf1a6a314"
+    }
+  ]
+}

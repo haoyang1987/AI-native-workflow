@@ -1,0 +1,4 @@
+# 'lt.islands' total=1
+
+----- L4576 -----
+r||!Gp(r.id)||n.has(r.id))throw Error(t+"的编号无效或重复");n.add(r.id)}}function Rm(i){if(!i||i.version!==1)throw Error("需要版本 1 的关卡 JSON");if(!fm(i.name)||!zp(i.start))throw Error("关卡名称或出生点无效");Up(i.islands,lt.islands,"海岛"),Up(i.objects,lt.objects,"物件"),Up(i.steps,lt.steps,"步骤");for(let e of i.islands){let t=bo(e.points);if(t||!fm(e.name))throw Error((e.name||"海岛")+" · "+(t||"名称无效"))}for(let e of i.objects)if(!Obj

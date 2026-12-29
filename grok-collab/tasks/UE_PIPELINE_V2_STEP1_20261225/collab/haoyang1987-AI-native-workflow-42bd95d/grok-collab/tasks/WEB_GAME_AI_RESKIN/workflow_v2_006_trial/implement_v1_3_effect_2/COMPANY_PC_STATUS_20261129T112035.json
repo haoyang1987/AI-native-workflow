@@ -1,0 +1,37 @@
+{
+  "receipt": "COMPANY_PC_STATUS_20261129T112035",
+  "note": "Live recheck at IMPLEMENT_v1_3_EFFECT_2 desktop verify r9 start. Does not overwrite COMPANY_PC_STATUS.json, COMPANY_PC_STATUS_20261129T081420.json, or COMPANY_PC_STATUS_20261129T081914.json.",
+  "machine_label": "BJQJPC-0853",
+  "machineId": "d812de87-cbd5-4df2-999c-d02ba6616ca1",
+  "connected": true,
+  "online": true,
+  "checked_at_asia_shanghai": "2026-11-29T11:20:35+08:00",
+  "checked_at_iso": "2026-11-29T11:20:35.8863954+08:00",
+  "first_probe_asia_shanghai": "2026-11-29T11:19:30+08:00",
+  "whoami": "win-gbfb1h6d049\\administrator",
+  "computername": "WIN-GBFB1H6D049",
+  "logonui_present": true,
+  "logonui": {
+    "image": "LogonUI.exe",
+    "pid": 66460,
+    "session_name": "Console",
+    "session": 1,
+    "mem": "80,924 K",
+    "start_time_local": "2026-11-27 22:07:13",
+    "same_pid_as_081914": true
+  },
+  "query_user": {
+    "username": "administrator",
+    "session_name": "console",
+    "id": 1,
+    "state": "Active",
+    "idle_time": "none",
+    "logon_time": "2026/11/19 19:08",
+    "note": "Console session can show Active even while LogonUI is present. Lock evidence is LogonUI.exe PID 66460."
+  },
+  "locked": true,
+  "desktop_verify_started": false,
+  "foreground_stolen": false,
+  "unlocked": false,
+  "reason": "Company PC still locked (LogonUI.exe PID 66460 at 2026-11-29 11:20:35 Asia/Shanghai, same PID as 08:19:14). Per ruling: do not unlock, do not steal foreground. Prefer home PC only for real-desktop browser hand-drag if it is idle."
+}

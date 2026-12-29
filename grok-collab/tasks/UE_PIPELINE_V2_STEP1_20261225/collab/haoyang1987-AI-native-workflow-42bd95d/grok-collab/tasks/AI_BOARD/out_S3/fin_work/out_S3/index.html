@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI BOARD S3</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0a0e14;--panel:#111923;--panel2:#172330;--line:#243342;--text:#e9f0f5;--muted:#92a3b1;--cyan:#68d8e8;--green:#7ee2b8;--amber:#f4c66c;--red:#ff817d;--purple:#b99cff}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0,#142b38 0,#0a0e14 42%,#080b10 100%);color:var(--text);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+    .shell{width:min(1440px,calc(100% - 34px));margin:0 auto;padding:28px 0 44px}.top{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:22px}.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.16em;text-transform:uppercase}.title{font-size:clamp(28px,4vw,48px);font-weight:700;letter-spacing:-.04em;margin:5px 0 0}.sub{color:var(--muted);margin-top:6px}.stamp{text-align:right;color:var(--muted);font-size:12px}.stamp strong{display:block;color:var(--text);font-size:15px}
+    .metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:18px}.metric{background:linear-gradient(145deg,rgba(23,35,48,.92),rgba(13,20,29,.92));border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 14px 30px rgba(0,0,0,.18)}.metric .k{color:var(--muted);font-size:12px}.metric .v{font-size:26px;font-weight:700;margin-top:5px}.metric.alert .v{color:var(--red)}.metric.wait .v{color:var(--amber)}.metric.run .v{color:var(--cyan)}.metric.done .v{color:var(--green)}
+    .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0}.toolbar button{border:1px solid var(--line);background:#101923;color:var(--muted);border-radius:999px;padding:7px 13px;cursor:pointer}.toolbar button:hover,.toolbar button.active{color:var(--text);border-color:var(--cyan);background:#14313b}.toolbar .refresh{margin-left:auto;color:var(--cyan)}
+    .grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;align-items:start}.board{background:rgba(13,20,29,.88);border:1px solid var(--line);border-radius:18px;overflow:hidden}.board-head{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center}.board-head h2{font-size:16px;margin:0}.board-head span{color:var(--muted);font-size:12px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:12px;padding:14px}.card{background:linear-gradient(155deg,rgba(23,35,48,.84),rgba(13,20,29,.94));border:1px solid var(--line);border-radius:14px;padding:15px;min-height:190px}.card:hover{border-color:#3d6873}.card-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.id{font-weight:700;font-size:16px;color:var(--text);word-break:break-word}.tag{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:3px 8px;white-space:nowrap}.tag.run{color:var(--cyan);border-color:#2d6a75}.tag.wait{color:var(--amber);border-color:#725b2b}.tag.bad{color:var(--red);border-color:#713c3b}.tag.done{color:var(--green);border-color:#2c644e}.meta{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:15px 0 12px}.meta small{display:block;color:var(--muted);font-size:11px}.meta b{display:block;font-size:14px;margin-top:2px}.step{color:var(--cyan)}.actor{color:var(--purple)}.dwell{color:var(--amber)}.summary{color:#c4d0d8;font-size:13px;min-height:40px}.card-foot{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:13px;padding-top:10px;border-top:1px solid rgba(36,51,66,.8);color:var(--muted);font-size:12px}.card-foot a{color:var(--cyan);text-decoration:none}.card-foot a:hover{text-decoration:underline}.empty{padding:36px 18px;color:var(--muted);text-align:center}
+    .side{display:grid;gap:16px}.side-panel{background:rgba(13,20,29,.88);border:1px solid var(--line);border-radius:18px;padding:16px}.side-panel h3{font-size:14px;margin:0 0 12px}.alert{border-left:3px solid var(--red);padding:8px 10px;background:#1d171b;border-radius:7px;margin:8px 0}.alert b{display:block;color:var(--red);font-size:12px}.alert span{display:block;color:#c8d1d7;font-size:12px;margin-top:2px}.legend{display:grid;gap:8px;color:var(--muted);font-size:12px}.legend span{display:flex;justify-content:space-between;gap:8px}.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:var(--cyan)}.legend .l2 i{background:var(--amber)}.legend .l3 i{background:var(--purple)}.legend .l4 i{background:var(--green)}
+    .foot{color:var(--muted);font-size:12px;margin-top:18px}.foot code{color:#c4d0d8;background:#121d27;border-radius:5px;padding:2px 5px}
+    @media(max-width:980px){.grid{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.metrics{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:620px){.shell{width:min(100% - 22px,1440px);padding-top:18px}.top{display:block}.stamp{text-align:left;margin-top:12px}.metrics{grid-template-columns:repeat(2,1fr)}.side{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.toolbar .refresh{margin-left:0}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div><div class="eyebrow">AI BOARD / S3</div><h1 class="title">分段工作台</h1><div class="sub">只读呈现当前步、停留时长与下一位操作者</div></div>
+      <div class="stamp"><strong id="generated">读取中</strong><span>数据来自任务卡、状态、结果与运行锁</span></div>
+    </header>
+    <section class="metrics" id="metrics"></section>
+    <nav class="toolbar" id="toolbar"><button class="active" data-filter="all">全部</button><button data-filter="异常">异常</button><button data-filter="等浩洋">等浩洋</button><button data-filter="运行中">运行中</button><button data-filter="已交付">已交付</button><button data-filter="未知">步骤未知</button><button class="refresh" id="refresh">重新读取</button></nav>
+    <section class="grid">
+      <div class="board"><div class="board-head"><h2>当前任务</h2><span id="count">0 张卡</span></div><div class="cards" id="cards"><div class="empty">正在读取 data.json…</div></div></div>
+      <aside class="side">
+        <section class="side-panel"><h3>异常与提醒</h3><div id="alerts"><div class="empty">暂无</div></div></section>
+        <section class="side-panel"><h3>工作流分段</h3><div class="legend"><span><label><i></i>布局图待审</label><b id="p_layout">0</b></span><span class="l2"><label><i></i>Codex制作</label><b id="p_codex">0</b></span><span class="l3"><label><i></i>EXIT自测 / 创意审</label><b id="p_review">0</b></span><span class="l4"><label><i></i>等浩洋实拖/拍板</label><b id="p_haoyang">0</b></span></div></section>
+      </aside>
+    </section>
+    <div class="foot">本页只读取 <code>data.json</code>；任务卡链接由渲染门生成对应的 <code>TASK.html</code>。</div>
+  </main>
+  <script>
+    (()=>{
+      const state={data:null,filter:'all'};
+      const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      const fmtMin=m=>m==null?'未知':(m<60?`${m} 分钟`:(m<1440?`${Math.floor(m/60)} 小时`:`${Math.floor(m/1440)} 天`));
+      const tagClass=s=>s==='异常'?'bad':s==='等你拍板'?'wait':s==='运行中'?'run':s==='已完成'?'done':'';
+      const shortState=s=>s==='等你拍板'?'等浩洋':s==='已完成'?'已交付':s||'其他进行中';
+      function render(){
+        const d=state.data||{}; const tasks=(d.tasks||[]).filter(t=>state.filter==='all'||(state.filter==='未知'?t.pipeline_step==='未知':shortState(t.state4)===state.filter));
+        const counts=d.state_counts||{}; document.getElementById('generated').textContent=d.generated_at||'未提供时间'; document.getElementById('count').textContent=`${tasks.length} 张卡`;
+        document.getElementById('metrics').innerHTML=[['总任务',d.tasks?.length||0,''],['异常',counts['异常']||0,'alert'],['等浩洋',counts['等你拍板']||0,'wait'],['运行中',counts['运行中']||0,'run'],['已交付',counts['已完成']||0,'done']].map(x=>`<div class="metric ${x[2]}"><div class="k">${x[0]}</div><div class="v">${x[1]}</div></div>`).join('');
+        const pipeline=d.pipeline_counts||{}; document.getElementById('p_layout').textContent=pipeline['布局图待审']||0; document.getElementById('p_codex').textContent=pipeline['Codex制作']||0; document.getElementById('p_review').textContent=(pipeline['EXIT自测']||0)+(pipeline['创意审']||0); document.getElementById('p_haoyang').textContent=pipeline['等浩洋实拖/拍板']||0;
+        document.getElementById('cards').innerHTML=tasks.length?tasks.map(t=>{const link=t.decision?.card_link||'#'; const alerts=(t.alerts||[]).length; return `<article class="card"><div class="card-top"><div class="id">${esc(t.id)}</div><span class="tag ${tagClass(t.state4)}">${esc(shortState(t.state4))}</span></div><div class="meta"><div><small>当前步</small><b class="step">${esc(t.pipeline_step||'未知')}</b></div><div><small>停留</small><b class="dwell">${esc(fmtMin(t.dwell_min))}</b></div><div><small>下一位</small><b class="actor">${esc(t.next_actor||'未知')}</b></div><div><small>负责人</small><b>${esc(t.owner||'待补')}</b></div></div><div class="summary">${esc(t.decision?.one_line||t.status_text||'等待确认')}</div><div class="card-foot"><span>${alerts?`提醒 ${alerts} 条`:'当前无提醒'}</span><a href="${esc(link)}">查看任务卡 →</a></div></article>`}).join(''):'<div class="empty">当前筛选没有任务</div>';
+        const alerts=d.alerts||[]; document.getElementById('alerts').innerHTML=alerts.length?alerts.slice(0,12).map(a=>`<div class="alert"><b>${esc(a.task_id)} · ${esc(a.type)}</b><span>${esc(a.text)}${a.age_min!=null?` · ${fmtMin(a.age_min)}`:''}</span></div>`).join(''):'<div class="empty">暂无异常</div>';
+      }
+      async function load(){try{const r=await fetch('data.json',{cache:'no-store'});state.data=await r.json();render()}catch(e){document.getElementById('cards').innerHTML='<div class="empty">data.json 读取失败</div>';document.getElementById('alerts').innerHTML='<div class="empty">请检查同目录数据文件</div>'}}
+      document.querySelectorAll('#toolbar button[data-filter]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#toolbar button[data-filter]').forEach(x=>x.classList.remove('active'));b.classList.add('active');state.filter=b.dataset.filter;render()}));
+      document.getElementById('refresh').addEventListener('click',load); load();
+    })();
+  </script>
+</body>
+</html>

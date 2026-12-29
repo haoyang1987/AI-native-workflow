@@ -1,0 +1,923 @@
+{
+  "startedAt": "2026-11-25T04:44:19.206Z",
+  "packageSha256": "e1e55d38baabb61ac5d05a2a9e517c5cc7af260885b6a7912a1435cd87950822",
+  "method": "从磁盘打开便携 HTML，通过界面按钮与 Playwright 键盘/指针事件操作。读取状态作观测，从浏览器下载事件保存样例。",
+  "steps": [
+    {
+      "check": "磁盘直接打开、HUD 与真实 WebGL 运行",
+      "evidence": {
+        "version": "141.0.7390.37",
+        "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.7390.37 Safari/537.36",
+        "href": "file:///Users/zhaohaoyang/Documents/Codex/2026-11-25/web_game_ai_reskin_006_demo/out/index.html",
+        "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "canvas": [
+          540,
+          960
+        ],
+        "captureStream": "function",
+        "mediaRecorder": "function"
+      }
+    },
+    {
+      "check": "清洁视图无 HUD，以 C 返回",
+      "evidence": {
+        "w": 495,
+        "h": 880,
+        "hudHidden": true,
+        "toolsHidden": true
+      }
+    },
+    {
+      "check": "空闲对照、甩动轨迹、键盘手动破墙碎柜并救援",
+      "evidence": {
+        "eventFrames": [
+          {
+            "file": "wall.png",
+            "bytes": 367232,
+            "tick": 141,
+            "event": {
+              "tick": 134,
+              "type": "wall",
+              "id": "front-0-3",
+              "x": 0.7293,
+              "y": 0.8932,
+              "z": 0.1619,
+              "speed": 17.7539,
+              "minSpeed": 4,
+              "impulse": 43.2663,
+              "threshold": 1.15
+            }
+          },
+          {
+            "file": "furniture.png",
+            "bytes": 365592,
+            "tick": 234,
+            "event": {
+              "tick": 228,
+              "type": "furniture",
+              "id": "cabinet",
+              "x": 0.809,
+              "y": 1.4664,
+              "z": -1.901,
+              "speed": 21.3008,
+              "minSpeed": 4,
+              "impulse": 89.5479,
+              "threshold": 1.4
+            }
+          },
+          {
+            "file": "rescue.png",
+            "bytes": 365533,
+            "tick": 276,
+            "event": {
+              "tick": 262,
+              "type": "rescue",
+              "id": "survivor",
+              "x": 0,
+              "y": 0,
+              "z": -3.38
+            }
+          }
+        ],
+        "inputs": {
+          "file": "manual-inputs.json",
+          "bytes": 4014,
+          "sha256": "58d5611df22271351925f897353441cdf0b50e66eb3f72c792f32d81752bef7c",
+          "suggestedName": "006_v0.1_manual_1-312.json"
+        },
+        "video": {
+          "file": "manual.webm",
+          "bytes": 1417226,
+          "sha256": "2dcaef14d4e24fd1967edbe30b128c22aadb4221c401164d50accb7c5cde03fb",
+          "suggestedName": "006_v0.1_manual_1-312.webm"
+        },
+        "causality": "input-causality.json"
+      }
+    },
+    {
+      "check": "手动 WebM 全帧解码与 H.264 预览",
+      "evidence": {
+        "file": "manual.webm",
+        "bytes": 1417226,
+        "sha256": "2dcaef14d4e24fd1967edbe30b128c22aadb4221c401164d50accb7c5cde03fb",
+        "suggestedName": "006_v0.1_manual_1-312.webm",
+        "codec": "vp8",
+        "width": 540,
+        "height": 960,
+        "decodedFrames": 131,
+        "distinctFrameHashes": 131,
+        "durationSeconds": 5.15,
+        "first": "801e93f3ec14e96d8768acb111a2acfa",
+        "last": "9bf3321d774952da51d18ef69b6a82c1",
+        "preview": "manual.mp4"
+      }
+    },
+    {
+      "check": "同种子重置、脚本自主通关并下载对应日志",
+      "evidence": {
+        "seed": 606,
+        "events": [
+          {
+            "tick": 210,
+            "type": "wall",
+            "id": "front-1-2",
+            "x": -0.4581,
+            "y": 0.9055,
+            "z": 0.1379,
+            "speed": 21.3316,
+            "minSpeed": 4,
+            "impulse": 18.57,
+            "threshold": 1.15
+          },
+          {
+            "tick": 211,
+            "type": "wall",
+            "id": "front-0-1",
+            "x": -0.9063,
+            "y": 0.8855,
+            "z": 0.1794,
+            "speed": 17.9461,
+            "minSpeed": 4,
+            "impulse": 24.0998,
+            "threshold": 1.15
+          },
+          {
+            "tick": 242,
+            "type": "wall",
+            "id": "front-0-4",
+            "x": 1.4692,
+            "y": 0.8833,
+            "z": 0.1732,
+            "speed": 13.3983,
+            "minSpeed": 4,
+            "impulse": 36.5295,
+            "threshold": 1.15
+          },
+          {
+            "tick": 242,
+            "type": "wall",
+            "id": "front-1-5",
+            "x": 1.4692,
+            "y": 0.9054,
+            "z": 0.1735,
+            "speed": 13.3983,
+            "minSpeed": 4,
+            "impulse": 7.9909,
+            "threshold": 1.15
+          },
+          {
+            "tick": 247,
+            "type": "wall",
+            "id": "front-0-3",
+            "x": 0.8927,
+            "y": 0.7951,
+            "z": 0.1735,
+            "speed": 6.6897,
+            "minSpeed": 4,
+            "impulse": 8.2726,
+            "threshold": 1.15
+          },
+          {
+            "tick": 254,
+            "type": "wall",
+            "id": "front-1-3",
+            "x": 0.225,
+            "y": 0.9047,
+            "z": 0.1805,
+            "speed": 10.156,
+            "minSpeed": 4,
+            "impulse": 22.6307,
+            "threshold": 1.15
+          },
+          {
+            "tick": 255,
+            "type": "wall",
+            "id": "front-0-2",
+            "x": -0.0113,
+            "y": 0.6939,
+            "z": 0.167,
+            "speed": 7.0504,
+            "minSpeed": 4,
+            "impulse": 29.5989,
+            "threshold": 1.15
+          },
+          {
+            "tick": 265,
+            "type": "wall",
+            "id": "front-1-1",
+            "x": -1.4214,
+            "y": 1.3604,
+            "z": -0.0291,
+            "speed": 11.6524,
+            "minSpeed": 4,
+            "impulse": 35.1777,
+            "threshold": 1.15
+          },
+          {
+            "tick": 290,
+            "type": "wall",
+            "id": "front-1-4",
+            "x": 0.4835,
+            "y": 1.3254,
+            "z": 0.0747,
+            "speed": 16.0473,
+            "minSpeed": 4,
+            "impulse": 76.8297,
+            "threshold": 1.15
+          },
+          {
+            "tick": 349,
+            "type": "furniture",
+            "id": "cabinet",
+            "x": 0.7662,
+            "y": 1.1671,
+            "z": -1.6782,
+            "speed": 14.7709,
+            "minSpeed": 4,
+            "impulse": 69.9142,
+            "threshold": 1.4
+          },
+          {
+            "tick": 380,
+            "type": "rescue",
+            "id": "survivor",
+            "x": 0,
+            "y": 0,
+            "z": -3.38
+          }
+        ],
+        "log": {
+          "file": "auto-inputs.json",
+          "bytes": 34905,
+          "sha256": "1d696df002590b333742dec1d86f210178ba59e958ffd35eae27f2bc05fb7a8e",
+          "suggestedName": "006_v0.1_auto_11-427.json"
+        },
+        "video": {
+          "file": "auto.webm",
+          "bytes": 1873932,
+          "sha256": "ec7295aa6b6921eab019af836f3f92e5381add8dccae39cef246dc339694ff8b",
+          "suggestedName": "006_v0.1_auto_11-427.webm"
+        }
+      }
+    },
+    {
+      "check": "自动 WebM 全帧解码与 H.264 预览",
+      "evidence": {
+        "file": "auto.webm",
+        "bytes": 1873932,
+        "sha256": "ec7295aa6b6921eab019af836f3f92e5381add8dccae39cef246dc339694ff8b",
+        "suggestedName": "006_v0.1_auto_11-427.webm",
+        "codec": "vp8",
+        "width": 540,
+        "height": 960,
+        "decodedFrames": 186,
+        "distinctFrameHashes": 186,
+        "durationSeconds": 6.940266666666667,
+        "first": "761f197fc97dbcba4b3f71f2742d8f9a",
+        "last": "7391bff74a295679ea84a7ef32ba2759",
+        "preview": "auto.mp4"
+      }
+    },
+    {
+      "check": "当前局回放与两份下载日志重载；同 tick 位移与事件漂移",
+      "evidence": {
+        "file": "replay-drift.json",
+        "count": 11,
+        "maxTickDrift": 0,
+        "downloads": {
+          "manual": {
+            "source": "manual-inputs.json",
+            "ticks": 312,
+            "seed": 606,
+            "events": 11,
+            "maxTickDrift": 0,
+            "sameFullEventObjects": true,
+            "finalPositionError": {
+              "hero": 0,
+              "ball": 0,
+              "survivor": 0
+            }
+          },
+          "auto": {
+            "source": "auto-inputs.json",
+            "ticks": 427,
+            "seed": 606,
+            "events": 11,
+            "maxTickDrift": 0,
+            "sameFullEventObjects": true,
+            "finalPositionError": {
+              "hero": 0,
+              "ball": 0,
+              "survivor": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "check": "脚本中途由键盘无重置接管",
+      "evidence": {
+        "beforeTick": 45,
+        "afterTick": 72,
+        "deltaX": 0.9111317973583937,
+        "file": "takeover.json"
+      }
+    },
+    {
+      "check": "390×844 触屏模拟中双指移动和甩球完成救援",
+      "evidence": {
+        "file": "touch-inputs.json",
+        "screenshot": "touch.png",
+        "events": 15,
+        "realDevice": false,
+        "method": "从全新手机视口标签页打开原包，CDP 发送双指触摸，一指按住甩球，另一指根据当前目标位置调整方向。",
+        "start": 15,
+        "end": 691,
+        "guide": [
+          {
+            "tick": 34,
+            "hero": {
+              "x": -0.35,
+              "y": 0,
+              "z": 3.85,
+              "yaw": 3.141592653589793,
+              "moving": 0,
+              "swing": false
+            },
+            "target": {
+              "x": -0.15,
+              "z": -2.5
+            }
+          },
+          {
+            "tick": 52,
+            "hero": {
+              "x": -0.3342827335814945,
+              "y": 0,
+              "z": 3.35097693502903,
+              "yaw": 3.711592653589793,
+              "moving": 2.2353664977040992,
+              "swing": true
+            },
+            "target": {
+              "x": -0.15,
+              "z": -2.5
+            }
+          },
+          {
+            "tick": 70,
+            "hero": {
+              "x": -0.31305410884087903,
+              "y": 0,
+              "z": 2.6769682861864568,
+              "yaw": 5.361592653589794,
+              "moving": 2.2499492822752734,
+              "swing": true
+            },
+            "target": {
+              "x": -0.15,
+              "z": -2.5
+            }
+          },
+          {
+            "tick": 88,
+            "hero": {
+              "x": -0.2918048690422438,
+              "y": 0,
+              "z": 2.0023051150143147,
+              "yaw": 7.638259320256465,
+              "moving": 2.249999824219278,
+              "swing": true
+            },
+            "target": {
+              "x": -0.15,
+              "z": -2.5
+            }
+          },
+          {
+            "tick": 111,
+            "hero": {
+              "x": -0.2646529721911065,
+              "y": 0,
+              "z": 1.1402326323091985,
+              "yaw": 10.551592653589804,
+              "moving": 2.249999999873702,
+              "swing": true
+            },
+            "target": {
+              "x": -0.15,
+              "z": -2.5
+            }
+          },
+          {
+            "tick": 129,
+            "hero": {
+              "x": -0.2434036616119556,
+              "y": 0,
+              "z": 0.4921000389382244,
+              "yaw": 12.831592653589809,
+              "moving": 2.2499999999995626,
+              "swing": true
+            },
+            "target": {
+              "x": -0.15,
+              "z": -2.5
+            }
+          },
+          {
+            "tick": 147,
+            "hero": {
+              "x": -0.2222746956045739,
+              "y": 0,
+              "z": 0.49218534366591493,
+              "yaw": 15.111592653589813,
+              "moving": 2.2499999994338915,
+              "swing": true
+            },
+            "target": {
+              "x": -0.15,
+              "z": -2.5
+            }
+          },
+          {
+            "tick": 169,
+            "hero": {
+              "x": -0.20115363553632049,
+              "y": 0,
+              "z": 0.49215128287833076,
+              "yaw": 17.89825932025646,
+              "moving": 2.2499998966911057,
+              "swing": true
+            },
+            "target": {
+              "x": -0.15,
+              "z": -2.5
+            }
+          },
+          {
+            "tick": 187,
+            "hero": {
+              "x": -0.18518246008316053,
+              "y": 0,
+              "z": 0.49209973607285074,
+              "yaw": 20.178259320256434,
+              "moving": 2.2499866881313815,
+              "swing": true
+            },
+            "target": {
+              "x": -0.15,
+              "z": -2.5
+            }
+          },
+          {
+            "tick": 205,
+            "hero": {
+              "x": -0.17570824655704198,
+              "y": 0,
+              "z": 0.4920954870045535,
+              "yaw": 22.458259320256406,
+              "moving": 2.2499995285028134,
+              "swing": true
+            },
+            "target": {
+              "x": -0.15,
+              "z": -2.5
+            }
+          },
+          {
+            "tick": 226,
+            "hero": {
+              "x": -0.16832483195466919,
+              "y": 0,
+              "z": 0.49210002571053346,
+              "yaw": 25.118259320256374,
+              "moving": 2.2499999703520306,
+              "swing": true
+            },
+            "target": {
+              "x": 0,
+              "z": -3.38
+            }
+          },
+          {
+            "tick": 244,
+            "hero": {
+              "x": -0.14641693335724992,
+              "y": 0,
+              "z": 0.49219639080329225,
+              "yaw": 27.398259320256347,
+              "moving": 2.2499879371861122,
+              "swing": true
+            },
+            "target": {
+              "x": 0,
+              "z": -3.38
+            }
+          },
+          {
+            "tick": 262,
+            "hero": {
+              "x": -0.11994399313116444,
+              "y": 0,
+              "z": 0.49210046232983595,
+              "yaw": 29.67825932025632,
+              "moving": 2.249999739394994,
+              "swing": true
+            },
+            "target": {
+              "x": 0,
+              "z": -3.38
+            }
+          },
+          {
+            "tick": 280,
+            "hero": {
+              "x": -0.09790659506106747,
+              "y": 0,
+              "z": 0.49210020956306844,
+              "yaw": 31.958259320256293,
+              "moving": 2.249999658341544,
+              "swing": true
+            },
+            "target": {
+              "x": 0,
+              "z": -3.38
+            }
+          },
+          {
+            "tick": 298,
+            "hero": {
+              "x": -0.07978860203875227,
+              "y": 0,
+              "z": 0.4921053750964348,
+              "yaw": 34.23825932025627,
+              "moving": 2.249999761761214,
+              "swing": true
+            },
+            "target": {
+              "x": 0,
+              "z": -3.38
+            }
+          },
+          {
+            "tick": 316,
+            "hero": {
+              "x": -0.06504729567095635,
+              "y": 0,
+              "z": 0.4921851577615599,
+              "yaw": 36.51825932025624,
+              "moving": 2.249999838835371,
+              "swing": true
+            },
+            "target": {
+              "x": 0,
+              "z": -3.38
+            }
+          },
+          {
+            "tick": 334,
+            "hero": {
+              "x": -0.05305621321313081,
+              "y": 0,
+              "z": 0.4921987742614875,
+              "yaw": 38.798259320256214,
+              "moving": 2.249999893229859,
+              "swing": true
+            },
+            "target": {
+              "x": 0,
+              "z": -3.38
+            }
+          },
+          {
+            "tick": 353,
+            "hero": {
+              "x": -0.04273061054991556,
+              "y": 0,
+              "z": 0.4921239446135588,
+              "yaw": 41.20492598692285,
+              "moving": 2.249999948342436,
+              "swing": true
+            },
+            "target": {
+              "x": 0,
+              "z": -3.38
+            }
+          },
+          {
+            "tick": 371,
+            "hero": {
+              "x": -0.03480080220615489,
+              "y": 0,
+              "z": 0.49209969143848875,
+              "yaw": 43.484925986922825,
+              "moving": 2.249999928911579,
+              "swing": true
+            },
+            "target": {
+              "x": 0,
+              "z": -3.38
+            }
+          },
+          {
+            "tick": 389,
+            "hero": {
+              "x": -0.028395885275676824,
+              "y": 0,
+              "z": 0.4920997275345145,
+              "yaw": 45.7649259869228,
+              "moving": 2.2499999688936607,
+              "swing": true
+            },
+            "target": {
+              "x": 0,
+              "z": -3.38
+            }
+          },
+          {
+            "tick": 407,
+            "hero": {
+              "x": -0.02327324391226282,
+              "y": 0,
+              "z": 0.49209970633964994,
+              "yaw": 48.04492598692277,
+              "moving": 2.249999979831892,
+              "swing": true
+            },
+            "target": {
+              "x": 0,
+              "z": -3.38
+            }
+          },
+          {
+            "tick": 425,
+            "hero": {
+              "x": -0.019007259028148815,
+              "y": 0,
+              "z": 0.49210811265729726,
+              "yaw": 50.32492598692274,
+              "moving": 2.249999987098758,
+              "swing": true
+            },
+            "target": {
+              "x": 0,
+              "z": -3.38
+            }
+          },
+          {
+            "tick": 443,
+            "hero": {
+              "x": -0.015469308776664525,
+              "y": 0,
+              "z": 0.49218868544048755,
+              "yaw": 52.604925986922716,
+              "moving": 2.249999991056859,
+              "swing": true
+            },
+            "target": {
+              "x": 0,
+              "z": -3.38
+            }
+          },
+          {
+            "tick": 461,
+            "hero": {
+              "x": -0.012600685289362423,
+              "y": 0,
+              "z": 0.4921313906139404,
+              "yaw": 54.88492598692269,
+              "moving": 2.2499999938486703,
+              "swing": true
+            },
+            "target": {
+              "x": 0,
+              "z": -3.38
+            }
+          },
+          {
+            "tick": 479,
+            "hero": {
+              "x": -0.010233608265116323,
+              "y": 0,
+              "z": 0.4921777626055701,
+              "yaw": 57.16492598692266,
+              "moving": 2.2499999959558488,
+              "swing": true
+            },
+            "target": {
+              "x": 0,
+              "z": -3.38
+            }
+          },
+          {
+            "tick": 497,
+            "hero": {
+              "x": -0.008335792402795028,
+              "y": 0,
+              "z": 0.49209952205783347,
+              "yaw": 59.444925986922634,
+              "moving": 2.249999997247012,
+              "swing": true
+            },
+            "target": {
+              "x": 0,
+              "z": -3.38
+            }
+          },
+          {
+            "tick": 515,
+            "hero": {
+              "x": -0.0068520175969751795,
+              "y": 0,
+              "z": 0.49209952482269737,
+              "yaw": 61.72492598692261,
+              "moving": 2.249999998229362,
+              "swing": true
+            },
+            "target": {
+              "x": 0,
+              "z": -3.38
+            }
+          },
+          {
+            "tick": 533,
+            "hero": {
+              "x": -0.005489550441416191,
+              "y": 0,
+              "z": 0.4920995465487068,
+              "yaw": 64.00492598692259,
+              "moving": 2.2499999989165302,
+              "swing": true
+            },
+            "target": {
+              "x": 0,
+              "z": -3.38
+            }
+          },
+          {
+            "tick": 551,
+            "hero": {
+              "x": 0.006960812550823925,
+              "y": 0,
+              "z": 0.49183156918079485,
+              "yaw": 66.28492598692256,
+              "moving": 2.2499999990894834,
+              "swing": true
+            },
+            "target": {
+              "x": 0,
+              "z": -3.38
+            }
+          },
+          {
+            "tick": 569,
+            "hero": {
+              "x": 0.09036263200905525,
+              "y": 0,
+              "z": 0.47694581796313296,
+              "yaw": 68.56492598692253,
+              "moving": 2.2499999247774074,
+              "swing": true
+            },
+            "target": {
+              "x": 0,
+              "z": -3.38
+            }
+          },
+          {
+            "tick": 587,
+            "hero": {
+              "x": 0.30618391375392096,
+              "y": 0,
+              "z": 0.11039786439287136,
+              "yaw": 70.8449259869225,
+              "moving": 2.2499965965199937,
+              "swing": true
+            },
+            "target": {
+              "x": 0,
+              "z": -3.38
+            }
+          },
+          {
+            "tick": 605,
+            "hero": {
+              "x": 0.27551144889948775,
+              "y": 0,
+              "z": -0.5627006774033361,
+              "yaw": 73.12492598692248,
+              "moving": 2.2499700855262055,
+              "swing": true
+            },
+            "target": {
+              "x": 0,
+              "z": -3.38
+            }
+          },
+          {
+            "tick": 623,
+            "hero": {
+              "x": 0.2119744014220487,
+              "y": 0,
+              "z": -1.2346947414065652,
+              "yaw": 75.40492598692245,
+              "moving": 2.2499988731078084,
+              "swing": true
+            },
+            "target": {
+              "x": 0,
+              "z": -3.38
+            }
+          },
+          {
+            "tick": 641,
+            "hero": {
+              "x": 0.14578690885027756,
+              "y": 0,
+              "z": -1.9064417590583616,
+              "yaw": 77.68492598692242,
+              "moving": 2.2499999879997805,
+              "swing": true
+            },
+            "target": {
+              "x": 0,
+              "z": -3.38
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "network": [],
+  "videos": {
+    "manual": {
+      "file": "manual.webm",
+      "bytes": 1417226,
+      "sha256": "2dcaef14d4e24fd1967edbe30b128c22aadb4221c401164d50accb7c5cde03fb",
+      "suggestedName": "006_v0.1_manual_1-312.webm",
+      "codec": "vp8",
+      "width": 540,
+      "height": 960,
+      "decodedFrames": 131,
+      "distinctFrameHashes": 131,
+      "durationSeconds": 5.15,
+      "first": "801e93f3ec14e96d8768acb111a2acfa",
+      "last": "9bf3321d774952da51d18ef69b6a82c1",
+      "preview": "manual.mp4"
+    },
+    "auto": {
+      "file": "auto.webm",
+      "bytes": 1873932,
+      "sha256": "ec7295aa6b6921eab019af836f3f92e5381add8dccae39cef246dc339694ff8b",
+      "suggestedName": "006_v0.1_auto_11-427.webm",
+      "codec": "vp8",
+      "width": 540,
+      "height": 960,
+      "decodedFrames": 186,
+      "distinctFrameHashes": 186,
+      "durationSeconds": 6.940266666666667,
+      "first": "761f197fc97dbcba4b3f71f2742d8f9a",
+      "last": "7391bff74a295679ea84a7ef32ba2759",
+      "preview": "auto.mp4"
+    }
+  },
+  "launch": {
+    "engine": "chromium",
+    "executable": "/tmp/rift-006-qa-tools/shell-manual/chrome-mac/headless_shell",
+    "args": [
+      "--single-process",
+      "--no-zygote",
+      "--in-process-gpu",
+      "--enable-unsafe-swiftshader",
+      "--use-gl=angle",
+      "--use-angle=swiftshader",
+      "--disable-gpu",
+      "--disable-gpu-compositing",
+      "--disable-gpu-rasterization",
+      "--enable-webgl",
+      "--ignore-gpu-blocklist"
+    ]
+  },
+  "browser": {
+    "version": "141.0.7390.37",
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.7390.37 Safari/537.36",
+    "href": "file:///Users/zhaohaoyang/Documents/Codex/2026-11-25/web_game_ai_reskin_006_demo/out/index.html",
+    "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "canvas": [
+      540,
+      960
+    ],
+    "captureStream": "function",
+    "mediaRecorder": "function"
+  },
+  "previousTouchAttempt": {
+    "finishedAt": "2026-11-25T04:46:35.868Z",
+    "diagnostic": "page.waitForFunction: Timeout 90000ms exceeded.\n    at onEvent (/Users/zhaohaoyang/Documents/Codex/2026-11-25/web_game_ai_reskin_006_demo/out/tests/browser.mjs:63:38)\n    at waitRescue (/Users/zhaohaoyang/Documents/Codex/2026-11-25/web_game_ai_reskin_006_demo/out/tests/browser.mjs:130:34)\n    at /Users/zhaohaoyang/Documents/Codex/2026-11-25/web_game_ai_reskin_006_demo/out/tests/browser.mjs:284:11",
+    "context": "在已跑完桌面检查的同一标签页改为窄视口，直行等待获救超时。该次未保存终点状态，原因未确认。"
+  },
+  "result": "PASS",
+  "finishedAt": "2026-11-25T04:48:12.664Z"
+}

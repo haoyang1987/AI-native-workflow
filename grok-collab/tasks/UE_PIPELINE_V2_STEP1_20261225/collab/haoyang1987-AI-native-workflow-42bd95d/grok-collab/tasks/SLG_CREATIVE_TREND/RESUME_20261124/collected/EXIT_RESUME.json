@@ -1,0 +1,405 @@
+{
+  "result": "PARTIAL",
+  "stage": "有限去重补证",
+  "root": "/Users/zhaohaoyang/Documents/Codex/2026-11-19/slg-ai-slg/RESUME_20261124",
+  "session": "01a07190-b4f6-77d1-8dae-fec4f1f4e7c0",
+  "turn_id": "01a20d1d-78e2-79f1-a664-3acd855f6594",
+  "pid": 33144,
+  "requested": {
+    "model": "gpt-6.2-astra",
+    "effort": "ultra",
+    "service_tier": "default"
+  },
+  "actual": {
+    "model": "gpt-6.2-astra",
+    "effort": "max",
+    "service_tier": null,
+    "speed_evidence": "turn_context未披露速度字段"
+  },
+  "started_at": "2026-11-24T18:33:50+08:00",
+  "deadline": "2026-11-24T20:03:50+08:00",
+  "finished_at": "2026-11-24T19:23:53+08:00",
+  "elapsed_seconds": 3003,
+  "queue_excluded": true,
+  "usage": {
+    "research_queries": 12,
+    "max_queries": 12,
+    "complete_original_files": 38,
+    "max_files": 40,
+    "video_seconds": 2225.44,
+    "matches_existing_annual_216_by_sha256": 1,
+    "new_to_three_compared_file_lists": 37,
+    "new_paid_purchase_or_order": false
+  },
+  "coverage": {
+    "target_cells": 48,
+    "pre_receipt_full_slots": [
+      33,
+      19,
+      450
+    ],
+    "final_receipt_full_slots": [
+      40,
+      27,
+      607
+    ],
+    "Facebook_receipt_full_slots": [
+      16,
+      6,
+      160
+    ],
+    "AppLovin_receipt_full_slots": [
+      24,
+      21,
+      447
+    ],
+    "positive_zero_missing_ST": [
+      434,
+      13,
+      0
+    ],
+    "video_rows_readable_and_broad_known": [
+      325,
+      256,
+      248
+    ],
+    "known_direct_and_subtyped": [
+      158,
+      151
+    ]
+  },
+  "validation": {
+    "independent_runner": false,
+    "status": "未独立runner验证",
+    "author_check": {
+      "path": "evidence/LOCAL_CHECK.json",
+      "bytes": 1572,
+      "sha256": "b8e4ebfd4f6c8d06d80a12d7d1315f12f453e34d36a44da17d1a1798b4e4c18d"
+    },
+    "evidence_files_in_index": 353
+  },
+  "remaining": [
+    "四款产品 8、9 月 Facebook 共 8 格缺同条件榜。Kingshot 10 月 Facebook 库限流，已有前三，其余待补。",
+    "Viking Rise 同条件 AppLovin 母池分别为 15、6、6。69 个视频榜位缺内容判断，另有 8 席可读但主形式未定。",
+    "Kingshot 分包与早期下载查询末个留存回执为 running，未保存作业号，未取得输出。产品族最早日期没有证实全球正式首发。",
+    "曝光估算、SOV 与文件重叠不能归因为广告效果。"
+  ],
+  "next_minimum_if_authorized": "优先 Kingshot 2026-10 美国 iOS Facebook 第 4–20 位，以同素材 ID 复用已有判断。",
+  "files": [
+    {
+      "path": "RESUME_FINDINGS.html",
+      "bytes": 44332,
+      "sha256": "38d7a2d6267f7b074bde6f8ff68aaf84570378799de0adec092e95d529efc5c8"
+    },
+    {
+      "path": "REUSE_GAPS.csv",
+      "bytes": 12973,
+      "sha256": "3bdc11e310348e2960e704a48bd173d2b410a5a6b13f41fa2debf096a9a51a72"
+    },
+    {
+      "path": "REUSE_GAPS.json",
+      "bytes": 69292,
+      "sha256": "b09e1d3820f32552a06a5fdc340b28d583af28c9b6d0724d487679951ac24d70"
+    },
+    {
+      "path": "CORRECTIONS.md",
+      "bytes": 10908,
+      "sha256": "aff8a4ba0c3fd4f69b5c799e9b058329f4a289a054065f05738f0126a9c1f06e"
+    },
+    {
+      "path": "HEADER.json",
+      "bytes": 2054,
+      "sha256": "484319f0e844e01fe67bfdfebda1c70e39453473df52fc10264af7f87695148e"
+    },
+    {
+      "path": "STATUS.md",
+      "bytes": 1775,
+      "sha256": "eb86c894b5860091f3a40c8699b03bd7f59579d22d521b498b90aa336b5abebd"
+    },
+    {
+      "path": "BRIEF_RESUME_20261124.md",
+      "bytes": 7634,
+      "sha256": "bede4a502bae90aa7253fb9286937268a288e517fc389424c8ee55f6dbe512e4"
+    },
+    {
+      "path": "INPUT_MANIFEST.json",
+      "bytes": 623,
+      "sha256": "ab5acb58d7338b63c9bfb61fc82cc5ba7fde814ea9a74b2827afd1b2a7042603"
+    },
+    {
+      "path": "evidence/证据文件SHA256.csv",
+      "bytes": 39527,
+      "sha256": "db95f0551ffbdefc6abfa22a75274865db56ca43372cd72a0e2c1deacf78131e"
+    },
+    {
+      "path": "evidence/LOCAL_CHECK.json",
+      "bytes": 1572,
+      "sha256": "b8e4ebfd4f6c8d06d80a12d7d1315f12f453e34d36a44da17d1a1798b4e4c18d"
+    },
+    {
+      "path": "evidence/可复核榜位.csv",
+      "bytes": 257355,
+      "sha256": "ecda6e42f2600af68116bf67bf512d573234400eb4e414df0ed88062a1eeba6b"
+    },
+    {
+      "path": "evidence/新片解码回执.csv",
+      "bytes": 8729,
+      "sha256": "5a78766bcc3cd8cb7d6f8491db2ac4ad7b5e4392c0fa7993c0d96c6484a648fa"
+    },
+    {
+      "path": "evidence/新片人工判读.tsv",
+      "bytes": 7516,
+      "sha256": "b9021f1ebc06f3b8677b8b213707a2cb596946c301cf780887d861dbe1c00ad4"
+    },
+    {
+      "path": "evidence/新增查询及结果.csv",
+      "bytes": 1456,
+      "sha256": "3520a97bcc8e9fa8abbc7025cf3caa4dfd9f144ce852b0efa3bba96f749148e3"
+    },
+    {
+      "path": "查询台账.jsonl",
+      "bytes": 1174,
+      "sha256": "1e28ca5d758757ce4d22d1b4c37a6bf572d36e33f5fd1a163be413291f16efb6"
+    },
+    {
+      "path": "深看台账.jsonl",
+      "bytes": 4821,
+      "sha256": "923a6faf1191438714c8da7da40876a48b9984bf9b26e63c76f2a8cdc6f992b3"
+    }
+  ],
+  "conclusions": [
+    {
+      "type": "已核事实",
+      "claim": "48 格原有 450 席，最终 607 席；40 格有回执，27 格取足 20。",
+      "evidence": [
+        {
+          "path": "REUSE_GAPS.csv",
+          "bytes": 12973,
+          "sha256": "3bdc11e310348e2960e704a48bd173d2b410a5a6b13f41fa2debf096a9a51a72"
+        },
+        {
+          "path": "evidence/补采前48格.csv",
+          "bytes": 6188,
+          "sha256": "6adf6699f283019d8042af40c2347c43755aefcfe9c01d337787fa1b6b5be059"
+        },
+        {
+          "path": "evidence/可复核榜位.csv",
+          "bytes": 257355,
+          "sha256": "ecda6e42f2600af68116bf67bf512d573234400eb4e414df0ed88062a1eeba6b"
+        }
+      ]
+    },
+    {
+      "type": "已核事实",
+      "claim": "固定 5 款外部产品的 AppLovin 独立试玩 18、31、47/100；Whiteout 与 Total Battle 各增 10 席。",
+      "evidence": [
+        {
+          "path": "evidence/等榜深与剔除产品敏感性.csv",
+          "bytes": 2849,
+          "sha256": "97ec3036e6fd0230c4fa77deb0c1b022e4646b42f295d43a7d75b82324a5ecc0"
+        },
+        {
+          "path": "REUSE_GAPS.csv",
+          "bytes": 12973,
+          "sha256": "3bdc11e310348e2960e704a48bd173d2b410a5a6b13f41fa2debf096a9a51a72"
+        },
+        {
+          "path": "evidence/可复核榜位.csv",
+          "bytes": 257355,
+          "sha256": "ecda6e42f2600af68116bf67bf512d573234400eb4e414df0ed88062a1eeba6b"
+        }
+      ]
+    },
+    {
+      "type": "已观察结构",
+      "claim": "Kingshot 8 月 Facebook 前三均为直接玩法，第 4–20 位含 8 条人物剧情。Whiteout Facebook 已核经营榜位 15、15、13/20。",
+      "evidence": [
+        {
+          "path": "evidence/可复核榜位.csv",
+          "bytes": 257355,
+          "sha256": "ecda6e42f2600af68116bf67bf512d573234400eb4e414df0ed88062a1eeba6b"
+        },
+        {
+          "path": "evidence/前三与后十七位.csv",
+          "bytes": 6960,
+          "sha256": "3246d2ff478c34105aca1f6ee534e59d63a6b008332820c1737b9b543ac46fec"
+        },
+        {
+          "path": "evidence/月榜重复与换入.csv",
+          "bytes": 3038,
+          "sha256": "a0a0b0076434757bed3462d2f3ead7ea389def516ab4b2b594e876e981df25af"
+        },
+        {
+          "path": "raw/AGG/检索原文.md",
+          "bytes": 10733,
+          "sha256": "80ef64e5933ca72838ac56ea243caf3713eece0ac97ffb9356e04650ec2cb2a7"
+        }
+      ]
+    },
+    {
+      "type": "已观察结构",
+      "claim": "7 类玩法中，近期 AppLovin 可判的单题解谜仅见 X-Clash，数值赛道仅见 Total Battle；年度与三个月样本分别计数。",
+      "evidence": [
+        {
+          "path": "../annual_20261120/market/玩法子类/季度子类.csv",
+          "bytes": 2842,
+          "sha256": "2e8a5875e73ea737144b681caf34c6afc9c7e98dde8aa1157b810bd521bea999"
+        },
+        {
+          "path": "evidence/逐格七类直接玩法.csv",
+          "bytes": 3581,
+          "sha256": "d39c4ed056ecd2b07c29ef01db2d71250bad3308d15d0b63c3be59ef39df7887"
+        },
+        {
+          "path": "evidence/等榜深与剔除产品敏感性.csv",
+          "bytes": 2849,
+          "sha256": "97ec3036e6fd0230c4fa77deb0c1b022e4646b42f295d43a7d75b82324a5ecc0"
+        }
+      ]
+    },
+    {
+      "type": "已观察结构",
+      "claim": "Kingshot 6 个定向补核的剧情片都换场，其中 3 个求婚片头接 3 种塔防画面。Lords 和 X-Clash 有失败后在本局改解法的实例。",
+      "evidence": [
+        {
+          "path": "evidence/新片人工判读.tsv",
+          "bytes": 7516,
+          "sha256": "b9021f1ebc06f3b8677b8b213707a2cb596946c301cf780887d861dbe1c00ad4"
+        },
+        {
+          "path": "evidence/新片取样清单.csv",
+          "bytes": 10594,
+          "sha256": "0fd0eaa3de07f523e54eedba4cdc4df491585b4f0719ea204a2efa3e9edbb5c8"
+        },
+        {
+          "path": "evidence/新片解码回执.csv",
+          "bytes": 8729,
+          "sha256": "5a78766bcc3cd8cb7d6f8491db2ac4ad7b5e4392c0fa7993c0d96c6484a648fa"
+        },
+        {
+          "path": "evidence/同场判据48格.csv",
+          "bytes": 2821,
+          "sha256": "ddddb3fb1d7f9fbd7519725408271745a9fb16ffe354f1b7991d2bce49fc8a18"
+        },
+        {
+          "path": "raw/原片/F19.mp4",
+          "bytes": 13382947,
+          "sha256": "3b695e3706e8517478ca13d8d54e41eb30656cb47636c4633fafb3a02ad4c4e0"
+        },
+        {
+          "path": "raw/原片/F21.mp4",
+          "bytes": 10393172,
+          "sha256": "a5fbb11d84e245e39df871ce73d0070fbf2d5c1866241c906ddbf140360f5f0c"
+        },
+        {
+          "path": "raw/原片/F22.mp4",
+          "bytes": 20801548,
+          "sha256": "1a669ac13bac28ad3256ebcca7eeb9a63681b68bea3510b2ab2650ba3cdc7ec2"
+        },
+        {
+          "path": "raw/原片/F26.mp4",
+          "bytes": 6343599,
+          "sha256": "72535ce032daf2f0b4c9fc9559eb9d2510f16f355fc76b36d9789331514877ae"
+        },
+        {
+          "path": "raw/原片/F35.mp4",
+          "bytes": 4580880,
+          "sha256": "9e667a81174e5a4831ce60ba670276452ab8516b1021734755f43ca9957912f4"
+        }
+      ]
+    },
+    {
+      "type": "已核原文／作者观点",
+      "claim": "游戏新知 6 月 5 日正文。新品内的叙事与生产线可同成熟产品广告对照，国服 Foundation 的搜打撤表述限相应招募版本。",
+      "evidence": [
+        {
+          "path": "evidence/新品原文与广告对照.csv",
+          "bytes": 2639,
+          "sha256": "6fb7cb098ae082a9dfe418d07225b0ada1396460aeb56199cd06bfec24941335"
+        },
+        {
+          "path": "raw/公开文章/游戏新知_20260605.html",
+          "bytes": 4501074,
+          "sha256": "7d85fe3ab56cadd94186f22738b5d2251bf660533971c94057d46bfc4772a871"
+        },
+        {
+          "path": "raw/公开文章/游戏新知_正文.json",
+          "bytes": 14891,
+          "sha256": "c7d9b29febab74d0d73030b0a03493c24dde67e47eb8002150dd4512f622c016"
+        },
+        {
+          "path": "raw/公开文章/游戏新知_20260605_回执.json",
+          "bytes": 323,
+          "sha256": "4d76f0cf8784b0fbd147783655627d4afef3eb0cafd0142cd6aa0dcdfd2fcb9a"
+        }
+      ]
+    },
+    {
+      "type": "口径更正",
+      "claim": "7 款产品、两套 Top30 重合 27 款、216/90/72 分母、素材跨端复用，以及 Kingshot 和水世界分包日期。",
+      "evidence": [
+        {
+          "path": "CORRECTIONS.md",
+          "bytes": 10908,
+          "sha256": "aff8a4ba0c3fd4f69b5c799e9b058329f4a289a054065f05738f0126a9c1f06e"
+        },
+        {
+          "path": "evidence/两套30及地区包核对.csv",
+          "bytes": 8439,
+          "sha256": "375fdfae3e2bb30ae995dbf80bd48545ea526e2f6e7d7775a26b0ab862d2d36a"
+        },
+        {
+          "path": "evidence/队列核对小结.json",
+          "bytes": 595,
+          "sha256": "a82823bba2423e16cf471d3feb2bea4f6d0eaf2dd245615c3d0e4dd1c50c0510"
+        },
+        {
+          "path": "../annual_20261120/stage/Apple美国商店回执.json",
+          "bytes": 339706,
+          "sha256": "b2098afca72d964d8c64752aee14bded21259fc31bcf415b0da946e589e7ec09"
+        },
+        {
+          "path": "raw/Gemini同源附件/st_www_all_pkgs.json",
+          "bytes": 1487,
+          "sha256": "c0612ac81330cc60708423bfaaecf5dd754cd99f94b03e83598ec6e946dfc05d"
+        },
+        {
+          "path": "raw/ST/身份口径/Kingshot_分包回执.json",
+          "bytes": 112,
+          "sha256": "226c23b47eaf536c42c8b17c51b44e62839e4ff935fc9cdd1a618d2614debc72"
+        }
+      ]
+    },
+    {
+      "type": "证据等级",
+      "claim": "Facebook 有长有短且产品可异向。预算和创意回收属商业假设；D7 ROAS +20%、CPI 降 20%–35% 是拟议门槛。",
+      "evidence": [
+        {
+          "path": "CORRECTIONS.md",
+          "bytes": 10908,
+          "sha256": "aff8a4ba0c3fd4f69b5c799e9b058329f4a289a054065f05738f0126a9c1f06e"
+        },
+        {
+          "path": "evidence/榜内已知时长.csv",
+          "bytes": 2717,
+          "sha256": "399cad1f616f4fb5d60c10a2ceeef3e019ec172bb751034717ef42e38202d33b"
+        },
+        {
+          "path": "../annual_20261120/panel/findings.md",
+          "bytes": 9602,
+          "sha256": "d0a129f04add7c60d78a1c298b5cb46a4cc0c515650d930c8e0e3670efccc266"
+        },
+        {
+          "path": "raw/GEMINI_report_full.txt",
+          "bytes": 30405,
+          "sha256": "ea98577e6dd4d9dff6df7262470db5e1d6b54b8e89945dac02062464242c8b5b"
+        },
+        {
+          "path": "../annual_20261120/panel/FB与IG同文件重合.csv",
+          "bytes": 25251,
+          "sha256": "89cb261bcf5b7cd96f8bf081d2d96b795470cebf6dfd026c9e72d35b88c2a4af"
+        }
+      ]
+    }
+  ]
+}

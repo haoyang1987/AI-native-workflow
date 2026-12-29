@@ -1,0 +1,18 @@
+{
+  "verified_at": "2026-11-27T14:30:00+08:00",
+  "timezone": "Asia/Shanghai",
+  "source_session": "5e70bd5f-a81f-454e-ae5d-468c4aafcecc",
+  "parent_method": "ReadTranscript",
+  "hao_yang_original": {
+    "position": 7055,
+    "text": "就按照这版走吧，然后砖块的体积可以小一点，这样墙被打碎之后可以把砖收集起来作为建造材料就没那么突兀"
+  },
+  "wall_height_decision": "同一条原文前半句确认 v0.5 墙高按这版走（房间墙顶 2.40 m，仓棚和牌楼不动）。Jarvis 选择卡「这版墙高可以吗？」outcome 为 skipped，不以该卡为据，而以自由文本为准。",
+  "scope_source": "TASK.md 2026-11-27 14:16 节由 Jarvis 唯一落笔；父端已独立核见浩洋原文。石高约 0.35–0.45 m、对照三项、经济数值先不动等实施边界来自该节与 Jarvis 交办，不是浩洋口头给出的精确数。",
+  "constraints": [
+    "在 v0.5 墙高已改的树上新开会话，不 resume 01a21aff-7087-7380-9fbf-4281504ab329，不把已 FAIL 的 v0.5 会话当成完成",
+    "墙高 2.40 m、仓棚/牌楼/街屋、角色缩放、camera_width、链长、球半径/质量、仓棚升级砖耗和容量都先不动",
+    "每段墙掉砖计数默认先不动；视觉块数和计数对不齐只在对照说明里写清，不擅自改经济数值",
+    "对照先交 Jarvis：同尺立面砌法 + 打碎后地上碎砖 + 拾取/背运；不出包、不录屏、不启 T-2、不修砖地贴误扣、不重开 GPU 排查"
+  ]
+}

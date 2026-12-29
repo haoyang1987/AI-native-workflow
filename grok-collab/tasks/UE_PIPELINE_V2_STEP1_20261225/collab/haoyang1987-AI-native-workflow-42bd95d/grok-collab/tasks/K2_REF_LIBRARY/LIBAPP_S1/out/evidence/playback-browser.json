@@ -1,0 +1,272 @@
+{
+  "captured_at": "2026-11-23T07:06:00.832Z",
+  "runtime": {
+    "engine": "Chromium Headless Shell",
+    "version": "151.0.7922.47",
+    "transport": "Playwright / DevTools pipe",
+    "remote_cookie_import": false
+  },
+  "entry": "out/preview/index.html (file)",
+  "source_sha256": "bc8db484cd9b79c08cfc4263a3864aa28600052ed5fb47e457ff81b8912113d7",
+  "evidence_rule": "只有实际视频时间推进或可信播放器状态才计实播。iframe 创建、load、就绪、HTTP 200 都不计实播。",
+  "samples": [
+    {
+      "id": "v-w6-84-1-inc-w6-84",
+      "title": "Paper.io 2｜W6 测片 84_1",
+      "url": "https://www.youtube.com/watch?v=tjnyIiCkp9Q",
+      "kind": "youtube",
+      "on_open": {
+        "state": "idle",
+        "mediaElements": 0,
+        "originalMatches": true,
+        "linkRel": "noopener noreferrer",
+        "externalRequests": 0
+      },
+      "frame": {
+        "src": "https://www.youtube-nocookie.com/embed/tjnyIiCkp9Q?autoplay=1&controls=1&playsinline=1",
+        "referrerPolicy": "no-referrer",
+        "allowFullscreen": true,
+        "allows": "autoplay; encrypted-media; fullscreen; picture-in-picture",
+        "frameCount": 1
+      },
+      "mediaAfterAttempt": [],
+      "status": "跨站播放器未返回播放状态。若画面无法播放，可打开原链接检查网络、登录或嵌入限制。",
+      "state": "unconfirmed",
+      "playingConfirmed": false,
+      "expanded": "fullscreen",
+      "restored": true,
+      "retryReplacedPriorFrame": true,
+      "mediaElementsAfterRetry": 1,
+      "mediaElementsAfterClose": 0,
+      "requests": [
+        {
+          "label": "v-w6-84-1-inc-w6-84",
+          "event": "request",
+          "kind": "document",
+          "url": "https://www.youtube-nocookie.com/embed/tjnyIiCkp9Q?autoplay=1&controls=1&playsinline=1",
+          "referrer": null
+        },
+        {
+          "label": "v-w6-84-1-inc-w6-84",
+          "event": "failure",
+          "url": "https://www.youtube-nocookie.com/embed/tjnyIiCkp9Q?autoplay=1&controls=1&playsinline=1",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        },
+        {
+          "label": "v-w6-84-1-inc-w6-84",
+          "event": "request",
+          "kind": "document",
+          "url": "https://www.youtube-nocookie.com/embed/tjnyIiCkp9Q?autoplay=1&controls=1&playsinline=1",
+          "referrer": null
+        },
+        {
+          "label": "v-w6-84-1-inc-w6-84",
+          "event": "failure",
+          "url": "https://www.youtube-nocookie.com/embed/tjnyIiCkp9Q?autoplay=1&controls=1&playsinline=1",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        }
+      ]
+    },
+    {
+      "id": "v-d11-3-inc-d11",
+      "title": "球球大作战｜D11_3（未看）",
+      "url": "https://www.bilibili.com/video/BV1js411y7Yf",
+      "kind": "bilibili",
+      "on_open": {
+        "state": "idle",
+        "mediaElements": 0,
+        "originalMatches": true,
+        "linkRel": "noopener noreferrer",
+        "externalRequests": 0
+      },
+      "frame": {
+        "src": "https://player.bilibili.com/player.html?bvid=BV1js411y7Yf&p=1&autoplay=1",
+        "referrerPolicy": "no-referrer",
+        "allowFullscreen": true,
+        "allows": "autoplay; encrypted-media; fullscreen; picture-in-picture",
+        "frameCount": 1
+      },
+      "mediaAfterAttempt": [],
+      "status": "跨站播放器未返回播放状态。若画面无法播放，可打开原链接检查网络、登录或嵌入限制。",
+      "state": "unconfirmed",
+      "playingConfirmed": false,
+      "expanded": "fullscreen",
+      "restored": true,
+      "mediaElementsAfterClose": 0,
+      "requests": [
+        {
+          "label": "v-d11-3-inc-d11",
+          "event": "request",
+          "kind": "document",
+          "url": "https://player.bilibili.com/player.html?bvid=BV1js411y7Yf&p=1&autoplay=1",
+          "referrer": null
+        },
+        {
+          "label": "v-d11-3-inc-d11",
+          "event": "failure",
+          "url": "https://player.bilibili.com/player.html?bvid=BV1js411y7Yf&p=1&autoplay=1",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        }
+      ]
+    },
+    {
+      "id": "v-holeio-inc-hole",
+      "title": "Hole.io｜Voodoo 黑洞吞噬公开视频",
+      "url": "https://www.youtube.com/embed/hm278rqQEdg",
+      "kind": "youtube",
+      "on_open": {
+        "state": "idle",
+        "mediaElements": 0,
+        "originalMatches": true,
+        "linkRel": "noopener noreferrer",
+        "externalRequests": 0
+      },
+      "frame": {
+        "src": "https://www.youtube-nocookie.com/embed/hm278rqQEdg?autoplay=1&controls=1&playsinline=1",
+        "referrerPolicy": "no-referrer",
+        "allowFullscreen": true,
+        "allows": "autoplay; encrypted-media; fullscreen; picture-in-picture",
+        "frameCount": 1
+      },
+      "mediaAfterAttempt": [],
+      "status": "跨站播放器未返回播放状态。若画面无法播放，可打开原链接检查网络、登录或嵌入限制。",
+      "state": "unconfirmed",
+      "playingConfirmed": false,
+      "expanded": "fullscreen",
+      "restored": true,
+      "mediaElementsAfterClose": 0,
+      "requests": [
+        {
+          "label": "v-holeio-inc-hole",
+          "event": "request",
+          "kind": "document",
+          "url": "https://www.youtube-nocookie.com/embed/hm278rqQEdg?autoplay=1&controls=1&playsinline=1",
+          "referrer": null
+        },
+        {
+          "label": "v-holeio-inc-hole",
+          "event": "failure",
+          "url": "https://www.youtube-nocookie.com/embed/hm278rqQEdg?autoplay=1&controls=1&playsinline=1",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        }
+      ]
+    },
+    {
+      "id": "v-subnautica-search-k2-cleanup",
+      "title": "Subnautica｜官方预告搜索入口",
+      "url": "https://www.youtube.com/results?search_query=Subnautica+official+trailer",
+      "kind": "page",
+      "on_open": {
+        "state": "page",
+        "mediaElements": 0,
+        "originalMatches": true,
+        "linkRel": "noopener noreferrer",
+        "externalRequests": 0
+      },
+      "status": "原链接是 YouTube 搜索结果页，底稿未指定其中哪一条视频。",
+      "state": "page",
+      "playingConfirmed": false,
+      "mediaElementsAfterClose": 0,
+      "requests": []
+    },
+    {
+      "id": "v-bloons6-inc-shoot-td",
+      "title": "Bloons TD 6｜Steam 官方视频页",
+      "url": "https://store.steampowered.com/app/960090/Bloons_TD_6/",
+      "kind": "page",
+      "on_open": {
+        "state": "page",
+        "mediaElements": 0,
+        "originalMatches": true,
+        "linkRel": "noopener noreferrer",
+        "externalRequests": 0
+      },
+      "status": "原链接是 Steam 商店详情页，底稿未提供独立片源或官方播放器地址。",
+      "state": "page",
+      "playingConfirmed": false,
+      "mediaElementsAfterClose": 0,
+      "requests": []
+    },
+    {
+      "id": "v-hitman-shadows-inc-aim",
+      "title": "Hitman Sniper: The Shadows｜官方 Launch Trailer",
+      "url": "https://www.gamespot.com/videos/hitman-sniper-the-shadows-official-launch-trailer/2300-6457513/",
+      "kind": "page",
+      "on_open": {
+        "state": "page",
+        "mediaElements": 0,
+        "originalMatches": true,
+        "linkRel": "noopener noreferrer",
+        "externalRequests": 0
+      },
+      "status": "底稿提供了 GameSpot 视频介绍页，未附可核实的官方嵌入地址。",
+      "state": "page",
+      "playingConfirmed": false,
+      "mediaElementsAfterClose": 0,
+      "requests": []
+    }
+  ],
+  "privacy": [
+    {
+      "mode": "private HTTP",
+      "state": "protected-origin",
+      "canPreview": false,
+      "src": null,
+      "referrerPolicy": null,
+      "interceptedBeforeNetwork": []
+    },
+    {
+      "mode": "private HTTPS",
+      "state": "protected-origin",
+      "canPreview": false,
+      "src": null,
+      "referrerPolicy": null,
+      "interceptedBeforeNetwork": []
+    },
+    {
+      "mode": "loopback HTTP",
+      "state": "loading",
+      "canPreview": true,
+      "src": "https://www.youtube-nocookie.com/embed/tjnyIiCkp9Q?autoplay=1&controls=1&playsinline=1&enablejsapi=1&origin=http%3A%2F%2F127.0.0.1%3A18788",
+      "referrerPolicy": "origin",
+      "interceptedBeforeNetwork": [
+        {
+          "url": "https://www.youtube-nocookie.com/embed/tjnyIiCkp9Q?autoplay=1&controls=1&playsinline=1&enablejsapi=1&origin=http%3A%2F%2F127.0.0.1%3A18788",
+          "referrer": "http://127.0.0.1:18788/"
+        }
+      ]
+    },
+    {
+      "mode": "local file",
+      "state": "loading",
+      "canPreview": true,
+      "src": "https://www.youtube-nocookie.com/embed/tjnyIiCkp9Q?autoplay=1&controls=1&playsinline=1",
+      "referrerPolicy": "no-referrer",
+      "interceptedBeforeNetwork": [
+        {
+          "url": "https://www.youtube-nocookie.com/embed/tjnyIiCkp9Q?autoplay=1&controls=1&playsinline=1",
+          "referrer": null
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "inventory": {
+    "video_cards": 207,
+    "unique_source_urls": 204,
+    "by_kind": {
+      "youtube": 193,
+      "page": 10,
+      "bilibili": 4
+    },
+    "migration_url_mismatch": []
+  },
+  "initial": {
+    "externalRequests": 0,
+    "mediaElements": 0
+  },
+  "total_confirmed": 0,
+  "structural_checks": true,
+  "result": "PARTIAL",
+  "privacy_revision_checked_at": "2026-11-23T07:12:01.932Z"
+}

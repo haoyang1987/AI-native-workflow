@@ -1,0 +1,172 @@
+{
+  "result": "FAIL",
+  "session": "01a2227d-aab6-7941-bb08-7178642656ec",
+  "stage": "IMPLEMENT_v1_3",
+  "hop": 1,
+  "reason": "?? ZIP ????????????? Chrome ? Edge ? GPU ???????????? 0xC0000022??????????????",
+  "ended_local": "2026-11-28T22:52:43+08:00",
+  "desktop_frame_verified": false,
+  "manual_play_verified": false,
+  "review_mp4_produced": false,
+  "wall_probe": {
+    "method": "Node ?????????",
+    "name": "center-rest",
+    "input": {
+      "side_ticks": 0,
+      "forward_ticks": 90,
+      "rest_ticks": 24,
+      "swing_ticks": 190,
+      "entry_ticks": 85,
+      "device": "keyboard"
+    },
+    "start": {
+      "x": 0,
+      "y": 0,
+      "z": 1.025005578994751
+    },
+    "hits": [
+      {
+        "tick": 211,
+        "position": [
+          0.41820359230041504,
+          0.9227454662322998,
+          -0.2736690044403076
+        ],
+        "relative_speed": 5.587462817965519,
+        "impulse_Ns": 24.241955757141113,
+        "usable": true,
+        "shapes": [
+          "A-front/joint-2-6/0",
+          "A-front/tie-11/0",
+          "A-front/tie-10/0",
+          "A-front/tie-12/0",
+          "A-front/tie-8/0",
+          "A-front/tie-7/0",
+          "A-front/tie-9/0",
+          "A-front/course-2-6/2",
+          "A-front/course-2-7/0"
+        ]
+      },
+      {
+        "tick": 304,
+        "position": [
+          0.9488816261291504,
+          0.7416700124740601,
+          -0.2742093503475189
+        ],
+        "relative_speed": 13.128066218738562,
+        "impulse_Ns": 36.37114143371582,
+        "usable": true,
+        "shapes": [
+          "A-front/course-2-8/0",
+          "A-front/course-2-7/0",
+          "A-front/course-1-7/0"
+        ]
+      }
+    ],
+    "wall_broken_tick": 304,
+    "brick_ids": [
+      "A-front/brick/1",
+      "A-front/brick/2",
+      "A-front/brick/3"
+    ],
+    "hero_after_entry": {
+      "x": 0.0222298726439476,
+      "y": 0,
+      "z": -2.130073070526123
+    },
+    "successful_scenarios": 8
+  },
+  "evidence": [
+    {
+      "check": "????????????",
+      "path": "HEADER_IMPLEMENT_v1_3.json",
+      "sha256": "6616ed231e47dbbeec00753b39ffc69392b48fa49cff9c699ef6fb2e3dc6d01d"
+    },
+    {
+      "check": "???????????",
+      "path": "STATUS_IMPLEMENT_v1_3.md",
+      "sha256": "caed5765652a467dc53cb9bb43c686b2e9df81208b5733ff857c38d7724f9b60"
+    },
+    {
+      "check": "??????????????",
+      "path": "PACKAGE_GAPS_IMPLEMENT_v1_3.md",
+      "sha256": "6d5649a66e280eee4f7ef9dafbe215421d61d45fb765f95fcae7078acb91435b"
+    },
+    {
+      "check": "? start.cmd??????????? v1.3 ZIP",
+      "path": "006_v1.3_playable.zip",
+      "sha256": "fedc7782c29faa52b5eed3823512ed44db76b4b3f921edba09ada7399e4b1712"
+    },
+    {
+      "check": "?? SHA ? v1.2 ??????",
+      "path": "evidence/v1_3/frozen-verify.json",
+      "sha256": "843aa7135690bd18b32fb0680324a5e0ea4fdfbf7b5e73d47372be687d4b478d"
+    },
+    {
+      "check": "?? ZIP CRC??????36 ??? HTTP ??",
+      "path": "evidence/v1_3/package-http.json",
+      "sha256": "1b2b17038fafa76f9b1c627bc2d2a95f28a874eed09abcd0c7d5e402c5ee2dda"
+    },
+    {
+      "check": "?? ZIP ? start.cmd ???????",
+      "path": "evidence/v1_3/start-cmd.json",
+      "sha256": "7db87fb392391d7d764d69efcb853c47a26699475b23f206604a737317042917"
+    },
+    {
+      "check": "??????????????????",
+      "path": "evidence/v1_3/payload-equivalence.json",
+      "sha256": "7b16a7f1c6e88c9773c829b3a561eebc651752ffbe4d6960427b5572b85175b9"
+    },
+    {
+      "check": "?? Chrome ? Edge ? GPU ??????",
+      "path": "evidence/v1_3/desktop-browser.json",
+      "sha256": "67a7cf2f90fdff7e28f4bc8825d78a3b79940822f0948a5b52046ed727301448"
+    },
+    {
+      "check": "K2 ????????????????",
+      "path": "evidence/v1_3/rigs.json",
+      "sha256": "09f9b1306b4237dd9c974b17c32703125410bf221f8532ca1978b8365834c6a0"
+    },
+    {
+      "check": "8 ? A-front ????????????????",
+      "path": "evidence/v1_3/wall-entry.json",
+      "sha256": "af05fb6e64ae24878bbbad9183f34f27f253c25bdb9efe4369c5286e09d30fce"
+    },
+    {
+      "check": "??? 10,852 tick ????????????",
+      "path": "evidence/v1_3/comparison.json",
+      "sha256": "a49af78143c7c67767d19c6cf2b9f39b7756fcb4fe59a9d1e633cb59e6963260"
+    },
+    {
+      "check": "???????????",
+      "path": "evidence/v1_3/takeover.json",
+      "sha256": "0bcb11f7cce456cba28b8034589cf499e611d1e052c5d590b736305b6af5a520"
+    },
+    {
+      "check": "??????????????",
+      "path": "evidence/v1_3/geometry.json",
+      "sha256": "f81c39ca58d9e596d3e16606a5bcd4b81d4d2e3df698472f963cf2ab5fbf46d3"
+    },
+    {
+      "check": "?????????? Rapier ??",
+      "path": "evidence/v1_3/contacts.jsonl",
+      "sha256": "fa31fa06ee0c50137b3b02ece52eee37032d35234ad9364a1401dd1be5d077ed"
+    },
+    {
+      "check": "K2 GLB ?????????",
+      "path": "assets/k2/conversion.json",
+      "sha256": "8cc20bf8897e8e18fd62a133671444f84497f4c2f16860eed04c66045682b880"
+    },
+    {
+      "check": "??? FBX????????? SHA",
+      "path": "assets_raw_k2/source-manifest.json",
+      "sha256": "b661f5d2f2207f3f0fb5c15b06f4f2a8827efb93610d55ab39d2349362638c3f"
+    },
+    {
+      "check": "?????????????????? SHA ??",
+      "path": "evidence/v1_3/sha256.json",
+      "sha256": "9649b7747fac7e4ad9dd75dcd582b509a45a19d289d22724f31fc87b13a8bf27"
+    }
+  ]
+}

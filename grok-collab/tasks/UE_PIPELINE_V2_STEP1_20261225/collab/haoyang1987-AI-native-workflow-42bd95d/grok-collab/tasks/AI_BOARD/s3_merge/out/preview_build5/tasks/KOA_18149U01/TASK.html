@@ -1,0 +1,218 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='32' height='32' rx='8' fill='%2311181e'/%3E%3Cpath d='M8 21h16M8 16h11M8 11h7' stroke='%23d6a24a' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E"><title>KOA_18149U01 · 任务卡</title><style>
+:root{color-scheme:dark;--bg:#0f151a;--bg-deep:#0b1014;--panel:#172127;--panel-raised:#1d2a30;--panel-soft:#141e23;--line:#34454b;--line-soft:rgba(132,157,160,.18);--text:#f0f4f1;--muted:#c0ccca;--dim:#94a6a6;--faint:#6c7d80;--signal:#56d3c1;--signal-soft:rgba(86,211,193,.14);--amber:#d6a24a;--amber-soft:rgba(214,162,74,.15);--alert:#ff7b72;--done:#8ed39e;--pause:#9aa6ad;--other:#8fb3e0;--bar:56px;font-family:"Microsoft YaHei","微软雅黑","PingFang SC",sans-serif}
+*{box-sizing:border-box}
+html{background:var(--bg-deep);scroll-padding-top:calc(var(--bar) + 16px)}
+body{margin:0;min-width:0;background:radial-gradient(circle at 14% -4%,rgba(86,211,193,.08),transparent 30rem),linear-gradient(180deg,#10171c 0%,#0e1519 60%,#0a1014 100%);color:var(--text);font-size:15px;line-height:1.75;-webkit-text-size-adjust:100%}
+a{color:var(--signal);text-decoration:none;border-bottom:1px solid rgba(86,211,193,.35)}
+a:hover{color:var(--text);border-color:var(--signal)}
+:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+.bar{position:sticky;top:0;z-index:20;background:rgba(11,16,20,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1240px;margin:0 auto;padding:9px 24px;display:flex;align-items:center;gap:10px 14px;min-height:var(--bar);flex-wrap:wrap}
+.back{flex:none;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border:1px solid var(--line);border-radius:8px;color:var(--muted);font-size:13px;background:rgba(23,33,39,.8)}
+.back:hover{border-color:var(--signal);color:var(--text)}
+.bar-id{font-weight:750;font-size:15px;letter-spacing:.01em;overflow-wrap:anywhere}
+.pill{flex:none;display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:650;border:1px solid currentColor;line-height:1.6}
+.pill:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.c-run{color:var(--signal)}.c-wait{color:var(--amber)}.c-alert{color:var(--alert)}.c-done{color:var(--done)}.c-pause{color:var(--pause)}.c-other{color:var(--other)}
+.bar-meta{flex:1 1 320px;min-width:0;display:flex;gap:4px 16px;flex-wrap:wrap;color:var(--dim);font-size:12.5px;line-height:1.5}
+.bar-meta span{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-meta b{color:var(--faint);font-weight:600;margin-right:5px}
+.bar-meta .nx{flex:1 1 280px;color:var(--muted)}
+.wrap{max-width:1240px;margin:0 auto;padding:24px 24px 64px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px;align-items:start}
+.toc{position:sticky;top:calc(var(--bar) + 16px);max-height:calc(100vh - var(--bar) - 32px);overflow:auto;padding:14px 10px 14px 12px;border:1px solid var(--line);border-radius:14px;background:rgba(20,30,35,.86);font-size:13px;line-height:1.45;scrollbar-width:thin}
+.toc summary{list-style:none;cursor:default;color:var(--signal);font-size:11px;font-weight:700;letter-spacing:.14em;margin-bottom:8px}
+.toc summary::-webkit-details-marker{display:none}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc li a{display:block;padding:5px 8px;border:0;border-left:2px solid transparent;border-radius:0 6px 6px 0;color:var(--muted);overflow-wrap:anywhere}
+.toc li a:hover{background:var(--signal-soft);color:var(--text)}
+.toc li a.on{border-left-color:var(--signal);background:var(--signal-soft);color:var(--text)}
+.toc .t{display:block;color:var(--faint);font-size:11px;font-variant-numeric:tabular-nums}
+.main{min-width:0}
+.head{padding:4px 0 18px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.kicker{color:var(--signal);font-size:11px;font-weight:700;letter-spacing:.15em}
+.head h1{margin:6px 0 6px;font-size:clamp(22px,3vw,32px);line-height:1.25;letter-spacing:-.02em;overflow-wrap:anywhere}
+.src{color:var(--faint);font-size:12px;overflow-wrap:anywhere}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 4px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button,.jump{font:inherit;font-size:13px;color:var(--muted);background:rgba(20,30,35,.8);border:0;padding:7px 13px;cursor:pointer;min-height:36px}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--signal-soft);color:var(--signal);font-weight:650}
+.jump{border:1px solid var(--line);border-radius:9px}
+.jump:hover,.seg button:hover{color:var(--text)}
+.count{color:var(--faint);font-size:12px}
+.pre{margin-top:14px;padding:4px 20px;border:1px solid var(--line);border-radius:14px;background:rgba(23,33,39,.72)}
+.sec{max-width:820px;padding:4px 0 10px;border-bottom:1px solid var(--line-soft)}
+.pre,.sec{max-width:820px}
+.sec h2{position:relative;margin:26px 0 10px;font-size:19px;line-height:1.4;letter-spacing:-.01em;color:var(--text);overflow-wrap:anywhere}
+.sec.dated h2{padding-left:14px}
+.sec.dated h2:before{content:"";position:absolute;left:0;top:.35em;bottom:.35em;width:3px;border-radius:2px;background:var(--signal)}
+.sec.latest h2:after{content:"最新";margin-left:10px;padding:1px 8px;border-radius:999px;background:var(--amber-soft);color:var(--amber);font-size:11px;font-weight:700;vertical-align:3px}
+.body h3{margin:20px 0 8px;font-size:16px;color:var(--text)}
+.body h4,.body h5,.body h6{margin:16px 0 6px;font-size:14.5px;color:var(--muted)}
+.body p{margin:8px 0}
+.body ul,.body ol{margin:6px 0 10px;padding-left:1.4em}
+.body li{margin:3px 0}
+.body li::marker{color:var(--faint)}
+.body li>ul,.body li>ol{margin:2px 0 4px}
+.body strong{color:var(--text)}
+.body del{color:var(--faint)}
+.body p,.body li,.body td{overflow-wrap:anywhere}
+.body code{font-family:ui-monospace,"Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;font-size:.86em;padding:1px 6px;border-radius:5px;background:rgba(86,211,193,.08);border:1px solid var(--line-soft);color:#cfe9e4;overflow-wrap:anywhere}
+.body pre{margin:10px 0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#0b1115;overflow:auto;line-height:1.55;font-size:13px}
+.body pre code{padding:0;border:0;background:none;font-size:inherit;white-space:pre;overflow-wrap:normal}
+.body blockquote{margin:10px 0;padding:6px 14px;border-left:3px solid var(--amber);background:var(--amber-soft);border-radius:0 8px 8px 0;color:var(--muted)}
+.body blockquote p{margin:4px 0}
+.body hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+.tbl{margin:10px 0;overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.body table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.55}
+.body th{background:var(--panel-raised);color:var(--text);text-align:left;font-weight:650;white-space:nowrap}
+.body th,.body td{padding:7px 10px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+.body tr:last-child td{border-bottom:0}
+.body tbody tr:nth-child(even){background:rgba(255,255,255,.02)}
+.body img{max-width:100%;height:auto;border-radius:8px}
+.foot{max-width:820px;margin-top:28px;color:var(--faint);font-size:12px}
+@media(max-width:900px){
+ .wrap{grid-template-columns:1fr;gap:12px;padding:14px 14px 48px}
+ .toc{position:static;max-height:none;padding:0;background:rgba(20,30,35,.86)}
+ .toc summary{cursor:pointer;margin:0;padding:12px 14px;display:flex;justify-content:space-between}
+ .toc summary:after{content:"展开 ▾";color:var(--dim);letter-spacing:0;font-weight:500}
+ .toc[open] summary:after{content:"收起 ▴"}
+ .toc ol{max-height:52vh;overflow:auto;padding:0 8px 10px}
+ .bar-in{padding:8px 14px;gap:6px 10px}
+ .bar-meta{flex-basis:100%;font-size:12px}
+ .bar-meta .own,.bar-meta .ver{display:none}
+ .pre{padding:2px 14px}
+}
+@media(max-width:560px){body{font-size:14.5px;line-height:1.7}.sec h2{font-size:17px;margin-top:22px}.head h1{font-size:21px}.back{padding:5px 9px}.bar-meta .nx{white-space:nowrap}}
+@media print{.bar,.toc,.tools{display:none}.wrap{display:block}}
+</style></head><body><header class="bar"><div class="bar-in"><a class="back" href="../../#progress">← 返回工作台</a><span class="bar-id">KOA_18149U01</span><span class="pill c-other">进行中</span><div class="bar-meta"><span class="ver" title="轨② r2.3b 主推（BC182F10…127A，浩洋 10-31 09:28 定）；场景母版 assembled 9d32328b…（走廊 r1 升母版，11-01 18:52 核过）"><b>版本</b>轨② r2.3b 主推（BC182F10…127A，浩洋 10-31 09:28 定）；场景母版 assembled 9d32328b…（走廊 r1 升母版，11-01 18:52 核过）</span><span class="own" title="素材制作（Codex on BJQJPC-0853）"><b>负责</b>素材制作</span><span class="nx" title="未知（11-01 18:52 后卡内未写下一步；按 10-31 口径素材制作待命，不开 Seedance / r2.3c）"><b>下一步</b>未知（11-01 18:52 后卡内未写下一步；按 10-31 口径素材制作待命，不开 Seedance / r2.3c）</span></div></div></header><div class="wrap"><details class="toc" id="toc" open><summary>目录 · 25 段</summary><ol id="tocl"></ol></details><main class="main"><div class="head"><div class="kicker">TASK CARD · 只读副本</div><h1>KOA_18149U01 突围 — Blender 灰模 1:1 还原试点</h1><div class="src">源 /workspace/tasks/KOA_18149U01/TASK.md</div><div class="tools"><div class="seg" role="group" aria-label="阅读顺序"><button type="button" data-mode="orig" aria-pressed="true">原序</button><button type="button" data-mode="new" aria-pressed="false">最新在前</button></div><button type="button" class="jump" id="jump">跳到最新段 ↓</button><span class="count">25 段 · 带日期 20 段</span></div></div><div class="pre body"><ul>
+<li>当前版本：轨② r2.3b 主推（BC182F10…127A，浩洋 10-31 09:28 定）；场景母版 assembled 9d32328b…（走廊 r1 升母版，11-01 18:52 核过）</li>
+<li>负责人：素材制作（Codex on BJQJPC-0853）</li>
+<li>状态：进行中——主推轨②已定，走廊 r1 已升母版；11-01 18:52 后卡内无新进展，r2.3c / Seedance 未开</li>
+<li>下一步：未知（11-01 18:52 后卡内未写下一步；按 10-31 口径素材制作待命，不开 Seedance / r2.3c）</li>
+</ul></div><div id="secs"><section class="sec dated" id="s1" data-i="0" data-key="202610292332" data-toc="&lt;span class=&quot;t&quot;&gt;2026-10-29 23:32&lt;/span&gt;目标（浩洋 2026-10-29 23:32）"><h2>目标（浩洋 2026-10-29 23:32）</h2><div class="body"><p>用我们研究的复刻方法拆这条参考片，并在已搭的 Blender 场景里完整还原灰模。能还原得一模一样 = 第一阶段目标达成。</p></div></section><section class="sec" id="s2" data-i="1" data-key="" data-toc="参考片"><h2>参考片</h2><div class="body"><ul>
+<li>内网 URL：funpub-material…/b6032062ff49f54880b630b0f7327803.mp4（KOA_18149U01_169_EN_YWF_20261019_FP_突围）</li>
+<li>须在公司 PC（BJQJPC-0853）内网下载/打开</li>
+<li>本地目标：C:\Users\Public\K2_ref_videos\KOA_18149U01.mp4</li>
+</ul></div></section><section class="sec" id="s3" data-i="2" data-key="" data-toc="流程"><h2>流程</h2><div class="body"><p>按 GitHub haoyang1987/AI-native-workflow → playable_ad_video_understanding_blender_seedance_workflow_v1.md：参考理解 → Blender 灰模。场景底座用 <strong>已冻母版</strong> <code>K2_SCN01/v3e_r9_build/K2_SCN01_assembled_v3e_r9.blend</code>（assembled dd325ecd…；modules 17e24117…）。走 Codex astra ultra。</p></div></section><section class="sec" id="s4" data-i="3" data-key="" data-toc="负责人"><h2>负责人</h2><div class="body"><p>素材制作（Codex on BJQJPC-0853）</p></div></section><section class="sec" id="s5" data-i="4" data-key="" data-toc="验收"><h2>验收</h2><div class="body"><ul>
+<li><strong>硬门（2026-10-30 起）</strong>：逐帧角色碰撞体 vs 墙/门/家具网格穿插 = 0；交俯视动线叠加图（每段路径+墙体），过了才交 Jarvis</li>
+<li>拆解结论（镜头/站位/动线）</li>
+<li>灰模与参考对照（能否 1:1）</li>
+<li>明早交浩洋</li>
+</ul></div></section><section class="sec" id="s6" data-i="5" data-key="" data-toc="状态"><h2>状态</h2><div class="body"><p>2026-10-30 11:06 浩洋否双轨灰模（角色动线不对、穿墙穿帮）→ 开 r2：按墙体重排动线 + 穿墙硬门；止于 G5。</p></div></section><section class="sec dated" id="s7" data-i="6" data-key="202610292333" data-toc="&lt;span class=&quot;t&quot;&gt;2026-10-29 23:33&lt;/span&gt;2026-10-29 23:33"><h2>2026-10-29 23:33</h2><div class="body"><ul>
+<li>PC 已下载：C:\Users\Public\K2_ref_videos\KOA_18149U01.mp4（7790592B）</li>
+<li>box 副本：/workspace/tasks/KOA_18149U01/KOA_18149U01.mp4</li>
+</ul></div></section><section class="sec dated" id="s8" data-i="7" data-key="202610292335" data-toc="&lt;span class=&quot;t&quot;&gt;2026-10-29 23:35&lt;/span&gt;浩洋收窄目标"><h2>2026-10-29 23:35 浩洋收窄目标</h2><div class="body"><ul>
+<li>不必整条 1:1。方案：18149 前 10 秒灰模还原 + 另一条结构接近的 K2 参考后半段灰模还原，在 Blender 里顺畅拼接。</li>
+<li>目的：还原后能自由调节奏、镜头动线。</li>
+<li>后半段：从浩洋此前发过的 K2 参考里挑；Jarvis 筛选中。</li>
+</ul></div></section><section class="sec dated" id="s9" data-i="8" data-key="202610292342" data-toc="&lt;span class=&quot;t&quot;&gt;2026-10-29 23:42&lt;/span&gt;后半段拼接候选（Jarvis）"><h2>2026-10-29 23:42 后半段拼接候选（Jarvis）</h2><div class="body"><ul>
+<li>报告：<code>/workspace/tasks/KOA_18149U01/SPLICE_CANDIDATES.md</code></li>
+<li>18149 片源已稳定：PC <code>C:\Users\Public\K2_ref_videos\KOA_18149U01.mp4</code> = <strong>15277131 B</strong>，SHA256 <code>CDDF45789B64E1E1E1D12A586F496115D84E7C58D4F09695DBA93C5540ABDF24</code>；39.17s / 1920×1080 / 30fps；box 同 SHA 副本已齐；前 10s 帧在 <code>frames_10s/</code>。</li>
+<li><strong>主推后半段：KOA_12933A05</strong>（<code>…/k2_dsp_raw/KOA_12933A05.mp4</code>）— 接在 18149 ≈10s（搜刮→链门），取 12933 ≈12–18s 起室内中庭/走廊战；同为等距室内突围结构。</li>
+<li><strong>次选：KOA_14286A06</strong> — 若必须贴 K2_SCN01 民房户外底座，接 14286 ≈15–25s 路口来怪（需破门出户外跳切）。</li>
+<li>前 10s 结构摘要：室外靠近建筑 → 入室走廊清锥帽怪/狗 → 搜绿箱 → 链门锁门（自然拼接点）。</li>
+</ul></div></section><section class="sec dated" id="s10" data-i="9" data-key="202610292342" data-toc="&lt;span class=&quot;t&quot;&gt;2026-10-29 23:42&lt;/span&gt;Jarvis 定后半段"><h2>2026-10-29 23:42 Jarvis 定后半段</h2><div class="body"><ul>
+<li>主推 KOA_12933A05（接 18149@≈10s → 12933@≈12–18s 室内战）。次选 14286A06（须户外底座时）。</li>
+<li>已派素材制作两条灰模还原+拼接。</li>
+</ul></div></section><section class="sec dated" id="s11" data-i="10" data-key="202610300033" data-toc="&lt;span class=&quot;t&quot;&gt;2026-10-30 00:33&lt;/span&gt;浩洋：用 r9 母版试做本条"><h2>2026-10-30 00:33 浩洋：用 r9 母版试做本条</h2><div class="body"><ul>
+<li>原话：「用这个模板也尝试下做刚才那条K2素材，看看效果」（接 r9 冻成母版）。</li>
+<li>Jarvis：底座从核对用的 r8 assembled 改为 <strong>r9 母版</strong> <code>…/v3e_r9_build/K2_SCN01_assembled_v3e_r9.blend</code>（SHA dd325ecd…）。范围仍是 A=18149 0–10s + B=12933≈12–36s 拼接，止于 G5，不开 Seedance。</li>
+<li>已在跑的 r8 底座 plate 可留作对照；本轮主交付以 r9 底座灰模+拼接对照为准。已派素材制作。</li>
+</ul></div></section><section class="sec dated" id="s12" data-i="11" data-key="202610300034" data-toc="&lt;span class=&quot;t&quot;&gt;2026-10-30 00:34&lt;/span&gt;浩洋澄清对照口径"><h2>2026-10-30 00:34 浩洋澄清对照口径</h2><div class="body"><ul>
+<li>原话：「对比的是直接用参考给codex搭的灰模」</li>
+<li>Jarvis：主对照 = <strong>参考直搭灰模</strong>（不套 SCN01 母版） vs <strong>r9 母版底座灰模</strong>；旧 r8 plate 不作主对照。两条都交同镜头/同段，再看效果。已改派素材制作。</li>
+</ul></div></section><section class="sec dated" id="s13" data-i="12" data-key="202610300110" data-toc="&lt;span class=&quot;t&quot;&gt;2026-10-30 01:10&lt;/span&gt;Jarvis 核双轨灰模 → 明早发卡"><h2>2026-10-30 01:10 Jarvis 核双轨灰模 → 明早发卡</h2><div class="body"><ul>
+<li>failures=0；主对照①直搭 <code>track1/greybox_spliced.mp4</code> SHA <code>1ed22f49…</code> vs ②r9 <code>track2/greybox_spliced.mp4</code> SHA <code>50911c74…</code>（各 22s，接缝@10s）；底座 r9 <code>DD325ECD…</code> 未回写母版。</li>
+<li>CMP：<code>qa/CMP_track1_vs_track2.png</code>（A）<code>20760aed…</code>；<code>track2/qa/CMP_track1_vs_track2_B.png</code> <code>0f719f97…</code>。</li>
+<li>Jarvis：像素 1:1 否；结构/拼接两轨均可；①更贴参考室内走廊，②落在 r9 街景（差异即要看的点）；可调节奏/镜头。B 取 12933≈12–24s（12s）。止于 G5。</li>
+<li>浩洋已睡；材料留私聊，明早连看再定。</li>
+</ul></div></section><section class="sec dated" id="s14" data-i="13" data-key="202610301106" data-toc="&lt;span class=&quot;t&quot;&gt;2026-10-30 11:06&lt;/span&gt;浩洋否双轨（原话）"><h2>2026-10-30 11:06 浩洋否双轨（原话）</h2><div class="body"><ul>
+<li>「角色的动线都不对啊，穿墙穿帮了啊。。。」</li>
+<li>判定：①②两轨都不过；Jarvis 01:10 只核了 SHA/时长/接缝，没查穿墙，属漏核，以后灰模交付加穿墙硬门。</li>
+<li>下一步（素材制作，Codex astra ultra，公司 PC）：①两轨逐帧查角色碰撞体与墙/门/家具穿插，列穿墙帧清单；②按各自底座墙体重画动线（走门洞/走廊中线，不穿墙不贴墙滑），出俯视动线叠加图；③重出 r2 spliced 两轨，穿插=0 才交；止于 G5，不开 Seedance。主推哪轨等 r2 后再定。</li>
+</ul></div></section><section class="sec dated" id="s15" data-i="14" data-key="202610301306" data-toc="&lt;span class=&quot;t&quot;&gt;2026-10-30 13:06&lt;/span&gt;r2 交付（Jarvis 核）"><h2>2026-10-30 13:06 r2 交付（Jarvis 核）</h2><div class="body"><ul>
+<li>轨① r2/track1/greybox_spliced.mp4 f64e9029…618a：22s/660帧，hits=0，最小余量 0.316m，动线俯视图齐 → 发浩洋连看。</li>
+<li>轨② r2/track2 f06a4c76…c87c：hits=0，但英雄全程只在南侧人行道贴墙挪，A 段未穿门，B 段没有室内中庭战，叙事丢失 → Jarvis 判不过，开 r2.1：复制场景里切 r9 室内门洞（母版不回写），英雄 A/B 段位移各≥8m，B 段画面里看得到中庭；硬门不变。</li>
+<li>状态：轨①待浩洋看；轨② r2.1 在做；主推等浩洋看过轨①再定。</li>
+</ul></div></section><section class="sec dated" id="s16" data-i="15" data-key="202610301409" data-toc="&lt;span class=&quot;t&quot;&gt;2026-10-30 14:09&lt;/span&gt;r2.1 轨②（Jarvis 定）"><h2>2026-10-30 14:09 r2.1 轨②（Jarvis 定）</h2><div class="body"><ul>
+<li>r2_1/track2 54b0f02c…e4b9：硬门过，B 段中庭接战成立；A 段进门→接战→回门外，首末直线仅 3.6m，突围读感弱。</li>
+<li>Jarvis 定：≥8m 按首末直线算；A 段改单向突围、无急折返，B 段不动；10 段隐藏隔墙在 STATUS 里列出对象名。→ r2.2。</li>
+</ul></div></section><section class="sec dated" id="s17" data-i="16" data-key="202610301506" data-toc="&lt;span class=&quot;t&quot;&gt;2026-10-30 15:06&lt;/span&gt;浩洋反馈"><h2>2026-10-30 15:06 浩洋反馈</h2><div class="body"><ul>
+<li>原话：「镜头什么的尽可能还原参考视频」</li>
+<li>
+<p>落实：两轨镜头（视角/俯仰/焦段/主角占比/运动/切点）对照参考（A 段=18149 前 10s，B 段=12933A05 ≈12–18s）还原，并入 r2.2；交每镜参考 vs 灰模并排图+镜头参数表；穿插=0 优先，冲突列出报 Jarvis。</p>
+</li>
+<li>
+<p>2026-10-30 19:37｜素材制作｜r2.2 SELFCHECK PASS：轨① ED7D35C1…4048 / 轨② 15A07902…C7A7，22s/660f，四段 hits/tight/floor=0，首末直线 ①A11.6/B21.0、②A15.4/B11.8m；runner 已改（默认新会话、档位参数化、拒 priority、lock 带 PID+心跳）。</p>
+</li>
+<li>2026-10-30 19:40｜Jarvis 定｜r2.2 景别未还原（英雄画高 0.11–0.17 vs 参考 0.018–0.05，B 段 50mm vs 42mm），不达 15:06「镜头尽可能还原参考」→ 不发浩洋，开 r2.3：只拉远相机/改焦段/补推摇，英雄画高 ±30% 内对参考，动线与场景不动，不靠藏墙解遮挡；ultra 判镜头，sol max 渲染自检；止于 G5。</li>
+<li>2026-10-30 20:51｜素材制作｜r2.3 按 ref json 拉远（轨① 419F5CE4… / 轨② 1C908DB2…）成小沙盘；查明 json 占比测法错（未按可见画面算），参考实测≈0.12–0.16，r2.2 已接近。</li>
+<li>2026-10-30 20:55｜Jarvis 定｜r2.3 作废（19:40「大 3–8 倍」判断有误，Jarvis 认）；开 r2.3b：重测参考（英雄像素高÷可见画面高，A 只算竖版条）→ 从 r2.2 机位微调，占比±30%+俯角+画面位置对参考；画幅先报，不一致列选项给 Jarvis；穿插=0、不藏墙；ultra 判镜头 / sol max 渲染；止于 G5。</li>
+<li>
+<p>2026-10-30 20:56｜Jarvis 定｜r2.3b 画幅：A 段（18149 原片 9:16 竖条嵌 16:9 模糊底）按 9:16 渲染再合成 16:9 模糊填充；B 段（12933A05 整幅 16:9）保持 16:9；10s 切换同参考；轨① 接缝按 A 可见竖条判。</p>
+</li>
+<li>
+<p>2026-10-31 01:32｜素材制作｜r2.3b SELFCHECK=PASS（本轮放宽：DOOR_JAMB unavoidable≤20 帧实测 18；竖条→整幅切点只核世界坐标接缝）。轨① SHA <code>3273486095D303F7…AAD6</code>、轨② <code>BC182F1060A3D81D…127A</code>；景别门 PASS；穿插=0；未重渲、动线/场景/r9 未改；未开 Seedance。证据：<code>r2_3b/STATUS_r2_3b.md</code>、<code>SELFCHECK.txt</code>、qa 对照图。</p>
+</li>
+<li>2026-10-31 01:32｜Jarvis｜已发卡浩洋连看两轨定主推；主推未定前不开 r2.3c / Seedance。</li>
+</ul></div></section><section class="sec dated" id="s18" data-i="17" data-key="202610310928" data-toc="&lt;span class=&quot;t&quot;&gt;2026-10-31 09:28&lt;/span&gt;浩洋定主推"><h2>2026-10-31 09:28 浩洋定主推</h2><div class="body"><ul>
+<li><strong>主推轨②</strong>（r9 母版底座）r2.3b：<code>BC182F1060A3D81D69CC741B0F3A6D09EC2F232FFA80D4D9B39ACDD37842127A</code></li>
+<li>轨①直搭对照保留：<code>3273486095D303F7B050E7C23DCAF27A53CC63BBA564B464C6C161F00278AAD6</code></li>
+<li>原话补充：「可以考虑给母版加一个1那样的走廊室内场景」→ 记为 r9 母版增强方向；<strong>先拆 BRIEF 再派，未开 Seedance / 未回写母版</strong></li>
+<li>SELFCHECK 本轮放宽见 <code>r2_3b/STATUS_r2_3b.md</code>（DOOR_JAMB unavoidable、竖条→整幅接缝世界坐标）</li>
+<li>素材制作：待命；不开 Seedance / r2.3c，等 Jarvis 拆走廊室内 BRIEF 再派。</li>
+</ul></div></section><section class="sec dated" id="s19" data-i="18" data-key="202610311514" data-toc="&lt;span class=&quot;t&quot;&gt;2026-10-31 15:14&lt;/span&gt;Jarvis｜走廊室内 BRIEF 已拆"><h2>2026-10-31 15:14 Jarvis｜走廊室内 BRIEF 已拆</h2><div class="body"><ul>
+<li>文件：<code>/workspace/tasks/KOA_18149U01/BRIEF_r9_corridor.md</code></li>
+<li>口径：复制 r9 改建，不回写母版；止于灰模空间+穿插=0；不开 Seedance。</li>
+<li>下一步：派素材制作 Codex astra ultra（PC 空闲时）；Jarvis 核过后再考虑升母版卡给浩洋。</li>
+</ul></div></section><section class="sec dated" id="s20" data-i="19" data-key="202611010814" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-01 08:14&lt;/span&gt;Jarvis｜PC 空闲核对（未派）"><h2>2026-11-01 08:14 Jarvis｜PC 空闲核对（未派）</h2><div class="body"><ul>
+<li>核对：Inc-B v0.2.3 硬门 EXIT PASS @10-31 19:10（<code>EXIT_incb023_gate.flag</code>），box 无 RUNNING.lock；走廊 BRIEF 仍齐。</li>
+<li>本轮自动化子代理无 SendToAgent，<strong>未派</strong>素材制作；下一步仍是一对一派 Codex astra ultra 开 <code>v3e_r9_corridor_r1</code>（复制改建、不回写母版、不开 Seedance）。</li>
+</ul></div></section><section class="sec dated" id="s21" data-i="20" data-key="202611010821" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-01 08:21&lt;/span&gt;Jarvis｜派素材制作开 r9 走廊室内 r1"><h2>2026-11-01 08:21 Jarvis｜派素材制作开 r9 走廊室内 r1</h2><div class="body"><ul>
+<li>BRIEF 已齐：<code>BRIEF_r9_corridor.md</code></li>
+<li>已一对一派「素材制作」：会话 <code>v3e_r9_corridor_r1</code>；复制改建、不回写母版；不开 Seedance；Codex astra ultra（禁 priority）</li>
+<li>依据：Inc-B gate EXIT PASS@10-31 19:10，box 无 RUNNING.lock；此前 BRIEF 齐但未派</li>
+<li>浩洋侧：晨间提醒 Inc-B v0.2.3 仍待实拖（创意已过）</li>
+</ul></div></section><section class="sec dated" id="s22" data-i="21" data-key="202611010903" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-01 09:03&lt;/span&gt;Jarvis｜v3e_r9_corridor_r1 G5 抽查 PASS_WITH_NOTES → 连看浩洋（暂不升母版）"><h2>2026-11-01 09:03 Jarvis｜v3e_r9_corridor_r1 G5 抽查 PASS_WITH_NOTES → 连看浩洋（暂不升母版）</h2><div class="body"><ul>
+<li>执行器核验 OVERALL=PASS_WITH_NOTES；BRIEF 门：复制不回写母版/走廊+≥2侧开口/箱+链门/平面图+10s走通/穿插 hits=0/街道冻住/不开 Seedance 均过</li>
+<li>SHA：母版 assembled <code>dd325ecd…d13b</code>、modules <code>17e24117…d399</code> 未变；复制 assembled <code>CEAC41F0…F801</code> 一致；复制 modules 仅 PC 有且=母版；box 缺 modules 复制与部分 qa</li>
+<li>画面：平面图走廊可读；overlay 穿越=0；终点净距 0.072m @锁（偏差属实）</li>
+<li>建议：先给浩洋连看平面图+动线叠加+走通 mp4；<strong>暂不升母版</strong>；modules 回灌另议</li>
+<li>已私聊发卡连看；未发群；素材制作待命</li>
+</ul></div></section><section class="sec dated" id="s23" data-i="22" data-key="202611011758" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-01 17:58&lt;/span&gt;浩洋定｜走廊 r1 过并升母版"><h2>2026-11-01 17:58 浩洋定｜走廊 r1 过并升母版</h2><div class="body"><ul>
+<li>原话/卡答：「走廊 r1 过并升母版」</li>
+<li>Jarvis：已一对一派素材制作升母版（assembled；modules 回灌方案写 STATUS；可顺手终点停距≥0.15m 并重跑穿插；不开 Seedance）</li>
+</ul></div></section><section class="sec dated" id="s24" data-i="23" data-key="202611011852" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-01 18:52&lt;/span&gt;Jarvis｜走廊 r1 升母版核过 PASS"><h2>2026-11-01 18:52 Jarvis｜走廊 r1 升母版核过 PASS</h2><div class="body"><ul>
+<li>SELFCHECK_PROMOTE=PASS；box 重算 assembled 新母版 SHA <code>9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297</code> 一致</li>
+<li>modules 仍 <code>17e24117…d399</code>（刻意不回灌）；备份 <code>dd325ecd…d13b</code> 在 <code>_backup_pre_corridor</code></li>
+<li>穿插 hits=0 tight=0；终点净距 0.260m（≥0.15）；走通终点缩短 0.20m；本轮未重渲 walkthrough</li>
+<li>已私聊转告浩洋；未发群；未开 Seedance</li>
+</ul></div></section><section class="sec dated latest" id="s25" data-i="24" data-key="202611051216" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-05 12:16&lt;/span&gt;Jarvis 刷新卡头（按末段归并，历史不动）"><h2>2026-11-05 12:16 Asia/Shanghai · Jarvis 刷新卡头（按末段归并，历史不动）</h2><div class="body"></div></section></div><div class="foot">只读副本，随看板每 10 分钟刷新；不派活、不写回。</div></main></div><script>
+(function(){
+ var main=document.getElementById('secs'),toc=document.getElementById('tocl'),btns=document.querySelectorAll('.seg button');
+ var secs=[].slice.call(main.querySelectorAll('section.sec'));
+ function key(s){return s.getAttribute('data-key')||''}
+ function order(mode){
+  var list=secs.slice();
+  if(mode==='new'){var dated=list.filter(function(s){return key(s)}),und=list.filter(function(s){return !key(s)});
+   dated.sort(function(a,b){var ka=key(a),kb=key(b);return ka<kb?1:ka>kb?-1:(+b.dataset.i)-(+a.dataset.i)});list=dated.concat(und)}
+  list.forEach(function(s){main.appendChild(s)});
+  toc.innerHTML='';list.forEach(function(s){var li=document.createElement('li'),a=document.createElement('a');a.href='#'+s.id;a.innerHTML=s.getAttribute('data-toc');li.appendChild(a);toc.appendChild(li)});
+  btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.mode===mode?'true':'false')});
+  try{localStorage.setItem('taskcard-order',mode)}catch(e){}
+  spy();
+ }
+ btns.forEach(function(b){b.addEventListener('click',function(){order(b.dataset.mode);window.scrollTo({top:0})})});
+ var jb=document.getElementById('jump');if(jb)jb.addEventListener('click',function(){var l=main.querySelector('section.latest');if(l)l.scrollIntoView({block:'start'})});
+ function spy(){var y=window.scrollY+120,cur=null;[].forEach.call(main.children,function(s){if(s.offsetTop<=y)cur=s.id});
+  [].forEach.call(toc.querySelectorAll('a'),function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+cur)})}
+ var tk=0;window.addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(function(){tk=0;spy()})}},{passive:true});
+ var tocBox=document.getElementById('toc');function tocMode(){if(window.matchMedia('(max-width:900px)').matches)tocBox.removeAttribute('open');else tocBox.setAttribute('open','')}
+ tocMode();window.addEventListener('resize',tocMode);
+ toc.addEventListener('click',function(e){if(e.target.closest('a')&&window.matchMedia('(max-width:900px)').matches)tocBox.removeAttribute('open')});
+ var m='orig';try{m=localStorage.getItem('taskcard-order')||'orig'}catch(e){}
+ if(location.hash==='#latest')m='new';
+ order(m==='new'?'new':'orig');
+})();
+</script></body></html>

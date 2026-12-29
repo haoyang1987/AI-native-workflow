@@ -1,0 +1,30 @@
+﻿你是本机 Codex。任务：KOA_18149U01 灰模试点（止于 G5，禁止 Seedance）。
+
+【范围】
+A) KOA_18149U01 仅 0-10s
+B) KOA_12933A05 映射 12-28s（本地 16s）
+然后 ffmpeg 拼 greybox_spliced.mp4 = A + B
+
+【禁止】
+- 不要结束/杀掉任何已有 blender/codex/SCN01 r9 进程
+- 不要改写 C:\Users\Administrator\k2_scn01\v3e_build、D:\K2_AssetLib\_src、_UE原始、D:\k2_unpack
+- 不要开 Seedance
+
+【已备脚本】
+C:\Users\Administrator\koa_18149u01\scene\build_greybox_AB.py
+用 Blender 5.2 后台跑：
+"C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" --background --factory-startup --python C:\Users\Administrator\koa_18149u01\scene\build_greybox_AB.py -- A
+然后同样 -- B
+日志写到 C:\Users\Administrator\koa_18149u01\logs\blender_greybox.log
+
+【产出】
+- greybox\plate_main.mp4 (A 10s)
+- greybox_b\plate_main.mp4 (B 16s)
+- scene\greybox_A.blend / greybox_B.blend
+- 用 ffmpeg 拼 greybox\greybox_spliced.mp4
+- qa\greybox_review.json 与 STATUS.md
+
+【风格】
+soft-poly 全灰阶无贴图、矮墙去顶斜俯、模块不焊死；同一胶囊人；墙高2.4/门宽1.2模数。
+
+满载则每10分钟重试，不降档。PowerShell 不用 && || &。完成后列出路径与 SHA256。

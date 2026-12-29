@@ -1,0 +1,53 @@
+{
+  "stage": "SEAM_R1",
+  "session": "01a22570-c9e8-7b61-b4ff-96a72da44129",
+  "observed": "2026-11-29T11:57:32.212111+08:00",
+  "console": {
+    "api": "WTSQuerySessionInformationW(WTSSessionInfoEx)",
+    "session_id": 1,
+    "station": "Console",
+    "session_state": 0,
+    "session_flags": 0,
+    "locked": true
+  },
+  "host": {
+    "runner_pid": 63108,
+    "runner_started": "2026-11-29T11:54:35.2484410+08:00",
+    "port": 9876,
+    "owner_pid": 63020,
+    "owner_path": "C:\\Users\\Administrator\\blender\\blender-5.2.4-windows-x64\\blender.exe",
+    "owner_command_line": "\"C:\\Users\\Administrator\\blender\\blender-5.2.4-windows-x64\\blender.exe\" --background --factory-startup \"C:\\Users\\Administrator\\k2_replica\\K2_007A01_seam_r1\\work\\K2_007A01_seam_r1.blend\" --python \"C:\\Users\\Administrator\\k2_replica\\K2_007A01_seam_r1\\_mcp\\mcp_bg_host.py\" -- --addon \"C:\\Users\\Administrator\\k2_scn01\\mcp_pilot_r1\\_mcp\\venv\\Lib\\site-packages\\blender_mcp\\bundled\\addon.py\" --host 127.0.0.1 --port 9876 --state \"C:\\Users\\Administrator\\k2_replica\\K2_007A01_seam_r1\\_mcp\\state\" --max-min 300 ",
+    "codex": [
+      {
+        "pid": 65592,
+        "launch_arguments": [
+          "-m gpt-6.2-astra",
+          "model_reasoning_effort=ultra",
+          "service_tier=default"
+        ]
+      }
+    ]
+  },
+  "tail_preflight": {
+    "source_path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_seam_r1\\raw\\K2_007A01_v0_rg6_S07-S10.mp4",
+    "packet_count": 745,
+    "source_6s_packet": {
+      "pts_time": "6.000000",
+      "dts_time": "6.000000",
+      "flags": "___",
+      "data_hash": "SHA256:505817401e0a4f9020bd83c40f9f57e90401609e8b8cbfed2cd573226fc3b229"
+    },
+    "source_6s_picture": {
+      "key_frame": 0,
+      "pts_time": "6.000000",
+      "pict_type": "B"
+    },
+    "key_packet_pts": [
+      "0.000000",
+      "8.333333",
+      "16.666667",
+      "22.466667"
+    ],
+    "notes": "6.000s 的编码帧依赖其他图像。后续验收应比对官方全片解码后的尾段与锁片逐帧结果。这里只记录锁片结构，未测试实际接片。"
+  }
+}

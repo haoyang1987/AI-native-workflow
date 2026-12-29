@@ -1,0 +1,15 @@
+version: 0.1
+# P0 免登录源；enabled: trial 试跑 3 天（2026-11-11 至 11-13），浩洋看过后转 true 或删
+watchlist: /workspace/tasks/AI_APP_LANDSCAPE/competitor_watchlist_v1.csv   # ≤30 款；Tiles Survive! 作对照组
+creators: /workspace/tasks/AI_APP_LANDSCAPE/creator_sources_v1.csv        # P0 只用免登录档
+sources:
+  store_public:      {enabled: trial, login: false, machine: 公司PC, note: "GP 为主；有变化才进日报"}
+  sensortower_public:{enabled: trial, login: false, machine: 公司PC, note: "公开博客/榜单；每周一"}
+  creator_play:      {enabled: trial, login: false, machine: 公司PC, note: "YouTube RSS / X / TapTap 榜单；只读标题简介"}
+  x_public:          {enabled: trial, login: false, machine: 公司PC}
+  industry_news:     {enabled: trial, login: false, machine: 公司PC, note: "RSS 列表待补，不编"}
+  github:            {enabled: trial, login: false, machine: 公司PC}
+  feishu_internal:   {enabled: trial, login: feishu_existing, machine: Jarvis, note: "只读已有定期材料"}
+  datalens_creative: {enabled: trial, login: existing, machine: 公司PC, note: "每周"}
+  ad_library_public: {enabled: trial, login: false, machine: 公司PC, note: "试一次；抓不了改手动"}
+  # P1（未开）：adclaw-cli sensortower、小红书、UX Insights、agg、own_perf

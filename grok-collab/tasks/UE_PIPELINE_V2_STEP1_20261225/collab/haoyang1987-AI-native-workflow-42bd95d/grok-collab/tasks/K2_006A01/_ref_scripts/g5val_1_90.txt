@@ -1,0 +1,90 @@
+   1|# EXIT machine gate validator for K2_006A01 greybox G3_PHYS_G5.
+   2|# Rewrites EXIT_G3_PHYS_G5.json to FAIL if any check fails. NEVER touches
+   3|# EXIT_G3_PHYS.json or EXIT_G3_PHYS.validation.json (original official FAIL).
+   4|# 28 required evidence items. Frozen 22 items: SHA must match locks, stale mtime OK.
+   5|# Fresh 6 items (g5_playback, g5_start, g5_end, STATUS, base_sha_before, base_sha_after):
+   6|# must exist, SHA match EXIT listing, mtime later than session start.
+   7|# g5: performed=true, muted, wall>=16.0, real end.png, no -autoexit,
+   8|# script_sha256_before/after match locks. Any miss -> FAIL.
+   9|# Note: runner finally re-runs this validator and may overwrite EXIT_G3_PHYS_G5.validation.json; that is expected.
+  10|param([string]$Root,[string]$Phase,[string]$SessionStart,[switch]$HasAsk)
+  11|$ErrorActionPreference = 'Continue'
+  12|$expA='9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297'
+  13|$expM='17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399'
+  14|$expFilm='043a94f720d0a47fc7e5aa2752b910b60495c38da5d1c213a18822aa4579b39a'
+  15|$expBlend='6287ef7918a1236900429972d95a8a5d3269974f8ee53ac253ad84512b92cb3c'
+  16|$expOrigExit='b7ccb1af4b3d85d4ac97cb283abf301263a342ec4ec00f05fe0c989a876e0fe4'
+  17|$expOrigVal='f33f7085a07f308dc1bfac4222ea69c995c2e7c8e3a609c7351f9cd12340370e'
+  18|$expScriptBefore='16d52274fa11865673369bc8943995461edbdedec02f20f57476c390ffd052c3'
+  19|$expScriptAfter='11a1773f7b05982c9b6d35b106a781914898ac984c7b312de32e37de6e9b92fb'
+  20|$Mo='C:\Users\Administrator\k2_scn01\v3e_r9_build'
+  21|$ffprobeCandidates = @(
+  22|  'C:\Users\Administrator\AppData\Local\Microsoft\WinGet\Links\ffprobe.exe',
+  23|  'ffprobe'
+  24|)
+  25|$forbidSessions = @('unknown','01a1d495-2825-7cf1-bef7-dd49dc2db98a','01a1d427-6b87-7762-8011-300dd92734bc','01a1cd90-ea40-7052-940b-faa91d4be9e1')
+  26|if ($Phase -ne 'G3_PHYS_G5') { Write-Output "unexpected phase $Phase"; exit 2 }
+  27|$ex = Join-Path $Root 'EXIT_G3_PHYS_G5.json'
+  28|$origEx = Join-Path $Root 'EXIT_G3_PHYS.json'
+  29|$origVal = Join-Path $Root 'EXIT_G3_PHYS.validation.json'
+  30|if ($ex -eq $origEx) { throw 'refusing to validate original EXIT_G3_PHYS.json' }
+  31|$start = [DateTimeOffset]::Parse($SessionStart).LocalDateTime
+  32|$fails = New-Object System.Collections.ArrayList; $checked = New-Object System.Collections.ArrayList
+  33|function Get-Sha256($f){ (Get-FileHash -LiteralPath $f -Algorithm SHA256).Hash.ToLower() }
+  34|function Assert-SafeTarget([string]$p){
+  35|  $leaf = [IO.Path]::GetFileName($p)
+  36|  if ($leaf -eq 'EXIT_G3_PHYS.json' -or $leaf -eq 'EXIT_G3_PHYS.validation.json') { throw "refusing to write original $leaf" }
+  37|}
+  38|
+  39|$ma = Get-Sha256 "$Mo\K2_SCN01_assembled_v3e_r9.blend"; $mm = Get-Sha256 "$Mo\K2_SCN01_modules_v3e_r9.blend"
+  40|if ($ma -ne $expA) { [void]$fails.Add("mother assembled changed: $ma") }
+  41|if ($mm -ne $expM) { [void]$fails.Add("mother modules changed: $mm") }
+  42|
+  43|$frozenItems = @(
+  44|  @{check='mp4'; path='out\K2_006A01_g3_phys_L11.mp4'; sha='043a94f720d0a47fc7e5aa2752b910b60495c38da5d1c213a18822aa4579b39a'},
+  45|  @{check='collision'; path='qa\K2_006A01_g3_phys_collision_summary.json'; sha='9d78fef9b8109b78cbe4495317c6ee297c53b98d3490579ebcd11befa7940f8f'},
+  46|  @{check='collision_csv'; path='qa\K2_006A01_g3_phys_collision_frames.csv'; sha='ebe3c3ede6644ef5c52427315095621cd59670e24718180e73593e2df77dd8b0'},
+  47|  @{check='top_S07'; path='out\K2_006A01_g3_phys_top_S07.png'; sha='13bb1312707dc13d2ab50785a650c0a8b1bb1bee70af9083bc9f8fdaa88de4aa'},
+  48|  @{check='top_S08'; path='out\K2_006A01_g3_phys_top_S08.png'; sha='7b4edd22f0e6160479088b10af05b5b4bf8edad931b0b0a9b31a13371e2e4b1d'},
+  49|  @{check='top_S09'; path='out\K2_006A01_g3_phys_top_S09.png'; sha='3fa3a6d77dcb8e335170ff5be084997da96101805700f9f8375972dc2e82eda4'},
+  50|  @{check='top_overview'; path='out\K2_006A01_g3_phys_top_overview.png'; sha='cc454f623847b1d2b2d0773d57a33348a24aca7b1171213500d5b5f68cb92a97'},
+  51|  @{check='compare_S07'; path='out\compare\K2_006A01_g3_phys_S07_sidebyside.png'; sha='e05111fb4a599833a045fcb4651554a734d5e487be13c0a6e9f1ba7f77ba39be'},
+  52|  @{check='compare_S08'; path='out\compare\K2_006A01_g3_phys_S08_sidebyside.png'; sha='e2500c1edd48aa77053939277b27e8d04ac401238b54dc15ab75fb4099cce4ca'},
+  53|  @{check='compare_S09'; path='out\compare\K2_006A01_g3_phys_S09_sidebyside.png'; sha='f1232e0fce4e29ae9e9c379f0d51bf26b7961b410e0350c3a29dc4c39b6e6ed8'},
+  54|  @{check='greybox_review'; path='qa\greybox_review.json'; sha='a2a1f9d31cd026b3720d0eea852866bd37676ed26798bbe0b1ddfdfd4f966d54'},
+  55|  @{check='camera_vs_ref'; path='qa\camera_vs_ref.json'; sha='ffbd7047ba6ad22ed9b452d5f5f3598dc40ba7726c5214d9ddcc75e26592e1b9'},
+  56|  @{check='physics_events'; path='qa\physics_events.json'; sha='74e9d7b7e5b23cfca49f5efd58380f82c9cac76646bb5707e092f533471411dc'},
+  57|  @{check='physics_bake_summary'; path='qa\physics_bake_summary.json'; sha='c35e87cbed0a2edd814709a76557e549f0e478658c9dcd843b6ba05e5c8776e9'},
+  58|  @{check='physics_replay_check'; path='qa\physics_replay_check.json'; sha='d52222419c5f4b7d476884845b38bc1073d43db203088689052c5daffed267ff'},
+  59|  @{check='frame_consistency'; path='qa\frame_consistency.json'; sha='2113d53ebf6c1cd6902e7ae9ef4e4766eca1e88e4191b35315ff5cffdb2ee2f2'},
+  60|  @{check='camera_visual_review'; path='qa\camera_visual_review.json'; sha='0280eea292391433909671964823db86252c5b2bc265eb462da631eef6145354'},
+  61|  @{check='input_locks'; path='qa\input_locks.json'; sha='d04355e3b9533c7ee0a9dfc7f5c7dd5de77894dd1e213917f0903edf4311df81'},
+  62|  @{check='c18_asset_search'; path='qa\c18_asset_search.json'; sha='dc7ad2ebea6b5caf3eec1cd99a978d7c9519ecead55a9f6cf6ef69675b8d6858'},
+  63|  @{check='work_blend'; path='work\K2_006A01_greybox_g3_phys.blend'; sha='6287ef7918a1236900429972d95a8a5d3269974f8ee53ac253ad84512b92cb3c'},
+  64|  @{check='keyframe_contact'; path='qa\keyframe_contact.png'; sha='ac82ccd524570cc04ee709de9eee72008af453dd449dd3d5a894474faf8b7dff'},
+  65|  @{check='small_screen'; path='qa\small_screen_contact.png'; sha='a422fcb63b5721db5c6f2e98003918eae8d1d5c18a70ed257ae5d87439632795'}
+  66|)
+  67|$freshItems = @(
+  68|  @{check='g5_playback'; path='qa\g5_playback.json'},
+  69|  @{check='g5_start'; path='qa\g5_playback\start.png'},
+  70|  @{check='g5_end'; path='qa\g5_playback\end.png'},
+  71|  @{check='STATUS'; path='STATUS.md'},
+  72|  @{check='base_sha_before'; path='qa\base_sha_before.json'},
+  73|  @{check='base_sha_after'; path='qa\base_sha_after.json'}
+  74|)
+  75|$freshNames = @('g5_playback','g5_start','g5_end','STATUS','base_sha_before','base_sha_after')
+  76|$frozenByCheck = @{}
+  77|foreach ($it in $frozenItems) { $frozenByCheck[$it.check] = $it }
+  78|$req = @()
+  79|foreach ($it in $frozenItems) { $req += $it }
+  80|foreach ($it in $freshItems) { $req += $it }
+  81|if ($req.Count -ne 28) { [void]$fails.Add("internal: required evidence count=$($req.Count) != 28") }
+  82|
+  83|function Test-RealPng([string]$p,[string]$label){
+  84|  if (-not (Test-Path -LiteralPath $p)) { [void]$fails.Add("$label missing $p"); return $false }
+  85|  $fi = Get-Item -LiteralPath $p
+  86|  if ($fi.Length -lt 10240) { [void]$fails.Add("$label too small bytes=$($fi.Length)") }
+  87|  $b = [IO.File]::ReadAllBytes($p)
+  88|  if ($b.Length -lt 8 -or $b[0] -ne 0x89 -or $b[1] -ne 0x50 -or $b[2] -ne 0x4E -or $b[3] -ne 0x47) {
+  89|    [void]$fails.Add("$label is not a real PNG")
+  90|    return $false

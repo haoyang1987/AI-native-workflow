@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BOARD_NEXT 盒上预览核验评审包 · 2026-11-27</title>
+  <style>
+    :root { --bg:#f6f4ef; --ink:#1b1e1c; --muted:#5c635f; --line:#d7d2c8; --ok:#1f6b46; --warn:#8a5a00; --bad:#8b1e1e; --chip:#fff; }
+    * { box-sizing: border-box; }
+    body { margin:0; font: 16px/1.55 "Noto Sans CJK SC","Noto Sans",sans-serif; color:var(--ink); background:var(--bg); }
+    main { max-width: 1100px; margin:0 auto; padding:32px 24px 64px; }
+    h1,h2,h3 { line-height:1.25; }
+    h1 { font-size:28px; margin:0 0 8px; }
+    h2 { font-size:20px; margin:36px 0 12px; border-bottom:1px solid var(--line); padding-bottom:6px; }
+    h3 { font-size:16px; margin:18px 0 8px; }
+    .lede { color:var(--muted); margin:0 0 20px; }
+    .verdict { background:#fff; border:1px solid var(--line); border-left:6px solid var(--ok); padding:16px 18px; border-radius:8px; }
+    .verdict.hold { border-left-color:var(--warn); }
+    .tag { display:inline-block; font-size:12px; font-weight:700; letter-spacing:.04em; padding:2px 8px; border-radius:999px; margin-right:6px; vertical-align:middle; }
+    .tag.ok { background:#e3f4ea; color:var(--ok); }
+    .tag.gap { background:#fff3d6; color:var(--warn); }
+    .tag.fact { background:#e8eef7; color:#1d3a66; }
+    .tag.assume { background:#f3e8f7; color:#5a2d6e; }
+    .tag.todo { background:#f6e8e8; color:var(--bad); }
+    table { width:100%; border-collapse:collapse; background:#fff; }
+    th,td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+    th { background:#efece4; font-size:13px; }
+    code, .sha { font-family: ui-monospace, "Noto Sans Mono CJK SC", monospace; font-size:12px; word-break:break-all; }
+    figure { margin:0 0 22px; background:#fff; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+    figcaption { padding:10px 12px 14px; font-size:13px; color:var(--muted); }
+    figcaption strong { color:var(--ink); }
+    img { display:block; width:100%; height:auto; background:#0e1714; }
+    ul.tight li { margin:4px 0; }
+    a { color:#1a4f8b; }
+    .note { font-size:14px; color:var(--muted); }
+  </style>
+</head>
+<body>
+<main>
+  <h1>BOARD_NEXT 评审包：盒上本地预览核验</h1>
+  <p class="lede">供浩洋审阅。核验时间 2026-11-27 11:30–11:31 Asia/Shanghai。夹具时钟仍为 2026-11-26 17:00:00 Asia/Shanghai。本包不宣布可上线。</p>
+
+  <section class="verdict hold">
+    <p><span class="tag gap">结论</span>盒上预览核验已完成，17:00 夹具的三条首页硬门在浏览器里映对通过。公司 PC 官方 EXIT 仍是 <code>BOARD_NEXT FAIL</code>（无头 Edge GPU 子进程失败，浏览器门未完成）。本包只补了不依赖公司电脑 GPU 的本地预览，<strong>未部署、未改现网、未改生成器</strong>。</p>
+    <ul class="tight">
+      <li>首页「严格真异常」为 0，文案为「当前没有需要立刻处理的异常」。运行中课题未被打成异常。</li>
+      <li>三机槽 1/3 在跑：公司 PC、家里电脑空闲；Mac 占用 <code>WEB_GAME_AI_RESKIN</code>，阶段 <code>VERIFY_MAC</code>，徽章为「运行中」。</li>
+      <li>卫生项 <code>K2_007A01</code>（黄、残留锁）未进首页红灯；它出现在「待你出场 / 待拍板」。L2 深链 <code>#/t/WEB_GAME_AI_RESKIN</code> 与 <code>#/t/K2_007A01</code> 可打开。</li>
+      <li>有一处显示口径不符：页面相对时间按浏览器 <code>Date.now()</code> 计算，Mac 槽显示「已跑 18 小时 / 心跳 18 小时前」，而 <code>data.json</code> 在夹具时刻记录的是 <code>heartbeat_age_min=2</code>。未改页面或生成器。</li>
+    </ul>
+  </section>
+
+  <h2>1. 预览核验映对 / 不符</h2>
+  <table>
+    <thead><tr><th>检查项</th><th>data.json（夹具 17:00）</th><th>盒上页面实况</th><th>判定</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>首页真异常是否为空</td>
+        <td><code>home_alerts=[]</code>；<code>state_counts.异常=0</code></td>
+        <td>「严格真异常 0」；无红灯列表；无 <code>incident</code> 样式。运行中与卫生项均未进入该栏。</td>
+        <td><span class="tag ok">映对</span></td>
+      </tr>
+      <tr>
+        <td>运行中是否为 WEB_GAME_AI_RESKIN / Mac</td>
+        <td>Mac <code>occupancy.task_id=WEB_GAME_AI_RESKIN</code>，<code>stage=VERIFY_MAC</code>；公司 PC / 家里电脑 <code>occupancy=null</code>；该卡 <code>state4=运行中</code></td>
+        <td>三机槽「1 / 3 台在跑」。Mac 高亮「运行中」并链到该卡；另两槽「空闲」。</td>
+        <td><span class="tag ok">映对</span></td>
+      </tr>
+      <tr>
+        <td>卫生项是否未进首页红灯：K2_007A01</td>
+        <td><code>hygiene_alerts</code> 1 条，<code>level=yellow</code>，<code>scope=hygiene</code>，文案「锁未清理，已有收口或停止记录」；该卡 <code>waiting_kind=decision</code>，<code>lock.residual=true</code></td>
+        <td>首页红灯不含此卡；「待拍板」5 项中有它。L2 卡徽章为「待拍板」，展开「课题提示 · 1」可见上述卫生文案与 <code>RUNNING.lock</code>。</td>
+        <td><span class="tag ok">映对</span></td>
+      </tr>
+      <tr>
+        <td>L2 深链是否可打开</td>
+        <td>任务 id 存在；路由为 <code>#/t/&lt;ID&gt;</code></td>
+        <td><code>#/t/WEB_GAME_AI_RESKIN</code> 打开，徽章「运行中」。<code>#/t/K2_007A01</code> 打开，徽章「待拍板」。另拍了 <code>#/t/WWW_OVERSEAS_CREATIVE</code>（待验收，独立稿可见）。冷启动哈希路由有效。</td>
+        <td><span class="tag ok">映对</span></td>
+      </tr>
+      <tr>
+        <td>待你出场队列</td>
+        <td>decision 5 + review 1 = 等浩洋 6</td>
+        <td>待拍板 5：AI_APP_LANDSCAPE、AI_BOARD、K1_CLIP_WINRATE、K2_007A01、NETPUB_GATE_COURSE。待验收 1：WWW_OVERSEAS_CREATIVE。文案与 decision/goal 一致。</td>
+        <td><span class="tag ok">映对</span></td>
+      </tr>
+      <tr>
+        <td>相对时钟 / 心跳年龄</td>
+        <td><code>generated_at=2026-11-26T17:00:00+08:00</code>；Mac <code>started_at=16:36:00</code>，<code>heartbeat_at=16:57:40</code>，<code>heartbeat_age_min=2</code></td>
+        <td>页眉「数据截至」正确显示 2026-11-26 17:00:00。Mac 槽相对时间写成「已跑 18 小时」「心跳 18 小时前」（核验时刻约 11:30）。页面用浏览墙钟，不用夹具 <code>heartbeat_age_min</code>。</td>
+        <td><span class="tag gap">不符（显示口径）</span></td>
+      </tr>
+      <tr>
+        <td>archive/info 的 card_stale 是否进首页红灯</td>
+        <td><code>alerts</code> 中 12 条 <code>card_stale</code> 为 archive/info；另 1 条为 K2 卫生黄灯</td>
+        <td>首页红灯为空。WWW 的陈旧提示只在 L2「课题提示」出现（与卫生项同一位置，默认折叠）。</td>
+        <td><span class="tag ok">映对</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="note">未发现「把运行中打成异常」或卫生项冲进首页红灯。相对时钟不符已如实记录，未改生成器或 <code>index.html</code>。</p>
+
+  <h2>2. 硬门与既有证据（本包未重跑）</h2>
+  <table>
+    <thead><tr><th>门</th><th>本包立场</th></tr></thead>
+    <tbody>
+      <tr><td>生成器 / data.json / schema_version=4 / 17:00 夹具</td><td>原件只读核 SHA，与公司 PC EXIT 证据一致（见第 5 节）。本包未重跑生成器。</td></tr>
+      <tr><td>48 项合成反例</td><td>沿用 <a href="../company_pc/selftest_counterexamples.log"><code>selftest_counterexamples.log</code></a> 与 STATUS 记载「通过」。本包未重跑 selftest。</td></tr>
+      <tr><td>浏览器预览（公司 PC 官方门）</td><td>公司 PC EXIT 仍为 FAIL，无头 Edge GPU 退出，无官方浏览器 PNG。本包是盒上替代预览，不能改写该 EXIT。</td></tr>
+      <tr><td>盒上浏览器预览（本包）</td><td>本地回环 HTTP + Chrome 无头已出图，上表首页三条硬门映对。不作为上线许可。</td></tr>
+    </tbody>
+  </table>
+
+  <h2>3. 截图</h2>
+  <p class="note">视口 1440×1100。首页各区块另有元件裁切图。PNG 均带 SHA-256。</p>
+
+  <figure>
+    <img src="screenshots/01_home_full.png" alt="首页全貌：三机槽、严格真异常、待你出场">
+    <figcaption>
+      <strong>01 首页全貌</strong> — 三机槽、严格真异常 0、运行中（Mac）、待你出场。<br>
+      <code class="sha">screenshots/01_home_full.png</code><br>
+      SHA-256 <code>e2e435041f5e580f7811b07883f8f73f94f3989d2ecadbd7465db7cc06746f80</code>
+    </figcaption>
+  </figure>
+
+  <figure>
+    <img src="screenshots/02_home_machines.png" alt="执行机槽位三栏">
+    <figcaption>
+      <strong>02 执行机槽位</strong> — 公司 PC / 家里电脑空闲，Mac 运行中。<br>
+      <code class="sha">screenshots/02_home_machines.png</code><br>
+      SHA-256 <code>25f45d4838c8f2ff1d378dd68f264b970c2751fe425ff9270e76a8b677998e37</code>
+    </figcaption>
+  </figure>
+
+  <figure>
+    <img src="screenshots/03_home_running_mac.png" alt="Mac 槽占用 WEB_GAME_AI_RESKIN">
+    <figcaption>
+      <strong>03 运行中占用</strong> — Mac · WEB_GAME_AI_RESKIN · VERIFY_MAC。可见「已跑 18 小时 / 心跳 18 小时前」。<br>
+      <code class="sha">screenshots/03_home_running_mac.png</code><br>
+      SHA-256 <code>b06c79a8559db8148713f84152bd6e12ca4584ce6732a18eb66d14dffba66397</code>
+    </figcaption>
+  </figure>
+
+  <figure>
+    <img src="screenshots/04_home_alerts.png" alt="严格真异常为零">
+    <figcaption>
+      <strong>04 严格真异常</strong> — 计数 0，无红灯。K2_007A01 不在此栏。<br>
+      <code class="sha">screenshots/04_home_alerts.png</code><br>
+      SHA-256 <code>7bdc520c39a90dd0e5aaf1a07f2953117026b00e1f7a1c88ae3d9f0ffd996df1</code>
+    </figcaption>
+  </figure>
+
+  <figure>
+    <img src="screenshots/05_home_waiting.png" alt="待你出场队列，含 K2_007A01 待拍板">
+    <figcaption>
+      <strong>05 待你出场</strong> — K2_007A01 在待拍板，不在首页红灯。<br>
+      <code class="sha">screenshots/05_home_waiting.png</code><br>
+      SHA-256 <code>bafe31b2ffdc2ae4a2b4cecd3f0b6ebf1b0da7b694b73f53eb5eb2d7f8b97502</code>
+    </figcaption>
+  </figure>
+
+  <figure>
+    <img src="screenshots/07_l2_WEB_GAME_AI_RESKIN.png" alt="L2 深链 WEB_GAME_AI_RESKIN">
+    <figcaption>
+      <strong>07 L2 深链</strong> — <code>#/t/WEB_GAME_AI_RESKIN</code>，徽章「运行中」。<br>
+      <code class="sha">screenshots/07_l2_WEB_GAME_AI_RESKIN.png</code><br>
+      SHA-256 <code>260e9fa3fcec72208774e2614bb17d05b5e2bd238778b48dbf5efe12c619a752</code>
+    </figcaption>
+  </figure>
+
+  <figure>
+    <img src="screenshots/08_l2_K2_007A01.png" alt="L2 深链 K2_007A01，待拍板">
+    <figcaption>
+      <strong>08 L2 深链</strong> — <code>#/t/K2_007A01</code>，徽章「待拍板」；「课题提示」默认折叠。<br>
+      <code class="sha">screenshots/08_l2_K2_007A01.png</code><br>
+      SHA-256 <code>e1737fd3c5cfe709d352d6d251ae33b4014d56c1bff4aa2f9b0a9309ee56052c</code>
+    </figcaption>
+  </figure>
+
+  <figure>
+    <img src="screenshots/10_l2_K2_007A01_hygiene_expanded.png" alt="K2_007A01 展开课题提示后的卫生项">
+    <figcaption>
+      <strong>10 同一深链，展开课题提示</strong> — 可见卫生文案，卡片仍是「待拍板」而非异常。<br>
+      <code class="sha">screenshots/10_l2_K2_007A01_hygiene_expanded.png</code><br>
+      SHA-256 <code>38c5ed7f97f9175809d3bcd946ac8175ed7ab83efcba897695766344114da719</code>
+    </figcaption>
+  </figure>
+
+  <figure>
+    <img src="screenshots/11_l2_K2_007A01_hygiene_tip.png" alt="卫生项提示裁切">
+    <figcaption>
+      <strong>11 卫生项提示裁切</strong> — 「锁未清理，已有收口或停止记录 RUNNING.lock」。<br>
+      <code class="sha">screenshots/11_l2_K2_007A01_hygiene_tip.png</code><br>
+      SHA-256 <code>2c27ce9e5089e7e1eaaae1645417d55d8f68aade1f97e83cb23ffbc69f3a1098</code>
+    </figcaption>
+  </figure>
+
+  <figure>
+    <img src="screenshots/09_l2_WWW_OVERSEAS_CREATIVE.png" alt="L2 待验收卡 WWW_OVERSEAS_CREATIVE">
+    <figcaption>
+      <strong>09 另一张 L2 卡（待验收）</strong> — <code>#/t/WWW_OVERSEAS_CREATIVE</code>，独立稿与机器门证据可见。<br>
+      <code class="sha">screenshots/09_l2_WWW_OVERSEAS_CREATIVE.png</code><br>
+      SHA-256 <code>d0190dbf4cec55332e56a4145ed8c444053c17e7d0aaa6f135e70b2b1cddb17e</code>
+    </figcaption>
+  </figure>
+
+  <h2>4. 评审要点（区分事实 / 假设 / 待验证）</h2>
+  <h3>事实</h3>
+  <ul>
+    <li>公司 PC 官方 EXIT 首行仍是 <code>BOARD_NEXT FAIL</code>。EXIT 所列 25 条 evidence 路径的 SHA 与盒上原件一致（抽查复核，本包未改字节）。</li>
+    <li>盒上用 <code>/usr/bin/google-chrome</code> 156.0.8078.47，启动方式：<code>--headless=new --no-sandbox</code>，经回环 DevTools/CDP 截图。第一次尝试即成功，未加 <code>--disable-gpu</code>，未上公司 PC 查 GPU，未改公司 PC 任何文件。</li>
+    <li>页面由 <code>python3 -m http.server 46753 --bind 127.0.0.1</code> 提供，文档根为 <code>company_pc/</code>。已在结束前关闭。未使用 <code>file://</code>。</li>
+    <li>页眉时间戳、三机槽占用、首页红灯为空、待你出场分列、两条指定深链，均与 <code>data.json</code> 字段映对，见第 1 节。</li>
+    <li>相对运行/心跳时长按浏览墙钟重算，与夹具内 <code>heartbeat_age_min=2</code> 不一致。这是页面实现（<code>Date.now()</code>）与 17:00 冻结夹具之间的口径差。</li>
+    <li>页面把事件/机器门 <code>verdict=PASS</code> 显示成「待验收」徽章。这与 STATUS 所记「机器门通过在本轮设计中标为待验收」一致，不是把运行中打成异常。</li>
+    <li>本趟未部署、未碰 <code>board.haoyang-lab.org</code>、未改 <code>/workspace/side-tools/ai-board/</code>、未改写任何 <code>RUNNING_*.lock</code>、未进 006 工作区。盒上残留锁此前已由父端清理，本包未再动。</li>
+  </ul>
+  <h3>假设</h3>
+  <ul>
+    <li>若在夹具时刻 17:00 打开同一页，Mac 槽相对时间应接近「已跑 24 分钟 / 心跳 2 分钟前」。这是由当前代码与夹具时间推得，本包没有把系统时钟拨到 17:00 去复证。</li>
+    <li>部分中文字形在截图里略有裁切（行高/字体度量），更像渲染细节，不像数据错误。未当作硬门失败。</li>
+  </ul>
+  <h3>待验证 / 待浩洋决定</h3>
+  <ul>
+    <li>相对时钟要不要改为以 <code>generated_at</code> 为「现在」，使 17:00 夹具预览显示 2 分钟心跳。本包未改代码。</li>
+    <li>公司 PC 官方浏览器门仍失败；若需要「同一执行机上的官方预览 PNG」，本包不能替代那条 EXIT。</li>
+    <li>是否上线、是否改现网、是否补发飞书：本包不做决定，也不建议在本结论上直接上线。</li>
+  </ul>
+
+  <h2>5. 证据路径与 SHA</h2>
+  <p>原件未复制进本目录，用相对路径指回 <code>../company_pc/</code>。完整清单见 <a href="SHA256SUMS.txt">SHA256SUMS.txt</a>。方法日志：<a href="chrome_capture_log.txt">chrome_capture_log.txt</a>、<a href="dom_probe.json">dom_probe.json</a>、<a href="capture_meta.json">capture_meta.json</a>。</p>
+  <table>
+    <thead><tr><th>路径</th><th>SHA-256</th></tr></thead>
+    <tbody>
+      <tr><td><a href="../company_pc/index.html">../company_pc/index.html</a></td><td><code>0471ef6e5ded78b59945a6d0c5415fbdadf44242f1d6ecb542977cbab00844b2</code></td></tr>
+      <tr><td><a href="../company_pc/data.json">../company_pc/data.json</a></td><td><code>f6f87ba01d7e6ebe63fbdebd318fb20096e3c72f02ddab92707714b8292d9f6f</code></td></tr>
+      <tr><td><a href="../company_pc/STATUS.md">../company_pc/STATUS.md</a></td><td><code>5bec9f070ee94ceae733eb022a056dc2e2183f7eb8e795a66e9ca3ae72649273</code></td></tr>
+      <tr><td><a href="../company_pc/EXIT">../company_pc/EXIT</a></td><td><code>2df34eec2e59b9bc3f433834af1ce0f5bf47b8956e5e1bc748f7c1177d0e48a6</code></td></tr>
+      <tr><td><a href="../company_pc/selftest_counterexamples.log">../company_pc/selftest_counterexamples.log</a></td><td><code>a12152615b4d59df2496d3aa8cf4d75da482f29fabd61612fa08c9172cb7d2db</code></td></tr>
+      <tr><td><a href="../company_pc/DATA_SCHEMA.md">../company_pc/DATA_SCHEMA.md</a></td><td><code>b237df34a12d4e67ce9156ea6ba4d00cce52ba913b1cdfa958e71ad6a393eade</code></td></tr>
+      <tr><td><a href="../company_pc/gen_board.py">../company_pc/gen_board.py</a>（未改，仅列 SHA）</td><td><code>c67afcd8fb7ce824fc6c04c722061709811de3d022461b327683bd6555a78178</code></td></tr>
+    </tbody>
+  </table>
+  <p class="note">截图 SHA 见第 3 节。核验后复查上述原件 SHA，与开核前及 EXIT 证据记录一致。</p>
+</main>
+</body>
+</html>

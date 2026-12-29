@@ -1,0 +1,1 @@
+只做 006 v0.5 墙高改动（stage=MODIFY_V05，hop=1）。先读同目录 BRIEF.md 与 APPROVAL.json，只按 BRIEF 执行。从 v0.4 工作区只读复制到新目录，不要覆盖 v0.4，不要写入 Mac 核验包，不要改写或删除指挥台 RUNNING_BOARD_NEXT.lock。把房间墙顶（可见顶与碰撞顶、12 段墙）从 1.80 m 加到 2.40 m。不要改仓棚公式、牌楼、街屋、角色、相机和已批战斗/经济数值，不要出包或录屏。用与 v0.4 相同的世界米制量法出具「英雄贴着房间墙」的对照图后，写 STATUS_MODIFY_V05.md 与 EXIT_MODIFY_V05.json。

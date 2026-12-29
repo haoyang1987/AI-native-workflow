@@ -1,0 +1,130 @@
+{
+  "note": "本趟官方 EXIT 已由会话写出、runner 校验接受为 PASS。这是官方 EXIT 原件记录，不是能玩结论，不是出包或可交实拖。未把 STATUS 或 last_message 当官方通过。未自建例程，未给 Jarvis 或用户发信，未 resume，未杀进程，未改现网冻结或盒上 BRIEF 原件，未改写 hop2_fail_ / prev_。webhook 未验通，仅有 NOTIFICATION_PENDING。",
+  "header_ok_already_reported": true,
+  "official_result": "PASS",
+  "official_reason": null,
+  "official_reason_field_present": false,
+  "stage": "IMPLEMENT",
+  "session": "01a221c5-9595-71e1-b190-5009f74b976e",
+  "session_matches_header": true,
+  "time_written": "2026-11-28T19:15:01+08:00",
+  "timezone": "Asia/Shanghai",
+  "exit_time": "2026-11-28T19:08:37+08:00",
+  "runner_accepted_time": "2026-11-28T19:09:46+08:00",
+  "deadline": "2026-11-28T20:18:49+08:00",
+  "exit_before_deadline": true,
+  "machine": "BJQJPC-0853",
+  "machineId": "d812de87-cbd5-4df2-999c-d02ba6616ca1",
+  "workdir": "C:\\Users\\Administrator\\codex-runs\\006_workflow_v2_impl_v1_2",
+  "runner_pid": 59368,
+  "codex_pid": 58580,
+  "pids_alive_at_close": false,
+  "runner_pid_self_exited": true,
+  "codex_pid_self_exited": true,
+  "resident_codex_untouched": [
+    9136,
+    13572
+  ],
+  "ask_present": false,
+  "ask_details": "无未结 ASK：工作目录与收口包中无 ASK_IMPLEMENT.json；last_message 与 STATUS 均写无未结 ASK，且 last_message 无 ```ask 围栏。jsonl 有 2 处 ```ask 字样：第 24 行是 BRIEF/规则说明里对 ask 格式的交代；第 132 行是 runner 源码里检测 last_message 的正则。二者都不是本趟提交的 ASK。",
+  "official_exit_pc_path": "C:\\Users\\Administrator\\codex-runs\\006_workflow_v2_impl_v1_2\\EXIT_IMPLEMENT.json",
+  "official_exit_box_path": "/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_2/hop3/EXIT_IMPLEMENT.json",
+  "official_exit_closeout_path": "/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_2/hop3/closeout/EXIT_IMPLEMENT.json",
+  "official_exit_sha256": "0dd1ad02d95eb6fe12d6e7e61f3cc0dfc6e2a8bff94b9523b645d23596aa8e5c",
+  "official_exit_bytes": 4695,
+  "official_exit_body": {
+    "result": "PASS",
+    "stage": "IMPLEMENT",
+    "session": "01a221c5-9595-71e1-b190-5009f74b976e",
+    "reason": null,
+    "evidence_count": 25
+  },
+  "evidence_type": "list",
+  "evidence_len": 25,
+  "evidence_item_shape": "{check,path,sha256}",
+  "evidence_all_objects": true,
+  "evidence_sha_verified": {
+    "pc_live_hash_match": "25/25",
+    "zip_normalized_recompute": "21/25（zip 未打包冻结与 CONFIG/KEYS，这 4 项以公司 PC 现场复算为准；FREEZE/TECH 另与盒上原件 SHA 一致；CONFIG/KEYS 与盒上已有同 SHA 副本一致）",
+    "closeout_evidence_hop3_recompute": "19/19 listed evidence/hop3 items",
+    "empty_list": false
+  },
+  "session_exit_preserved_path": null,
+  "session_exit_preserved_note": "本趟 runner 未改写官方 EXIT（validate_exit 接受会话原件），因此未生成新的 EXIT_IMPLEMENT.json.session_written_*。工作目录仅保留 hop1 的 session_written（171 字节，SHA 49cca010…，17:04:12）和 hop2 的 session_written_20261128_183142（167 字节，SHA 85b2c59f…，18:31:42）。官方 EXIT 自 19:08:37 写出后，至 runner 19:09:46 收尾及 19:11:37 现场复算，SHA 始终为 0dd1ad02…，未被改写成其他结果。",
+  "never_rewritten_to_fail_or_pass_by_parent": true,
+  "runner_flag": {
+    "result": "PASS",
+    "stage": "IMPLEMENT",
+    "session": "01a221c5-9595-71e1-b190-5009f74b976e",
+    "time": "2026-11-28T19:09:46+08:00",
+    "exit_path": "C:\\Users\\Administrator\\codex-runs\\006_workflow_v2_impl_v1_2\\EXIT_IMPLEMENT.json",
+    "exit_sha256": "0dd1ad02d95eb6fe12d6e7e61f3cc0dfc6e2a8bff94b9523b645d23596aa8e5c",
+    "frozen_after": []
+  },
+  "policy_block_this_hop": false,
+  "policy_block_summary": "本趟无 POLICY_BLOCK_IMPLEMENT.json。仅有上一趟 POLICY_BLOCK_IMPLEMENT.json.hop2_，SHA 580172fd5f53cc0349a9ce1553bc66170ef0e6aa52a28de9e0a02353758f28e2，未改。",
+  "status_is_not_official_pass": true,
+  "status_sha256": "a24645c3d0687211673e4cea5ed44e76e69380b947ed2785ef11a7bf448923d9",
+  "status_mtime": "2026-11-28T19:07:41+08:00",
+  "last_message_sha256": "303ea3f392dcbe1ba50f26bd9502888756c71741085f21462c499fbae14eabf1",
+  "last_message_is_not_official_pass": true,
+  "status_sampling_notes_for_parent_review": "STATUS「采样观察」写明破墙后第 36 tick 仍在地面的 22 块砖中，C-right/brick/1 横移 0.138 m，低于 0.15 m 目标；链单关节最大采样偏差约 85.0 mm。官方 EXIT 未把这些写成 FAIL，也无 reason 字段。此为父端抽查事项，不是本岗改写官方结果的依据。",
+  "notification_pending": true,
+  "notification_time": "2026-11-28T19:09:46+08:00",
+  "notification_reason": "未验通webhook，待通知；未发送外部通知；本岗未自建例程，未把 webhook 当成已通",
+  "hop2_fail_path": "C:\\Users\\Administrator\\codex-runs\\006_workflow_v2_impl_v1_2\\EXIT_IMPLEMENT.json.hop2_fail_",
+  "hop2_fail_sha256_unchanged": "7f5a82255c29fb917538390cd60044d3f24dbb24bb6be3117a7cd7fc77806bf3",
+  "prev_official_fail_path": "C:\\Users\\Administrator\\codex-runs\\006_workflow_v2_impl_v1_2\\EXIT_IMPLEMENT.json.prev_",
+  "prev_official_fail_sha256_unchanged": "da4278d08aadfc6e5112062dabca2eaafc17105fe5236e3bee87bdfdb2fc6d2b",
+  "box_brief_original_unchanged": true,
+  "box_brief_originals": {
+    "BRIEF_IMPLEMENT_v1_2.md": {
+      "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/BRIEF_IMPLEMENT_v1_2.md",
+      "sha256": "33500d045151ac3690b8767a0d01700a64a3455238379c3fad89dabbdeb06dcc",
+      "bytes": 8811
+    },
+    "BRIEF_IMPLEMENT_v1_2_hop3.md": {
+      "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/BRIEF_IMPLEMENT_v1_2_hop3.md",
+      "sha256": "72ebb2bdb5736289107abe9453313743e148f0e6357124a95c7dee7ed35ee809",
+      "bytes": 11887
+    },
+    "BRIEF_IMPLEMENT_v1_2_hop3.md.pre_deadline_backup": {
+      "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_2/hop3/BRIEF_IMPLEMENT_v1_2_hop3.md.pre_deadline_backup",
+      "sha256": "72ebb2bdb5736289107abe9453313743e148f0e6357124a95c7dee7ed35ee809",
+      "bytes": 11887
+    }
+  },
+  "live_freeze_unchanged": true,
+  "freeze_shas": {
+    "TECH_PLAN.md": "c4b227eefd02d6edbedea0f1ce759f104f90d4aa326e464c39e06d1ac8e0cb49",
+    "FREEZE_TECH_PLAN.md": "7cdde285fe341846e270a74371e7382751961e697be8895812d786c7999ab5c9",
+    "CREATIVE_PLAN.md": "931f0ae9557ff55f69cece32a6c522283f6137ab98b784dda690af881f055a6f",
+    "inputs/CONFIG_APPROVED_SNAPSHOT.json": "90f61c67fe504c87a9a97a12175599a48a90c1f75df4ec43c38de57ec270862e",
+    "inputs/APPROVED_RUNTIME_KEYS_37_SUBSET.json": "6692bf2eeac58582bce9ae276c38056c47527b664e3a574d97722a8a1259a096"
+  },
+  "header_sha256": "7bb65ae8234989ae61226c329a4e1c42b5b6d88a59bf86b6e7e7f5842a0bb461",
+  "closeout_zip": "/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_2/hop3/006_impl_v1_2_hop3_closeout.zip",
+  "closeout_zip_sha256": "b5ff383352959d155b3224e7a26d86b7ac4f237bbc623def1df42e55bc33ce6a",
+  "closeout_zip_bytes": 22393958,
+  "closeout_dir": "/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/implement_v1_2/hop3/closeout",
+  "did_not_overwrite_hop3_header_dispatch_launch_or_prior_exits": true,
+  "webhook": "未验通，待通知；未自建例程",
+  "did_not": {
+    "claim_playable_or_authorize_package": true,
+    "resume_or_open_new_session": true,
+    "kill_processes": true,
+    "build_routine": true,
+    "message_jarvis_or_user": true,
+    "rewrite_live_frozen_bytes": true,
+    "rewrite_box_brief_original": true,
+    "rewrite_hop2_fail_or_prev_official_fail": true,
+    "delete_any_file_or_directory": true,
+    "treat_status_or_last_message_as_official_pass": true
+  },
+  "ask_jsonl_hits": {
+    "count": 2,
+    "are_actual_asks": false,
+    "line_24": "BRIEF/规则说明中的 ask 格式交代",
+    "line_132": "runner 源码中的 ```ask 检测逻辑"
+  }
+}

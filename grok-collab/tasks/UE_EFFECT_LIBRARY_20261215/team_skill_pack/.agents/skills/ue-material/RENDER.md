@@ -1,0 +1,40 @@
+# 三画幅原生导出
+
+在本机的定稿工程上执行。先预演，检查每个画幅使用的相机、序列、分辨率和本机输出路径。
+
+~~~text
+ue-mat render sizes --project-dir <工程目录> --output-root <本机归档目录> --dry-run
+ue-mat render sizes --project-dir <工程目录> --manifest <本机清单文件> --size 9x16=720x1280 --dry-run
+~~~
+
+`--project-dir` 可直接指向一个 .uproject。目录内有多个工程时必须指定文件。`--output-root`（别名 `--out-dir`）默认读 `output_root`。`--ue-editor` 默认读 `ue_editor_path`，正式执行时要指向与工程匹配的 UnrealEditor-Cmd 可执行文件。`--size` 可按画幅分别传，宽高比必须匹配，默认竖版 1080×1920、横版 1920×1080、方版 1080×1080。
+
+## 工程约定
+
+定稿关卡应已放好三个相机，分别在 World Outliner 的 `70_CAM` 文件夹下，Actor Label 唯一。每个画幅对应一条已保存的 Level Sequence。相机应直接绑定到主 Camera Cuts 轨道，用已放置的关卡相机完整覆盖播放范围。三条序列保持相同的起止帧和帧率。请使用可在编辑器打开时加载到的相机。当前不支持只在子序列中切换相机、动态生成相机或混合重叠的切点。
+
+把清单保存在工程旁的 `ue_mat_cameras.json`，也可以通过 `--manifest` 传入工程外的文件。使用项目 Content 下的 UE 包名，省略扩展名与对象名。
+
+~~~json
+{
+  "map": "/Game/Maps/Final",
+  "cameras": {
+    "70_CAM/CAM_9x16": "/Game/Sequences/Final_9x16",
+    "70_CAM/CAM_16x9": "/Game/Sequences/Final_16x9",
+    "70_CAM/CAM_1x1": "/Game/Sequences/Final_1x1"
+  }
+}
+~~~
+
+预演检查 .uproject、清单中的相机名、.umap 与 .uasset 文件是否存在且非空、分辨率和本机路径。预演不会解析二进制关卡、启动编辑器、保存工程或生成文件，不能证明关卡里有这些相机。清单缺项时会列出具体相机。没有配置编辑器时仅预览命令。
+
+## 正式执行和验收
+
+确认后去掉 `--dry-run`。本机 Python 只使用标准库。UE 端使用编辑器内置的 PythonScriptPlugin、SequencerScripting 与 MovieRenderPipeline。CLI 启动一个新编辑器进程，用 `-ExecutePythonScript` 运行随附脚本。它重新核对实际关卡、相机、绑定对象和时间范围，全部通过后向独立的 Movie Render Queue 提交三项原生渲染。脚本不创建相机、不调整镜头、不保存关卡或序列。编辑器正常运行仍可能产生本地缓存和日志。
+
+归档目录为 `<output_root>/<工程名>/render_sizes/<本机时间戳>/`，其中包含以下文件。
+
+- `plan.json` 记录计划，`mrq_result.json` 记录 UE 成功状态和实际相机绑定，或失败原因。
+- `9x16/`、`16x9/`、`1x1/` 分别保存对应相机的原始 PNG 序列，文件名如 `CAM_9x16.0001.png`。本命令不裁切、不合成音轨、不编码视频。
+
+退出码 0 表示预演通过，或正式渲染的进程和回执均成功，且各画幅的 PNG 数量和文件头尺寸符合计划。退出码 1 表示渲染、回执或输出核查失败。退出码 2 表示输入或环境不合格。正式导出后仍要看片确认构图、画质和内容。

@@ -1,0 +1,459 @@
+
+===== rapier (0 shown; pattern rapier|Rapier|RAPIER) =====
+TOTAL matches: 0
+
+===== cannon_ident (15 shown; pattern CANNON|cannon-es|cannon\.js|new\s+CANNON|Cannon\.World|cannon\.World) =====
+L4585 | cannon
+  |d.width>6)&&o.push("harvestStrips 范围无效"),u+=d?.count||0;u>100&&o.push("harvestStrips 总量超过 100")}for(let u of l.chapters){let d=u?.loadout;d&&(![0,1,2].includes(d.hull)||!["archer","heavy"].includes(d.crew)||!["archer","cannon","flame"].includes(d.top)||typeof d.mace!="boolean"||typeof d.shield!="boolean")&&o.push(u.id+" loadout 无效")}return o}class a{constructor(o){let c=s(o);if(c.length)throw Error(c.join(` `));this.level=e(o),this.mode="dem
+
+L4586 | cannon
+   o}class a{constructor(o){let c=s(o);if(c.length)throw Error(c.join(` `));this.level=e(o),this.mode="demo",this.clock=0,this.index=0,this.state="ready",this.coins=0,this.kills=0,this.logs=[],this.sequence=0,this.module="cannon",this.loadout={hull:0,crew:"archer",top:"archer",mace:!1,shield:!1},this.enter(0)}log(o,c={}){this.logs.push({clock:+this.clock.toFixed(3),chapter:this.chapter.id,type:o,...c})}get chapter(){return this.level.chapters[t
+
+L4586 | cannon
+  hp,tier:o>=2?2:0},this.enemies=[],this.resources=[],this.bullets=[],this.particles=[],this.explosions=[],this.coindrops=[],this.rings=[],this.tracks=[],this.trail=[],this.input={x:0,z:0},this.target=null,this.gun=0,this.cannon=0,this.empLeft=0,this.lastTrack={...this.player},this.smokeClock=0,this.spawnClock=0,this.levelFlash=0,this.moveDistance=0,this.combatActivated=this.chapter.scene!=="grass",this.cutFlash=.18,this.hurtFlash=0,this.skillF
+
+L4586 | cannon
+  10;h++){let f=h/10*Math.PI*2;this.burst(o.x+Math.sin(f)*12,o.z+Math.cos(f)*12,2.2,.32)}for(let h of this.enemies)t(h,o)<17&&this.damage(h,55,o);return this.log("pulse",{kills:this.kills-c}),!0}choose(o){return["archer","cannon","flame"].includes(o)?(this.module!==o&&this.log("module",{top:o}),this.module=o,this.loadout.top=o,!0):!1}configure(o,c){return this.chapter.scene!=="loadout"||o==="hull"&&![0,1,2].includes(c)||o==="crew"&&!["archer","
+
+L4586 | cannon
+  s.log("module",{top:o}),this.module=o,this.loadout.top=o,!0):!1}configure(o,c){return this.chapter.scene!=="loadout"||o==="hull"&&![0,1,2].includes(c)||o==="crew"&&!["archer","heavy"].includes(c)||o==="top"&&!["archer","cannon","flame"].includes(c)||["mace","shield"].includes(o)&&typeof c!="boolean"||!["hull","crew","top","mace","shield"].includes(o)?!1:(this.loadout[o]===c||(this.loadout[o]=c,this.installFlash=.55,this.installSerial++,this.l
+
+L4586 | cannon
+  ]of[["recoil",7],["shotFlash",1],["impactFlash",1],["shake",1],["coinFlash",1],["installFlash",1]])this[R]=Math.max(0,this[R]-o*J);if(this.mode==="demo"&&(c==="module"&&!this.chapter.loadout&&this.local>.9&&this.choose("cannon"),c==="loadout"&&!this.chapter.loadout&&(this.configure("mace",this.local<1.65),this.configure("shield",this.local<1.65),this.configure("crew",this.local>1?"heavy":"archer"),this.configure("top",this.local<1.4?"archer":
+
+L4586 | cannon
+  hapter.loadout&&(this.configure("mace",this.local<1.65),this.configure("shield",this.local<1.65),this.configure("crew",this.local>1?"heavy":"archer"),this.configure("top",this.local<1.4?"archer":this.local<2.35?"flame":"cannon")),!["loadout","module"].includes(c))){this.moveTo(this.pathPosition(this.local+.12));for(let R=0;R<this.chapter.skills.length;R++)this.local>=this.chapter.skills[R]&&!this.firedSkills.has(R)&&(this.pulse()?this.firedSk
+
+L4586 | cannon
+  lls.add(R),this.log("skill_deferred",{event:R})))}if(["loadout","module"].includes(c))return;let h=this.player,f=this.level.rules,u=c==="blue"?f.speed*2.2:f.speed;this.empLeft=Math.max(0,this.empLeft-o),this.gun-=o,this.cannon-=o,this.levelFlash=Math.max(0,this.levelFlash-o),this.hurtFlash=Math.max(0,this.hurtFlash-o),this.skillFlash=Math.max(0,this.skillFlash-o),this.cutFlash=Math.max(0,this.cutFlash-o);let d={x:h.x,z:h.z},m=this.input.x,p=t
+
+L4586 | cannon
+  tier*3+(this.loadout.crew==="heavy"?7:0);for(let J=0;J<R;J++){let A=D[J%Math.min(D.length,20)];this.shoot(h,A,"player","arrow",f.arrowDamage,(J%5-2)*.25)}}if(D.length&&(h.aimAngle=Math.atan2(D[0].x-h.x,D[0].z-h.z)),this.cannon<=0&&D.length&&this.loadout.top!=="archer"){this.cannon=this.loadout.top==="cannon"?.85:1.45;let R=D.find(J=>J.kind!=="soldier")||D[0];h.aimAngle=Math.atan2(R.x-h.x,R.z-h.z),this.shoot(h,R,"player",this.loadout.top==="fl
+
+L4586 | cannon
+  R;J++){let A=D[J%Math.min(D.length,20)];this.shoot(h,A,"player","arrow",f.arrowDamage,(J%5-2)*.25)}}if(D.length&&(h.aimAngle=Math.atan2(D[0].x-h.x,D[0].z-h.z)),this.cannon<=0&&D.length&&this.loadout.top!=="archer"){this.cannon=this.loadout.top==="cannon"?.85:1.45;let R=D.find(J=>J.kind!=="soldier")||D[0];h.aimAngle=Math.atan2(R.x-h.x,R.z-h.z),this.shoot(h,R,"player",this.loadout.top==="flame"?"flame":"shell",this.loadout.top==="flame"?36:55),
+
+L4586 | cannon
+  .length,20)];this.shoot(h,A,"player","arrow",f.arrowDamage,(J%5-2)*.25)}}if(D.length&&(h.aimAngle=Math.atan2(D[0].x-h.x,D[0].z-h.z)),this.cannon<=0&&D.length&&this.loadout.top!=="archer"){this.cannon=this.loadout.top==="cannon"?.85:1.45;let R=D.find(J=>J.kind!=="soldier")||D[0];h.aimAngle=Math.atan2(R.x-h.x,R.z-h.z),this.shoot(h,R,"player",this.loadout.top==="flame"?"flame":"shell",this.loadout.top==="flame"?36:55),this.recoil=1,this.shotFlas
+
+L4586 | cannon
+  =>R.alive||R.deathAge<1.2),h.hp<=0&&(h.hp=0,this.state="lost",this.log("lost"))}start(o="demo",c=0){this.mode=o,this.clock=this.level.chapters[c].start,this.coins=0,this.kills=0,this.logs=[],this.sequence=0,this.module="cannon",this.loadout={hull:0,crew:c>=5?"heavy":"archer",top:c>=5?"cannon":"archer",mace:!1,shield:!1},this.enter(c),this.state="playing"}next(){this.index<6&&(this.clock=this.chapter.end,this.enter(this.index+1),this.state="pl
+
+L4586 | cannon
+  .log("lost"))}start(o="demo",c=0){this.mode=o,this.clock=this.level.chapters[c].start,this.coins=0,this.kills=0,this.logs=[],this.sequence=0,this.module="cannon",this.loadout={hull:0,crew:c>=5?"heavy":"archer",top:c>=5?"cannon":"archer",mace:!1,shield:!1},this.enter(c),this.state="playing"}next(){this.index<6&&(this.clock=this.chapter.end,this.enter(this.index+1),this.state="playing")}seek(o){let c=this.mode;this.start("demo");let h=n(o,0,thi
+
+L4586 | cannon
+  tinue;for(let r of[t.spawn,...t.path||[]])r&&(Math.abs(r.x)>65||Math.abs(r.z)>64)&&e.push(t.id+" 坐标超出可玩边界（X ±65 / Z ±64）");let n=t.loadout;n&&(![0,1,2].includes(n.hull)||!["archer","heavy"].includes(n.crew)||!["archer","cannon","flame"].includes(n.top)||typeof n.mace!="boolean"||typeof n.shield!="boolean")&&e.push(t.id+" 部件配置无效")}return e}function ys(i){let{level:e,chapter:t}=i.whitebox,n=e.chapters[t];i.name=e.name,i.start={...n.spawn},i.isl
+
+L4588 | cannon
+  ],h=>e.modify(f=>f[c]=h),{min:-64,max:64});if(Ks(a,"本段配装",s.loadout?"custom":"reference",c=>l(h=>{let f=h.whitebox.level.chapters[h.whitebox.chapter];c==="reference"?delete f.loadout:f.loadout={hull:0,crew:"archer",top:"cannon",mace:!1,shield:!1}}),{values:{reference:"跟随原片换装",custom:"使用自定义部件"}}),s.loadout)for(let[c,h,f]of[["hull","底盘",{0:"标准塔楼",1:"宽底盘",2:"长底盘"}],["crew","乘员齐射",{archer:"弓箭手",heavy:"密集齐射"}],["top","顶部武器",{archer:"弓箭塔",cannon:"火
+
+TOTAL matches: 53
+
+===== phaser (0 shown; pattern Phaser|phaser) =====
+TOTAL matches: 0
+
+===== three_import_or_use (15 shown; pattern THREE\.(Scene|WebGLRenderer|PerspectiveCamera|Clock|Vector3)) =====
+L172 | THREE.Vector3
+  this.z=e,this}setX(e){return this.x=e,this}setY(e){return this.y=e,this}setZ(e){return this.z=e,this}setComponent(e,t){switch(e){case 0:this.x=t;break;case 1:this.y=t;break;case 2:this.z=t;break;default:throw new Error("THREE.Vector3: index is out of range: "+e)}return this}getComponent(e){switch(e){case 0:return this.x;case 1:return this.y;case 2:return this.z;default:throw new Error("THREE.Vector3: index is out of range: "+e)}}clone(){return new t
+
+L172 | THREE.Vector3
+  eak;case 2:this.z=t;break;default:throw new Error("THREE.Vector3: index is out of range: "+e)}return this}getComponent(e){switch(e){case 0:return this.x;case 1:return this.y;case 2:return this.z;default:throw new Error("THREE.Vector3: index is out of range: "+e)}}clone(){return new this.constructor(this.x,this.y,this.z)}copy(e){return this.x=e.x,this.y=e.y,this.z=e.z,this}add(e){return this.x+=e.x,this.y+=e.y,this.z+=e.z,this}addScalar(e){return thi
+
+L4396 | THREE.WebGLRenderer
+  lt",failIfMajorPerformanceCaveat:f=!1,reversedDepthBuffer:u=!1,outputBufferType:d=Sn}=e;this.isWebGLRenderer=!0;let m;if(n!==null){if(typeof WebGLRenderingContext<"u"&&n instanceof WebGLRenderingContext)throw new Error("THREE.WebGLRenderer: WebGL 1 is not supported since r163.");m=n.getContextAttributes().alpha}else m=a;let p=d,g=new Set([Vf,Wf,_f]),D=new Set([Sn,Jr,Bo,el,Gf,qf]),R=new Uint32Array(4),J=new Int32Array(4),A={textures:[],min:[],max:[],resolu
+
+L4396 | THREE.WebGLRenderer
+  .addEventListener("webglcontextlost",_e,!1),t.addEventListener("webglcontextrestored",rt,!1),t.addEventListener("webglcontextcreationerror",Le,!1),X===null){let te="webgl2";if(X=At(te,v),X===null)throw At(te)?new Error("THREE.WebGLRenderer: Error creating WebGL context with your selected attributes."):new Error("THREE.WebGLRenderer: Error creating WebGL context.")}et()}catch(v){throw t.removeEventListener("webglcontextlost",_e,!1),t.removeEventListener("w
+
+L4396 | THREE.WebGLRenderer
+  .addEventListener("webglcontextcreationerror",Le,!1),X===null){let te="webgl2";if(X=At(te,v),X===null)throw At(te)?new Error("THREE.WebGLRenderer: Error creating WebGL context with your selected attributes."):new Error("THREE.WebGLRenderer: Error creating WebGL context.")}et()}catch(v){throw t.removeEventListener("webglcontextlost",_e,!1),t.removeEventListener("webglcontextrestored",rt,!1),t.removeEventListener("webglcontextcreationerror",Le,!1),ft("WebGL
+
+L4396 | THREE.WebGLRenderer
+  xture,me.get(v.depthTexture).__webglTexture);else if(v.depthBuffer){let gt=v.depthTexture;if(Ke.__boundDepthTexture!==gt){if(gt!==null&&me.has(gt)&&(v.width!==gt.image.width||v.height!==gt.image.height))throw new Error("THREE.WebGLRenderer: Attached DepthTexture is initialized to the incorrect size.");De.setupDepthRenderbuffer(v)}}let ze=v.texture;(ze.isData3DTexture||ze.isDataArrayTexture||ze.isCompressedArrayTexture)&&(ye=!0);let tt=me.get(v).__webglFra
+
+L4396 | THREE.WebGLRenderer
+  inally{let tt=ne!==null?me.get(ne).__webglFramebuffer:null;y.bindFramebuffer(X.FRAMEBUFFER,tt)}}},this.readRenderTargetPixelsAsync=async function(v,te,Je,de,Re,ye,We,Ke=0){if(!(v&&v.isWebGLRenderTarget))throw new Error("THREE.WebGLRenderer.readRenderTargetPixels: renderTarget is not THREE.WebGLRenderTarget.");let ze=me.get(v).__webglFramebuffer;if(v.isWebGLCubeRenderTarget&&We!==void 0&&(ze=ze[We],Array.isArray(ze)&&(ze=ze[0])),ze)if(te>=0&&te<=v.width-de
+
+L4396 | THREE.WebGLRenderer
+  =0&&Je<=v.height-Re){y.bindFramebuffer(X.FRAMEBUFFER,ze);let tt=v.textures[Ke],gt=tt.format,vt=tt.type;v.textures.length>1&&X.readBuffer(X.COLOR_ATTACHMENT0+Ke);let Ve=bn(tt);if(Ve.__formatReadable===!1)throw new Error("THREE.WebGLRenderer.readRenderTargetPixelsAsync: renderTarget is not in RGBA or implementation defined format.");if(Ve.__typeReadable===!1)throw new Error("THREE.WebGLRenderer.readRenderTargetPixelsAsync: renderTarget is not in UnsignedByt
+
+L4396 | THREE.WebGLRenderer
+  +Ke);let Ve=bn(tt);if(Ve.__formatReadable===!1)throw new Error("THREE.WebGLRenderer.readRenderTargetPixelsAsync: renderTarget is not in RGBA or implementation defined format.");if(Ve.__typeReadable===!1)throw new Error("THREE.WebGLRenderer.readRenderTargetPixelsAsync: renderTarget is not in UnsignedByteType or implementation defined type.");let It=X.createBuffer();X.bindBuffer(X.PIXEL_PACK_BUFFER,It),X.bufferData(X.PIXEL_PACK_BUFFER,ye.byteLength,X.STREAM
+
+L4396 | THREE.WebGLRenderer
+  ,0);return X.flush(),await bB(X,ti,4),X.bindBuffer(X.PIXEL_PACK_BUFFER,It),X.getBufferSubData(X.PIXEL_PACK_BUFFER,0,ye),X.bindBuffer(X.PIXEL_PACK_BUFFER,null),X.deleteBuffer(It),X.deleteSync(ti),ye}else throw new Error("THREE.WebGLRenderer.readRenderTargetPixelsAsync: requested read bounds are out of range.")},this.copyFramebufferToTexture=function(v,te=null,Je=0){let de=Math.pow(2,-Je),Re=Math.floor(v.image.width*de),ye=Math.floor(v.image.height*de),We=t
+
+L4730 | THREE.Vector3
+  this.z=t,this}setX(t){return this.x=t,this}setY(t){return this.y=t,this}setZ(t){return this.z=t,this}setComponent(t,e){switch(t){case 0:this.x=e;break;case 1:this.y=e;break;case 2:this.z=e;break;default:throw new Error("THREE.Vector3: index is out of range: "+t)}return this}getComponent(t){switch(t){case 0:return this.x;case 1:return this.y;case 2:return this.z;default:throw new Error("THREE.Vector3: index is out of range: "+t)}}clone(){return new t
+
+L4730 | THREE.Vector3
+  eak;case 2:this.z=e;break;default:throw new Error("THREE.Vector3: index is out of range: "+t)}return this}getComponent(t){switch(t){case 0:return this.x;case 1:return this.y;case 2:return this.z;default:throw new Error("THREE.Vector3: index is out of range: "+t)}}clone(){return new this.constructor(this.x,this.y,this.z)}copy(t){return this.x=t.x,this.y=t.y,this.z=t.z,this}add(t){return this.x+=t.x,this.y+=t.y,this.z+=t.z,this}addScalar(t){return thi
+
+L8954 | THREE.WebGLRenderer
+  lt",failIfMajorPerformanceCaveat:u=!1,reversedDepthBuffer:d=!1,outputBufferType:f=Xe}=t;this.isWebGLRenderer=!0;let g;if(n!==null){if(typeof WebGLRenderingContext<"u"&&n instanceof WebGLRenderingContext)throw new Error("THREE.WebGLRenderer: WebGL 1 is not supported since r163.");g=n.getContextAttributes().alpha}else g=a;let S=f,m=new Set([ao,ro,so]),p=new Set([Xe,gn,ms,Ci,eo,no]),v=new Uint32Array(4),T=new Int32Array(4),M={textures:[],min:[],max:[],resolu
+
+L8954 | THREE.WebGLRenderer
+  ),e.addEventListener("webglcontextlost",Rt,!1),e.addEventListener("webglcontextrestored",zt,!1),e.addEventListener("webglcontextcreationerror",vt,!1),F===null){let L="webgl2";if(F=rn(L,y),F===null)throw rn(L)?new Error("THREE.WebGLRenderer: Error creating WebGL context with your selected attributes."):new Error("THREE.WebGLRenderer: Error creating WebGL context.")}kt()}catch(y){throw e.removeEventListener("webglcontextlost",Rt,!1),e.removeEventListener("w
+
+L8954 | THREE.WebGLRenderer
+  ),e.addEventListener("webglcontextcreationerror",vt,!1),F===null){let L="webgl2";if(F=rn(L,y),F===null)throw rn(L)?new Error("THREE.WebGLRenderer: Error creating WebGL context with your selected attributes."):new Error("THREE.WebGLRenderer: Error creating WebGL context.")}kt()}catch(y){throw e.removeEventListener("webglcontextlost",Rt,!1),e.removeEventListener("webglcontextrestored",zt,!1),e.removeEventListener("webglcontextcreationerror",vt,!1),Dt("WebGL
+
+TOTAL matches: 20
+
+===== timestep (15 shown; pattern 1\s*/\s*60|1/60|fixedDelta|fixedStep|accumulator|STEP|tickRate|60\s*\*) =====
+L15 | step
+  center;padding:0 23px;gap:25px;background:#f8f9f2;border-bottom:1px solid var(--edge)} .brand,.document-title,.file-actions,.panel-title,.flow-title,.chart-head,.chart-head>div,.history,.file-row,.dlg-head,.play-footer,.step-actions,.field-row,.option-head{display:flex;align-items:center} .brand{gap:10px;min-width:172px}.brand h1{font-size:21px;line-height:1.23;letter-spacing:.07em}.brand span{font-size:11px;letter-spacing:.08em;color:var(-
+
+L60 | step
+  rap;font:10px Consolas,monospace} .flow{padding:12px 13px;overflow:hidden}.subbtn{padding:5px 9px;font-size:11px} #timeline{display:flex;gap:12px;overflow-x:auto;margin-top:9px;padding:1px 1px 5px;scrollbar-width:thin} .step{flex:0 0 clamp(120px,12.6vw,204px);min-width:0;position:relative;display:block;text-align:left;background:#edf1e6;border:1px solid #d0d9cb;border-radius:6px;padding:7px 9px} .step:hover,.step.current{background:#dfede4;
+
+L61 | step
+  ding:1px 1px 5px;scrollbar-width:thin} .step{flex:0 0 clamp(120px,12.6vw,204px);min-width:0;position:relative;display:block;text-align:left;background:#edf1e6;border:1px solid #d0d9cb;border-radius:6px;padding:7px 9px} .step:hover,.step.current{background:#dfede4;border-color:#70968a}.step.current{box-shadow:inset 3px 0 0 #497f73} .step small,.step b,.step span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.step sm
+
+L61 | step
+   5px;scrollbar-width:thin} .step{flex:0 0 clamp(120px,12.6vw,204px);min-width:0;position:relative;display:block;text-align:left;background:#edf1e6;border:1px solid #d0d9cb;border-radius:6px;padding:7px 9px} .step:hover,.step.current{background:#dfede4;border-color:#70968a}.step.current{box-shadow:inset 3px 0 0 #497f73} .step small,.step b,.step span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.step small{font:9px
+
+L61 | step
+  12.6vw,204px);min-width:0;position:relative;display:block;text-align:left;background:#edf1e6;border:1px solid #d0d9cb;border-radius:6px;padding:7px 9px} .step:hover,.step.current{background:#dfede4;border-color:#70968a}.step.current{box-shadow:inset 3px 0 0 #497f73} .step small,.step b,.step span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.step small{font:9px/1.5 Consolas,monospace;color:#687e70}.step b{font-siz
+
+L62 | step
+  lay:block;text-align:left;background:#edf1e6;border:1px solid #d0d9cb;border-radius:6px;padding:7px 9px} .step:hover,.step.current{background:#dfede4;border-color:#70968a}.step.current{box-shadow:inset 3px 0 0 #497f73} .step small,.step b,.step span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.step small{font:9px/1.5 Consolas,monospace;color:#687e70}.step b{font-size:12px;margin:2px 0}.step span{font-size:10px;co
+
+L62 | step
+  xt-align:left;background:#edf1e6;border:1px solid #d0d9cb;border-radius:6px;padding:7px 9px} .step:hover,.step.current{background:#dfede4;border-color:#70968a}.step.current{box-shadow:inset 3px 0 0 #497f73} .step small,.step b,.step span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.step small{font:9px/1.5 Consolas,monospace;color:#687e70}.step b{font-size:12px;margin:2px 0}.step span{font-size:10px;color:#64796e}
+
+L62 | step
+  :left;background:#edf1e6;border:1px solid #d0d9cb;border-radius:6px;padding:7px 9px} .step:hover,.step.current{background:#dfede4;border-color:#70968a}.step.current{box-shadow:inset 3px 0 0 #497f73} .step small,.step b,.step span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.step small{font:9px/1.5 Consolas,monospace;color:#687e70}.step b{font-size:12px;margin:2px 0}.step span{font-size:10px;color:#64796e} .empty{
+
+L62 | step
+  } .step:hover,.step.current{background:#dfede4;border-color:#70968a}.step.current{box-shadow:inset 3px 0 0 #497f73} .step small,.step b,.step span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.step small{font:9px/1.5 Consolas,monospace;color:#687e70}.step b{font-size:12px;margin:2px 0}.step span{font-size:10px;color:#64796e} .empty{color:var(--muted);font-size:12px;line-height:1.8;padding:5px 0} .inspector>.panel-
+
+L62 | step
+  r:#70968a}.step.current{box-shadow:inset 3px 0 0 #497f73} .step small,.step b,.step span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.step small{font:9px/1.5 Consolas,monospace;color:#687e70}.step b{font-size:12px;margin:2px 0}.step span{font-size:10px;color:#64796e} .empty{color:var(--muted);font-size:12px;line-height:1.8;padding:5px 0} .inspector>.panel-title{padding-bottom:13px;border-bottom:1px solid var(--ed
+
+L62 | step
+  nset 3px 0 0 #497f73} .step small,.step b,.step span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.step small{font:9px/1.5 Consolas,monospace;color:#687e70}.step b{font-size:12px;margin:2px 0}.step span{font-size:10px;color:#64796e} .empty{color:var(--muted);font-size:12px;line-height:1.8;padding:5px 0} .inspector>.panel-title{padding-bottom:13px;border-bottom:1px solid var(--edge)} #inspector{padding:13px 14px 16
+
+L82 | step
+  d #d8dfd2;border-radius:5px;padding:4px 7px} .picklist label{display:flex;align-items:center;gap:6px;padding:3px 0;font-size:11px}.picklist input{accent-color:#28675c} .option-head{justify-content:space-between;gap:4px}.step-actions{gap:5px;flex-wrap:wrap;margin-top:8px}.step-actions button{border:1px solid #cbd4c7;border-radius:5px;font-size:11px;padding:6px 8px} .danger{color:#92543d}.info-line{color:#65796a;font-size:11px;line-height:1.7
+
+L82 | step
+  st label{display:flex;align-items:center;gap:6px;padding:3px 0;font-size:11px}.picklist input{accent-color:#28675c} .option-head{justify-content:space-between;gap:4px}.step-actions{gap:5px;flex-wrap:wrap;margin-top:8px}.step-actions button{border:1px solid #cbd4c7;border-radius:5px;font-size:11px;padding:6px 8px} .danger{color:#92543d}.info-line{color:#65796a;font-size:11px;line-height:1.75;margin:7px 0}.issues-inline{color:#9c5e40;font-siz
+
+L112 | step
+  k{grid-row:1;grid-column:1/-1;grid-template-rows:minmax(295px,50svh) auto;gap:7px}.library{grid-column:1}.inspector{grid-column:2;grid-row:2}.library,.inspector{max-height:470px;min-height:325px} .flow{padding:8px 10px}.step{flex-basis:124px}.chart-tools{top:6px;left:6px}.chart-tools button{padding:0 7px}.chart-head{height:35px}.chart-foot{min-height:22px;padding:3px 7px}.draw-tip{min-width:75%;font-size:10px} #playZone{display:flex;flex-di
+
+L138 | step
+  it-clean{right:8px;bottom:8px;opacity:.6}} [hidden]{display:none!important}.wb-settings{width:min(760px,90vw)}.wb-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px}.field select{width:100%}.step-actions{gap:6px}#whiteboxZone iframe{display:block}.help{font-size:12px;color:#637377;line-height:1.6}.file-actions{flex-wrap:wrap}</style></head> <body> <header class="mast"> <div class="brand"><svg width="39" height
+
+TOTAL matches: 247
+
+===== raf (12 shown; pattern requestAnimationFrame) =====
+L176 | requestAnimationFrame
+  r",{detail:{revision:"187"}}));typeof window<"u"&&(window.__THREE__?st("WARNING: Multiple instances of Three.js being imported."):window.__THREE__="187")});function mA(){let i=null,e=!1,t=null,n=null;function r(s,a){n=i.requestAnimationFrame(r),t(s,a)}return{start:function(){e!==!0&&t!==null&&i!==null&&(n=i.requestAnimationFrame(r),e=!0)},stop:function(){i!==null&&i.cancelAnimationFrame(n),e=!1},setAnimationLoop:function(s){t=s},setContext:function(s){i=s}}
+
+L176 | requestAnimationFrame
+   instances of Three.js being imported."):window.__THREE__="187")});function mA(){let i=null,e=!1,t=null,n=null;function r(s,a){n=i.requestAnimationFrame(r),t(s,a)}return{start:function(){e!==!0&&t!==null&&i!==null&&(n=i.requestAnimationFrame(r),e=!0)},stop:function(){i!==null&&i.cancelAnimationFrame(n),e=!1},setAnimationLoop:function(s){t=s},setContext:function(s){i=s}}}function cS(i){let e=new WeakMap;function t(l,o){let c=l.array,h=l.usage,f=c.byteLength,
+
+L4577 | requestAnimationFrame
+  Jm)/1e3);if(Jm=i,!$r&&!Qn&&ht.phase==="running")for(qh+=e;qh>=Lu;){if(qn)for(;pm<qn.trace.length&&qn.trace[pm].tick<=ht.tick;){let t=qn.trace[pm++];Xm(ht,t.held,t)}aJ(ht),qh-=Lu}BM(),Fo?.render(ht,{guide:$p,reticle:!0}),requestAnimationFrame(AM)}var it,RM,xt,ht,Fo,Qn,$r,Vp,$p,Dm,bs,qn,pm,qh,Jm,dM,Ho,Xp,ul,Dt,Ma,Za,xs,yo,aD,Op,mM,MM=be(()=>{eR();oM();Wp();vo();document.title="火力压制 · 定点守城 | 群岛工坊";document.body.className="siege-app";document.body.innerHTML=` <
+
+L4585 | requestAnimationFrame
+  "sgRetry").click(),i.code==="Space"&&(i.preventDefault(),ht.phase==="running"?($r=!$r,tD()):lD()))});mM=null;try{Fo=lM(xs),nD()}catch(i){Yn("无法启动 WebGL 画面，请用支持 WebGL 的 Chrome 或 Edge 打开。"),console.error(i)}eD();rD();Yh();requestAnimationFrame(AM);window.siegeDebug={get state(){return jc(ht)},get config(){return structuredClone(xt)},get enemies(){return structuredClone(ht.enemies)},get recording(){return structuredClone(bs)},project:(i,e,t)=>Fo.project(i,e,t)
+
+L4734 | requestAnimationFrame
+  ter",{detail:{revision:"187"}}));typeof window<"u"&&(window.__THREE__?It("WARNING: Multiple instances of Three.js being imported."):window.__THREE__="187");function ku(){let i=null,t=!1,e=null,n=null;function s(r,a){n=i.requestAnimationFrame(s),e(r,a)}return{start:function(){t!==!0&&e!==null&&i!==null&&(n=i.requestAnimationFrame(s),t=!0)},stop:function(){i!==null&&i.cancelAnimationFrame(n),t=!1},setAnimationLoop:function(r){e=r},setContext:function(r){i=r}}
+
+L4734 | requestAnimationFrame
+  le instances of Three.js being imported."):window.__THREE__="187");function ku(){let i=null,t=!1,e=null,n=null;function s(r,a){n=i.requestAnimationFrame(s),e(r,a)}return{start:function(){t!==!0&&e!==null&&i!==null&&(n=i.requestAnimationFrame(s),t=!0)},stop:function(){i!==null&&i.cancelAnimationFrame(n),t=!1},setAnimationLoop:function(r){e=r},setContext:function(r){i=r}}}function bf(i){let t=new WeakMap;function e(o,l){let c=o.array,h=o.usage,u=c.byteLength,
+
+L8957 | requestAnimationFrame
+  =\`scale(\${1+(et.installFlash||0)*.08})\`,wc+=t,wc>.07&&(Ue(),wc=0),vn&&(Tc+=t,Tc>.25&&(Tc=0,Math.abs(qe.currentTime-et.clock)>.22&&(qe.currentTime=et.clock),(me||et.mode==="manual"||et.state!=="playing")&&qe.pause())),requestAnimationFrame(ld)}try{hn=new Yo(tt("world"),tn),Ac(),Ue(),tt("loading").hidden=!0,requestAnimationFrame(ld)}catch(i){tt("loading").hidden=!0,tt("error").hidden=!1,tt("error").textContent="白盒启动失败："+i.message,console.error(i)}window.ad
+
+L8957 | requestAnimationFrame
+  c=0,Math.abs(qe.currentTime-et.clock)>.22&&(qe.currentTime=et.clock),(me||et.mode==="manual"||et.state!=="playing")&&qe.pause())),requestAnimationFrame(ld)}try{hn=new Yo(tt("world"),tn),Ac(),Ue(),tt("loading").hidden=!0,requestAnimationFrame(ld)}catch(i){tt("loading").hidden=!0,tt("error").hidden=!1,tt("error").textContent="白盒启动失败："+i.message,console.error(i)}window.addEventListener("message",i=>{if(i.source!==parent||i.data?.type!=="whitebox-load")return;l
+
+L8967 | requestAnimationFrame
+  (!o)return;let S=Z;for(;S>1e-6&&o.status==="play";){let E=Math.min(S,.03333333333333333);iZ(o,E),S-=E}}function j(Z){if(!o)return;let S=u?Math.min(.18,(Z-u)/1e3):0;u=Z,document.hidden||(A(S),J(),c.render(),p?.draw(Z)),f=requestAnimationFrame(j)}function M(){p?.stop(),p=null,cancelAnimationFrame(f),f=0,c?.dispose(),c=null,o=null,r.replaceChildren(),d="",u=0}function B(Z){M(),m=Z,o=eZ(Z),n.download=Z.marchRevision>=3?"晨湾远征_双桥河谷实机.webm":"晨湾远征_完整脚本实机.webm",h=do
+
+L8967 | requestAnimationFrame
+  ,h.id="marchCanvas",h.tabIndex=0,h.setAttribute("aria-label","晨湾远征，点击地面或城堡行军"),r.append(h),c=_Z(h,o),h.onpointerup=S=>{if(S.button!==0)return;let E=c.pick(S.clientX,S.clientY);E&&(D(),Yo(o,E,E.id),J())},J(),c.render(),f=requestAnimationFrame(j)}return _t("mDemo").onclick=()=>{o&&(o.auto=!o.auto,o.auto||(o.order=null,o.trail=[],o.destination=null),J())},t.onclick=()=>{if(p){p.stop(),p=null;return}if(m){B(m),o.auto=!0,J(),n.hidden=!0;try{p=VZ(h,()=>o,Z=>{p=nu
+
+L9025 | requestAnimationFrame
+  60).padStart(2,"0")+" "+I.text,a.append(P)}}}function S(K,b=!1){!c||!h||(h.render(c,K),B(),(b||c.time>=d)&&(d=c.time+.12,Z()))}function E(K){if(!c)return;let b=Math.max(0,Math.min(.12,(K-(u??K))/1e3));u=K,YD(c,b),S(b),f=requestAnimationFrame(E)}function Q(){f&&cancelAnimationFrame(f),f=0,h?.dispose(),h=null,c=null,u=null,d=0,m=null,p=0,g="",D=0,R=[];for(let K of J)K.el.remove();J.length=0,l.textContent="",r.replaceChildren(),a.replaceChildren(),delete a.dat
+
+L9025 | requestAnimationFrame
+  meraProfile");w.addEventListener("change",()=>{An("playZone").dataset.camera=w.value,c&&(c.cameraMode=w.value,S(0,!0))});function V(K){Q();let b=structuredClone(K);try{c=vj(b),c.cameraMode=w.value,h=_j(t,b),S(.016,!0),f=requestAnimationFrame(E)}catch(ne){throw Q(),ne}}function T(K){if(!c)return;let b=Math.max(0,Math.min(Number(K)||0,300));for(;b>1e-5;){let ne=Math.min(.1,b);YD(c,ne),b-=ne}S(.1,!0)}function $(K){!c||c.status!=="play"||(Cj(c,K)||j(c.notice),S
+
+TOTAL matches: 12
+
+===== mediarecorder (3 shown; pattern MediaRecorder|captureStream|getDisplayMedia) =====
+L8967 | captureStream
+  :Y,dispose:Ce}}var WZ=be(()=>{Xt();gl();Sm();fu();Kh();Ru();MZ();wD();Ja();MD();No();GZ();lr();Go();RD()});function VZ(i,e,t){let n=document.createElement("canvas");n.width=1280,n.height=720;let r=n.getContext("2d"),s=n.captureStream(30),a=[],l=["video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"].find(d=>MediaRecorder.isTypeSupported(d)),o=new MediaRecorder(s,{mimeType:l,videoBitsPerSecond:75e5}),c=0,h=!1;o.ondataavailable=d=>{d.data.size&
+
+L8967 | MediaRecorder
+  o();RD()});function VZ(i,e,t){let n=document.createElement("canvas");n.width=1280,n.height=720;let r=n.getContext("2d"),s=n.captureStream(30),a=[],l=["video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"].find(d=>MediaRecorder.isTypeSupported(d)),o=new MediaRecorder(s,{mimeType:l,videoBitsPerSecond:75e5}),c=0,h=!1;o.ondataavailable=d=>{d.data.size&&a.push(d.data)},o.onstop=()=>{s.getTracks().forEach(d=>d.stop()),t(new Blob(a,{type:l}))};funct
+
+L8967 | MediaRecorder
+  ment.createElement("canvas");n.width=1280,n.height=720;let r=n.getContext("2d"),s=n.captureStream(30),a=[],l=["video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"].find(d=>MediaRecorder.isTypeSupported(d)),o=new MediaRecorder(s,{mimeType:l,videoBitsPerSecond:75e5}),c=0,h=!1;o.ondataavailable=d=>{d.data.size&&a.push(d.data)},o.onstop=()=>{s.getTracks().forEach(d=>d.stop()),t(new Blob(a,{type:l}))};function f(d){if(h)return;let m=e();if(!m){u(
+
+TOTAL matches: 3
+
+===== 916 (3 shown; pattern 9:16|9 / 16|9\/16|aspectW|portrait) =====
+L130 | 9/16
+  00dvh - 158px)*.5625));font-size:12px;color:#9eb2b0;margin-bottom:10px}.sg-stage-heading span:first-child{font-size:13px;color:#dde7e1}.sg-stage{height:calc(100dvh - 158px);min-height:490px;max-height:920px;aspect-ratio:9/16;position:relative;overflow:hidden;border:1px solid #667b70;border-radius:12px;background:#728052;box-shadow:0 18px 60px #0005;isolation:isolate}.sg-stage canvas{display:block;width:100%;height:100%;touch-action:none;cur
+
+L4581 | 9:16
+  class="sg-note">先完成一局，再切换外观重播对照。</p><div class="sg-version">可交互白模 · 第一轮<br><span>构图与手感验证 / 非最终美术</span></div></aside> <section class="sg-stage-area"><div class="sg-stage-heading"><span id="sgStageLabel">草地防线</span><span>9:16 · 固定机位</span></div><div class="sg-stage" id="sgStage"><canvas id="sgGame" aria-label="守城战场，按住鼠标或触屏拖动扫射" tabindex="0"></canvas><div class="sg-hud"><div><span>城门耐久</span><div class="sg-hearts" id="sgHearts"></div></div><d
+
+L8965 | 9/16
+  mSBn1lr6vosoIdmutXRdN5vPJGU20uvViAhZKgR93zmdber6bmNrw5n9fIbCLWstpdbMZjOshzZNiL6v2VrX961lSBEydF0XJZy01maLXqE2tdrXWrudYzvTOLVpzEyFSo1Squ1xGMdxxKq1RCjtUqtMKELquq6UIqmUsrm1KKXMFnNgXA8K9V3tus52UelnVUhGop/14zBFRGbWvtpZQhGRLaPQ9/16NRwcHhiXrpRSSqmbmxvrw1U/67pFNw7TbD4TdH3tZz2haWjr5ZB2Nnezrp/14zBO49TGtlgsSo3NrQ1BV+pquVJEhPq+R6iU9Xpdo2xsbcwWvRBkLVWKCGZ938/m/XxmWxGhcLp2vSKypTPH9WDclVJqzWwbmxslymJzUWsZhxFpfbTuZl3XlWmcNjY3ahdd30kxrMduVmfz2Xq5HsdpvVpNU0M5
+
+TOTAL matches: 3
+
+===== replay (13 shown; pattern replay|重播|Playback|playback) =====
+L4576 | 重播
+  ,z:ht.aim.z}))}async function nD(){try{await Fo.rebuild(xt,ht)}catch(i){Yn("画面资源未载入："+i.message)}}function hl(i=!1){gM(),ht=$m(xt),Dm=[],qn=i?bs:null,pm=0,$r=!1,qh=0,Jm=performance.now(),it("sgCompare").textContent=i?"正在重播同一段操作…":"先完成一局，再切换外观重播对照。",nD(),BM()}function Uo(i,e=!0){let t=structuredClone(xt);i(t);try{Mc(t)}catch(n){return Yn(n.message),Yh(),!1}return JSON.stringify(t)===JSON.stringify(xt)?!1:(Ho.push(structuredClone(xt)),Ho.le
+
+L4576 | 重播
+  unction nD(){try{await Fo.rebuild(xt,ht)}catch(i){Yn("画面资源未载入："+i.message)}}function hl(i=!1){gM(),ht=$m(xt),Dm=[],qn=i?bs:null,pm=0,$r=!1,qh=0,Jm=performance.now(),it("sgCompare").textContent=i?"正在重播同一段操作…":"先完成一局，再切换外观重播对照。",nD(),BM()}function Uo(i,e=!0){let t=structuredClone(xt);i(t);try{Mc(t)}catch(n){return Yn(n.message),Yh(),!1}return JSON.stringify(t)===JSON.stringify(xt)?!1:(Ho.push(structuredClone(xt)),Ho.length>40&&Ho.shift(),xt
+
+L4576 | 重播
+  ribute("aria-label",ht.hp+" / "+xt.gate.hp),it("sgMainKills").textContent=ht.mainKills,it("sgSupportKills").textContent=ht.supportKills,it("sgBreaches").textContent=ht.breaches,it("sgStatus").textContent=Qn?"编辑预览":qn?"操作重播中":ht.held?"主炮扫射中":ht.phase==="running"?"按住接管主炮":"主炮待命",it("sgWave").textContent=ht.time<xt.waves[1].delay?"第一股敌军已抵达":"第二股敌军已进场",it("sgTeaching").hidden=!$p||ht.takenControl||Qn||!!qn||!["ready","running"].includes(ht.ph
+
+L4576 | Replay
+  ontrol||Qn||!!qn||!["ready","running"].includes(ht.phase),it("sgPaused").hidden=!$r,it("sgStart").disabled=Qn||!!qn,it("sgStart").textContent=$r?"继续守城":ht.phase==="ready"?"开始守城":ht.phase==="running"?"守城进行中":"再次守城",it("sgReplay").disabled=!bs||Qn||!!qn||Bm(xt)!==Bm(bs.config);let e=ht.phase==="won"||ht.phase==="lost";if(it("sgResult").hidden=!e,e&&(it("sgResultTag").textContent=ht.phase==="won"?"DEFENSE HELD":"LINE BREACHED",it("sgResultTitle"
+
+L4577 | 重播
+  mainKills} 人 ${ht.phase==="won"?"剩余耐久 "+ht.hp+" / "+xt.gate.hp:"试着先横扫左路密集敌阵，再补扫中路。"}`,mM!==ht))if(mM=ht,qn){let t=JSON.stringify(jc(ht))===JSON.stringify(bs.result);it("sgCompare").textContent=t?"对照一致：用时、耐久、命中结果与上次相同。":"重播完成；上次记录未到结算，或本次结果不同。",qn=null}else gM(),it("sgCompare").textContent="操作已记录。切换外观后可重播对照。"}function AM(i){let e=Math.min(.06,(i-Jm)/1e3);if(Jm=i,!$r&&!Qn&&ht.phase==="running")for(qh+=e;qh>=Lu;){if(qn)for(;pm<qn.trace.lengt
+
+L4577 | 重播
+  }`,mM!==ht))if(mM=ht,qn){let t=JSON.stringify(jc(ht))===JSON.stringify(bs.result);it("sgCompare").textContent=t?"对照一致：用时、耐久、命中结果与上次相同。":"重播完成；上次记录未到结算，或本次结果不同。",qn=null}else gM(),it("sgCompare").textContent="操作已记录。切换外观后可重播对照。"}function AM(i){let e=Math.min(.06,(i-Jm)/1e3);if(Jm=i,!$r&&!Qn&&ht.phase==="running")for(qh+=e;qh>=Lu;){if(qn)for(;pm<qn.trace.length&&qn.trace[pm].tick<=ht.tick;){let t=qn.trace[pm++];Xm(ht,t.held,t)}aJ(ht),qh-=Lu}
+
+L4580 | Replay
+  </span></div><div><b>拖动</b><span>横扫敌阵</span></div><div><b>松手</b><span>停止射击</span></div></div><button id="sgStart" class="sg-primary">开始守城</button><button id="sgRetry" class="sg-button sg-wide">重新开始</button><button id="sgReplay" class="sg-button sg-wide" disabled>重播上次操作</button><p id="sgCompare" class="sg-note">先完成一局，再切换外观重播对照。</p><div class="sg-version">可交互白模 · 第一轮<br><span>构图与手感验证 / 非最终美术</span></div></aside> <section class="sg-stage-area"><
+
+L4580 | 重播
+  ></div><div><b>松手</b><span>停止射击</span></div></div><button id="sgStart" class="sg-primary">开始守城</button><button id="sgRetry" class="sg-button sg-wide">重新开始</button><button id="sgReplay" class="sg-button sg-wide" disabled>重播上次操作</button><p id="sgCompare" class="sg-note">先完成一局，再切换外观重播对照。</p><div class="sg-version">可交互白模 · 第一轮<br><span>构图与手感验证 / 非最终美术</span></div></aside> <section class="sg-stage-area"><div class="sg-stage-heading"><span id="
+
+L4580 | 重播
+  ="sgStart" class="sg-primary">开始守城</button><button id="sgRetry" class="sg-button sg-wide">重新开始</button><button id="sgReplay" class="sg-button sg-wide" disabled>重播上次操作</button><p id="sgCompare" class="sg-note">先完成一局，再切换外观重播对照。</p><div class="sg-version">可交互白模 · 第一轮<br><span>构图与手感验证 / 非最终美术</span></div></aside> <section class="sg-stage-area"><div class="sg-stage-heading"><span id="sgStageLabel">草地防线</span><span>9:16 · 固定机位</span></div><div 
+
+L4582 | 重播
+  ass="sg-stats"><div><dt>主炮击倒</dt><dd id="sgMainKills">0</dd></div><div><dt>支援击倒</dt><dd id="sgSupportKills">0</dd></div><div><dt>突破防线</dt><dd id="sgBreaches">0</dd></div></dl><p class="sg-note">外观切换不改变波次和伤害。完成一局后，可用同一段操作重播对照。</p></section> <section id="sgEditorPanel" hidden><div class="sg-panel-title"><h2>关卡设置</h2><span>自动保存</span></div><p class="sg-note">拖动下图中的主炮、支援点、入口和路线终点；拖动城墙线调整防线。</p><canvas id="sgMap" width="560" height="500" aria-
+
+L4585 | Replay
+  entListener("blur",JM);document.addEventListener("visibilitychange",()=>{document.hidden&&JM()});it("sgStart").onclick=lD;it("sgResume").onclick=lD;it("sgRetry").onclick=it("sgAgain").onclick=()=>{hl(),Qn||Zc(ht)};it("sgReplay").onclick=()=>{if(bs){if(Bm(xt)!==Bm(bs.config)){Yn("关卡参数已变更，请重新试玩并记录操作。");return}hl(!0),Zc(ht)}};it("sgEdit").onclick=()=>{Qn=!Qn,Qn?(hl(),Yn("已进入编辑，调整后点「返回试玩」。")):hl(),it("sgEdit").textContent=Qn?"返回试玩":"编辑关卡",it("sgE
+
+L4595 | 重播
+  ead><body>\r <header><div><strong>移动城堡 / 节奏优化 v3</strong><span>36.2 秒镜头复现 · 分段可接管</span></div><nav><button id="demo">▶ 按原片演示</button><button id="manual">接管当前段</button><button id="pause">暂停</button><button id="restart">从头重播</button><button id="compare" aria-pressed="false">原片同屏对照</button><button id="palette" aria-pressed="false">参考色块</button><button id="sound" aria-pressed="false">音效：关</button><button id="edit">调整白盒</button></nav></header>
+
+L4602 | 重播
+  <div class="editoractions"><button id="readJson">读取 JSON</button><button id="save">保存草稿</button><button id="load">载入草稿</button><button id="export">导出 JSON</button><button id="defaults">默认副本</button><button id="apply">应用并重播</button></div><pre id="validation"></pre></dialog>\r <script>(function(root){\r const level={version:2,name:'移动城堡 · 白盒节奏优化 v3',duration:36.2,seed:18123,\r camera:{height:19.6,elevation:54,azimuth:8,follow:8,playerScree
+
+TOTAL matches: 13
+
+===== takeover (15 shown; pattern 接管|takeover|takeOver|manual) =====
+L172 | manual
+  gBox(){this.boundingBox===null&&(this.boundingBox=new ai);let e=this.attributes.position,t=this.morphAttributes.position;if(e&&e.isGLBufferAttribute){ft("BufferGeometry.computeBoundingBox(): GLBufferAttribute requires a manual bounding box.",this),this.boundingBox.set(new N(-1/0,-1/0,-1/0),new N(1/0,1/0,1/0));return}if(e!==void 0){if(this.boundingBox.setFromBufferAttribute(e),t)for(let n=0,r=t.length;n<r;n++){let s=t[n];Kn.setFromBufferAttrib
+
+L172 | manual
+  is.boundingSphere===null&&(this.boundingSphere=new Zn);let e=this.attributes.position,t=this.morphAttributes.position;if(e&&e.isGLBufferAttribute){ft("BufferGeometry.computeBoundingSphere(): GLBufferAttribute requires a manual bounding sphere.",this),this.boundingSphere.set(new N,1/0);return}if(e){let n=this.boundingSphere.center;if(Kn.setFromBufferAttribute(e),t)for(let s=0,a=t.length;s<a;s++){let l=t[s];Qc.setFromBufferAttribute(l),this.mor
+
+L4576 | manual
+   0&&(!Number.isFinite(n[r])||n[r]<s||n[r]>a))throw Error(`${n.name||"试玩参数"} · ${r} 需要在 ${s}–${a} 之间`)};if(e!==void 0){if(!e||typeof e!="object"||Array.isArray(e))throw Error("试玩参数格式无效");if(e.lighting!==void 0&&!["auto","manual"].includes(e.lighting))throw Error("昼夜模式无效");if(t(e,"night",0,1),t(e,"cameraHeight",7,34),t(e,"cameraSize",5,20),e.showWaypoints!==void 0&&typeof e.showWaypoints!="boolean")throw Error("航点显示选项需要布尔值")}for(let n of[i.star
+
+L4576 | manual
+  kable:a,heightAt:l,nearestWalkable:o}}var Ge,No=be(()=>{jr();Or();lr();Ge=(i,e)=>Math.hypot(i.x-e.x,i.z-e.z)});function yh(i){return{red:1.25,green:1.4}[i.marchRole]||1}function hm(i){if(i.doc.marchSettings?.lighting==="manual")return i.doc.marchSettings.night??0;let e=t=>(t=Math.max(0,Math.min(1,t)),t*t*(3-2*t));return i.duskAt==null?0:e((i.time-i.duskAt)/3)*(i.dawnAt==null?1:1-e((i.time-i.dawnAt)/4))}function uM(i){let e=[],t=new Map(i.obje
+
+L4576 | 接管
+  t("sgMainKills").textContent=ht.mainKills,it("sgSupportKills").textContent=ht.supportKills,it("sgBreaches").textContent=ht.breaches,it("sgStatus").textContent=Qn?"编辑预览":qn?"操作重播中":ht.held?"主炮扫射中":ht.phase==="running"?"按住接管主炮":"主炮待命",it("sgWave").textContent=ht.time<xt.waves[1].delay?"第一股敌军已抵达":"第二股敌军已进场",it("sgTeaching").hidden=!$p||ht.takenControl||Qn||!!qn||!["ready","running"].includes(ht.phase),it("sgPaused").hidden=!$r,it("sgStart").
+
+L4580 | 接管
+  ss="sg-button">编辑关卡</button><button id="sgClean" class="sg-button">录制视图</button></div></header> <main class="sg-layout"> <aside class="sg-brief"><div class="sg-eyebrow">HOLD THE LINE</div><h1>火力压制</h1><p class="sg-lead">接管主炮。<br>替守军扫出一道缺口。</p><div class="sg-rule"></div><div class="sg-mission"><span>本关任务</span><h2>守住城门</h2><p>两股敌军正在逼近。<br>清除敌军，保住城门耐久。</p></div><div class="sg-instructions"><div><b>按住</b><span>持续开火</span></div><div><b>拖动</b>
+
+L4595 | 接管
+  db88 40%,transparent 76%)}\r .coins{transform-origin:100% 0}#moduleName{transition:transform .1s}#growth{will-change:transform}\r </style></head><body>\r <header><div><strong>移动城堡 / 节奏优化 v3</strong><span>36.2 秒镜头复现 · 分段可接管</span></div><nav><button id="demo">▶ 按原片演示</button><button id="manual">接管当前段</button><button id="pause">暂停</button><button id="restart">从头重播</button><button id="compare" aria-pressed="false">原片同屏对照</button><button id="p
+
+L4595 | manual
+  eName{transition:transform .1s}#growth{will-change:transform}\r </style></head><body>\r <header><div><strong>移动城堡 / 节奏优化 v3</strong><span>36.2 秒镜头复现 · 分段可接管</span></div><nav><button id="demo">▶ 按原片演示</button><button id="manual">接管当前段</button><button id="pause">暂停</button><button id="restart">从头重播</button><button id="compare" aria-pressed="false">原片同屏对照</button><button id="palette" aria-pressed="false">参考色块</button><button id="sound" aria-pres
+
+L4595 | 接管
+  ansition:transform .1s}#growth{will-change:transform}\r </style></head><body>\r <header><div><strong>移动城堡 / 节奏优化 v3</strong><span>36.2 秒镜头复现 · 分段可接管</span></div><nav><button id="demo">▶ 按原片演示</button><button id="manual">接管当前段</button><button id="pause">暂停</button><button id="restart">从头重播</button><button id="compare" aria-pressed="false">原片同屏对照</button><button id="palette" aria-pressed="false">参考色块</button><button id="sound" aria-pressed=
+
+L4601 | 接管
+  8" aria-label="定位秒数"><button id="seek">定位</button><select id="chapter" aria-label="选择镜头段落"></select><button id="jump">进入该段</button><button id="next">下一段</button></div><div class="footnote"><span id="status">按原片演示：重现剪辑顺序；接管：本段自由操作。</span><span>WASD / 方向键移动 · 拖动地面或摇杆 · 空格范围爆发</span></div><p>白盒保留原片构图、物体体量和动作层次；界面中未接入的船长、神器槽位仅用于对照布局。</p></footer>\r <dialog id="editor"><div class="editorhead"><h2>白盒参数</h2><button id="closeEdit">关闭</button></di
+
+L4730 | manual
+  gBox(){this.boundingBox===null&&(this.boundingBox=new En);let t=this.attributes.position,e=this.morphAttributes.position;if(t&&t.isGLBufferAttribute){Dt("BufferGeometry.computeBoundingBox(): GLBufferAttribute requires a manual bounding box.",this),this.boundingBox.set(new D(-1/0,-1/0,-1/0),new D(1/0,1/0,1/0));return}if(t!==void 0){if(this.boundingBox.setFromBufferAttribute(t),e)for(let n=0,s=e.length;n<s;n++){let r=e[n];Ze.setFromBufferAttrib
+
+L4730 | manual
+  is.boundingSphere===null&&(this.boundingSphere=new Vn);let t=this.attributes.position,e=this.morphAttributes.position;if(t&&t.isGLBufferAttribute){Dt("BufferGeometry.computeBoundingSphere(): GLBufferAttribute requires a manual bounding sphere.",this),this.boundingSphere.set(new D,1/0);return}if(t){let n=this.boundingSphere.center;if(Ze.setFromBufferAttribute(t),e)for(let r=0,a=e.length;r<a;r++){let o=e[r];Ss.setFromBufferAttribute(o),this.mor
+
+L8954 | manual
+  =new yn.Game(tn),et.start(i,t),me=!1,Er=performance.now(),cn.clear(),vn&&(qe.currentTime=et.clock,i==="demo"&&qe.play().catch(()=>{})),Ue()}function un(){if(et.state==="ready"||et.state==="ended"||et.state==="lost"){ui("manual",et.index===6?5:et.index);return}et.mode="manual",et.setMove(0,0),me=!1,qe.pause(),Ue()}function Ii(i){me=i,cn.clear(),et.setMove(0,0),Er=performance.now(),me?qe.pause():vn&&et.mode==="demo"&&et.state==="playing"&&qe.pl
+
+L8954 | manual
+  ce.now(),cn.clear(),vn&&(qe.currentTime=et.clock,i==="demo"&&qe.play().catch(()=>{})),Ue()}function un(){if(et.state==="ready"||et.state==="ended"||et.state==="lost"){ui("manual",et.index===6?5:et.index);return}et.mode="manual",et.setMove(0,0),me=!1,qe.pause(),Ue()}function Ii(i){me=i,cn.clear(),et.setMove(0,0),Er=performance.now(),me?qe.pause():vn&&et.mode==="demo"&&et.state==="playing"&&qe.play().catch(()=>{}),Ue()}function td(i,t=!1){t?ui(
+
+L8954 | manual
+  ,et.setMove(0,0),me=!1,qe.pause(),Ue()}function Ii(i){me=i,cn.clear(),et.setMove(0,0),Er=performance.now(),me?qe.pause():vn&&et.mode==="demo"&&et.state==="playing"&&qe.play().catch(()=>{}),Ue()}function td(i,t=!1){t?ui("manual",i):(et.mode="demo",et.seek(tn.chapters[i].start+.01),me=!1,Er=performance.now(),vn&&(qe.currentTime=et.clock,qe.play().catch(()=>{}))),Ue()}function ed(i){let t=et.mode;et.mode="demo",et.seek(i),et.mode=t,Ii(!0),vn&&(q
+
+TOTAL matches: 26
+
+===== localStorage (8 shown; pattern localStorage\.[a-zA-Z]+\(|localStorage\[[^\]]+\]) =====
+L4576 | localStorage.getItem(
+  pe",fm=i=>typeof i=="string"&&i.trim().length>0&&i.length<=90});function gm(i="",e={}){let t=e.prefix||"archipelago-level-editor.v1.",n=t+"active",r=e.validate||Rm,s="",a="",l=i?n+"."+i:n;function o(m){return JSON.parse(localStorage.getItem(t+"doc."+m)||"null")}function c(){let m=[];try{for(let p=0;p<localStorage.length;p++){let g=localStorage.key(p);if(g?.startsWith(t+"doc."))try{let D=g.slice((t+"doc.").length),R=o(D);r(R.doc),m.push({id:D,name:R.doc.name
+
+L4576 | localStorage.key(
+  go-level-editor.v1.",n=t+"active",r=e.validate||Rm,s="",a="",l=i?n+"."+i:n;function o(m){return JSON.parse(localStorage.getItem(t+"doc."+m)||"null")}function c(){let m=[];try{for(let p=0;p<localStorage.length;p++){let g=localStorage.key(p);if(g?.startsWith(t+"doc."))try{let D=g.slice((t+"doc.").length),R=o(D);r(R.doc),m.push({id:D,name:R.doc.name,date:R.date})}catch{}}}catch{}return m.sort((p,g)=>g.date-p.date)}function h(m){let p=o(m);if(!p)throw Error
+
+L4576 | localStorage.setItem(
+  slice((t+"doc.").length),R=o(D);r(R.doc),m.push({id:D,name:R.doc.name,date:R.date})}catch{}}}catch{}return m.sort((p,g)=>g.date-p.date)}function h(m){let p=o(m);if(!p)throw Error("找不到本地草稿");r(p.doc),s=m,a=p.revision;try{localStorage.setItem(l,m)}catch{}return p.doc}function f(){try{let m=localStorage.getItem(l);if(m)return h(m)}catch{}return null}function u(){s=Aa("level"),a=""}function d(m){s||u();let p=o(s),g=p&&p.revision!==a;g&&u();let D=Aa("rev"),R=Dat
+
+L4576 | localStorage.getItem(
+  ,date:R.date})}catch{}}}catch{}return m.sort((p,g)=>g.date-p.date)}function h(m){let p=o(m);if(!p)throw Error("找不到本地草稿");r(p.doc),s=m,a=p.revision;try{localStorage.setItem(l,m)}catch{}return p.doc}function f(){try{let m=localStorage.getItem(l);if(m)return h(m)}catch{}return null}function u(){s=Aa("level"),a=""}function d(m){s||u();let p=o(s),g=p&&p.revision!==a;g&&u();let D=Aa("rev"),R=Date.now();return localStorage.setItem(t+"doc."+s,JSON.stringify({date:R
+
+L4576 | localStorage.setItem(
+  urn p.doc}function f(){try{let m=localStorage.getItem(l);if(m)return h(m)}catch{}return null}function u(){s=Aa("level"),a=""}function d(m){s||u();let p=o(s),g=p&&p.revision!==a;g&&u();let D=Aa("rev"),R=Date.now();return localStorage.setItem(t+"doc."+s,JSON.stringify({date:R,revision:D,doc:m})),a=D,localStorage.setItem(l,s),g?"已另存冲突副本":"已保存到本机"}return{initial:f,list:c,load:h,fresh:u,save:d,leaveScenario(){l=n}}}var Wp=be(()=>{jr()});var EC={};function Yn(i){
+
+L4576 | localStorage.setItem(
+  {}return null}function u(){s=Aa("level"),a=""}function d(m){s||u();let p=o(s),g=p&&p.revision!==a;g&&u();let D=Aa("rev"),R=Date.now();return localStorage.setItem(t+"doc."+s,JSON.stringify({date:R,revision:D,doc:m})),a=D,localStorage.setItem(l,s),g?"已另存冲突副本":"已保存到本机"}return{initial:f,list:c,load:h,fresh:u,save:d,leaveScenario(){l=n}}}var Wp=be(()=>{jr()});var EC={};function Yn(i){it("sgToast").textContent=i,it("sgToast").classList.add("show"),clearTimeout(dM
+
+L8956 | localStorage.setItem(
+  (i),e=yn.validate(t);if(e.length)throw Error(e.join(\` \`));Ee=t,$o(),tt("validation").textContent="已读入 JSON，结构检查通过。"}catch(i){tt("validation").textContent="读取失败："+i.message}};tt("save").onclick=()=>{if(!Ko().length)try{localStorage.setItem("castle-whitebox-v3",JSON.stringify(Ee)),tt("validation").textContent="草稿已保存到本地浏览器。"}catch{tt("validation").textContent="本地存储失败，请导出 JSON。"}};tt("load").onclick=()=>{try{let i=localStorage.getItem("castle-whitebox-v3");if
+
+L8956 | localStorage.getItem(
+  )=>{if(!Ko().length)try{localStorage.setItem("castle-whitebox-v3",JSON.stringify(Ee)),tt("validation").textContent="草稿已保存到本地浏览器。"}catch{tt("validation").textContent="本地存储失败，请导出 JSON。"}};tt("load").onclick=()=>{try{let i=localStorage.getItem("castle-whitebox-v3");if(!i)throw Error("尚无草稿");let t=JSON.parse(i),e=yn.validate(t);if(e.length)throw Error(e.join(\` \`));Ee=t,$o(),tt("validation").textContent="草稿已载入。"}catch(i){tt("validation").textContent=i.message}
+
+TOTAL matches: 8
+
+===== indexedDB (1 shown; pattern indexedDB) =====
+L4576 | indexedDB
+  ",frost:"冰原卫士"},wh=16*1024*1024,bh=96*1024*1024,cl=i=>typeof i=="string"&&/^model-[a-f0-9]{64}$/.test(i),Gr=i=>typeof i=="string"&&/^ground-[a-f0-9]{64}$/.test(i)});function RC(){return Vd||(Vd=new Promise((i,e)=>{let t=indexedDB.open("archipelago-model-skins",1);t.onupgradeneeded=()=>t.result.createObjectStore("models"),t.onsuccess=()=>i(t.result),t.onerror=()=>{Vd=null,e(Error("无法打开本机模型库"))}})),Vd}async function yp(i,e){let t=await RC();return
+
+TOTAL matches: 1
+
+===== scenario (15 shown; pattern scenario=|data-scenario|scenarios\s*[:=]) =====
+L2 | data-scenario
+  <!doctype html> <html lang="zh-CN" data-scenario="whitebox" data-template="whitebox-v3"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#193d40"><title>原片白盒 · 群岛工坊</ti
+
+L172 | scenario=
+  etX:1.5,speed:1.03}],skins:{ground:"meadow",wall:"meadow",gun:"meadow",enemy:"meadow",friendly:"meadow",left:"meadow",right:"meadow"},skinAssets:[]}}function Mc(i){let e=(r,s)=>{if(!r)throw Error(s)};e(i?.version===1&&i.scenario==="siege","请选择定点守城 v1 关卡"),e(typeof i.name=="string"&&i.name.length>0&&i.name.length<=90,"关卡名称需为 1–90 字"),e(Number.isInteger(i.seed)&&xi(i.seed,0,2147483647),"随机种子无效"),e(xi(i.gate?.z,3,6)&&Number.isInteger(i.gate?.hp)&&x
+
+L4576 | scenario=
+  beacon","guard","keep"],destroy:["guard","beacon","keep"],collect:["loot"],produce:["mine","farm","grove"],upgrade:["dock"],clear:["camp"],smash:["loot"],build:["plot"]};return!t[i]||t[i].includes(e)}function Gh(i){if(i.scenario==="march"){let l=uM(i);if(l.length)return l;let o=om(i);if(!o.land(i.start))return[{text:"移动城堡出生点需要放在陆地或桥面上。"}];let c=new Set;for(let h of i.steps)for(let f of h.targets){if(c.has(f))continue;c.add(f);let u=i.objects.fin
+
+L4576 | scenario=
+  无法获得建造所需的 "+Gn+" 木材，请前移碎箱或伐木步骤。"),o.targets.forEach(h=>r.add(h)),s.wood=1/0),o.effect==="reward"&&(s.gold+=o.count)}return e}var dm,Ba,fM,ZC,qp,mm,Yp,_p,lt,Aa,wo,zh,Gp,fm,jr=be(()=>{Po();qr();lr();Or();No();Ja();dm=i=>i.scenario==="march"?Uh:mm,Ba={beacon:"灯塔",guard:"岸防炮",keep:"主堡",dock:"船坞",loot:"补给箱",mine:"矿场",farm:"农田",grove:"伐木场",spawn:"刷兵点",marker:"航点",camp:"步兵营门",plot:"建设空地",ridge:"岩脊",pines:"松林"},fM={blue:"蓝方",red:"红方",violet:"紫方",neutral
+
+L4576 | scenario=
+  :"岸防炮",keep:"主堡",dock:"船坞",loot:"补给箱",mine:"矿场",farm:"农田",grove:"伐木场",spawn:"刷兵点",marker:"航点",camp:"步兵营门",plot:"建设空地",ridge:"岩脊",pines:"松林"},fM={blue:"蓝方",red:"红方",violet:"紫方",neutral:"中立"},ZC={...fM,green:"绿方"},qp=i=>i.scenario==="march"?ZC:fM,mm={capture:"占领",destroy:"摧毁",reach:"抵达",collect:"拾取",produce:"开工生产",upgrade:"安装部件",clear:"消灭守军",smash:"击碎资源箱",build:"建造伐木场"},Yp={none:"进入下一步",spawn:"指定位置出现追兵",other:"从未选的目标出动追兵",reward:"发放金币"},_p={legs:"
+
+L4578 | scenario=
+  m,dM,Ho,Xp,ul,Dt,Ma,Za,xs,yo,aD,Op,mM,MM=be(()=>{eR();oM();Wp();vo();document.title="火力压制 · 定点守城 | 群岛工坊";document.body.className="siege-app";document.body.innerHTML=` <header class="sg-header"><a class="sg-brand" href="?scenario=bay#files"><span class="sg-mark">▧</span><span>群岛工坊<small>定点守城模板</small></span></a><div class="sg-breadcrumb">本地试玩 <span>/</span> 火力压制</div><div class="sg-head-actions"><span id="sgSaved" role="status">本地草稿</span><button
+
+L4588 | scenario=
+  ox.level.chapters[i.whitebox.chapter].name,Hs("mapMeta").textContent="原片白盒 · 拖动组件直接修改运行坐标",Hs("addStep").hidden=!0)}var KT,HT,uD,ei,EM,Hs,vn,_h,fl,fD=be(()=>{KT=sJ(ZM(),1),HT=sJ(jM(),1),uD=globalThis.CastleCore,ei=i=>i?.scenario==="whitebox",EM=i=>i?.version===2&&Array.isArray(i.chapters);Hs=i=>document.getElementById(i),vn=(i,e,t)=>{let n=document.createElement(i);return e!==void 0&&(n.textContent=e),t&&(n.className=t),n},_h=(i,e)=>{let t=vn("b
+
+L8968 | scenario=
+  (n.has(u))return n.get(u);let d=pa(a),m,p;if(o){let J=$o(e);c&&Im(e,J.wheels);let A=ec(J,s,d);d.hero(s.skin,J);let j={hero:{water:f,heading:0,aim:0,moving:0,recoil:0},upgrades:{}};p=()=>nc(J,A,j,0),m=J.root}else{let J=a.scenario==="march"?bm(e,t,s):ic(e,t,s,c,h);d.structure(s,J,null),J.construction&&(J.construction.built.visible=l,J.construction.lot.visible=!l),m=J.root}a.scenario==="march"&&m.scale.multiplyScalar(o?Fh*Da:yh(s)),m.rotation.y=Mat
+
+L8968 | scenario=
+  0,recoil:0},upgrades:{}};p=()=>nc(J,A,j,0),m=J.root}else{let J=a.scenario==="march"?bm(e,t,s):ic(e,t,s,c,h);d.structure(s,J,null),J.construction&&(J.construction.built.visible=l,J.construction.lot.visible=!l),m=J.root}a.scenario==="march"&&m.scale.multiplyScalar(o?Fh*Da:yh(s)),m.rotation.y=Math.PI;function g(){return p?.(),S4(m,s.skin)}let D=g(),R=d.ready();return n.size>=160&&n.delete(n.keys().next().value),n.set(u,D),R&&R.then(()=>{n.get(u)===
+
+L8968 | scenario=
+  (!U.doc)return;o!==U.tool&&(o==="island"&&(c=[]),l=null,o=U.tool);let y=V(U),{dpr:he}=n;t.setTransform(he,0,0,he,0,0),t.lineJoin="round",t.lineCap="round",T(U.grid!==!1,U.footprints);for(let me of y.islands)L(me,U);if(y.scenario==="whitebox"){let me=y.objects.filter(De=>De.wb?.key==="path");t.save(),t.strokeStyle="#3985ac",t.lineWidth=2,t.setLineDash([6,4]),t.beginPath(),me.forEach((De,C)=>{let[k,ee]=R(De);C?t.lineTo(k,ee):t.moveTo(k,ee)}),t.str
+
+L9025 | scenario=
+  ename);let E=Os(a,"海域");E.append(Bt("p","info-line",lt.x*2+" × "+lt.z*2+" 格 · "+t.islands.length+" 座海岛 · "+t.objects.length+" 个物件")),E.append(wi("定位玩家出生点",()=>e.select({type:"start",id:"__start"})));let Q=Os(a,"编辑操作");t.scenario==="march"&&Q.append(wi("调整昼夜、镜头与堡垒参数",e.marchSettings)),Q.append(Bt("p","info-line","选中岛屿可拖动岸线节点。选中物件可修改朝向和阵营。右键拖动或选择「平移」可移动海图。")),Q.append(wi("检查玩法流程",e.check));return}function d(){let E=Os(a,"模型尺寸 · 宽 × 长 × 高"),Q=Bt("p
+
+L9025 | scenario=
+  向和阵营。右键拖动或选择「平移」可移动海图。")),Q.append(wi("检查玩法流程",e.check));return}function d(){let E=Os(a,"模型尺寸 · 宽 × 长 × 高"),Q=Bt("p","model-dims");Q.dataset.modelDimensions="",E.append(Q)}if(n.type==="start"){if(l("玩家出生点","蓝方堡垒"),d(),t.scenario==="march"){let E=Os(a,"战斗与移动");pi(E,"基础移速（格 / 秒）",Tn(t.start.moveSpeed??2.65,Q=>h("moveSpeed",Q),"number",{min:.2,max:16,step:.1})),pi(E,"攻击射程（格）",Tn(t.start.attackRange??8,Q=>h("attackRange",Q),"number",{min:3,max:30,st
+
+L9025 | scenario=
+  :"物件皮肤",xp,{models:!0}),E.kind==="camp"&&f(E,"guardSkin","本营守军",Hp,{base:"原始步兵",models:!0}),u(E),pi(a,"朝向（度）",Tn(E.angle,T=>h("angle",T),"number",{min:-360,max:360,step:15})),pi(a,"阵营",Vs(E.team,qp(t),T=>h("team",T))),t.scenario==="march"){let T=Object.entries(Hh).filter(([,$])=>$.kind===E.kind);if(T.length&&pi(a,"远征角色",Vs(E.marchRole||"",{"":"普通物件",...Object.fromEntries(T.map(([$,K])=>[$,K.label]))},$=>e.modify(K=>{$?K.marchRole=$:delete K.marc
+
+L9025 | scenario=
+  r"));return}let m=t.steps.findIndex(E=>E.id===n.id),p=t.steps[m];if(!p)return;l("步骤属性",String(m+1).padStart(2,"0")+" / "+t.steps.length),c(a,"任务标题",p,"title",E=>h("title",E));let g=Bt("div","field-row");if(a.append(g),t.scenario==="march"?g.append(Bt("p","info-line","远征行动 · "+Uh[p.action])):(pi(g,"完成条件",Vs(p.action,mm,E=>e.modify(Q=>{Q.action=E,Q.targets=Q.targets.filter(w=>xo(E,t.objects.find(V=>V.id===w)?.kind))}))),pi(g,"目标要求",Vs(p.mode,{any:
+
+L9025 | scenario=
+  argets.includes(E.id),w.addEventListener("change",()=>e.toggleTarget(E.id)),Q.append(w,document.createTextNode(E.name)),A.append(Q)}if(A.childElementCount||A.append(Bt("span","small","尚无适用物件")),J.append(A),D.append(J),t.scenario==="march"){for(let E of Gh(t).filter(Q=>Q.id===p.id))a.append(Bt("p","issues-inline",E.text));return}let j=Os(a,"完成后");if(pi(j,"触发效果",Vs(p.effect,Yp,E=>e.modify(Q=>{Q.effect=E,E!=="spawn"&&(Q.effectTarget=""),E==="other"
+
+TOTAL matches: 24
+
+===== templates (8 shown; pattern templates|从模板|whitebox-v3) =====
+L2 | whitebox-v3
+  <!doctype html> <html lang="zh-CN" data-scenario="whitebox" data-template="whitebox-v3"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#193d40"><title>原片白盒 · 群岛工坊</title><style>:root{color-scheme:light;--
+
+L168 | 从模板
+  button></div></aside></section> <div id="snack" role="status"></div> <dialog id="filesDialog"><div class="dlg-head"><h2>关卡文件</h2><button data-close="filesDialog" aria-label="关闭">×</button></div><div class="dlg-body"><h3>从模板开始</h3><div class="samples" id="templates"></div><div class="file-row"><button id="import" class="btn">导入 JSON</button><button id="export" class="btn">导出当前关卡</button></div><h3>本机保存的关卡</h3><div id="drafts"></div></div></d
+
+L168 | templates
+  v id="snack" role="status"></div> <dialog id="filesDialog"><div class="dlg-head"><h2>关卡文件</h2><button data-close="filesDialog" aria-label="关闭">×</button></div><div class="dlg-body"><h3>从模板开始</h3><div class="samples" id="templates"></div><div class="file-row"><button id="import" class="btn">导入 JSON</button><button id="export" class="btn">导出当前关卡</button></div><h3>本机保存的关卡</h3><div id="drafts"></div></div></dialog> <dialog id="issuesDialog"><div cla
+
+L8956 | whitebox-v3
+  gth)throw Error(e.join(\` \`));Ee=t,$o(),tt("validation").textContent="已读入 JSON，结构检查通过。"}catch(i){tt("validation").textContent="读取失败："+i.message}};tt("save").onclick=()=>{if(!Ko().length)try{localStorage.setItem("castle-whitebox-v3",JSON.stringify(Ee)),tt("validation").textContent="草稿已保存到本地浏览器。"}catch{tt("validation").textContent="本地存储失败，请导出 JSON。"}};tt("load").onclick=()=>{try{let i=localStorage.getItem("castle-whitebox-v3");if(!i)throw Error("尚无
+
+L8956 | whitebox-v3
+  Storage.setItem("castle-whitebox-v3",JSON.stringify(Ee)),tt("validation").textContent="草稿已保存到本地浏览器。"}catch{tt("validation").textContent="本地存储失败，请导出 JSON。"}};tt("load").onclick=()=>{try{let i=localStorage.getItem("castle-whitebox-v3");if(!i)throw Error("尚无草稿");let t=JSON.parse(i),e=yn.validate(t);if(e.length)throw Error(e.join(\` \`));Ee=t,$o(),tt("validation").textContent="草稿已载入。"}catch(i){tt("validation").textContent=i.message}};tt("export").oncl
+
+L9025 | templates
+  工、出海夺塔到返港换装。"],["blank","空白海域","从玩家出生点开始，亲手绘制第一座岛。"]]){let n=Xs("",()=>Ym(FD(i)));n.dataset.template=i;let r=document.createElement("b"),s=document.createElement("span");r.textContent=e,s.textContent=t,n.append(r,s),Pe("templates").append(n)}Pe("files").onclick=Z6;{let i=Xs("原片白盒 · 节奏优化 v3",()=>Ym(Mm()));i.dataset.template="whitebox",Pe("templates").prepend(i)}{let i=Xs("",()=>{(!Ac||$s(!0))&&(location.href=location.pathname+"?scenario=siege")})
+
+L9025 | templates
+  eateElement("b"),s=document.createElement("span");r.textContent=e,s.textContent=t,n.append(r,s),Pe("templates").append(n)}Pe("files").onclick=Z6;{let i=Xs("原片白盒 · 节奏优化 v3",()=>Ym(Mm()));i.dataset.template="whitebox",Pe("templates").prepend(i)}{let i=Xs("",()=>{(!Ac||$s(!0))&&(location.href=location.pathname+"?scenario=siege")});i.dataset.template="siege";let e=document.createElement("b"),t=document.createElement("span");e.textContent="火力压制 · 定点守
+
+L9025 | templates
+  ef=location.pathname+"?scenario=siege")});i.dataset.template="siege";let e=document.createElement("b"),t=document.createElement("span");e.textContent="火力压制 · 定点守城",t.textContent="竖屏拖动主炮扫射，守住城门。独立守城草稿。",i.append(e,t),Pe("templates").prepend(i)}document.querySelectorAll("[data-close]").forEach(i=>i.onclick=()=>Pe(i.dataset.close).close());Pe("export").onclick=async()=>{let i;try{i=ei(we)?wo(we.whitebox.level):await em(we)}catch(n){hi("无法导出 · "+n.m
+
+TOTAL matches: 8
+
+===== export_fn (15 shown; pattern 导出关卡|exportJSON|JSON\.stringify\(|download\() =====
+L172 | JSON.stringify(
+  ignment,this.colorSpace=e.colorSpace,this.renderTarget=e.renderTarget,this.isRenderTargetTexture=e.isRenderTargetTexture,this.isPMREMTexture=e.isPMREMTexture,this.isArrayTexture=e.isArrayTexture,this.userData=JSON.parse(JSON.stringify(e.userData)),this.needsUpdate=!0,this}setValues(e){for(let t in e){let n=e[t];if(n===void 0){st(`Texture.setValues(): parameter '${t}' has value of undefined.`);continue}let r=this[t];if(r===void 0){st(`Texture.setValues
+
+L172 | JSON.stringify(
+  isible,this.castShadow=e.castShadow,this.receiveShadow=e.receiveShadow,this.frustumCulled=e.frustumCulled,this.renderOrder=e.renderOrder,this.static=e.static,this.animations=e.animations.slice(),this.userData=JSON.parse(JSON.stringify(e.userData)),t===!0)for(let n=0;n<e.children.length;n++){let r=e.children[n];this.add(r.clone())}return this}dispose(){this.dispatchEvent({type:"dispose"})}};wt.DEFAULT_UP=new N(0,1,0);wt.DEFAULT_MATRIX_AUTO_UPDATE=!0;wt
+
+L172 | JSON.stringify(
+  c.length;f<u;f++){let d=c[f];h.push(d.toJSON(e.data))}h.length>0&&(r[o]=h,s=!0)}s&&(e.data.morphAttributes=r,e.data.morphTargetsRelative=this.morphTargetsRelative);let a=this.groups;a.length>0&&(e.data.groups=JSON.parse(JSON.stringify(a)));let l=this.boundingSphere;return l!==null&&(e.data.boundingSphere=l.toJSON()),e}clone(){return new this.constructor().copy(this)}copy(e){this.index=null,this.attributes={},this.morphAttributes={},this.groups=[],this
+
+L172 | JSON.stringify(
+  erage=e.alphaToCoverage,this.premultipliedAlpha=e.premultipliedAlpha,this.forceSinglePass=e.forceSinglePass,this.allowOverride=e.allowOverride,this.visible=e.visible,this.toneMapped=e.toneMapped,this.userData=JSON.parse(JSON.stringify(e.userData)),this}dispose(){this.dispatchEvent({type:"dispose"})}set needsUpdate(e){e===!0&&this.version++}},wr=class extends Rn{constructor(e){super(),this.isSpriteMaterial=!0,this.type="SpriteMaterial",this.color=new U
+
+L176 | JSON.stringify(
+  e.name,e.duration,t,e.blendMode);return s.uuid=e.uuid,s.userData=JSON.parse(e.userData||"{}"),s}static toJSON(e){let t=[],n=e.tracks,r={name:e.name,duration:e.duration,tracks:t,uuid:e.uuid,blendMode:e.blendMode,userData:JSON.stringify(e.userData)};for(let s=0,a=n.length;s!==a;++s)t.push(En.toJSON(n[s]));return r}static CreateFromMorphTargetSequence(e,t,n,r){let s=t.length,a=[];for(let l=0;l<s;l++){let o=[],c=[];o.push((l+s-1)%s,l,(l+1)%s),c.push(0,1,0
+
+L176 | JSON.stringify(
+  his.tracks[e].optimize();return this}clone(){let e=[];for(let n=0;n<this.tracks.length;n++)e.push(this.tracks[n].clone());let t=new this.constructor(this.name,this.duration,e,this.blendMode);return t.userData=JSON.parse(JSON.stringify(this.userData)),t}toJSON(){return this.constructor.toJSON(this)}};Tr={enabled:!1,files:{},add:function(i,e){this.enabled!==!1&&(VJ(i)||(this.files[i]=e))},get:function(i){if(this.enabled!==!1&&!VJ(i))return this.files[i]
+
+L4576 | JSON.stringify(
+  =localStorage.getItem(l);if(m)return h(m)}catch{}return null}function u(){s=Aa("level"),a=""}function d(m){s||u();let p=o(s),g=p&&p.revision!==a;g&&u();let D=Aa("rev"),R=Date.now();return localStorage.setItem(t+"doc."+s,JSON.stringify({date:R,revision:D,doc:m})),a=D,localStorage.setItem(l,s),g?"已另存冲突副本":"已保存到本机"}return{initial:f,list:c,load:h,fresh:u,save:d,leaveScenario(){l=n}}}var Wp=be(()=>{jr()});var EC={};function Yn(i){it("sgToast").textContent=
+
+L4576 | 导出关卡
+  ").classList.add("show"),clearTimeout(dM),dM=setTimeout(()=>it("sgToast").classList.remove("show"),3500)}function eD(){try{it("sgSaved").textContent=RM.save(xt)}catch{it("sgSaved").textContent="尚未保存，请导出备份",Yn("浏览器存储不可用，请导出关卡保存本次修改。")}}function Bm(i){let e=structuredClone(i);return delete e.skins,delete e.skinAssets,delete e.name,JSON.stringify(e)}function gM(){!qn&&["won","lost"].includes(ht.phase)&&Dm.length&&(bs={trace:structuredClone(Dm)
+
+L4576 | JSON.stringify(
+  on eD(){try{it("sgSaved").textContent=RM.save(xt)}catch{it("sgSaved").textContent="尚未保存，请导出备份",Yn("浏览器存储不可用，请导出关卡保存本次修改。")}}function Bm(i){let e=structuredClone(i);return delete e.skins,delete e.skinAssets,delete e.name,JSON.stringify(e)}function gM(){!qn&&["won","lost"].includes(ht.phase)&&Dm.length&&(bs={trace:structuredClone(Dm),config:structuredClone(ht.config),result:jc(ht),ticks:ht.tick})}function tD(){ht.held&&iD(!1)}function iD(i,e){Qn||$r||qn
+
+L4576 | JSON.stringify(
+  null,pm=0,$r=!1,qh=0,Jm=performance.now(),it("sgCompare").textContent=i?"正在重播同一段操作…":"先完成一局，再切换外观重播对照。",nD(),BM()}function Uo(i,e=!0){let t=structuredClone(xt);i(t);try{Mc(t)}catch(n){return Yn(n.message),Yh(),!1}return JSON.stringify(t)===JSON.stringify(xt)?!1:(Ho.push(structuredClone(xt)),Ho.length>40&&Ho.shift(),xt=t,eD(),e?hl():(ht.config.skins=structuredClone(xt.skins),ht.config.skinAssets=structuredClone(xt.skinAssets),nD()),Yh(),rD(),!0)}functi
+
+L4576 | JSON.stringify(
+  ,Jm=performance.now(),it("sgCompare").textContent=i?"正在重播同一段操作…":"先完成一局，再切换外观重播对照。",nD(),BM()}function Uo(i,e=!0){let t=structuredClone(xt);i(t);try{Mc(t)}catch(n){return Yn(n.message),Yh(),!1}return JSON.stringify(t)===JSON.stringify(xt)?!1:(Ho.push(structuredClone(xt)),Ho.length>40&&Ho.shift(),xt=t,eD(),e?hl():(ht.config.skins=structuredClone(xt.skins),ht.config.skinAssets=structuredClone(xt.skinAssets),nD()),Yh(),rD(),!0)}function rD(){it("sgSlots"
+
+L4577 | JSON.stringify(
+  tent=ht.phase==="won"?"城门守住了":"防线被突破",it("sgResultText").textContent=`${ht.time.toFixed(1)} 秒 · 主炮击倒 ${ht.mainKills} 人 ${ht.phase==="won"?"剩余耐久 "+ht.hp+" / "+xt.gate.hp:"试着先横扫左路密集敌阵，再补扫中路。"}`,mM!==ht))if(mM=ht,qn){let t=JSON.stringify(jc(ht))===JSON.stringify(bs.result);it("sgCompare").textContent=t?"对照一致：用时、耐久、命中结果与上次相同。":"重播完成；上次记录未到结算，或本次结果不同。",qn=null}else gM(),it("sgCompare").textContent="操作已记录。切换外观后可重播对照。"}function AM(i){let e=Math.min(.06,(i-Jm
+
+L4577 | JSON.stringify(
+  守住了":"防线被突破",it("sgResultText").textContent=`${ht.time.toFixed(1)} 秒 · 主炮击倒 ${ht.mainKills} 人 ${ht.phase==="won"?"剩余耐久 "+ht.hp+" / "+xt.gate.hp:"试着先横扫左路密集敌阵，再补扫中路。"}`,mM!==ht))if(mM=ht,qn){let t=JSON.stringify(jc(ht))===JSON.stringify(bs.result);it("sgCompare").textContent=t?"对照一致：用时、耐久、命中结果与上次相同。":"重播完成；上次记录未到结算，或本次结果不同。",qn=null}else gM(),it("sgCompare").textContent="操作已记录。切换外观后可重播对照。"}function AM(i){let e=Math.min(.06,(i-Jm)/1e3);if(Jm=i,!$r&&!Qn&&
+
+L4584 | 导出关卡
+  援</span><span>◆ 来敌入口</span><span>○ 路线终点</span></div><div id="sgFields"></div><button id="sgUndo" class="sg-button sg-wide" disabled>撤销上次调整</button></section> <div class="sg-files"><button id="sgExport" class="sg-button">导出关卡</button><button id="sgImport" class="sg-button">导入关卡</button></div></aside> </main><div id="sgToast" role="status"></div><input hidden id="sgJsonFile" type="file" accept=".json,application/json"><input hidden id="sgAsse
+
+L4585 | JSON.stringify(
+  ment.querySelectorAll("[data-theme]").forEach(i=>i.onclick=()=>Uo(e=>{for(let t of Object.keys(Xp))e.skins[t]=i.dataset.theme},!1));it("sgExport").onclick=async()=>{try{let i=await em(xt),e=URL.createObjectURL(new Blob([JSON.stringify(i,null,2)],{type:"application/json"})),t=document.createElement("a");t.href=e,t.download=xt.name.replace(/[<>:"/\\|?*]/g,"_")+".json",t.click(),setTimeout(()=>URL.revokeObjectURL(e),15e3),Yn("关卡已导出，含当前使用的自定义资源。")}catch(i
+
+TOTAL matches: 29

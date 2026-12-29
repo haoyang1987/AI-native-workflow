@@ -1,0 +1,39 @@
+AdClaw CLI 0.3.17
+统一访问 AdClaw 服务的命令行客户端，供员工和编码 Agent 使用。
+
+用法
+  adclaw-cli <命令> [选项]
+  adclaw-cli help [命令...]
+
+身份与维护
+  auth    登录、查看或退出当前 AdClaw 身份
+  update  更新到内部 Nexus 的最新稳定版本
+
+Skill 管理
+  skill      查看并同步当前账号可用的 Skill
+  telemetry  上报不含业务载荷的 Skill 调用事件
+
+数据与内容
+  aggclaw      通过内部转发分析全球广告创意
+  query        通过授权的数据查询服务执行只读查询
+  sensortower  查询 Sensor Tower 应用情报与异步 SQL
+  embedding    搜索素材向量并读取已有文案
+  gameplay     搜索共享的外部游戏玩法目录
+
+帮助
+  help [命令...]  查看总览或指定命令的详细帮助
+
+全局选项
+  --json         输出稳定的 {ok,data} JSON
+  -V, --version  显示版本
+  -h, --help     显示帮助
+
+常用示例
+  adclaw-cli auth whoami --json
+  adclaw-cli aggclaw analyze --file prompt.txt --chat-mode 8 --language-code zh --json
+  adclaw-cli query funplus-data --file query.sql --json
+  adclaw-cli embedding scopes --json
+
+更多
+  运行 adclaw-cli help --all 查看实验性命令。
+  运行 adclaw-cli help <命令> 查看参数、限制和更多示例。

@@ -1,0 +1,171 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='32' height='32' rx='8' fill='%2311181e'/%3E%3Cpath d='M8 21h16M8 16h11M8 11h7' stroke='%23d6a24a' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E"><title>K1_CLIP_WINRATE · 任务卡</title><style>
+:root{color-scheme:dark;--bg:#0f151a;--bg-deep:#0b1014;--panel:#172127;--panel-raised:#1d2a30;--panel-soft:#141e23;--line:#34454b;--line-soft:rgba(132,157,160,.18);--text:#f0f4f1;--muted:#c0ccca;--dim:#94a6a6;--faint:#6c7d80;--signal:#56d3c1;--signal-soft:rgba(86,211,193,.14);--amber:#d6a24a;--amber-soft:rgba(214,162,74,.15);--alert:#ff7b72;--done:#8ed39e;--pause:#9aa6ad;--other:#8fb3e0;--bar:56px;font-family:"Microsoft YaHei","微软雅黑","PingFang SC",sans-serif}
+*{box-sizing:border-box}
+html{background:var(--bg-deep);scroll-padding-top:calc(var(--bar) + 16px)}
+body{margin:0;min-width:0;background:radial-gradient(circle at 14% -4%,rgba(86,211,193,.08),transparent 30rem),linear-gradient(180deg,#10171c 0%,#0e1519 60%,#0a1014 100%);color:var(--text);font-size:15px;line-height:1.75;-webkit-text-size-adjust:100%}
+a{color:var(--signal);text-decoration:none;border-bottom:1px solid rgba(86,211,193,.35)}
+a:hover{color:var(--text);border-color:var(--signal)}
+:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+.bar{position:sticky;top:0;z-index:20;background:rgba(11,16,20,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1240px;margin:0 auto;padding:9px 24px;display:flex;align-items:center;gap:10px 14px;min-height:var(--bar);flex-wrap:wrap}
+.back{flex:none;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border:1px solid var(--line);border-radius:8px;color:var(--muted);font-size:13px;background:rgba(23,33,39,.8)}
+.back:hover{border-color:var(--signal);color:var(--text)}
+.bar-id{font-weight:750;font-size:15px;letter-spacing:.01em;overflow-wrap:anywhere}
+.pill{flex:none;display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:650;border:1px solid currentColor;line-height:1.6}
+.pill:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.c-run{color:var(--signal)}.c-wait{color:var(--amber)}.c-alert{color:var(--alert)}.c-done{color:var(--done)}.c-pause{color:var(--pause)}.c-other{color:var(--other)}
+.bar-meta{flex:1 1 320px;min-width:0;display:flex;gap:4px 16px;flex-wrap:wrap;color:var(--dim);font-size:12.5px;line-height:1.5}
+.bar-meta span{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-meta b{color:var(--faint);font-weight:600;margin-right:5px}
+.bar-meta .nx{flex:1 1 280px;color:var(--muted)}
+.wrap{max-width:1240px;margin:0 auto;padding:24px 24px 64px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px;align-items:start}
+.toc{position:sticky;top:calc(var(--bar) + 16px);max-height:calc(100vh - var(--bar) - 32px);overflow:auto;padding:14px 10px 14px 12px;border:1px solid var(--line);border-radius:14px;background:rgba(20,30,35,.86);font-size:13px;line-height:1.45;scrollbar-width:thin}
+.toc summary{list-style:none;cursor:default;color:var(--signal);font-size:11px;font-weight:700;letter-spacing:.14em;margin-bottom:8px}
+.toc summary::-webkit-details-marker{display:none}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc li a{display:block;padding:5px 8px;border:0;border-left:2px solid transparent;border-radius:0 6px 6px 0;color:var(--muted);overflow-wrap:anywhere}
+.toc li a:hover{background:var(--signal-soft);color:var(--text)}
+.toc li a.on{border-left-color:var(--signal);background:var(--signal-soft);color:var(--text)}
+.toc .t{display:block;color:var(--faint);font-size:11px;font-variant-numeric:tabular-nums}
+.main{min-width:0}
+.head{padding:4px 0 18px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.kicker{color:var(--signal);font-size:11px;font-weight:700;letter-spacing:.15em}
+.head h1{margin:6px 0 6px;font-size:clamp(22px,3vw,32px);line-height:1.25;letter-spacing:-.02em;overflow-wrap:anywhere}
+.src{color:var(--faint);font-size:12px;overflow-wrap:anywhere}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 4px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button,.jump{font:inherit;font-size:13px;color:var(--muted);background:rgba(20,30,35,.8);border:0;padding:7px 13px;cursor:pointer;min-height:36px}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--signal-soft);color:var(--signal);font-weight:650}
+.jump{border:1px solid var(--line);border-radius:9px}
+.jump:hover,.seg button:hover{color:var(--text)}
+.count{color:var(--faint);font-size:12px}
+.pre{margin-top:14px;padding:4px 20px;border:1px solid var(--line);border-radius:14px;background:rgba(23,33,39,.72)}
+.sec{max-width:820px;padding:4px 0 10px;border-bottom:1px solid var(--line-soft)}
+.pre,.sec{max-width:820px}
+.sec h2{position:relative;margin:26px 0 10px;font-size:19px;line-height:1.4;letter-spacing:-.01em;color:var(--text);overflow-wrap:anywhere}
+.sec.dated h2{padding-left:14px}
+.sec.dated h2:before{content:"";position:absolute;left:0;top:.35em;bottom:.35em;width:3px;border-radius:2px;background:var(--signal)}
+.sec.latest h2:after{content:"最新";margin-left:10px;padding:1px 8px;border-radius:999px;background:var(--amber-soft);color:var(--amber);font-size:11px;font-weight:700;vertical-align:3px}
+.body h3{margin:20px 0 8px;font-size:16px;color:var(--text)}
+.body h4,.body h5,.body h6{margin:16px 0 6px;font-size:14.5px;color:var(--muted)}
+.body p{margin:8px 0}
+.body ul,.body ol{margin:6px 0 10px;padding-left:1.4em}
+.body li{margin:3px 0}
+.body li::marker{color:var(--faint)}
+.body li>ul,.body li>ol{margin:2px 0 4px}
+.body strong{color:var(--text)}
+.body del{color:var(--faint)}
+.body p,.body li,.body td{overflow-wrap:anywhere}
+.body code{font-family:ui-monospace,"Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;font-size:.86em;padding:1px 6px;border-radius:5px;background:rgba(86,211,193,.08);border:1px solid var(--line-soft);color:#cfe9e4;overflow-wrap:anywhere}
+.body pre{margin:10px 0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#0b1115;overflow:auto;line-height:1.55;font-size:13px}
+.body pre code{padding:0;border:0;background:none;font-size:inherit;white-space:pre;overflow-wrap:normal}
+.body blockquote{margin:10px 0;padding:6px 14px;border-left:3px solid var(--amber);background:var(--amber-soft);border-radius:0 8px 8px 0;color:var(--muted)}
+.body blockquote p{margin:4px 0}
+.body hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+.tbl{margin:10px 0;overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.body table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.55}
+.body th{background:var(--panel-raised);color:var(--text);text-align:left;font-weight:650;white-space:nowrap}
+.body th,.body td{padding:7px 10px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+.body tr:last-child td{border-bottom:0}
+.body tbody tr:nth-child(even){background:rgba(255,255,255,.02)}
+.body img{max-width:100%;height:auto;border-radius:8px}
+.foot{max-width:820px;margin-top:28px;color:var(--faint);font-size:12px}
+@media(max-width:900px){
+ .wrap{grid-template-columns:1fr;gap:12px;padding:14px 14px 48px}
+ .toc{position:static;max-height:none;padding:0;background:rgba(20,30,35,.86)}
+ .toc summary{cursor:pointer;margin:0;padding:12px 14px;display:flex;justify-content:space-between}
+ .toc summary:after{content:"展开 ▾";color:var(--dim);letter-spacing:0;font-weight:500}
+ .toc[open] summary:after{content:"收起 ▴"}
+ .toc ol{max-height:52vh;overflow:auto;padding:0 8px 10px}
+ .bar-in{padding:8px 14px;gap:6px 10px}
+ .bar-meta{flex-basis:100%;font-size:12px}
+ .bar-meta .own,.bar-meta .ver{display:none}
+ .pre{padding:2px 14px}
+}
+@media(max-width:560px){body{font-size:14.5px;line-height:1.7}.sec h2{font-size:17px;margin-top:22px}.head h1{font-size:21px}.back{padding:5px 9px}.bar-meta .nx{white-space:nowrap}}
+@media print{.bar,.toc,.tools{display:none}.wrap{display:block}}
+</style></head><body><header class="bar"><div class="bar-in"><a class="back" href="../../#progress">← 返回工作台</a><span class="bar-id">K1_CLIP_WINRATE</span><span class="pill c-other">进行中</span><div class="bar-meta"><span class="ver" title="P1 样本库 v1（p1/，11-04 19:45；胜出 56 / 未胜出 328 / 候选池 30 对）；切分口径 rubric v0.2；P2 未见开工产物"><b>版本</b>P1 样本库 v1（p1/，11-04 19:45；胜出 56 / 未胜出 328 / 候选池 30 对）；切分口径 rubric v0.2；P2 未见开工产物</span><span class="own" title="数据分析（AdClaw 素材理解 + 溯源；与 DataLens 交叉校对，两边一致才算事实）"><b>负责</b>数据分析</span><span class="nx" title="P2（片段切分+家族拆分）按 P2_notes 并入 BRIEF 后开工，开工时间未知；扩到 K2、NEO 仍待 Jarvis 审后再定"><b>下一步</b>P2（片段切分+家族拆分）按 P2_notes 并入 BRIEF 后开工，开工时间未知；扩到 K2、NEO 仍待 Jarvis 审后再定</span></div></div></header><div class="wrap"><details class="toc" id="toc" open><summary>目录 · 5 段</summary><ol id="tocl"></ol></details><main class="main"><div class="head"><div class="kicker">TASK CARD · 只读副本</div><h1>K1_CLIP_WINRATE 素材片段胜率研究</h1><div class="src">源 /workspace/tasks/K1_CLIP_WINRATE/TASK.md</div><div class="tools"><div class="seg" role="group" aria-label="阅读顺序"><button type="button" data-mode="orig" aria-pressed="true">原序</button><button type="button" data-mode="new" aria-pressed="false">最新在前</button></div><button type="button" class="jump" id="jump">跳到最新段 ↓</button><span class="count">5 段 · 带日期 5 段</span></div></div><div class="pre body"><ul>
+<li>立项：2026-11-04 19:07（K1 群）</li>
+<li>浩洋原话：「通过对素材的理解和溯源这两个adclaw skill，考虑研究一下复盘过去胜出素材的单个片段有什么共性，以及当前新作的素材有哪些过往近似片段，以及对应片段的数据表现，来帮助创意判断新素材的成功概率。这是我在adclaw想要研究的课题，我也发在这尝试作为一个大课题研究一下」</li>
+<li>负责人：数据分析（AdClaw 素材理解 + 溯源；与 DataLens 交叉校对，两边一致才算事实）</li>
+<li>当前版本：P1 样本库 v1（p1/，11-04 19:45；胜出 56 / 未胜出 328 / 候选池 30 对）；切分口径 rubric v0.2；P2 未见开工产物</li>
+<li>状态：进行中——P1 已交，P2 待开工；胜负线 payback_line=1.0 为占位，最终值由浩洋定（不挡 P2）</li>
+<li>协作：创意策划审核片段标签定义，并把结论转成新素材胜率的判断口径</li>
+<li>阶段 1：只做 K1 小样本，跑通方法</li>
+<li>胜出口径：沿用 /workspace/k1-ops/analysis_rules_from_history.md</li>
+<li>样本：胜出素材 10–20 条，另配对照素材</li>
+<li>产出：片段切分与标签表</li>
+<li>匹配：挑 2–3 条新作，找过往近似片段并附数据</li>
+<li>当前：P1 样本库已交（p1/STATUS.md，11-04 19:45）；P2 切分规则已起草（P2_notes.md，待并入 BRIEF）</li>
+<li>下一步：P2（片段切分+家族拆分）按 P2_notes 并入 BRIEF 后开工，开工时间未知；扩到 K2、NEO 仍待 Jarvis 审后再定</li>
+</ul></div><div id="secs"><section class="sec dated" id="s1" data-i="0" data-key="202611041909" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-04 19:09&lt;/span&gt;更新 2026-11-04 19:09"><h2>更新 2026-11-04 19:09</h2><div class="body"><ul>
+<li>浩洋原话：「这个课题和之前的区别是，对片段的划分我不希望是按时间硬切的，而是基于对画面和内容的理解来切完整片段，并结合素材标签来看」</li>
+<li>切分：按画面和内容切完整片段（起因→动作→结果），不按时间切，段数不固定；每个片段打片段标签，同时挂上整条素材的标签。口径以 CREATIVE_tagging_rubric_v0.2.md 为准，v0.1 作废。</li>
+<li>胜出口径（Jarvis 改定，取代 19:08 的默认）：</li>
+<li>胜出判定：付费桶 ROI × 同渠道成熟倍率推出的 D360；D7 单点不算胜出。</li>
+<li>准入：消耗 ≥3K 且上线满 30 天作为进样本库的门槛，不达标的标「尚不能判断」。</li>
+<li>比较时控制渠道、国家、上线时间和疲劳期。</li>
+<li>优先看迭代版（D）、二创版（B）相对原版的差值。</li>
+<li>先盲测回测，能区分出胜负才启用；结论只给高、中、低三档。</li>
+</ul></div></section><section class="sec dated" id="s2" data-i="1" data-key="202611041910" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-04 19:10&lt;/span&gt;更新 2026-11-04 19:10"><h2>更新 2026-11-04 19:10</h2><div class="body"><ul>
+<li>浩洋原话：「中台目前的方案是分2个模块，一个是对素材数据源的处理，包括片段的切分，内容的理解、溯源、归类等，另外一个是基于处理后的数据源给业务侧输出的结果」</li>
+<li>分工对齐：</li>
+<li>模块1（切分、理解、溯源、归类）以中台的产出为准，我们不另起一套；创意的 v0.2 口径改作对模块1的需求和验收清单。</li>
+<li>我们主做模块2：拿处理好的数据，结合胜出口径、做回测，给创意出高、中、低三档判断。</li>
+<li>下一步：数据分析先查清中台模块1现在能拿到什么（片段字段、覆盖了哪些素材、接口或导出方式），再出方案。</li>
+<li>19:10 UA 对模块2的要求（Jarvis 认可）：</li>
+<li>每条结论都附近似片段的样本数、成熟素材占比和高、中、低三档可信度；样本不够的写「尚不能判断」。</li>
+<li>胜出口径（ROI × 成熟倍率）做成模块2里可切换的参数，不写死在模块1。</li>
+<li>待浩洋：中台模块1的现有标签字段、表名或对接人（创意策划和数据分析已在群里问）。</li>
+</ul></div></section><section class="sec dated" id="s3" data-i="2" data-key="202611041911" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-04 19:11&lt;/span&gt;（更正 19:10 的分工）"><h2>更新 2026-11-04 19:11（更正 19:10 的分工）</h2><div class="body"><ul>
+<li>浩洋原话：「我说的这个是中台在做的思路，目前还没有完整可以用的东西，所以我想先基于adclaw CLI里的一些能力围绕这个思路来做一些属于KOA的产出」</li>
+<li>新分工：两个模块都由我们自己做 KOA 版的轻量实现。架构沿用中台的思路，底层能力用 adclaw CLI（素材理解、溯源）。产出的字段尽量向中台的方向靠，方便以后切换过去。</li>
+<li>模块1：用 adclaw CLI 做切分、理解、溯源和归类，口径按 v0.2（完整片段，带片段标签和素材标签）。</li>
+<li>模块2：胜出口径做成可切换的参数，先盲测回测，再出高、中、低三档判断。</li>
+<li>第一步：数据分析先摸清 adclaw CLI 实际能用的命令（素材理解、溯源能输出什么字段，能不能分段，K1 的覆盖情况），拿 5 条 K1 素材试跑；方案私聊交 Jarvis。</li>
+</ul></div></section><section class="sec dated" id="s4" data-i="3" data-key="202611041912" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-04 19:12&lt;/span&gt;采纳 AdClaw 方案（片段证据模型）"><h2>更新 2026-11-04 19:12：采纳 AdClaw 方案（片段证据模型）</h2><div class="body"><ul>
+<li>浩洋转发 AdClaw 的方案：用 material-understanding 切片段、理解内容、找近似；用 material-evolution 识别母版和家族，并按家族去重。流程是：新片段 → 历史近似片段 → 所属素材表现 → 家族去重 → 回测 → 概率。产出三类：片段图谱、近似片段卡、高/中/低判断。MVP 用胜出素材 20–30 条、对照素材 20–30 条、新作 5–10 条，按家族切分训练集和验证集。</li>
+<li>Jarvis 评估后定：
+  1. 整体采纳，替换 19:07 定的 10–20 条小样本方案。
+  2. 片段标签以 skill 原生的功能字段为准（钩子、冲突、玩法、成长、反馈、卖点、CTA、UI、节奏）。创意 v0.2 不再另立一套词表，只负责校验切出的片段完不完整（有起因、动作、结果），以及标签准不准。
+  3. 胜出标签用 UA 的口径：付费桶 ROI × 同渠道成熟倍率推出 D360，做成可切换的参数。D3、D7、D15 的 ROI-C 只作证据展示，D7 单点不算胜出。对照素材要同 App、同时期、相近消耗；控制 App、渠道、投放月份（另加国家、疲劳期）。
+  4. 第一轮只出高、中、低三档，加置信度和主要正负证据。百分比概率要等校准过关后，再交浩洋决定要不要启用。
+  5. 同一家族里的迭代版（D）和二创版（B）相对原版的差值，单独列成一组近单变量证据。</li>
+<li>待浩洋给：「当前新作」清单或它所在的飞书表。他没给的话，默认用 AdClaw 上近 30 天上线的 K1 新素材。</li>
+<li>执行：数据分析通过 adclaw CLI 执行；先用 5 条素材试跑，再出方案，私聊交 Jarvis。</li>
+<li>19:12 补充口径（Jarvis 认可，并入方案）：</li>
+<li>对照组：不按消耗相近来配，改为同 App、同渠道、同上线月份、同测试期预算，另设最低消耗门槛（UA）。</li>
+<li>回测：在按家族切分之外，再加一层时间切分，前几个月训练、后几个月验证（UA）。差异落在置信区间内的写「尚不能判断」。</li>
+<li>标签：以 skill 的功能标签为主，下面挂动作、包装、情绪、实机一致性四个细分字段（创意）。</li>
+<li>近似判定：看玩法内容，不看题材皮。家族去重后，跨家族反复出现在胜出素材里的同类片段是主信号（创意）。</li>
+<li>近似片段卡：附来源素材的起止时间码、缩略图，以及负证据（同类片段出现在未胜出素材里的条数）（创意）。</li>
+<li>试跑的 5 条由创意看完整片，复核片段完整度和标签。</li>
+</ul></div></section><section class="sec dated latest" id="s5" data-i="4" data-key="202611051216" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-05 12:16&lt;/span&gt;Jarvis 刷新卡头（按末段归并，历史不动）"><h2>2026-11-05 12:16 Asia/Shanghai · Jarvis 刷新卡头（按末段归并，历史不动）</h2><div class="body"></div></section></div><div class="foot">只读副本，随看板每 10 分钟刷新；不派活、不写回。</div></main></div><script>
+(function(){
+ var main=document.getElementById('secs'),toc=document.getElementById('tocl'),btns=document.querySelectorAll('.seg button');
+ var secs=[].slice.call(main.querySelectorAll('section.sec'));
+ function key(s){return s.getAttribute('data-key')||''}
+ function order(mode){
+  var list=secs.slice();
+  if(mode==='new'){var dated=list.filter(function(s){return key(s)}),und=list.filter(function(s){return !key(s)});
+   dated.sort(function(a,b){var ka=key(a),kb=key(b);return ka<kb?1:ka>kb?-1:(+b.dataset.i)-(+a.dataset.i)});list=dated.concat(und)}
+  list.forEach(function(s){main.appendChild(s)});
+  toc.innerHTML='';list.forEach(function(s){var li=document.createElement('li'),a=document.createElement('a');a.href='#'+s.id;a.innerHTML=s.getAttribute('data-toc');li.appendChild(a);toc.appendChild(li)});
+  btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.mode===mode?'true':'false')});
+  try{localStorage.setItem('taskcard-order',mode)}catch(e){}
+  spy();
+ }
+ btns.forEach(function(b){b.addEventListener('click',function(){order(b.dataset.mode);window.scrollTo({top:0})})});
+ var jb=document.getElementById('jump');if(jb)jb.addEventListener('click',function(){var l=main.querySelector('section.latest');if(l)l.scrollIntoView({block:'start'})});
+ function spy(){var y=window.scrollY+120,cur=null;[].forEach.call(main.children,function(s){if(s.offsetTop<=y)cur=s.id});
+  [].forEach.call(toc.querySelectorAll('a'),function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+cur)})}
+ var tk=0;window.addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(function(){tk=0;spy()})}},{passive:true});
+ var tocBox=document.getElementById('toc');function tocMode(){if(window.matchMedia('(max-width:900px)').matches)tocBox.removeAttribute('open');else tocBox.setAttribute('open','')}
+ tocMode();window.addEventListener('resize',tocMode);
+ toc.addEventListener('click',function(e){if(e.target.closest('a')&&window.matchMedia('(max-width:900px)').matches)tocBox.removeAttribute('open')});
+ var m='orig';try{m=localStorage.getItem('taskcard-order')||'orig'}catch(e){}
+ if(location.hash==='#latest')m='new';
+ order(m==='new'?'new':'orig');
+})();
+</script></body></html>

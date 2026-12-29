@@ -1,0 +1,21 @@
+{
+  "result": "FAIL",
+  "session": "01a1d58c-2245-7892-9d0c-7973c65159f5",
+  "stage": "G1_FLAIL",
+  "recorded_at": "2026-11-13T23:41:34.044206+08:00",
+  "failure": "Blender EXCEPTION_ACCESS_VIOLATION during first setup invocation",
+  "mcp_error": "Connection to Blender lost: [WinError 10054]",
+  "host_pid_from_current_host_log": 38808,
+  "host_log": "logs/mcp_host_20261113_233451.log",
+  "host_error_log": "logs/mcp_host_20261113_233451.log.err",
+  "host_error": "EXCEPTION_ACCESS_VIOLATION; Address 0x00007FF7D581B72B; Module blender.exe",
+  "single_process_diagnostic": "After disconnection, one Win32_Process query for blender.exe returned zero rows. No polling.",
+  "setup_attempt": "work/build_flail.py",
+  "last_operation_inferred": "Free original baked rigid-body point cache; exact native crash line not established.",
+  "work_saved": false,
+  "work_sha_unchanged": true,
+  "replacement_blender_started": false,
+  "render_started": false,
+  "playback_started": false,
+  "boundary": "Current session is restricted to the prestarted MCP host; no second Blender was opened."
+}

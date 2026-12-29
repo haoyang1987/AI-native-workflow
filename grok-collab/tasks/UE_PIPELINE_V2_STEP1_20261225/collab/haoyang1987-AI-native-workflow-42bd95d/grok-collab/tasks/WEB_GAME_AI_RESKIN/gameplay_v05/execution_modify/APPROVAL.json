@@ -1,0 +1,65 @@
+{
+  "stage": "MODIFY_V05",
+  "timezone": "Asia/Shanghai",
+  "new_version": "v0.5",
+  "baseline": {
+    "version": "v0.4",
+    "workdir": "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v04_scale",
+    "config_sha256": "9e049b67073ae10849943f6ebe5340948a79127bbb07cb03ff0e764844b524d3",
+    "layout_js_sha256": "7cda0b2651f8b06755e19b5095d1a79156cd5abb75d6110b3ac5f819a83d802d",
+    "art_js_sha256": "2a8eb85c3e5cd4f083a261c83f7b8a2536e85e275f4de651aea0d410314a92d4",
+    "sim_js_sha256": "68ba969e08278bde2120b40ee4a0c7f4a2015015be541a5f26373d0f2b8400e4",
+    "exit_modify_v04_sha256": "4d948e8140e43af989c744a0c23d402bece7b47b00173be218d145dd376b40f0",
+    "approved_runtime_keys_sha256": "6692bf2eeac58582bce9ae276c38056c47527b664e3a574d97722a8a1259a096"
+  },
+  "user_authorizations": [
+    {
+      "jarvis_session_id": "5e70bd5f-a81f-454e-ae5d-468c4aafcecc",
+      "transcript_position": 6993,
+      "user_answer": "墙有点太矮了",
+      "note": "选择卡「006 墙和仓棚这一版可以吗？」浩洋选「还要再改」，原话只提墙，未说仓棚。"
+    },
+    {
+      "jarvis_session_id": "5e70bd5f-a81f-454e-ae5d-468c4aafcecc",
+      "transcript_position": 6997,
+      "kind": "question_card",
+      "prompt": "墙加到 2.40 米可以吗？",
+      "options": [
+        "可以，按 2.40 米改，仓棚和牌楼不动",
+        "我要另定高度（请在回复里说明）"
+      ],
+      "user_answer": "可以，按 2.40 米改，仓棚和牌楼不动"
+    }
+  ],
+  "approved_changes": {
+    "wall_height": {
+      "from": 1.8,
+      "to": 2.4,
+      "note": "可见顶与碰撞顶都是 2.40 m，12 段墙全部到位；砌法可按现有两皮加压顶等比加高，或加一皮"
+    },
+    "do_not_change": [
+      "warehouse formula 0-level roof 3.00, upgrade 3.00+0.42*tier",
+      "paifang 2.94 m",
+      "street houses",
+      "K2 character scale / GLB",
+      "camera_width 10.8",
+      "effective_chain_length_m 2.16",
+      "ball_radii_m",
+      "ball_mass_kg_per_level",
+      "warehouse_upgrade_brick_costs",
+      "brick_capacities"
+    ]
+  },
+  "venue": {
+    "preferred_machine": "BJQJPC-0853",
+    "machineId": "d812de87-cbd5-4df2-999c-d02ba6616ca1",
+    "check_board_next_before_start": true,
+    "board_next_session": "01a21797-0ec4-73a0-86a4-cde27355f0a7",
+    "do_not_write": [
+      "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v04_scale",
+      "C:\\Users\\Administrator\\codex-runs\\board_next",
+      "/Users/zhaohaoyang/Documents/Codex/2026-11-26/web_game_ai_reskin_006_demo_v03/app/",
+      "/workspace/tasks/WORKBENCH_VIZ/RUNNING_BOARD_NEXT.lock"
+    ]
+  }
+}

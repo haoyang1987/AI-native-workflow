@@ -1,0 +1,120 @@
+{
+    "verdict":  "PASS",
+    "checked_at":  "2026-11-23T12:25:46.1470872+08:00",
+    "session_start":  "2026-11-23T12:00:03.8120310+08:00",
+    "checked":  [
+                    {
+                        "path":  "C:\\Users\\Administrator\\k2_ref_library\\ux1_v8_3_2_20261123\\output\\k2_ref_library_v8_3_2.html",
+                        "sha256":  "bc8db484cd9b79c08cfc4263a3864aa28600052ed5fb47e457ff81b8912113d7",
+                        "check":  "本地 HTML 与八条剪法"
+                    },
+                    {
+                        "path":  "C:\\Users\\Administrator\\k2_ref_library\\ux1_v8_3_2_20261123\\output\\VALIDATION.json",
+                        "sha256":  "c87e09a44d74dbcd111c1901ca97f0d2fae65771abc35ee358a078e5ca068270",
+                        "check":  "清单 SHA256 与确定性复建"
+                    },
+                    {
+                        "path":  "C:\\Users\\Administrator\\k2_ref_library\\ux1_v8_3_2_20261123\\output\\PRESERVATION.md",
+                        "sha256":  "0f56b377e5746cda0633078a069568489e933bd5c1702b18ab1874df0832ca13",
+                        "check":  "卡片 ID、来源、日报周次及筛选保留"
+                    },
+                    {
+                        "path":  "C:\\Users\\Administrator\\k2_ref_library\\ux1_v8_3_2_20261123\\output\\VALIDATION.json",
+                        "sha256":  "c87e09a44d74dbcd111c1901ca97f0d2fae65771abc35ee358a078e5ca068270",
+                        "check":  "HTML 结构、重复 ID 与 node --check"
+                    },
+                    {
+                        "path":  "C:\\Users\\Administrator\\k2_ref_library\\ux1_v8_3_2_20261123\\output\\VALIDATION.json",
+                        "sha256":  "c87e09a44d74dbcd111c1901ca97f0d2fae65771abc35ee358a078e5ca068270",
+                        "check":  "锚点、旧外链及八条片源映射"
+                    },
+                    {
+                        "path":  "C:\\Users\\Administrator\\k2_ref_library\\ux1_v8_3_2_20261123\\output\\ENCODING_DIFF.json",
+                        "sha256":  "2b4fda64d158fa3e48c6e05f7b6f2dd9441aa28c6d34ef0b113fc7194720a704",
+                        "check":  "UTF-8 分区统计和平台 v3 差异定位"
+                    },
+                    {
+                        "path":  "C:\\Users\\Administrator\\k2_ref_library\\ux1_v8_3_2_20261123\\output\\BROWSER_VALIDATION.json",
+                        "sha256":  "6a975331ad7c5e9739ebb54d44ad3111da5578d75aa3fa6f43b594c79d49a102",
+                        "check":  "离线 Chrome 交互、刷新和导出断言"
+                    },
+                    {
+                        "path":  "C:\\Users\\Administrator\\k2_ref_library\\ux1_v8_3_2_20261123\\output\\PUBLISH_PREP.md",
+                        "sha256":  "182b97f27ba4da2b4ea1475d8b9a64180b7151bbe6f3eb37a5ad0c224c43de34",
+                        "check":  "发布参数与回读检查"
+                    },
+                    {
+                        "path":  "C:\\Users\\Administrator\\k2_ref_library\\ux1_v8_3_2_20261123\\build_ux1.py",
+                        "sha256":  "c9221fe70ab7323f54387acba07ef81df15914ffe185346aa8be9511bf6e8faf",
+                        "check":  "构建脚本"
+                    },
+                    {
+                        "path":  "C:\\Users\\Administrator\\k2_ref_library\\ux1_v8_3_2_20261123\\verify_ux1_browser.mjs",
+                        "sha256":  "f1c15d3b47f152621c225be949a4ed7196a09692d99c32677abba988a1882730",
+                        "check":  "Chrome 验证脚本"
+                    },
+                    {
+                        "path":  "C:\\Users\\Administrator\\k2_ref_library\\ux1_v8_3_2_20261123\\finalize_ux1.py",
+                        "sha256":  "120b40527fa9e3edcf2dd4c109e0096bf4af2bbd59b1f9e6d84ac50ba2d116dd",
+                        "check":  "收口脚本"
+                    },
+                    {
+                        "path":  "C:\\Users\\Administrator\\k2_ref_library\\ux1_v8_3_2_20261123\\output\\browser_evidence\\v8_3_1_browser_sample.json",
+                        "sha256":  "ebaba0592544d850c862d732ae5c4537be7e95e03eb175773687afc3953c46b6",
+                        "check":  "v8_3_1_browser_sample.json"
+                    },
+                    {
+                        "path":  "C:\\Users\\Administrator\\k2_ref_library\\ux1_v8_3_2_20261123\\output\\browser_evidence\\v8_3_1_browser_sample.csv",
+                        "sha256":  "35d0c0d87ac7d903e47fb5c389c9ac639ba36133eae2729aab025d5628455c45",
+                        "check":  "v8_3_1_browser_sample.csv"
+                    },
+                    {
+                        "path":  "C:\\Users\\Administrator\\k2_ref_library\\ux1_v8_3_2_20261123\\output\\browser_evidence\\w6_86_browser.png",
+                        "sha256":  "655961a16c24d71418b94069c3975535424e23ed5ba31168d091d85192bd5e1d",
+                        "check":  "w6_86_browser.png"
+                    },
+                    {
+                        "path":  "C:\\Users\\Administrator\\k2_ref_library\\ux1_v8_3_2_20261123\\output\\browser_evidence\\v8_3_2_browser_sample.json",
+                        "sha256":  "7ab145da69aa2d022a0b8a6ce2ba63ece1f0044923fa9c0f08a5d049e2fb7df6",
+                        "check":  "v8_3_2_browser_sample.json"
+                    },
+                    {
+                        "path":  "C:\\Users\\Administrator\\k2_ref_library\\ux1_v8_3_2_20261123\\output\\browser_evidence\\v8_3_2_browser_sample.csv",
+                        "sha256":  "96ecfad55815e90ea7382d206dc9be769ac0170209955fd4a24872e4dc3a3962",
+                        "check":  "v8_3_2_browser_sample.csv"
+                    },
+                    {
+                        "path":  "C:\\Users\\Administrator\\k2_ref_library\\ux1_v8_3_2_20261123\\output\\STATUS.md",
+                        "sha256":  "bc8662f20ecdc1db5d77d5fabda64f29ae91fb41424c772a6deb91c68ed60998",
+                        "check":  "本地收口状态"
+                    },
+                    {
+                        "path":  "C:\\Users\\Administrator\\k2_ref_library\\ux1_v8_3_2_20261123\\STATUS.md",
+                        "sha256":  "1465679af136407ad4ae372f1c4b511796ee1b9913b6087aea206df317d3612d",
+                        "check":  "根目录交付证据 STATUS.md"
+                    },
+                    {
+                        "path":  "C:\\Users\\Administrator\\k2_ref_library\\ux1_v8_3_2_20261123\\PRESERVATION.md",
+                        "sha256":  "0f56b377e5746cda0633078a069568489e933bd5c1702b18ab1874df0832ca13",
+                        "check":  "根目录交付证据 PRESERVATION.md"
+                    },
+                    {
+                        "path":  "C:\\Users\\Administrator\\k2_ref_library\\ux1_v8_3_2_20261123\\VALIDATION.json",
+                        "sha256":  "c87e09a44d74dbcd111c1901ca97f0d2fae65771abc35ee358a078e5ca068270",
+                        "check":  "根目录交付证据 VALIDATION.json"
+                    },
+                    {
+                        "path":  "C:\\Users\\Administrator\\k2_ref_library\\ux1_v8_3_2_20261123\\PUBLISH_PREP.md",
+                        "sha256":  "182b97f27ba4da2b4ea1475d8b9a64180b7151bbe6f3eb37a5ad0c224c43de34",
+                        "check":  "根目录交付证据 PUBLISH_PREP.md"
+                    },
+                    {
+                        "path":  "C:\\Users\\Administrator\\k2_ref_library\\ux1_v8_3_2_20261123\\GATE_REPAIR.md",
+                        "sha256":  "4aeed509d1bbb9f8c0b2b853c128112b17a6a8e85b60a705da1677d3a3733d1b",
+                        "check":  "根目录交付证据 GATE_REPAIR.md"
+                    }
+                ],
+    "fails":  [
+
+              ]
+}

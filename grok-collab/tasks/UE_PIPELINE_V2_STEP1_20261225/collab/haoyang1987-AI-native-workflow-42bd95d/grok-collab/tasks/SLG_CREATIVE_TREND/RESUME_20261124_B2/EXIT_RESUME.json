@@ -1,0 +1,331 @@
+{
+  "stage": "RESUME_20261124_B2",
+  "result": "PARTIAL",
+  "required_rank_goal": "COMPLETE",
+  "mandatory_completed": 9,
+  "mandatory_requested": 9,
+  "optional_requested": 2,
+  "optional_completed": 2,
+  "completion_reason": "必做榜深与本轮选片已完成。研究查询、原片均已达到授权上限，其他内容仍有待判。未独立 runner 验证。",
+  "session": "01a07190-b4f6-77d1-8dae-fec4f1f4e7c0",
+  "turn_id": "01a20dda-4547-77a2-885b-c8179276e160",
+  "pid": 83449,
+  "requested": {
+    "model": "gpt-6.2-astra",
+    "effort": "ultra",
+    "service_tier": "default"
+  },
+  "actual": {
+    "model": "gpt-6.2-astra",
+    "effort": "max",
+    "service_tier": null
+  },
+  "speed_evidence": "本轮 turn_context 未披露速度",
+  "started_at": "2026-11-24T22:00:17+08:00",
+  "deadline": "2026-11-24T23:30:17+08:00",
+  "finished_at": "2026-11-24T22:26:35+08:00",
+  "elapsed_seconds": 1578,
+  "queue_excluded": true,
+  "root": "/Users/zhaohaoyang/Documents/Codex/2026-11-19/slg-ai-slg/RESUME_20261124_B2",
+  "usage": {
+    "rank_lookups": 11,
+    "media_catalog_queries": 1,
+    "research_queries": 12,
+    "max_queries": 12,
+    "new_full_files": 20,
+    "max_new_full_files": 20,
+    "new_media_seconds": 1108.51,
+    "new_paid_orders": 0
+  },
+  "coverage": {
+    "mandatory": 9,
+    "mandatory_top20": 9,
+    "optional": 2,
+    "all_receipts": 48,
+    "all_full20": 38,
+    "total_ranked": 818,
+    "delta_ranked": 211
+  },
+  "new_boards": {
+    "rows": 220,
+    "unique_ids": 114,
+    "authorized_media_ids": 114,
+    "known_form_rows": 91,
+    "unknown_rows": 129,
+    "unknown_distinct_ids": 64,
+    "baseline_form_reused_rows": 47,
+    "new_review_applied_to_rows": 44
+  },
+  "prior_result": "PARTIAL",
+  "frozen_inputs_before_after_match": true,
+  "validation": {
+    "independent_runner": false,
+    "status": "未独立runner验证",
+    "author_check": {
+      "path": "evidence/LOCAL_CHECK.json",
+      "sha256": "0ab87bcc16e83055f1b38f6e9580ba494bdf34f5687f1d9dd3bab1a9ef18ac26",
+      "bytes": 1183
+    },
+    "indexed_evidence_paths": 381
+  },
+  "remaining": [
+    "本轮 11 榜的 129 个榜位尚无内容判断，对应 64 个不同素材 ID。",
+    "Facebook 有 7 格仍为原前缀。Viking Rise 的 AppLovin 三格母池自然不足 20，已取全。",
+    "缺创意级消耗、转化、成熟回收与可验证制作工艺。"
+  ],
+  "next_minimum_if_authorized": "补 Total Battle 2026-10 美国 iOS Facebook 第 4–20 位，以同 ID 复用八、九月已有判断。",
+  "files": [
+    {
+      "path": "RESUME_FINDINGS.html",
+      "sha256": "51a36de23ce3fd13b23e9ddf993b608ef2b9c73849ee85b0f26051d2cc430ac9",
+      "bytes": 70750
+    },
+    {
+      "path": "REUSE_GAPS.csv",
+      "sha256": "0220261208318b1727dc77b9a056939335978407b5259d63660633f2bdf8c72d",
+      "bytes": 13563
+    },
+    {
+      "path": "REUSE_GAPS.json",
+      "sha256": "ffd70c8c046552d647b0a130fdfc3f6f04869d1c1c2267f5c9c558a2b6180261",
+      "bytes": 66853
+    },
+    {
+      "path": "STATUS.md",
+      "sha256": "709a37ded2f52007533ecc606255c4c91f7eb5abb7be96118fc92beffe0926ed",
+      "bytes": 1795
+    },
+    {
+      "path": "HEADER.json",
+      "sha256": "78a19ac8923b0a4f5685ad29ab1c7e66745f84cd992032fd4a6f7d97b2bacdc3",
+      "bytes": 1334
+    },
+    {
+      "path": "BRIEF_RESUME_B2_20261124.md",
+      "sha256": "6c71db8cb42129aa08b2d404209e37cd35f38449a24da27a55100ff01ee5298c",
+      "bytes": 7676
+    },
+    {
+      "path": "查询台账.jsonl",
+      "sha256": "2d999c2ae4c7f3504a6d98c20862dbb75693ce2df4df07a225f3e06297cf2a2d",
+      "bytes": 1327
+    },
+    {
+      "path": "原片台账.jsonl",
+      "sha256": "b1d1d929ba6d25a7bd4b681e449dedd2bcf60ed520815c9ca5929bd873d7d44e",
+      "bytes": 2631
+    },
+    {
+      "path": "evidence/必做格补采前.csv",
+      "sha256": "d14594f026b64b4e46ed59fc8574ab7bae8cc1e5f76b5e2a58acf60e9f697cda",
+      "bytes": 633
+    },
+    {
+      "path": "evidence/11格原始顺位核对.csv",
+      "sha256": "9e585792c3ab709deb1a6c61bede5d0834e35a3e9bd411a4306808179fc08131",
+      "bytes": 2196
+    },
+    {
+      "path": "evidence/12次查询回执.csv",
+      "sha256": "52dd0dfd2e36b5db91a071f6fc1ee107c617f5db36f96eef1819d4f17618543e",
+      "bytes": 4096
+    },
+    {
+      "path": "evidence/全部可复核榜位.csv",
+      "sha256": "8b3f483d39c68fa32224b9c91373dcd74788933d80b7b1671c1ac4f15b42b7d5",
+      "bytes": 418211
+    },
+    {
+      "path": "evidence/本轮11格逐条依据.csv",
+      "sha256": "017e14ed1da2e7dcff77de2eab2189e24bc3e2edd5d8e9c6a95dc1fb5f09b93b",
+      "bytes": 141741
+    },
+    {
+      "path": "evidence/各格前3与4到20.csv",
+      "sha256": "7dac1ecb0a06b3e1d4f7fa0e769eb4954fba72128c75bd4414d3c2f545d5dad6",
+      "bytes": 6777
+    },
+    {
+      "path": "evidence/各格七类直接玩法.csv",
+      "sha256": "47438b78a04a9da24c051e10a2a94da95e2a17263e4bdf27f369528ab62e89de",
+      "bytes": 3622
+    },
+    {
+      "path": "evidence/各格四种结构.csv",
+      "sha256": "4b362c745f0768b7edf6aeec8461c4ae802c83f46763a59effa593f4a73593a2",
+      "bytes": 11443
+    },
+    {
+      "path": "evidence/跨月同ID.csv",
+      "sha256": "7be69f12387da5c628c339f6fa49f262ecf68e03a07adf334cdd4db0d1bbb061",
+      "bytes": 3049
+    },
+    {
+      "path": "evidence/本轮选片.csv",
+      "sha256": "ce4f281c98bd1f8ea900743c11f2c2e58b82e93e001502fe357cb24af190b3b9",
+      "bytes": 5332
+    },
+    {
+      "path": "evidence/原片解码回执.csv",
+      "sha256": "b4fca5aeab3439ff25384a7d64183c932a8867771d6410ea2e89ff243d5e6476",
+      "bytes": 5820
+    },
+    {
+      "path": "evidence/新片人工判读.tsv",
+      "sha256": "c2d5618cb74a19f4762e335e835ffe1a6220954a34acebd39ee83124716f7b1d",
+      "bytes": 5723
+    },
+    {
+      "path": "evidence/版式自检.json",
+      "sha256": "1d9328690b49e4efc735d7a8027d5b2bcdf6c1dfd253a48ee7dcf06a906379de",
+      "bytes": 2525
+    },
+    {
+      "path": "evidence/LOCAL_CHECK.json",
+      "sha256": "0ab87bcc16e83055f1b38f6e9580ba494bdf34f5687f1d9dd3bab1a9ef18ac26",
+      "bytes": 1183
+    },
+    {
+      "path": "evidence/证据文件SHA256.csv",
+      "sha256": "33de237f62a5dcf7c00024e229b02f9f07f2c94c472601c45e9121051033411e",
+      "bytes": 43261
+    }
+  ],
+  "findings": [
+    {
+      "observation": "9 个必做榜及 2 个余量榜全部达到 20。原有的三组前三均与新快照保持逐 ID 同序。",
+      "evidence": [
+        {
+          "path": "evidence/11格原始顺位核对.csv",
+          "sha256": "9e585792c3ab709deb1a6c61bede5d0834e35a3e9bd411a4306808179fc08131",
+          "bytes": 2196
+        },
+        {
+          "path": "evidence/12次查询回执.csv",
+          "sha256": "52dd0dfd2e36b5db91a071f6fc1ee107c617f5db36f96eef1819d4f17618543e",
+          "bytes": 4096
+        },
+        {
+          "path": "REUSE_GAPS.csv",
+          "sha256": "0220261208318b1727dc77b9a056939335978407b5259d63660633f2bdf8c72d",
+          "bytes": 13563
+        }
+      ]
+    },
+    {
+      "observation": "Kingshot 十月前 20 为 10 条直接玩法、7 条人物剧情、3 条出镜讲解。第 4–20 位分别为 8、6、3 条。",
+      "evidence": [
+        {
+          "path": "evidence/本轮11格逐条依据.csv",
+          "sha256": "017e14ed1da2e7dcff77de2eab2189e24bc3e2edd5d8e9c6a95dc1fb5f09b93b",
+          "bytes": 141741
+        },
+        {
+          "path": "evidence/各格前3与4到20.csv",
+          "sha256": "7dac1ecb0a06b3e1d4f7fa0e769eb4954fba72128c75bd4414d3c2f545d5dad6",
+          "bytes": 6777
+        },
+        {
+          "path": "raw/AGG/01_Kingshot_原始返回.md",
+          "sha256": "539a2e2509a2de7090c18343f0bf7756b53bb2e86a9f62a8a9fab9235bbda7fb",
+          "bytes": 5060
+        },
+        {
+          "path": "evidence/镜头放大/B02.jpg",
+          "sha256": "38df920c59a1ca692a92296ce8adf7f2d29618aba7a8c9043fdacf02bd17cf28",
+          "bytes": 125840
+        }
+      ]
+    },
+    {
+      "observation": "Viking 三月 20 个 ID 和顺位均相同且累计曝光均封顶。X-Clash 相邻月重合 15、13，三月共同 11 个。",
+      "evidence": [
+        {
+          "path": "evidence/跨月同ID.csv",
+          "sha256": "7be69f12387da5c628c339f6fa49f262ecf68e03a07adf334cdd4db0d1bbb061",
+          "bytes": 3049
+        },
+        {
+          "path": "evidence/11格原始顺位核对.csv",
+          "sha256": "9e585792c3ab709deb1a6c61bede5d0834e35a3e9bd411a4306808179fc08131",
+          "bytes": 2196
+        },
+        {
+          "path": "raw/AGG/04_Viking_X_10_原始返回.md",
+          "sha256": "b8a876a5253a54df9e067003a2895b39424c22082503f798a3506acd48ec5ffb",
+          "bytes": 10138
+        }
+      ]
+    },
+    {
+      "observation": "Lords 的同局改攻、Viking 的引水解除短缺、Total 的跑道长短变体、X-Clash 的同题重画均有时码。",
+      "evidence": [
+        {
+          "path": "evidence/新片人工判读.tsv",
+          "sha256": "c2d5618cb74a19f4762e335e835ffe1a6220954a34acebd39ee83124716f7b1d",
+          "bytes": 5723
+        },
+        {
+          "path": "evidence/各格四种结构.csv",
+          "sha256": "4b362c745f0768b7edf6aeec8461c4ae802c83f46763a59effa593f4a73593a2",
+          "bytes": 11443
+        },
+        {
+          "path": "evidence/原片解码回执.csv",
+          "sha256": "b4fca5aeab3439ff25384a7d64183c932a8867771d6410ea2e89ff243d5e6476",
+          "bytes": 5820
+        },
+        {
+          "path": "evidence/正文分镜/B06.jpg",
+          "sha256": "9b12af64e47c90f521dceabd196427f6915bedda4b8aed17532899f2cde6687a",
+          "bytes": 45181
+        },
+        {
+          "path": "evidence/镜头放大/B11.jpg",
+          "sha256": "b4277bb596c7311e246a3f5c19f3a4041080421469a3db5950828d94f28230df",
+          "bytes": 173222
+        },
+        {
+          "path": "evidence/正文分镜/B13.jpg",
+          "sha256": "c5c146026dcb33c2de6edb16dff473df28ade1d1543510c1b07ddcd334833d06",
+          "bytes": 46125
+        },
+        {
+          "path": "evidence/镜头放大/B20.jpg",
+          "sha256": "ccdf913809580b414fc688dcba6fa2ecdfb2e17d5771455dda9071b1b4d062c1",
+          "bytes": 130913
+        },
+        {
+          "path": "../RESUME_20261124/raw/原片/F26.mp4",
+          "sha256": "72535ce032daf2f0b4c9fc9559eb9d2510f16f355fc76b36d9789331514877ae",
+          "bytes": 6343599
+        }
+      ]
+    },
+    {
+      "observation": "11 榜 220 席，91 席主形式可判，129 席待判。AppLovin 沿用原月内 SOV 榜，两库不合算效果。",
+      "evidence": [
+        {
+          "path": "evidence/本轮11格逐条依据.csv",
+          "sha256": "017e14ed1da2e7dcff77de2eab2189e24bc3e2edd5d8e9c6a95dc1fb5f09b93b",
+          "bytes": 141741
+        },
+        {
+          "path": "evidence/各格七类直接玩法.csv",
+          "sha256": "47438b78a04a9da24c051e10a2a94da95e2a17263e4bdf27f369528ab62e89de",
+          "bytes": 3622
+        },
+        {
+          "path": "REUSE_GAPS.csv",
+          "sha256": "0220261208318b1727dc77b9a056939335978407b5259d63660633f2bdf8c72d",
+          "bytes": 13563
+        },
+        {
+          "path": "../RESUME_20261124/REUSE_GAPS.csv",
+          "sha256": "3bdc11e310348e2960e704a48bd173d2b410a5a6b13f41fa2debf096a9a51a72",
+          "bytes": 12973
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "result": "PASS",
+  "session": "01a210f7-a921-7253-ba6d-bf0ba56ae125",
+  "stage": "DEMO",
+  "hop": 1,
+  "build": "006-v0.1-16db29ae4914",
+  "finished_at": "2026-11-25T12:50:25+08:00",
+  "evidence": [
+    {
+      "check": "离线单文件试玩",
+      "path": "out/index.html",
+      "sha256": "e1e55d38baabb61ac5d05a2a9e517c5cc7af260885b6a7912a1435cd87950822"
+    },
+    {
+      "check": "独立工程、试玩与双通道样例压缩包",
+      "path": "out/WEB_GAME_AI_RESKIN_006_v0.1.zip",
+      "sha256": "a8256d9375631f5afece98f46b7722a627b708c46bac1659884dee630a87bf5e"
+    },
+    {
+      "check": "简体中文操作说明",
+      "path": "out/README.md",
+      "sha256": "ecf6cd336bd2336f28bfa76291a2d4f5255e95ceb6e1c957acd30203a0945513"
+    },
+    {
+      "check": "三份只读输入指纹",
+      "path": "evidence/reference.sha256",
+      "sha256": "a26815a72ea056b7032acbb87c71ff6eb2e632eb7a65aa724ce72dce0049a660"
+    },
+    {
+      "check": "残砖挡路与横移通过的输入复算",
+      "path": "evidence/passage.json",
+      "sha256": "c7925d9c43351cad79bd9898eb587696b5250dee3aae2a118cb4ad7b80b9ae6a"
+    },
+    {
+      "check": "固定步长、物理锚链与因果对照",
+      "path": "evidence/physics.json",
+      "sha256": "977bb18bba72d658a945a1dad5eed99fe576c851baed3833436de69bfe155da1"
+    },
+    {
+      "check": "压缩包展开逐文件比对",
+      "path": "evidence/portable.json",
+      "sha256": "4318f59f927c2dfda43648b6bcf3eed46dd6b0aec71e1fc8514755eb21eaa3de"
+    },
+    {
+      "check": "本地启动命令实测",
+      "path": "evidence/local-start.json",
+      "sha256": "6a3dfe253e9b5932ab35c72d9685ce8b0b417471eb85e1e9e1dd215706be7f73"
+    },
+    {
+      "check": "五个环节的浏览器截图联览",
+      "path": "evidence/sequence.jpg",
+      "sha256": "a81d408d33071c6e15f68d2715d4f79c303d0d6580bb719e83f2c04cf7d826ad"
+    },
+    {
+      "check": "真实浏览器运行与下载检查",
+      "path": "evidence/browser/report.json",
+      "sha256": "ddb71466cb8ea78e2c29a38d89c74ec84405d69974487b71bb1df3bb1ac34c99"
+    },
+    {
+      "check": "浏览器版本与目标环境限制",
+      "path": "evidence/browser/environment.json",
+      "sha256": "ef134c8bf0765ba039177028056b5ec6f4f8596276222d851abdba982c783e53"
+    },
+    {
+      "check": "本机桌面 Chrome 启动诊断",
+      "path": "evidence/system-chrome.json",
+      "sha256": "3385110e536193772f283df8b9aa0d987d76e3ee2e5c558fb546cb7dc598d1ee"
+    },
+    {
+      "check": "录入 HUD 与清洁切换的编码验证",
+      "path": "evidence/record-hud/report.json",
+      "sha256": "9b428cc452b408bac85f0f12ce3725c9f96ad6317d4ee0593600b124e80c5677"
+    },
+    {
+      "check": "同一 WebM 解码帧的 HUD 开关对照",
+      "path": "evidence/record-hud/video-hud-on-off-on.png",
+      "sha256": "18865ab33806e5f30a75402ab4fb8e185856922533d086fcca16a5b91ecd0ee3"
+    },
+    {
+      "check": "操作台与 HUD",
+      "path": "evidence/browser/hud.png",
+      "sha256": "ce8d9ae30b54f0033f4d44f0f8f1e83bd5b209f17630eec4916c1a818b52549e"
+    },
+    {
+      "check": "9:16 清洁视图",
+      "path": "evidence/browser/clean.png",
+      "sha256": "3de7f805bcdc8ff75cb00d74f106dcf966fa6bc7c9da572257b96b2d4dd9dea5"
+    },
+    {
+      "check": "空闲垂链",
+      "path": "evidence/browser/idle.png",
+      "sha256": "e21839ad94dabae85df95cace6bf9fd6a94e960ec9c86817a2f38f8acc2ce321"
+    },
+    {
+      "check": "运动中链球展开",
+      "path": "evidence/browser/swing.png",
+      "sha256": "5f2664f09119057489b5642bed29295f231ce7b58cf06f5f3c330ebf65d3bf76"
+    },
+    {
+      "check": "外墙碰撞破口",
+      "path": "evidence/browser/wall.png",
+      "sha256": "bb9431dee92a2494500e69bb4f535cbca3aa9a74fb8f5c6a18b4f50b5595d0ce"
+    },
+    {
+      "check": "柜体撞碎",
+      "path": "evidence/browser/furniture.png",
+      "sha256": "26a36ccaef12e9724e215f7c448ab75e4ae85cd65f362e42f13496c8f588ed6d"
+    },
+    {
+      "check": "幸存者与获救反馈",
+      "path": "evidence/browser/rescue.png",
+      "sha256": "ee37d4cddca83c28995ae7e3c30b9dde5f0ce12e1c31ec5c1d4e1d184e2cd0fa"
+    },
+    {
+      "check": "脚本中途原地接管的输入与位置",
+      "path": "evidence/browser/takeover.json",
+      "sha256": "8a3568fb17f58727afa09bbe516e2aafe77f283757086155f465bdb75f7e9315"
+    },
+    {
+      "check": "两份日志重载与漂移",
+      "path": "evidence/browser/replay-drift.json",
+      "sha256": "cec69d949dc004484846bfad23d355cb2a7844cfaaf5e599f2212249245701d0"
+    },
+    {
+      "check": "静置、只走与甩球的输入因果",
+      "path": "evidence/browser/input-causality.json",
+      "sha256": "0ad66d11cfc052ea85fc48e711706a576027e3e5cb6a850dab5a3aebe0afed52"
+    },
+    {
+      "check": "触屏模拟救援画面",
+      "path": "evidence/browser/touch.png",
+      "sha256": "29009262c87d0e619aa6faf88de04bee81797605d55a57b469181b56280d86ea"
+    },
+    {
+      "check": "触屏模拟输入",
+      "path": "evidence/browser/touch-inputs.json",
+      "sha256": "8021dc48b586d00d6181b2e1558489f1f066b924c7658403f20f57ca5163f1c7"
+    },
+    {
+      "check": "手动WebM 原始下载",
+      "path": "evidence/browser/manual.webm",
+      "sha256": "2dcaef14d4e24fd1967edbe30b128c22aadb4221c401164d50accb7c5cde03fb"
+    },
+    {
+      "check": "手动H.264 预览",
+      "path": "evidence/browser/manual.mp4",
+      "sha256": "01b2bbebd81ce4cc0d5e1f5f82b638466762a814c8a0ee483e7e0d31059bc5fc"
+    },
+    {
+      "check": "手动录制配套操作日志",
+      "path": "evidence/browser/manual-inputs.json",
+      "sha256": "58d5611df22271351925f897353441cdf0b50e66eb3f72c792f32d81752bef7c"
+    },
+    {
+      "check": "自动WebM 原始下载",
+      "path": "evidence/browser/auto.webm",
+      "sha256": "ec7295aa6b6921eab019af836f3f92e5381add8dccae39cef246dc339694ff8b"
+    },
+    {
+      "check": "自动H.264 预览",
+      "path": "evidence/browser/auto.mp4",
+      "sha256": "efe3fd0e43e7299dfed119a19980408a64b2ee904805aa88e47c91c74b9497d2"
+    },
+    {
+      "check": "自动录制配套操作日志",
+      "path": "evidence/browser/auto-inputs.json",
+      "sha256": "1d696df002590b333742dec1d86f210178ba59e958ffd35eae27f2bc05fb7a8e"
+    },
+    {
+      "check": "产物与原始证据 SHA-256 清单",
+      "path": "evidence/SHA256SUMS.txt",
+      "sha256": "59564484daaa4f874bb055386ce5319e77f576ce0cf304e9cb490510a6808266"
+    },
+    {
+      "check": "中文阶段状态与限制",
+      "path": "STATUS.md",
+      "sha256": "b2039e35a7fce1592c43a9c4371ab88cce89f85baa66646ec0e0ec872d5392cf"
+    }
+  ],
+  "remaining": [
+    "待 Jarvis 核收及浩洋在桌面 Chrome 实拖确认。",
+    "本机桌面 Chrome 158 在当前执行环境启动时 SIGABRT。实测为 Chromium Headless Shell 141；手机真机、硬件 GPU 帧率和跨平台回放漂移未验证。"
+  ]
+}

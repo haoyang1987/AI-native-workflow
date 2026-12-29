@@ -1,0 +1,788 @@
+{
+  "schema": "koa_overlay_crossing_check_v2",
+  "path_source": "r2/qa/paths.json",
+  "method": "evaluated mesh triangle XY footprint sampled every <=0.025m; not bbox-only",
+  "capsule_z_interval_m": [
+    0.1,
+    1.9
+  ],
+  "segments": [
+    {
+      "track": "track2",
+      "segment": "A",
+      "blend": "C:\\Users\\Administrator\\koa_18149u01\\r2\\scene\\r2_track2_A.blend",
+      "crossings": [
+        {
+          "role": "hero",
+          "actor_index": 0,
+          "object": "SITE_SIDEWALK",
+          "frame_intervals": [
+            [
+              1,
+              45
+            ],
+            [
+              45,
+              60
+            ],
+            [
+              60,
+              120
+            ],
+            [
+              120,
+              165
+            ],
+            [
+              165,
+              210
+            ],
+            [
+              210,
+              225
+            ],
+            [
+              225,
+              270
+            ],
+            [
+              270,
+              300
+            ]
+          ],
+          "world_bbox": {
+            "min": [
+              -4.800000190734863,
+              -3.200000047683716,
+              -0.07000000029802322
+            ],
+            "max": [
+              39.99405288696289,
+              35.5,
+              0.01000000536441803
+            ]
+          },
+          "ground_classification": true,
+          "ground_classification_json": true,
+          "collision_audit_obstacle": false,
+          "capsule_z_overlap_0.10_1.90": false
+        },
+        {
+          "role": "hero",
+          "actor_index": 0,
+          "object": "ROAD_SOUTH",
+          "frame_intervals": [
+            [
+              1,
+              45
+            ],
+            [
+              45,
+              60
+            ],
+            [
+              60,
+              120
+            ],
+            [
+              120,
+              165
+            ],
+            [
+              165,
+              210
+            ],
+            [
+              210,
+              225
+            ],
+            [
+              225,
+              270
+            ],
+            [
+              270,
+              300
+            ]
+          ],
+          "world_bbox": {
+            "min": [
+              5.300037384033203,
+              -3.5,
+              -0.020000003278255463
+            ],
+            "max": [
+              16.862167358398438,
+              15.429354667663574,
+              0.040000006556510925
+            ]
+          },
+          "ground_classification": true,
+          "ground_classification_json": true,
+          "collision_audit_obstacle": false,
+          "capsule_z_overlap_0.10_1.90": false
+        },
+        {
+          "role": "hero",
+          "actor_index": 0,
+          "object": "ROAD_MOUTH",
+          "frame_intervals": [
+            [
+              1,
+              45
+            ],
+            [
+              45,
+              60
+            ],
+            [
+              60,
+              120
+            ],
+            [
+              120,
+              165
+            ]
+          ],
+          "world_bbox": {
+            "min": [
+              5.5,
+              -3.5999999046325684,
+              -0.020000003278255463
+            ],
+            "max": [
+              12.0,
+              -0.800000011920929,
+              0.040000006556510925
+            ]
+          },
+          "ground_classification": true,
+          "ground_classification_json": true,
+          "collision_audit_obstacle": false,
+          "capsule_z_overlap_0.10_1.90": false
+        },
+        {
+          "role": "enemy_0",
+          "actor_index": 0,
+          "object": "SITE_SIDEWALK",
+          "frame_intervals": [
+            [
+              1,
+              45
+            ],
+            [
+              45,
+              120
+            ],
+            [
+              120,
+              169
+            ]
+          ],
+          "world_bbox": {
+            "min": [
+              -4.800000190734863,
+              -3.200000047683716,
+              -0.07000000029802322
+            ],
+            "max": [
+              39.99405288696289,
+              35.5,
+              0.01000000536441803
+            ]
+          },
+          "ground_classification": true,
+          "ground_classification_json": true,
+          "collision_audit_obstacle": false,
+          "capsule_z_overlap_0.10_1.90": false
+        },
+        {
+          "role": "enemy_0",
+          "actor_index": 0,
+          "object": "ROAD_SOUTH",
+          "frame_intervals": [
+            [
+              1,
+              45
+            ],
+            [
+              45,
+              120
+            ],
+            [
+              120,
+              169
+            ]
+          ],
+          "world_bbox": {
+            "min": [
+              5.300037384033203,
+              -3.5,
+              -0.020000003278255463
+            ],
+            "max": [
+              16.862167358398438,
+              15.429354667663574,
+              0.040000006556510925
+            ]
+          },
+          "ground_classification": true,
+          "ground_classification_json": true,
+          "collision_audit_obstacle": false,
+          "capsule_z_overlap_0.10_1.90": false
+        },
+        {
+          "role": "enemy_1",
+          "actor_index": 1,
+          "object": "SITE_SIDEWALK",
+          "frame_intervals": [
+            [
+              1,
+              45
+            ],
+            [
+              45,
+              120
+            ],
+            [
+              120,
+              169
+            ]
+          ],
+          "world_bbox": {
+            "min": [
+              -4.800000190734863,
+              -3.200000047683716,
+              -0.07000000029802322
+            ],
+            "max": [
+              39.99405288696289,
+              35.5,
+              0.01000000536441803
+            ]
+          },
+          "ground_classification": true,
+          "ground_classification_json": true,
+          "collision_audit_obstacle": false,
+          "capsule_z_overlap_0.10_1.90": false
+        },
+        {
+          "role": "enemy_1",
+          "actor_index": 1,
+          "object": "ROAD_SOUTH",
+          "frame_intervals": [
+            [
+              1,
+              45
+            ],
+            [
+              45,
+              120
+            ],
+            [
+              120,
+              169
+            ]
+          ],
+          "world_bbox": {
+            "min": [
+              5.300037384033203,
+              -3.5,
+              -0.020000003278255463
+            ],
+            "max": [
+              16.862167358398438,
+              15.429354667663574,
+              0.040000006556510925
+            ]
+          },
+          "ground_classification": true,
+          "ground_classification_json": true,
+          "collision_audit_obstacle": false,
+          "capsule_z_overlap_0.10_1.90": false
+        },
+        {
+          "role": "enemy_1",
+          "actor_index": 1,
+          "object": "ROAD_MOUTH",
+          "frame_intervals": [
+            [
+              1,
+              45
+            ],
+            [
+              45,
+              120
+            ],
+            [
+              120,
+              169
+            ]
+          ],
+          "world_bbox": {
+            "min": [
+              5.5,
+              -3.5999999046325684,
+              -0.020000003278255463
+            ],
+            "max": [
+              12.0,
+              -0.800000011920929,
+              0.040000006556510925
+            ]
+          },
+          "ground_classification": true,
+          "ground_classification_json": true,
+          "collision_audit_obstacle": false,
+          "capsule_z_overlap_0.10_1.90": false
+        },
+        {
+          "role": "enemy_2",
+          "actor_index": 2,
+          "object": "SITE_SIDEWALK",
+          "frame_intervals": [
+            [
+              1,
+              45
+            ],
+            [
+              45,
+              120
+            ],
+            [
+              120,
+              169
+            ]
+          ],
+          "world_bbox": {
+            "min": [
+              -4.800000190734863,
+              -3.200000047683716,
+              -0.07000000029802322
+            ],
+            "max": [
+              39.99405288696289,
+              35.5,
+              0.01000000536441803
+            ]
+          },
+          "ground_classification": true,
+          "ground_classification_json": true,
+          "collision_audit_obstacle": false,
+          "capsule_z_overlap_0.10_1.90": false
+        },
+        {
+          "role": "enemy_2",
+          "actor_index": 2,
+          "object": "ROAD_SOUTH",
+          "frame_intervals": [
+            [
+              1,
+              45
+            ],
+            [
+              45,
+              120
+            ],
+            [
+              120,
+              169
+            ]
+          ],
+          "world_bbox": {
+            "min": [
+              5.300037384033203,
+              -3.5,
+              -0.020000003278255463
+            ],
+            "max": [
+              16.862167358398438,
+              15.429354667663574,
+              0.040000006556510925
+            ]
+          },
+          "ground_classification": true,
+          "ground_classification_json": true,
+          "collision_audit_obstacle": false,
+          "capsule_z_overlap_0.10_1.90": false
+        }
+      ],
+      "crossing_object_count": 3
+    },
+    {
+      "track": "track2",
+      "segment": "B",
+      "blend": "C:\\Users\\Administrator\\koa_18149u01\\r2\\scene\\r2_track2_B.blend",
+      "crossings": [
+        {
+          "role": "hero",
+          "actor_index": 0,
+          "object": "SITE_SIDEWALK",
+          "frame_intervals": [
+            [
+              1,
+              90
+            ],
+            [
+              90,
+              180
+            ],
+            [
+              180,
+              270
+            ],
+            [
+              270,
+              360
+            ]
+          ],
+          "world_bbox": {
+            "min": [
+              -4.800000190734863,
+              -3.200000047683716,
+              -0.07000000029802322
+            ],
+            "max": [
+              39.99405288696289,
+              35.5,
+              0.01000000536441803
+            ]
+          },
+          "ground_classification": true,
+          "ground_classification_json": true,
+          "collision_audit_obstacle": false,
+          "capsule_z_overlap_0.10_1.90": false
+        },
+        {
+          "role": "hero",
+          "actor_index": 0,
+          "object": "ROAD_SOUTH",
+          "frame_intervals": [
+            [
+              1,
+              90
+            ],
+            [
+              90,
+              180
+            ],
+            [
+              180,
+              270
+            ],
+            [
+              270,
+              360
+            ]
+          ],
+          "world_bbox": {
+            "min": [
+              5.300037384033203,
+              -3.5,
+              -0.020000003278255463
+            ],
+            "max": [
+              16.862167358398438,
+              15.429354667663574,
+              0.040000006556510925
+            ]
+          },
+          "ground_classification": true,
+          "ground_classification_json": true,
+          "collision_audit_obstacle": false,
+          "capsule_z_overlap_0.10_1.90": false
+        },
+        {
+          "role": "hero",
+          "actor_index": 0,
+          "object": "ROAD_MOUTH",
+          "frame_intervals": [
+            [
+              1,
+              90
+            ],
+            [
+              90,
+              180
+            ],
+            [
+              180,
+              270
+            ],
+            [
+              270,
+              360
+            ]
+          ],
+          "world_bbox": {
+            "min": [
+              5.5,
+              -3.5999999046325684,
+              -0.020000003278255463
+            ],
+            "max": [
+              12.0,
+              -0.800000011920929,
+              0.040000006556510925
+            ]
+          },
+          "ground_classification": true,
+          "ground_classification_json": true,
+          "collision_audit_obstacle": false,
+          "capsule_z_overlap_0.10_1.90": false
+        },
+        {
+          "role": "enemy_0",
+          "actor_index": 0,
+          "object": "SITE_SIDEWALK",
+          "frame_intervals": [
+            [
+              1,
+              45
+            ],
+            [
+              45,
+              120
+            ],
+            [
+              120,
+              199
+            ]
+          ],
+          "world_bbox": {
+            "min": [
+              -4.800000190734863,
+              -3.200000047683716,
+              -0.07000000029802322
+            ],
+            "max": [
+              39.99405288696289,
+              35.5,
+              0.01000000536441803
+            ]
+          },
+          "ground_classification": true,
+          "ground_classification_json": true,
+          "collision_audit_obstacle": false,
+          "capsule_z_overlap_0.10_1.90": false
+        },
+        {
+          "role": "enemy_0",
+          "actor_index": 0,
+          "object": "ROAD_SOUTH",
+          "frame_intervals": [
+            [
+              1,
+              45
+            ],
+            [
+              45,
+              120
+            ],
+            [
+              120,
+              199
+            ]
+          ],
+          "world_bbox": {
+            "min": [
+              5.300037384033203,
+              -3.5,
+              -0.020000003278255463
+            ],
+            "max": [
+              16.862167358398438,
+              15.429354667663574,
+              0.040000006556510925
+            ]
+          },
+          "ground_classification": true,
+          "ground_classification_json": true,
+          "collision_audit_obstacle": false,
+          "capsule_z_overlap_0.10_1.90": false
+        },
+        {
+          "role": "enemy_1",
+          "actor_index": 1,
+          "object": "SITE_SIDEWALK",
+          "frame_intervals": [
+            [
+              1,
+              45
+            ],
+            [
+              45,
+              120
+            ],
+            [
+              120,
+              199
+            ]
+          ],
+          "world_bbox": {
+            "min": [
+              -4.800000190734863,
+              -3.200000047683716,
+              -0.07000000029802322
+            ],
+            "max": [
+              39.99405288696289,
+              35.5,
+              0.01000000536441803
+            ]
+          },
+          "ground_classification": true,
+          "ground_classification_json": true,
+          "collision_audit_obstacle": false,
+          "capsule_z_overlap_0.10_1.90": false
+        },
+        {
+          "role": "enemy_1",
+          "actor_index": 1,
+          "object": "ROAD_SOUTH",
+          "frame_intervals": [
+            [
+              1,
+              45
+            ],
+            [
+              45,
+              120
+            ],
+            [
+              120,
+              199
+            ]
+          ],
+          "world_bbox": {
+            "min": [
+              5.300037384033203,
+              -3.5,
+              -0.020000003278255463
+            ],
+            "max": [
+              16.862167358398438,
+              15.429354667663574,
+              0.040000006556510925
+            ]
+          },
+          "ground_classification": true,
+          "ground_classification_json": true,
+          "collision_audit_obstacle": false,
+          "capsule_z_overlap_0.10_1.90": false
+        },
+        {
+          "role": "enemy_1",
+          "actor_index": 1,
+          "object": "ROAD_MOUTH",
+          "frame_intervals": [
+            [
+              1,
+              45
+            ],
+            [
+              45,
+              120
+            ],
+            [
+              120,
+              199
+            ]
+          ],
+          "world_bbox": {
+            "min": [
+              5.5,
+              -3.5999999046325684,
+              -0.020000003278255463
+            ],
+            "max": [
+              12.0,
+              -0.800000011920929,
+              0.040000006556510925
+            ]
+          },
+          "ground_classification": true,
+          "ground_classification_json": true,
+          "collision_audit_obstacle": false,
+          "capsule_z_overlap_0.10_1.90": false
+        },
+        {
+          "role": "enemy_2",
+          "actor_index": 2,
+          "object": "SITE_SIDEWALK",
+          "frame_intervals": [
+            [
+              1,
+              45
+            ],
+            [
+              45,
+              120
+            ],
+            [
+              120,
+              199
+            ]
+          ],
+          "world_bbox": {
+            "min": [
+              -4.800000190734863,
+              -3.200000047683716,
+              -0.07000000029802322
+            ],
+            "max": [
+              39.99405288696289,
+              35.5,
+              0.01000000536441803
+            ]
+          },
+          "ground_classification": true,
+          "ground_classification_json": true,
+          "collision_audit_obstacle": false,
+          "capsule_z_overlap_0.10_1.90": false
+        },
+        {
+          "role": "enemy_2",
+          "actor_index": 2,
+          "object": "ROAD_SOUTH",
+          "frame_intervals": [
+            [
+              1,
+              45
+            ],
+            [
+              45,
+              120
+            ],
+            [
+              120,
+              199
+            ]
+          ],
+          "world_bbox": {
+            "min": [
+              5.300037384033203,
+              -3.5,
+              -0.020000003278255463
+            ],
+            "max": [
+              16.862167358398438,
+              15.429354667663574,
+              0.040000006556510925
+            ]
+          },
+          "ground_classification": true,
+          "ground_classification_json": true,
+          "collision_audit_obstacle": false,
+          "capsule_z_overlap_0.10_1.90": false
+        }
+      ],
+      "crossing_object_count": 3
+    }
+  ],
+  "conclusion": {
+    "solid_obstacle_crossings": 0,
+    "ground_only_crossings": true,
+    "audit_miss_explanation": "Broad AABB coverage of CURB_SOUTH_L and SITE_PERIMETER_WALL was a false positive; exact evaluated projected-triangle testing found no path intersection, so collision_audit has no miss."
+  }
+}

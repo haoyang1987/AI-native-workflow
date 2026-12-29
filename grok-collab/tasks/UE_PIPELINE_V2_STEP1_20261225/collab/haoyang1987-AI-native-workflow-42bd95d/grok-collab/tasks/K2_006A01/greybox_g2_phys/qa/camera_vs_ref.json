@@ -1,0 +1,143 @@
+{
+  "session": "01a1d427-6b87-7762-8011-300dd92734bc",
+  "film_camera_class": "oblique_perspective_follow",
+  "is_straight_down_ortho": false,
+  "camera_object": "G2_FilmCamera",
+  "reference_sha256": "42b4b556de141650619f554216766f2009a2b0a81eb9759b12ba24e71797f671",
+  "shots": [
+    {
+      "id": "S04",
+      "frame": 316,
+      "reference_time_s": 10.5,
+      "film_camera_class": "oblique_perspective_follow",
+      "is_straight_down_ortho": false,
+      "blender_camera_type": "PERSP",
+      "lens_mm": 46.0,
+      "sensor_width_mm": 36.0,
+      "position": [
+        27.706302642822266,
+        3.292858123779297,
+        14.85200023651123
+      ],
+      "rotation_degrees": [
+        34.98159247578568,
+        2.0994192619185655e-08,
+        2.004536083889801
+      ],
+      "elevation_down_from_horizontal_deg": 55.01840752421432,
+      "hero_bbox_normalized": [
+        0.47236573696136475,
+        0.6643545031547546,
+        0.589003324508667,
+        0.7396022379398346
+      ],
+      "hero_height_fraction": 0.07524773478507996,
+      "reference_estimates": {
+        "elevation_deg": [
+          50,
+          60
+        ],
+        "hero_center_xy": [
+          0.525,
+          0.69
+        ],
+        "hero_height_fraction": [
+          0.07,
+          0.09
+        ]
+      },
+      "residual": "同类斜俯视透视跟拍。冻结仓库布局与参考监狱围栏不同，角色轮廓、碎块密度、精确破坏节奏不同。参考参数为视觉估计，未声称精确标定。S06仍跟随英雄，未复刻参考23秒英雄离开底边的极端构图。"
+    },
+    {
+      "id": "S05",
+      "frame": 466,
+      "reference_time_s": 15.5,
+      "film_camera_class": "oblique_perspective_follow",
+      "is_straight_down_ortho": false,
+      "blender_camera_type": "PERSP",
+      "lens_mm": 46.0,
+      "sensor_width_mm": 36.0,
+      "position": [
+        29.856040954589844,
+        6.262752532958984,
+        14.85200023651123
+      ],
+      "rotation_degrees": [
+        34.98159247578568,
+        2.0994192619185655e-08,
+        2.004536083889801
+      ],
+      "elevation_down_from_horizontal_deg": 55.01840752421432,
+      "hero_bbox_normalized": [
+        0.4723512828350067,
+        0.6639800667762756,
+        0.5890489220619202,
+        0.7392847239971161
+      ],
+      "hero_height_fraction": 0.07530465722084045,
+      "reference_estimates": {
+        "elevation_deg": [
+          50,
+          60
+        ],
+        "hero_center_xy": [
+          0.525,
+          0.69
+        ],
+        "hero_height_fraction": [
+          0.07,
+          0.09
+        ]
+      },
+      "residual": "同类斜俯视透视跟拍。冻结仓库布局与参考监狱围栏不同，角色轮廓、碎块密度、精确破坏节奏不同。参考参数为视觉估计，未声称精确标定。S06仍跟随英雄，未复刻参考23秒英雄离开底边的极端构图。"
+    },
+    {
+      "id": "S06",
+      "frame": 616,
+      "reference_time_s": 20.5,
+      "film_camera_class": "oblique_perspective_follow",
+      "is_straight_down_ortho": false,
+      "blender_camera_type": "PERSP",
+      "lens_mm": 46.0,
+      "sensor_width_mm": 36.0,
+      "position": [
+        33.01256561279297,
+        6.893016815185547,
+        14.85200023651123
+      ],
+      "rotation_degrees": [
+        34.98159247578568,
+        4.661294991187544e-08,
+        2.0045254117192233
+      ],
+      "elevation_down_from_horizontal_deg": 55.01840752421432,
+      "hero_bbox_normalized": [
+        0.4723362624645233,
+        0.6635881960391998,
+        0.5890972018241882,
+        0.7389523088932037
+      ],
+      "hero_height_fraction": 0.0753641128540039,
+      "reference_estimates": {
+        "elevation_deg": [
+          50,
+          60
+        ],
+        "hero_center_xy": [
+          0.525,
+          0.69
+        ],
+        "hero_height_fraction": [
+          0.07,
+          0.09
+        ]
+      },
+      "residual": "同类斜俯视透视跟拍。冻结仓库布局与参考监狱围栏不同，角色轮廓、碎块密度、精确破坏节奏不同。参考参数为视觉估计，未声称精确标定。S06仍跟随英雄，未复刻参考23秒英雄离开底边的极端构图。"
+    }
+  ],
+  "follow": "constant oblique offset; target [-0.4,3.15,0.45] from hero; 46mm perspective; approximately 55 degree downward elevation",
+  "top_acceptance_camera_separate": true,
+  "reference_parameters_are_visual_estimates": true,
+  "route_unchanged": true,
+  "g1_scene_preserved": true
+}

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>网页试玩通用规范 v1.1（草案）</title>
+<style>
+  body{font-family:system-ui,-apple-system,sans-serif;max-width:720px;margin:24px auto;padding:0 16px;line-height:1.55;color:#1a1a1a;background:#fafafa}
+  h1{font-size:1.25rem;margin:0 0 8px}
+  .meta{color:#666;font-size:.85rem;margin-bottom:20px}
+  h2{font-size:1.05rem;margin:22px 0 8px;border-bottom:1px solid #ddd;padding-bottom:4px}
+  ol,ul{padding-left:1.25rem;margin:6px 0}
+  li{margin:4px 0}
+  .tag{display:inline-block;background:#e8f0fe;color:#1a56db;font-size:.75rem;padding:1px 6px;border-radius:4px;margin-right:4px}
+  .warn{background:#fff4e5;color:#9a3412}
+  .ok{background:#e6f6ed;color:#166534}
+  .draft{background:#fef3c7;color:#92400e}
+  code{font-size:.9em;background:#eee;padding:1px 4px;border-radius:3px}
+  table{border-collapse:collapse;width:100%;font-size:.9rem;margin:8px 0}
+  th,td{border:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top}
+  th{background:#f0f0f0}
+</style>
+</head>
+<body>
+<h1>网页试玩通用规范 v1.1 <span class="tag draft">草案</span> <span class="tag ok">创意过</span></h1>
+<p class="meta">相对 v1 增量：把「对标头部观感 → Phaser 精灵管线加码」写成可验收条目（浩洋 2026-10-20 23:49）。真 3D（Three）不进本版主规范。<br>
+状态：Web 草案 → <strong>创意过</strong>（2026-10-20）→ 待浩洋批。未批准前仍以 <code>PLAYABLE_COMMON_RULES_v1.html</code> 为准。<br>
+基线：<code>/workspace/playable/PLAYABLE_COMMON_RULES_v1.html</code> · AGENTS.md §2</p>
+
+<h2>0. 相对 v1 变更摘要</h2>
+<ul>
+  <li>主线引擎确认：<strong>Phaser 精灵档</strong>对标头部观感；Three 真 3D 仅「以后单条素材试点」，规格不写进本文件。</li>
+  <li>新增 §6 精灵档观感硬门（体积两档、像素门、建筑两态、img_101 色板门）；英雄默认 ≥96px；Three 在途包可卡上豁免 §6。</li>
+  <li>新增 §7 美术优化版规则（CONFIG 冻），交叉引用通用 CONFIG 流程。</li>
+  <li>§2 Three 表述从「可选观感实验」收紧为「非主线、本规范不展开」。</li>
+  <li>删除 v1 §5 过期的「本轮 K2 v3.3」排期句（排期以任务卡为准）。</li>
+</ul>
+
+<h2>1. 流程顺序</h2>
+<ol>
+  <li>产品：规则 HTML + CONFIG 表（含 counter / TTK 探针口径）</li>
+  <li>创意：表达门（静音可读）</li>
+  <li>Web：TECH_REQ → 公司 PC Codex 实现</li>
+  <li><span class="tag ok">一版一类变量</span>镜头 / 战斗数值 / 表达链 / 纯美术 分开改</li>
+</ol>
+
+<h2>2. 技术默认</h2>
+<ul>
+  <li>引擎：<strong>Phaser 3 + TypeScript</strong>；壳只借 <strong>smoud</strong>（pause/CTA/单文件），不借样例玩法</li>
+  <li>交付：单文件 HTML，file:// 可开；渠道档禁外链（见 §6.1）</li>
+  <li>数值全进 <code>CONFIG</code> + SHA；改动写 STATUS；一版一包不覆盖</li>
+  <li>重活在公司 PC Codex；Grok 只协调</li>
+  <li><span class="tag warn">Three / 真 3D</span>不作为观感主线；若单条试点，在任务卡 P 段写例外理由与独立验收，<strong>不套用本文件 §6 精灵条目标称「已满足 3D」</strong></li>
+</ul>
+
+<h2>3. 表达硬门（禁灰盒交差）</h2>
+<ul>
+  <li>禁纯色圆英雄、灰方块建筑、黄点金币</li>
+  <li>软光、无黑描边；英雄可读剪影；建筑必须功能外形</li>
+  <li>开场：静音 3 秒能说出核心操作；局内少字</li>
+  <li>资源链可见：掉落≈主体尺寸 → 靠近拾取 → 飞入投入 → 价格气泡递减</li>
+  <li>异侧刷怪：画面边缘提示（箭 / 气泡）</li>
+</ul>
+
+<h2>4. 验收两层</h2>
+<ul>
+  <li><span class="tag">创意</span>静音静帧门 ≠ <span class="tag">浩洋</span>实机拖整局门</li>
+  <li>定稿必须实拖；只看图/录屏不作最终依据</li>
+  <li>装甲怪：先测单塔罩住 TTK，再谈「看起来血厚」</li>
+  <li>交付前：真拖摇杆自测 + 与基线截图并排；禁止套壳 / 假 PASS</li>
+</ul>
+
+<h2>5. 版本与任务卡</h2>
+<ul>
+  <li>每个素材编号一张卡 <code>/workspace/tasks/&lt;编号&gt;/TASK.md</code>；群消息开头带「编号 版本」</li>
+  <li>改包必升版本号；不覆盖已交付包</li>
+  <li>解冻 CONFIG / 改数值须浩洋批；不改 CONFIG 的表达小项可由 Jarvis 拍板（见 AGENTS.md §3）</li>
+</ul>
+
+<h2>6. 精灵档观感硬门（v1.1 新增 · 可验收）</h2>
+<p class="meta">口径：对标头部放置/经营试玩的<strong>2D 精灵观感</strong>，不是灰模也不是真 3D。下列为静音门 + 出包自测默认门槛；项目任务卡可加严，不可无说明放宽。</p>
+<p class="meta"><span class="tag warn">例外</span>已在途的 Three 包（如 <code>K2_003P01</code>）<strong>不套用 §6 精灵硬门</strong>；在任务卡写明「Three 在途 / 不适用 §6」即可。新开主线包默认走 Phaser + §6。</p>
+
+<h3>6.1 体积：渠道单文件档 vs 演示包档</h3>
+<table>
+  <tr><th>档</th><th>用途</th><th>体积（拟）</th><th>约束</th></tr>
+  <tr>
+    <td><strong>渠道单文件档</strong></td>
+    <td>真投 / 渠道送审</td>
+    <td>Meta 单 HTML <strong>≤2MB</strong>；Google 等 ZIP 常见 <strong>≤5MB</strong>（以当轮渠道文档为准）</td>
+    <td>单文件、无外链；CTA 按渠道（FbPlayableAd / MRAID 等）。超标不得标「可投」</td>
+  </tr>
+  <tr>
+    <td><strong>演示包档</strong></td>
+    <td>创意静音门、浩洋实拖、内部对标</td>
+    <td>默认 <strong>≤6MB</strong>；上限 <strong>8MB</strong></td>
+    <td>仍须 file:// 可开、无外链优先。&gt;6MB 须创意在任务卡/群里书面同意；&gt;8MB 本档不收，拆资源或降采样</td>
+  </tr>
+</table>
+<ul>
+  <li>原型前期可暂超渠道档，STATUS 必须写明「未进渠道档」及当前字节数。</li>
+  <li>同一版本若同时出两档：文件名区分（如 <code>_demo</code> / 无后缀渠道名），SHA 分记。</li>
+</ul>
+
+<h3>6.2 精灵有效高度 / 关键物体最少像素 · 禁糊边</h3>
+<p>测量：竖屏逻辑分辨率按交付画布（默认 <strong>1080×1920</strong>），默认开局镜头、英雄站场地中心附近静帧。</p>
+<ul>
+  <li><strong>英雄</strong>：屏上有效高度（不含过大特效光晕）默认 <strong>≥96px</strong>（约 5% 画高）。<strong>72px 仅作兜底</strong>，须在任务卡写明豁免理由，否则静音门按 96px</li>
+  <li><strong>关键交互物</strong>（投币垫、主建筑剪影、可投资源堆等短边）<strong>≥48px</strong></li>
+  <li><strong>禁糊边</strong>：不得用低清贴图强行放大；源图短边 ≥ 显示短边 ×2，或使用 nearest 且剪影边缘清晰可辨。静帧放大 200% 仍能看出主体轮廓，不得呈一片色斑</li>
+  <li>自测交付：截图标注测量像素 + 与上一可玩版并排</li>
+</ul>
+
+<h3>6.3 建筑至少 on / off 两态 · 同灯</h3>
+<ul>
+  <li>每个可升级/可工作的建筑至少两态：<strong>off（未激活/闲置）</strong>与 <strong>on（工作中/已激活）</strong></li>
+  <li>两态必须<strong>同灯</strong>：同一套主光方向、色温与材质语言；禁止 on 态突然换色相或过曝到像另一套美术</li>
+  <li>静音门：只看建筑切态，能分清「有没有在干活」，且不跳戏</li>
+</ul>
+
+<h3>6.4 与 img_101 并排色板 / 对比度静音门</h3>
+<ul>
+  <li>对标静帧：<code>/workspace/k2/artstyle/images/img_101_EEncbwHzEoMjbUxQeyfcQ6Nqned.png</code>（下称 img_101）</li>
+  <li>出包附并排图：左 img_101（或裁切到玩法相关区域）｜右本包开场/局内代表帧</li>
+  <li>创意静音门至少勾：①主色相不串到灰脏或荧光跳戏；②主体相对背景对比度足够（静音仍能分清英雄/建筑/地面）；③饱和与明度档位接近对标，而非另一套滤镜</li>
+  <li>未过色板门不得交浩洋实拖（与 §4 创意门一致）</li>
+</ul>
+
+<h2>7. 美术优化单独一版 · CONFIG 冻</h2>
+<ul>
+  <li><span class="tag ok">一版只做美术/反馈</span>时：玩法基线 CONFIG <strong>整表冻结</strong>，出包 CONFIG SHA 必须与基线一致（任务卡写明基线版本 + SHA）</li>
+  <li>允许：精灵替换、图集、动画、粒子、软光、SFX、juice、显示缩放（不改碰撞/经济/刷怪数值）</li>
+  <li>禁止：改 CONFIG 内任何数值或解冻偷改；若必须改数值 → 升玩法版 + 走浩洋批（AGENTS.md §2/§3）</li>
+  <li>交叉引用：抛光类 TECH_REQ 模板见 <code>/workspace/playable/TECH_REQ_k2_phaser_polish_v1.html</code>（K2 例）；通用 TECH_REQ 壳见 <code>TECH_REQ_TEMPLATE_playable_v1</code></li>
+  <li>门禁：创意静音（含 §6 适用项）→ 浩洋实拖</li>
+</ul>
+
+<h2>8. 本版不写</h2>
+<ul>
+  <li>Three / GLB / PBR / 真 3D 镜头与资产规格（单条试点时另开短规范）</li>
+  <li>具体项目排期与波次数值（任务卡 + 项目规则 HTML）</li>
+</ul>
+
+<p class="meta">草案路径：<code>/workspace/playable/PLAYABLE_COMMON_RULES_v1.1_draft.html</code><br>
+创意已认：演示 ≤6MB / 上限 8MB；渠道 Meta≤2 / ZIP≤5；英雄默认 ≥96px（72 兜底须卡豁免）；关键物 ≥48px；建筑 on/off 同灯；img_101 三勾；§7 CONFIG 冻；Three 在途不套 §6。待浩洋批成正式 v1.1（去 draft、更新 AGENTS.md 指针）。</p>
+</body>
+</html>

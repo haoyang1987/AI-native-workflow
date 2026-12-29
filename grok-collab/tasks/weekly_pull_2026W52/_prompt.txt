@@ -1,0 +1,9 @@
+请先完整阅读本目录 BRIEF.md，然后按 BRIEF 执行。
+
+按 origin/main 的 workflow/data/weekly-pull.md 抓 K1、K2、K3 上周（2026-W52，2026-12-21 至 2026-12-27，Asia/Shanghai）数据。先按 workflow/data/material-matching.md 回填正式编号，再写各项目分支的 pulls/2026-W52/ 和 weekly/2026-W52.md，更新 ledger.csv。分别提交到 project/K1、project/K2、project/K3。
+
+K1 范围：待补。不要默认合并包体，不要自行选定某一个包体。K1 的 query.md 和周报写明包体范围待补。K2、K3 照常做。
+
+AdClaw 只读。不改 main，不投放，不改预算，不提交叫号，不发飞书。
+
+在本目录写 STATUS.md 和 EXIT.txt。EXIT.txt 单独一行 result=PASS 或 FAIL 或 ASK，并写 task_id=weekly_pull_2026W52。

@@ -1,0 +1,1732 @@
+NOW=2026-11-29 17:29:33 +08:00
+COMPUTERNAME=WIN-GBFB1H6D049
+USER=Administrator
+======= ROOT LISTING =======
+
+Mode   Length LastWriteTime       Name                                              
+----   ------ -------------       ----                                              
+d-----        2026/11/29 15:55:02 logs                                              
+d-----        2026/11/29 16:14:17 out                                               
+d-----        2026/11/29 16:19:09 qa                                                
+d-----        2026/11/29 15:52:26 raw                                               
+d-----        2026/11/29 11:38:27 ref                                               
+d-----        2026/11/29 16:17:49 work                                              
+d-----        2026/11/29 11:38:50 _mcp                                              
+d-----        2026/11/29 11:38:42 _rules                                            
+d-----        2026/11/29 11:38:52 _runner                                           
+-a---- 10540  2026/11/29 15:45:52 BRIEF.md                                          
+-a---- 10540  2026/11/29 15:45:52 BRIEF_SEAM_R1.md                                  
+-a---- 14091  2026/11/29 16:19:37 EXIT_SEAM_R1.json                                 
+-a---- 9414   2026/11/29 16:19:18 EXIT_SEAM_R1.json.prev_gate_20261129_161937858    
+-a---- 612    2026/11/29 16:19:37 EXIT_SEAM_R1.runner_gate.json                     
+-a---- 4481   2026/11/29 11:38:37 INPUT_LOCKS_SEAM_R1.json                          
+-a---- 517    2026/11/29 11:58:18 prev_ASK_SEAM_R1.json                             
+-a---- 1094   2026/11/29 11:58:05 prev_EXIT_SEAM_R1.json                            
+-a---- 114    2026/11/29 11:58:19 prev_EXIT_SEAM_R1.runner_gate.json                
+-a---- 2027   2026/11/29 11:58:05 prev_STATUS.md                                    
+-a---- 497    2026/11/29 11:38:38 RULES_SHA.json                                    
+-a---- 588    2026/11/29 11:58:19 RUNNING.lock.bak_20261129_seam_r1_hop1_waiting_ask
+-a---- 7781   2026/11/29 16:19:17 STATUS.md                                         
+-a---- 97559  2026/11/29 15:44:52 TASK.md                                           
+
+
+
+======= DIR C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\logs =======
+
+Mode   Length LastWriteTime       Name                            
+----   ------ -------------       ----                            
+d-----        2026/11/29 11:57:19 header_ok_snapshot              
+d-----        2026/11/29 15:55:02 header_ok_snapshot_hop2         
+d-----        2026/11/29 16:14:32 hop2                            
+-a---- 437639 2026/11/29 16:19:37 codex_SEAM_R1_exec.log          
+-a---- 6880   2026/11/29 15:53:11 codex_SEAM_R1_prompt_final.txt  
+-a---- 280652 2026/11/29 16:19:36 codex_SEAM_R1_try.log           
+-a---- 303    2026/11/29 15:54:12 HEADER_SEAM_R1.txt              
+-a---- 297    2026/11/29 15:54:12 HEADER_SEAM_R1_RAW.txt          
+-a---- 24398  2026/11/29 16:54:39 mcp_host_20261129_115436.log    
+-a---- 422    2026/11/29 16:03:04 mcp_host_20261129_115436.log.err
+-a---- 0      2026/11/29 11:54:35 PRE.err.log                     
+-a---- 138    2026/11/29 11:54:38 PRE.out.log                     
+-a---- 4739   2026/11/29 11:38:52 prompt_SEAM_R1.txt              
+-a---- 6195   2026/11/29 15:52:27 prompt_SEAM_R1_hop2.txt         
+-a---- 916    2026/11/29 11:54:35 runner_launch.txt               
+-a---- 851    2026/11/29 15:53:11 runner_launch_hop2.txt          
+-a---- 45     2026/11/29 16:19:37 RUNNER_SEAM_R1_DONE.flag        
+-a---- 0      2026/11/29 11:54:35 runner_stderr.log               
+-a---- 0      2026/11/29 15:53:11 runner_stderr_hop2.log          
+-a---- 945    2026/11/29 11:58:19 runner_stdout.log               
+-a---- 732    2026/11/29 16:19:37 runner_stdout_hop2.log          
+-a---- 35     2026/11/29 15:53:11 SESSION_SEAM_R1_START.txt       
+-a---- 0      2026/11/29 16:19:36 VALIDATE.err.log                
+-a---- 365    2026/11/29 16:19:37 VALIDATE.out.log                
+
+
+
+======= DIR C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\logs\header_ok_snapshot =======
+
+Mode   Length LastWriteTime       Name                       
+----   ------ -------------       ----                       
+-a----   1744 2026/11/29 11:34:50 codex_bg_probe.err.txt     
+-a----    512 2026/11/29 11:34:51 codex_bg_probe.meta.txt    
+-a----     44 2026/11/29 11:34:50 codex_bg_probe.out.txt     
+-a----    303 2026/11/29 11:55:38 HEADER_SEAM_R1.txt         
+-a----    297 2026/11/29 11:55:38 HEADER_SEAM_R1_RAW.txt     
+-a----    435 2026/11/29 11:54:37 host_ready.json            
+-a----    138 2026/11/29 11:54:38 PRE.out.log                
+-a----    916 2026/11/29 11:54:35 runner_launch.txt          
+-a----    628 2026/11/29 11:54:38 runner_stdout.log          
+-a----    584 2026/11/29 11:56:38 RUNNING.lock.header_ok.json
+
+
+
+======= DIR C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\logs\header_ok_snapshot_hop2 =======
+
+Mode   Length LastWriteTime       Name                                              
+----   ------ -------------       ----                                              
+-a----    303 2026/11/29 15:54:12 HEADER_SEAM_R1.txt                                
+-a----    297 2026/11/29 15:54:12 HEADER_SEAM_R1_RAW.txt                            
+-a----   2187 2026/11/29 15:52:26 HOP2_RULING_FROM_DISPATCH.md                      
+-a----    851 2026/11/29 15:53:11 runner_launch_hop2.txt                            
+-a----    523 2026/11/29 15:53:11 runner_stdout_hop2.log                            
+-a----    588 2026/11/29 11:58:19 RUNNING.lock.bak_20261129_seam_r1_hop1_waiting_ask
+-a----    584 2026/11/29 15:54:12 RUNNING.lock.header_ok.json                       
+
+
+
+======= DIR C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\logs\hop2 =======
+
+Mode   Length LastWriteTime       Name                   
+----   ------ -------------       ----                   
+-a----   7358 2026/11/29 16:12:04 blender_s07.log        
+-a----      0 2026/11/29 16:03:00 dispatcher.stderr      
+-a----   1107 2026/11/29 16:03:30 dispatcher.stdout      
+-a---- 653648 2026/11/29 16:15:23 ffplay_full.log        
+-a----  77558 2026/11/29 16:13:29 ffplay_s07.log         
+-a----      0 2026/11/29 16:11:35 final_dispatch.stderr  
+-a----   1109 2026/11/29 16:12:04 final_dispatch.stdout  
+-a----      0 2026/11/29 16:13:22 final_player_s07.stderr
+-a----      0 2026/11/29 16:13:22 final_player_s07.stdout
+-a----      0 2026/11/29 16:14:32 player_full.stderr     
+-a----      0 2026/11/29 16:14:32 player_full.stdout     
+-a----      0 2026/11/29 16:07:10 player_s07.stderr      
+-a----      0 2026/11/29 16:07:10 player_s07.stdout      
+
+
+
+======= DIR C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\out =======
+
+Mode     Length LastWriteTime       Name                         
+----     ------ -------------       ----                         
+-a---- 32423725 2026/11/29 16:14:17 K2_007A01_v0_full_seam_r1.mp4
+-a---- 10975555 2026/11/29 16:13:21 K2_007A01_v0_S07_seam_r1.mp4 
+
+
+
+======= DIR C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\qa =======
+
+Mode   Length LastWriteTime       Name                  
+----   ------ -------------       ----                  
+d-----        2026/11/29 16:17:32 hop2                  
+-a---- 6805   2026/11/29 11:57:29 base_sha_before.json  
+-a---- 1592   2026/11/29 16:19:17 greybox_review.json   
+-a---- 81     2026/11/29 11:54:38 mcp_listen_check.txt  
+-a---- 2159   2026/11/29 11:57:32 seam_r1_preflight.json
+
+
+
+======= DIR C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\qa\hop2 =======
+
+Mode    Length LastWriteTime       Name                          
+----    ------ -------------       ----                          
+-a----    6412 2026/11/29 16:17:50 base_sha_after.json           
+-a----    6423 2026/11/29 15:54:56 base_sha_before.json          
+-a----    2113 2026/11/29 16:15:09 camera_shots.csv              
+-a----   59458 2026/11/29 15:59:18 camera_source.json            
+-a----  213296 2026/11/29 15:56:57 eval_781.npy                  
+-a----  212096 2026/11/29 15:56:58 eval_800.npy                  
+-a----  192368 2026/11/29 15:56:58 eval_859.npy                  
+-a----  165296 2026/11/29 15:56:58 eval_925.npy                  
+-a----  152576 2026/11/29 15:56:58 eval_960.npy                  
+-a----  152528 2026/11/29 15:56:58 eval_961.npy                  
+-a----    3246 2026/11/29 16:15:24 ffplay_full.json              
+-a----  371936 2026/11/29 16:15:23 ffplay_full_private_window.png
+-a----    1676 2026/11/29 16:13:29 ffplay_s07.json               
+-a----  122045 2026/11/29 16:13:29 ffplay_s07_private_window.png 
+-a----    2334 2026/11/29 16:14:20 ffprobe_full.json             
+-a----    2330 2026/11/29 16:14:08 ffprobe_S07.json              
+-a----  213008 2026/11/29 15:57:15 frozen_horde.npy              
+-a----  102005 2026/11/29 15:57:15 frozen_horde_ids.json         
+-a----  463255 2026/11/29 16:17:06 full_cut_comparison.png       
+-a----  427575 2026/11/29 16:14:32 full_frame_provenance.csv     
+-a----  324272 2026/11/29 16:16:33 full_shot_reference.png       
+-a----  698935 2026/11/29 16:16:32 G5_full_contact.png           
+-a----     811 2026/11/29 16:16:06 hardware_decode.json          
+-a----   53420 2026/11/29 15:56:57 l4_scale.npy                  
+-a----   15604 2026/11/29 15:56:22 layout_source.json            
+-a----    3364 2026/11/29 15:56:58 measures.json                 
+-a----   53420 2026/11/29 16:11:21 opening_delta.npy             
+-a----    2052 2026/11/29 15:59:19 opening_geometry.json         
+-a----     748 2026/11/29 16:15:54 production_host.json          
+-a----  370152 2026/11/29 15:55:17 ref780.png                    
+-a----     152 2026/11/29 16:09:57 reference_dependencies.json   
+-a----     134 2026/11/29 16:12:04 render_final_result.json      
+-a----   35656 2026/11/29 15:56:57 rg4_gone.npy                  
+-a----   35656 2026/11/29 15:56:57 rg4_hit.npy                   
+-a----   35656 2026/11/29 15:56:57 rg4_id.npy                    
+-a----     384 2026/11/29 16:13:22 S07_codec.json                
+-a----   27352 2026/11/29 16:11:39 S07_collision_frames.csv      
+-a----   11215 2026/11/29 16:11:39 S07_collision_summary.json    
+-a----  701013 2026/11/29 16:13:48 S07_contact.png               
+-a----    1636 2026/11/29 16:14:08 S07_GATE.json                 
+-a----     344 2026/11/29 16:15:54 S07_motion.json               
+-a----  247604 2026/11/29 16:13:48 S07_opening_reference.png     
+-a----  330484 2026/11/29 16:13:48 S07_seam_26s.png              
+-a----  294046 2026/11/29 16:13:48 S07_seam_32s.png              
+-a----     675 2026/11/29 16:13:48 S07_seam_image_metrics.json   
+-a----   59516 2026/11/29 16:13:48 S07_topview.png               
+-a---- 1723516 2026/11/29 16:11:39 S07_topview_data.json         
+-a----    1087 2026/11/29 16:14:07 S07_visual_review.json        
+-a----  106712 2026/11/29 15:56:57 sample_781.npy                
+-a----  106712 2026/11/29 15:56:57 sample_800.npy                
+-a----  106712 2026/11/29 15:56:58 sample_859.npy                
+-a----  106712 2026/11/29 15:56:58 sample_925.npy                
+-a----  106712 2026/11/29 15:56:58 sample_960.npy                
+-a----  106712 2026/11/29 15:56:58 sample_961.npy                
+-a----    5882 2026/11/29 15:55:52 scene_detail.txt              
+-a----   72333 2026/11/29 15:55:22 scene_source.json             
+-a----   54067 2026/11/29 16:13:19 shot_evidence.json            
+-a----  133794 2026/11/29 16:04:11 source_neutral.png            
+-a----  257757 2026/11/29 15:55:17 source_s07_s08.png            
+-a----     884 2026/11/29 16:14:32 STITCH_provenance.json        
+
+
+
+MISSING C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\g5
+MISSING C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\G5
+======= DIR C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\_runner =======
+
+Mode   Length LastWriteTime       Name                 
+----   ------ -------------       ----                 
+-a----   4065 2026/11/29 11:38:52 gate_exit.ps1        
+-a----  13811 2026/11/29 11:38:50 run_codex_seam_r1.ps1
+
+
+
+======= DIR C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\_mcp =======
+
+Mode   Length LastWriteTime       Name           
+----   ------ -------------       ----           
+d-----        2026/11/29 16:54:38 state          
+-a---- 3643   2026/11/29 11:38:48 mcp_bg_host.py 
+-a---- 384    2026/11/29 11:38:49 mcp_blender.cmd
+-a---- 2773   2026/11/29 11:38:50 start_host.ps1 
+-a---- 210    2026/11/29 11:38:50 stop_host.ps1  
+
+
+
+======= DIR C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\_mcp\state =======
+
+Mode   Length LastWriteTime       Name               
+----   ------ -------------       ----               
+-a----    110 2026/11/29 16:54:38 host_exit.json     
+-a----    102 2026/11/29 16:54:36 host_heartbeat.json
+-a----    435 2026/11/29 11:54:37 host_ready.json    
+
+
+
+MISSING C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\evidence
+MISSING C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\render
+MISSING C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\tmp
+======= DIR C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\raw =======
+
+Mode     Length LastWriteTime       Name                             
+----     ------ -------------       ----                             
+-a----    15349 2026/11/29 11:38:53 EXIT_RG6.json                    
+-a----     2187 2026/11/29 15:52:26 HOP2_RULING_FROM_DISPATCH.md     
+-a---- 12183369 2026/11/13 0:53:41  K2_007A01_full_0-26.mp4          
+-a---- 25551894 2026/11/29 11:54:02 K2_007A01_v0_full_preview_rg6.mp4
+-a---- 13369192 2026/11/28 14:55:00 K2_007A01_v0_rg6_S07-S10.mp4     
+-a----    10501 2026/11/29 11:38:53 STATUS_RG6.md                    
+
+
+
+======= KEY FILES =======
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\|\.git\|\__pycache__\”－ 无法识别的转义序列 \_。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:605 字符: 20
++ ...  Where-Object { $_.FullName -notmatch '\work\|\.git\|\__pycache__\' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+======= SHA OF SMALL KEY CANDIDATES =======
+SHA256|C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\BRIEF_SEAM_R1.md|bytes=10540|mtime=2026-11-29 15:45:52|sha=18ef07171ec1101bd2b372daabffa1c1c5ddbec2238d04239ffa40657ce74916
+SHA256|C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\EXIT_SEAM_R1.json|bytes=14091|mtime=2026-11-29 16:19:37|sha=9e9b93d6864476928f24a140cbbab113b492b17019552d8902c8c6c192d8e0b2
+SHA256|C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\EXIT_SEAM_R1.json.prev_gate_20261129_161937858|bytes=9414|mtime=2026-11-29 16:19:18|sha=8b1cc422a351888f5cb4d5d5435d604b111c1df99d20eb3dbcf88f5064af40ef
+SHA256|C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\EXIT_SEAM_R1.runner_gate.json|bytes=612|mtime=2026-11-29 16:19:37|sha=9885b9f22a129ba8d8f0f9abb66bd82ae808ec8a65baa7039c31b65f3fa92463
+SHA256|C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\INPUT_LOCKS_SEAM_R1.json|bytes=4481|mtime=2026-11-29 11:38:37|sha=046d541d7019213c02606538b4fec084c157907ff7027c173cf6bc63f5a92a62
+SHA256|C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\logs\codex_SEAM_R1_exec.log|bytes=437639|mtime=2026-11-29 16:19:37|sha=ee04d563c555786d987162dbde0bc650e9731db9bac6efb544040e7e6ad6962e
+SHA256|C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\logs\codex_SEAM_R1_prompt_final.txt|bytes=6880|mtime=2026-11-29 15:53:11|sha=826d15f028f89d3ee14aebdb29fecad9ad77e620ec6b92da5ac33feb2b4a43dd
+SHA256|C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\logs\codex_SEAM_R1_try.log|bytes=280652|mtime=2026-11-29 16:19:36|sha=d8456965a95b81f47f0f22d7c0c69b56bbe2afb1547f6a5ecbd0301294c097f7
+SHA256|C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\logs\HEADER_SEAM_R1.txt|bytes=303|mtime=2026-11-29 15:54:12|sha=198f8c28a68b97c0d7acea8557d18109f2c81fbd2f1551496b8a4efe7294c513
+SHA256|C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\logs\HEADER_SEAM_R1_RAW.txt|bytes=297|mtime=2026-11-29 15:54:12|sha=b21197d6f7308cfe6a89d9a4b70a2caa412cd43ed5d377cf44b15fffa06387c0
+SHA256|C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\logs\mcp_host_20261129_115436.log|bytes=24398|mtime=2026-11-29 16:54:39|sha=05a0f00b1ff5078cc1733cdf0a4d153d7a9fe7a8a9423bc534ba32f58ed15514
+SHA256|C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\logs\mcp_host_20261129_115436.log.err|bytes=422|mtime=2026-11-29 16:03:04|sha=67f8216205400319e005f90543b6522f14b3a420940f8d7cff4aae7ce444a45a
+SHA256|C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\logs\PRE.err.log|bytes=0|mtime=2026-11-29 11:54:35|sha=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+SHA256|C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\logs\PRE.out.log|bytes=138|mtime=2026-11-29 11:54:38|sha=6d18b7806dff4f7512c83ccb093f3fab7384bec7d5f5490b4b097f9b7cd5d13f
+SHA256|C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\logs\prompt_SEAM_R1.txt|bytes=4739|mtime=2026-11-29 11:38:52|sha=2a7aef8b8ead7e4a030188b1fb0a2f353e5ed730cb2672c1027b0778612a4879
+SHA256|C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\logs\prompt_SEAM_R1_hop2.txt|bytes=6195|mtime=2026-11-29 15:52:27|sha=7623e66e9c40fe21307e53d7eb884f7ccc1b913e22345204346203393cb9e726
+SHA256|C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\logs\runner_launch.txt|bytes=916|mtime=2026-11-29 11:54:35|sha=6f0b748a7f6ed3fac99708c973632c1c278a187bb0dddced5a2fe6d098b3608d
+SHA256|C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\logs\runner_launch_hop2.txt|bytes=851|mtime=2026-11-29 15:53:11|sha=2eb9d50c76e7c7b8443fda4cf394647ca7cf1f43b9689e7e45de32b31f0e0045
+SHA256|C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\logs\RUNNER_SEAM_R1_DONE.flag|bytes=45|mtime=2026-11-29 16:19:37|sha=4722922d507f45b7bb57ea22159a5d34d67f5f60ab97cd50097230daa73bb63e
+SHA256|C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\logs\runner_stderr.log|bytes=0|mtime=2026-11-29 11:54:35|sha=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+SHA256|C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\logs\runner_stderr_hop2.log|bytes=0|mtime=2026-11-29 15:53:11|sha=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+SHA256|C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\logs\runner_stdout.log|bytes=945|mtime=2026-11-29 11:58:19|sha=4328f6d7c5f9be198af2a469048232902cb99241deccd8e623eda4106ffd6eef
+SHA256|C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\logs\runner_stdout_hop2.log|bytes=732|mtime=2026-11-29 16:19:37|sha=2170883755548ac195621f536b7ac86c1e6331a1082664b7600bae1f775b4992
+SHA256|C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\logs\SESSION_SEAM_R1_START.txt|bytes=35|mtime=2026-11-29 15:53:11|sha=16fc96c45650c846dbb466b2525eb34231f203afe8574e1516f9a7fb9618e791
+SHA256|C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\logs\VALIDATE.err.log|bytes=0|mtime=2026-11-29 16:19:36|sha=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+SHA256|C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\logs\VALIDATE.out.log|bytes=365|mtime=2026-11-29 16:19:37|sha=86361d22472723085505ce77e7bec224a93adf72fc51459801051cfdd27d393b
+SHA256|C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\prev_ASK_SEAM_R1.json|bytes=517|mtime=2026-11-29 11:58:18|sha=93390ce1ddba4d2463bbb7636412e2143bfe8294e9b9329507bf0446c6cd7c7b
+SHA256|C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\prev_EXIT_SEAM_R1.json|bytes=1094|mtime=2026-11-29 11:58:05|sha=ea2a28462dda89b42e80eb9d46cf8b255ad7a5ca99481ba20ced5cdc4306ebda
+SHA256|C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\prev_EXIT_SEAM_R1.runner_gate.json|bytes=114|mtime=2026-11-29 11:58:19|sha=70e5d2b5738d1869a59fe6e0908089aecb55cd53e855f1feaf9ec9e38115f5b1
+SHA256|C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\prev_STATUS.md|bytes=2027|mtime=2026-11-29 11:58:05|sha=0d0ceb739a206c2159d688025e277dde0ea364a6293e940489b03d8e987a15a0
+SHA256|C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\qa\base_sha_before.json|bytes=6805|mtime=2026-11-29 11:57:29|sha=87ccddac0976cd5236432b11e20ca2b001260387f35def3eac2989a7869fde06
+SHA256|C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\qa\greybox_review.json|bytes=1592|mtime=2026-11-29 16:19:17|sha=ada7fd5e305c5f11e407ac38e038fa810aed2670a8fa10aab64b6d5f4ad86841
+SHA256|C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\qa\mcp_listen_check.txt|bytes=81|mtime=2026-11-29 11:54:38|sha=dd3296c20024343d95d7fde04a4df69a06209419c9d3ef4dddcd1be7810f6340
+SHA256|C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\qa\seam_r1_preflight.json|bytes=2159|mtime=2026-11-29 11:57:32|sha=090da8ffb2b3e2b84721b8e18d423871e423b2210193bcd83c89487563b506f3
+SHA256|C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\RUNNING.lock.bak_20261129_seam_r1_hop1_waiting_ask|bytes=588|mtime=2026-11-29 11:58:19|sha=91a84127cfea89903f776c0c901a55fa7541273b353a1142acf2bae5d6095d28
+SHA256|C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\STATUS.md|bytes=7781|mtime=2026-11-29 16:19:17|sha=e4a97d6399a13b754d558c3e27c56193f4fe6030025ab1c5db5f0d5ea6a40488
+SHA256|C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\TASK.md|bytes=97559|mtime=2026-11-29 15:44:52|sha=7e0ac498dfc2ccb6308012213145fefb78dfd657edbb120d1784a3529f6ad1e1
+======= MP4 FILES =======
+正在分析“\work\”－ \ 在模式末尾非法。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:646 字符: 18
++   Where-Object { $_.FullName -notmatch '\work\' } |
++                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\”－ \ 在模式末尾非法。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:646 字符: 18
++   Where-Object { $_.FullName -notmatch '\work\' } |
++                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\”－ \ 在模式末尾非法。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:646 字符: 18
++   Where-Object { $_.FullName -notmatch '\work\' } |
++                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\”－ \ 在模式末尾非法。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:646 字符: 18
++   Where-Object { $_.FullName -notmatch '\work\' } |
++                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\”－ \ 在模式末尾非法。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:646 字符: 18
++   Where-Object { $_.FullName -notmatch '\work\' } |
++                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\”－ \ 在模式末尾非法。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:646 字符: 18
++   Where-Object { $_.FullName -notmatch '\work\' } |
++                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\”－ \ 在模式末尾非法。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:646 字符: 18
++   Where-Object { $_.FullName -notmatch '\work\' } |
++                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\”－ \ 在模式末尾非法。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:646 字符: 18
++   Where-Object { $_.FullName -notmatch '\work\' } |
++                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+正在分析“\work\”－ \ 在模式末尾非法。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:646 字符: 18
++   Where-Object { $_.FullName -notmatch '\work\' } |
++                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException
+ 
+======= PROCESS CHECK =======
+无法覆盖变量 PID，因为该变量为只读变量或常量。
+所在位置 C:\Users\Administrator\AppData\Local\Temp\ps-script-85af1b8c-d49f-4be5-a788-c81496b761eb.ps1:657 字符: 10
++ foreach ($pid in $pids) {
++          ~~~~
+    + CategoryInfo          : WriteError: (PID:String) [], SessionStateUnauthorizedAccessException
+    + FullyQualifiedErrorId : VariableNotWritable
+ 
+======= CODEX / RUNNER / BLENDER / LOGONUI PROCESSES =======
+PROC|pid=66460|ppid=1440|name=LogonUI.exe|start=11/27/2026 22:07:13|cmd="LogonUI.exe" /flags:0x0 /state0:0xf874e855 /state1:0x41c64e6d
+PROC|pid=62224|ppid=1332|name=codex-windows-sandbox-service.exe|start=11/29/2026 05:19:17|cmd="C:\Program Files\WindowsApps\OpenAI.Codex_26.1120.6357.0_x64__2p2nqsd0c76g0\app\resources\codex-windows-sandbox-service.exe"
+PROC|pid=61856|ppid=56084|name=codex.exe|start=11/29/2026 05:19:38|cmd=C:\Users\Administrator\AppData\Local\OpenAI\Codex\bin\05cc0fd428644ef6\codex.exe -c features.code_mode_host=true app-server --analytics-default-enabled -c features.prefer_mxc=true -c plugins.codex-app-tools@openai-bundled.mcp_servers.codex_app.enabled=true --plugin-mcp-launch-cwd unified-computer-use@openai-bundled cua_repl C:\Users\Administrator\.codex --mcp-launch-cwd node_repl C:\Users\Administrator\AppData\Local\OpenAI\Codex\runtimes\cua_node\5649c8f9b0cb6b03\bin\node_repl.exe C:\Users\Admin...
+PROC|pid=16236|ppid=58884|name=codex-computer-use-swift.exe|start=11/29/2026 05:19:49|cmd=C:\Users\Administrator\AppData\Local\OpenAI\Codex\runtimes\cua_node\5649c8f9b0cb6b03\bin\node_modules\@oai\sky\bin\windows\swift\x64\codex-computer-use-swift.exe --parent-pid 58884
+PROC|pid=56212|ppid=58884|name=codex.exe|start=11/29/2026 05:19:58|cmd=C:\Users\Administrator\AppData\Local\OpenAI\Codex\bin\05cc0fd428644ef6\codex.exe -c features.prefer_mxc=true -c "forced_login_method=\"chatgpt\"" exec-server --concurrent-requests 32 --remote https://codex-cloud-environments.chatgpt.com/api --environment-id ccarenv_b64_Y2NhcmVudl82YWNjYmU5MmRhNGM4MTkxOGRiMzc3Zjg2ZDY2YmFjMg
+======= PORT 9876 =======
+======= RUNNING.lock CONTENT =======
+NO_LOCK
+======= EXIT / ASK / STATUS CONTENT IF PRESENT =======
+----- EXIT_SEAM_R1.json -----
+{
+    "session":  "01a2264b-3225-7262-a15f-51d6b54a93f5",
+    "stage":  "SEAM_R1",
+    "hop":  2,
+    "official_stitch_exit":  "PASS",
+    "g5":  "PASS",
+    "g5_pass_count":  3,
+    "created_at":  "2026-11-29T16:19:17.914473+08:00",
+    "s07_gate_time":  "2026-11-29T16:14:08.017949+08:00",
+    "host":  "BJQJPC-0853",
+    "working_directory":  "C:\\Users\\Administrator\\k2_replica\\K2_007A01_seam_r1",
+    "output":  "out/K2_007A01_v0_full_seam_r1.mp4",
+    "output_sha256":  "f9ceeb5f178069db3f1ceb0b4179d81d746b4b89ccc885c354e34cd5d1e8070a",
+    "s07":  "out/K2_007A01_v0_S07_seam_r1.mp4",
+    "s07_sha256":  "45915ec71b3c0eeb3de58282cc3e0cef46de44848496e1c0d5d06ede11b06709",
+    "frame_count":  1525,
+    "duration_seconds":  50.833333,
+    "fps":  30,
+    "resolution":  [
+                       720,
+                       900
+                   ],
+    "no_audio":  true,
+    "collision_hits":  0,
+    "failures":  0,
+    "unresolved_ask":  0,
+    "input_sha256":  {
+                         "film_0_26":  "2a1c82f0b319922c5ab62d8c0ac9abb04fae84901a1ab2cfb5561d486d05c169",
+                         "film_rg6":  "e514d241d51f56fcd4bc4c39512dc9fce7470fb4fd4d6b25b8beede0cb05a7f9",
+                         "film_full_preview":  "32ebe4614b250e0a014d326dc662d5b159a9d153dec7062d495d93ea5538907e",
+                         "work_rg6":  "604f8211f606f8e18186d7c94e66f8eee4e672e288e15c4e6c91aaf3e987ea43",
+                         "work_copy":  "604f8211f606f8e18186d7c94e66f8eee4e672e288e15c4e6c91aaf3e987ea43",
+                         "exit_rg6":  "7cb839a735a110c27f2bdf7a16c47976068e2d4f8cafe02cb70cd620f279e21c",
+                         "status_rg6":  "f1719779435d6bb1714f0f850897a0e322efec71babaed35e9636f5a4d7d0908",
+                         "assembled":  "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297",
+                         "modules":  "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399",
+                         "rule_agents":  "e3f6632dcd15fd9e1424f33ef153eacaa3c877259eba537993a3ae39fd83f34b",
+                         "rule_k2":  "6e0eb753a21f6647ee2fbc77847f207b21dfcc562028434f976cd2dfc40c6505",
+                         "dispatch":  "4c68cfada5a884a7c832272cbe6a1f28119b9d0c73430c9a790927360b05602c"
+                     },
+    "working_blend_sha256":  "112b9f0735b29bf3d5c79023d21b8d78364c81d4ca7e5355e34a5cba9fac1d22",
+    "delivery_destination":  "/workspace/tasks/K2_007A01/greybox_seam_r1/",
+    "box_handoff":  "由收口岗拷贝后交 Jarvis 抽查",
+    "evidence":  [
+                     {
+                         "check":  "正式全片",
+                         "path":  "out/K2_007A01_v0_full_seam_r1.mp4",
+                         "sha256":  "f9ceeb5f178069db3f1ceb0b4179d81d746b4b89ccc885c354e34cd5d1e8070a"
+                     },
+                     {
+                         "check":  "已过门的新 S07",
+                         "path":  "out/K2_007A01_v0_S07_seam_r1.mp4",
+                         "sha256":  "45915ec71b3c0eeb3de58282cc3e0cef46de44848496e1c0d5d06ede11b06709"
+                     },
+                     {
+                         "check":  "可编辑工作副本",
+                         "path":  "work/K2_007A01_seam_r1.blend",
+                         "sha256":  "112b9f0735b29bf3d5c79023d21b8d78364c81d4ca7e5355e34a5cba9fac1d22"
+                     },
+                     {
+                         "check":  "开工全量输入 SHA",
+                         "path":  "qa/hop2/base_sha_before.json",
+                         "sha256":  "97450e403817b2a78a87614784f5d5ff0c14a2fd8e12bf75da42c1c530f64bdf"
+                     },
+                     {
+                         "check":  "出片后输入 SHA",
+                         "path":  "qa/hop2/base_sha_after.json",
+                         "sha256":  "43b3cdeab636282c81c2d1eefed600f1acd3848c798843196353d998aa5357fc"
+                     },
+                     {
+                         "check":  "执行机、会话与官方宿主",
+                         "path":  "qa/hop2/production_host.json",
+                         "sha256":  "dbff640fb7b5bbe2a0f83a9a008ccecbbadd79d38c38765e606b72beff0d15ba"
+                     },
+                     {
+                         "check":  "Blender 后台渲染日志",
+                         "path":  "logs/hop2/blender_s07.log",
+                         "sha256":  "50a391646786b1a4c90bd3ffee15901c55f2d5b4ca0e2f66abcf556dba93344f"
+                     },
+                     {
+                         "check":  "Blender 最终渲染范围",
+                         "path":  "qa/hop2/render_final_result.json",
+                         "sha256":  "1d17de1268cf08950a80cc297bcdc3493a2ee0965f0efa6c595ff41cfb1af12f"
+                     },
+                     {
+                         "check":  "接缝段先行验收",
+                         "path":  "qa/hop2/S07_GATE.json",
+                         "sha256":  "1d6aacad5808363acb2023906af417cb0c135d90ca6d88211e05ca91ddef8d64"
+                     },
+                     {
+                         "check":  "S07 视频规格",
+                         "path":  "qa/hop2/ffprobe_S07.json",
+                         "sha256":  "3603533b83915510166e184e16b0fa5816a93c2a4995cdb059c3800b6dfa778c"
+                     },
+                     {
+                         "check":  "全片视频规格",
+                         "path":  "qa/hop2/ffprobe_full.json",
+                         "sha256":  "b4103973531acd155c3691a35f5324b14e0e186367e66dde73137a5e38e8eb3f"
+                     },
+                     {
+                         "check":  "闭合参考帧与编码交接",
+                         "path":  "qa/hop2/S07_codec.json",
+                         "sha256":  "7cc5bd114bd4416e0715596e6821ded3f7eeaaf7781429477c6a9d544d1b7f13"
+                     },
+                     {
+                         "check":  "冻结片段流拷及逐帧解码汇总",
+                         "path":  "qa/hop2/STITCH_provenance.json",
+                         "sha256":  "0d0b9c052e3ce18dddacf433a5903948e4730496a684cdc01e3de1c09b85b39c"
+                     },
+                     {
+                         "check":  "全片逐帧双 SHA 表",
+                         "path":  "qa/hop2/full_frame_provenance.csv",
+                         "sha256":  "30fc223888c83fa6282ecf4a2801fc96c283fd7b2e7a45c1c0ae0deb2e92d4b8"
+                     },
+                     {
+                         "check":  "软件与 D3D11 硬解比对",
+                         "path":  "qa/hop2/hardware_decode.json",
+                         "sha256":  "622e285955e01c9dae29c69fe100d1845ceda005f1dc7a4d708bbc1a19c67e87"
+                     },
+                     {
+                         "check":  "S07 穿插、主角线、向心位移及相机锁",
+                         "path":  "qa/hop2/S07_collision_summary.json",
+                         "sha256":  "8b0fd2689d85233922b43fe477e1f38150f23be85365c879c3d56b152af2aa8b"
+                     },
+                     {
+                         "check":  "180 帧碰撞与动线明细",
+                         "path":  "qa/hop2/S07_collision_frames.csv",
+                         "sha256":  "a9a7fe2016561e4eece9c37699ccacb157a06d1a0527de8924ac13dc10c20384"
+                     },
+                     {
+                         "check":  "前排受击移除与后排前压",
+                         "path":  "qa/hop2/S07_motion.json",
+                         "sha256":  "5b83730a0514f41093cfbbb6a365470046e286271cfb6927586fbce1d966d5f6"
+                     },
+                     {
+                         "check":  "S07 俯视动线",
+                         "path":  "qa/hop2/S07_topview.png",
+                         "sha256":  "5c58a33e5b9cdf64f55b622e7e9c8f2b2783126727cd2315c9f45f36d1e54216"
+                     },
+                     {
+                         "check":  "首帧武器门投影和巨怪边界",
+                         "path":  "qa/hop2/opening_geometry.json",
+                         "sha256":  "ac9efe4aae194e4532ceef05065185fe61c167c5c968c526b351f4156e0b869d"
+                     },
+                     {
+                         "check":  "尸潮距离、灰阶材质与轨迹取样",
+                         "path":  "qa/hop2/shot_evidence.json",
+                         "sha256":  "4faaf9558af5b2d23614277f427c17344515ce70d0a7b8a3504c44a9be068c60"
+                     },
+                     {
+                         "check":  "冻结机位与镜头参数",
+                         "path":  "qa/hop2/camera_shots.csv",
+                         "sha256":  "2a014c8935f8776600a25df1704fbe19045494e7d9caa22bf5d56f1aee44b0a2"
+                     },
+                     {
+                         "check":  "第 781 帧修复对照",
+                         "path":  "qa/hop2/S07_opening_reference.png",
+                         "sha256":  "53602be98944f7ab29042b150f74842219adcf9261f7ec83cc44042391ac4381"
+                     },
+                     {
+                         "check":  "26 秒接缝两侧",
+                         "path":  "qa/hop2/S07_seam_26s.png",
+                         "sha256":  "629a06b32cc4917e4f35edd6a3fcaabd402f99fe30552a0a874e84c3627a6767"
+                     },
+                     {
+                         "check":  "32 秒接缝两侧",
+                         "path":  "qa/hop2/S07_seam_32s.png",
+                         "sha256":  "d9acc9cd49aac4cf1c79dad1b1b073bc785bdeaaab88d46c19a52e68124b1f42"
+                     },
+                     {
+                         "check":  "正式全片两切点对照",
+                         "path":  "qa/hop2/full_cut_comparison.png",
+                         "sha256":  "8ab6a9a0fa656117127a830e84d5a469898e1aa4df0000428975aee257f36b0b"
+                     },
+                     {
+                         "check":  "接缝相邻帧及 RG6 同帧差值",
+                         "path":  "qa/hop2/S07_seam_image_metrics.json",
+                         "sha256":  "049a6ad02bb941fca866afe764c1f2a18fe2ec3490c776cfc7e4b19fe3146436"
+                     },
+                     {
+                         "check":  "S07 静音播放记录",
+                         "path":  "qa/hop2/ffplay_s07.json",
+                         "sha256":  "eeb551ccb3cf97ed2e7131a89b8a9288fdb961b712b963d3d581308d1f443a12"
+                     },
+                     {
+                         "check":  "S07 实际小屏窗口",
+                         "path":  "qa/hop2/ffplay_s07_private_window.png",
+                         "sha256":  "38b27aca92d1b5b744a74a6985a93c02e08287115422735878c4cc44217dc633"
+                     },
+                     {
+                         "check":  "S07 联系表",
+                         "path":  "qa/hop2/S07_contact.png",
+                         "sha256":  "178c97179b4797eb48cf1497bbb1cd202c0a88ecd82f74c5fa25e81ed1e19a0e"
+                     },
+                     {
+                         "check":  "S07 观感复核",
+                         "path":  "qa/hop2/S07_visual_review.json",
+                         "sha256":  "bb9ea407c7f7661d275df9a6280e4d8586a709dddc48e3fc6e68ad24bdb596ec"
+                     },
+                     {
+                         "check":  "G5 三项",
+                         "path":  "qa/greybox_review.json",
+                         "sha256":  "ada7fd5e305c5f11e407ac38e038fa810aed2670a8fa10aab64b6d5f4ad86841"
+                     },
+                     {
+                         "check":  "全片静音播放记录",
+                         "path":  "qa/hop2/ffplay_full.json",
+                         "sha256":  "d1b27fb8972baa7e63cb79e243b8a4b2971b88ecd878dcdff9b8ea6fe989b4bf"
+                     },
+                     {
+                         "check":  "全片 ffplay 日志",
+                         "path":  "logs/hop2/ffplay_full.log",
+                         "sha256":  "2475dd0dfc1181705622041ec688c181ec23095e5e4aa2652b374fa74ff6cb6f"
+                     },
+                     {
+                         "check":  "全片实际小屏窗口留帧",
+                         "path":  "qa/hop2/ffplay_full_private_window.png",
+                         "sha256":  "f1ee47659a2eda4725533d8eb256ab3149b04471e4aac4c2a52eeedaac89f56b"
+                     },
+                     {
+                         "check":  "G5 全片关键帧",
+                         "path":  "qa/hop2/G5_full_contact.png",
+                         "sha256":  "b60f105a545bd0105fbd5a984063836f26c4b6336de3460885a95cf90be9b726"
+                     },
+                     {
+                         "check":  "全片 S07–S10 参考对照",
+                         "path":  "qa/hop2/full_shot_reference.png",
+                         "sha256":  "478bd342ca62d6d6122cdffbddad8ebc8527e3e0be36a623d88263bf0eeb9130"
+                     },
+                     {
+                         "check":  "中文 STATUS UTF-8 回读",
+                         "path":  "STATUS.md",
+                         "sha256":  "e4a97d6399a13b754d558c3e27c56193f4fe6030025ab1c5db5f0d5ea6a40488"
+                     }
+                 ],
+    "result":  "FAIL",
+    "runner_gate_failures":  [
+                                 "missing required evidence out\\K2_007A01_v0_full_seam_r1.mp4",
+                                 "missing required evidence qa\\ffprobe.json",
+                                 "missing required evidence qa\\base_sha_before.json",
+                                 "missing required evidence qa\\base_sha_after.json",
+                                 "missing required evidence qa\\greybox_review.json",
+                                 "missing required evidence STATUS.md",
+                                 "missing required evidence work\\K2_007A01_seam_r1.blend"
+                             ]
+}
+----- EXIT_SEAM_R1.runner_gate.json -----
+{
+    "at":  "2026-11-29T16:19:37.8899067+08:00",
+    "verdict":  "FAIL",
+    "fails":  [
+                  "missing required evidence out\\K2_007A01_v0_full_seam_r1.mp4",
+                  "missing required evidence qa\\ffprobe.json",
+                  "missing required evidence qa\\base_sha_before.json",
+                  "missing required evidence qa\\base_sha_after.json",
+                  "missing required evidence qa\\greybox_review.json",
+                  "missing required evidence STATUS.md",
+                  "missing required evidence work\\K2_007A01_seam_r1.blend"
+              ]
+}
+ABSENT ASK_SEAM_R1.json
+----- STATUS.md -----
+# K2_007A01 · SEAM_R1 · hop 2
+
+官方 STITCH EXIT 为 **PASS**，灰模 G5 三项通过。正式全片共 1525 帧，50.833333 秒。项目工作目录内交付，待收口岗拷贝至 `/workspace/tasks/K2_007A01/greybox_seam_r1/`，再交 Jarvis 抽查。
+
+会话 `01a2264b-3225-7262-a15f-51d6b54a93f5`，公司 PC BJQJPC-0853。Blender 5.2.4 LTS 复用本任务后台宿主，PID 63020，runner PID 46108。开工 12 项 SHA 全部相符。S07 于 2026-11-29T16:14:08.017949+08:00 单独过门，随后正式拼接。
+
+## 成片与冻结区段
+
+| 成片 | 规格 | SHA256 |
+| --- | --- | --- |
+| `out/K2_007A01_v0_full_seam_r1.mp4` | 1525 帧 / 50.833333 秒 / 30 fps / 720×900 / H.264 / 无音轨 | `f9ceeb5f178069db3f1ceb0b4179d81d746b4b89ccc885c354e34cd5d1e8070a` |
+| `out/K2_007A01_v0_S07_seam_r1.mp4` | 180 帧 / 6.000000 秒 / 30 fps / 720×900 / H.264 / 无音轨 | `45915ec71b3c0eeb3de58282cc3e0cef46de44848496e1c0d5d06ede11b06709` |
+
+全片第 1–780 帧流拷自冻结前半，第 781–960 帧逐包取自已过门的新 S07，第 961–1525 帧流拷自锁定 RG6 的 6.000 秒起点。逐帧复算 1525 个压缩包和 1525 张解码画面，差异均为 0。两种解码器的 1525 帧 NV12 像素校验也全部一致。
+
+## 接缝与运动
+
+- 第 780 到 781 帧，两侧沿用前半的武器门模型、文字、位置和朝向。尸潮前沿的道路 X 坐标第 99 百分位由 5.442 米接到 5.448 米。首帧巨怪躯干、长肢和关节均在画幅之外。
+- 开场按冻结前半的角色位置对齐，武器门逐步收下，近门个体留出通行余量，巨怪在原机位跟拍中入画。第 862 帧起沿用 RG6 原动作。第 960 帧与 RG6 同帧像素相同，至第 961 帧的画面变化与锁定原片一致。
+- 180 帧实测穿插 **0 次**。最小余量 **0.051120 米**，第 781 帧，`horde.3136` 与 `SEAM_R1_左武器门`。活体越过主角线 0 次；最小活体中心线间距 0.666 米。
+- 第 781–859 帧，同一批左右翼角色平均分别向路中收进 0.376 米和 0.389 米。1265 个移除个体均在受击后 5 帧消失。存活未受击个体中，每帧沿前压方向移动超过 5 毫米的平均占比为 98.59%，单帧后退超过 5 毫米的最高占比为 0.068%。
+- S07 逐帧机位矩阵及镜头焦距相对锁定工程的最大差为 0。工作场景使用灰阶材质，材质审计中图像贴图节点数为 0。
+
+## G5
+
+全片在独立桌面用 ffplay 静音、1.0 倍速播放，288×360 窗口走完 1525 帧，掉帧计数为 0。已核小屏窗口留帧、全片关键帧联系表和两处接缝并排图。三个检查结果均为 PASS。播放在公司 PC 完成。
+
+制作线硬门未通过数为 0，未结 ASK 为 0。盒上收件与 Jarvis 抽查由收口岗办理。
+
+## 核验文件
+
+路径相对于工作目录。每项 SHA256 都来自本轮新产物。
+
+| 检查 | 路径 | SHA256 |
+| --- | --- | --- |
+| 正式全片 | `out/K2_007A01_v0_full_seam_r1.mp4` | `f9ceeb5f178069db3f1ceb0b4179d81d746b4b89ccc885c354e34cd5d1e8070a` |
+| 已过门的新 S07 | `out/K2_007A01_v0_S07_seam_r1.mp4` | `45915ec71b3c0eeb3de58282cc3e0cef46de44848496e1c0d5d06ede11b06709` |
+| 可编辑工作副本 | `work/K2_007A01_seam_r1.blend` | `112b9f0735b29bf3d5c79023d21b8d78364c81d4ca7e5355e34a5cba9fac1d22` |
+| 开工全量输入 SHA | `qa/hop2/base_sha_before.json` | `97450e403817b2a78a87614784f5d5ff0c14a2fd8e12bf75da42c1c530f64bdf` |
+| 出片后输入 SHA | `qa/hop2/base_sha_after.json` | `43b3cdeab636282c81c2d1eefed600f1acd3848c798843196353d998aa5357fc` |
+| 执行机、会话与官方宿主 | `qa/hop2/production_host.json` | `dbff640fb7b5bbe2a0f83a9a008ccecbbadd79d38c38765e606b72beff0d15ba` |
+| Blender 后台渲染日志 | `logs/hop2/blender_s07.log` | `50a391646786b1a4c90bd3ffee15901c55f2d5b4ca0e2f66abcf556dba93344f` |
+| Blender 最终渲染范围 | `qa/hop2/render_final_result.json` | `1d17de1268cf08950a80cc297bcdc3493a2ee0965f0efa6c595ff41cfb1af12f` |
+| 接缝段先行验收 | `qa/hop2/S07_GATE.json` | `1d6aacad5808363acb2023906af417cb0c135d90ca6d88211e05ca91ddef8d64` |
+| S07 视频规格 | `qa/hop2/ffprobe_S07.json` | `3603533b83915510166e184e16b0fa5816a93c2a4995cdb059c3800b6dfa778c` |
+| 全片视频规格 | `qa/hop2/ffprobe_full.json` | `b4103973531acd155c3691a35f5324b14e0e186367e66dde73137a5e38e8eb3f` |
+| 闭合参考帧与编码交接 | `qa/hop2/S07_codec.json` | `7cc5bd114bd4416e0715596e6821ded3f7eeaaf7781429477c6a9d544d1b7f13` |
+| 冻结片段流拷及逐帧解码汇总 | `qa/hop2/STITCH_provenance.json` | `0d0b9c052e3ce18dddacf433a5903948e4730496a684cdc01e3de1c09b85b39c` |
+| 全片逐帧双 SHA 表 | `qa/hop2/full_frame_provenance.csv` | `30fc223888c83fa6282ecf4a2801fc96c283fd7b2e7a45c1c0ae0deb2e92d4b8` |
+| 软件与 D3D11 硬解比对 | `qa/hop2/hardware_decode.json` | `622e285955e01c9dae29c69fe100d1845ceda005f1dc7a4d708bbc1a19c67e87` |
+| S07 穿插、主角线、向心位移及相机锁 | `qa/hop2/S07_collision_summary.json` | `8b0fd2689d85233922b43fe477e1f38150f23be85365c879c3d56b152af2aa8b` |
+| 180 帧碰撞与动线明细 | `qa/hop2/S07_collision_frames.csv` | `a9a7fe2016561e4eece9c37699ccacb157a06d1a0527de8924ac13dc10c20384` |
+| 前排受击移除与后排前压 | `qa/hop2/S07_motion.json` | `5b83730a0514f41093cfbbb6a365470046e286271cfb6927586fbce1d966d5f6` |
+| S07 俯视动线 | `qa/hop2/S07_topview.png` | `5c58a33e5b9cdf64f55b622e7e9c8f2b2783126727cd2315c9f45f36d1e54216` |
+| 首帧武器门投影和巨怪边界 | `qa/hop2/opening_geometry.json` | `ac9efe4aae194e4532ceef05065185fe61c167c5c968c526b351f4156e0b869d` |
+| 尸潮距离、灰阶材质与轨迹取样 | `qa/hop2/shot_evidence.json` | `4faaf9558af5b2d23614277f427c17344515ce70d0a7b8a3504c44a9be068c60` |
+| 冻结机位与镜头参数 | `qa/hop2/camera_shots.csv` | `2a014c8935f8776600a25df1704fbe19045494e7d9caa22bf5d56f1aee44b0a2` |
+| 第 781 帧修复对照 | `qa/hop2/S07_opening_reference.png` | `53602be98944f7ab29042b150f74842219adcf9261f7ec83cc44042391ac4381` |
+| 26 秒接缝两侧 | `qa/hop2/S07_seam_26s.png` | `629a06b32cc4917e4f35edd6a3fcaabd402f99fe30552a0a874e84c3627a6767` |
+| 32 秒接缝两侧 | `qa/hop2/S07_seam_32s.png` | `d9acc9cd49aac4cf1c79dad1b1b073bc785bdeaaab88d46c19a52e68124b1f42` |
+| 正式全片两切点对照 | `qa/hop2/full_cut_comparison.png` | `8ab6a9a0fa656117127a830e84d5a469898e1aa4df0000428975aee257f36b0b` |
+| 接缝相邻帧及 RG6 同帧差值 | `qa/hop2/S07_seam_image_metrics.json` | `049a6ad02bb941fca866afe764c1f2a18fe2ec3490c776cfc7e4b19fe3146436` |
+| S07 静音播放记录 | `qa/hop2/ffplay_s07.json` | `eeb551ccb3cf97ed2e7131a89b8a9288fdb961b712b963d3d581308d1f443a12` |
+| S07 实际小屏窗口 | `qa/hop2/ffplay_s07_private_window.png` | `38b27aca92d1b5b744a74a6985a93c02e08287115422735878c4cc44217dc633` |
+| S07 联系表 | `qa/hop2/S07_contact.png` | `178c97179b4797eb48cf1497bbb1cd202c0a88ecd82f74c5fa25e81ed1e19a0e` |
+| S07 观感复核 | `qa/hop2/S07_visual_review.json` | `bb9ea407c7f7661d275df9a6280e4d8586a709dddc48e3fc6e68ad24bdb596ec` |
+| G5 三项 | `qa/greybox_review.json` | `ada7fd5e305c5f11e407ac38e038fa810aed2670a8fa10aab64b6d5f4ad86841` |
+| 全片静音播放记录 | `qa/hop2/ffplay_full.json` | `d1b27fb8972baa7e63cb79e243b8a4b2971b88ecd878dcdff9b8ea6fe989b4bf` |
+| 全片 ffplay 日志 | `logs/hop2/ffplay_full.log` | `2475dd0dfc1181705622041ec688c181ec23095e5e4aa2652b374fa74ff6cb6f` |
+| 全片实际小屏窗口留帧 | `qa/hop2/ffplay_full_private_window.png` | `f1ee47659a2eda4725533d8eb256ab3149b04471e4aac4c2a52eeedaac89f56b` |
+| G5 全片关键帧 | `qa/hop2/G5_full_contact.png` | `b60f105a545bd0105fbd5a984063836f26c4b6336de3460885a95cf90be9b726` |
+| 全片 S07–S10 参考对照 | `qa/hop2/full_shot_reference.png` | `478bd342ca62d6d6122cdffbddad8ebc8527e3e0be36a623d88263bf0eeb9130` |
+
+======= LOG TAILS =======
+LOGFILE|mcp_host_20261129_115436.log|bytes=24398|mtime=2026-11-29 16:54:39
+LOGFILE|codex_SEAM_R1_exec.log|bytes=437639|mtime=2026-11-29 16:19:37
+LOGFILE|RUNNER_SEAM_R1_DONE.flag|bytes=45|mtime=2026-11-29 16:19:37
+LOGFILE|runner_stdout_hop2.log|bytes=732|mtime=2026-11-29 16:19:37
+LOGFILE|VALIDATE.out.log|bytes=365|mtime=2026-11-29 16:19:37
+LOGFILE|VALIDATE.err.log|bytes=0|mtime=2026-11-29 16:19:36
+LOGFILE|codex_SEAM_R1_try.log|bytes=280652|mtime=2026-11-29 16:19:36
+LOGFILE|mcp_host_20261129_115436.log.err|bytes=422|mtime=2026-11-29 16:03:04
+LOGFILE|HEADER_SEAM_R1.txt|bytes=303|mtime=2026-11-29 15:54:12
+LOGFILE|HEADER_SEAM_R1_RAW.txt|bytes=297|mtime=2026-11-29 15:54:12
+LOGFILE|SESSION_SEAM_R1_START.txt|bytes=35|mtime=2026-11-29 15:53:11
+LOGFILE|codex_SEAM_R1_prompt_final.txt|bytes=6880|mtime=2026-11-29 15:53:11
+LOGFILE|runner_launch_hop2.txt|bytes=851|mtime=2026-11-29 15:53:11
+LOGFILE|runner_stderr_hop2.log|bytes=0|mtime=2026-11-29 15:53:11
+LOGFILE|prompt_SEAM_R1_hop2.txt|bytes=6195|mtime=2026-11-29 15:52:27
+LOGFILE|runner_stdout.log|bytes=945|mtime=2026-11-29 11:58:19
+LOGFILE|PRE.out.log|bytes=138|mtime=2026-11-29 11:54:38
+LOGFILE|PRE.err.log|bytes=0|mtime=2026-11-29 11:54:35
+LOGFILE|runner_launch.txt|bytes=916|mtime=2026-11-29 11:54:35
+LOGFILE|runner_stderr.log|bytes=0|mtime=2026-11-29 11:54:35
+LOGFILE|prompt_SEAM_R1.txt|bytes=4739|mtime=2026-11-29 11:38:52
+----- TAIL RECENT codex_SEAM_R1_exec.log -----
+evidence=[ev(c,p) for c,p in checks]
+frozen={a[''id'']:a[''actual''] for a in base[''inputs'']}
+status=f\"\"\"# K2_007A01 路 SEAM_R1 路 hop 2
+
+瀹樻柟 STITCH EXIT 涓?**PASS**锛岀伆妯?G5 涓夐」閫氳繃銆傛寮忓叏鐗囧叡 1525 甯э紝50.833333 绉掋€傞」鐩伐浣滅洰褰曞唴浜や粯锛屽緟鏀跺彛宀楁嫹璐濊嚦 "'`/workspace/tasks/K2_007A01/greybox_seam_r1/`锛屽啀浜?Jarvis 鎶芥煡銆?
+浼氳瘽 `{base['"''session'']}"'`锛屽叕鍙?PC BJQJPC-0853銆侭lender 5.2.4 LTS 澶嶇敤鏈换鍔″悗鍙板涓伙紝PID 63020锛宺unner PID 46108銆傚紑宸?12 椤?SHA 鍏ㄩ儴鐩哥銆係07 浜?{s07['"''time'']} 鍗曠嫭杩囬棬锛岄殢鍚庢寮忔嫾鎺ャ€?
+## 鎴愮墖涓庡喕缁撳尯娈?
+| 鎴愮墖 | 瑙勬牸 | SHA256 |
+| --- | --- | --- |
+| "'`{rel(FULL)}` | 1525 甯?/ 50.833333 绉?/ 30 fps / 720脳900 / H.264 / 鏃犻煶杞?| `{sha_f}` |
+| `{rel(S07)}` | 180 甯?/ 6.000000 绉?/ 30 fps / 720脳900 / H.264 / 鏃犻煶杞?| `{sha_s}` |
+
+鍏ㄧ墖绗?1鈥?80 甯ф祦鎷疯嚜鍐荤粨鍓嶅崐锛岀 781鈥?60 甯ч€愬寘鍙栬嚜宸茶繃闂ㄧ殑鏂?S07锛岀 961鈥?525 甯ф祦鎷疯嚜閿佸畾 RG6 鐨?6.000 绉掕捣鐐广€傞€愬抚澶嶇畻 1525 涓帇缂╁寘鍜?1525 寮犺В鐮佺敾闈紝宸紓鍧囦负 0銆備袱绉嶈В鐮佸櫒鐨?1525 甯?NV12 鍍忕礌鏍￠獙涔熷叏閮ㄤ竴鑷淬€?
+## 鎺ョ紳涓庤繍鍔?
+- 绗?780 鍒?781 甯э紝涓や晶娌跨敤鍓嶅崐鐨勬鍣ㄩ棬妯″瀷銆佹枃瀛椼€佷綅缃拰鏈濆悜銆傚案娼墠娌跨殑閬撹矾 X 鍧愭爣绗?99 鐧惧垎浣嶇敱 {source['"''frozen_x_quantiles_p95_p99_max''][1]:.3f} 绫虫帴鍒?{source[''s07_x_quantiles_p95_p99_max''][1]:.3f} 绫炽€傞甯у法鎬函骞层€侀暱鑲㈠拰鍏宠妭鍧囧湪鐢诲箙涔嬪銆?- 寮€鍦烘寜鍐荤粨鍓嶅崐鐨勮鑹蹭綅缃榻愶紝姝﹀櫒闂ㄩ€愭鏀朵笅锛岃繎闂ㄤ釜浣撶暀鍑洪€氳浣欓噺锛屽法鎬湪鍘熸満浣嶈窡鎷嶄腑鍏ョ敾銆傜 862 甯ц捣娌跨敤 RG6 鍘熷姩浣溿€傜 960 甯т笌 RG6 鍚屽抚鍍忕礌鐩稿悓锛岃嚦绗?961 甯х殑鐢婚潰鍙樺寲涓庨攣瀹氬師鐗囦竴鑷淬€?- 180 甯у疄娴嬬┛鎻?**0 娆?*銆傛渶灏忎綑閲?**{col[''min_clearance_m'']:.6f} 绫?*锛岀 {col[''min_frame'']} 甯э紝"'`{col['"''actor'']}"'` 涓?`{col['"''obstacle'']}"'`銆傛椿浣撹秺杩囦富瑙掔嚎 0 娆★紱鏈€灏忔椿浣撲腑蹇冪嚎闂磋窛 {col['"''min_live_centerline_clearance_m''][0]:.3f} 绫炽€?- 绗?781鈥?59 甯э紝鍚屼竴鎵瑰乏鍙崇考瑙掕壊骞冲潎鍒嗗埆鍚戣矾涓敹杩?{col[''wing_781_859''][''left''][''mean_inward_m'']:.3f} 绫冲拰 {col[''wing_781_859''][''right''][''mean_inward_m'']:.3f} 绫炽€倇mot[''disappeared_in_S07'']} 涓Щ闄や釜浣撳潎鍦ㄥ彈鍑诲悗 5 甯ф秷澶便€傚瓨娲绘湭鍙楀嚮涓綋涓紝姣忓抚娌垮墠鍘嬫柟鍚戠Щ鍔ㄨ秴杩?5 姣背鐨勫钩鍧囧崰姣斾负 {100*mot[''mean_live_advancing_fraction_782_960'']:.2f}%锛屽崟甯у悗閫€瓒呰繃 5 姣背鐨勬渶楂樺崰姣斾负 {100*mot[''maximum_frame_fraction_reversing_more_than_5mm'']:.3f}%銆?- S07 閫愬抚鏈轰綅鐭╅樀鍙婇暅澶寸劍璺濈浉瀵归攣瀹氬伐绋嬬殑鏈€澶у樊涓?0銆傚伐浣滃満鏅娇鐢ㄧ伆闃舵潗璐紝鏉愯川瀹¤涓浘鍍忚创鍥捐妭鐐规暟涓?0銆?
+## G5
+
+鍏ㄧ墖鍦ㄧ嫭绔嬫闈㈢敤 ffplay 闈欓煶銆?.0 鍊嶉€熸挱鏀撅紝288脳360 绐楀彛璧板畬 1525 甯э紝鎺夊抚璁℃暟涓?0銆傚凡鏍稿皬灞忕獥鍙ｇ暀甯с€佸叏鐗囧叧閿抚鑱旂郴琛ㄥ拰涓ゅ鎺ョ紳骞舵帓鍥俱€備笁涓鏌ョ粨鏋滃潎涓?PASS銆傛挱鏀惧湪鍏徃 PC 瀹屾垚銆?
+鍒朵綔绾跨‖闂ㄦ湭閫氳繃鏁颁负 0锛屾湭缁?ASK 涓?0銆傜洅涓婃敹浠朵笌 Jarvis 鎶芥煡鐢辨敹鍙ｅ矖鍔炵悊銆?
+## 鏍搁獙鏂囦欢
+
+璺緞鐩稿浜庡伐浣滅洰褰曘€傛瘡椤?SHA256 閮芥潵鑷湰杞柊浜х墿銆?
+| 妫€鏌?| 璺緞 | SHA256 |
+| --- | --- | --- |
+\"\"\"
+status+=''''.join(f\"| {x[''check'']} | "'`{x['"''path'']}"'` | `{x['"''sha256'']}"'` |'"\\n\" for x in evidence)
+sp=W/''STATUS.md'';sp.write_text(status,encoding=''utf8'')
+assert sp.read_bytes().decode(''utf8'')==status and ''姝ｅ紡鍏ㄧ墖'' in status and ''???'' not in status
+evidence.append(ev(''涓枃 STATUS UTF-8 鍥炶'',sp))
+exitfile=W/''EXIT_SEAM_R1.json''
+res={''result'':''PASS'',''session'':base[''session''],''stage'':''SEAM_R1'',''hop'':2,''official_stitch_exit'':''PASS'',''g5'':''PASS'',''g5_pass_count'':3,''created_at'':now(),''s07_gate_time'':s07[''time''],''host'':base[''host''],''working_directory'':str(W),''output'':rel(FULL),''output_sha256'':sha_f,''s07'':rel(S07),''s07_sha256'':sha_s,''frame_count'':1525,''duration_seconds'':50.833333,''fps'':30,''resolution'':[720,900],''no_audio'':True,''collision_hits'':0,''failures'':0,''unresolved_ask'':0,''input_sha256'':frozen,''working_blend_sha256'':sha(W/''work/K2_007A01_seam_r1.blend''),''delivery_destination'':''/workspace/tasks/K2_007A01/greybox_seam_r1/'',''box_handoff'':''鐢辨敹鍙ｅ矖鎷疯礉鍚庝氦 Jarvis 鎶芥煡'',''evidence'':evidence}
+dump(exitfile,res)
+check=read(exitfile)
+for row in check[''evidence'']:
+ p=W/row[''path''];assert p.is_file() and sha(p)==row[''sha256''] and len(row[''sha256''])==64
+ if p"'!=sp:assert row['"''path''] in status and row[''sha256''] in status
+print(''EXIT'',check[''result''],''evidence'',len(evidence),''STATUS_UTF8_OK'',''EXIT_SHA256'',sha(exitfile),''STATUS_SHA256'',sha(sp))
+',(New-Object Text.UTF8Encoding("'$false)))' in C:\Users\Administrator\k2_replica\K2_007A01_seam_r1
+ succeeded in 79ms:
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'python work/hop2/finish.py' in C:\Users\Administrator\k2_replica\K2_007A01_seam_r1
+ exited 1 in 921ms:
+Traceback (most recent call last):
+  File "C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\work\hop2\finish.py", line 75, in <module>
+    assert sp.read_bytes().decode('utf8')==status and '姝ｅ紡鍏ㄧ墖' in status and '???' not in status
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$p=(Resolve-Path '"'work/hop2/finish.py').Path
+"'$s=[IO.File]::ReadAllText($p).Replace("sp.write_text(status,encoding='"'utf8')\",\"sp.write_bytes(status.encode('utf8'))\")
+[IO.File]::WriteAllText("'$p,$s,(New-Object Text.UTF8Encoding($false)))
+python work/hop2/finish.py
+if($LASTEXITCODE -eq 0){Get-Content -Encoding UTF8 -LiteralPath STATUS.md -TotalCount 5}' in C:\Users\Administrator\k2_replica\K2_007A01_seam_r1
+ succeeded in 1404ms:
+EXIT PASS evidence 38 STATUS_UTF8_OK EXIT_SHA256 8b1cc422a351888f5cb4d5d5435d604b111c1df99d20eb3dbcf88f5064af40ef STATUS_SHA256 e4a97d6399a13b754d558c3e27c56193f4fe6030025ab1c5db5f0d5ea6a40488
+# K2_007A01 路 SEAM_R1 路 hop 2
+
+瀹樻柟 STITCH EXIT 涓?**PASS**锛岀伆妯?G5 涓夐」閫氳繃銆傛寮忓叏鐗囧叡 1525 甯э紝50.833333 绉掋€傞」鐩伐浣滅洰褰曞唴浜や粯锛屽緟鏀跺彛宀楁嫹璐濊嚦 `/workspace/tasks/K2_007A01/greybox_seam_r1/`锛屽啀浜?Jarvis 鎶芥煡銆?
+
+浼氳瘽 `01a2264b-3225-7262-a15f-51d6b54a93f5`锛屽叕鍙?PC BJQJPC-0853銆侭lender 5.2.4 LTS 澶嶇敤鏈换鍔″悗鍙板涓伙紝PID 63020锛宺unner PID 46108銆傚紑宸?12 椤?SHA 鍏ㄩ儴鐩哥銆係07 浜?2026-11-29T16:14:08.017949+08:00 鍗曠嫭杩囬棬锛岄殢鍚庢寮忔嫾鎺ャ€?
+
+codex
+**瀹樻柟 STITCH EXIT 涓?PASS锛岀伆妯?G5 涓夐」鍏ㄩ儴閫氳繃銆?* [姝ｅ紡鍏ㄧ墖](C:/Users/Administrator/k2_replica/K2_007A01_seam_r1/out/K2_007A01_v0_full_seam_r1.mp4) 鍏?1525 甯э紝50.833333 绉掞紝30 fps锛?20脳900锛孒.264锛屾棤闊宠建銆?
+26.000 绉掓帴缂濅繚浣忎簡涓や晶姝﹀櫒闂ㄥ拰灏告疆璺濈锛岄甯ф病鏈夌獊鐜?Boss 鑵裤€?2.000 绉掑垏鍏?S08 鏃跺欢缁?RG6 鍘熷姩浣溿€傚喕缁撳墠鍗?780 甯у拰灏炬 565 甯х殑鍘嬬缉鍖呫€佽В鐮佺敾闈㈠潎閫愬抚涓€鑷淬€俒涓ゅ鎺ョ紳瀵圭収](C:/Users/Administrator/k2_replica/K2_007A01_seam_r1/qa/hop2/full_cut_comparison.png)
+
+S07 鍏ㄦ绌挎彃 **0 娆?*锛屾渶灏忎綑閲?**5.1 鍘樼背**锛屾椿浣撹秺杩囦富瑙掔嚎 **0 娆?*銆傚叏鐗囧凡鐢?ffplay 闈欓煶 1.0 鍊嶉€熷皬灞忔挱瀹岋紝鎺夊抚 **0**銆?
+宸插湪 W 鍐欓綈浜や粯鐗╁苟澶嶆牳 38 椤硅瘉鎹€傜洅涓婃嫹璐濅笌 Jarvis 鎶芥煡寰呮敹鍙ｅ矖鍔炵悊銆俒瀹樻柟 EXIT](C:/Users/Administrator/k2_replica/K2_007A01_seam_r1/EXIT_SEAM_R1.json) 路 [涓枃 STATUS](C:/Users/Administrator/k2_replica/K2_007A01_seam_r1/STATUS.md)
+tokens used
+145,850
+**瀹樻柟 STITCH EXIT 涓?PASS锛岀伆妯?G5 涓夐」鍏ㄩ儴閫氳繃銆?* [姝ｅ紡鍏ㄧ墖](C:/Users/Administrator/k2_replica/K2_007A01_seam_r1/out/K2_007A01_v0_full_seam_r1.mp4) 鍏?1525 甯э紝50.833333 绉掞紝30 fps锛?20脳900锛孒.264锛屾棤闊宠建銆?
+26.000 绉掓帴缂濅繚浣忎簡涓や晶姝﹀櫒闂ㄥ拰灏告疆璺濈锛岄甯ф病鏈夌獊鐜?Boss 鑵裤€?2.000 绉掑垏鍏?S08 鏃跺欢缁?RG6 鍘熷姩浣溿€傚喕缁撳墠鍗?780 甯у拰灏炬 565 甯х殑鍘嬬缉鍖呫€佽В鐮佺敾闈㈠潎閫愬抚涓€鑷淬€俒涓ゅ鎺ョ紳瀵圭収](C:/Users/Administrator/k2_replica/K2_007A01_seam_r1/qa/hop2/full_cut_comparison.png)
+
+S07 鍏ㄦ绌挎彃 **0 娆?*锛屾渶灏忎綑閲?**5.1 鍘樼背**锛屾椿浣撹秺杩囦富瑙掔嚎 **0 娆?*銆傚叏鐗囧凡鐢?ffplay 闈欓煶 1.0 鍊嶉€熷皬灞忔挱瀹岋紝鎺夊抚 **0**銆?
+宸插湪 W 鍐欓綈浜や粯鐗╁苟澶嶆牳 38 椤硅瘉鎹€傜洅涓婃嫹璐濅笌 Jarvis 鎶芥煡寰呮敹鍙ｅ矖鍔炵悊銆俒瀹樻柟 EXIT](C:/Users/Administrator/k2_replica/K2_007A01_seam_r1/EXIT_SEAM_R1.json) 路 [涓枃 STATUS](C:/Users/Administrator/k2_replica/K2_007A01_seam_r1/STATUS.md)
+
+[2026-11-29T16:19:36+08:00] CODEX_EXIT 0 TRY 1
+[2026-11-29T16:19:37+08:00] VALIDATE> RUNNER_GATE FAIL missing required evidence out\K2_007A01_v0_full_seam_r1.mp4; missing required evidence qa\ffprobe.json; missing required evidence qa\base_sha_before.json; missing required evidence qa\base_sha_after.json; missing required evidence qa\greybox_review.json; missing required evidence STATUS.md; missing required evidence work\K2_007A01_seam_r1.blend
+[2026-11-29T16:19:37+08:00] NOTIFY_PENDING webhook not verified; collection relies on deadline fallback
+[2026-11-29T16:19:37+08:00] RUNNER_DONE rc=0 exit=FAIL
+----- TAIL RECENT codex_SEAM_R1_prompt_final.txt -----
+NEW SESSION. Read ONLY: C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\BRIEF.md ; C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\_rules\AGENTS.md section 6 ; project rules in C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\_rules\K2.md ; skills in C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\_rules\skills. Do NOT read TASK.md or previous session history. Do not sleep, wait or poll processes inside this session. Do not resume any prior session. NOTE: C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\RUNNING.lock is held by THIS runner (runner_pid 46108) for this session; it is NOT another runner. Do not stop because of it and do not delete or edit it.
+
+【K2_007A01 SEAM_R1 · hop=2 新会话】本会话只做 BRIEF_SEAM_R1 范围内的接缝修复，并一次交回官方 STITCH EXIT + 灰模 G5。不要读 TASK.md 或任何旧会话历史。不要 sleep/wait/轮询进程。不要 --resume。不要给浩洋发消息、不要发布、不要上色、不要调用 Seedance。
+
+只读：W\BRIEF.md（与 BRIEF_SEAM_R1.md 同字节）、W\_rules\AGENTS.md 第 2、4、6 节、W\_rules\K2.md、W\_rules\skills\codex-dispatch.md 与 blender-greybox-delivery.md、W\INPUT_LOCKS_SEAM_R1.json，以及派活附加裁定说明 W\raw\HOP2_RULING_FROM_DISPATCH.md（SHA256 4c68cfada5a884a7c832272cbe6a1f28119b9d0c73430c9a790927360b05602c，2187 字节）。开工先全量重核输入锁 SHA，不符则 ASK 停。
+
+【派活附加裁定，必须遵守】Jarvis 2026-11-29 约 15:45 Asia/Shanghai 裁定：覆盖 BRIEF 第 6 条在已经开制并 HEADER_OK 之后再因同一锁屏停住的适用。本轮必须在仍锁屏的公司 PC 后台继续完成接缝修复 + 官方拼全片 + G5，不得再因同一锁屏 ASK 机位或改派 Mac，不得改到家里电脑。仍不解锁、不抢前台、不叫醒浩洋。锁屏禁的是抢前台和解锁，不是禁后台 CLI。详情只读上述裁定说明路径，不要求改 BRIEF/INPUT_LOCKS 字节。
+
+工作目录 W = C:\Users\Administrator\k2_replica\K2_007A01_seam_r1
+工作副本（已在 W，SHA 未漂移则直接复用）= W\work\K2_007A01_seam_r1.blend
+起点源（只读，禁止回写）= C:\Users\Administrator\k2_replica\K2_007A01_rerender_rg6\work\K2_007A01_rerender_rg6.blend
+起点 SHA256（源与工作副本都必须仍是）= 604f8211f606f8e18186d7c94e66f8eee4e672e288e15c4e6c91aaf3e987ea43
+若工作副本 SHA 漂移：停止交回，不要督改，不要回写 RG6 源。
+
+禁止 resume 的会话：01a22570-c9e8-7b61-b4ff-96a72da44129、01a2255e-93b2-77f3-b4e0-71dc168bf903、01a220d7-8c28-7160-b917-4939d3ee58ae、01a21faa-8829-74a3-882a-73268b8c21d4、01a21e20-c5bf-7972-a599-7a834fc17977、01a2087e-b17d-7d23-bc62-2fdadae911e8 及更早会话。本会话必须是 hop=2 全新会话。
+
+hop1 官方 EXIT=FAIL（预检因锁屏 ASK 机位；runner_gate=PASS）。无全片，out 为空。hop1 产物已按规则改名为 prev_，不要改写盒上 deadline_audit_1540 解包，也不要「修正」hop1 原件（ASK 磁盘 SHA 以 93390ce1… 为准）。
+
+【范围，不得改口】
+- 只改 S07：全片第 781–960 帧（RG6 0.000s–6.000s，180 帧）。后半开头迁就已冻前半。
+- S08–S10（RG6 t≥6.000s，565 帧）从已锁 RG6 成片流拷，不得重渲、不得改运动或布局。
+- 切点以 6.000s / 帧表为准，不要用 BRIEF_RG6 叙述里的 6.5s。
+- 接缝第一帧（全片 26.000s / 第 781 帧）：两侧武器门仍在、尸潮距离与前半结尾同档（较远）、不得突然冒出前半结尾没有的 Boss 腿。
+- 6.000s 必须接到已锁 RG6 同一刻的 S08 开头，不能再造一道新跳。若 6.000s 不够自然过渡，ASK 停，不得自行延长到 S08。
+- 已通过的 RG6 观感不得改坏：活体不过主角线；前排受击消灭、后排持续前压，整群倒退基本没有；S07 0.0s–2.6s 两翼向路中收口仍要保持。
+- 不改时长 / 帧数 / fps / 分辨率，不改已冻机位与 lens 锁值。
+- 穿插=0 优先于装饰性过渡。若对齐前半与保持 RG6 围攻/不过线冲突，ASK 停，附前后值与理由。
+
+【冻结，禁止改写】
+- 0–26s 源片（盒上原件与 W\raw\K2_007A01_full_0-26.mp4）SHA 2a1c82f0b319922c5ab62d8c0ac9abb04fae84901a1ab2cfb5561d486d05c169
+- 已锁 RG6 成片（盒上原件与 W\raw\K2_007A01_v0_rg6_S07-S10.mp4）SHA e514d241d51f56fcd4bc4c39512dc9fce7470fb4fd4d6b25b8beede0cb05a7f9
+- 全片预览原件（只读对照；W 副本为 W\raw\K2_007A01_v0_full_preview_rg6.mp4）SHA 32ebe4614b250e0a014d326dc662d5b159a9d153dec7062d495d93ea5538907e。禁止覆盖 /workspace/tasks/K2_007A01/greybox_full_stitch_rg6/
+- 不回写 RG5 / RG6 工作副本与成片目录，尤其不要写回 K2_007A01_rerender_rg6 与 rg5 树。
+- assembled SHA 9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297、modules SHA 17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399：只读。
+- 不要动 /workspace/tasks/K2_006A01/ 与 Mac 上 006 实现目录。不要 resume 任何 006 会话。不要删任何文件或目录。队列项（007 L4、KOA r3、SCN01 MCP r2、G2/G3 甩击、再拼、Seedance）不开。
+
+【做法与交付】
+- Blender 必须官方便携 5.2.4：C:\Users\Administrator\blender\blender-5.2.4-windows-x64\blender.exe，且 --background --factory-startup，留日志。可复用仍活着的本任务宿主（127.0.0.1:9876）；若启动当下宿主已不在且端口空闲，用同一官方路径重新拉起。禁止改用或覆盖已装 5.2.1。同机不要并行第二份 Blender。9876 若被无关 owner 占用则 ASK 停，不杀共享端口或他任务进程。
+- 先出新 S07（180 帧 / 6.000s / 30fps / 720×900 / H.264 / 无音轨）并过门；接缝段未过门禁止拼全片。
+- 过门后再官方拼接全片：已冻 0–26s（780 帧）+ 新 S07（180 帧）+ 已锁 RG6 尾段从 6.000s 起（565 帧）。成片名 out\K2_007A01_v0_full_seam_r1.mp4（1525 帧 / 50.833333s / 30fps / 720×900 / H.264 / 无音轨）。
+- 走官方 STITCH EXIT + blender-greybox-delivery 步骤 1–8 / G5。穿插 hits=0（至少覆盖新 S07）；S07 俯视动线图；接缝两侧（约 25.8s–26.2s）与 6.000s 切点的并排对照图；G5 三项过。G5 播放核验用 ffplay 静音 1.0x，禁止 -autoexit。不调用 Seedance。
+- 盒上交付目录由收口拷到 /workspace/tasks/K2_007A01/greybox_seam_r1/（及其 out/、qa/）。本会话在 W 内写齐 STATUS.md、EXIT_SEAM_R1.json（result/session/stage=SEAM_R1 与 evidence 路径+全长 SHA）。需要浩洋或 Jarvis 决策时写 ASK 块，不要自己放门；不得再因同一锁屏 ASK 机位。
+- FAIL/ASK 不要自行再开一轮。中文 STATUS 用 UTF-8，写完回读确认没有变成问号。长活交给 runner/后台 Blender 一次跑完，不要在会话里轮询等待。
+----- TAIL RECENT codex_SEAM_R1_try.log -----
+| "'`{rel(FULL)}` | 1525 帧 / 50.833333 秒 / 30 fps / 720×900 / H.264 / 无音轨 | `{sha_f}` |
+| `{rel(S07)}` | 180 帧 / 6.000000 秒 / 30 fps / 720×900 / H.264 / 无音轨 | `{sha_s}` |
+
+全片第 1–780 帧流拷自冻结前半，第 781–960 帧逐包取自已过门的新 S07，第 961–1525 帧流拷自锁定 RG6 的 6.000 秒起点。逐帧复算 1525 个压缩包和 1525 张解码画面，差异均为 0。两种解码器的 1525 帧 NV12 像素校验也全部一致。
+
+## 接缝与运动
+
+- 第 780 到 781 帧，两侧沿用前半的武器门模型、文字、位置和朝向。尸潮前沿的道路 X 坐标第 99 百分位由 {source['"''frozen_x_quantiles_p95_p99_max''][1]:.3f} 米接到 {source[''s07_x_quantiles_p95_p99_max''][1]:.3f} 米。首帧巨怪躯干、长肢和关节均在画幅之外。
+- 开场按冻结前半的角色位置对齐，武器门逐步收下，近门个体留出通行余量，巨怪在原机位跟拍中入画。第 862 帧起沿用 RG6 原动作。第 960 帧与 RG6 同帧像素相同，至第 961 帧的画面变化与锁定原片一致。
+- 180 帧实测穿插 **0 次**。最小余量 **{col[''min_clearance_m'']:.6f} 米**，第 {col[''min_frame'']} 帧，"'`{col['"''actor'']}"'` 与 `{col['"''obstacle'']}"'`。活体越过主角线 0 次；最小活体中心线间距 {col['"''min_live_centerline_clearance_m''][0]:.3f} 米。
+- 第 781–859 帧，同一批左右翼角色平均分别向路中收进 {col[''wing_781_859''][''left''][''mean_inward_m'']:.3f} 米和 {col[''wing_781_859''][''right''][''mean_inward_m'']:.3f} 米。{mot[''disappeared_in_S07'']} 个移除个体均在受击后 5 帧消失。存活未受击个体中，每帧沿前压方向移动超过 5 毫米的平均占比为 {100*mot[''mean_live_advancing_fraction_782_960'']:.2f}%，单帧后退超过 5 毫米的最高占比为 {100*mot[''maximum_frame_fraction_reversing_more_than_5mm'']:.3f}%。
+- S07 逐帧机位矩阵及镜头焦距相对锁定工程的最大差为 0。工作场景使用灰阶材质，材质审计中图像贴图节点数为 0。
+
+## G5
+
+全片在独立桌面用 ffplay 静音、1.0 倍速播放，288×360 窗口走完 1525 帧，掉帧计数为 0。已核小屏窗口留帧、全片关键帧联系表和两处接缝并排图。三个检查结果均为 PASS。播放在公司 PC 完成。
+
+制作线硬门未通过数为 0，未结 ASK 为 0。盒上收件与 Jarvis 抽查由收口岗办理。
+
+## 核验文件
+
+路径相对于工作目录。每项 SHA256 都来自本轮新产物。
+
+| 检查 | 路径 | SHA256 |
+| --- | --- | --- |
+\"\"\"
+status+=''''.join(f\"| {x[''check'']} | "'`{x['"''path'']}"'` | `{x['"''sha256'']}"'` |'"\\n\" for x in evidence)
+sp=W/''STATUS.md'';sp.write_text(status,encoding=''utf8'')
+assert sp.read_bytes().decode(''utf8'')==status and ''正式全片'' in status and ''???'' not in status
+evidence.append(ev(''中文 STATUS UTF-8 回读'',sp))
+exitfile=W/''EXIT_SEAM_R1.json''
+res={''result'':''PASS'',''session'':base[''session''],''stage'':''SEAM_R1'',''hop'':2,''official_stitch_exit'':''PASS'',''g5'':''PASS'',''g5_pass_count'':3,''created_at'':now(),''s07_gate_time'':s07[''time''],''host'':base[''host''],''working_directory'':str(W),''output'':rel(FULL),''output_sha256'':sha_f,''s07'':rel(S07),''s07_sha256'':sha_s,''frame_count'':1525,''duration_seconds'':50.833333,''fps'':30,''resolution'':[720,900],''no_audio'':True,''collision_hits'':0,''failures'':0,''unresolved_ask'':0,''input_sha256'':frozen,''working_blend_sha256'':sha(W/''work/K2_007A01_seam_r1.blend''),''delivery_destination'':''/workspace/tasks/K2_007A01/greybox_seam_r1/'',''box_handoff'':''由收口岗拷贝后交 Jarvis 抽查'',''evidence'':evidence}
+dump(exitfile,res)
+check=read(exitfile)
+for row in check[''evidence'']:
+ p=W/row[''path''];assert p.is_file() and sha(p)==row[''sha256''] and len(row[''sha256''])==64
+ if p"'!=sp:assert row['"''path''] in status and row[''sha256''] in status
+print(''EXIT'',check[''result''],''evidence'',len(evidence),''STATUS_UTF8_OK'',''EXIT_SHA256'',sha(exitfile),''STATUS_SHA256'',sha(sp))
+',(New-Object Text.UTF8Encoding("'$false)))' in C:\Users\Administrator\k2_replica\K2_007A01_seam_r1
+ succeeded in 79ms:
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'python work/hop2/finish.py' in C:\Users\Administrator\k2_replica\K2_007A01_seam_r1
+ exited 1 in 921ms:
+Traceback (most recent call last):
+  File "C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\work\hop2\finish.py", line 75, in <module>
+    assert sp.read_bytes().decode('utf8')==status and '正式全片' in status and '???' not in status
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$p=(Resolve-Path '"'work/hop2/finish.py').Path
+"'$s=[IO.File]::ReadAllText($p).Replace("sp.write_text(status,encoding='"'utf8')\",\"sp.write_bytes(status.encode('utf8'))\")
+[IO.File]::WriteAllText("'$p,$s,(New-Object Text.UTF8Encoding($false)))
+python work/hop2/finish.py
+if($LASTEXITCODE -eq 0){Get-Content -Encoding UTF8 -LiteralPath STATUS.md -TotalCount 5}' in C:\Users\Administrator\k2_replica\K2_007A01_seam_r1
+ succeeded in 1404ms:
+EXIT PASS evidence 38 STATUS_UTF8_OK EXIT_SHA256 8b1cc422a351888f5cb4d5d5435d604b111c1df99d20eb3dbcf88f5064af40ef STATUS_SHA256 e4a97d6399a13b754d558c3e27c56193f4fe6030025ab1c5db5f0d5ea6a40488
+# K2_007A01 · SEAM_R1 · hop 2
+
+官方 STITCH EXIT 为 **PASS**，灰模 G5 三项通过。正式全片共 1525 帧，50.833333 秒。项目工作目录内交付，待收口岗拷贝至 `/workspace/tasks/K2_007A01/greybox_seam_r1/`，再交 Jarvis 抽查。
+
+会话 `01a2264b-3225-7262-a15f-51d6b54a93f5`，公司 PC BJQJPC-0853。Blender 5.2.4 LTS 复用本任务后台宿主，PID 63020，runner PID 46108。开工 12 项 SHA 全部相符。S07 于 2026-11-29T16:14:08.017949+08:00 单独过门，随后正式拼接。
+
+codex
+**官方 STITCH EXIT 为 PASS，灰模 G5 三项全部通过。** [正式全片](C:/Users/Administrator/k2_replica/K2_007A01_seam_r1/out/K2_007A01_v0_full_seam_r1.mp4) 共 1525 帧，50.833333 秒，30 fps，720×900，H.264，无音轨。
+
+26.000 秒接缝保住了两侧武器门和尸潮距离，首帧没有突现 Boss 腿。32.000 秒切入 S08 时延续 RG6 原动作。冻结前半 780 帧和尾段 565 帧的压缩包、解码画面均逐帧一致。[两处接缝对照](C:/Users/Administrator/k2_replica/K2_007A01_seam_r1/qa/hop2/full_cut_comparison.png)
+
+S07 全段穿插 **0 次**，最小余量 **5.1 厘米**，活体越过主角线 **0 次**。全片已用 ffplay 静音 1.0 倍速小屏播完，掉帧 **0**。
+
+已在 W 写齐交付物并复核 38 项证据。盒上拷贝与 Jarvis 抽查待收口岗办理。[官方 EXIT](C:/Users/Administrator/k2_replica/K2_007A01_seam_r1/EXIT_SEAM_R1.json) · [中文 STATUS](C:/Users/Administrator/k2_replica/K2_007A01_seam_r1/STATUS.md)
+tokens used
+145,850
+**官方 STITCH EXIT 为 PASS，灰模 G5 三项全部通过。** [正式全片](C:/Users/Administrator/k2_replica/K2_007A01_seam_r1/out/K2_007A01_v0_full_seam_r1.mp4) 共 1525 帧，50.833333 秒，30 fps，720×900，H.264，无音轨。
+
+26.000 秒接缝保住了两侧武器门和尸潮距离，首帧没有突现 Boss 腿。32.000 秒切入 S08 时延续 RG6 原动作。冻结前半 780 帧和尾段 565 帧的压缩包、解码画面均逐帧一致。[两处接缝对照](C:/Users/Administrator/k2_replica/K2_007A01_seam_r1/qa/hop2/full_cut_comparison.png)
+
+S07 全段穿插 **0 次**，最小余量 **5.1 厘米**，活体越过主角线 **0 次**。全片已用 ffplay 静音 1.0 倍速小屏播完，掉帧 **0**。
+
+已在 W 写齐交付物并复核 38 项证据。盒上拷贝与 Jarvis 抽查待收口岗办理。[官方 EXIT](C:/Users/Administrator/k2_replica/K2_007A01_seam_r1/EXIT_SEAM_R1.json) · [中文 STATUS](C:/Users/Administrator/k2_replica/K2_007A01_seam_r1/STATUS.md)
+----- TAIL RECENT HEADER_SEAM_R1.txt -----
+checked=2026-11-29T15:54:12+08:00
+model=gpt-6.2-astra
+effort=ultra
+speed=not_in_header
+session=01a2264b-3225-7262-a15f-51d6b54a93f5
+expected=gpt-6.2-astra/ultra/default
+result=HEADER_OK
+codex=C:\Program Files\WindowsApps\OpenAI.Codex_26.1120.6357.0_x64__2p2nqsd0c76g0\app\resources\codex.exe
+----- TAIL RECENT HEADER_SEAM_R1_RAW.txt -----
+OpenAI Codex v0.171.0-alpha.13.2
+--------
+workdir: C:\Users\Administrator\k2_replica\K2_007A01_seam_r1
+model: gpt-6.2-astra
+provider: openai
+approval: never
+sandbox: danger-full-access
+reasoning effort: ultra
+reasoning summaries: none
+session id: 01a2264b-3225-7262-a15f-51d6b54a93f5
+--------
+----- TAIL RECENT prompt_SEAM_R1_hop2.txt -----
+【K2_007A01 SEAM_R1 · hop=2 新会话】本会话只做 BRIEF_SEAM_R1 范围内的接缝修复，并一次交回官方 STITCH EXIT + 灰模 G5。不要读 TASK.md 或任何旧会话历史。不要 sleep/wait/轮询进程。不要 --resume。不要给浩洋发消息、不要发布、不要上色、不要调用 Seedance。
+
+只读：W\BRIEF.md（与 BRIEF_SEAM_R1.md 同字节）、W\_rules\AGENTS.md 第 2、4、6 节、W\_rules\K2.md、W\_rules\skills\codex-dispatch.md 与 blender-greybox-delivery.md、W\INPUT_LOCKS_SEAM_R1.json，以及派活附加裁定说明 W\raw\HOP2_RULING_FROM_DISPATCH.md（SHA256 4c68cfada5a884a7c832272cbe6a1f28119b9d0c73430c9a790927360b05602c，2187 字节）。开工先全量重核输入锁 SHA，不符则 ASK 停。
+
+【派活附加裁定，必须遵守】Jarvis 2026-11-29 约 15:45 Asia/Shanghai 裁定：覆盖 BRIEF 第 6 条在已经开制并 HEADER_OK 之后再因同一锁屏停住的适用。本轮必须在仍锁屏的公司 PC 后台继续完成接缝修复 + 官方拼全片 + G5，不得再因同一锁屏 ASK 机位或改派 Mac，不得改到家里电脑。仍不解锁、不抢前台、不叫醒浩洋。锁屏禁的是抢前台和解锁，不是禁后台 CLI。详情只读上述裁定说明路径，不要求改 BRIEF/INPUT_LOCKS 字节。
+
+工作目录 W = C:\Users\Administrator\k2_replica\K2_007A01_seam_r1
+工作副本（已在 W，SHA 未漂移则直接复用）= W\work\K2_007A01_seam_r1.blend
+起点源（只读，禁止回写）= C:\Users\Administrator\k2_replica\K2_007A01_rerender_rg6\work\K2_007A01_rerender_rg6.blend
+起点 SHA256（源与工作副本都必须仍是）= 604f8211f606f8e18186d7c94e66f8eee4e672e288e15c4e6c91aaf3e987ea43
+若工作副本 SHA 漂移：停止交回，不要督改，不要回写 RG6 源。
+
+禁止 resume 的会话：01a22570-c9e8-7b61-b4ff-96a72da44129、01a2255e-93b2-77f3-b4e0-71dc168bf903、01a220d7-8c28-7160-b917-4939d3ee58ae、01a21faa-8829-74a3-882a-73268b8c21d4、01a21e20-c5bf-7972-a599-7a834fc17977、01a2087e-b17d-7d23-bc62-2fdadae911e8 及更早会话。本会话必须是 hop=2 全新会话。
+
+hop1 官方 EXIT=FAIL（预检因锁屏 ASK 机位；runner_gate=PASS）。无全片，out 为空。hop1 产物已按规则改名为 prev_，不要改写盒上 deadline_audit_1540 解包，也不要「修正」hop1 原件（ASK 磁盘 SHA 以 93390ce1… 为准）。
+
+【范围，不得改口】
+- 只改 S07：全片第 781–960 帧（RG6 0.000s–6.000s，180 帧）。后半开头迁就已冻前半。
+- S08–S10（RG6 t≥6.000s，565 帧）从已锁 RG6 成片流拷，不得重渲、不得改运动或布局。
+- 切点以 6.000s / 帧表为准，不要用 BRIEF_RG6 叙述里的 6.5s。
+- 接缝第一帧（全片 26.000s / 第 781 帧）：两侧武器门仍在、尸潮距离与前半结尾同档（较远）、不得突然冒出前半结尾没有的 Boss 腿。
+- 6.000s 必须接到已锁 RG6 同一刻的 S08 开头，不能再造一道新跳。若 6.000s 不够自然过渡，ASK 停，不得自行延长到 S08。
+- 已通过的 RG6 观感不得改坏：活体不过主角线；前排受击消灭、后排持续前压，整群倒退基本没有；S07 0.0s–2.6s 两翼向路中收口仍要保持。
+- 不改时长 / 帧数 / fps / 分辨率，不改已冻机位与 lens 锁值。
+- 穿插=0 优先于装饰性过渡。若对齐前半与保持 RG6 围攻/不过线冲突，ASK 停，附前后值与理由。
+
+【冻结，禁止改写】
+- 0–26s 源片（盒上原件与 W\raw\K2_007A01_full_0-26.mp4）SHA 2a1c82f0b319922c5ab62d8c0ac9abb04fae84901a1ab2cfb5561d486d05c169
+- 已锁 RG6 成片（盒上原件与 W\raw\K2_007A01_v0_rg6_S07-S10.mp4）SHA e514d241d51f56fcd4bc4c39512dc9fce7470fb4fd4d6b25b8beede0cb05a7f9
+- 全片预览原件（只读对照；W 副本为 W\raw\K2_007A01_v0_full_preview_rg6.mp4）SHA 32ebe4614b250e0a014d326dc662d5b159a9d153dec7062d495d93ea5538907e。禁止覆盖 /workspace/tasks/K2_007A01/greybox_full_stitch_rg6/
+- 不回写 RG5 / RG6 工作副本与成片目录，尤其不要写回 K2_007A01_rerender_rg6 与 rg5 树。
+- assembled SHA 9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297、modules SHA 17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399：只读。
+- 不要动 /workspace/tasks/K2_006A01/ 与 Mac 上 006 实现目录。不要 resume 任何 006 会话。不要删任何文件或目录。队列项（007 L4、KOA r3、SCN01 MCP r2、G2/G3 甩击、再拼、Seedance）不开。
+
+【做法与交付】
+- Blender 必须官方便携 5.2.4：C:\Users\Administrator\blender\blender-5.2.4-windows-x64\blender.exe，且 --background --factory-startup，留日志。可复用仍活着的本任务宿主（127.0.0.1:9876）；若启动当下宿主已不在且端口空闲，用同一官方路径重新拉起。禁止改用或覆盖已装 5.2.1。同机不要并行第二份 Blender。9876 若被无关 owner 占用则 ASK 停，不杀共享端口或他任务进程。
+- 先出新 S07（180 帧 / 6.000s / 30fps / 720×900 / H.264 / 无音轨）并过门；接缝段未过门禁止拼全片。
+- 过门后再官方拼接全片：已冻 0–26s（780 帧）+ 新 S07（180 帧）+ 已锁 RG6 尾段从 6.000s 起（565 帧）。成片名 out\K2_007A01_v0_full_seam_r1.mp4（1525 帧 / 50.833333s / 30fps / 720×900 / H.264 / 无音轨）。
+- 走官方 STITCH EXIT + blender-greybox-delivery 步骤 1–8 / G5。穿插 hits=0（至少覆盖新 S07）；S07 俯视动线图；接缝两侧（约 25.8s–26.2s）与 6.000s 切点的并排对照图；G5 三项过。G5 播放核验用 ffplay 静音 1.0x，禁止 -autoexit。不调用 Seedance。
+- 盒上交付目录由收口拷到 /workspace/tasks/K2_007A01/greybox_seam_r1/（及其 out/、qa/）。本会话在 W 内写齐 STATUS.md、EXIT_SEAM_R1.json（result/session/stage=SEAM_R1 与 evidence 路径+全长 SHA）。需要浩洋或 Jarvis 决策时写 ASK 块，不要自己放门；不得再因同一锁屏 ASK 机位。
+- FAIL/ASK 不要自行再开一轮。中文 STATUS 用 UTF-8，写完回读确认没有变成问号。长活交给 runner/后台 Blender 一次跑完，不要在会话里轮询等待。
+----- TAIL RECENT runner_launch_hop2.txt -----
+launch=2026-11-29T15:53:11.2830667+08:00 runner_pid=46108 hop=2 model=gpt-6.2-astra effort=ultra speed=default new_session=true no_resume=true ignore_user_config=true service_tier=default sandbox=danger-full-access reuse_blender=63020 no_prescript=true
+cmdline=powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\_runner\run_codex_seam_r1.ps1 -Phase SEAM_R1 -Prompt C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\logs\prompt_SEAM_R1_hop2.txt -Model gpt-6.2-astra -Effort ultra -Speed default -Root C:\Users\Administrator\k2_replica\K2_007A01_seam_r1 -Hop 2 -MaxTries 6 -RetryWaitSec 600 -HeartbeatSec 60 -McpCommand C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\_mcp\mcp_blender.cmd -Validator C:\Users\Administrator\k2_replica\K2_007A01_seam_r1\_runner\gate_exit.ps1
+----- TAIL RECENT RUNNER_SEAM_R1_DONE.flag -----
+rc=0 exit=FAIL at=2026-11-29T16:19:37+08:00
+----- TAIL RECENT runner_stderr_hop2.log -----
+----- TAIL RECENT runner_stdout_hop2.log -----
+[2026-11-29T15:53:11+08:00] RUNNER phase=SEAM_R1 model=gpt-6.2-astra effort=ultra speed=default hop=2 codex=C:\Program Files\WindowsApps\OpenAI.Codex_26.1120.6357.0_x64__2p2nqsd0c76g0\app\resources\codex.exe dryrun=False
+[2026-11-29T15:53:11+08:00] BRIEF sha=18EF07171EC1101BD2B372DAABFFA1C1C5DDBEC2238D04239FFA40657CE74916 mtime=2026-11-29T15:45:52
+[2026-11-29T15:53:11+08:00] TASK  sha=7E0AC498DFC2CCB6308012213145FEFB78DFD657EDBB120D1784A3529F6AD1E1 mtime=2026-11-29T15:44:52
+[2026-11-29T15:53:11+08:00] === TRY 1/6
+[2026-11-29T16:19:36+08:00] CODEX_EXIT 0 TRY 1
+[2026-11-29T16:19:37+08:00] NOTIFY_PENDING webhook not verified; collection relies on deadline fallback
+[2026-11-29T16:19:37+08:00] RUNNER_DONE rc=0 exit=FAIL
+----- TAIL RECENT VALIDATE.err.log -----
+----- TAIL RECENT VALIDATE.out.log -----
+RUNNER_GATE FAIL missing required evidence out\K2_007A01_v0_full_seam_r1.mp4; missing required evidence qa\ffprobe.json; missing required evidence qa\base_sha_before.json; missing required evidence qa\base_sha_after.json; missing required evidence qa\greybox_review.json; missing required evidence STATUS.md; missing required evidence work\K2_007A01_seam_r1.blend
+======= DONE =======

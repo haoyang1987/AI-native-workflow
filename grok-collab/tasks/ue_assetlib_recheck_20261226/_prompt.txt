@@ -1,0 +1,11 @@
+请先完整阅读本目录 BRIEF.md，然后按 BRIEF 执行。
+
+浩洋原话：让codex把检查补跑完吧。
+
+补跑 D:\K2_AssetLib\_db\assets.sqlite 中现有套件里，状态为有缺口且必查项仍是 unknown 的机器检查。优先级：场景，然后角色，然后武器、特效、界面。武器、特效、界面的运行时依赖如果能离线核，可以先批量跑，但不要跳过场景。
+
+先备份数据库到 D:\K2_AssetLib\_db\_runs\recheck_20261226\。原库原始资产包、原工程、NAS 只读。UE 5.8 打开 5.3/5.5/5.6 工程不得保存。同一时间只做一个 UE 任务，用 D:\K2_AssetLib\_queue\ue.lock。
+
+复用 DESIGN.md 和 _db\tools 里现有检查、实拍、导出脚本的口径，不要另定一套通过标准，不要改这些既有脚本。checks 只追加。新 run_id 必须带上该套全部必查项，已通过且证据仍有效的项要一并写入，最后写 run_complete=pass。绝不伪造 pass，绝不写 human_usable。场景 style 若没有浩洋确认，保持 unknown。
+
+全部写库后运行 status_export.py 和 export.py。在本目录写 summary.md 和 EXIT.txt。EXIT.txt 单独一行 result=PASS 或 FAIL，并写 task_id=ue_assetlib_recheck_20261226。

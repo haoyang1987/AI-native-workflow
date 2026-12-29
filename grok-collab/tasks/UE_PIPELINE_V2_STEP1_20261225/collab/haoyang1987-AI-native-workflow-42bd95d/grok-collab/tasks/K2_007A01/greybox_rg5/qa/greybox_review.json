@@ -1,0 +1,29 @@
+{
+  "stage": "G5",
+  "result": "PASS",
+  "film_sha256": "1ae0c81c49ce490292222dac9311103a9bf8936ecbae2a7bb528a9d2f4c9d6a9",
+  "silent_playback": {
+    "result": "PASS",
+    "observation": "可见 ffplay 客户区按原速完整播放 745 帧，显示时间戳连续。回放采集从战场到宣传棚，前段可见射迹和前沿变化，结尾显示摩托与两枚商店锚点。",
+    "evidence": [
+      "qa/g5_playback.json",
+      "logs/ffplay.log"
+    ]
+  },
+  "small_screen": {
+    "result": "PASS",
+    "observation": "360×450 客户区的八幅采集画面里，F921 的七人横排和两翼怪群均可辨认；后段可见尸潮从巨怪两侧靠近最后两人。失败面板遮住中央部分，面板下方仍能分辨两名倒地队员。",
+    "evidence": [
+      "qa/playback_contact.png",
+      "qa/playback_pixel_match.json"
+    ]
+  },
+  "keyframe_contact": {
+    "result": "PASS",
+    "observation": "终片解码联系表中，F834 的活体前沿位于队伍前侧；F878 命中后，F884 可见局部空位。F1051、F1261 和 F1317 可见正面和侧翼持续占位。F1454 仍是战场，F1455 切到摩托宣传棚。",
+    "evidence": [
+      "qa/keyframe_contact.png",
+      "qa/comparison_sources.json"
+    ]
+  }
+}

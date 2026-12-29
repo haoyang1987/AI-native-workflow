@@ -1,0 +1,38 @@
+{
+  "stage": "VERIFY_MAC",
+  "timezone": "Asia/Shanghai",
+  "package_path": "/Users/zhaohaoyang/Documents/Codex/2026-11-26/web_game_ai_reskin_006_demo_v03/app/",
+  "build": "006-v0.3-5e9a02611304cdf9",
+  "zip_sha256": "d848109d5b2b28067ea2520df80f72c63ac13071991c24f7e93381405f38b899",
+  "config_approved_snapshot_sha256": "90f61c67fe504c87a9a97a12175599a48a90c1f75df4ec43c38de57ec270862e",
+  "app_config_sha256_at_trial": "82b5c6442a70a293a0fcddb06b057b99671802dfb9bf43f2ea4fd404e9c5d4ed",
+  "user_authorizations": [
+    {
+      "jarvis_session_id": "5e70bd5f-a81f-454e-ae5d-468c4aafcecc",
+      "transcript_position": 6482,
+      "user_answer": "先核验现状，确认能玩再出包录屏",
+      "note": "正式核验授权仍生效。当时工作区在公司 PC，该轮正式 EXIT_VERIFY 已 FAIL，不得改写。"
+    },
+    {
+      "jarvis_session_id": "5e70bd5f-a81f-454e-ae5d-468c4aafcecc",
+      "transcript_position": 6914,
+      "user_answer": "别诊断了，继续推进吧",
+      "note": "停止公司 PC GPU 排查并继续推进已批准的核验路径。"
+    }
+  ],
+  "venue": {
+    "machine": "HaoyangMacBook Pro",
+    "machineId": "1c4e281f-300d-4b31-ae1e-6f044a08cd59",
+    "reason": "公司 PC 桌面 Chrome/Edge 出画面前崩溃；同一包已在 Mac 桌面 Chrome 出画面。本轮核验只在 Mac，不换回公司 PC。",
+    "jarvis_operationalized_at": "2026-11-26T16:45+08:00",
+    "user_new_message_after_screenshot": false
+  },
+  "constraints": [
+    "不改已批数值",
+    "不重开制作",
+    "不换回公司 PC 做本轮核验",
+    "核验通过前不出包、不录屏、不启 T-2",
+    "不要把软件渲染或 Headless 当能玩证据",
+    "不改写公司 PC 正式 EXIT_MODIFY.json / EXIT_VERIFY.json"
+  ]
+}

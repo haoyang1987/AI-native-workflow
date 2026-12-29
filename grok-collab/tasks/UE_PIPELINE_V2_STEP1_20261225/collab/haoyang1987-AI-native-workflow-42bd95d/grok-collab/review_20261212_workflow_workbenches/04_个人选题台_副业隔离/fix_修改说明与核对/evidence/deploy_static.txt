@@ -1,0 +1,5 @@
+PASS Bash 语法、Python 语法、部署入口及稳定域名绑定
+PASS Access 预检读取在唯一 Wrangler deploy 之前，显式请求方法只有 GET
+PASS audience、团队域名和个人邮箱随部署注入，静态页面进入 Worker
+PASS 匿名 302 跳转断言在部署之后，失败路径没有取消域名、再次部署或 D1 写入命令
+证据类型为静态源码检查。未执行部署脚本，也未向 Cloudflare 请求。

@@ -1,0 +1,215 @@
+{
+  "tool": "acc_v0211_base.mjs (locked)",
+  "pass": true,
+  "total": 41,
+  "passed": 41,
+  "failed": [],
+  "checks": [
+    {
+      "name": "dist exists",
+      "ok": true,
+      "detail": "C:\\Users\\Admin\\playable_k2\\k2b_v0_2_11\\dist\\K2_003P01_K2B_v0.2.11.html"
+    },
+    {
+      "name": "version tag v0.2.11 (meta+title)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "size <= 2,000,000 B",
+      "ok": true,
+      "detail": "922516"
+    },
+    {
+      "name": "CONFIG exact lock 1c83bc65 (=v0.2.2 zero diff)",
+      "ok": true,
+      "detail": "1c83bc65c1cff0c0f12242ed44a93bd0848d9c499a4b04c449b50df524d582aa"
+    },
+    {
+      "name": "lock file cfg_lock_1C83BC65 present+match",
+      "ok": true,
+      "detail": "1c83bc65c1cff0c0f12242ed44a93bd0848d9c499a4b04c449b50df524d582aa"
+    },
+    {
+      "name": "CONFIG contains payDwell: 0.4",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CONFIG only payDwell vs baseline 460b7249",
+      "ok": true,
+      "detail": "stripped=460b7249e8f8c934ee2871a2db659287a5afe971be6c266e557fdbfc8380a560"
+    },
+    {
+      "name": "prices unchanged ($150 / $150/$200 / cum $300)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "embedded CONFIG SHA matches src",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no external tags",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no HP UI code",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v0.1.4 old package SHA unchanged",
+      "ok": true,
+      "detail": "4cd85f56154dd2998513fb7bb49ba57e89cf309e19171c36cdece02f6cff88e7"
+    },
+    {
+      "name": "v0.2 old package SHA unchanged",
+      "ok": true,
+      "detail": "e9ebde83231675b2ec59914114f72bb6458832eaf91ff5b84f245a58e2fde947"
+    },
+    {
+      "name": "v0.2.2 delivered package SHA unchanged",
+      "ok": true,
+      "detail": "4dd97e27a5564a35b3738e5dcb94acda3bfd8d2572940080b262dd6956eeb1c9"
+    },
+    {
+      "name": "v0.2.1 package present and untouched (locked if exists)",
+      "ok": true,
+      "detail": "c0649925b343be55fd095db5e674e9feb94410ee80535b637ef483f79e22d310"
+    },
+    {
+      "name": "runtime configSha == src sha",
+      "ok": true,
+      "detail": "1c83bc65c1cff0c0f12242ed44a93bd0848d9c499a4b04c449b50df524d582aa"
+    },
+    {
+      "name": "runtime payDwell === 0.4",
+      "ok": true,
+      "detail": "0.4"
+    },
+    {
+      "name": "pads ready for payDwell tests (u_guard+u_cutter shown)",
+      "ok": true,
+      "detail": "{\"d2\":{\"shown\":false,\"paid\":0,\"cost\":600,\"done\":false,\"dwell\":0},\"d3\":{\"shown\":false,\"paid\":0,\"cost\":500,\"done\":false,\"dwell\":0},\"d4\":{\"shown\":false,\"paid\":0,\"cost\":500,\"done\":false,\"dwell\":0},\"u_guard\":{\"shown\":true,\"paid\":0,\"cost\":150,\"done\":false,\"dwell\":0,\"_moveSuppressUntil\":219.44240000000258},\"u_cutter\":{\"shown\":true,\"paid\":0,\"cost\":150,\"done\":false,\"dwell\":0,\"_moveSuppressUntil\":219.44240000000258}}"
+    },
+    {
+      "name": "payDwell A: stand <0.4s on u_guard does NOT deduct",
+      "ok": true,
+      "detail": "{\"paid0\":0,\"paid\":0,\"cash0\":650,\"cash\":650}"
+    },
+    {
+      "name": "payDwell B: stand >=0.4s on u_cutter DOES deduct",
+      "ok": true,
+      "detail": "{\"paidC0\":0,\"paidC1\":50,\"cashC0\":650,\"cashC1\":600}"
+    },
+    {
+      "name": "payDwell C: leave pad keeps already-paid amount",
+      "ok": true,
+      "detail": "{\"paidC1\":50,\"paidNow\":50}"
+    },
+    {
+      "name": "payDwell B2: stand >=0.4s on u_guard DOES deduct",
+      "ok": true,
+      "detail": "{\"pg0\":0,\"pg1\":50,\"cg0\":600,\"cash\":550}"
+    },
+    {
+      "name": "payDwell C2: leave u_guard keeps paid",
+      "ok": true,
+      "detail": "{\"pg1\":50,\"now\":50}"
+    },
+    {
+      "name": "no page/console errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no runtime requests",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "F5 belts auto after first sale",
+      "ok": true,
+      "detail": "{\"belt1\":true,\"belt2\":true}"
+    },
+    {
+      "name": "F6 wolf route and bite",
+      "ok": true,
+      "detail": "{\"wolves\":[{\"x\":32.73126210211993,\"z\":9.298101800598275,\"state\":\"flee\",\"phase\":\"flee\",\"carry\":3,\"bites\":3,\"bitesInGuard\":0,\"mouthMeatVisible\":true,\"mouthMeatClearedAt\":null,\"display\":{\"exclaim\":false,\"jump\":false,\"tailTucked\":false,\"fleeAway\":false,\"meatReturning\":false}},{\"x\":30.99028037334125,\"z\":7.130757199465634,\"state\":\"flee\",\"phase\":\"flee\",\"carry\":3,\"bites\":3,\"bitesInGuard\":0,\"mouthMeatVisible\":true,\"mouthMeatClearedAt\":null,\"display\":{\"exclaim\":false,\"jump\":false,\"tailTucked\":false,\"fleeAway\":false,\"meatReturning\":false}}],\"lostMeat\":99,\"recoveredMeat\":0,\"waves\":18,\"spawned\":35,\"warning"
+    },
+    {
+      "name": "F8 waves config/live",
+      "ok": true,
+      "detail": "{\"first\":{\"afterSaleSec\":6,\"heroAwayFromG2\":8,\"minCounter\":4,\"fallbackSec\":20},\"gap\":12,\"sizeByCounter\":{\"lt12\":1,\"ge12\":2},\"stagger\":0.8,\"maxConcurrent\":2,\"skipIfCounterLt\":2,\"warnLead\":1.5,\"stopOnSettle\":true,\"edgeHint\":{\"side\":\"auto\",\"inset\":48,\"icon\":\"wolfHead\"}}"
+    },
+    {
+      "name": "F7 shoo radius and recovery event",
+      "ok": true,
+      "detail": "{\"wolves\":[{\"x\":29.62875817297428,\"z\":5.435800990845529,\"state\":\"flee\",\"phase\":\"flee\",\"carry\":0,\"bites\":0,\"bitesInGuard\":0,\"mouthMeatVisible\":false,\"mouthMeatClearedAt\":null,\"display\":{\"exclaim\":true,\"jump\":false,\"tailTucked\":true,\"fleeAway\":true,\"meatReturning\":false}},{\"x\":30.796593686580774,\"z\":6.889637038396473,\"state\":\"in\",\"phase\":\"in\",\"carry\":0,\"bites\":0,\"bitesInGuard\":0,\"mouthMeatVisible\":false,\"mouthMeatClearedAt\":null,\"display\":{\"exclaim\":false,\"jump\":false,\"tailTucked\":false,\"fleeAway\":false,\"meatReturning\":false}}],\"lostMeat\":105,\"recoveredMeat\":0,\"waves\":19,\"spawned\":37,\"warning\":f"
+    },
+    {
+      "name": "F9 edge hint self-drawn",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "F2 two choice pads same frame",
+      "ok": true,
+      "detail": "{\"d2\":{\"shown\":false,\"paid\":0,\"cost\":600,\"done\":false,\"dwell\":0},\"d3\":{\"shown\":false,\"paid\":0,\"cost\":500,\"done\":false,\"dwell\":0},\"d4\":{\"shown\":false,\"paid\":0,\"cost\":500,\"done\":false,\"dwell\":0},\"u_guard\":{\"shown\":true,\"paid\":50,\"cost\":150,\"done\":false,\"dwell\":0,\"_moveSuppressUntil\":405.04460000000563,\"payCd\":0,\"_nextPayAt\":0},\"u_cutter\":{\"shown\":true,\"paid\":50,\"cost\":150,\"done\":false,\"dwell\":0,\"_moveSuppressUntil\":405.04460000000563,\"payCd\":0,\"_nextPayAt\":0}}"
+    },
+    {
+      "name": "F3 cutter level values still 150/200",
+      "ok": true,
+      "detail": "[{\"cost\":150,\"legsPerRaw\":2,\"timeMul\":0.7},{\"cost\":200,\"legsPerRaw\":1,\"timeMul\":0.5}]"
+    },
+    {
+      "name": "D2a cumSpend>=300 -> heroYouJin",
+      "ok": true,
+      "detail": "{\"tY\":458.899,\"milestone300\":458.899,\"spent\":500}"
+    },
+    {
+      "name": "D2b d2 shown ~4s after youjin (3.9..5.5s game time), not before",
+      "ok": true,
+      "detail": "{\"tY\":458.899,\"tD\":462.966,\"delay\":4.067,\"d2Early\":false}"
+    },
+    {
+      "name": "D2c no settleStart before hero steps on d2",
+      "ok": true,
+      "detail": "guardBark,meatLost,meatLost,waveEnd,waveStart,wolfBite,guardBark,wolfBite,guardBark,meatLost,meatLost,waveEnd"
+    },
+    {
+      "name": "D2d event order stickerShown:d2 -> settleStart; d3/d4 never before d2 nor before settleStart (same frame ok)",
+      "ok": true,
+      "detail": "{\"iD2\":1306,\"iSet\":1331,\"iD3\":1329,\"iD4\":1330,\"tSet\":511.441,\"tD3\":511.441}"
+    },
+    {
+      "name": "F10 $300 -> youjin -> d2 -> CTA once",
+      "ok": true,
+      "detail": "{\"stage\":\"S5\",\"form\":\"lingNai\",\"cta\":true,\"events\":[\"meatLost\",\"meatLost\",\"waveEnd\",\"stickerShown:d3\",\"stickerShown:d4\",\"settleStart\",\"heroLingNai\",\"camera1\",\"woof\",\"camera2\",\"cameraBack\",\"cta\"]}"
+    },
+    {
+      "name": "CTA button visible and clickable (pointer click -> onCTAClick +1)",
+      "ok": true,
+      "detail": "{\"box\":{\"x\":270,\"y\":715.3125,\"w\":225.28125,\"h\":67,\"vis\":true},\"before\":1,\"after\":2}"
+    },
+    {
+      "name": "N no wolf attack or HP bars",
+      "ok": true,
+      "detail": "DOM health elements absent"
+    },
+    {
+      "name": "no page/console errors (end)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no runtime requests (end)",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "configSha": "1c83bc65c1cff0c0f12242ed44a93bd0848d9c499a4b04c449b50df524d582aa"
+}

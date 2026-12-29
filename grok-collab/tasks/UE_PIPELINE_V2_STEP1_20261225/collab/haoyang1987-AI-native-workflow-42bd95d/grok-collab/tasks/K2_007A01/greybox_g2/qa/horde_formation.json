@@ -1,0 +1,126 @@
+{
+  "formation": "wide_dense_press",
+  "is_narrow_queue": false,
+  "direction": "东→西",
+  "individual_velocity_x_mps": -0.7,
+  "first_frame_already_wide": true,
+  "rendered_instance_count_range": [
+    92,
+    160
+  ],
+  "left_right_width_m": 7.099999237060547,
+  "depth_m": 12.200001525878907,
+  "nominal_center_extent_depth_m": 11.7,
+  "width_axis": "world_y",
+  "depth_axis": "world_x",
+  "columns": 12,
+  "placement_spacing_m": {
+    "width": 0.7,
+    "depth": 0.68
+  },
+  "assumption": "参考200–380可见实例仅为假设，不作为数量硬门。",
+  "seam_note": "G1保持原窄队列；16秒处尸潮阵型直接变化，镜头与已有两人姿态接续。",
+  "snapshots": [
+    {
+      "frame": 1,
+      "visible_count": 155,
+      "rendered_count": 155,
+      "width_m": 7.099999237060547,
+      "depth_m": 12.200001525878907
+    },
+    {
+      "frame": 61,
+      "visible_count": 142,
+      "rendered_count": 142,
+      "width_m": 7.8,
+      "depth_m": 12.200001525878907
+    },
+    {
+      "frame": 100,
+      "visible_count": 138,
+      "rendered_count": 138,
+      "width_m": 7.099999237060547,
+      "depth_m": 11.840000915527344
+    },
+    {
+      "frame": 121,
+      "visible_count": 133,
+      "rendered_count": 133,
+      "width_m": 7.099999237060547,
+      "depth_m": 12.200001525878907
+    },
+    {
+      "frame": 181,
+      "visible_count": 113,
+      "rendered_count": 113,
+      "width_m": 8.499998855590821,
+      "depth_m": 12.200001525878907
+    },
+    {
+      "frame": 211,
+      "visible_count": 105,
+      "rendered_count": 105,
+      "width_m": 8.499998855590821,
+      "depth_m": 11.840000915527344
+    },
+    {
+      "frame": 241,
+      "visible_count": 101,
+      "rendered_count": 101,
+      "width_m": 8.499998855590821,
+      "depth_m": 12.200001525878907
+    },
+    {
+      "frame": 300,
+      "visible_count": 97,
+      "rendered_count": 97,
+      "width_m": 8.499998855590821,
+      "depth_m": 12.360001373291016
+    }
+  ],
+  "frustum_count_range": [
+    92,
+    160
+  ],
+  "frustum_count_method": "各帧渲染启用实例的躯干中心落在相机视锥内的数量；遮挡另用关键帧图检查，不将视锥数量等同于逐像素无遮挡数量。",
+  "frame1_frustum_count": 155,
+  "visible_count_method": "相同相机、几何、遮挡和显隐状态，EEVEE无光照对象独立颜色诊断；至少8个完全匹配的实体像素才计为可见。边缘抗锯齿像素不计。",
+  "frame1_visible_count": 155,
+  "keyframe_visible_count_range": [
+    97,
+    155
+  ],
+  "actual_visible_count_samples": [
+    {
+      "frame": 1,
+      "reference_time_s": 16.0,
+      "rendered_instances": 155,
+      "visible_instances": 155
+    },
+    {
+      "frame": 61,
+      "reference_time_s": 18.0,
+      "rendered_instances": 142,
+      "visible_instances": 142
+    },
+    {
+      "frame": 121,
+      "reference_time_s": 20.0,
+      "rendered_instances": 133,
+      "visible_instances": 133
+    },
+    {
+      "frame": 211,
+      "reference_time_s": 23.0,
+      "rendered_instances": 105,
+      "visible_instances": 105
+    },
+    {
+      "frame": 300,
+      "reference_time_s": 25.96666666666667,
+      "rendered_instances": 97,
+      "visible_instances": 97
+    }
+  ],
+  "pixel_count_evidence": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_greybox_g2\\qa\\horde_visibility_pixels.json"
+}

@@ -1,0 +1,746 @@
+{
+  "stage": "G1_FLAIL_r13",
+  "work_sha256": "86ac8612dd276e859da6eca91cb12b2e29bdb5de4408bec1645515c72a03b3cb",
+  "intact_main_wall": "WALL_BREACH_3M_INST_000",
+  "primary_geometry": "WALL_BREACH_3M_INST_000_mesh",
+  "ball_geometry": "Sphere.001",
+  "geometry_bindings": [
+    {
+      "name": "WALL_BREACH_3M_INST_000",
+      "parent": null,
+      "modifiers": [],
+      "shape_keys": false
+    },
+    {
+      "name": "R2_FlailBall",
+      "parent": null,
+      "modifiers": [],
+      "shape_keys": false
+    }
+  ],
+  "visibility_channels": [
+    {
+      "name": "WALL_BREACH_3M_INST_000",
+      "render_visibility_keys": [
+        [
+          1.0,
+          0.0,
+          "CONSTANT"
+        ],
+        [
+          105.0,
+          0.0,
+          "CONSTANT"
+        ],
+        [
+          106.0,
+          1.0,
+          "CONSTANT"
+        ]
+      ],
+      "render_visibility_drivers": []
+    },
+    {
+      "name": "WALL_BREACH_DEBRIS_INST_000",
+      "render_visibility_keys": [
+        [
+          1.0,
+          0.0,
+          "CONSTANT"
+        ],
+        [
+          105.0,
+          0.0,
+          "CONSTANT"
+        ],
+        [
+          106.0,
+          1.0,
+          "CONSTANT"
+        ]
+      ],
+      "render_visibility_drivers": []
+    },
+    {
+      "name": "BREACH_FRAME_INST_000",
+      "render_visibility_keys": [
+        [
+          1.0,
+          0.0,
+          "CONSTANT"
+        ],
+        [
+          105.0,
+          0.0,
+          "CONSTANT"
+        ],
+        [
+          106.0,
+          1.0,
+          "CONSTANT"
+        ]
+      ],
+      "render_visibility_drivers": []
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_00_00",
+      "render_visibility_keys": [
+        [
+          1.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          105.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          106.0,
+          0.0,
+          "CONSTANT"
+        ]
+      ],
+      "render_visibility_drivers": []
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_00_01",
+      "render_visibility_keys": [
+        [
+          1.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          105.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          106.0,
+          0.0,
+          "CONSTANT"
+        ]
+      ],
+      "render_visibility_drivers": []
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_00_02",
+      "render_visibility_keys": [
+        [
+          1.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          105.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          106.0,
+          0.0,
+          "CONSTANT"
+        ]
+      ],
+      "render_visibility_drivers": []
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_00_03",
+      "render_visibility_keys": [
+        [
+          1.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          105.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          106.0,
+          0.0,
+          "CONSTANT"
+        ]
+      ],
+      "render_visibility_drivers": []
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_00_04",
+      "render_visibility_keys": [
+        [
+          1.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          105.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          106.0,
+          0.0,
+          "CONSTANT"
+        ]
+      ],
+      "render_visibility_drivers": []
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_00_05",
+      "render_visibility_keys": [
+        [
+          1.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          105.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          106.0,
+          0.0,
+          "CONSTANT"
+        ]
+      ],
+      "render_visibility_drivers": []
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_00_06",
+      "render_visibility_keys": [
+        [
+          1.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          105.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          106.0,
+          0.0,
+          "CONSTANT"
+        ]
+      ],
+      "render_visibility_drivers": []
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_00_07",
+      "render_visibility_keys": [
+        [
+          1.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          105.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          106.0,
+          0.0,
+          "CONSTANT"
+        ]
+      ],
+      "render_visibility_drivers": []
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_00_08",
+      "render_visibility_keys": [
+        [
+          1.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          105.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          106.0,
+          0.0,
+          "CONSTANT"
+        ]
+      ],
+      "render_visibility_drivers": []
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_00_09",
+      "render_visibility_keys": [
+        [
+          1.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          105.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          106.0,
+          0.0,
+          "CONSTANT"
+        ]
+      ],
+      "render_visibility_drivers": []
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_01_00",
+      "render_visibility_keys": [
+        [
+          1.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          105.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          106.0,
+          0.0,
+          "CONSTANT"
+        ]
+      ],
+      "render_visibility_drivers": []
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_01_01",
+      "render_visibility_keys": [
+        [
+          1.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          105.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          106.0,
+          0.0,
+          "CONSTANT"
+        ]
+      ],
+      "render_visibility_drivers": []
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_01_02",
+      "render_visibility_keys": [
+        [
+          1.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          105.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          106.0,
+          0.0,
+          "CONSTANT"
+        ]
+      ],
+      "render_visibility_drivers": []
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_01_03",
+      "render_visibility_keys": [
+        [
+          1.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          105.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          106.0,
+          0.0,
+          "CONSTANT"
+        ]
+      ],
+      "render_visibility_drivers": []
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_01_04",
+      "render_visibility_keys": [
+        [
+          1.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          105.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          106.0,
+          0.0,
+          "CONSTANT"
+        ]
+      ],
+      "render_visibility_drivers": []
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_01_05",
+      "render_visibility_keys": [
+        [
+          1.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          105.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          106.0,
+          0.0,
+          "CONSTANT"
+        ]
+      ],
+      "render_visibility_drivers": []
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_01_06",
+      "render_visibility_keys": [
+        [
+          1.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          105.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          106.0,
+          0.0,
+          "CONSTANT"
+        ]
+      ],
+      "render_visibility_drivers": []
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_01_07",
+      "render_visibility_keys": [
+        [
+          1.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          105.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          106.0,
+          0.0,
+          "CONSTANT"
+        ]
+      ],
+      "render_visibility_drivers": []
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_01_08",
+      "render_visibility_keys": [
+        [
+          1.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          105.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          106.0,
+          0.0,
+          "CONSTANT"
+        ]
+      ],
+      "render_visibility_drivers": []
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_01_09",
+      "render_visibility_keys": [
+        [
+          1.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          105.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          106.0,
+          0.0,
+          "CONSTANT"
+        ]
+      ],
+      "render_visibility_drivers": []
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_02_00",
+      "render_visibility_keys": [
+        [
+          1.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          105.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          106.0,
+          0.0,
+          "CONSTANT"
+        ]
+      ],
+      "render_visibility_drivers": []
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_02_01",
+      "render_visibility_keys": [
+        [
+          1.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          105.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          106.0,
+          0.0,
+          "CONSTANT"
+        ]
+      ],
+      "render_visibility_drivers": []
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_02_02",
+      "render_visibility_keys": [
+        [
+          1.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          105.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          106.0,
+          0.0,
+          "CONSTANT"
+        ]
+      ],
+      "render_visibility_drivers": []
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_02_03",
+      "render_visibility_keys": [
+        [
+          1.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          105.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          106.0,
+          0.0,
+          "CONSTANT"
+        ]
+      ],
+      "render_visibility_drivers": []
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_02_04",
+      "render_visibility_keys": [
+        [
+          1.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          105.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          106.0,
+          0.0,
+          "CONSTANT"
+        ]
+      ],
+      "render_visibility_drivers": []
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_02_05",
+      "render_visibility_keys": [
+        [
+          1.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          105.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          106.0,
+          0.0,
+          "CONSTANT"
+        ]
+      ],
+      "render_visibility_drivers": []
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_02_06",
+      "render_visibility_keys": [
+        [
+          1.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          105.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          106.0,
+          0.0,
+          "CONSTANT"
+        ]
+      ],
+      "render_visibility_drivers": []
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_02_07",
+      "render_visibility_keys": [
+        [
+          1.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          105.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          106.0,
+          0.0,
+          "CONSTANT"
+        ]
+      ],
+      "render_visibility_drivers": []
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_02_08",
+      "render_visibility_keys": [
+        [
+          1.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          105.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          106.0,
+          0.0,
+          "CONSTANT"
+        ]
+      ],
+      "render_visibility_drivers": []
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_02_09",
+      "render_visibility_keys": [
+        [
+          1.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          105.0,
+          1.0,
+          "CONSTANT"
+        ],
+        [
+          106.0,
+          0.0,
+          "CONSTANT"
+        ]
+      ],
+      "render_visibility_drivers": []
+    }
+  ],
+  "scene_data_edited": false,
+  "fixed_frame_release_without_measured_contact": true,
+  "bounds_at_f104": {
+    "wall_front_y_m": 7.0,
+    "ball_max_y_m": 6.788887023925781,
+    "y_separation_m": 0.21111297607421875,
+    "required_clearance_m": 0.00086
+  },
+  "hypothetical_front_face_only": {
+    "applied_to_scene": false,
+    "method": "independent world-space vertex arrays, same evaluated mesh triangles, epsilon=0; intact main wall only",
+    "front_y_before_m": 7.0,
+    "front_y_proposed_m": 6.7897470239257816,
+    "rear_y_m": 7.5,
+    "thickness_before_m": 0.5,
+    "thickness_proposed_m": 0.7102529760742184,
+    "first_overlap_frame": 105,
+    "results": [
+      {
+        "frame": 104,
+        "triangle_overlap_pairs": 0,
+        "y_gap_m": 0.0008602142333984375
+      },
+      {
+        "frame": 105,
+        "triangle_overlap_pairs": 14,
+        "y_gap_m": -0.004161357879638672
+      }
+    ]
+  }
+}

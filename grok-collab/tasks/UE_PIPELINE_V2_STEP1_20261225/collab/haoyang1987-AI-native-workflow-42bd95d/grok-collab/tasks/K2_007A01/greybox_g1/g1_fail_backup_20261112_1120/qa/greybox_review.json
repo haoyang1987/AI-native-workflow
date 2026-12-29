@@ -1,0 +1,79 @@
+{
+  "stage": "G5",
+  "result": "FAIL",
+  "reason": "g5_silent_playback_unverified",
+  "session": "01a1cd63-aa7c-7803-829b-23ebe248bf1a",
+  "silent_playback": {
+    "performed": false,
+    "status": "未完成实时播放器回放",
+    "technical_full_decode": true,
+    "decoded_frames": 480,
+    "audio_streams": 0,
+    "browser_attempt": "Chrome 控制宿主不可用，未成功打开视频标签页",
+    "native_attempt": "文件资源管理器无可用辅助功能状态；首次输入返回 GetCursorPos 拒绝访问 0x80070005",
+    "evidence_boundary": "全片解码、逐帧技术检查及17张静帧检查不等同于实时播放，未记为通过"
+  },
+  "small_screen_check": {
+    "performed": true,
+    "size_per_shot": [
+      180,
+      225
+    ],
+    "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_greybox_g1\\qa\\visual_review\\small_screen_contact.png",
+    "conclusion": "小队数量与移动可见；主体偏暗，人形辨识弱。门横杆可辨；武器锚点偏小，文字及武器语义在小屏下较弱。"
+  },
+  "keyframe_contact_table": {
+    "performed": true,
+    "sample_times_s": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      15.966666666666667
+    ],
+    "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_greybox_g1\\qa\\visual_review\\keyframe_contact.png",
+    "conclusion": "逐秒与末帧静帧检查中未见明显相机跳切；16秒仍为连续分段边界。"
+  },
+  "reference_comparison": {
+    "performed": true,
+    "shots": [
+      "S01",
+      "S02",
+      "S03",
+      "S04"
+    ],
+    "conclusion": "主角中心约0.64H与参考构图接近；受母版实体和通道限制，36个尸潮形成窄队列，与参考宽密阵形有明显差距。门/武器触发时序未作等同验证。"
+  },
+  "collision": {
+    "hits": 0,
+    "min_clearance_m": 0.06055852505895824,
+    "scope": "角色配置胶囊对母版墙门家具等实体，非所有伸出手臂或持枪网格的逐面互撞"
+  },
+  "media_checks": {
+    "codec_h264": true,
+    "duration_16s": true,
+    "frames_480": true,
+    "fps_30": true,
+    "resolution_720x900": true,
+    "no_audio": true,
+    "full_decode_ok": true,
+    "no_duplicate_decoded_frames": true,
+    "all_rendered_frames_grayscale": true,
+    "no_blank_frames": true
+  },
+  "stop_after": "G5",
+  "seedance_called": false,
+  "human_acceptance": "待后续人工审阅，未代表镜头或触发时序已获批准"
+}

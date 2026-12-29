@@ -1,0 +1,130 @@
+{
+  "stage": "EDITOR_COMPARE",
+  "header_ok_time": "2026-11-30T15:03:53+08:00",
+  "deadline_time": "2026-11-30T16:33:53+08:00",
+  "timezone": "Asia/Shanghai",
+  "model": "gpt-6.2-astra",
+  "reasoning_effort": "max",
+  "service_tier": "default",
+  "service_tier_rollout": "default",
+  "service_tier_evidence": "explicit CLI override service_tier=default; no priority flag; --ignore-user-config because user config.toml has model=gpt-6.2-astra and [windows] sandbox=elevated; authorized CLI windows.sandbox=elevated for writable sandbox; thread_settings_applied.service_tier verified",
+  "priority_open": false,
+  "session_id": "01a22b44-58d2-7952-9a11-827d963aff60",
+  "runner_pid": 21708,
+  "codex_pid": 60664,
+  "workdir": "C:\\Users\\Administrator\\Documents\\Codex\\2026-11-30\\006_editor_compare",
+  "machineId": "d812de87-cbd5-4df2-999c-d02ba6616ca1",
+  "machine": "BJQJPC-0853",
+  "sandbox": {
+    "type": "workspace-write",
+    "network_access": false,
+    "exclude_tmpdir_env_var": false,
+    "exclude_slash_tmp": false
+  },
+  "permission_profile": {
+    "type": "managed",
+    "file_system": {
+      "type": "restricted",
+      "entries": [
+        {
+          "path": {
+            "type": "special",
+            "value": {
+              "kind": "root"
+            }
+          },
+          "access": "read"
+        },
+        {
+          "path": {
+            "type": "path",
+            "path": "C:\\Users\\Administrator\\Documents\\Codex\\2026-11-30\\006_editor_compare"
+          },
+          "access": "write"
+        },
+        {
+          "path": {
+            "type": "special",
+            "value": {
+              "kind": "slash_tmp"
+            }
+          },
+          "access": "write"
+        },
+        {
+          "path": {
+            "type": "special",
+            "value": {
+              "kind": "tmpdir"
+            }
+          },
+          "access": "write"
+        },
+        {
+          "path": {
+            "type": "path",
+            "path": "C:\\Users\\Administrator\\Documents\\Codex\\2026-11-30\\006_editor_compare\\.git"
+          },
+          "access": "read",
+          "missing_path_behavior": "skip"
+        },
+        {
+          "path": {
+            "type": "path",
+            "path": "C:\\Users\\Administrator\\Documents\\Codex\\2026-11-30\\006_editor_compare\\.agents"
+          },
+          "access": "read",
+          "missing_path_behavior": "skip"
+        },
+        {
+          "path": {
+            "type": "path",
+            "path": "C:\\Users\\Administrator\\Documents\\Codex\\2026-11-30\\006_editor_compare\\.codex"
+          },
+          "access": "read",
+          "missing_path_behavior": "skip"
+        },
+        {
+          "path": {
+            "type": "path",
+            "path": "C:\\Users\\Administrator\\Documents\\Codex\\2026-11-30\\006_editor_compare\\.aws"
+          },
+          "access": "read",
+          "missing_path_behavior": "skip"
+        }
+      ]
+    },
+    "network": "restricted"
+  },
+  "approval_policy": "never",
+  "cli_version": "0.171.0-alpha.13.2",
+  "codex_exe": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1120.6357.0_x64__2p2nqsd0c76g0\\app\\resources\\codex.exe",
+  "ignore_user_config": true,
+  "ignore_user_config_reason": "Company PC C:\\Users\\Administrator\\.codex\\config.toml currently sets model=gpt-6.2-astra and [windows] sandbox=elevated; --ignore-user-config is required to pin gpt-6.2-astra / reasoning max / service_tier default for this new session. Authorized this hop only: CLI -c windows.sandbox=\"elevated\" so the sandbox can be workspace-write under ignore-user-config. Global config.toml was not modified. danger-full-access / bypass were not passed.",
+  "windows_sandbox_override": "elevated",
+  "sandbox_cli": "workspace-write",
+  "rollout_path": "C:\\Users\\Administrator\\.codex\\sessions\\2026\\11\\30\\rollout-2026-11-30T15-03-49-01a22b44-58d2-7952-9a11-827d963aff60.jsonl",
+  "session_started_at_shanghai": "2026-11-30T15:03:50.582000+08:00",
+  "new_session_not_resume": true,
+  "not_resume_of": [
+    "01a22590-c1e7-7881-ac9d-6f3f2a06a391",
+    "01a224bc-c8ad-7000-8dbf-78571eb83b57",
+    "01a2216d-67d5-7c13-bd82-b6d3cc0b4ac2",
+    "01a22165-c96f-7f11-9b74-861a4ab83c47",
+    "01a21d0f-b664-7963-98d9-84c35a422a37",
+    "01a21db6-078a-7231-a7a1-d6140ac3fc99",
+    "01a21fac-eb81-7940-a2a7-f73e088eb90b",
+    "01a21e20-c5bf-7972-a599-7a834fc17977",
+    "01a220d8-cf51-7a03-a371-b4e88fa2a182",
+    "01a21bbb-5f7a-7351-abe4-6502ab9e5dd8",
+    "01a21aff",
+    "01a21738",
+    "01a21712",
+    "01a21735",
+    "01a21746",
+    "01a21797",
+    "01a2132e",
+    "01a21690",
+    "01a21183"
+  ]
+}

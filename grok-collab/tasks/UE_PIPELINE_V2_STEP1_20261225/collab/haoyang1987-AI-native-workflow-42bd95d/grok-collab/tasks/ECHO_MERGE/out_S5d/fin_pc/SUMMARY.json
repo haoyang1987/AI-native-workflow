@@ -1,0 +1,59 @@
+{
+  "verdict": "PASS",
+  "machine_time": "2026-11-12T00:08:04.0574166+08:00",
+  "exit_path": "C:\\Users\\Administrator\\echo_s5d_a1\\out_S5d\\EXIT_S5d_A1.json",
+  "exit_sha256": "26b525092e2aa7a6c501400dafde6e18a3f11f11770f94f129b45136d64baff2",
+  "status_path": "C:\\Users\\Administrator\\echo_s5d_a1\\out_S5d\\STATUS_ECHO_MERGE_S5d_A1.md",
+  "status_sha256": "7a04219eff2dbb2ac9df7e226b6f801d4891f70f4c7971eaaa2e4f571b05d33c",
+  "gate_result": "PASS",
+  "gate_why": [],
+  "gate_log_path": "fin_pc/evidence/gate_full_s5d_a1_fin_official.log",
+  "gate_log_sha256": "928d8eb8fc5f8e3fb121d6f28d4937af7a892cd954d88f4d2585f4d74b15136e",
+  "gate_r1_log_path": "fin_pc/evidence/gate_full_s5d_a1_fin_r1.log",
+  "gate_r1_log_sha256": "928d8eb8fc5f8e3fb121d6f28d4937af7a892cd954d88f4d2585f4d74b15136e",
+  "script_path": "fin_pc/fin_pc_s5d_a1.py",
+  "script_sha256": "71b29e3694f0506eeaec8c50adcd6702d2e10348a146ae9805f4ed5c6d5f098a",
+  "source_zip_sha256": "186efab85d714e49d7365257c6853fb61140115293d1d80fc63a5a127c5e3d76",
+  "npm": {
+    "pass": 22,
+    "fail": 3,
+    "total": 25,
+    "fail_label": "底座旧 fixture gap",
+    "failures": [
+      {
+        "name": "tests\\bank.test.mjs",
+        "label": "底座旧 fixture gap"
+      },
+      {
+        "name": "S4 B 漫画样张满足尺寸、体积和授权约束",
+        "label": "底座旧 fixture gap"
+      },
+      {
+        "name": "漫画切图为本地 WebP 且每页不超过 300KB",
+        "label": "底座旧 fixture gap"
+      }
+    ],
+    "source": "codex_err_log",
+    "reran": false,
+    "log_sha256": "5437df92ffe9abfa3fdd79d36205f3e23e33322965ff3f560016af3f9974a02a"
+  },
+  "comics_hidden_ok": true,
+  "comics_hidden_why": [],
+  "shots": [
+    {
+      "path": "out_S5d/shots/s5d_spell.png",
+      "sha256": "81973c84b6b6bc6fa9091a9899d519a3b1ca71039fe7b2d53933276354e32728",
+      "width": 390,
+      "height": 844,
+      "bytes": 36786
+    },
+    {
+      "path": "out_S5d/shots/s5d_dictation.png",
+      "sha256": "adb03684c3df3344a2553844d4900fa6beccbff690fe69479beb639fcacf7acb",
+      "width": 390,
+      "height": 844,
+      "bytes": 40423
+    }
+  ],
+  "reasons": []
+}

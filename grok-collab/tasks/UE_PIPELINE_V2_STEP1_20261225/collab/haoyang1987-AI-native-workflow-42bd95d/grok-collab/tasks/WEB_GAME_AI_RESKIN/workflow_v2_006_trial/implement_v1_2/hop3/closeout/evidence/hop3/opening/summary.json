@@ -1,0 +1,120 @@
+{
+  "frames_sampled": 181,
+  "tick_interval": [
+    0,
+    180
+  ],
+  "camera_at_start": {
+    "draws": 2,
+    "render_peak_ms": 316.3000000715256,
+    "camera_type": "OrthographicCamera",
+    "frustum": {
+      "left": -5.4,
+      "right": 5.4,
+      "top": 9.600000000000001,
+      "bottom": -9.600000000000001,
+      "near": 0.01,
+      "far": 96
+    },
+    "pitch_deg": 42.99999999999999,
+    "position": [
+      0,
+      14.920241378202585,
+      18.4
+    ],
+    "target": [
+      0,
+      0,
+      2.4000000000000004
+    ],
+    "zoom": 1,
+    "drawing_buffer": [
+      1080,
+      1920
+    ],
+    "canvas": [
+      1080,
+      1920
+    ],
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002503) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "gate_at_start": {
+    "west_plinth_visible": true,
+    "plaque_visible": true,
+    "beam_south": 0.25,
+    "beam_bottom": 2.299999952316284,
+    "bounds": {
+      "min": [
+        -2.2200000286102295,
+        0,
+        -0.25
+      ],
+      "max": [
+        2.2200000286102295,
+        2.940000057220459,
+        0.4845
+      ]
+    }
+  },
+  "minimum_sampled_beam_clearance_m": {
+    "fingertip_ray": 0.01151407631793866,
+    "ray_below_crack_upper_edge": 0.005871180781864993
+  },
+  "minimum_sampled_southern_wall_clearance_m": {
+    "warehouse-pad": 3.0925137903303277,
+    "ball-pad": 0.5280973034517586
+  },
+  "warehouse_at_start": {
+    "north_gap": 0.10000000000000009,
+    "east_gap": 0.05000004768371591,
+    "feet": [
+      {
+        "point": [
+          -4.467999976158142,
+          0.012,
+          5.2000000238418576
+        ],
+        "hit": "warehouse",
+        "where": [
+          -4.467999976158142,
+          0.012000000000002231,
+          5.200000023841859
+        ],
+        "clearance": 0.027213961610263127
+      },
+      {
+        "point": [
+          -2.012000023841858,
+          0.012,
+          5.2000000238418576
+        ],
+        "hit": "warehouse",
+        "where": [
+          -2.012000023841858,
+          0.012000000000002231,
+          5.200000023841859
+        ],
+        "clearance": 0.027213961610263127
+      }
+    ],
+    "min_forewall_clearance": 0.015213961610266225,
+    "hero_lower_bound": 0.5757114489954542
+  },
+  "actor_southern_bounds_m": [
+    {
+      "id": "A-skeleton-1",
+      "model": -0.7467803083965486,
+      "collision": -0.8049999618530274
+    },
+    {
+      "id": "A-refugee",
+      "model": -0.7423408891539249,
+      "collision": -0.8049999618530274
+    }
+  ],
+  "movement_span_px": {
+    "hand_x": 29.985723323727825,
+    "hand_y": 19.826850835540995,
+    "skull_x": 20.427593270015905
+  }
+}

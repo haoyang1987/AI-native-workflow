@@ -1,0 +1,34 @@
+{
+  "校验时刻": "2026-11-26T10:37:01+08:00",
+  "session": "01a21562-8341-7cf0-8304-65d9a8044f99",
+  "runner_sha256": "3126f726e1fa5ae7ee2112b0d5ac0e5aa0082cc75d8b66dfef9bfe9a9d13ffbd",
+  "runner_argv": [
+    "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python",
+    "/Users/zhaohaoyang/k1_cw/K1_UA_LEADER_YEAR_COMPARE_20261126/runner.py",
+    "--model",
+    "gpt-6.2-astra",
+    "--effort",
+    "ultra",
+    "--tier",
+    "default",
+    "--codex",
+    "/Users/zhaohaoyang/.local/bin/codex",
+    "--workdir",
+    "/Users/zhaohaoyang/k1_cw/K1_UA_LEADER_YEAR_COMPARE_20261126"
+  ],
+  "runner_pid": 84347,
+  "codex_pid": 84349,
+  "实际模型": "gpt-6.2-astra",
+  "推理档位": "ultra",
+  "service_tier": "default",
+  "忽略用户配置": true,
+  "进程启动时间": "2026-11-26T09:05:07+08:00",
+  "HEADER文件生成时间": "2026-11-26T09:05:09+08:00",
+  "HEADER_OK标记": {
+    "路径": "logs/HEADER_OK.flag",
+    "生成时间": "2026-11-26T09:05:09+08:00",
+    "字节数": 73
+  },
+  "门禁代码依据": "runner.py:179-197 先核本机模型及档位可用；247-277 解析实际会话头，模型、推理档位或报告的服务层不符即终止；281-303 通过后才生成本轮 HEADER 和 HEADER_OK。",
+  "核验方式": "本轮真实存续的父子进程参数、注册 runner 的 SHA 与分支、本轮标记和 HEADER 的文件系统元数据。未读取 HEADER.json、HEADER_OK.flag 正文或外部模型缓存。"
+}

@@ -1,0 +1,858 @@
+{
+  "version": "layout_r1",
+  "shots": [
+    {
+      "id": "S01",
+      "level": "L7",
+      "t_start": 0.0,
+      "t_end": 3.0,
+      "ref_frames": [
+        0,
+        1,
+        2
+      ],
+      "hero_start_xy": [
+        21.8,
+        4.2
+      ],
+      "hero_end_xy": [
+        18.2,
+        4.2
+      ],
+      "skeleton_dirs": [
+        "西北（主屋群内）",
+        "东侧房间向英雄"
+      ],
+      "survivors_xy": [
+        [
+          17.2,
+          10.6
+        ],
+        [
+          20.0,
+          9.8
+        ]
+      ],
+      "walls_to_smash": [],
+      "pickup_xy": null,
+      "offscreen_direction": "东北（画外）",
+      "camera": {
+        "position_xy": [
+          17.2,
+          6.2
+        ],
+        "height": 24.0,
+        "look_dir": "正下方",
+        "move_dir": "西北",
+        "ortho_or_fov": {
+          "type": "ORTHO",
+          "scale": 15.0
+        }
+      },
+      "mother_objects_used": [
+        "INDOOR_FLOOR_SLAB_main",
+        "WALL_STR_2M_INST_019",
+        "WALL_STR_2M_INST_020",
+        "DOOR_DOUBLE_INST_000"
+      ],
+      "missing_modules": [
+        "英雄角色与链球",
+        "骷髅角色群",
+        "幸存者角色",
+        "挥击特效"
+      ],
+      "notes": {
+        "事实": "L7 开场单球，英雄在主楼板南侧向屋群推进。",
+        "假设": "幸存者点位按主楼板北侧可读空间放置。",
+        "待验证": "镜头是否需要把主楼板外道路纳入同一镜头。"
+      },
+      "world_to_pixel": {
+        "origin": "camera中心",
+        "x_right": "世界+X",
+        "y_up": "世界+Y",
+        "formula": "px=(x-(cx-scale/2))/scale*W; py=H-(y-(cy-scale/2))/scale*H"
+      }
+    },
+    {
+      "id": "S02",
+      "level": "L7",
+      "t_start": 3.0,
+      "t_end": 6.0,
+      "ref_frames": [
+        3,
+        4,
+        5
+      ],
+      "hero_start_xy": [
+        18.2,
+        4.2
+      ],
+      "hero_end_xy": [
+        16.5,
+        8.2
+      ],
+      "skeleton_dirs": [
+        "西北房间向东南涌入",
+        "南侧门口向北"
+      ],
+      "survivors_xy": [
+        [
+          16.8,
+          10.3
+        ]
+      ],
+      "walls_to_smash": [
+        {
+          "id": "L7-W01",
+          "object": "WALL_BREACH_3M_INST_000"
+        },
+        {
+          "id": "L7-W02",
+          "object": "WALL_BREACH_DEBRIS_INST_000"
+        },
+        {
+          "id": "L7-W03",
+          "object": "BREACH_FRAME_INST_000"
+        }
+      ],
+      "pickup_xy": null,
+      "offscreen_direction": "东北（画外）",
+      "camera": {
+        "position_xy": [
+          16.6,
+          7.5
+        ],
+        "height": 22.0,
+        "look_dir": "正下方",
+        "move_dir": "北",
+        "ortho_or_fov": {
+          "type": "ORTHO",
+          "scale": 12.0
+        }
+      },
+      "mother_objects_used": [
+        "INDOOR_FLOOR_SLAB_main",
+        "WALL_BREACH_3M_INST_000",
+        "WALL_BREACH_DEBRIS_INST_000",
+        "BREACH_FRAME_INST_000",
+        "DOOR_SINGLE_INST_006"
+      ],
+      "missing_modules": [
+        "英雄角色与链球",
+        "骷髅角色群",
+        "碎墙粒子",
+        "幸存者角色"
+      ],
+      "notes": {
+        "事实": "3–5 秒参考帧出现首次撞墙和碎片外溅。",
+        "假设": "用现有 G-BRK 缺口作为首个可砸墙点。",
+        "待验证": "缺口碰撞是否在成片中表现为完整墙段而非现成缺口。"
+      },
+      "world_to_pixel": {
+        "origin": "camera中心",
+        "x_right": "世界+X",
+        "y_up": "世界+Y",
+        "formula": "px=(x-(cx-scale/2))/scale*W; py=H-(y-(cy-scale/2))/scale*H"
+      }
+    },
+    {
+      "id": "S03",
+      "level": "L7",
+      "t_start": 6.0,
+      "t_end": 9.0,
+      "ref_frames": [
+        6,
+        7,
+        8
+      ],
+      "hero_start_xy": [
+        16.5,
+        8.2
+      ],
+      "hero_end_xy": [
+        18.5,
+        10.5
+      ],
+      "skeleton_dirs": [
+        "西北残墙后方",
+        "东南道路边缘"
+      ],
+      "survivors_xy": [
+        [
+          16.8,
+          10.3
+        ],
+        [
+          19.4,
+          11.0
+        ]
+      ],
+      "walls_to_smash": [],
+      "pickup_xy": null,
+      "offscreen_direction": "东北（画外）",
+      "camera": {
+        "position_xy": [
+          17.8,
+          9.0
+        ],
+        "height": 23.0,
+        "look_dir": "正下方",
+        "move_dir": "东北",
+        "ortho_or_fov": {
+          "type": "ORTHO",
+          "scale": 13.0
+        }
+      },
+      "mother_objects_used": [
+        "INDOOR_FLOOR_SLAB_main",
+        "DOOR_SINGLE_INST_006",
+        "WALL_STR_2M_INST_019",
+        "WALL_STR_2M_INST_020",
+        "ROAD_SOUTH"
+      ],
+      "missing_modules": [
+        "英雄角色",
+        "骷髅角色群",
+        "救援标记与幸存者",
+        "撤离皮卡"
+      ],
+      "notes": {
+        "事实": "6–9 秒参考帧以清场和救援为主，镜头沿街向上右平移。",
+        "假设": "幸存者集中在主楼板北侧出口附近。",
+        "待验证": "救援后是否立即接到 L10 的仓库段。"
+      },
+      "world_to_pixel": {
+        "origin": "camera中心",
+        "x_right": "世界+X",
+        "y_up": "世界+Y",
+        "formula": "px=(x-(cx-scale/2))/scale*W; py=H-(y-(cy-scale/2))/scale*H"
+      }
+    },
+    {
+      "id": "S04",
+      "level": "L10",
+      "t_start": 9.0,
+      "t_end": 13.0,
+      "ref_frames": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "hero_start_xy": [
+        27.0,
+        9.5
+      ],
+      "hero_end_xy": [
+        29.0,
+        11.2
+      ],
+      "skeleton_dirs": [
+        "南侧走廊向北",
+        "西端房间向东"
+      ],
+      "survivors_xy": [
+        [
+          27.6,
+          15.0
+        ],
+        [
+          30.0,
+          15.2
+        ]
+      ],
+      "walls_to_smash": [
+        {
+          "id": "L10-W01",
+          "object": "R1C_CORRIDOR_WALL_S_A"
+        }
+      ],
+      "pickup_xy": null,
+      "offscreen_direction": "东北（画外）",
+      "camera": {
+        "position_xy": [
+          28.5,
+          11.0
+        ],
+        "height": 22.0,
+        "look_dir": "正下方",
+        "move_dir": "东北",
+        "ortho_or_fov": {
+          "type": "ORTHO",
+          "scale": 12.0
+        }
+      },
+      "mother_objects_used": [
+        "INDOOR_FLOOR_SLAB_warehouse",
+        "R1C_CORRIDOR_WALL_S_A",
+        "R1C_CORRIDOR_WALL_N_A",
+        "R1C_SIDE_ROOM_S_W",
+        "R1C_SIDE_ROOM_S_E"
+      ],
+      "missing_modules": [
+        "双头链球",
+        "英雄角色",
+        "骷髅角色群",
+        "幸存者角色"
+      ],
+      "notes": {
+        "事实": "L10 起始段进入仓库/走廊块，参考帧 9–12 仍是连续推进。",
+        "假设": "用南侧走廊墙作为第一段双球破墙。",
+        "待验证": "双头球出现的精确帧点。"
+      },
+      "world_to_pixel": {
+        "origin": "camera中心",
+        "x_right": "世界+X",
+        "y_up": "世界+Y",
+        "formula": "px=(x-(cx-scale/2))/scale*W; py=H-(y-(cy-scale/2))/scale*H"
+      }
+    },
+    {
+      "id": "S05",
+      "level": "L10",
+      "t_start": 13.0,
+      "t_end": 18.0,
+      "ref_frames": [
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "hero_start_xy": [
+        29.0,
+        11.2
+      ],
+      "hero_end_xy": [
+        30.8,
+        15.0
+      ],
+      "skeleton_dirs": [
+        "北侧房间向南",
+        "西侧走廊向东"
+      ],
+      "survivors_xy": [
+        [
+          29.2,
+          15.2
+        ],
+        [
+          32.5,
+          15.2
+        ]
+      ],
+      "walls_to_smash": [
+        {
+          "id": "L10-W02",
+          "object": "R1C_SIDE_ROOM_N_E"
+        },
+        {
+          "id": "L10-W08",
+          "object": "R1C_CORRIDOR_WALL_N_B"
+        }
+      ],
+      "pickup_xy": null,
+      "offscreen_direction": "东北（画外）",
+      "camera": {
+        "position_xy": [
+          31.0,
+          13.5
+        ],
+        "height": 22.0,
+        "look_dir": "正下方",
+        "move_dir": "北",
+        "ortho_or_fov": {
+          "type": "ORTHO",
+          "scale": 12.0
+        }
+      },
+      "mother_objects_used": [
+        "INDOOR_FLOOR_SLAB_warehouse",
+        "R1C_SIDE_ROOM_N_E",
+        "R1C_SIDE_ROOM_N_W",
+        "R1C_SIDE_ROOM_N_BACK",
+        "R1C_CORRIDOR_WALL_N_B"
+      ],
+      "missing_modules": [
+        "双头链球",
+        "英雄角色",
+        "骷髅角色群",
+        "幸存者角色"
+      ],
+      "notes": {
+        "事实": "13–17 秒出现连续横向/纵向挥击，走廊墙体逐段拆除。",
+        "假设": "把北侧房间东墙作为主破坏节拍。",
+        "待验证": "房间内骷髅数量与幸存者数量。"
+      },
+      "world_to_pixel": {
+        "origin": "camera中心",
+        "x_right": "世界+X",
+        "y_up": "世界+Y",
+        "formula": "px=(x-(cx-scale/2))/scale*W; py=H-(y-(cy-scale/2))/scale*H"
+      }
+    },
+    {
+      "id": "S06",
+      "level": "L10",
+      "t_start": 18.0,
+      "t_end": 24.0,
+      "ref_frames": [
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "hero_start_xy": [
+        30.8,
+        15.0
+      ],
+      "hero_end_xy": [
+        36.2,
+        12.0
+      ],
+      "skeleton_dirs": [
+        "西侧残墙向东",
+        "北侧走廊向南"
+      ],
+      "survivors_xy": [
+        [
+          34.5,
+          12.0
+        ],
+        [
+          35.0,
+          15.0
+        ]
+      ],
+      "walls_to_smash": [
+        {
+          "id": "L10-W03",
+          "object": "R1C_CORRIDOR_WALL_N_C"
+        },
+        {
+          "id": "L10-W04",
+          "object": "R1C_CHAIN_DOOR_01"
+        },
+        {
+          "id": "L10-W05",
+          "object": "R1C_CHAIN_DOOR_CHAIN_01"
+        },
+        {
+          "id": "L10-W06",
+          "object": "R1C_CHAIN_DOOR_CHAIN_02"
+        },
+        {
+          "id": "L10-W07",
+          "object": "R1C_CHAIN_DOOR_LOCK"
+        }
+      ],
+      "pickup_xy": [
+        39.0,
+        20.5
+      ],
+      "offscreen_direction": null,
+      "camera": {
+        "position_xy": [
+          35.0,
+          13.5
+        ],
+        "height": 24.0,
+        "look_dir": "正下方",
+        "move_dir": "东南",
+        "ortho_or_fov": {
+          "type": "ORTHO",
+          "scale": 13.0
+        }
+      },
+      "mother_objects_used": [
+        "INDOOR_FLOOR_SLAB_warehouse",
+        "R1C_CORRIDOR_WALL_N_C",
+        "R1C_CHAIN_DOOR_01",
+        "R1C_CHAIN_DOOR_CHAIN_01",
+        "R1C_CHAIN_DOOR_CHAIN_02",
+        "R1C_CHAIN_DOOR_LOCK",
+        "R9_VEHICLE_INST_01",
+        "ROAD_BEND_E"
+      ],
+      "missing_modules": [
+        "完整拆除碎片",
+        "英雄角色",
+        "骷髅角色群",
+        "爆炸特效"
+      ],
+      "notes": {
+        "事实": "18–24 秒镜头向道路侧推进，参考帧 22–24 已看到路边和车辆。",
+        "假设": "R9_VEHICLE_INST_01 作为最终军用皮卡，占位在仓库东北道路。",
+        "待验证": "皮卡是否需要换成 R9_VEHICLE_INST_00 的朝向。"
+      },
+      "world_to_pixel": {
+        "origin": "camera中心",
+        "x_right": "世界+X",
+        "y_up": "世界+Y",
+        "formula": "px=(x-(cx-scale/2))/scale*W; py=H-(y-(cy-scale/2))/scale*H"
+      }
+    },
+    {
+      "id": "S07",
+      "level": "L11",
+      "t_start": 24.0,
+      "t_end": 28.0,
+      "ref_frames": [
+        24,
+        25,
+        26,
+        27
+      ],
+      "hero_start_xy": [
+        11.5,
+        21.0
+      ],
+      "hero_end_xy": [
+        10.0,
+        24.0
+      ],
+      "skeleton_dirs": [
+        "北侧警局房间向南",
+        "西侧门洞向东"
+      ],
+      "survivors_xy": [
+        [
+          8.0,
+          23.0
+        ],
+        [
+          12.5,
+          26.0
+        ]
+      ],
+      "walls_to_smash": [
+        {
+          "id": "L11-W01",
+          "object": "WALL_STR_2M_INST_058"
+        },
+        {
+          "id": "L11-W02",
+          "object": "WALL_STR_2M_INST_059"
+        },
+        {
+          "id": "L11-W03",
+          "object": "WALL_STR_2M_INST_060"
+        },
+        {
+          "id": "L11-W04",
+          "object": "WALL_STR_2M_INST_061"
+        },
+        {
+          "id": "L11-W21",
+          "object": "DOOR_SINGLE_INST_002"
+        },
+        {
+          "id": "L11-W22",
+          "object": "WALL_STR_2M_INST_054"
+        }
+      ],
+      "pickup_xy": null,
+      "offscreen_direction": "西（画外）",
+      "camera": {
+        "position_xy": [
+          10.0,
+          22.5
+        ],
+        "height": 24.0,
+        "look_dir": "正下方",
+        "move_dir": "西北",
+        "ortho_or_fov": {
+          "type": "ORTHO",
+          "scale": 15.0
+        }
+      },
+      "mother_objects_used": [
+        "INDOOR_FLOOR_SLAB_police",
+        "WALL_STR_2M_INST_058",
+        "WALL_STR_2M_INST_059",
+        "WALL_STR_2M_INST_060",
+        "WALL_STR_2M_INST_061",
+        "DOOR_SINGLE_INST_001"
+      ],
+      "missing_modules": [
+        "多房间门组",
+        "英雄角色",
+        "骷髅群",
+        "救援标记"
+      ],
+      "notes": {
+        "事实": "L11 从 24 秒开始进入多小房间块，参考帧有红色救援标记。",
+        "假设": "警局楼板作为多房间街块。",
+        "待验证": "房间分区是否需要在后续镜头重排。"
+      },
+      "world_to_pixel": {
+        "origin": "camera中心",
+        "x_right": "世界+X",
+        "y_up": "世界+Y",
+        "formula": "px=(x-(cx-scale/2))/scale*W; py=H-(y-(cy-scale/2))/scale*H"
+      }
+    },
+    {
+      "id": "S08",
+      "level": "L11",
+      "t_start": 28.0,
+      "t_end": 33.0,
+      "ref_frames": [
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "hero_start_xy": [
+        10.0,
+        24.0
+      ],
+      "hero_end_xy": [
+        7.0,
+        27.5
+      ],
+      "skeleton_dirs": [
+        "东侧房间向西",
+        "北侧房间向南"
+      ],
+      "survivors_xy": [
+        [
+          6.5,
+          26.0
+        ],
+        [
+          10.5,
+          27.0
+        ],
+        [
+          13.0,
+          22.0
+        ]
+      ],
+      "walls_to_smash": [
+        {
+          "id": "L11-W05",
+          "object": "WALL_STR_2M_INST_054"
+        },
+        {
+          "id": "L11-W06",
+          "object": "WALL_STR_2M_INST_055"
+        },
+        {
+          "id": "L11-W07",
+          "object": "WALL_STR_2M_INST_056"
+        },
+        {
+          "id": "L11-W08",
+          "object": "WALL_STR_2M_INST_057"
+        },
+        {
+          "id": "L11-W09",
+          "object": "WALL_STR_2M_INST_064"
+        },
+        {
+          "id": "L11-W10",
+          "object": "WALL_STR_2M_INST_065"
+        },
+        {
+          "id": "L11-W11",
+          "object": "WALL_STR_2M_INST_066"
+        },
+        {
+          "id": "L11-W23",
+          "object": "DOOR_SINGLE_INST_002"
+        },
+        {
+          "id": "L11-W24",
+          "object": "WALL_STR_2M_INST_042"
+        }
+      ],
+      "pickup_xy": null,
+      "offscreen_direction": "西（画外）",
+      "camera": {
+        "position_xy": [
+          8.0,
+          24.5
+        ],
+        "height": 24.0,
+        "look_dir": "正下方",
+        "move_dir": "西北",
+        "ortho_or_fov": {
+          "type": "ORTHO",
+          "scale": 14.0
+        }
+      },
+      "mother_objects_used": [
+        "INDOOR_FLOOR_SLAB_police",
+        "WALL_STR_2M_INST_054",
+        "WALL_STR_2M_INST_055",
+        "WALL_STR_2M_INST_056",
+        "WALL_STR_2M_INST_057",
+        "WALL_STR_2M_INST_064",
+        "WALL_STR_2M_INST_065",
+        "WALL_STR_2M_INST_066"
+      ],
+      "missing_modules": [
+        "多点碎墙特效",
+        "英雄角色",
+        "骷髅群",
+        "幸存者角色"
+      ],
+      "notes": {
+        "事实": "28–33 秒为多点同时拆墙、碎片密集段。",
+        "假设": "以警局北侧横墙串联多点拆除。",
+        "待验证": "同一时间可见的房间数量与镜头裁切。"
+      },
+      "world_to_pixel": {
+        "origin": "camera中心",
+        "x_right": "世界+X",
+        "y_up": "世界+Y",
+        "formula": "px=(x-(cx-scale/2))/scale*W; py=H-(y-(cy-scale/2))/scale*H"
+      }
+    },
+    {
+      "id": "S09",
+      "level": "L11",
+      "t_start": 33.0,
+      "t_end": 40.0,
+      "ref_frames": [
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "hero_start_xy": [
+        7.0,
+        27.5
+      ],
+      "hero_end_xy": [
+        1.0,
+        19.5
+      ],
+      "skeleton_dirs": [
+        "东北残墙后方",
+        "西南道路口"
+      ],
+      "survivors_xy": [
+        [
+          4.0,
+          24.5
+        ],
+        [
+          7.0,
+          21.0
+        ],
+        [
+          10.0,
+          20.0
+        ]
+      ],
+      "walls_to_smash": [
+        {
+          "id": "L11-W12",
+          "object": "WALL_STR_2M_INST_042"
+        },
+        {
+          "id": "L11-W13",
+          "object": "WALL_STR_2M_INST_043"
+        },
+        {
+          "id": "L11-W14",
+          "object": "WALL_STR_2M_INST_044"
+        },
+        {
+          "id": "L11-W15",
+          "object": "WALL_STR_2M_INST_045"
+        },
+        {
+          "id": "L11-W16",
+          "object": "WALL_STR_2M_INST_046"
+        },
+        {
+          "id": "L11-W17",
+          "object": "WALL_STR_2M_INST_047"
+        },
+        {
+          "id": "L11-W18",
+          "object": "WALL_STR_2M_INST_048"
+        },
+        {
+          "id": "L11-W19",
+          "object": "WALL_STR_2M_INST_049"
+        },
+        {
+          "id": "L11-W20",
+          "object": "WALL_STR_2M_INST_050"
+        },
+        {
+          "id": "L11-W25",
+          "object": "WALL_STR_2M_INST_063"
+        },
+        {
+          "id": "L11-W26",
+          "object": "WALL_STR_2M_INST_064"
+        },
+        {
+          "id": "L11-W27",
+          "object": "WALL_STR_2M_INST_065"
+        }
+      ],
+      "pickup_xy": [
+        -2.0,
+        13.0
+      ],
+      "offscreen_direction": null,
+      "camera": {
+        "position_xy": [
+          6.0,
+          23.5
+        ],
+        "height": 26.0,
+        "look_dir": "正下方",
+        "move_dir": "西南",
+        "ortho_or_fov": {
+          "type": "ORTHO",
+          "scale": 16.0
+        }
+      },
+      "mother_objects_used": [
+        "INDOOR_FLOOR_SLAB_police",
+        "WALL_STR_2M_INST_042",
+        "WALL_STR_2M_INST_043",
+        "WALL_STR_2M_INST_044",
+        "WALL_STR_2M_INST_045",
+        "WALL_STR_2M_INST_046",
+        "WALL_STR_2M_INST_047",
+        "WALL_STR_2M_INST_048",
+        "WALL_STR_2M_INST_049",
+        "WALL_STR_2M_INST_050",
+        "R9_VEHICLE_INST_04",
+        "ROAD_LINK_W",
+        "ROAD_WEST"
+      ],
+      "missing_modules": [
+        "全拆除碎片与链球爆炸",
+        "英雄角色",
+        "骷髅群",
+        "最终撤离动作"
+      ],
+      "notes": {
+        "事实": "33–40 秒全面拆除并出现桶/链爆炸，最后向外撤离。",
+        "假设": "R9_VEHICLE_INST_04 作为西侧画外提取点。",
+        "待验证": "最终皮卡是否应放在北侧道路而不是西侧道路。"
+      },
+      "world_to_pixel": {
+        "origin": "camera中心",
+        "x_right": "世界+X",
+        "y_up": "世界+Y",
+        "formula": "px=(x-(cx-scale/2))/scale*W; py=H-(y-(cy-scale/2))/scale*H"
+      }
+    }
+  ]
+}

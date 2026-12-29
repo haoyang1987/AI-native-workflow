@@ -1,0 +1,115 @@
+{
+  "package": "INC_B_P01_v0.2.4",
+  "distSha": "3DB6901918F40EF1F99D11D832A822C8CFF11E7CA17669599A5F4E8C526B915D",
+  "configSha": "C8ACDEC03E4CB7256D2DCA5F2E520E6B71D369B4894680513F0C97FCB38C557E",
+  "viewport": {
+    "width": 720,
+    "height": 1280
+  },
+  "runs": [
+    {
+      "choice": "guard",
+      "source": "locked_dist_runtime_bot",
+      "firstOrderSec": 181.376,
+      "firstInterceptAbsSec": 185.643,
+      "firstInterceptSec": 4.267,
+      "orderToCtaSec": null,
+      "le45_first_intercept": true,
+      "ctaReached": false,
+      "eventFacts": [
+        {
+          "name": "orderShown",
+          "t": 181.376
+        },
+        {
+          "name": "truckIntercepted",
+          "t": 185.643
+        },
+        {
+          "name": "defenseStart",
+          "t": 186.976
+        },
+        {
+          "name": "banditGrab",
+          "t": 187.109
+        },
+        {
+          "name": "boxOffTruck",
+          "t": 187.109
+        },
+        {
+          "name": "banditGrab",
+          "t": 187.109
+        },
+        {
+          "name": "boxOffTruck",
+          "t": 187.109
+        },
+        {
+          "name": "defenseClear",
+          "t": 188.443
+        },
+        {
+          "name": "shopShown",
+          "t": 189.376
+        },
+        {
+          "name": "unitGuard",
+          "t": 189.909
+        }
+      ]
+    },
+    {
+      "choice": "fleet",
+      "source": "locked_dist_runtime_event_driver",
+      "firstOrderSec": 0.783,
+      "firstInterceptAbsSec": 2.45,
+      "firstInterceptSec": 1.667,
+      "orderToCtaSec": null,
+      "le45_first_intercept": true,
+      "ctaReached": false,
+      "eventFacts": [
+        {
+          "name": "orderShown",
+          "t": 0.783
+        },
+        {
+          "name": "truckIntercepted",
+          "t": 2.45
+        },
+        {
+          "name": "defenseStart",
+          "t": 3.7
+        },
+        {
+          "name": "banditGrab",
+          "t": 3.716
+        },
+        {
+          "name": "boxOffTruck",
+          "t": 3.716
+        },
+        {
+          "name": "banditGrab",
+          "t": 3.733
+        },
+        {
+          "name": "boxOffTruck",
+          "t": 3.733
+        },
+        {
+          "name": "defenseClear",
+          "t": 3.75
+        },
+        {
+          "name": "shopShown",
+          "t": 4.75
+        },
+        {
+          "name": "unitFleet",
+          "t": 4.767
+        }
+      ]
+    }
+  ]
+}

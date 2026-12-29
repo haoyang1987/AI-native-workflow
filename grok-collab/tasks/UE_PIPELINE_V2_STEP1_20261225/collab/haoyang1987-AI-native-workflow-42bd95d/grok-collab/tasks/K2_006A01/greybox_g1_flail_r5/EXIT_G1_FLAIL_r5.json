@@ -1,0 +1,258 @@
+{
+    "result":  "FAIL",
+    "session":  "01a1ddee-e34e-7273-bcce-13f4c35cb4dc",
+    "stage":  "G1_FLAIL_r5",
+    "hop":  1,
+    "timestamp":  "2026-11-15T14:47:11.842525+08:00",
+    "base_sha_before":  {
+                            "assembled":  "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297",
+                            "modules":  "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399"
+                        },
+    "base_sha_after":  {
+                           "assembled":  "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297",
+                           "modules":  "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399"
+                       },
+    "failures":  [
+                     "Blender 5.2.4 LTS 在释放旧 bake 后启用 point_cache.use_disk_cache=True 时发生 EXCEPTION_ACCESS_VIOLATION；MCP 返回 WinError 10054。依用户硬性停机规则终止 Blender 工作。",
+                     "手部绑定与家具碎裂修订未执行。",
+                     "磁盘持久化与重开验证未完成。",
+                     "全片、逐帧穿插、俯视与并排、G5 未完成。"
+                 ],
+    "evidence":  [
+                     {
+                         "check":  "全片视频",
+                         "path":  "out\\K2_006A01_g1_flail_L7.mp4",
+                         "sha256":  null,
+                         "status":  "missing",
+                         "reason":  "宿主崩溃后按停机规则停止，未生成。"
+                     },
+                     {
+                         "check":  "flail_setup",
+                         "path":  "qa\\flail_setup.json",
+                         "sha256":  "871973c43a7ab6f78ea6a75d86716fbdac45afddd9e4a26783d81952b488e28d",
+                         "status":  "present"
+                     },
+                     {
+                         "check":  "flail_bake",
+                         "path":  "qa\\flail_bake.json",
+                         "sha256":  "23a4acca138cac3fe4a19b5cef91304f3a1503864bbea2308b07e6da8607b1c6",
+                         "status":  "present"
+                     },
+                     {
+                         "check":  "furniture_break",
+                         "path":  "qa\\furniture_break.json",
+                         "sha256":  "3785c8d949158e69615adefbf916a8679bb951cc69029fee48589d438811b4ad",
+                         "status":  "present"
+                     },
+                     {
+                         "check":  "穿插摘要",
+                         "path":  "qa\\K2_006A01_g1_flail_collision_summary.json",
+                         "sha256":  "73bc87cc077653f7741d787dcaf29260fcfc30c33a5dc94eefd8656856137205",
+                         "status":  "present"
+                     },
+                     {
+                         "check":  "穿插逐帧",
+                         "path":  "qa\\K2_006A01_g1_flail_collision_frames.csv",
+                         "sha256":  null,
+                         "status":  "missing",
+                         "reason":  "宿主崩溃后按停机规则停止，未生成。"
+                     },
+                     {
+                         "check":  "俯视S01",
+                         "path":  "out\\K2_006A01_g1_flail_top_S01.png",
+                         "sha256":  null,
+                         "status":  "missing",
+                         "reason":  "宿主崩溃后按停机规则停止，未生成。"
+                     },
+                     {
+                         "check":  "俯视S02",
+                         "path":  "out\\K2_006A01_g1_flail_top_S02.png",
+                         "sha256":  null,
+                         "status":  "missing",
+                         "reason":  "宿主崩溃后按停机规则停止，未生成。"
+                     },
+                     {
+                         "check":  "俯视S03",
+                         "path":  "out\\K2_006A01_g1_flail_top_S03.png",
+                         "sha256":  null,
+                         "status":  "missing",
+                         "reason":  "宿主崩溃后按停机规则停止，未生成。"
+                     },
+                     {
+                         "check":  "俯视总览",
+                         "path":  "out\\K2_006A01_g1_flail_top_overview.png",
+                         "sha256":  null,
+                         "status":  "missing",
+                         "reason":  "宿主崩溃后按停机规则停止，未生成。"
+                     },
+                     {
+                         "check":  "并排S01",
+                         "path":  "out\\compare\\K2_006A01_g1_flail_S01_sidebyside.png",
+                         "sha256":  null,
+                         "status":  "missing",
+                         "reason":  "宿主崩溃后按停机规则停止，未生成。"
+                     },
+                     {
+                         "check":  "并排S02",
+                         "path":  "out\\compare\\K2_006A01_g1_flail_S02_sidebyside.png",
+                         "sha256":  null,
+                         "status":  "missing",
+                         "reason":  "宿主崩溃后按停机规则停止，未生成。"
+                     },
+                     {
+                         "check":  "并排S03",
+                         "path":  "out\\compare\\K2_006A01_g1_flail_S03_sidebyside.png",
+                         "sha256":  null,
+                         "status":  "missing",
+                         "reason":  "宿主崩溃后按停机规则停止，未生成。"
+                     },
+                     {
+                         "check":  "greybox_review",
+                         "path":  "qa\\greybox_review.json",
+                         "sha256":  "2adced02c87870a7d967121503d4609dc3d130fcf72b78751040b233b221900d",
+                         "status":  "present"
+                     },
+                     {
+                         "check":  "camera_vs_ref",
+                         "path":  "qa\\camera_vs_ref.json",
+                         "sha256":  "125b8c5d46703551c4f7446f3801a5567934dd514afb4f8616dbe7784cecd1a5",
+                         "status":  "present"
+                     },
+                     {
+                         "check":  "g5_playback",
+                         "path":  "qa\\g5_playback.json",
+                         "sha256":  "998f332f7ba72fef175e648760c6c0f2b180c7d1398fc21cdf33705bc4368c27",
+                         "status":  "present"
+                     },
+                     {
+                         "check":  "g5_start",
+                         "path":  "qa\\g5_playback\\start.png",
+                         "sha256":  null,
+                         "status":  "missing",
+                         "reason":  "宿主崩溃后按停机规则停止，未生成。"
+                     },
+                     {
+                         "check":  "g5_end",
+                         "path":  "qa\\g5_playback\\end.png",
+                         "sha256":  null,
+                         "status":  "missing",
+                         "reason":  "宿主崩溃后按停机规则停止，未生成。"
+                     },
+                     {
+                         "check":  "工作复制件",
+                         "path":  "work\\K2_006A01_greybox_g1_flail.blend",
+                         "sha256":  "d0c042943e6b75f41995e60ef2d16b1a6f2e351f26605e30d1b60bd03e7c1ab2",
+                         "status":  "present"
+                     },
+                     {
+                         "check":  "母文件开工前 SHA",
+                         "path":  "qa\\base_sha_before.json",
+                         "sha256":  "08ca99c7bc32c70e6c4d5d4eb9867073c203a600ec3d0be6aa241e26269ba947",
+                         "status":  "present"
+                     },
+                     {
+                         "check":  "母文件收尾后 SHA",
+                         "path":  "qa\\base_sha_after.json",
+                         "sha256":  "31dd82398cfad8ace41958af58de0938bde0a4368eee754d25a83d2ee9f6b87f",
+                         "status":  "present"
+                     },
+                     {
+                         "check":  "阶段状态",
+                         "path":  "STATUS.md",
+                         "sha256":  "1a2bf6a173ea1bcbbd83296563d76b513ed13a0d9fd39dfb3bbb846525ec4013",
+                         "status":  "present"
+                     },
+                     {
+                         "check":  "host_failure",
+                         "path":  "qa\\host_failure.json",
+                         "sha256":  "a0e80be1cb91e00f13d2353d5e392ce36ed29f69cf246e283a710392bf9764a0",
+                         "status":  "present"
+                     },
+                     {
+                         "check":  "cache_persistence_attempt",
+                         "path":  "qa\\cache_persistence_attempt.json",
+                         "sha256":  "a1e91c7c83362e74ebe0d19a337a37e977109098292e0eca1b753d0f046a5ed7",
+                         "status":  "present"
+                     },
+                     {
+                         "check":  "host_log",
+                         "path":  "logs\\mcp_host_20261115_143932.log",
+                         "sha256":  "b828d5fa4616f96d2f3131ef8b215adc9586d1cfbfbe583db8e9b52ca6439a41",
+                         "status":  "present"
+                     },
+                     {
+                         "check":  "host_error_log",
+                         "path":  "logs\\mcp_host_20261115_143932.log.err",
+                         "sha256":  "ba8e2665256b9da0243408ad118b9ecf289074efb648308e9170f16730761a40",
+                         "status":  "present"
+                     },
+                     {
+                         "check":  "native_crash",
+                         "path":  "logs\\blender_5.2.4_r5_access_violation.crash.txt",
+                         "sha256":  "5b8685f0adc904396e29986ff0c9cd5e63c605d38296aa260267b2785d538ca9",
+                         "status":  "present"
+                     },
+                     {
+                         "check":  "runtime_version",
+                         "path":  "qa\\blender_runtime_verification.json",
+                         "sha256":  "2b933bc4f3940e913c9ea042de84c06e489db4ce1395062e808ac1145cb526d6",
+                         "status":  "present"
+                     },
+                     {
+                         "check":  "protected_files_after",
+                         "path":  "qa\\protected_files_after.json",
+                         "sha256":  "54c7343052d9cd68b780ce1a9f4627c40b95a4edb7167aa3f0eb44ca06c4622e",
+                         "status":  "present"
+                     },
+                     {
+                         "check":  "baseline_scene",
+                         "path":  "qa\\r2_scene_baseline.json",
+                         "sha256":  "6e14e707e45f777fd189e04cedf92e5b563e181da4777e1aaa7dbbfa8eb76c50",
+                         "status":  "present"
+                     },
+                     {
+                         "check":  "baseline_preview",
+                         "path":  "qa\\baseline_F001.png",
+                         "sha256":  "a1f171b61f153d443cfbc29529413dd85d806f5c8366019d1d05a6cf495abd2f",
+                         "status":  "present"
+                     }
+                 ],
+    "runner_fail_reasons":  [
+                                "codex result=FAIL",
+                                "missing C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r5\\out\\K2_006A01_g1_flail_L7.mp4",
+                                "missing C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r5\\qa\\K2_006A01_g1_flail_collision_frames.csv",
+                                "missing C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r5\\out\\K2_006A01_g1_flail_top_S01.png",
+                                "missing C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r5\\out\\K2_006A01_g1_flail_top_S02.png",
+                                "missing C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r5\\out\\K2_006A01_g1_flail_top_S03.png",
+                                "missing C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r5\\out\\K2_006A01_g1_flail_top_overview.png",
+                                "missing C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r5\\out\\compare\\K2_006A01_g1_flail_S01_sidebyside.png",
+                                "missing C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r5\\out\\compare\\K2_006A01_g1_flail_S02_sidebyside.png",
+                                "missing C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r5\\out\\compare\\K2_006A01_g1_flail_S03_sidebyside.png",
+                                "missing C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r5\\qa\\g5_playback\\start.png",
+                                "missing C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r5\\qa\\g5_playback\\end.png",
+                                "stale (older than session) C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r5\\work\\K2_006A01_greybox_g1_flail.blend",
+                                "required file missing: out\\K2_006A01_g1_flail_L7.mp4",
+                                "required file missing: qa\\K2_006A01_g1_flail_collision_frames.csv",
+                                "required file missing: out\\K2_006A01_g1_flail_top_S01.png",
+                                "required file missing: out\\K2_006A01_g1_flail_top_S02.png",
+                                "required file missing: out\\K2_006A01_g1_flail_top_S03.png",
+                                "required file missing: out\\K2_006A01_g1_flail_top_overview.png",
+                                "required file missing: out\\compare\\K2_006A01_g1_flail_S01_sidebyside.png",
+                                "required file missing: out\\compare\\K2_006A01_g1_flail_S02_sidebyside.png",
+                                "required file missing: out\\compare\\K2_006A01_g1_flail_S03_sidebyside.png",
+                                "required file missing: qa\\g5_playback\\start.png",
+                                "required file missing: qa\\g5_playback\\end.png",
+                                "collision summary missing hits",
+                                "hand_attachment=False (must be true)",
+                                "persistent_disk_cache_verification_completed=False (must be true)",
+                                "saved_work_reopen_verified=False (must be true)",
+                                "furniture_break missing hits",
+                                "g5 command missing required mute/sync flags",
+                                "g5_playback muted/silent not true",
+                                "g5_playback script_sha256_before= != 8132bc64c30e6684f1d965edc301a7f9efe76d4b7398b03ce0ff8680c51c2ee3",
+                                "g5_playback script_sha256_after= != 8132bc64c30e6684f1d965edc301a7f9efe76d4b7398b03ce0ff8680c51c2ee3",
+                                "g5_playback needs start and end screenshots",
+                                "g5 silent_playback.performed is not true",
+                                "wall_clock_sec=0 \u003c 9.0"
+                            ]
+}

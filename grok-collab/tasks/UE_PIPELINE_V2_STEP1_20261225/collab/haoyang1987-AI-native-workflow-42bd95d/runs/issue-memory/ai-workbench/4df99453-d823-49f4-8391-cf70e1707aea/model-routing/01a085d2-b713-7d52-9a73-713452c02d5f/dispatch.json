@@ -1,0 +1,53 @@
+{
+  "policy_id": "astra-terra-luna-v1",
+  "policy_sha256": "5c52fec0e28e2c72cd25d7a8c4b4033440b26e5b8151b23af47fcd68785d5969",
+  "taskId": "4df99453-d823-49f4-8391-cf70e1707aea",
+  "projectId": "ai-workbench",
+  "turnId": "01a085d2-b713-7d52-9a73-713452c02d5f",
+  "requirement_revision": 4,
+  "requested_main_model": "gpt-6-astra",
+  "observed_main_model": "unknown",
+  "start_time": "2026-09-09T11:07:20.727Z",
+  "status": "local_candidate_verified_pending_visibility",
+  "subtasks": [
+    {
+      "role": "execution",
+      "requested_model": "gpt-5.6-terra",
+      "requested_effort": "medium",
+      "observed_model": "unknown",
+      "agent_id": "/root/portable_compat_build",
+      "requirement_revision": 4,
+      "input_paths": [
+        "integrations/taskboard/compat-1.1.22.patch",
+        "integrations/taskboard/build-compat.mjs",
+        "integrations/taskboard/model-routing-pilot.test.mjs"
+      ],
+      "output_root": "/private/tmp/ai16-personal-repository",
+      "ownership": "scripts/build-compat.mjs,scripts/verify-package.mjs,upstream.lock.json,package.json,.gitignore,.github/workflows/compatibility.yml,patches/,test/,fixtures/",
+      "status": "completed",
+      "retry_count": 0,
+      "reason": "可移植构建与本机启动保护可独立推进；主 Agent 复核后合并，子 Agent 不执行部署或外部写入",
+      "completion_observed_at": "2026-09-09T11:33:16.380Z",
+      "main_review": "Accepted for local preparation after restoring original model coverage and tightening inventory checks; root took over verifier fixtures and ran final 39 checks. Not deployed.",
+      "started_at": "unknown",
+      "revision_cycles": "multiple review corrections; not model-call retries"
+    }
+  ],
+  "tokens": "unknown",
+  "cost": "unknown",
+  "completed_at": "2026-09-09T11:33:16.380Z",
+  "main_owned_additional_files": [
+    "test/package-verifier.test.mjs"
+  ],
+  "verification": {
+    "node": 35,
+    "python": 4,
+    "failed": 0,
+    "skipped": 0,
+    "runtime_files": 193,
+    "local_preflight": "passed",
+    "github_ci": "not_run",
+    "deployment": "not_run"
+  },
+  "ledger_elapsed_seconds": 1556
+}

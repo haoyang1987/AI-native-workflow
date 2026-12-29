@@ -1,0 +1,14 @@
+KOA_18149U01 r2.3 SELFCHECK
+OVERALL=PASS
+CHECK_1=PASS SHA256SUMS reverify
+CHECK_2=PASS ffprobe six videos and match r2.2 codec settings
+CHECK_3=PASS collision hits/tight/floor zero
+CHECK_4=PASS camera clearance >= 0.30m
+CHECK_5=PASS overlay solid crossings zero
+CHECK_6=PASS hero path and seam gates
+CHECK_6b=PASS B window source 12-24s
+CHECK_7=PASS shot PNG count equals shot_params rows
+CHECK_8=PASS r9 base SHA
+CHECK_9=PASS FRAMING GATE median within +/-30 percent
+CHECK_10=PASS hidden set and scene unchanged vs r2.2
+SPLICED_SHAS=track1/greybox_spliced.mp4:419F5CE463011190BBACCC9AA93BB5AAB10C9A4751F1E320881C2DDE3193E348,track2/greybox_spliced.mp4:1C908DB233534EA6293F5EB48309037A516FBE6A198BD2729520D4A370C97B5A

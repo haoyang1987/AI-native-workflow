@@ -1,0 +1,22 @@
+Hard-gate + creative silent shots for INC_B_P01 v0.2.3. Dist ALREADY built (SHA BBB39D9A37F54DB8F26F55FC09BF177E1467CED43E9EFEF4E90456E5D06C9099, 906454B). Do NOT rebuild dist. Do NOT modify src/** or src/config.ts (lock C8ACDEC03E4CB7256D2DCA5F2E520E6B71D369B4894680513F0C97FCB38C557E). Do NOT modify tools/*.mjs, refs_*, docs, _keep_*, _cand_*, TASK book, or other projects/processes.
+
+Read ONLY: RULES_AGENTS_S6.md beside this runner, TASK_GATE_incb023.md (UTF-8 Simplified Chinese) in C:\Users\Administrator\inc_b_v0_2_3_gate\, and this prompt. Do NOT read TASK.md full history. Do NOT read runner *.ps1/*.cmd or large *.log/*.log.err.
+
+Must:
+1) npm test PASS (no source changes if FAIL — record facts in STATUS only).
+2) Bot runs: write shots_v0_2_3/bot_runs.json with choice=guard (>=1) AND choice=fleet (>=1). Record firstInterceptSec / orderToCtaSec / le45_first_intercept (target <=45s; if not reached record facts only; NEVER stealth-edit CONFIG).
+3) Creative mute screenshots 720x1280 into shots_v0_2_3/ from THIS locked package (file:// or local static; turn OFF debug overlay / __WOS1.state JSON):
+   - V1_cam_follow_ambush.png : camera follow to ambush
+   - V2a_ambush_1.png : may be truckIntercepted start (hard-brake / red X readable)
+   - V2b_ambush_2.png : MUST be banditGrab (or equiv) — bandit on truck with carried box visible
+   - V2c_ambush_3.png : MUST be boxOffTruck OR order box count/icons decreased
+   - V3_defense_entry.png : defenseStart with visible "⚠ 防守 Ns" + at least one readable fight; NOT dominated by red X
+   - V4_cta.png : CTA
+   - shots_log.json + bot_runs.json
+   FORBIDDEN: truckIntercepted+0/140/360ms red-X/flytext decay as the V2 triple. V2a/b/c SHA must differ.
+4) Update STATUS_INC_B_P01_v0.2.3.md (Chinese UTF-8): package/CONFIG SHA (use BBB39D9A...EFEF4... exact), acc, bot, external links 0, <=2MB, screenshot list with event names, measured times. Do NOT claim creative handoff.
+5) Rewrite box_sync_manifest.json as object {"files":[{"src":"...","box":"...","sha256":"...","bytes":N},...]} covering dist, STATUS, shots, shots_log, bot_runs. Box: package -> /workspace/playable/wos1/INC_B_P01_v0.2.3.html ; STATUS -> /workspace/playable/wos1/STATUS_INC_B_P01_v0.2.3.md ; shots/json -> /workspace/playable/wos1/shots_INC_B_v0.2.3/<name>.
+
+Forbidden: renaming old shots; identical V2 frames; leaving debug overlay; touching config.ts/src/tools; npm run build that changes SHA; creating zip/copying to box; writing EXIT yourself; claiming creative-ready.
+
+Keep responses short; edit with small patches; never print huge files or recurse node_modules.

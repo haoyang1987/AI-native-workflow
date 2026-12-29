@@ -1,0 +1,19 @@
+Round 4 measured canvas downscale motion (110x131 over x=1369..2470, y=130..1440):
+- walk probe vs 03_before_pointer: maxd=26 pct_gt20=0.416 mean=0.548 big=60 n=14410  -> below threshold (mean>=4 or pct>=8)
+- swing probe: maxd=0 pct=0 mean=0  -> no pixel change
+These numbers were taken AFTER the verify Chrome window had already been restored to 1280x720, so they are not a valid maximized-canvas probe.
+
+Layout:
+- start/ready/after click/during switch: rect=-7,-7,2568,1400 maximized, 9:16 canvas on the right
+- after switchback: rect=0,0,1280,720; desktop wallpaper visible to the right
+- pointer targets 1919,1100 / 1919,800 / 2200,900 are to the right of a 1280-wide window
+
+Identical SHA256 (no visible change after walk-probe-end):
+03b_walk_probe_end.png
+04b_swing_probe_end.png
+04_before_swing.png
+05b_spawn_spin_end.png
+07_at_afront.png
+11_inside_room.png
+12_final.png
+12_final_screens_1_x0_y0_2560x1440.png

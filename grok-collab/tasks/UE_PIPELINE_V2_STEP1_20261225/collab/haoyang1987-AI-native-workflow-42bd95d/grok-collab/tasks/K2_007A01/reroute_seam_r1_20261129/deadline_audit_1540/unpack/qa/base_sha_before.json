@@ -1,0 +1,99 @@
+{
+    "stage":  "SEAM_R1",
+    "session":  "01a22570-c9e8-7b61-b4ff-96a72da44129",
+    "observed":  "2026-11-29T11:57:29.9182558+08:00",
+    "scope":  "本机工作副本、源工程、母版及本轮派发的锁定文件。盒上路径未直接复算。",
+    "locked_entries":  10,
+    "extra_work_copy":  1,
+    "matches":  11,
+    "files":  [
+                  {
+                      "key":  "film_0_26",
+                      "checked_path":  "C:\\Users\\Administrator\\k2_replica\\K2_007A01_seam_r1\\raw\\K2_007A01_full_0-26.mp4",
+                      "lock_source":  "/workspace/tasks/K2_007A01/greybox_full/out/K2_007A01_full_0-26.mp4",
+                      "expected_sha256":  "2a1c82f0b319922c5ab62d8c0ac9abb04fae84901a1ab2cfb5561d486d05c169",
+                      "actual_sha256":  "2a1c82f0b319922c5ab62d8c0ac9abb04fae84901a1ab2cfb5561d486d05c169",
+                      "match":  true
+                  },
+                  {
+                      "key":  "film_rg6",
+                      "checked_path":  "C:\\Users\\Administrator\\k2_replica\\K2_007A01_seam_r1\\raw\\K2_007A01_v0_rg6_S07-S10.mp4",
+                      "lock_source":  "/workspace/tasks/K2_007A01/greybox_rg6_hop2_checkout/out/K2_007A01_v0_rg6_S07-S10.mp4",
+                      "expected_sha256":  "e514d241d51f56fcd4bc4c39512dc9fce7470fb4fd4d6b25b8beede0cb05a7f9",
+                      "actual_sha256":  "e514d241d51f56fcd4bc4c39512dc9fce7470fb4fd4d6b25b8beede0cb05a7f9",
+                      "match":  true
+                  },
+                  {
+                      "key":  "film_full_preview",
+                      "checked_path":  "C:\\Users\\Administrator\\k2_replica\\K2_007A01_seam_r1\\raw\\K2_007A01_v0_full_preview_rg6.mp4",
+                      "lock_source":  "/workspace/tasks/K2_007A01/greybox_full_stitch_rg6/out/K2_007A01_v0_full.mp4",
+                      "expected_sha256":  "32ebe4614b250e0a014d326dc662d5b159a9d153dec7062d495d93ea5538907e",
+                      "actual_sha256":  "32ebe4614b250e0a014d326dc662d5b159a9d153dec7062d495d93ea5538907e",
+                      "match":  true
+                  },
+                  {
+                      "key":  "work_rg6",
+                      "checked_path":  "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg6\\work\\K2_007A01_rerender_rg6.blend",
+                      "lock_source":  "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg6\\work\\K2_007A01_rerender_rg6.blend",
+                      "expected_sha256":  "604f8211f606f8e18186d7c94e66f8eee4e672e288e15c4e6c91aaf3e987ea43",
+                      "actual_sha256":  "604f8211f606f8e18186d7c94e66f8eee4e672e288e15c4e6c91aaf3e987ea43",
+                      "match":  true
+                  },
+                  {
+                      "key":  "exit_rg6",
+                      "checked_path":  "C:\\Users\\Administrator\\k2_replica\\K2_007A01_seam_r1\\raw\\EXIT_RG6.json",
+                      "lock_source":  "/workspace/tasks/K2_007A01/greybox_rg6_hop2_checkout/EXIT_RG6.json",
+                      "expected_sha256":  "7cb839a735a110c27f2bdf7a16c47976068e2d4f8cafe02cb70cd620f279e21c",
+                      "actual_sha256":  "7cb839a735a110c27f2bdf7a16c47976068e2d4f8cafe02cb70cd620f279e21c",
+                      "match":  true
+                  },
+                  {
+                      "key":  "status_rg6",
+                      "checked_path":  "C:\\Users\\Administrator\\k2_replica\\K2_007A01_seam_r1\\raw\\STATUS_RG6.md",
+                      "lock_source":  "/workspace/tasks/K2_007A01/greybox_rg6_hop2_checkout/STATUS.md",
+                      "expected_sha256":  "f1719779435d6bb1714f0f850897a0e322efec71babaed35e9636f5a4d7d0908",
+                      "actual_sha256":  "f1719779435d6bb1714f0f850897a0e322efec71babaed35e9636f5a4d7d0908",
+                      "match":  true
+                  },
+                  {
+                      "key":  "assembled",
+                      "checked_path":  "C:\\Users\\Administrator\\k2_scn01\\v3e_r9_build\\K2_SCN01_assembled_v3e_r9.blend",
+                      "lock_source":  "C:\\Users\\Administrator\\k2_scn01\\v3e_r9_build\\K2_SCN01_assembled_v3e_r9.blend",
+                      "expected_sha256":  "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297",
+                      "actual_sha256":  "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297",
+                      "match":  true
+                  },
+                  {
+                      "key":  "modules",
+                      "checked_path":  "C:\\Users\\Administrator\\k2_scn01\\v3e_r9_build\\K2_SCN01_modules_v3e_r9.blend",
+                      "lock_source":  "C:\\Users\\Administrator\\k2_scn01\\v3e_r9_build\\K2_SCN01_modules_v3e_r9.blend",
+                      "expected_sha256":  "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399",
+                      "actual_sha256":  "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399",
+                      "match":  true
+                  },
+                  {
+                      "key":  "rule_agents",
+                      "checked_path":  "C:\\Users\\Administrator\\k2_replica\\K2_007A01_seam_r1\\_rules\\AGENTS.md",
+                      "lock_source":  "/workspace/tasks/_rules/AGENTS.md",
+                      "expected_sha256":  "e3f6632dcd15fd9e1424f33ef153eacaa3c877259eba537993a3ae39fd83f34b",
+                      "actual_sha256":  "e3f6632dcd15fd9e1424f33ef153eacaa3c877259eba537993a3ae39fd83f34b",
+                      "match":  true
+                  },
+                  {
+                      "key":  "rule_k2",
+                      "checked_path":  "C:\\Users\\Administrator\\k2_replica\\K2_007A01_seam_r1\\_rules\\K2.md",
+                      "lock_source":  "/workspace/tasks/_rules/K2.md",
+                      "expected_sha256":  "6e0eb753a21f6647ee2fbc77847f207b21dfcc562028434f976cd2dfc40c6505",
+                      "actual_sha256":  "6e0eb753a21f6647ee2fbc77847f207b21dfcc562028434f976cd2dfc40c6505",
+                      "match":  true
+                  },
+                  {
+                      "key":  "work_copy",
+                      "checked_path":  "C:\\Users\\Administrator\\k2_replica\\K2_007A01_seam_r1\\work\\K2_007A01_seam_r1.blend",
+                      "lock_source":  "C:\\Users\\Administrator\\k2_replica\\K2_007A01_rerender_rg6\\work\\K2_007A01_rerender_rg6.blend",
+                      "expected_sha256":  "604f8211f606f8e18186d7c94e66f8eee4e672e288e15c4e6c91aaf3e987ea43",
+                      "actual_sha256":  "604f8211f606f8e18186d7c94e66f8eee4e672e288e15c4e6c91aaf3e987ea43",
+                      "match":  true
+                  }
+              ]
+}

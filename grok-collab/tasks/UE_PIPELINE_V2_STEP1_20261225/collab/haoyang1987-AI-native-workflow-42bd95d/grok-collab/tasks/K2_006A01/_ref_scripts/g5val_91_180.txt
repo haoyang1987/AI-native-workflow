@@ -1,0 +1,90 @@
+  91|  }
+  92|  return $true
+  93|}
+  94|
+  95|$j = $null
+  96|if (-not (Test-Path $ex)) { [void]$fails.Add('EXIT file missing') } else { try { $j = Get-Content $ex -Raw -Encoding UTF8 | ConvertFrom-Json } catch { [void]$fails.Add('EXIT not valid JSON') } }
+  97|if ($j) {
+  98|  if ($j.result -ne 'PASS') { [void]$fails.Add("codex result=$($j.result)") }
+  99|  if ($HasAsk) { [void]$fails.Add('open ASK in this session') }
+ 100|  if (-not $j.stage -or ([string]$j.stage -ne 'G3_PHYS_G5')) { [void]$fails.Add("EXIT stage=$($j.stage) != G3_PHYS_G5") }
+ 101|  if (-not $j.session) { [void]$fails.Add('EXIT session missing') }
+ 102|  elseif ($forbidSessions -contains ([string]$j.session).ToLower() -or $forbidSessions -contains [string]$j.session) { [void]$fails.Add("forbidden session $($j.session)") }
+ 103|  $paths = @(); $checks = @()
+ 104|  foreach ($e in @($j.evidence)) {
+ 105|    $p = [string]$e.path; $paths += $p; $checks += [string]$e.check
+ 106|    $row = [ordered]@{ check=$e.check; path=$p; claimed=$e.sha256; actual=$null; fresh=$null; ok=$false }
+ 107|    $ck = [string]$e.check
+ 108|    $isFresh = $freshNames -contains $ck
+ 109|    if (-not (Test-Path -LiteralPath $p)) { [void]$fails.Add("missing $p") }
+ 110|    else {
+ 111|      $row.actual = Get-Sha256 $p
+ 112|      $row.fresh = ((Get-Item -LiteralPath $p).LastWriteTime -gt $start)
+ 113|      $claimed = ([string]$e.sha256).ToLower()
+ 114|      if (-not $claimed) { [void]$fails.Add("evidence $($e.check) missing sha256") }
+ 115|      elseif ($row.actual -ne $claimed) { [void]$fails.Add("sha mismatch $p") }
+ 116|      elseif ($isFresh -and -not $row.fresh) { [void]$fails.Add("stale (older than session) $p") }
+ 117|      else { $row.ok = $true }
+ 118|      if ($frozenByCheck.ContainsKey($ck)) {
+ 119|        $lock = $frozenByCheck[$ck].sha.ToLower()
+ 120|        if ($row.actual -and $row.actual -ne $lock) { [void]$fails.Add("frozen $($ck) mutated: listed_or_actual=$($row.actual) lock=$lock") }
+ 121|      }
+ 122|    }
+ 123|    [void]$checked.Add($row)
+ 124|  }
+ 125|  foreach ($r in $req) {
+ 126|    $full = Join-Path $Root $r.path
+ 127|    if (-not (Test-Path -LiteralPath $full)) { [void]$fails.Add("required file missing: $($r.path)") }
+ 128|    if (-not ($paths | Where-Object { $_ -ieq $full })) { [void]$fails.Add("required evidence not listed: $($r.path)") }
+ 129|    if (-not ($checks | Where-Object { $_ -eq $r.check })) { [void]$fails.Add("required evidence check missing: $($r.check)") }
+ 130|  }
+ 131|  foreach ($it in $frozenItems) {
+ 132|    $full = Join-Path $Root $it.path
+ 133|    if (Test-Path -LiteralPath $full) {
+ 134|      $got = Get-Sha256 $full
+ 135|      if ($got -ne $it.sha.ToLower()) { [void]$fails.Add("frozen file $($it.check) sha=$got != lock=$($it.sha)") }
+ 136|      else { [void]$checked.Add("frozen $($it.check) $got") }
+ 137|    }
+ 138|  }
+ 139|  foreach ($bp in @('qa\base_sha_before.json','qa\base_sha_after.json')) {
+ 140|    $f = Join-Path $Root $bp
+ 141|    if (Test-Path $f) {
+ 142|      $txt = (Get-Content $f -Raw -Encoding UTF8).ToLower()
+ 143|      if ($txt -notmatch $expA) { [void]$fails.Add("$bp lacks mother assembled sha") }
+ 144|      if ($txt -notmatch $expM) { [void]$fails.Add("$bp lacks mother modules sha") }
+ 145|      if ($txt -notmatch $expFilm) { [void]$fails.Add("$bp lacks frozen film sha") }
+ 146|      if ($txt -notmatch $expBlend) { [void]$fails.Add("$bp lacks frozen blend sha") }
+ 147|    }
+ 148|  }
+ 149|  $col = Join-Path $Root 'qa\K2_006A01_g3_phys_collision_summary.json'
+ 150|  if (Test-Path $col) { try { $cj = Get-Content $col -Raw -Encoding UTF8 | ConvertFrom-Json; $hits = $null; if ($null -ne $cj.hits) { $hits = [int]$cj.hits } elseif ($null -ne $cj.hit_count) { $hits = [int]$cj.hit_count } elseif ($null -ne $cj.illegal_total) { $hits = [int]$cj.illegal_total }; if ($null -eq $hits) { [void]$fails.Add('collision summary missing hits') } elseif ($hits -ne 0) { [void]$fails.Add("collision hits=$hits") } } catch { [void]$fails.Add('collision summary unreadable') } }
+ 151|  $cam = Join-Path $Root 'qa\camera_vs_ref.json'
+ 152|  if (Test-Path $cam) {
+ 153|    try {
+ 154|      $cv = Get-Content $cam -Raw -Encoding UTF8 | ConvertFrom-Json
+ 155|      $cls = [string]$cv.film_camera_class
+ 156|      $ortho = $cv.is_straight_down_ortho
+ 157|      if ([string]::IsNullOrWhiteSpace($cls)) { [void]$fails.Add('camera_vs_ref missing film_camera_class') }
+ 158|      elseif ($cls -match '(?i)ortho') { [void]$fails.Add("film_camera_class=$cls is ortho") }
+ 159|      if ($null -eq $ortho) { [void]$fails.Add('camera_vs_ref missing is_straight_down_ortho') }
+ 160|      elseif ([bool]$ortho) { [void]$fails.Add('camera_vs_ref is_straight_down_ortho=true') }
+ 161|      if ($cv.shots) {
+ 162|        foreach ($sh in @($cv.shots)) {
+ 163|          $sc = [string]$sh.film_camera_class
+ 164|          if ($sc -and ($sc -match '(?i)ortho')) { [void]$fails.Add("shot $($sh.id) film_camera_class=$sc is ortho") }
+ 165|          if ($null -ne $sh.is_straight_down_ortho -and [bool]$sh.is_straight_down_ortho) { [void]$fails.Add("shot $($sh.id) is_straight_down_ortho=true") }
+ 166|        }
+ 167|      }
+ 168|    } catch { [void]$fails.Add('camera_vs_ref unreadable') }
+ 169|  }
+ 170|  $mp4 = Join-Path $Root 'out\K2_006A01_g3_phys_L11.mp4'
+ 171|  if (Test-Path $mp4) {
+ 172|    $ffprobe = $null
+ 173|    foreach ($c in $ffprobeCandidates) { if ($c -eq 'ffprobe') { $cmd = Get-Command ffprobe -ErrorAction SilentlyContinue; if ($cmd) { $ffprobe = $cmd.Source; break } } elseif (Test-Path $c) { $ffprobe = $c; break } }
+ 174|    if (-not $ffprobe) { [void]$fails.Add('ffprobe not found') }
+ 175|    else {
+ 176|      $raw = & $ffprobe -v error -select_streams v:0 -show_entries stream=width,height,nb_frames,r_frame_rate,avg_frame_rate,codec_name -show_entries format=duration -of json $mp4 2>&1 | Out-String
+ 177|      $araw = & $ffprobe -v error -select_streams a -show_entries stream=codec_type -of json $mp4 2>&1 | Out-String
+ 178|      try {
+ 179|        $pj = $raw | ConvertFrom-Json
+ 180|        $st = $pj.streams[0]

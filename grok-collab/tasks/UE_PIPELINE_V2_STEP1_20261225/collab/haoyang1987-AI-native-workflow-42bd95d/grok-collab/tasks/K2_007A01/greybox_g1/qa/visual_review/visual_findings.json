@@ -1,0 +1,179 @@
+{
+  "stage": "G1",
+  "scope": "最终帧 1–480，0–15.9667 秒；只做视觉证据包装与静帧检查，未修改任何最终帧。",
+  "conclusion": "对照图、关键帧联系表和小屏检查已完成；保留主体身份、锚点和尸潮构图的可读性限制，不能据此声明与参考一致。",
+  "inspected_images": [
+    "C:\\Users\\Administrator\\k2_replica\\K2_007A01_greybox_g1\\out\\compare\\K2_007A01_g1_S02_sidebyside.png",
+    "C:\\Users\\Administrator\\k2_replica\\K2_007A01_greybox_g1\\out\\compare\\K2_007A01_g1_S04_sidebyside.png",
+    "C:\\Users\\Administrator\\k2_replica\\K2_007A01_greybox_g1\\qa\\visual_review\\keyframe_contact.png",
+    "C:\\Users\\Administrator\\k2_replica\\K2_007A01_greybox_g1\\qa\\visual_review\\small_screen_contact.png"
+  ],
+  "comparison_frames": [
+    {
+      "shot": "S01",
+      "reference_time_s": 2,
+      "greybox_frame": 61
+    },
+    {
+      "shot": "S02",
+      "reference_time_s": 6,
+      "greybox_frame": 181
+    },
+    {
+      "shot": "S03",
+      "reference_time_s": 10,
+      "greybox_frame": 301
+    },
+    {
+      "shot": "S04",
+      "reference_time_s": 14,
+      "greybox_frame": 421
+    }
+  ],
+  "keyframe_samples": [
+    {
+      "time_s": 0,
+      "frame": 1
+    },
+    {
+      "time_s": 1,
+      "frame": 31
+    },
+    {
+      "time_s": 2,
+      "frame": 61
+    },
+    {
+      "time_s": 3,
+      "frame": 91
+    },
+    {
+      "time_s": 4,
+      "frame": 121
+    },
+    {
+      "time_s": 5,
+      "frame": 151
+    },
+    {
+      "time_s": 6,
+      "frame": 181
+    },
+    {
+      "time_s": 7,
+      "frame": 211
+    },
+    {
+      "time_s": 8,
+      "frame": 241
+    },
+    {
+      "time_s": 9,
+      "frame": 271
+    },
+    {
+      "time_s": 10,
+      "frame": 301
+    },
+    {
+      "time_s": 11,
+      "frame": 331
+    },
+    {
+      "time_s": 12,
+      "frame": 361
+    },
+    {
+      "time_s": 13,
+      "frame": 391
+    },
+    {
+      "time_s": 14,
+      "frame": 421
+    },
+    {
+      "time_s": 15,
+      "frame": 451
+    },
+    {
+      "time_s": 15.966666666666667,
+      "frame": 480
+    }
+  ],
+  "small_screen": {
+    "size_per_frame": [
+      180,
+      225
+    ],
+    "upscaled": false,
+    "result": "主体移动可辨，人物身份与武器语义较弱，锚点文字多数无法读清。"
+  },
+  "readability": {
+    "squad": "静帧可看见起步 1 个主体、后续 2 个主体；主体稳定在画面下部。灰模主体很暗，外形偏块状，缺少参考中的鲜明人形轮廓，180×225 下身份识别较弱。",
+    "horde": "上方窄长队列可辨，随时间逐渐接近小队；36 个实例未形成参考铺满道路的宽密尸潮，缩小后接近窄栅栏状轮廓。",
+    "gate": "加人门横杆和较大标签在原尺寸可辨；S04 标签靠近小队下方。小屏横杆仍可见，文字仅能看到小块笔画，无法稳定识读。",
+    "weapon": "武器保持小白方块锚点和文字，原尺寸可定位；小屏容易与地面小物件混淆，不能凭形状识别为武器。"
+  },
+  "camera_comparison": {
+    "common": "两边均为高位斜俯视透视，小队在画面下部、敌人在上方；灰模关键帧主体大致保持画面位置。",
+    "differences": [
+      "灰模展示较大范围的建筑墙体、树木与家具，参考主要是开阔直路和宽密尸潮。",
+      "灰模小队与尸潮之间的空隙更大；敌群横向占幅明显更窄。",
+      "参考主体与交互物更突出；灰模门和武器主要依赖文字锚点。"
+    ],
+    "camera_parameters_provided_by_parent": {
+      "lens_mm": 14,
+      "height_m": 10
+    },
+    "limits": "仅由静帧对照观察构图，未反推参考焦距，也未据此验证镜头是否出台阶。"
+  },
+  "temporal_contact_review": {
+    "method": "17 张静帧，0 至 15 秒每秒一帧，另加第480帧。",
+    "observations": [
+      "采样帧中主体位置和背景变化连续，未见明显突兀切镜。",
+      "人数从 1 个主体变为 2 个主体可见。",
+      "门与武器锚点随连续镜头靠近主体；参考时序与灰模触发未作等同验证。"
+    ],
+    "limitations": "静帧间隔约1秒，不能排除间隔内的瞬态问题，不能代替完整播放器实时回放。"
+  },
+  "silent_playback": {
+    "performed": false,
+    "reason": "本子任务只检查静帧与联系表，未执行完整播放器实时回放。"
+  },
+  "facts": [
+    "四张并排图左侧为参考、右侧为最终灰模，均保留720×900原图。",
+    "联系表与小屏表的每格均为180×225像素。",
+    "图中文字已以简体中文显示，实际图像检查未见问号乱码。"
+  ],
+  "to_verify": [
+    "加人门 +1 的正式触发时序及与参考的对应关系。",
+    "x=14/x=26 接缝意义、镜头是否出台阶。",
+    "小屏下人物身份与武器锚点的可读性是否满足后续阶段验收。"
+  ],
+  "files": [
+    {
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_greybox_g1\\out\\compare\\K2_007A01_g1_S01_sidebyside.png",
+      "sha256": "be2738fb092c1bfb6f02e7736b56702b74075f06acd1de4def13b401b3c6cc35"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_greybox_g1\\out\\compare\\K2_007A01_g1_S02_sidebyside.png",
+      "sha256": "ebf2645451af938e2f98d08321b09c2e4edb1ecae970a1866d673b53ceeccbfa"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_greybox_g1\\out\\compare\\K2_007A01_g1_S03_sidebyside.png",
+      "sha256": "c6dc187b6bd1efca0657bb9d71502f9694973032d8f6c581f633ac75083ebee6"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_greybox_g1\\out\\compare\\K2_007A01_g1_S04_sidebyside.png",
+      "sha256": "d8f1584bf12a2c33e61866307dae1ca951f1a35b90f8ad2dcf44d831cd323621"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_greybox_g1\\qa\\visual_review\\keyframe_contact.png",
+      "sha256": "9e02a60c8acaed7db8536718a61910079b85b29a9b031f31e65f85792a8829aa"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_greybox_g1\\qa\\visual_review\\small_screen_contact.png",
+      "sha256": "f0b6fcce135eea5b34346829f865b1f1c543dc96bf6fd35cd370c72c8dd07e20"
+    }
+  ]
+}

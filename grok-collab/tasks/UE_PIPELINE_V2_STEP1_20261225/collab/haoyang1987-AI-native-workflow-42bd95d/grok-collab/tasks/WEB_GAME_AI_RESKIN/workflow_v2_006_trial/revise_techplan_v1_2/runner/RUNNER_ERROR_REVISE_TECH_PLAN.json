@@ -1,0 +1,5 @@
+{
+  "time": "2026-11-28T14:36:50+08:00",
+  "exception": "AttributeError(\"'str' object has no attribute 'get'\")",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/zhaohaoyang/Documents/Codex/2026-11-28/006_workflow_v2_revise_techplan_v1_2/runner/run_revise_tech_plan.py\", line 863, in main\n    d = validate_exit(code)\n  File \"/Users/zhaohaoyang/Documents/Codex/2026-11-28/006_workflow_v2_revise_techplan_v1_2/runner/run_revise_tech_plan.py\", line 559, in validate_exit\n    path = item.get('path')\nAttributeError: 'str' object has no attribute 'get'\n"
+}

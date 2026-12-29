@@ -1,0 +1,240 @@
+{
+  "stage": "MODIFY_V04",
+  "hop": 1,
+  "result": "PASS",
+  "baseline": {
+    "zip": "WEB_GAME_AI_RESKIN_006_v0.3_app.zip",
+    "sha256": "d848109d5b2b28067ea2520df80f72c63ac13071991c24f7e93381405f38b899",
+    "config_zip_sha256": "82b5c6442a70a293a0fcddb06b057b99671802dfb9bf43f2ea4fd404e9c5d4ed",
+    "before_edit_extracted_config_sha256": "82b5c6442a70a293a0fcddb06b057b99671802dfb9bf43f2ea4fd404e9c5d4ed",
+    "before_edit_all_28_extracted_files_equal_zip_members": true,
+    "archive_member_sha256_map_digest": "d5ed572cdc45efa35d5a3e1a747f9d5be68306db4855bd306ed6643e812281f0"
+  },
+  "new_config_sha256": "9e049b67073ae10849943f6ebe5340948a79127bbb07cb03ff0e764844b524d3",
+  "config_changes": {
+    "wall_height": {
+      "v03": 1.65,
+      "v04": 1.8
+    }
+  },
+  "approved_snapshot": {
+    "path": "inputs/CONFIG_APPROVED_SNAPSHOT.json",
+    "file_sha256": "90f61c67fe504c87a9a97a12175599a48a90c1f75df4ec43c38de57ec270862e",
+    "runtime_keys_compared": 37,
+    "keys_only_in_approval_notes": [
+      "limits",
+      "not_runtime_config",
+      "technical_values_to_determine_inside_approved_bounds"
+    ],
+    "canonicalization": "UTF-8 JSON, keys sorted recursively, unescaped Unicode, no whitespace",
+    "runtime_subset_sha256_for_snapshot_v03_and_v04": "6692bf2eeac58582bce9ae276c38056c47527b664e3a574d97722a8a1259a096",
+    "verified_values": {
+      "approval_attachment_sha256": "6c33a3b99d4f387011d025bbbd3a904d1a8c329371c838ea624b4173564c9ee7",
+      "ball_mass_kg_per_level": [
+        2.8,
+        2.8,
+        2.8
+      ],
+      "ball_radii_m": [
+        0.34,
+        0.425,
+        0.51
+      ],
+      "ball_upgrade_coin_costs": [
+        10,
+        12
+      ],
+      "base_old_values": {
+        "hero_speed_mps": 2.25,
+        "ball_speed_gate_mps": 4,
+        "old_wall_impulse_gate_Ns": 1.15,
+        "gravity_y": -12,
+        "solver_iterations": 8,
+        "max_ccd_substeps": 2,
+        "ball_ccd": true
+      },
+      "base_player_damage_prohibition": false,
+      "brick_capacities": [
+        8,
+        12,
+        16
+      ],
+      "brick_deposit": "可部分交付至本级所缺；不一次跨级；满级拒收",
+      "brick_per_wall_unit": 3,
+      "coin_per_skeleton": 6,
+      "coin_purchase": "足额原子购买一次入圈一级；不足/空间不够/满级不扣",
+      "death_drop_system": false,
+      "debris_lateral_displacement_target_m": [
+        0.15,
+        0.45
+      ],
+      "debris_pickable_after_seconds": 0.4,
+      "debris_settle_target_seconds": 0.6,
+      "effective_chain_length_m": 2.16,
+      "effective_chain_measure": "handBody握把锚点→ballBody球心的串联总有效约束长，不含手臂reach/球半径；节数待技术验证",
+      "encumbrance_speed_penalty": false,
+      "engine": "Three.js + Rapier 0.19.3",
+      "fixed_dt_seconds": 0.016666666666666666,
+      "follower_distance_m": 0.83,
+      "freeze_existing_baselines": true,
+      "input_fields": [
+        "x",
+        "z",
+        "swing"
+      ],
+      "pad_confirmation_seconds": 0.7,
+      "pickup_radius_m": 0.65,
+      "player_hp_system": false,
+      "refugees_per_room": 1,
+      "rescue_count_requires_base_arrival": true,
+      "rescue_trigger_radius_m": 1.1,
+      "rooms": 3,
+      "skeletons_per_room": 2,
+      "task": "T-3",
+      "unique_wall_units": 12,
+      "version": "006-v0.3",
+      "visible_brick_layers_max": 6,
+      "warehouse_count": 1,
+      "warehouse_upgrade_brick_costs": [
+        8,
+        12
+      ]
+    }
+  },
+  "camera": {
+    "unchanged_values": {
+      "camera_follow_rate": 7.5,
+      "camera_max_level_retreat": 0.55,
+      "camera_offset": [
+        1.7,
+        15,
+        12
+      ],
+      "camera_width": 10.8
+    },
+    "unchanged_art_js_tail_from_createWorldScene_body_sha256": "17fc23ca27a7f9eb64a87abf8bde928a6a48e380b37ba266d323db8ca60cdfe5"
+  },
+  "file_count_each": 28,
+  "added": [],
+  "removed": [],
+  "changed_files": [
+    "app/config.json",
+    "app/src/art.js",
+    "app/src/layout.js",
+    "app/src/sim.js"
+  ],
+  "file_hashes": {
+    "app/README.md": {
+      "v03_sha256": "4bd75e7cf0a82450c2603b52a160d183de2cfbec17340df547cc97f30c115ff0",
+      "v04_sha256": "4bd75e7cf0a82450c2603b52a160d183de2cfbec17340df547cc97f30c115ff0"
+    },
+    "app/assets/k2/SOURCES.json": {
+      "v03_sha256": "ca2db533e71aa3f2842f51c143036f62f61c963804ef62dc0d948e5e71dff72e",
+      "v04_sha256": "ca2db533e71aa3f2842f51c143036f62f61c963804ef62dc0d948e5e71dff72e"
+    },
+    "app/assets/k2/hero.glb": {
+      "v03_sha256": "3fc28f69a80a08b964f2bd13fa3e19b20d09c3de279bcf3330ef21429472ffea",
+      "v04_sha256": "3fc28f69a80a08b964f2bd13fa3e19b20d09c3de279bcf3330ef21429472ffea"
+    },
+    "app/assets/k2/survivor.glb": {
+      "v03_sha256": "9047bb1168057192db910a75af50ee9815e38d1102e607098a8ff559dddbbe85",
+      "v04_sha256": "9047bb1168057192db910a75af50ee9815e38d1102e607098a8ff559dddbbe85"
+    },
+    "app/config.json": {
+      "v03_sha256": "82b5c6442a70a293a0fcddb06b057b99671802dfb9bf43f2ea4fd404e9c5d4ed",
+      "v04_sha256": "9e049b67073ae10849943f6ebe5340948a79127bbb07cb03ff0e764844b524d3"
+    },
+    "app/index.html": {
+      "v03_sha256": "ac9b76d8777e070c35148f54793094b41714cd35c1370b3f7dd70bbdeb083e8d",
+      "v04_sha256": "ac9b76d8777e070c35148f54793094b41714cd35c1370b3f7dd70bbdeb083e8d"
+    },
+    "app/licenses/Apache-2.0.txt": {
+      "v03_sha256": "7fab1461b41970ff376f1c9303a637076bfaaeb71cd12dd3a1c44aaf59a1a2b9",
+      "v04_sha256": "7fab1461b41970ff376f1c9303a637076bfaaeb71cd12dd3a1c44aaf59a1a2b9"
+    },
+    "app/licenses/NOTICE.txt": {
+      "v03_sha256": "67d1a50c00142c5bad911b9581b57fe0bb5733c69b792945bdd163ee1309c421",
+      "v04_sha256": "67d1a50c00142c5bad911b9581b57fe0bb5733c69b792945bdd163ee1309c421"
+    },
+    "app/licenses/Three-MIT.txt": {
+      "v03_sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601",
+      "v04_sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601"
+    },
+    "app/package.json": {
+      "v03_sha256": "22802ade42810124df68198d61f78dad4f00458457dec8fdcbe3fce2b19f3887",
+      "v04_sha256": "22802ade42810124df68198d61f78dad4f00458457dec8fdcbe3fce2b19f3887"
+    },
+    "app/serve.mjs": {
+      "v03_sha256": "092f9d10fe06afacc6a3ad10b3a3aaf15c2c57855f81af4e88fdcd5e7900dced",
+      "v04_sha256": "092f9d10fe06afacc6a3ad10b3a3aaf15c2c57855f81af4e88fdcd5e7900dced"
+    },
+    "app/src/art.js": {
+      "v03_sha256": "43e627e93806a04c858a8d40f0fa53e7d91b9b99bd85e103952282e7fb7383bc",
+      "v04_sha256": "2a8eb85c3e5cd4f083a261c83f7b8a2536e85e275f4de651aea0d410314a92d4"
+    },
+    "app/src/bot.js": {
+      "v03_sha256": "d962dc1335f155905df520687773b271daef6352e71c74bc25063f38b1001121",
+      "v04_sha256": "d962dc1335f155905df520687773b271daef6352e71c74bc25063f38b1001121"
+    },
+    "app/src/characters.js": {
+      "v03_sha256": "f3a5ff67533d18e0ea15f467f9fd224594e4611ba17ce3cac718fe6e11e7e7cd",
+      "v04_sha256": "f3a5ff67533d18e0ea15f467f9fd224594e4611ba17ce3cac718fe6e11e7e7cd"
+    },
+    "app/src/economy.js": {
+      "v03_sha256": "9ec862e9bb34301127a9d55f7f479b2713e044bd670ee004ffe69819f6d3cead",
+      "v04_sha256": "9ec862e9bb34301127a9d55f7f479b2713e044bd670ee004ffe69819f6d3cead"
+    },
+    "app/src/figures.js": {
+      "v03_sha256": "9c05fec757fe5f31742fe905abbf20ce709c6cb0726b4748051829b5be315aa5",
+      "v04_sha256": "9c05fec757fe5f31742fe905abbf20ce709c6cb0726b4748051829b5be315aa5"
+    },
+    "app/src/growth.js": {
+      "v03_sha256": "86e8aea225adebdac17d8ad3532e0dbaf5fbc6d56f2b6f3fe78023056ea9e00d",
+      "v04_sha256": "86e8aea225adebdac17d8ad3532e0dbaf5fbc6d56f2b6f3fe78023056ea9e00d"
+    },
+    "app/src/input.js": {
+      "v03_sha256": "055b394ad48af9d77d10d00f65d3696635306a508c69760ec97df521d29bb120",
+      "v04_sha256": "055b394ad48af9d77d10d00f65d3696635306a508c69760ec97df521d29bb120"
+    },
+    "app/src/layout.js": {
+      "v03_sha256": "09c1d23b49cd384b42094cf34cbb96dd284f4f927137044fbc2a9aeae52d9ab8",
+      "v04_sha256": "7cda0b2651f8b06755e19b5095d1a79156cd5abb75d6110b3ac5f819a83d802d"
+    },
+    "app/src/main.js": {
+      "v03_sha256": "25e08924eb0562985087a5f4fc2f14931be3adf872b17b98a7ac0b03f460c028",
+      "v04_sha256": "25e08924eb0562985087a5f4fc2f14931be3adf872b17b98a7ac0b03f460c028"
+    },
+    "app/src/record.js": {
+      "v03_sha256": "c19844995b2fa28d8cf0c918477b1e8be1be0d88452941358ab567bc7e478eee",
+      "v04_sha256": "c19844995b2fa28d8cf0c918477b1e8be1be0d88452941358ab567bc7e478eee"
+    },
+    "app/src/sim.js": {
+      "v03_sha256": "45e0694dcce3e1fb0de093aa6fdd1994fa63ac3a3f383ad41cdf47943e314930",
+      "v04_sha256": "68ba969e08278bde2120b40ee4a0c7f4a2015015be541a5f26373d0f2b8400e4"
+    },
+    "app/src/style.css": {
+      "v03_sha256": "484f2065e34f0324c47c5564cbb008b24a4ed3aa2ab006ae21d780a6b2f69323",
+      "v04_sha256": "484f2065e34f0324c47c5564cbb008b24a4ed3aa2ab006ae21d780a6b2f69323"
+    },
+    "app/src/version.js": {
+      "v03_sha256": "11d775874f5febba103c782246e41dab3e54f58f1d779727035d7beb2daa00da",
+      "v04_sha256": "11d775874f5febba103c782246e41dab3e54f58f1d779727035d7beb2daa00da"
+    },
+    "app/tests/modify.mjs": {
+      "v03_sha256": "63711c4bbf7871e12df8bf9e8b5a2e7cf011c24c847179538c889268bf5f3f49",
+      "v04_sha256": "63711c4bbf7871e12df8bf9e8b5a2e7cf011c24c847179538c889268bf5f3f49"
+    },
+    "app/vendor/k2-rig.mjs": {
+      "v03_sha256": "5d04a9caee44b71d719423d756d6c36dfa27872b893d1eeadf293ddad2caf049",
+      "v04_sha256": "5d04a9caee44b71d719423d756d6c36dfa27872b893d1eeadf293ddad2caf049"
+    },
+    "app/vendor/rapier.mjs": {
+      "v03_sha256": "d35213199eb05fcb557f28692b290303bd700efba7d8d3c208f66a6ef3c8f1dd",
+      "v04_sha256": "d35213199eb05fcb557f28692b290303bd700efba7d8d3c208f66a6ef3c8f1dd"
+    },
+    "app/vendor/three.mjs": {
+      "v03_sha256": "b16b4c0f969a22c20249b0e8a0783741f947f88919e69f2d0570217ad9f08b6f",
+      "v04_sha256": "b16b4c0f969a22c20249b0e8a0783741f947f88919e69f2d0570217ad9f08b6f"
+    }
+  }
+}

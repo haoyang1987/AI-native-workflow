@@ -1,0 +1,14 @@
+{
+ "before_r2": 5029,
+ "after_cross": 4164,
+ "after_same_number": 810,
+ "params": {
+  "HOOK_C": 0.6,
+  "HOOK_RUN": 3,
+  "HOOK_N": 10,
+  "fps": 2,
+  "feature": "裁填充/UI后8x8灰度零均值归一相关",
+  "rule": "同时间顺序连续≥3帧(1.0s)相关≥0.60"
+ },
+ "note": "before 以 r2 旧方法 5029 为准，不在新特征上重算「前」"
+}

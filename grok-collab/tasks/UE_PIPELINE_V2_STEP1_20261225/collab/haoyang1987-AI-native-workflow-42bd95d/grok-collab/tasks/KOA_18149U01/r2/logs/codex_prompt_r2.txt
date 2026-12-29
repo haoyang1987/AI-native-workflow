@@ -1,0 +1,52 @@
+﻿你是 BJQJPC-0853 上的 Codex（astra ultra）。任务：KOA_18149U01 双轨灰模 r2 —— 修角色动线穿墙。止于 G5，禁止 Seedance。
+
+【背景】
+浩洋否 r1：「角色的动线都不对啊，穿墙穿帮了啊。。。」r1 两轨的英雄/敌人路径是手填坐标关键帧，未按墙体规划，穿墙穿帮。r2 要：查 r1 穿插 → 按墙体重画动线 → 重出两轨 → 逐帧穿插=0 才算过。
+
+【根目录】C:\Users\Administrator\koa_18149u01\
+r1 资产（只读参考，不删不改）：
+- 轨①直搭：scene\build_greybox_AB.py；scene\greybox_A.blend（A=18149 0–10s，300 帧，1920×1080）；scene\greybox_B.blend（B=12933 12–24s，本地 360 帧，1280×720）；plate：greybox\plate_main.mp4、greybox_b\plate_main.mp4；spliced：track1\greybox_spliced.mp4（若无，以 greybox\greybox_spliced.mp4 为准）
+- 轨② r9 底座：scene\build_track2_r9.py；track2\scene\track2_A_r9.blend、track2_B_r9.blend；plate：track2\greybox_A\plate_main.mp4、track2\greybox_B\plate_main.mp4
+- r9 母版底座（只读，绝不回写）：base\K2_SCN01_assembled_v3e_r9.blend SHA256 DD325ECD673F4404AC8D58695F8DEBDCDC03703E4FC4253FE68CECA817DFD13B；base\K2_SCN01_modules_v3e_r9.blend 17E241179EF0CD9B2159E9E69E403F71504FA2DCD8AA0C8245082CE009A5D399。开始前和结束后各核一次 SHA，写进 summary。
+- 角色结构（两轨相同）：Empty 根（KOA_HERO / A_HERO / B_HERO / *_ENEMY_i）+ 子物体 *_body（圆柱，英雄 r=0.28 高 1.75；敌人 r=0.25/0.22 高 1.4/1.3）+ *_head（球）。r1 敌人“被清”是沉到 z=-2（穿地板，也算穿帮，r2 必须改成原地 hide_render/hide_viewport 关键帧或缩放到 0 消失，不许穿地）。
+- 参考拆解与契约（节拍以此为准）：scene\scene_contract.json；事件：A 0s 室外→1.6s 入门→2.0s 遇敌→3.2s 射击→5.5s 走廊清空→7.0s 搜箱→9.2s 面向链门→10s 拼接；B 0s 接入→~5s 中庭清空→~8s 走廊推进→12s Boss 门槛。
+
+【硬约束】
+- Blender 一律："C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" --background --factory-startup --python <脚本> -- <参数> > <日志> 2>&1；不开 GUI。Blender 5.2 的 image_settings 没有 FFMPEG：渲 PNG 序列再用 ffmpeg 编 H.264。
+- 不得结束/杀任何非你本次启动的进程（PC 上另有 K2_SCN01 等 Codex/Blender 在跑）。若 CPU/GPU 满载，等 10 分钟再试，不降分辨率以外的规格。
+- 不改 C:\Users\Administrator\k2_scn01\v3e_build\、v3e_r9_build\、D:\K2_AssetLib\_src、_UE原始、D:\k2_unpack；不回写 base\*.blend（另存到 r2 目录）。
+- PowerShell 里不用 && || &；批处理等待用 ping。
+- 不打 zip。r1 文件全部保留。
+
+【输出目录】r2\track1\、r2\track2\、r2\qa\、r2\scene\、r2\scripts\、r2\logs\
+
+【步骤 1：r1 穿插审计（必须用场景几何，不靠肉眼）】
+写 r2\scripts\collision_audit.py（Blender 内运行，可复用于 r2）：
+- 打开每段 blend（r1：track1 A/B、track2 A/B），逐帧 scene.frame_set(f)，用 evaluated depsgraph 取世界坐标。
+- 角色碰撞体 = 每个角色 Empty 下 body 的竖直胶囊（半径 r、底 z=根 z、顶 z=根 z+h）；英雄+全部敌人都查；已隐藏（hide_render=True）的角色当帧跳过。
+- 障碍 = 场景中除角色、相机、灯、地面类以外的全部可渲染网格：墙、门框、门、链门、箱子、柜/凳/桌/货架、笼子、车辆、树、围栏、路灯、建筑等。地面类判定：物体世界包围盒顶 z ≤ 0.05m 且厚度 ≤ 0.2m（地板/路面/人行道），把清单写入日志供复核；另检“角色底 z < 地面顶 −0.02m”记为 floor 穿插。
+- 检测：对每个障碍建 mathutils.bvhtree.BVHTree（世界空间，可按包围盒先做粗筛加速）；沿胶囊轴每 0.1m 采样点，用 find_nearest 求点到网格距离，再用射线奇偶或法线判定点是否在实体内；穿插深度 = r − dist（点在外时）或 r + dist（点在内时），>0.005m 记为 hit。可另用胶囊代理网格 + BVHTree.overlap 交叉验证。
+- 输出 CSV：r2\qa\r1_penetration_frames.csv，列：track,segment,frame,time_s,actor,obstacle,depth_m。另出 r2\qa\r1_penetration_summary.json：每轨 hit 帧数/总 hit 数/按物体排名 top10/按角色统计。
+- 同时出 r2\qa\clearance 余量：角色到最近墙距离 < r+0.15m 的帧也单列一份 r1_tight_frames.csv（贴墙滑），不计入 hit 但要统计。
+
+【步骤 2：按底座墙体重画动线】
+写 r2\scripts\plan_paths.py：
+- 从各自底座几何（轨①=r1 直搭场景的墙/家具；轨②=r9 母版 assembled 的全部建筑/墙/道具）生成 2D 占用栅格（分辨率 ≤0.1m），障碍按胶囊半径 + 0.15m 膨胀（英雄 0.43m、敌人 0.40/0.37m）。墙高 1.2m 的矮墙也是障碍（不能跨越）。
+- 用 A*（或可视图）+ 平滑（样条后再验证不碰膨胀区）生成路径，路径要从门洞穿过、在走廊里贴近中线，不许贴墙滑。门洞宽度不够过胶囊+余量时，在轨①直搭场景里把门洞加宽（轨①的墙是本任务自建模块，可改；改了写日志），轨②不得改母版墙体，只能换路线/换落点。
+- 节拍保持 r1 / scene_contract 的事件时间（帧号）和区域顺序：A：室外靠近→进门→室内遇敌射击→清怪→搜箱（停在箱旁，不进箱）→到链门前（停在门前 ≥ 余量，不入门）。B：从拼接门前进入→中庭清怪→走廊推进→Boss 门槛停（不进 Boss 体）。按路径弧长重新分配关键帧，使事件帧落在对应区域；速度变化平滑，最大步速 ≤ 6m/s（游戏感可以快，但不能瞬移）。
+- 轨②：在 r9 母版里为 A/B 挑选真实可通行的区域承载上述节拍（街道→建筑门洞→室内→出口；B 接 A 末尾同一位置/同朝向的门前，保证接缝连续）。如 r1 的落点在建筑实体内，必须换到可通行区域。
+- 敌人：同样在可通行区规划从纵深走向英雄的路径，停在离英雄 ≥1.0m 处；被清后原地 hide 消失（关键帧），不沉地。
+- 相机：沿用 r1 的等距俯角/方位/ortho 与跟随方式（target 跟英雄），只因路径改变而平移；A 末帧与 B 首帧的相机/英雄位姿在两段拼接时要视觉连续（同一底座内连续最好；轨①两段是不同场景，至少保证英雄屏幕位置与朝向一致）。
+- 俯视动线叠加图 4 张（PNG ≥1600px 宽）：r2\qa\path_overlay_track1_A.png、path_overlay_track1_B.png、path_overlay_track2_A.png、path_overlay_track2_B.png。内容：正交俯视的墙体/门洞（可用 Blender 顶视正交渲染底图 + 叠加曲线，或纯 2D 绘制）、膨胀禁行区（半透明）、英雄路径（带帧号/秒刻度与事件点标签）、敌人路径、门洞标注、r1 旧路径（虚线，对照）。
+
+【步骤 3：重出 r2 并逐帧验收】
+写 r2\scripts\build_r2.py：从 r1 blend（轨①）/ 从 base 另存（轨②）重建 r2 场景，替换路径关键帧，另存 r2\scene\r2_track1_A.blend、r2_track1_B.blend、r2_track2_A.blend、r2_track2_B.blend。
+- 统一输出 1280×720 30fps（四段同规格，保证拼接不混分辨率）；A 300 帧=10s、B 360 帧=12s；EEVEE（Blender 5.2 名称自适配），样本可低。
+- 渲染前先对 r2 blend 跑 collision_audit.py，所有段逐帧 hit=0 才渲染；不为 0 则回步骤 2 修，直到 0。
+- 渲染后 ffmpeg 编 r2\track1\greybox_A.mp4、greybox_B.mp4、greybox_spliced.mp4（concat，22.000s，接缝 @10.000s=帧 300|301）；轨② 同名到 r2\track2\。
+- 最终验收日志：r2\qa\r2_collision_check_track1.csv、r2_collision_check_track2.csv，每帧一行：segment,frame,time_s,hits,min_clearance_m,tight(0/1)；文件末尾/summary 写 total_hits=0。r2\qa\r2_collision_summary.json：每轨每段总帧数、total_hits、min_clearance、tight 帧数、floor 穿插数。
+- 额外：r2\qa\CMP_r1_vs_r2_track1.png、CMP_r1_vs_r2_track2.png（同时刻 0/2/5/8/9.8s 与 B 0/4/8/11.5s，上 r1 下 r2）。
+- r2\STATUS_r2.md：步骤结果、r1 穿插统计、r2 穿插=0 证据、所有产物 SHA256、base 前后 SHA、偏差/未解决项、本次 Codex 的 session id。
+- r2\SHA256SUMS.txt：r2 下所有交付文件（mp4/png/csv/json/blend/py/md）的 SHA256 与 bytes。
+
+【完成判定】两轨 r2 spliced 各 22s、穿插总数=0、4 张动线图齐、base SHA 不变。若某项做不到，如实写进 STATUS_r2.md 的“偏差”，不要宣称通过。最后输出：产物路径+SHA、r1 统计、r2 检查结果、偏差。

@@ -1,0 +1,92 @@
+{
+    "time":  "2026-11-27T23:37:23+08:00",
+    "hostname":  "WIN-GBFB1H6D049",
+    "user":  "Administrator",
+    "official_exes":  [
+                          {
+                              "path":  "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1117.4957.0_x64__2p2nqsd0c76g0\\app\\resources\\codex.exe",
+                              "pkg":  "OpenAI.Codex_26.1117.4957.0_x64__2p2nqsd0c76g0",
+                              "service":  true,
+                              "version":  "codex-cli 0.171.0-alpha.13"
+                          },
+                          {
+                              "path":  "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1120.6357.0_x64__2p2nqsd0c76g0\\app\\resources\\codex.exe",
+                              "pkg":  "OpenAI.Codex_26.1120.6357.0_x64__2p2nqsd0c76g0",
+                              "service":  true,
+                              "version":  "codex-cli 0.171.0-alpha.13.2"
+                          }
+                      ],
+    "models_cache_exists":  true,
+    "models_cache_path":  "C:\\Users\\Administrator\\.codex\\models_cache.json",
+    "models_cache_bytes":  604021,
+    "models_cache_mtime":  "2026-11-27T23:35:08+08:00",
+    "python_exists":  true,
+    "python_version":  "Python 3.12.10",
+    "base_exists":  true,
+    "dirs":  {
+                 "006_workflow_v2_impl":  {
+                                              "exists":  false
+                                          },
+                 "006_workflow_v2_techplan":  {
+                                                  "exists":  true,
+                                                  "has_running_lock":  false,
+                                                  "HEADER_TECH_PLAN.json":  {
+                                                                                "length":  3513,
+                                                                                "last_write":  "2026-11-27T20:51:42+08:00"
+                                                                            },
+                                                  "EXIT_TECH_PLAN.json":  {
+                                                                              "length":  2927,
+                                                                              "last_write":  "2026-11-27T21:02:05+08:00"
+                                                                          },
+                                                  "TECH_PLAN.md":  {
+                                                                       "length":  21745,
+                                                                       "last_write":  "2026-11-27T21:00:38+08:00"
+                                                                   }
+                                              },
+                 "006_gameplay_v05_brick":  {
+                                                "exists":  true,
+                                                "has_running_lock":  false
+                                            },
+                 "006_gameplay_v05_wall":  {
+                                               "exists":  true,
+                                               "has_running_lock":  false
+                                           },
+                 "board_next":  {
+                                    "exists":  true,
+                                    "has_running_lock":  false
+                                },
+                 "_staging_006_techplan":  {
+                                               "exists":  true,
+                                               "has_running_lock":  false
+                                           },
+                 "_staging_006_impl":  {
+                                           "exists":  false
+                                       }
+             },
+    "related_procs":  [
+                          {
+                              "pid":  20552,
+                              "name":  "codex-windows-sandbox-service.exe",
+                              "parent":  1332,
+                              "cmd":  "\"C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1117.4957.0_x64__2p2nqsd0c76g0\\app\\resources\\codex-windows-sandbox-service.exe\""
+                          },
+                          {
+                              "pid":  9136,
+                              "name":  "codex.exe",
+                              "parent":  51684,
+                              "cmd":  "C:\\Users\\Administrator\\AppData\\Local\\OpenAI\\Codex\\bin\\31fb36cfc4b38f05\\codex.exe -c features.code_mode_host=true app-server --analytics-default-enabled -c features.prefer_mxc=true -c plugins.codex-app-tools@openai-bundled.mcp_servers.codex_app.enabled=true --plugin-mcp-launch-cwd unified-computer-use@openai-bundled cua_repl C:\\Users\\Administrator\\.codex --mcp-launch-cwd node_repl C:\\Users\\Administ"
+                          },
+                          {
+                              "pid":  30240,
+                              "name":  "codex-computer-use-swift.exe",
+                              "parent":  44684,
+                              "cmd":  "C:\\Users\\Administrator\\AppData\\Local\\OpenAI\\Codex\\runtimes\\cua_node\\23b8c1efed953688\\bin\\node_modules\\@oai\\sky\\bin\\windows\\swift\\x64\\codex-computer-use-swift.exe --parent-pid 44684"
+                          },
+                          {
+                              "pid":  13572,
+                              "name":  "codex.exe",
+                              "parent":  44684,
+                              "cmd":  "C:\\Users\\Administrator\\AppData\\Local\\OpenAI\\Codex\\bin\\31fb36cfc4b38f05\\codex.exe -c features.prefer_mxc=true -c \"forced_login_method=\\\"chatgpt\\\"\" exec-server --concurrent-requests 32 --remote https://codex-cloud-environments.chatgpt.com/api --environment-id ccarenv_b64_Y2NhcmVudl82YWNjYmU5MmRhNGM4MTkxOGRiMzc3Zjg2ZDY2YmFjMg"
+                          }
+                      ]
+}

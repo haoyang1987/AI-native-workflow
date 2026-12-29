@@ -1,0 +1,193 @@
+{
+  "purpose": "r15输入锁；本轮真实启动。带pc_path项须在PC preflight/EXIT重核。禁止改冻结工程/历史锁字节。waiting_ask仅可在启动时rename-only归档。",
+  "authorized_change": {
+    "objects": "30 GP_Shard_WALL_BREACH_3M_INST_000_* only (F105 shards in r14 wall_fragment_fit.json)",
+    "static_front_world_y_before_m": 7.006,
+    "static_front_world_y_before_measured_m": 7.00600004196167,
+    "static_front_world_y_after_m_approved": 6.795747,
+    "static_front_y_source_m": 6.7957470658874515,
+    "static_rear_world_y_m_approved": 7.494,
+    "static_rear_world_y_source_m": 7.49399995803833,
+    "keep_original_seams_and_trajectories": true,
+    "do_not_change_intact_wall": true,
+    "intact_wall_front_y_m": 6.78974723815918,
+    "intact_wall_rear_y_m": 7.5,
+    "source": "r14 ASK 006-G1_FLAIL-r14-01 option 1; 15:41 approval plus t1260u 17:35 proceed"
+  },
+  "start_blend_sha256": "2ca173ffe1cb24d26491506b4c0a71f3f46f1140547fbd8991d300c5ba0c01dc",
+  "planned_w": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r15",
+  "items": [
+    {
+      "name": "source_r14_work_blend",
+      "pc_path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r14\\work\\K2_006A01_greybox_g1_flail.blend",
+      "sha256": "2ca173ffe1cb24d26491506b4c0a71f3f46f1140547fbd8991d300c5ba0c01dc",
+      "note": "r15 authoritative start; r14 edited isolated work; do not overwrite r14/r13/r12"
+    },
+    {
+      "name": "source_r13_work_blend",
+      "pc_path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\work\\K2_006A01_greybox_g1_flail.blend",
+      "sha256": "86ac8612dd276e859da6eca91cb12b2e29bdb5de4408bec1645515c72a03b3cb",
+      "note": "frozen history"
+    },
+    {
+      "name": "source_r12_work_blend",
+      "pc_path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r12\\work\\K2_006A01_greybox_g1_flail.blend",
+      "sha256": "86ac8612dd276e859da6eca91cb12b2e29bdb5de4408bec1645515c72a03b3cb",
+      "note": "frozen history"
+    },
+    {
+      "name": "r12_frozen_lock_bak",
+      "pc_path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r12\\RUNNING.lock.r12_closed_frozen_20261119_142011926.bak",
+      "sha256": "c07eff0fd24485a30d5c105821d53ae3056d56b7a840a10360e3a42630f42fa8"
+    },
+    {
+      "name": "r13_EXIT",
+      "pc_path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\EXIT_G1_FLAIL_r13.json",
+      "sha256": "1f5a1f65a83372a6eca8b468e53d063c3df67d4e9afb5085e6975565ceb6f0da"
+    },
+    {
+      "name": "r13_validation",
+      "pc_path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\EXIT_G1_FLAIL_r13.validation.json",
+      "sha256": "7170e8b1cba892678c6f253f9c73e966affcbfc5ef5129c1feb6c617ffd583c4"
+    },
+    {
+      "name": "r13_ASK",
+      "pc_path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\ASK_G1_FLAIL_r13.json",
+      "sha256": "f904af5a050977c5dc9c17e3c92f0424806b6e44e37f112f51886547ab3f8664"
+    },
+    {
+      "name": "r13_STATUS",
+      "pc_path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\STATUS.md",
+      "sha256": "c2ec3cb42db3606221ec83ae5447ef78310f9b03bb5bc21d18b7b1ee8ee47e11"
+    },
+    {
+      "name": "r13_runner_gate",
+      "pc_path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r13\\EXIT_G1_FLAIL_r13.runner_gate.json",
+      "sha256": "e6327edf49470405cb4890c8d628deaaad624bfd61f946c0539d3a37bac834ca"
+    },
+    {
+      "name": "r14_EXIT",
+      "pc_path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r14\\EXIT_G1_FLAIL_r14.json",
+      "sha256": "e031c8dcd57661bf719f82c9db38b26e0d87bda81dd118ec7b5cb3efe5619d40"
+    },
+    {
+      "name": "r14_validation",
+      "pc_path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r14\\EXIT_G1_FLAIL_r14.validation.json",
+      "sha256": "a2e5ab1d8d0fb9a2706a8ea86b8eee80213cecec9de0c366a95e886c677c0e7c"
+    },
+    {
+      "name": "r14_ASK",
+      "pc_path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r14\\ASK_G1_FLAIL_r14.json",
+      "sha256": "7e057e6c38bb278f413bf5aac079d09616aff737c018db6050a6d2f65d9d00b0",
+      "note": "official r14 ASK; must not be restated as PASS"
+    },
+    {
+      "name": "r14_STATUS",
+      "pc_path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r14\\STATUS.md",
+      "sha256": "7489f1d35c3d4f614ee07314245db34c6fed72fedc1b58377c1002a32e88eb53"
+    },
+    {
+      "name": "r14_runner_gate",
+      "pc_path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r14\\EXIT_G1_FLAIL_r14.runner_gate.json",
+      "sha256": "5c0b4c3e9b21ad09677e4bd8d7936528904d90c8340dc52c4327da9b5fdec04b"
+    },
+    {
+      "name": "r14_wall_geometry",
+      "pc_path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r14\\qa\\wall_geometry_r14.json",
+      "sha256": "7452e25143c766cb85232baa3b6fa2bbea2a458709b1d4304732bcc373951a83"
+    },
+    {
+      "name": "r14_wall_fragment_fit",
+      "pc_path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r14\\qa\\wall_fragment_fit.json",
+      "sha256": "14c87e5b5d16657894567c14c55da8c6abfac473a390e4a91d8db78a697dd67d"
+    },
+    {
+      "name": "r14_wall_impact",
+      "pc_path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r14\\qa\\wall_impact.json",
+      "sha256": "fb272e6261a6b50c1a94a364c3614fb2602e7b6f28a49efa792d618a1a610e29"
+    },
+    {
+      "name": "r14_waiting_ask_lock_box_record",
+      "pc_path": null,
+      "sha256": "cdb5b10d8b77a305c1542882e0971095216241d9db3c967ad8eccc04b178598f",
+      "note": "box/review waiting_ask lock bytes; preflight checks the live PC lock; install may only rename-only archive"
+    },
+    {
+      "name": "source_r10_blend",
+      "pc_path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r10\\work\\K2_006A01_greybox_g1_flail.blend",
+      "sha256": "16f6627be1a01c2941d1824fd63d0773867688a6db290d3351fa7f402900d6a8",
+      "note": "historical freeze only"
+    },
+    {
+      "name": "r11_preconversion_backup",
+      "pc_path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r11\\backups\\20261117_214548\\work\\K2_006A01_greybox_g1_flail.blend",
+      "sha256": "16f6627be1a01c2941d1824fd63d0773867688a6db290d3351fa7f402900d6a8"
+    },
+    {
+      "name": "r11_pre_world_matrices.npy",
+      "pc_path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r11\\qa\\pre_keyframe_matrices\\world_matrices.npy",
+      "sha256": "9e157bfa02d7c6dca4af9aebebffabd415d46ffcaedb97c2ee22ef8bc75b7ea0"
+    },
+    {
+      "name": "collision_validator",
+      "pc_path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r10\\ref\\collision_validator\\r6_collision.py",
+      "sha256": "3f7cf956ff03008ff4e001d887542241d52ce82b09d92c47feb24eb169596902"
+    },
+    {
+      "name": "mother_assembled",
+      "pc_path": "C:\\Users\\Administrator\\k2_scn01\\v3e_r9_build\\K2_SCN01_assembled_v3e_r9.blend",
+      "sha256": "9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297"
+    },
+    {
+      "name": "mother_modules",
+      "pc_path": "C:\\Users\\Administrator\\k2_scn01\\v3e_r9_build\\K2_SCN01_modules_v3e_r9.blend",
+      "sha256": "17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399"
+    },
+    {
+      "name": "reference_mp4",
+      "pc_path": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r10\\ref\\1614_3588154883786494088.mp4",
+      "sha256": "42b4b556de141650619f554216766f2009a2b0a81eb9759b12ba24e71797f671"
+    },
+    {
+      "name": "blender_exe",
+      "pc_path": "C:\\Users\\Administrator\\blender\\blender-5.2.4-windows-x64\\blender.exe",
+      "sha256": "ece17e3783653d1cccb809526fb52637d86b934ca0a31716e446fcf79787c436",
+      "note": "exe sha; zip package sha bbd78f8931dc940444da4ff2983374930f9f5c092ae0e330588e9760bb9d967c"
+    },
+    {
+      "name": "rule_AGENTS.md",
+      "pc_path": null,
+      "sha256": "62a20e2fb0109303223de45dca7b905c019bdee96cb6f3757e47e9ca1a3e3acd"
+    },
+    {
+      "name": "rule_K2.md",
+      "pc_path": null,
+      "sha256": "6e0eb753a21f6647ee2fbc77847f207b21dfcc562028434f976cd2dfc40c6505"
+    },
+    {
+      "name": "skill_codex-dispatch",
+      "pc_path": null,
+      "sha256": "bc55aa87a2de7cccb840165f002cc3d5ac76e53f219069322bd1c700b23d1729"
+    },
+    {
+      "name": "skill_blender-greybox-delivery",
+      "pc_path": null,
+      "sha256": "e33af2a4fa7441e30ad2fb15f8691abc033ddaff962a5c2e48c918288158f16e"
+    },
+    {
+      "name": "prior_BRIEF_G1_FLAIL_r14.md",
+      "pc_path": null,
+      "sha256": "42616beed5c334767d1ab9d451226420a82222f3ff2c48e83d754eb4560cc90c"
+    },
+    {
+      "name": "review_r14_ASK_box",
+      "box_path": "/workspace/tasks/K2_006A01/_review_r14_20261123_1516/ASK_G1_FLAIL_r14.json",
+      "sha256": "7e057e6c38bb278f413bf5aac079d09616aff737c018db6050a6d2f65d9d00b0"
+    },
+    {
+      "name": "review_r14_EXIT_box",
+      "box_path": "/workspace/tasks/K2_006A01/_review_r14_20261123_1516/EXIT_G1_FLAIL_r14.json",
+      "sha256": "e031c8dcd57661bf719f82c9db38b26e0d87bda81dd118ec7b5cb3efe5619d40"
+    }
+  ]
+}

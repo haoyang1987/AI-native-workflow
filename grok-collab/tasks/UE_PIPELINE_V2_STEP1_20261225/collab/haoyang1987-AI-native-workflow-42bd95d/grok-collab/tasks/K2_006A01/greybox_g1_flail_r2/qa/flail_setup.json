@@ -1,0 +1,145 @@
+{
+  "session": "01a1d5f0-f940-7b82-bba3-521837043812",
+  "engine": "Bullet",
+  "constraint_type": "FIXED grip + 12 HINGE joints",
+  "constraint_count": 13,
+  "link_count": 12,
+  "link_mass_kg": 0.2,
+  "ball_mass_kg": 3,
+  "ball_radius_m": 0.52,
+  "fixed_chain_length_m": 1.92,
+  "handle_to_ball_center_max_m": 2.44,
+  "shot_length_changed": false,
+  "ball_location_keyframes": false,
+  "kinematic_driver": "R2_FlailHandle",
+  "ball": "R2_FlailBall",
+  "substeps_per_frame": 12,
+  "solver_iterations": 100,
+  "stage": "baked_and_replay_verified",
+  "static_colliders": [
+    "DESK_EXEC.001",
+    "CHAIR_OFFICE.001",
+    "MONITOR_DESK.001",
+    "DESK_WORK.001",
+    "CHAIR_OFFICE.002",
+    "MONITOR_DESK.002",
+    "DESK_WORK.002",
+    "CHAIR_OFFICE.003",
+    "LOOT_CRATE_M.001",
+    "DESK_EXEC.002",
+    "CHAIR_OFFICE.004",
+    "LOOT_CRATE_L.001",
+    "WINDOW_SASH_INST_000",
+    "WINDOW_SASH_INST_001",
+    "WINDOW_SASH_INST_002",
+    "WINDOW_SASH_INST_003"
+  ],
+  "hinge_z_limits_degrees": [
+    -10,
+    10
+  ],
+  "planar_hinge_stabilization": true,
+  "grip_length_m": 0.8,
+  "visible_grip": "R2_GripShaft",
+  "kinematic_driver_space": "world transforms derived from unchanged body route",
+  "motion_parameters": {
+    "frequency": 0.6,
+    "phase": 3.141592653589793,
+    "radius": 0.43,
+    "z": 0.9,
+    "tilt": 0.12,
+    "first": 1,
+    "grip_spin": 1,
+    "late_delay": 0.15
+  },
+  "ball_diameter_m": 1.04,
+  "hero_visible_height_m": 1.30956,
+  "first_wall_surface_contact_frame": 104,
+  "contact_time_sec": 3.433333333333333,
+  "wall_visual_release_frame": 106,
+  "impact_reach_m": 2.1617426238139292,
+  "chain_geometry": "12 continuous interlocking oval mesh links",
+  "ball_animation_data_is_none": true,
+  "constraint_details": [
+    {
+      "name": "R2_FlailJoint_00",
+      "type": "FIXED",
+      "object1": "R2_FlailHandle",
+      "object2": "R2_FlailLink_00"
+    },
+    {
+      "name": "R2_FlailJoint_01",
+      "type": "HINGE",
+      "object1": "R2_FlailLink_00",
+      "object2": "R2_FlailLink_01"
+    },
+    {
+      "name": "R2_FlailJoint_02",
+      "type": "HINGE",
+      "object1": "R2_FlailLink_01",
+      "object2": "R2_FlailLink_02"
+    },
+    {
+      "name": "R2_FlailJoint_03",
+      "type": "HINGE",
+      "object1": "R2_FlailLink_02",
+      "object2": "R2_FlailLink_03"
+    },
+    {
+      "name": "R2_FlailJoint_04",
+      "type": "HINGE",
+      "object1": "R2_FlailLink_03",
+      "object2": "R2_FlailLink_04"
+    },
+    {
+      "name": "R2_FlailJoint_05",
+      "type": "HINGE",
+      "object1": "R2_FlailLink_04",
+      "object2": "R2_FlailLink_05"
+    },
+    {
+      "name": "R2_FlailJoint_06",
+      "type": "HINGE",
+      "object1": "R2_FlailLink_05",
+      "object2": "R2_FlailLink_06"
+    },
+    {
+      "name": "R2_FlailJoint_07",
+      "type": "HINGE",
+      "object1": "R2_FlailLink_06",
+      "object2": "R2_FlailLink_07"
+    },
+    {
+      "name": "R2_FlailJoint_08",
+      "type": "HINGE",
+      "object1": "R2_FlailLink_07",
+      "object2": "R2_FlailLink_08"
+    },
+    {
+      "name": "R2_FlailJoint_09",
+      "type": "HINGE",
+      "object1": "R2_FlailLink_08",
+      "object2": "R2_FlailLink_09"
+    },
+    {
+      "name": "R2_FlailJoint_10",
+      "type": "HINGE",
+      "object1": "R2_FlailLink_09",
+      "object2": "R2_FlailLink_10"
+    },
+    {
+      "name": "R2_FlailJoint_11",
+      "type": "HINGE",
+      "object1": "R2_FlailLink_10",
+      "object2": "R2_FlailLink_11"
+    },
+    {
+      "name": "R2_FlailJoint_12",
+      "type": "HINGE",
+      "object1": "R2_FlailLink_11",
+      "object2": "R2_FlailBall"
+    }
+  ],
+  "max_internal_joint_error_m": 0.010950456525700938,
+  "max_drive_joint_error_m": 0.06664589973859095
+}

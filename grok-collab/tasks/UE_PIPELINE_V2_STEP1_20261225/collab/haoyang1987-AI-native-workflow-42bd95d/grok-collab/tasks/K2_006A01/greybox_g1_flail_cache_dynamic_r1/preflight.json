@@ -1,0 +1,139 @@
+{
+  "session": "01a1e8e5-aa44-7650-b61f-6355d81e7619",
+  "stage": "G1_FLAIL_CACHE_DYNAMIC_r1",
+  "checked_at": "2026-11-17T17:55:13.281665+08:00",
+  "verdict": "ASK",
+  "all_pass": false,
+  "stop_reason": "A_ISOLATION_UNPROVEN_SOURCE_WRITABLE",
+  "commands": "qa/commands.json",
+  "header": "qa/header_pid.json",
+  "checks": [
+    {
+      "check": "frozen_identifiers",
+      "expected": "User SHA pins, blend/cache identifiers cross-checked with frozen r10 EXIT",
+      "measured": "All matched",
+      "verdict": "PASS",
+      "evidence": "qa/frozen_identity.json"
+    },
+    {
+      "check": "copy_inventory",
+      "expected": "One blend and exactly 270 cache files matching both frozen inventories",
+      "measured": "271 copied files, matching SHA/bytes/mtime_ns, no extra or missing cache",
+      "verdict": "PASS",
+      "evidence": "input_manifest.json"
+    },
+    {
+      "check": "package_and_executable",
+      "expected": {
+        "version": "5.2.4 LTS",
+        "build": "cd5dc428cce1",
+        "zip_sha256": "bbd78f8931dc940444da4ff2983374930f9f5c092ae0e330588e9760bb9d967c"
+      },
+      "measured": {
+        "zip_sha256": "bbd78f8931dc940444da4ff2983374930f9f5c092ae0e330588e9760bb9d967c",
+        "exe_sha256": "ece17e3783653d1cccb809526fb52637d86b934ca0a31716e446fcf79787c436",
+        "exe_matches_zip_member": true,
+        "build_ascii_present": true
+      },
+      "verdict": "PASS",
+      "evidence": "qa/package_identity.json"
+    },
+    {
+      "check": "existing_isolation",
+      "expected": "Existing mechanism confines persistent writes to W and protects source without changes",
+      "measured": "Administrator FullControl on source, danger-full-access runner, no confinement in reviewed launch chain",
+      "verdict": "ASK",
+      "evidence": "qa/isolation_review.json"
+    },
+    {
+      "check": "temp_and_persistence",
+      "expected": "Necessary I/O works within existing W confinement",
+      "measured": {
+        "observed_at": "2026-11-17T17:50:08.9442263+08:00",
+        "semantics": "Read-only process environment snapshot. No variable or directory changed.",
+        "variables": [
+          {
+            "name": "TEMP",
+            "value": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp"
+          },
+          {
+            "name": "TMP",
+            "value": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp"
+          },
+          {
+            "name": "APPDATA",
+            "value": "C:\\Users\\Administrator\\AppData\\Roaming"
+          },
+          {
+            "name": "LOCALAPPDATA",
+            "value": "C:\\Users\\Administrator\\AppData\\Local"
+          },
+          {
+            "name": "USERPROFILE",
+            "value": "C:\\Users\\Administrator"
+          },
+          {
+            "name": "BLENDER_USER_CONFIG",
+            "value": null
+          },
+          {
+            "name": "BLENDER_USER_SCRIPTS",
+            "value": null
+          },
+          {
+            "name": "BLENDER_USER_DATAFILES",
+            "value": null
+          },
+          {
+            "name": "BLENDER_SYSTEM_SCRIPTS",
+            "value": null
+          },
+          {
+            "name": "BLENDER_SYSTEM_DATAFILES",
+            "value": null
+          }
+        ]
+      },
+      "verdict": "ASK",
+      "process_temp_adjustments": []
+    },
+    {
+      "check": "autoexec_drivers_callbacks_link_dependencies",
+      "expected": "Complete static evidence before loading",
+      "measured": "Current launch chain reviewed. No complete verified static project/config dependency record is available in reviewed inputs.",
+      "verdict": "unverified",
+      "further_inspection": "Stopped at isolation ASK. No project loaded or script execution semantics changed."
+    },
+    {
+      "check": "end_state",
+      "expected": "Source and copy blend plus all caches match A baseline",
+      "measured": {
+        "differences": []
+      },
+      "verdict": "PASS",
+      "evidence": "end_of_run_manifest.json"
+    }
+  ],
+  "path_semantics": {
+    "blend_basename_preserved": true,
+    "relative_cache_layout_preserved": true,
+    "cache_absolute_path_changed": true,
+    "in_place_replay": false,
+    "source_cache_directory": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r10\\work\\blendcache_K2_006A01_greybox_g1_flail",
+    "copy_cache_directory": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_cache_dynamic_r1_20261117_1726\\work\\blendcache_K2_006A01_greybox_g1_flail",
+    "basis": "Frozen report has use_external=false and filepath empty. Copied location changes derived absolute cache path."
+  },
+  "source_instruction_read_only": true,
+  "source_os_write_protection_proven": false,
+  "all_persistence_confined_to_W_proven": false,
+  "necessary_io_unblocked_proven": false,
+  "B": {
+    "status": "not_run",
+    "reason": "A_ISOLATION_UNPROVEN_SOURCE_WRITABLE",
+    "new_host_count": 0,
+    "load_count": 0,
+    "f2_count": 0
+  },
+  "production_r10_result": "ASK",
+  "internal_cause": "unknown"
+}

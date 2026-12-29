@@ -1,0 +1,6 @@
+你是公司 PC 上的 Codex，执行 SLG_INTEL 2026-12-29【阶段 A：抓取】。当前目录 RD=C:\Users\Administrator\slg_intel\run_20261229。先读 RD/BRIEF.md 和相关 inputs。设置环境变量 PYTHONUTF8=1、PYTHONIOENCODING=utf-8。
+1. 已提供 12-28 成功使用并改好今日日期的采集脚本。在 RD 下依次运行：python work/sources/prepare.py、python work/sources/run_all.py、python work/sources/finalize.py。上次基线在 inputs/prior_raw。不要重复运行整个采集，除非确有必要。
+2. 检查各源结果是否符合 BRIEF 和扫描规则。重点放视频。若合格的不同产品视频候选不足 8 条，可在已允许的活跃源、Steam 公开页或 Google Ads Transparency 中补充查找窗口内新视频/试玩，保存原始证据、发布时间和链接核验结果；补充条目另存 work/supplement.jsonl，不破坏已有标准数据。不要把旧视频当新视频。
+3. 写 work/fetch_candidates.md：列出建议进入成稿的候选及排除原因，便于成稿阶段阅读。
+4. 最后用 Python 写/更新 RD/EXIT_fetch.json：result、session="slg20261229_fetch"、stage="fetch"、evidence。必须包含 work/fetch_summary.md、work/raw/video_prototype/20261229.jsonl、work/raw/store_public/20261229.jsonl、work/fetch_validation.json、work/raw/video_prototype/20261229.scan.json、work/raw/store_public/20261229.coverage.json、work/input_hashes.json、work/fetch_candidates.md，以及存在的补充文件。写完 EXIT 后不再修改证据文件。
+5. 写 RD/STATUS_fetch.md 记录已完成和缺口。不要创建 EXIT.txt、RESULT.md 或 ASK 文件（确需浩洋决定除外）。遵守 BRIEF 全部边界。

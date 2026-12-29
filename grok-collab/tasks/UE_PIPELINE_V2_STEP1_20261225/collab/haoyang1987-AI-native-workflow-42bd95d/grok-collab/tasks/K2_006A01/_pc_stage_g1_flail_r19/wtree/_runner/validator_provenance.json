@@ -1,0 +1,32 @@
+{
+  "source_sha256": "09a0d91a1c4f7b547631048a1f05cb65da541886b2b459d95fe8361fcd9d25f6",
+  "derived_sha256": "aa9babba8f51e3599c2268853033651b93ddb5947d71a7876c556ab512f5308c",
+  "diff_sha256": "817b39157265a49371679f8140d707c45e0e30652f60514169dd7f899fc75be5",
+  "changes": [
+    "new W/stage r18 to r19",
+    "G5 path-only derivation from r15 script with reverse-replace equality",
+    "add frozen checks for r18 work/ASK/EXIT/STATUS/gate/furniture/end_support/post-matrices and rename-only waiting_ask lock archive",
+    "add r18 session to forbidSessions and r18 tree to Assert-SafeTarget",
+    "keep r17, r16 and r15 archives frozen at known rename-only paths",
+    "three-group check_matrix: cap and pre SHA unchanged; never-authorized vs original pre; r17/r18-frozen vs r18 post; five shards F1-F264 vs r18 post, F265-F270 authorized",
+    "require furniture_landing_r19.json, matrix_scope_r19.json, and qa/r18_post_keyframe_matrices.npy"
+  ],
+  "gate_values_changed": false,
+  "thresholds_unchanged": [
+    "3.814697265625e-06",
+    "skeleton06 20.393",
+    "film 9.0s/270/30/800x1000",
+    "capsule hits=0",
+    "baseline pre 9e157bfa02d7c6dca4af9aebebffabd415d46ffcaedb97c2ee22ef8bc75b7ea0",
+    "r18 post b00c96dde6b2ca73fcaf7487b184706397e94a816fd56303919d72d157ac8724",
+    "r17 post e2fcfa4a47a9d41951c5562851854e775e2197de6dec401ce70e9d4557a09f17",
+    "chair contact definition r7 gap<=0 after 0.52m",
+    "F238 contact and F239 release retained"
+  ],
+  "g5": {
+    "source_sha256": "1ada70ced4cebb06a67fc28a71cd4939eff7db1b64e7b646b469144ff9469d78",
+    "r19_sha256": "ae85c7f31bfdd1df6e4c9800deb722559ab81d5d6a80b77169ff5ceefd47155e",
+    "only_change": "greybox_g1_flail_r15 -> greybox_g1_flail_r19",
+    "reverse_replace_equal": true
+  }
+}

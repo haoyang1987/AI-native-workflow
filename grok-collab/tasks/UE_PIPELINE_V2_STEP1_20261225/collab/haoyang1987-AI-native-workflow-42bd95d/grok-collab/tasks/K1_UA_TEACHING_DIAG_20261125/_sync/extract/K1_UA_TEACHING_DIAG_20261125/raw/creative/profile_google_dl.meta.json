@@ -1,0 +1,18 @@
+{
+  "start": "2026-11-26T00:07:34+08:00",
+  "finish": "2026-11-26T00:07:38+08:00",
+  "command": [
+    "/Users/zhaohaoyang/.local/bin/datalens",
+    "sql",
+    "SELECT GAME, APP_ID,OS,MIN(INSTALL_DATE) AS min_date,MAX(INSTALL_DATE) AS max_date, SUM(COST) AS cost, COUNT(DISTINCT METIRIAL_ID) AS material_ids\nFROM rs_dw.ad_tech.v_koa_google_bq_asset_report\nWHERE APP_ID IN ('koa.global.prod','koa.legion_lof02.prod')\nAND INSTALL_DATE BETWEEN DATE('2026-11-01') AND DATE('2026-11-25')\nGROUP BY GAME,APP_ID,OS ORDER BY GAME,APP_ID,OS",
+    "--max-rows",
+    "10000",
+    "--json"
+  ],
+  "exit_code": 0,
+  "ok": true,
+  "actual": 2,
+  "reported": 2,
+  "has_more": null,
+  "truncated": null
+}

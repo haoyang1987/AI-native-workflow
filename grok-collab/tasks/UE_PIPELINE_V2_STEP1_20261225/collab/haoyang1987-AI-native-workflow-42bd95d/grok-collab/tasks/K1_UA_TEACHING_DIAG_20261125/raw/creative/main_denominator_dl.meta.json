@@ -1,0 +1,18 @@
+{
+  "start": "2026-11-26T00:09:08+08:00",
+  "finish": "2026-11-26T00:09:13+08:00",
+  "command": [
+    "/Users/zhaohaoyang/.local/bin/datalens",
+    "sql",
+    "SELECT APP_ID AS app,INSTALL_SOURCE_GROUP AS channel,\n    CASE WHEN INSTALL_DATE<DATE('2026-10-26') THEN 'P' ELSE 'R' END AS period,\n    SUM(COST) AS cost,SUM(NEW_INSTALLS_C) AS installs_c\nFROM rs_dw.ad_tech.v_koa_agg_marketing_roi_test_geo\nWHERE GAMECODE='koa' AND APP_ID IN ('koa.global.prod','koa.legion_lof02.prod') AND COALESCE(CAST(IS_PC AS INT),0)=0\n  AND INSTALL_SOURCE_GROUP IS NOT NULL AND lower(INSTALL_SOURCE_GROUP) NOT LIKE '%organic%' AND lower(INSTALL_SOURCE_GROUP) NOT LIKE '%untracked%'\n  AND INSTALL_DATE BETWEEN DATE('2026-09-26') AND DATE('2026-11-24')\nGROUP BY 1,2,3 ORDER BY 1,2,3",
+    "--max-rows",
+    "10000",
+    "--json"
+  ],
+  "exit_code": 0,
+  "ok": true,
+  "actual": 33,
+  "reported": 33,
+  "has_more": null,
+  "truncated": null
+}

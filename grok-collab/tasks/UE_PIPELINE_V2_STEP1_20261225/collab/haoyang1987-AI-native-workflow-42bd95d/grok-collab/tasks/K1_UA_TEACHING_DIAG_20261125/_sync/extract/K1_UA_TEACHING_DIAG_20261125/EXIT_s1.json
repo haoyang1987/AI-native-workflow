@@ -1,0 +1,198 @@
+{
+  "result": "PASS",
+  "session": "01a21374-42bc-7682-8cc8-4096d94f5925",
+  "stage": "s1_readonly_pull",
+  "reason": "codex_exit_0",
+  "runner_pid": 38281,
+  "finished": "2026-11-26T00:18:03+08:00",
+  "validation_errors": [],
+  "evidence": [
+    {
+      "check": "01 交叉校对日志",
+      "path": "crosscheck_log.md",
+      "sha256": "9bed1244ea60955bcc29ac42e683c47bb4b32fc39a224cbc4ea3cfe278e0c821"
+    },
+    {
+      "check": "01 经营逐查询",
+      "path": "raw/core/crosscheck.csv",
+      "sha256": "fc969ee57d85ba52a24dae6023e8042ad99449a8a8bb754c12ce22fe996a2d20"
+    },
+    {
+      "check": "01 回本逐查询",
+      "path": "raw/outlook/crosscheck.csv",
+      "sha256": "78214507860f4f9e2ed81abc840e8297faf5681e9ce678749b270dd87ed587b1"
+    },
+    {
+      "check": "01 素材逐查询",
+      "path": "raw/creative/crosscheck.csv",
+      "sha256": "e94a72357ca7d83efd8d5c6f4f4f39476c90e89cf1eb0d644a8b3a9a1a416b88"
+    },
+    {
+      "check": "01 历史逐查询",
+      "path": "raw/history/crosscheck.csv",
+      "sha256": "173124e6f1d0d248e8f09612337d55f08f4f6102d7b04d54b1d64eb911fec99f"
+    },
+    {
+      "check": "02 渠道及campaign结构",
+      "path": "structure.md",
+      "sha256": "286a3ba61e5a625c98cfd2ca4306f484bf27cd2d7d48e7ab2b75994d139f198f"
+    },
+    {
+      "check": "02 主要素材及覆盖",
+      "path": "creative_snapshot.md",
+      "sha256": "daa58911a9ec47408ab674bbd39616ee243291a287c9ae20f93317680cb41902"
+    },
+    {
+      "check": "02 两包两套回本展望",
+      "path": "outlook.md",
+      "sha256": "e5b4338a53fe3274f00699b6245179ea08288adee544fd93b3a3e52af0d3784a"
+    },
+    {
+      "check": "03 出价操作历史与效果",
+      "path": "bid_history.md",
+      "sha256": "10be25ebdb683c58804f3f346a4d8e2eb2c343c80fdc6ceab4a6c258b9e59aa5"
+    },
+    {
+      "check": "04 预算操作历史与效果",
+      "path": "budget_history.md",
+      "sha256": "896fbc2a68c143b308acb200c1ad6e22f95a02978c33620da06d81f84eeb8eaf"
+    },
+    {
+      "check": "05 campaign与素材调整历史",
+      "path": "change_history.md",
+      "sha256": "6fca29252c36599b424de6d519be4c35a5ccfd5984242297fac1990bc83fef37"
+    },
+    {
+      "check": "05 campaign消耗与随后队列",
+      "path": "campaign_observations.md",
+      "sha256": "b834dc9d63a6786accde795392e83535a69b31603e887e6e998860c5820416e4"
+    },
+    {
+      "check": "05 素材报表状态与随后队列",
+      "path": "creative_google_states.csv",
+      "sha256": "36a05be2f75a3e9ef34dbdfa4f1e42099f6a9968b53487a2af69146dc6923e63"
+    },
+    {
+      "check": "06 样本与成熟限制",
+      "path": "maturity.md",
+      "sha256": "6bb539a545f92c6071363e6181ba09895545118239d44215942544bbcd643e03"
+    },
+    {
+      "check": "冻结范围及本次统计截止",
+      "path": "SCOPE.md",
+      "sha256": "c9107652c7726e7a70b7405c017d7c94ccbf8bef36ca678592b380a36ad31d09"
+    },
+    {
+      "check": "状态与理论自查",
+      "path": "STATUS.md",
+      "sha256": "787957b358099010bc7d5f711165afe674c33d322f3444216e4bdc009ac585a5"
+    },
+    {
+      "check": "机器、会话与模型 HEADER 核验",
+      "path": "raw/core/environment.json",
+      "sha256": "99e2f402150488cbbd4f2178d3a572250428e6488f5bb6085bb1d246405c25bd"
+    },
+    {
+      "check": "原始证据、过程与明细哈希索引",
+      "path": "raw/evidence_sha256.csv",
+      "sha256": "6ea7c9c18d94637fda2b08239e1f0d41a53bb76016ffe7eb71a2b04e294e6daf"
+    }
+  ],
+  "codex_exit": {
+    "result": "PASS",
+    "session": "01a21374-42bc-7682-8cc8-4096d94f5925",
+    "stage": "s1_readonly_pull",
+    "evidence": [
+      {
+        "check": "01 交叉校对日志",
+        "path": "crosscheck_log.md",
+        "sha256": "9bed1244ea60955bcc29ac42e683c47bb4b32fc39a224cbc4ea3cfe278e0c821"
+      },
+      {
+        "check": "01 经营逐查询",
+        "path": "raw/core/crosscheck.csv",
+        "sha256": "fc969ee57d85ba52a24dae6023e8042ad99449a8a8bb754c12ce22fe996a2d20"
+      },
+      {
+        "check": "01 回本逐查询",
+        "path": "raw/outlook/crosscheck.csv",
+        "sha256": "78214507860f4f9e2ed81abc840e8297faf5681e9ce678749b270dd87ed587b1"
+      },
+      {
+        "check": "01 素材逐查询",
+        "path": "raw/creative/crosscheck.csv",
+        "sha256": "e94a72357ca7d83efd8d5c6f4f4f39476c90e89cf1eb0d644a8b3a9a1a416b88"
+      },
+      {
+        "check": "01 历史逐查询",
+        "path": "raw/history/crosscheck.csv",
+        "sha256": "173124e6f1d0d248e8f09612337d55f08f4f6102d7b04d54b1d64eb911fec99f"
+      },
+      {
+        "check": "02 渠道及campaign结构",
+        "path": "structure.md",
+        "sha256": "286a3ba61e5a625c98cfd2ca4306f484bf27cd2d7d48e7ab2b75994d139f198f"
+      },
+      {
+        "check": "02 主要素材及覆盖",
+        "path": "creative_snapshot.md",
+        "sha256": "daa58911a9ec47408ab674bbd39616ee243291a287c9ae20f93317680cb41902"
+      },
+      {
+        "check": "02 两包两套回本展望",
+        "path": "outlook.md",
+        "sha256": "e5b4338a53fe3274f00699b6245179ea08288adee544fd93b3a3e52af0d3784a"
+      },
+      {
+        "check": "03 出价操作历史与效果",
+        "path": "bid_history.md",
+        "sha256": "10be25ebdb683c58804f3f346a4d8e2eb2c343c80fdc6ceab4a6c258b9e59aa5"
+      },
+      {
+        "check": "04 预算操作历史与效果",
+        "path": "budget_history.md",
+        "sha256": "896fbc2a68c143b308acb200c1ad6e22f95a02978c33620da06d81f84eeb8eaf"
+      },
+      {
+        "check": "05 campaign与素材调整历史",
+        "path": "change_history.md",
+        "sha256": "6fca29252c36599b424de6d519be4c35a5ccfd5984242297fac1990bc83fef37"
+      },
+      {
+        "check": "05 campaign消耗与随后队列",
+        "path": "campaign_observations.md",
+        "sha256": "b834dc9d63a6786accde795392e83535a69b31603e887e6e998860c5820416e4"
+      },
+      {
+        "check": "05 素材报表状态与随后队列",
+        "path": "creative_google_states.csv",
+        "sha256": "36a05be2f75a3e9ef34dbdfa4f1e42099f6a9968b53487a2af69146dc6923e63"
+      },
+      {
+        "check": "06 样本与成熟限制",
+        "path": "maturity.md",
+        "sha256": "6bb539a545f92c6071363e6181ba09895545118239d44215942544bbcd643e03"
+      },
+      {
+        "check": "冻结范围及本次统计截止",
+        "path": "SCOPE.md",
+        "sha256": "c9107652c7726e7a70b7405c017d7c94ccbf8bef36ca678592b380a36ad31d09"
+      },
+      {
+        "check": "状态与理论自查",
+        "path": "STATUS.md",
+        "sha256": "787957b358099010bc7d5f711165afe674c33d322f3444216e4bdc009ac585a5"
+      },
+      {
+        "check": "机器、会话与模型 HEADER 核验",
+        "path": "raw/core/environment.json",
+        "sha256": "99e2f402150488cbbd4f2178d3a572250428e6488f5bb6085bb1d246405c25bd"
+      },
+      {
+        "check": "原始证据、过程与明细哈希索引",
+        "path": "raw/evidence_sha256.csv",
+        "sha256": "6ea7c9c18d94637fda2b08239e1f0d41a53bb76016ffe7eb71a2b04e294e6daf"
+      }
+    ]
+  }
+}

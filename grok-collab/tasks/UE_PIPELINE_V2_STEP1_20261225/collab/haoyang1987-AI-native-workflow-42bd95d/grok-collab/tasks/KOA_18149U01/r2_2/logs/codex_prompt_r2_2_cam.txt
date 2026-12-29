@@ -1,0 +1,24 @@
+﻿KOA_18149U01 r2.2 第二阶段：两轨镜头还原参考（轨①直搭 + 轨② r9 底座）。工作根 C:\Users\Administrator\koa_18149u01，全部在 r2_2\ 内做；r2\ 与 r2_1\ 只读。
+注意：r2_2\logs\run_codex_r2_2_cam.bat 是启动你的 runner（我方进程），不是外部任务，不要等它。PC 上其他进程一律不动、不结束。
+
+现状（第一阶段已完成，勿重做动线）：r2_2\scene\r2_2_track2_A.blend（A 单向突围，首末直线 15.38m，max_turn 53.7°，接缝位置/朝向 Δ=0）；r2_2\scene\r2_2_track2_B.blend（= r2_1 B）；r2_2\qa\ 下 paths/collision/overlay/seam/hidden_objects/atrium_check 等。第一阶段的 r2_2\track2\greybox_A/B/spliced.mp4 是旧镜头版：先整体移动到 r2_2\track2_v1_pathonly\（不删除）。轨①来源：r2\scene\r2_track1_A.blend、r2_track1_B.blend（复制到 r2_2\scene\r2_2_track1_A/B.blend，只改副本，动线不改）。
+
+参考源：
+- A 段 ↔ source\KOA_18149U01.mp4（SHA256 CDDF45789B64E1E1E1D12A586F496115D84E7C58D4F09695DBA93C5540ABDF24）0–10s，1920×1080 30fps。
+- B 段 ↔ KOA_12933A05 源片约 12–24s（B 本地 0–12s ↔ 源 12–24s）。PC 上只有剪出的参考片 r2_2\ref\KOA_12933A05_t10-26_720p30_lite.mp4（源 10–26s，1280×720 30fps；B 本地 t 对应该片 t+2.0s）。Jarvis 口径：B 重点对照源 12–18s（本地 0–6s）；本地 6–12s（源 18–24s）也尽量对照，若无法对照照实标注。
+- 已有分析：r2_2\ref\reference_breakdown_A/B.json、shot_list_A/B.csv、reference_notes_A/B.md。
+
+任务：
+1) 参考镜头分析（A 与 B 各一份）：ffmpeg scene detect + 人工核对抽帧，得到切镜时间点与镜头列表 shNN；每镜头给：起止时间、视角类型（等距/第三人称追尾/俯视…）、俯仰角（度）、偏航/轴线方向、焦段（以 36mm 全画幅等效 mm 估计；用透视/地砖消失点或胶囊尺寸拟合，标 O/I/H 置信）、主角画面占比（主角包围框高度/画面高）与位置（归一化中心 x,y）、镜头运动（跟拍/推/摇/静止，各自起止时间与幅度）。输出 r2_2\qa\ref_shots_A.json、ref_shots_B.json。
+2) 灰模镜头：在四个副本 blend（track1 A/B、track2 A/B）里按参考重建相机：切镜用多相机 + timeline marker 绑定相机，同一时间点切；焦段/俯仰/偏航/主角占比与位置/运动起止尽量贴近参考。轨①与轨②用同一套镜头参数（场景尺度不同则按主角占比对齐）。
+   - 动线不改；hero/enemy 逐帧穿插硬门优先。镜头约束（硬门）：每帧相机位置到任一立体障碍真实最近面距离 ≥0.30m（BVH，同 collision_audit 的障碍集合），且相机不在墙体内部；相机→主角视线若被墙遮挡需记录遮挡帧比例（目标 0，>0 需列冲突）。不得为构图让角色或相机穿墙、不得为镜头再隐藏墙体（若必须隐藏/切掉“前景遮挡墙”才能还原参考视角，列为冲突，给出对象名与理由，默认不做；只允许 camera clip_start 在不穿入墙体前提下调整）。
+   - 镜头与硬门冲突时逐条列出：shot、参考值、可实现值、冲突原因（哪面墙/哪个对象/余量），写 r2_2\qa\camera_conflicts.json。
+   - 接缝：A 末镜与 B 首镜分属两条参考片，接缝处允许切镜；但主角位置/朝向连贯（沿用第一阶段 A f300 = B f1），记录接缝两侧相机参数差。
+3) 硬门（任一不满足不得渲染）：四段 hero/enemy collision_audit 逐帧 hits=0、tight=0、floor=0，min_clearance 真实最近面距离（轨① A/B、轨② A/B 都要，写 r2_2\qa\r2_2_collision_check_track1.csv、..._track2.csv、r2_2_collision_summary.json 覆盖为四段版）；相机余量逐帧 → r2_2\qa\camera_clearance_track{1,2}.csv 与 summary；overlay_crossing_check 四段 solid_obstacle_crossings=0（轨① A/B 也要出 r2_2\qa\path_overlay_track1_A/B.png 与 overlay 检查）；位移日志补轨①。
+4) 渲染：Blender 一律 "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" --background --factory-startup --python ... > r2_2\logs\xxx.log 2>&1，输出路径一律用绝对路径（第一阶段相对路径落到了 C:\r2_2），同时最多 2 个 Blender。四段 1280×720、30fps，A 300 帧、B 360 帧，PNG → ffmpeg libx264 yuv420p crf18 → r2_2\track1\greybox_A/B/spliced.mp4 与 r2_2\track2\greybox_A/B/spliced.mp4；spliced 22.000s、660 帧、接缝 10.000s；ffprobe 写 r2_2\qa\video_probe.json。接缝对照图 r2_2\qa\seam_track{1,2}_A0300_B0001.png。
+5) 对照交付：
+   - 每个镜头一张“参考帧 vs 灰模帧”并排（同一时间点，取镜头中点；左参考右灰模，标时间与 shot 号）：r2_2\qa\shot_cmp_track1_A_sh01.png … shot_cmp_track2_B_shNN.png。
+   - 镜头参数表 r2_2\qa\shot_params.csv（ASCII/英文列名：track,segment,shot,t_in,t_out,view_type_ref,view_type_gb,pitch_ref_deg,pitch_gb_deg,yaw_ref_deg,yaw_gb_deg,focal_ref_mm,focal_gb_mm,hero_height_frac_ref,hero_height_frac_gb,hero_cx_ref,hero_cy_ref,hero_cx_gb,hero_cy_gb,motion_ref,motion_gb,motion_t_ref,motion_t_gb,cut_t_ref,cut_t_gb,confidence,conflict_id）与 r2_2\qa\shot_params.md（英文表格即可）。
+   - CMP：r2_2\qa\CMP_r2_1_vs_r2_2_track2.png 更新为新镜头版；新增 r2_2\qa\CMP_r2_vs_r2_2_track1.png。
+6) 不写中文 STATUS。更新纯 ASCII 英文事实文件 r2_2\qa\status_facts_r2_2.json（加入：两轨四段硬门、相机余量、遮挡比例、镜头表摘要、冲突清单、接缝、视频 SHA、base SHA 前后 DD325ECD673F4404AC8D58695F8DEBDCDC03703E4FC4253FE68CECA817DFD13B / 17E241179EF0CD9B2159E9E69E403F71504FA2DCD8AA0C8245082CE009A5D399、B 源 18–24s 对照情况、所有偏差）。重写 r2_2\SHA256SUMS.txt："SHA256  r2_2/相对路径  bytes"，排除 *_frames\*.png、logs\、__pycache__、*.blend1、ref\*.mp4。r9 母版不回写；不碰 v3e_r9_build、v3e_build、D:\K2_AssetLib\_src、_UE原始、D:\k2_unpack。止于 G5，不开 Seedance。删除自己的临时文件。
+完成后输出（英文）：两轨 spliced SHA、四段 hits/tight/floor 与最小余量、相机最小余量与遮挡比例、镜头表路径、对照图路径、冲突清单、偏差。

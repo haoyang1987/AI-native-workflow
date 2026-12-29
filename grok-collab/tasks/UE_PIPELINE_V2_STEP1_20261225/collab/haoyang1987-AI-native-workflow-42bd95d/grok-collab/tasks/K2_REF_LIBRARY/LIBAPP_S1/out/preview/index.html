@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<title>K2 创意参考库</title>
+<link rel="icon" href="../app/icon.png">
+<link rel="stylesheet" href="../app/library.css"><link rel="stylesheet" href="../app/player.css">
+<script src="../app/player.js" defer></script><script src="../app/library.js" defer></script>
+</head>
+<body>
+<header class="mast"><div class="mast-inner">
+<a class="brand" href="#" aria-label="K2 创意参考库首页"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><strong>K2</strong><span class="brand-rule"></span><span>创意参考库</span></a>
+<div class="edition"><span><i></i><span id="mode-label">本地预览</span></span><b id="edition">v8.3.2</b></div>
+</div></header>
+<main class="wrap">
+<section class="focus" id="focus" aria-labelledby="feature-title" hidden>
+  <img class="focus-art" id="focus-art" alt="" draggable="false">
+  <div class="focus-shade"></div>
+  <div class="focus-copy">
+    <div class="focus-label"><span class="live-bars" aria-hidden="true">▮▮▮</span>焦点参考 <span>/</span> FEATURED</div>
+    <h1 id="feature-title"></h1>
+    <p id="focus-summary"></p>
+    <div class="focus-actions"><button class="action primary" id="focus-play"><span class="tri" aria-hidden="true"></span><span id="focus-action-label">页内预览</span></button><button class="action secondary" id="focus-detail">素材详情 <span aria-hidden="true">↗</span></button></div>
+  </div>
+  <div class="feature-foot"><span class="art-credit">主题插画</span><div class="paginator"><button id="focus-prev" aria-label="上一个焦点参考">‹</button><span id="focus-pos"></span><button id="focus-next" aria-label="下一个焦点参考">›</button></div></div>
+</section>
+
+<section class="collection" aria-labelledby="collection-title">
+<div class="section-heading"><div class="heading-wrap"><span class="stack-icon" aria-hidden="true"></span><h2 id="collection-title">浏览素材</h2></div><span id="total" class="corpus"></span></div>
+<nav id="types" class="tabs" aria-label="素材类型"></nav>
+<div class="tools">
+  <label class="searchbox"><span class="search-icon" aria-hidden="true"></span><input type="search" id="search" placeholder="搜索游戏、玩法或关键词…" aria-label="搜索当前素材类型"><kbd aria-hidden="true">/</kbd></label>
+  <div id="filters" class="filters"></div>
+</div>
+<div class="resultline"><span id="result" role="status" aria-live="polite">读取素材中…</span><div class="result-actions"><button id="clear" class="clear" hidden>清除筛选</button><label class="sort-control"><span aria-hidden="true">↕</span><select id="sort" aria-label="素材排序"><option value="featured">推荐顺序</option><option value="source">底稿顺序</option><option value="title">标题顺序</option></select></label></div></div>
+<div id="cards" class="cards"></div><div id="pages" class="pages" aria-label="素材分页"></div>
+</section></main>
+<footer class="footer"><span>K2 创意参考库</span><span>底稿 v8.3.2</span></footer>
+<dialog id="detail" aria-labelledby="detail-title"><div class="dialog-bar"><span class="dialog-type"></span><button id="close" aria-label="关闭详情">×</button></div><div id="detail-content"></div></dialog>
+<noscript>此预览需要启用 JavaScript 才能读取并筛选素材。</noscript>
+</body></html>

@@ -1,0 +1,5 @@
+ 161|Write-Output ("SETUP_SHA=" + (Get-Sha256 "$Stage\setup_stitch.ps1"))
+ 162|Write-Output ("G5SCRIPT_SHA=" + (Get-Sha256 "$W\ref\run_live_playback.py"))
+ 163|Write-Output ("W_REF_RG1_SHA=" + $wrg1)
+ 164|Write-Output ("W_REF_RG2_SHA=" + $wrg2)
+ 165|Write-Output 'SETUP_OK'

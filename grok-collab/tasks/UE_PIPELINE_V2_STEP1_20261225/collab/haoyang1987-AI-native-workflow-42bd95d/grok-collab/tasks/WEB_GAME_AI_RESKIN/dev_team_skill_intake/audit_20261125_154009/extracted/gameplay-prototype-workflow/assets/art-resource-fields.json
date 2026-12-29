@@ -1,0 +1,51 @@
+{
+  "purpose": "带图美术交接字段参考；不是游戏配置或引擎导入协议。",
+  "columns": [
+    {
+      "key": "id",
+      "label": "编号",
+      "meaning": "稳定的资源或资源组编号"
+    },
+    {
+      "key": "category",
+      "label": "类别",
+      "meaning": "按本项目资源划分，可合并"
+    },
+    {
+      "key": "name",
+      "label": "名称",
+      "meaning": "美术可辨识的资源名称"
+    },
+    {
+      "key": "function",
+      "label": "功能简述",
+      "meaning": "出现的行为与向玩家传达的信息"
+    },
+    {
+      "key": "quantityReuse",
+      "label": "数量与复用建议",
+      "meaning": "资源种类/变体，不把场上实例数当制作套数"
+    },
+    {
+      "key": "deliverables",
+      "label": "需准备内容",
+      "meaning": "模型、纹理、拆件、状态、动作、挂点"
+    },
+    {
+      "key": "integration",
+      "label": "当前接入方式",
+      "meaning": "已核对可直接替换、需程序适配或未确认"
+    },
+    {
+      "key": "constraints",
+      "label": "格式与约束",
+      "meaning": "区分代码硬限制和未确认建议"
+    },
+    {
+      "key": "reference",
+      "label": "配图与来源",
+      "meaning": "图像位置、原图/实机/概念类型、版本、时码/裁切说明"
+    }
+  ],
+  "rows": []
+}

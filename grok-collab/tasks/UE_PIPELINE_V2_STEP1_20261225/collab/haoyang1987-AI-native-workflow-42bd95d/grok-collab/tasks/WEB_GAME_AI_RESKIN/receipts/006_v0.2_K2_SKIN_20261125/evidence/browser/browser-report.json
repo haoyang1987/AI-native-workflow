@@ -1,0 +1,968 @@
+{
+  "startedAt": "2026-11-25T07:12:00.372Z",
+  "checks": [
+    {
+      "name": "K2 英雄蒙皮与两角色真实贴图加载",
+      "value": {
+        "active": "k2",
+        "requested": "k2",
+        "status": "ready",
+        "error": null,
+        "assets": {
+          "hero": {
+            "url": "assets/k2/hero.glb",
+            "meshes": 1,
+            "skinnedMeshes": 1,
+            "texturedMeshes": 1,
+            "textures": 1,
+            "clips": [
+              "Idle",
+              "Run"
+            ],
+            "heightMeters": 2.014715232951409,
+            "restSoleY": -5.940082127564583e-9,
+            "forward": [
+              0,
+              0,
+              1
+            ],
+            "metersPerUnit": 1
+          },
+          "survivor": {
+            "url": "assets/k2/survivor.glb",
+            "meshes": 1,
+            "skinnedMeshes": 0,
+            "texturedMeshes": 1,
+            "textures": 1,
+            "clips": [],
+            "heightMeters": 1.3600000755073998,
+            "restSoleY": -2.0906332225123503e-7,
+            "forward": [
+              0,
+              0,
+              1
+            ],
+            "metersPerUnit": 1
+          }
+        },
+        "pose": {
+          "tick": 36,
+          "motion": "Idle",
+          "gripErrorM": 5.7389175432589465e-8,
+          "grip": [
+            0.10999997897100941,
+            1.5000000218153684,
+            3.729999970082651
+          ],
+          "anchor": [
+            0.10999999940395355,
+            1.5,
+            3.7300000190734863
+          ],
+          "heroSoleY": 0.019747040004119365,
+          "survivorSoleY": 0.0995,
+          "heroYaw": 3.141592653589793,
+          "heroFloorClearanceM": -5.481191230061189e-10,
+          "survivorFloorClearanceM": 0,
+          "heroScreen": {
+            "head": [
+              170.49829800874204,
+              588.6340021591292
+            ],
+            "feet": [
+              167.69904526096076,
+              648.5731793161877
+            ]
+          },
+          "survivorScreen": {
+            "head": [
+              323.8085447187835,
+              276.8349376818726
+            ],
+            "feet": [
+              329.57207645587,
+              347.269397959596
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "K2 键盘手动完成破墙、碎柜、救援",
+      "value": {
+        "ticks": 241,
+        "seed": 606,
+        "swingStart": 3,
+        "events": [
+          {
+            "tick": 134,
+            "type": "wall",
+            "id": "front-0-3",
+            "x": 0.3885,
+            "y": 0.8549,
+            "z": 0.101,
+            "speed": 19.6752,
+            "minSpeed": 4,
+            "impulse": 29.0618,
+            "threshold": 1.15
+          },
+          {
+            "tick": 134,
+            "type": "wall",
+            "id": "front-1-3",
+            "x": 0.3885,
+            "y": 0.9687,
+            "z": 0.0826,
+            "speed": 19.6752,
+            "minSpeed": 4,
+            "impulse": 23.3932,
+            "threshold": 1.15
+          },
+          {
+            "tick": 136,
+            "type": "wall",
+            "id": "front-0-2",
+            "x": -0.012,
+            "y": 0.8825,
+            "z": 0.1639,
+            "speed": 10.6761,
+            "minSpeed": 4,
+            "impulse": 3.6699,
+            "threshold": 1.15
+          },
+          {
+            "tick": 138,
+            "type": "wall",
+            "id": "front-1-2",
+            "x": -0.4563,
+            "y": 1.172,
+            "z": 0.1795,
+            "speed": 11.144,
+            "minSpeed": 4,
+            "impulse": 17.6662,
+            "threshold": 1.15
+          },
+          {
+            "tick": 170,
+            "type": "wall",
+            "id": "front-0-4",
+            "x": 1.4508,
+            "y": 0.875,
+            "z": 0.1612,
+            "speed": 17.5287,
+            "minSpeed": 4,
+            "impulse": 2.0687,
+            "threshold": 1.15
+          },
+          {
+            "tick": 170,
+            "type": "wall",
+            "id": "front-1-4",
+            "x": 1.3158,
+            "y": 1.1029,
+            "z": 0.1285,
+            "speed": 17.5287,
+            "minSpeed": 4,
+            "impulse": 79.7648,
+            "threshold": 1.15
+          },
+          {
+            "tick": 170,
+            "type": "wall",
+            "id": "front-1-5",
+            "x": 1.4508,
+            "y": 1.1029,
+            "z": 0.1076,
+            "speed": 17.5287,
+            "minSpeed": 4,
+            "impulse": 15.8105,
+            "threshold": 1.15
+          },
+          {
+            "tick": 178,
+            "type": "wall",
+            "id": "front-0-1",
+            "x": -0.9146,
+            "y": 0.8864,
+            "z": 0.1755,
+            "speed": 19.8007,
+            "minSpeed": 4,
+            "impulse": 37.7735,
+            "threshold": 1.15
+          },
+          {
+            "tick": 184,
+            "type": "furniture",
+            "id": "cabinet",
+            "x": -0.8274,
+            "y": 1.4309,
+            "z": -1.4832,
+            "speed": 14.8339,
+            "minSpeed": 4,
+            "impulse": 37.269,
+            "threshold": 1.4
+          },
+          {
+            "tick": 203,
+            "type": "wall",
+            "id": "front-1-1",
+            "x": -1.3574,
+            "y": 0.9499,
+            "z": -0.1373,
+            "speed": 8.1044,
+            "minSpeed": 4,
+            "impulse": 24.6959,
+            "threshold": 1.15
+          },
+          {
+            "tick": 232,
+            "type": "wall",
+            "id": "back-1-2",
+            "x": -0.7146,
+            "y": 1.7927,
+            "z": -4.1285,
+            "speed": 18.1695,
+            "minSpeed": 4,
+            "impulse": 3.1579,
+            "threshold": 1.15
+          },
+          {
+            "tick": 238,
+            "type": "rescue",
+            "id": "survivor",
+            "x": 0,
+            "y": 0,
+            "z": -3.38
+          }
+        ],
+        "skin": "k2"
+      }
+    },
+    {
+      "name": "K2 AutoBot 同一局独立完成救援",
+      "value": {
+        "ticks": 483,
+        "seed": 606,
+        "events": [
+          {
+            "tick": 214,
+            "type": "wall",
+            "id": "front-1-2",
+            "x": -0.4581,
+            "y": 0.9055,
+            "z": 0.1379,
+            "speed": 21.3316,
+            "minSpeed": 4,
+            "impulse": 10.4641,
+            "threshold": 1.15
+          },
+          {
+            "tick": 214,
+            "type": "wall",
+            "id": "front-1-3",
+            "x": -0.4435,
+            "y": 0.9055,
+            "z": 0.1377,
+            "speed": 21.3316,
+            "minSpeed": 4,
+            "impulse": 8.3704,
+            "threshold": 1.15
+          },
+          {
+            "tick": 215,
+            "type": "wall",
+            "id": "front-0-1",
+            "x": -0.9062,
+            "y": 0.8857,
+            "z": 0.1796,
+            "speed": 17.9873,
+            "minSpeed": 4,
+            "impulse": 24.0041,
+            "threshold": 1.15
+          },
+          {
+            "tick": 246,
+            "type": "wall",
+            "id": "front-0-4",
+            "x": 1.4673,
+            "y": 0.8804,
+            "z": 0.1721,
+            "speed": 13.3633,
+            "minSpeed": 4,
+            "impulse": 37.0168,
+            "threshold": 1.15
+          },
+          {
+            "tick": 246,
+            "type": "wall",
+            "id": "front-1-5",
+            "x": 1.4673,
+            "y": 0.9056,
+            "z": 0.1726,
+            "speed": 13.3633,
+            "minSpeed": 4,
+            "impulse": 7.9407,
+            "threshold": 1.15
+          },
+          {
+            "tick": 251,
+            "type": "wall",
+            "id": "front-0-3",
+            "x": 0.8938,
+            "y": 0.7918,
+            "z": 0.1789,
+            "speed": 6.5623,
+            "minSpeed": 4,
+            "impulse": 7.5464,
+            "threshold": 1.15
+          },
+          {
+            "tick": 259,
+            "type": "wall",
+            "id": "front-0-2",
+            "x": -0.0071,
+            "y": 0.6661,
+            "z": 0.1715,
+            "speed": 9.8719,
+            "minSpeed": 4,
+            "impulse": 22.4338,
+            "threshold": 1.15
+          },
+          {
+            "tick": 269,
+            "type": "wall",
+            "id": "front-1-1",
+            "x": -1.3667,
+            "y": 0.9889,
+            "z": 0.1768,
+            "speed": 8.3038,
+            "minSpeed": 4,
+            "impulse": 29.1631,
+            "threshold": 1.15
+          },
+          {
+            "tick": 294,
+            "type": "wall",
+            "id": "front-1-4",
+            "x": 0.4623,
+            "y": 1.4916,
+            "z": 0.1338,
+            "speed": 13.2378,
+            "minSpeed": 4,
+            "impulse": 88.0146,
+            "threshold": 1.15
+          },
+          {
+            "tick": 352,
+            "type": "furniture",
+            "id": "cabinet",
+            "x": 0.8012,
+            "y": 1.0542,
+            "z": -1.6612,
+            "speed": 13.3333,
+            "minSpeed": 4,
+            "impulse": 35.9005,
+            "threshold": 1.4
+          },
+          {
+            "tick": 383,
+            "type": "rescue",
+            "id": "survivor",
+            "x": 0,
+            "y": 0,
+            "z": -3.38
+          }
+        ]
+      }
+    },
+    {
+      "name": "同局中途往返切换皮肤，重播到固定终点",
+      "value": {
+        "ticks": 483,
+        "label": "中途切换后重播",
+        "seed": 606,
+        "inputTransitions": 224,
+        "inputSha256": "952b9634ce83734ce3d3126e47ae6aef11a0b78489a5b4165b09fdab2d6aaea3",
+        "eventSha256": "1f3443c7c54271bdcfacca077eef8ae4f824cb210a1713c2cde298df0c28e42c",
+        "majorCount": 11,
+        "maxTickDifference": 0,
+        "final": {
+          "hero": {
+            "x": -0.07281469811957775,
+            "y": 0,
+            "z": -2.3986682671788,
+            "yaw": 40.76797970927828,
+            "moving": 4.8358015958116256e-14,
+            "swing": false
+          },
+          "ball": {
+            "x": 0.25223490595817566,
+            "y": 0.504377007484436,
+            "z": -2.8680102825164795,
+            "radius": 0.34,
+            "speed": 2.233040216915443
+          },
+          "survivor": {
+            "x": -0.012950768290057733,
+            "y": 0,
+            "z": -3.2054600637596136,
+            "rescued": true
+          }
+        }
+      }
+    },
+    {
+      "name": "K2 清洁录制覆盖首次破墙至获救，监测实际跑/待机与手锚",
+      "value": {
+        "label": "K2 清洁视图重播",
+        "seed": 606,
+        "ticks": 483,
+        "inputTransitions": 224,
+        "inputSha256": "952b9634ce83734ce3d3126e47ae6aef11a0b78489a5b4165b09fdab2d6aaea3",
+        "eventSha256": "1f3443c7c54271bdcfacca077eef8ae4f824cb210a1713c2cde298df0c28e42c",
+        "majorCount": 11,
+        "maxTickDifference": 0,
+        "final": {
+          "hero": {
+            "x": -0.07281469811957775,
+            "y": 0,
+            "z": -2.3986682671788,
+            "yaw": 40.76797970927828,
+            "moving": 4.8358015958116256e-14,
+            "swing": false
+          },
+          "ball": {
+            "x": 0.25223490595817566,
+            "y": 0.504377007484436,
+            "z": -2.8680102825164795,
+            "radius": 0.34,
+            "speed": 2.233040216915443
+          },
+          "survivor": {
+            "x": -0.012950768290057733,
+            "y": 0,
+            "z": -3.2054600637596136,
+            "rescued": true
+          }
+        },
+        "recording": {
+          "source": "replay",
+          "startTick": 11,
+          "endTick": 483,
+          "width": 540,
+          "height": 960,
+          "targetFps": 30,
+          "hudRequested": false,
+          "mimeType": "video/webm;codecs=vp8",
+          "changes": [
+            {
+              "tick": 11,
+              "hud": false
+            }
+          ],
+          "sourceChanges": [
+            {
+              "tick": 11,
+              "source": "replay"
+            }
+          ],
+          "skinChanges": [
+            {
+              "tick": 11,
+              "skin": "k2"
+            }
+          ],
+          "elapsedMs": 9522
+        },
+        "motionStates": [
+          "Idle",
+          "Run"
+        ],
+        "sampledFrames": 367,
+        "minHeroSoleY": 0.014981819071210252,
+        "maxHeroSoleY": 0.09950000083888687,
+        "maxGripErrorM": 1.4143625446622662e-7,
+        "p95GripErrorM": 8.297918508316986e-8,
+        "heroMaxAbsFloorClearanceM": 3.108028473475244e-9,
+        "survivorMaxAbsFloorClearanceM": 0,
+        "sampleFrames": {
+          "start": {
+            "tick": 20,
+            "event": null,
+            "active": "k2",
+            "pose": {
+              "tick": 20,
+              "motion": "Idle",
+              "gripErrorM": 7.021735328690357e-8,
+              "grip": [
+                0.10999996852378299,
+                1.5000000243765204,
+                3.7299999609127004
+              ],
+              "anchor": [
+                0.10999999940395355,
+                1.5,
+                3.7300000190734863
+              ],
+              "heroSoleY": 0.01965180824126074,
+              "survivorSoleY": 0.0995,
+              "heroYaw": 3.141592653589793,
+              "heroFloorClearanceM": -5.437705494215628e-10,
+              "survivorFloorClearanceM": 0,
+              "heroScreen": {
+                "head": [
+                  170.37342396526589,
+                  589.8968677185543
+                ],
+                "feet": [
+                  167.70373885046033,
+                  648.5631629357272
+                ]
+              },
+              "survivorScreen": {
+                "head": [
+                  323.8085447187835,
+                  276.8349376818726
+                ],
+                "feet": [
+                  329.57207645587,
+                  347.269397959596
+                ]
+              }
+            }
+          },
+          "wall": {
+            "tick": 220,
+            "event": {
+              "tick": 214,
+              "type": "wall",
+              "id": "front-1-2",
+              "x": -0.4581,
+              "y": 0.9055,
+              "z": 0.1379,
+              "speed": 21.3316,
+              "minSpeed": 4,
+              "impulse": 10.4641,
+              "threshold": 1.15
+            },
+            "active": "k2",
+            "pose": {
+              "tick": 220,
+              "motion": "Run",
+              "gripErrorM": 6.273617197158888e-8,
+              "grip": [
+                -1.015584260997089,
+                0.9005259061276569,
+                1.7958140877452788
+              ],
+              "anchor": [
+                -1.0155842304229736,
+                0.9005259275436401,
+                1.795814037322998
+              ],
+              "heroSoleY": 0.019850296139680697,
+              "survivorSoleY": 0.0995,
+              "heroYaw": 18.65825932025645,
+              "heroFloorClearanceM": -2.42861286636753e-17,
+              "survivorFloorClearanceM": 0,
+              "heroScreen": {
+                "head": [
+                  202.89021558616685,
+                  500.48763721861417
+                ],
+                "feet": [
+                  208.5546746900953,
+                  558.8912850321608
+                ]
+              },
+              "survivorScreen": {
+                "head": [
+                  323.8085447187835,
+                  276.8349376818726
+                ],
+                "feet": [
+                  329.57207645587,
+                  347.269397959596
+                ]
+              }
+            }
+          },
+          "furniture": {
+            "tick": 359,
+            "event": {
+              "tick": 352,
+              "type": "furniture",
+              "id": "cabinet",
+              "x": 0.8012,
+              "y": 1.0542,
+              "z": -1.6612,
+              "speed": 13.3333,
+              "minSpeed": 4,
+              "impulse": 35.9005,
+              "threshold": 1.4
+            },
+            "active": "k2",
+            "pose": {
+              "tick": 359,
+              "motion": "Run",
+              "gripErrorM": 3.5904597767165195e-8,
+              "grip": [
+                -0.36292538176947065,
+                1.5214202187675065,
+                -2.0969591170343835
+              ],
+              "anchor": [
+                -0.3629254102706909,
+                1.5214202404022217,
+                -2.096959114074707
+              ],
+              "heroSoleY": 0.09950000000000002,
+              "survivorSoleY": 0.0995,
+              "heroYaw": 36.26492598692291,
+              "heroFloorClearanceM": 1.3877787807814457e-17,
+              "survivorFloorClearanceM": 0,
+              "heroScreen": {
+                "head": [
+                  269.03729805146077,
+                  350.45914286995514
+                ],
+                "feet": [
+                  269.5679015761664,
+                  420.9345900385111
+                ]
+              },
+              "survivorScreen": {
+                "head": [
+                  323.8085447187835,
+                  276.8349376818726
+                ],
+                "feet": [
+                  329.57207645587,
+                  347.269397959596
+                ]
+              }
+            }
+          },
+          "rescue": {
+            "tick": 395,
+            "event": {
+              "tick": 383,
+              "type": "rescue",
+              "id": "survivor",
+              "x": 0,
+              "y": 0,
+              "z": -3.38
+            },
+            "active": "k2",
+            "pose": {
+              "tick": 395,
+              "motion": "Idle",
+              "gripErrorM": 3.6255468898627755e-8,
+              "grip": [
+                0.5484410575145836,
+                1.2424751689373885,
+                -2.365191968152538
+              ],
+              "anchor": [
+                0.5484410524368286,
+                1.242475152015686,
+                -2.36519193649292
+              ],
+              "heroSoleY": 0.09949999711456536,
+              "survivorSoleY": 0.0995,
+              "heroYaw": 40.59647932986897,
+              "heroFloorClearanceM": -2.8854346412199305e-9,
+              "survivorFloorClearanceM": 0,
+              "heroScreen": {
+                "head": [
+                  300.30622334680805,
+                  308.7854133732261
+                ],
+                "feet": [
+                  303.7709626464752,
+                  394.3928848694341
+                ]
+              },
+              "survivorScreen": {
+                "head": [
+                  325.19513253512,
+                  285.9545177798252
+                ],
+                "feet": [
+                  322.43847174280245,
+                  356.82572200431275
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "同 seed 同 tick 的原版与 K2 实拍对照",
+      "value": {
+        "tick": 483,
+        "seed": 606,
+        "original": "original-same-tick.png",
+        "k2": "k2-same-tick.png",
+        "identicalFullState": true,
+        "pose": {
+          "tick": 483,
+          "motion": "Idle",
+          "gripErrorM": 6.698854518497424e-8,
+          "grip": [
+            0.39468863022193773,
+            1.500000028004956,
+            -2.4849272267508753
+          ],
+          "anchor": [
+            0.3946886658668518,
+            1.5,
+            -2.484927177429199
+          ],
+          "heroSoleY": 0.09949999711577799,
+          "survivorSoleY": 0.0995,
+          "heroYaw": 40.76797970927828,
+          "heroFloorClearanceM": -2.8842220139990715e-9,
+          "survivorFloorClearanceM": 0,
+          "heroScreen": {
+            "head": [
+              300.2267464904805,
+              309.13541313802835
+            ],
+            "feet": [
+              305.8916872599739,
+              393.59954725879925
+            ]
+          },
+          "survivorScreen": {
+            "head": [
+              325.1951328455089,
+              285.95451792010283
+            ],
+            "feet": [
+              322.4384715074814,
+              356.82572209393993
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "从下载的 WebM 解码，逐角色核对 K2 与原版画面",
+      "value": {
+        "result": "PASS",
+        "ffmpeg": "ffmpeg version 4.4-tessus  https://evermeet.cx/ffmpeg/  Copyright (c) 2000-2021 the FFmpeg developers",
+        "webm": {
+          "path": "k2-rescue.webm",
+          "bytes": 2110194,
+          "sha256": "747d12b8eb6aba9487133e9314e51a6e04752ca84b06d526eeaaa708311fbcca",
+          "width": 540,
+          "height": 960,
+          "decodedFrames": 247,
+          "uniqueFrames": 230,
+          "durationSeconds": 9.45,
+          "codec": "video/webm;codecs=vp8"
+        },
+        "h264": {
+          "path": "k2-rescue.mp4",
+          "sha256": "4b0dd518419e4825c094a912c46dc8d789cf4df0b15010b147cdb3de90ceae17",
+          "decodedFrames": 283
+        },
+        "decodedStages": {
+          "start": {
+            "matchingBrowserTick": 20,
+            "videoFrame": 21,
+            "seconds": 0.733,
+            "thumbnailMAE": 2.572
+          },
+          "wall": {
+            "matchingBrowserTick": 220,
+            "videoFrame": 102,
+            "seconds": 3.633,
+            "thumbnailMAE": 3.468
+          },
+          "furniture": {
+            "matchingBrowserTick": 359,
+            "videoFrame": 150,
+            "seconds": 5.833,
+            "thumbnailMAE": 2.957
+          },
+          "rescue": {
+            "matchingBrowserTick": 395,
+            "videoFrame": 168,
+            "seconds": 6.433,
+            "thumbnailMAE": 2.816
+          }
+        },
+        "terminalTick": 483,
+        "skinPixels": {
+          "hero": {
+            "box": [
+              257,
+              301,
+              349,
+              400
+            ],
+            "pixels": 2136,
+            "excludesOtherActorBounds": true,
+            "closerToK2Fraction": 1,
+            "meanAbsErrorToK2": 3.694,
+            "meanAbsErrorToOriginal": 62.197
+          },
+          "survivor": {
+            "box": [
+              285,
+              277,
+              362,
+              363
+            ],
+            "pixels": 272,
+            "excludesOtherActorBounds": true,
+            "closerToK2Fraction": 0.98897,
+            "meanAbsErrorToK2": 5.68,
+            "meanAbsErrorToOriginal": 55.38
+          }
+        },
+        "comparison": "WebM 最后一个解码帧分别与相同物理终点的原版、K2 画布截图作 RGB 三通道差异比对。仅取两个皮肤差异超过 19/255 的人物区域像素。若两角色区域有交叉，优先使用独占区。"
+      }
+    },
+    {
+      "name": "v0.1 锁定原始包与 K2 在手动和自动两套相同输入下主事件逐项相等",
+      "value": [
+        {
+          "label": "manual",
+          "seed": 606,
+          "ticks": 241,
+          "inputTransitions": 5,
+          "inputSha256": "37fcc61f7e10226c1ea19af6ad6c7620119d44ad87614513855dffa9ef8e0cee",
+          "eventSha256": "01c43118cf3d5cb609de36072cbe71ab2885e63850b9c02847b5a53cbf56d19c",
+          "majorCount": 12,
+          "maxTickDifference": 0,
+          "final": {
+            "hero": {
+              "x": -0.35,
+              "y": 0,
+              "z": -2.4105581590905785,
+              "yaw": 31.060588860116315,
+              "moving": 0.8752882499999999,
+              "swing": false
+            },
+            "ball": {
+              "x": -1.7327500581741333,
+              "y": 1.0891724824905396,
+              "z": -2.207231283187866,
+              "radius": 0.34,
+              "speed": 10.97470654325142
+            },
+            "survivor": {
+              "x": -0.0420270509260431,
+              "y": 0,
+              "z": -3.2605126376154834,
+              "rescued": true
+            }
+          }
+        },
+        {
+          "label": "auto",
+          "seed": 606,
+          "ticks": 483,
+          "inputTransitions": 224,
+          "inputSha256": "952b9634ce83734ce3d3126e47ae6aef11a0b78489a5b4165b09fdab2d6aaea3",
+          "eventSha256": "1f3443c7c54271bdcfacca077eef8ae4f824cb210a1713c2cde298df0c28e42c",
+          "majorCount": 11,
+          "maxTickDifference": 0,
+          "final": {
+            "hero": {
+              "x": -0.07281469811957775,
+              "y": 0,
+              "z": -2.3986682671788,
+              "yaw": 40.76797970927828,
+              "moving": 4.8358015958116256e-14,
+              "swing": false
+            },
+            "ball": {
+              "x": 0.25223490595817566,
+              "y": 0.504377007484436,
+              "z": -2.8680102825164795,
+              "radius": 0.34,
+              "speed": 2.233040216915443
+            },
+            "survivor": {
+              "x": -0.012950768290057733,
+              "y": 0,
+              "z": -3.2054600637596136,
+              "rescued": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "仅阻断幸存者 GLB，提示并退回原版维持操作，恢复资源后可重试",
+      "value": {
+        "duringFailure": {
+          "active": "original",
+          "requested": "k2",
+          "status": "error",
+          "error": "K2 角色加载失败，已恢复原版。Failed to fetch",
+          "assets": null,
+          "pose": null
+        },
+        "afterRetry": "k2"
+      }
+    }
+  ],
+  "pageErrors": [],
+  "assetRequests": [
+    {
+      "file": "/assets/k2/hero.glb",
+      "status": 200
+    },
+    {
+      "file": "/assets/k2/survivor.glb",
+      "status": 200
+    },
+    {
+      "file": "/assets/k2/hero.glb",
+      "status": 200
+    },
+    {
+      "file": "/assets/k2/hero.glb",
+      "status": 200
+    },
+    {
+      "file": "/assets/k2/survivor.glb",
+      "status": 200
+    }
+  ],
+  "externalRequests": [],
+  "browser": {
+    "version": "151.0.7922.47",
+    "executable": "/Users/zhaohaoyang/.cache/puppeteer/chrome-headless-shell/mac_arm-151.0.7922.47/chrome-headless-shell-mac-arm64/chrome-headless-shell",
+    "softwareFlags": true,
+    "capabilities": {
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "mediaRecorder": "function",
+      "captureStream": "function",
+      "webm": true
+    }
+  },
+  "build": "006-v0.2-e3ee8ce1f8ec",
+  "pageSha256": "4da194518fca58a878e827fc610eef5913be6723da11938fe5d2bbd5b995c6b9",
+  "servedAssets": {
+    "hero.glb": {
+      "bytes": 394848,
+      "sha256": "3fc28f69a80a08b964f2bd13fa3e19b20d09c3de279bcf3330ef21429472ffea",
+      "contentType": "model/gltf-binary"
+    },
+    "survivor.glb": {
+      "bytes": 315948,
+      "sha256": "9047bb1168057192db910a75af50ee9815e38d1102e607098a8ff559dddbbe85",
+      "contentType": "model/gltf-binary"
+    }
+  },
+  "result": "PASS",
+  "finishedAt": "2026-11-25T07:12:58.199Z"
+}

@@ -1,0 +1,98 @@
+{
+  "schema": "koa_r2_2_camera_conflicts_v1",
+  "conflicts": [
+    {
+      "track": "track1",
+      "segment": "B",
+      "shot": "sh01",
+      "frame_start": 1,
+      "frame_end": 180,
+      "reference": {
+        "view_type": "wide_isometric_courtyard_combat",
+        "pitch_deg": 48,
+        "yaw_deg": 45,
+        "focal_est_mm": 42,
+        "hero_fraction": 0.018,
+        "hero_center_xy": [
+          0.5,
+          0.52
+        ]
+      },
+      "achieved": {
+        "min_clearance_m": 15.603927,
+        "min_clearance_frame": 41,
+        "los_blocked_frames": 36,
+        "los_blocked_ratio": 0.2,
+        "los_blockers": {
+          "B_CAGE": 36
+        },
+        "camera_inside_frames": 0,
+        "camera_name": "R22_TRACK1_B_CAM_sh01"
+      },
+      "reason": "LOS intersects B_CAGE (36 frames). No wall or foreground hiding was applied."
+    },
+    {
+      "track": "track2",
+      "segment": "A",
+      "shot": "sh03",
+      "frame_start": 91,
+      "frame_end": 180,
+      "reference": {
+        "view_type": "isometric_corridor_combat",
+        "pitch_deg": 50,
+        "yaw_deg": 45,
+        "focal_est_mm": 50,
+        "hero_fraction": 0.05,
+        "hero_center_xy": [
+          0.54,
+          0.59
+        ]
+      },
+      "achieved": {
+        "min_clearance_m": 6.495543,
+        "min_clearance_frame": 150,
+        "los_blocked_frames": 12,
+        "los_blocked_ratio": 0.13333333333333333,
+        "los_blockers": {
+          "R22_A_SOUTH_DOOR_JAMB_E": 12
+        },
+        "camera_inside_frames": 0,
+        "camera_name": "R22_TRACK2_A_CAM_sh03"
+      },
+      "reason": "LOS intersects R22_A_SOUTH_DOOR_JAMB_E (12 frames). No wall or foreground hiding was applied."
+    },
+    {
+      "track": "track2",
+      "segment": "B",
+      "shot": "sh01",
+      "frame_start": 1,
+      "frame_end": 180,
+      "reference": {
+        "view_type": "wide_isometric_courtyard_combat",
+        "pitch_deg": 48,
+        "yaw_deg": 45,
+        "focal_est_mm": 42,
+        "hero_fraction": 0.018,
+        "hero_center_xy": [
+          0.5,
+          0.52
+        ]
+      },
+      "achieved": {
+        "min_clearance_m": 8.375532,
+        "min_clearance_frame": 180,
+        "los_blocked_frames": 6,
+        "los_blocked_ratio": 0.03333333333333333,
+        "los_blockers": {
+          "R21_B_DOOR_JAMB_N": 6
+        },
+        "camera_inside_frames": 0,
+        "camera_name": "R22_TRACK2_B_CAM_sh01"
+      },
+      "reason": "LOS intersects R21_B_DOOR_JAMB_N (6 frames). No wall or foreground hiding was applied."
+    }
+  ],
+  "count": 3,
+  "all_camera_clearance_pass": true,
+  "all_los_unblocked": false
+}

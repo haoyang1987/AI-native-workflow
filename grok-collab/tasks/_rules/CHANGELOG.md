@@ -301,3 +301,8 @@
 - `_rules/` 现行文件（AGENTS、K2、START、README、PRODUCTION、PLAYABLE_DEMO_WORKFLOW、skills 下 blender-greybox-delivery / layout-first / phaser-playable-release / video-gate-review）里的旧路径改为新路径：`docs/workflow.md` → `workflow/README.md`；`docs/orchestration/` → `workflow/`；`docs/lines/`、`docs/data/` → `workflow/lines/`、`workflow/data/`；`docs/adr/` → `decisions/`；C12 复刻路径 `playable_reference_workflow/` → `reference/playable-reference/`；`packages/playable-core`、`packages/video-studio` → `tools/packages/...`。
 - 在途任务卡和 BRIEF：`CREATIVE_PATTERNS_20261225`（TASK、STAGE0_BRIEF；计划副本加路径说明，原文不改）、`ENTRY_TO_VALUE_20261222`（TASK、BRIEF_P0、BRIEF_P1 补现路径说明）、`K2_006A01/BRIEF.md`（C12 复刻路径）、`UE_EFFECT_LIBRARY_20261215/流程.md`（素材规律库路径）。浩洋原话引用保留原文。
 - `_rules/archive/`、本文件历史条目、各任务目录里的派活规则快照和计划原文副本不改，只作追溯。
+
+## 2026-12-28 10:25 Asia/Shanghai · 每周规则去重检查收口（AI 应用专家周检交接）
+- `_rules/PRODUCTION.md` C12：补注视频原文档对应的 Blender 灰模 + Seedance 线路当前**暂停**、仅作追溯，与 C16、C20 口径对齐。
+- `/workspace/tasks/INDEX.md`：`K2_SCN01`、`K2_006A01`、`K2_007A01` 状态栏统一标明「暂停（随 2026-12-22 Blender 灰模线暂停）」，并括号保留原停驻点便于追溯。
+- 在 `/workspace/tasks` 本地 git 对 `_rules/` 与 `INDEX.md` 做专门提交（未推 GitHub），方便后续周检直接 `git diff` 对照。

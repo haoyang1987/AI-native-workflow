@@ -1,0 +1,164 @@
+{
+  "result": "PASS",
+  "site": "work/dist_site",
+  "started": "2026-11-14T09:07:18.246Z",
+  "checks": [
+    {
+      "check": "15 类主题完整翻页图",
+      "result": "PASS",
+      "detail": "3730 个主题页节点；逐页验证上一页、下一页、主题保留、首尾边界及无效页回退"
+    },
+    {
+      "check": "零映射与未知主题",
+      "result": "PASS",
+      "detail": "使用冻结词库中的真实 gap 词 identifiable 构造仅含 gap 的内存数据；不改磁盘数据"
+    },
+    {
+      "check": "原有答题与练习入口保持",
+      "result": "PASS",
+      "detail": "11 个非目标渲染函数与底座完全一致；词库原练习入口及场景区域完全一致"
+    },
+    {
+      "check": "桌面点击、翻页、浏览器后退、刷新",
+      "result": "PASS",
+      "detail": "1365×1000；真实词库链接点击后为主题场景；URL 保留主题与页面，刷新可恢复"
+    },
+    {
+      "check": "浏览器逐一点击 taxonomy 15 类",
+      "result": "PASS",
+      "detail": "15 类均显示对应标题、独立页数和真实漫画图；没有落到词列表或词卡"
+    },
+    {
+      "check": "主题跨分册与词 chip",
+      "result": "PASS",
+      "detail": "跨分册翻页和分册切换均保留主题；词 chip 进入原漫画词卡，作答前隐藏、点击后展开答案"
+    },
+    {
+      "check": "手机竖屏布局",
+      "result": "PASS",
+      "detail": "320 与 390 CSS px 均无横向溢出；主题漫画为单栏，翻页按钮在图片上方"
+    },
+    {
+      "check": "浏览器零映射空态与返回",
+      "result": "PASS",
+      "detail": "仅测试服务器的 gap-fixture 路径替换内存词库响应；磁盘三个冻结数据文件不变"
+    },
+    {
+      "check": "其它入口浏览器回归",
+      "result": "PASS",
+      "detail": [
+        {
+          "route": "#practice",
+          "heading": "选择一个练习段"
+        },
+        {
+          "route": "#cn2en",
+          "heading": "把中文提示写成英文"
+        },
+        {
+          "route": "#spell"
+        },
+        {
+          "route": "#dictation"
+        },
+        {
+          "route": "#reading",
+          "heading": "A Small Habit, a Wider View"
+        },
+        {
+          "route": "#review",
+          "heading": "78 项到期"
+        },
+        {
+          "route": "#comics",
+          "heading": "漫画入口"
+        }
+      ]
+    },
+    {
+      "check": "浏览器控制台与资源",
+      "result": "PASS",
+      "detail": "无未捕获 JavaScript 异常，无 HTTP 4xx/5xx；站点在 /site/ 子目录运行，图片不依赖外部目录"
+    }
+  ],
+  "shots": [
+    {
+      "path": "out/shots/01_english_desktop.png",
+      "description": "桌面词库页，点击教育学习主题之前，15 类主题均指向漫画场景",
+      "state": {
+        "hash": "#english",
+        "page": null,
+        "overflow": false,
+        "scrollY": 0,
+        "sceneImages": 0,
+        "wordcards": 0,
+        "wordlists": 0
+      }
+    },
+    {
+      "path": "out/shots/02_topic_comic_desktop.png",
+      "description": "桌面点击教育学习之后：主题漫画场景图、主题页序、主题内翻页、词 chip",
+      "state": {
+        "hash": "#comics?topic=education",
+        "topic": "education",
+        "book": "bikao",
+        "page": 1,
+        "heading": "教育学习",
+        "count": "286 页",
+        "progress": "本主题第 1 / 286 页",
+        "overflow": false,
+        "scrollY": 0,
+        "sceneImages": 1,
+        "wordcards": 0,
+        "wordlists": 0
+      }
+    },
+    {
+      "path": "out/shots/03_english_mobile.png",
+      "description": "390×844 手机竖屏词库页，教育学习主题点击前",
+      "state": {
+        "hash": "#english",
+        "page": null,
+        "overflow": false,
+        "scrollY": 0,
+        "sceneImages": 0,
+        "wordcards": 0,
+        "wordlists": 0
+      }
+    },
+    {
+      "path": "out/shots/04_topic_comic_mobile.png",
+      "description": "390×844 手机竖屏主题漫画场景；单栏图片与可触达翻页",
+      "state": {
+        "hash": "#comics?topic=education",
+        "topic": "education",
+        "book": "bikao",
+        "page": 1,
+        "heading": "教育学习",
+        "count": "286 页",
+        "progress": "本主题第 1 / 286 页",
+        "overflow": false,
+        "scrollY": 0,
+        "sceneImages": 1,
+        "wordcards": 0,
+        "wordlists": 0
+      }
+    },
+    {
+      "path": "out/shots/05_empty_gap_fixture_mobile.png",
+      "description": "测试夹具：仅提供原词库真实 gap 词 identifiable；history 主题显示零映射空态",
+      "state": {
+        "hash": "#comics?topic=history",
+        "page": null,
+        "overflow": false,
+        "scrollY": 0,
+        "sceneImages": 0,
+        "wordcards": 0,
+        "wordlists": 0
+      }
+    }
+  ],
+  "browserErrors": [],
+  "networkErrors": [],
+  "completed": "2026-11-14T09:07:23.330Z"
+}

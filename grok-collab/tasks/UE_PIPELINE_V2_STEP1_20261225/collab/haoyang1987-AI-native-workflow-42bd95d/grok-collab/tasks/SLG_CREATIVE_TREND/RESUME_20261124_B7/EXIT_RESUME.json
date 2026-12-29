@@ -1,0 +1,797 @@
+{
+  "stage": "RESUME_20261124_B7",
+  "session": "01a07190-b4f6-77d1-8dae-fec4f1f4e7c0",
+  "turn_id": "01a20fcd-7821-7cb3-9e84-97719c2b651a",
+  "pid": 36349,
+  "requested": {
+    "model": "gpt-6.2-astra",
+    "effort": "ultra",
+    "service_tier": "default"
+  },
+  "actual": {
+    "model": "gpt-6.2-astra",
+    "effort": "max",
+    "service_tier": null
+  },
+  "speed_evidence": "本轮 turn_context 未披露速度",
+  "started_at": "2026-11-25T07:05:11+08:00",
+  "deadline": "2026-11-25T08:35:11+08:00",
+  "queue_excluded": true,
+  "hop": 1,
+  "result": "PARTIAL",
+  "required_content_goal": "COMPLETE",
+  "optional_content_goal": "PARTIAL",
+  "previous_results": {
+    "B1": "PARTIAL",
+    "B2": "PARTIAL",
+    "B3": "PARTIAL",
+    "B4": "PARTIAL",
+    "B5": "PARTIAL",
+    "B6": "PARTIAL"
+  },
+  "prior_result": {
+    "B1": "PARTIAL",
+    "B2": "PARTIAL",
+    "B3": "PARTIAL",
+    "B4": "PARTIAL",
+    "B5": "PARTIAL",
+    "B6": "PARTIAL"
+  },
+  "independent_runner": false,
+  "mandatory_requested": 1,
+  "mandatory_completed": 1,
+  "mandatory_rank_slots_completed": 1,
+  "mandatory_files": [
+    {
+      "编号": "G01",
+      "文件键": "081ebf7ffe821eed66fd",
+      "素材ID": "85a41c770fa578d2",
+      "全部素材ID": "85a41c770fa578d2",
+      "产品": "X-Clash: Survival Challenge",
+      "商店ID": "6744812012",
+      "渠道": "AppLovin",
+      "冻结位置": "2026-09#3",
+      "覆盖席位": "1",
+      "容器": "video",
+      "主形式": "G",
+      "主形式中文": "直接玩法",
+      "直接玩法子类": "单题解谜／规则选择",
+      "后段玩法子类": "单题解谜／规则选择",
+      "严格同场": "排除或不适用",
+      "预测": "待判",
+      "同局重置": "是",
+      "结果复盘": "待判",
+      "瓶颈解除": "画面未见",
+      "镜头观察": "0–7秒沿斜壁画出锯齿线，狗躲过蜂群，出现绿勾。8秒换窄口圆洞。13秒圆拱失败；14–21秒回到同一洞口画T形，板被掀起后红叉。22–27秒在原洞两侧改画折线，再次失败。",
+      "镜头族观察": "开头用锯齿线过关，后半同洞换三种挡板。与B6的Facebook必做片共享窄口、紫衣狗和三种挡法的后段次序。",
+      "时长秒": "30.67",
+      "逐秒帧数": "31",
+      "本地原片": "raw/原片/081ebf7ffe821eed66fd.mp4",
+      "原片SHA256": "45dfc428e1cf76b12c652c764e1cf55c813e61029c682000ee1dd62bd0330c54",
+      "MD5": "cac5a52535fb0820a56900cf0c8f719d",
+      "逐秒图": "evidence/逐秒总览/G01.jpg",
+      "全长分镜": "evidence/全长分镜/G01_01.jpg",
+      "源素材页或原片": "https://x-ad-assets.s3.amazonaws.com/media_asset/cac5a52535fb0820/media",
+      "取片回执": "raw/ST/G01_原片回执.json"
+    }
+  ],
+  "mandatory_observed_period_share": 0.080492,
+  "mandatory_source": {
+    "path": "raw/ST/G01_原片回执.json",
+    "sha256": "95dd4233fb85936fea85e865136e48033d0d499d946605f548483cac8389ea9f",
+    "bytes": 1066
+  },
+  "optional_after_mandatory": {
+    "baseline": {
+      "slots": 71,
+      "ids": 66,
+      "file_keys": 59
+    },
+    "classified": {
+      "slots": 25,
+      "ids": 24,
+      "file_keys": 19
+    },
+    "remaining": {
+      "slots": 46,
+      "ids": 42,
+      "file_keys": 40
+    }
+  },
+  "prior_remaining_72": {
+    "baseline": {
+      "slots": 72,
+      "ids": 67,
+      "file_keys": 60
+    },
+    "classified": {
+      "slots": 26,
+      "ids": 25,
+      "file_keys": 20
+    },
+    "remaining": {
+      "slots": 46,
+      "ids": 42,
+      "file_keys": 40
+    }
+  },
+  "remaining_slots": 46,
+  "remaining_ids": 42,
+  "remaining_file_keys": 40,
+  "rank_goal": "沿用原 48 格与 927 席，新增月榜为 0",
+  "completion_reason": "必做已完成。新原片 20/20 份已用完，仍有 46 个视频席位待判。本机未取得适用独立 runner 的验收。",
+  "root": "/Users/zhaohaoyang/Documents/Codex/2026-11-19/slg-ai-slg/RESUME_20261124_B7",
+  "finished_at": "2026-11-25T07:24:17+08:00",
+  "elapsed_seconds": 1146,
+  "limits": {
+    "queries": 12,
+    "full_films": 20,
+    "minutes": 90
+  },
+  "usage": {
+    "research_queries": 3,
+    "query_limit": 12,
+    "cli_calls": 2,
+    "new_full_films": 20,
+    "film_limit": 20,
+    "unique_finished_sha256": 20,
+    "one_second_frames": 945,
+    "added_paid_queries": 0,
+    "new_monthly_rank_queries": 0,
+    "ST_frozen_file_downloads": 17,
+    "AGG_file_downloads": 3,
+    "additional_paid_queries": 0
+  },
+  "coverage": {
+    "products": 8,
+    "cells": 48,
+    "slots": 927,
+    "new_rank_slots": 0,
+    "new_rank_queries": 0,
+    "cells_at_20": 45,
+    "natural_small_pools": [
+      15,
+      6,
+      6
+    ],
+    "cells_with_new_classifications": 11,
+    "rank_slots": 927,
+    "panel": {
+      "Facebook": {
+        "slots": 480,
+        "videos": 478,
+        "B6_classified": 460,
+        "B7_classified": 463,
+        "unknown_video_slots": 15,
+        "new_classified_slots": 3,
+        "new_content_slots": 3,
+        "containers": {
+          "video": 478,
+          "image": 2
+        },
+        "video_forms": {
+          "G": 298,
+          "Z": 15,
+          "D": 112,
+          "U": 17,
+          "X": 36
+        },
+        "direct_subtypes": {
+          "资源经营／基地建造": 136,
+          "塔防布阵": 24,
+          "玩法子类待判": 3,
+          "其他与混合": 15,
+          "数值赛道／兵力门": 60,
+          "动作探索／战斗": 1,
+          "": 1,
+          "单题解谜／规则选择": 58
+        },
+        "unknown_ranks": [
+          16,
+          20,
+          16,
+          17,
+          18,
+          19,
+          20,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          18
+        ],
+        "new_sov_positive": 0,
+        "new_sov_zero": 0
+      },
+      "AppLovin": {
+        "slots": 447,
+        "videos": 167,
+        "B6_classified": 113,
+        "B7_classified": 136,
+        "unknown_video_slots": 31,
+        "new_classified_slots": 23,
+        "new_content_slots": 23,
+        "containers": {
+          "playable": 147,
+          "video": 167,
+          "full_screen": 73,
+          "banner": 60
+        },
+        "video_forms": {
+          "G": 96,
+          "U": 24,
+          "D": 11,
+          "Z": 30,
+          "X": 5,
+          "Q": 1
+        },
+        "direct_subtypes": {
+          "资源经营／基地建造": 37,
+          "玩法子类待判": 5,
+          "塔防布阵": 7,
+          "其他与混合": 13,
+          "数值赛道／兵力门": 10,
+          "动作探索／战斗": 2,
+          "单题解谜／规则选择": 22
+        },
+        "unknown_ranks": [
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          13,
+          14,
+          18,
+          19,
+          19,
+          13,
+          15,
+          18,
+          20,
+          19,
+          20,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          19,
+          16,
+          20,
+          12,
+          15,
+          16,
+          18
+        ],
+        "new_sov_positive": 20,
+        "new_sov_zero": 3
+      },
+      "combined": {
+        "slots": 927,
+        "videos": 645,
+        "B6_classified": 573,
+        "B7_classified": 599,
+        "unknown_video_slots": 46,
+        "new_classified_slots": 26,
+        "new_content_slots": 26,
+        "containers": {
+          "video": 645,
+          "playable": 147,
+          "full_screen": 73,
+          "image": 2,
+          "banner": 60
+        },
+        "video_forms": {
+          "G": 394,
+          "Z": 45,
+          "U": 41,
+          "D": 123,
+          "X": 41,
+          "Q": 1
+        },
+        "direct_subtypes": {
+          "资源经营／基地建造": 173,
+          "玩法子类待判": 8,
+          "塔防布阵": 31,
+          "其他与混合": 28,
+          "数值赛道／兵力门": 70,
+          "动作探索／战斗": 3,
+          "": 1,
+          "单题解谜／规则选择": 80
+        },
+        "unknown_ranks": [
+          16,
+          20,
+          16,
+          17,
+          18,
+          19,
+          20,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          18,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          13,
+          14,
+          18,
+          19,
+          19,
+          13,
+          15,
+          18,
+          20,
+          19,
+          20,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          19,
+          16,
+          20,
+          12,
+          15,
+          16,
+          18
+        ],
+        "new_sov_positive": 20,
+        "new_sov_zero": 3
+      }
+    },
+    "target72_by_channel": {
+      "Facebook": {
+        "baseline": {
+          "slots": 18,
+          "ids": 14,
+          "file_keys": 14
+        },
+        "classified": {
+          "slots": 3,
+          "ids": 3,
+          "file_keys": 3
+        },
+        "remaining": {
+          "slots": 15,
+          "ids": 11,
+          "file_keys": 11
+        }
+      },
+      "AppLovin": {
+        "baseline": {
+          "slots": 54,
+          "ids": 53,
+          "file_keys": 46
+        },
+        "classified": {
+          "slots": 23,
+          "ids": 22,
+          "file_keys": 17
+        },
+        "remaining": {
+          "slots": 31,
+          "ids": 31,
+          "file_keys": 29
+        }
+      }
+    },
+    "target72_by_product_channel": {
+      "Foundation: Galactic Frontier / AppLovin": {
+        "baseline": {
+          "slots": 2,
+          "ids": 2,
+          "file_keys": 2
+        },
+        "classified": {
+          "slots": 1,
+          "ids": 1,
+          "file_keys": 1
+        },
+        "remaining": {
+          "slots": 1,
+          "ids": 1,
+          "file_keys": 1
+        }
+      },
+      "Kingshot / Facebook": {
+        "baseline": {
+          "slots": 1,
+          "ids": 1,
+          "file_keys": 1
+        },
+        "classified": {
+          "slots": 0,
+          "ids": 0,
+          "file_keys": 0
+        },
+        "remaining": {
+          "slots": 1,
+          "ids": 1,
+          "file_keys": 1
+        }
+      },
+      "Lords Mobile: Kingdom Wars / AppLovin": {
+        "baseline": {
+          "slots": 13,
+          "ids": 13,
+          "file_keys": 13
+        },
+        "classified": {
+          "slots": 1,
+          "ids": 1,
+          "file_keys": 1
+        },
+        "remaining": {
+          "slots": 12,
+          "ids": 12,
+          "file_keys": 12
+        }
+      },
+      "Tiles Survive! / AppLovin": {
+        "baseline": {
+          "slots": 3,
+          "ids": 2,
+          "file_keys": 1
+        },
+        "classified": {
+          "slots": 3,
+          "ids": 2,
+          "file_keys": 1
+        },
+        "remaining": {
+          "slots": 0,
+          "ids": 0,
+          "file_keys": 0
+        }
+      },
+      "Total Battle: War Strategy / AppLovin": {
+        "baseline": {
+          "slots": 4,
+          "ids": 4,
+          "file_keys": 3
+        },
+        "classified": {
+          "slots": 0,
+          "ids": 0,
+          "file_keys": 0
+        },
+        "remaining": {
+          "slots": 4,
+          "ids": 4,
+          "file_keys": 3
+        }
+      },
+      "Viking Rise / AppLovin": {
+        "baseline": {
+          "slots": 5,
+          "ids": 5,
+          "file_keys": 5
+        },
+        "classified": {
+          "slots": 3,
+          "ids": 3,
+          "file_keys": 3
+        },
+        "remaining": {
+          "slots": 2,
+          "ids": 2,
+          "file_keys": 2
+        }
+      },
+      "Whiteout Survival / Facebook": {
+        "baseline": {
+          "slots": 17,
+          "ids": 13,
+          "file_keys": 13
+        },
+        "classified": {
+          "slots": 3,
+          "ids": 3,
+          "file_keys": 3
+        },
+        "remaining": {
+          "slots": 14,
+          "ids": 10,
+          "file_keys": 10
+        }
+      },
+      "X-Clash: Survival Challenge / AppLovin": {
+        "baseline": {
+          "slots": 27,
+          "ids": 27,
+          "file_keys": 22
+        },
+        "classified": {
+          "slots": 15,
+          "ids": 15,
+          "file_keys": 11
+        },
+        "remaining": {
+          "slots": 12,
+          "ids": 12,
+          "file_keys": 11
+        }
+      }
+    }
+  },
+  "brief_sha256": "516a7cc5504f823245e95f19afd3fcc55d65d4df0405375c49d2318e058bcc2f",
+  "rank_source": {
+    "path": "../RESUME_20261124_B6/evidence/全部可复核榜位.csv",
+    "sha256": "a4a375c314dcc15f1306f469a3f34af26cc24e3857cb741f69810bddc63ecaa3"
+  },
+  "mismatch": 0,
+  "frozen_inputs_before_after_match": true,
+  "prior_frozen_file_count": 45,
+  "frozen_by_stage": {
+    "B1": 3,
+    "B2": 7,
+    "B3": 7,
+    "B4": 8,
+    "B5": 10,
+    "B6": 10
+  },
+  "validation": {
+    "independent_runner": false,
+    "status": "作者本地自检完成，未获独立验收",
+    "author_check": {
+      "path": "evidence/LOCAL_CHECK.json",
+      "sha256": "5f3fccab5679a05fd453d409a027e6158f5df3efe12aff9157f36204b8a0c3e7",
+      "bytes": 6713
+    },
+    "layout_check": {
+      "path": "evidence/版式自检.json",
+      "sha256": "84cf4600d6624bb57b18147663e10abe78ddf994c5dbf3ebbb347c78695ad0ef",
+      "bytes": 518
+    },
+    "final_local_report_files": 76
+  },
+  "remaining": {
+    "cohort": "B6全表72个待判视频席",
+    "ranked_slots": 46,
+    "unique_ids": 42,
+    "file_keys": 40,
+    "all_panel_unknown_videos": 46,
+    "Facebook_unknown_videos": 15,
+    "AppLovin_unknown_videos": 31,
+    "tracking": {
+      "path": "evidence/B6原72席追踪.csv",
+      "sha256": "ecfaed977151822ef724b303f014a8207ef64926f9ab99b6d6df225f3057784e",
+      "bytes": 25509
+    },
+    "file_queue": {
+      "path": "evidence/B6原60份文件追踪.csv",
+      "sha256": "0170b7ec743d2330846cd7dfddc948eabbcf3fa816f398c2e6383d926d825445",
+      "bytes": 10996
+    }
+  },
+  "next_minimum_if_authorized": {
+    "product": "Foundation: Galactic Frontier",
+    "representative_ios": "6737595599",
+    "channel": "AppLovin",
+    "market": "美国 iOS",
+    "file_key": "9ec8d9663770dbc587b8",
+    "id": "c7e88d32831aceaa",
+    "material_ids": [
+      "c7e88d32831aceaa"
+    ],
+    "frozen_positions": [
+      "2026-10#12"
+    ],
+    "positions": 1,
+    "original_source": "https://x-ad-assets.s3.amazonaws.com/media_asset/65fa1a8d39e79c77/media",
+    "evidence": "evidence/B6原72席追踪.csv",
+    "why": "余项中最高冻结顺位，同位优先跨月；仍相同按较早月份、顺位及文件键。"
+  },
+  "source_inventory": {
+    "index": {
+      "path": "evidence/证据文件SHA256.csv",
+      "sha256": "bfaecedf0b03fd81ff0343342ca92085168b6bee5a19c9883d0223d34f42a9cb",
+      "bytes": 17122
+    },
+    "number_of_raw_or_evidence_files_indexed": 164,
+    "prior_inputs": {
+      "path": "evidence/前期引用与SHA256.csv",
+      "sha256": "abd62c56bd10c8567f835e3a7755d973f7b3f9f76f094dec5b6fbe1bc412b1ac",
+      "bytes": 11622
+    },
+    "prior_reference_files": 98
+  },
+  "findings": [
+    "本轮新补 19 席直接玩法、3 席人物剧情、3 席出镜讲解、1 席场景展演。直接玩法中 13 席画线护狗、6 席经营建造。",
+    "X-Clash 每月 AppLovin 前 20 的视频中，直接解谜至少为 7/13、5/8、10/15。三个月均过半，月度占比高低仍待判。",
+    "X-Clash 游艇对话后硬切解谜。Foundation 洗衣舱原片支持开头局部同场脱险。Tiles 的兔耳出镜者引入了可见的缺木、取木、围栏合拢。",
+    "Facebook 排序使用跨月累计估算曝光，AppLovin 使用期内曝光份额。当前数据不支持实际消耗、回本或 AI 制作占比。"
+  ],
+  "handoff": "父端可据文件键和冻结顺位核收，余项按附表排序。",
+  "files": [
+    {
+      "path": "HEADER.json",
+      "sha256": "d2da9d4c46394d102c4dcaad205167de7ce1cdba723ac8b3236b90cbe65e4820",
+      "bytes": 11995
+    },
+    {
+      "path": "STATUS.md",
+      "sha256": "ca8274fcb12967e36ab9c54f035d0911b838d0a76b4c7cd373cacc4e36a76ee7",
+      "bytes": 1989
+    },
+    {
+      "path": "RESUME_FINDINGS.html",
+      "sha256": "5006d2e48a0c9fe6cec8c6454fe0222f76a76d032e064f30afdbb222df400ea2",
+      "bytes": 40781
+    },
+    {
+      "path": "REUSE_GAPS.csv",
+      "sha256": "2b8a2af78ca95783c15566546851e4237f5d28483cd3a90b380c7f8dabd40b88",
+      "bytes": 23511
+    },
+    {
+      "path": "REUSE_GAPS.json",
+      "sha256": "b374bb6e6b7ed22feb62881b809d9b54ac6ff34610b534ede3a782f2c1ed71b3",
+      "bytes": 121639
+    },
+    {
+      "path": "BRIEF_RESUME_B7_20261124.md",
+      "sha256": "516a7cc5504f823245e95f19afd3fcc55d65d4df0405375c49d2318e058bcc2f",
+      "bytes": 22663
+    },
+    {
+      "path": "原片台账.jsonl",
+      "sha256": "1b26e75007e80b0a7473532f7ebc9d89a56aa7c47bd2400f1d946a2f247dd930",
+      "bytes": 5637
+    },
+    {
+      "path": "查询台账.jsonl",
+      "sha256": "acba15f6c354697d0ede7f161cd79694b15c448450550550beefd6b7882b3420",
+      "bytes": 279
+    },
+    {
+      "path": "evidence/B6原60份文件追踪.csv",
+      "sha256": "0170b7ec743d2330846cd7dfddc948eabbcf3fa816f398c2e6383d926d825445",
+      "bytes": 10996
+    },
+    {
+      "path": "evidence/B6原72席追踪.csv",
+      "sha256": "ecfaed977151822ef724b303f014a8207ef64926f9ab99b6d6df225f3057784e",
+      "bytes": 25509
+    },
+    {
+      "path": "evidence/LOCAL_CHECK.json",
+      "sha256": "5f3fccab5679a05fd453d409a027e6158f5df3efe12aff9157f36204b8a0c3e7",
+      "bytes": 6713
+    },
+    {
+      "path": "evidence/产品与渠道月度变化.csv",
+      "sha256": "45de7fb766ced804b4219efa41cbe897fbd8ab212b8805fd1f071f82fdb08f8a",
+      "bytes": 2233
+    },
+    {
+      "path": "evidence/全部可复核榜位.csv",
+      "sha256": "697a1c61fda302838e412efca872bb19e2c22be6f6960ba2bbbf5bc5c14019d0",
+      "bytes": 1012021
+    },
+    {
+      "path": "evidence/前期引用与SHA256.csv",
+      "sha256": "abd62c56bd10c8567f835e3a7755d973f7b3f9f76f094dec5b6fbe1bc412b1ac",
+      "bytes": 11622
+    },
+    {
+      "path": "evidence/原片复核台账.csv",
+      "sha256": "0f576330cd017b63d7d15a08693c0925c28fc70612c972fec8052ecc56d2a192",
+      "bytes": 18869
+    },
+    {
+      "path": "evidence/原片解码回执.csv",
+      "sha256": "4e453ca1de9d3311c4aaae6770f16037c90610f11916435580af2da37cf687bc",
+      "bytes": 7294
+    },
+    {
+      "path": "evidence/去重后待判文件清单.csv",
+      "sha256": "606472dcfb169559d0ac473a7bbd0a664cb310294abef497f87a9cdd6100df58",
+      "bytes": 11267
+    },
+    {
+      "path": "evidence/去重后待判素材清单.csv",
+      "sha256": "43d4db0d5a08699357da4a066075e9888fc8e292a46ba572eef1b9c09c13b62d",
+      "bytes": 2313
+    },
+    {
+      "path": "evidence/各格七类直接玩法.csv",
+      "sha256": "6f6980e72282bdd21534476ec6c52524979271856117b4382268002ac82ed3de",
+      "bytes": 4066
+    },
+    {
+      "path": "evidence/各格严格同场.csv",
+      "sha256": "33b4ec0d9f9dbe40aa7ec28c1f78844182eec064b78c9825075ba8a81ab1d091",
+      "bytes": 3389
+    },
+    {
+      "path": "evidence/各格前三与深位.csv",
+      "sha256": "6d0efffe90d1c4cca16b33b1c9275aa5defc7115d6c2b8daa27518579e688400",
+      "bytes": 7959
+    },
+    {
+      "path": "evidence/各格四种结构.csv",
+      "sha256": "ffb7882e6531d83c5f479d29881a77a2d69bfdf452991be4bcd74418d7e0783a",
+      "bytes": 14196
+    },
+    {
+      "path": "evidence/各格视频时长.csv",
+      "sha256": "8ba70205e9050c62a761df84b01eb819f4ba8d2b1218e41d9bc0623c9dea49e4",
+      "bytes": 3713
+    },
+    {
+      "path": "evidence/循环片时长复核.json",
+      "sha256": "3cf2c34442bbdcda32c6f2e8ec0cb0d73ab57ba120bc93f214e70e757cda93e3",
+      "bytes": 773
+    },
+    {
+      "path": "evidence/新增取片顺序.csv",
+      "sha256": "852c3ee329fee687581793735c3ae4e3a6d9dbd7de245e19f8110cfbc68718ca",
+      "bytes": 1814
+    },
+    {
+      "path": "evidence/新片人工判读.tsv",
+      "sha256": "eff38c850004bf58e03ff4f3805ca1fae4269811bbd1d3f748b837579f40c0bf",
+      "bytes": 7772
+    },
+    {
+      "path": "evidence/本地媒体哈希索引.csv",
+      "sha256": "b11247f48829604c79a79b035ca9875150d1394f83facfa45e616a0c1ac7a36a",
+      "bytes": 55776
+    },
+    {
+      "path": "evidence/本地完整文件盘点.json",
+      "sha256": "5466f880e642e230bf4de98b70ea42ec57022052b6dd17c91c7d2fd1b01beeeb",
+      "bytes": 3818
+    },
+    {
+      "path": "evidence/查询逐项回执.csv",
+      "sha256": "cb0acd3988e0867380a3b7125df6530495fe1ac037c5df99bf32e62e0b836bc9",
+      "bytes": 902
+    },
+    {
+      "path": "evidence/正文截图时码.csv",
+      "sha256": "fa5a6bd77ef0a06da762d66cc94d07ae232918a4605704258aeaf4cffd2bc6d7",
+      "bytes": 1801
+    },
+    {
+      "path": "evidence/版式自检.json",
+      "sha256": "84cf4600d6624bb57b18147663e10abe78ddf994c5dbf3ebbb347c78695ad0ef",
+      "bytes": 518
+    },
+    {
+      "path": "evidence/补判汇总.json",
+      "sha256": "70f713cfe5b83bc53c7cece60f7c0e1477aeaaeb561a19e9b5ad7493205a1e87",
+      "bytes": 8943
+    },
+    {
+      "path": "evidence/证据文件SHA256.csv",
+      "sha256": "bfaecedf0b03fd81ff0343342ca92085168b6bee5a19c9883d0223d34f42a9cb",
+      "bytes": 17122
+    },
+    {
+      "path": "evidence/近似镜头对照.csv",
+      "sha256": "9dbb8205bffab305266c2ee3f5c1f3d23966c51ac189fbe623222fb11e8b208e",
+      "bytes": 2686
+    }
+  ]
+}

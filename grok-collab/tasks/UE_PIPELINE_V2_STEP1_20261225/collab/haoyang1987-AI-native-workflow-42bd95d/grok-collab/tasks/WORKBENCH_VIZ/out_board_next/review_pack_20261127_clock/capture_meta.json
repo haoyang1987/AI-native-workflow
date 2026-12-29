@@ -1,0 +1,121 @@
+{
+  "used": {
+    "label": "headless_default",
+    "flags": [
+      "--headless=new",
+      "--no-sandbox"
+    ]
+  },
+  "chrome_path": "/usr/bin/google-chrome",
+  "base": "http://127.0.0.1:42735/",
+  "viewport": {
+    "width": 1440,
+    "height": 1100
+  },
+  "shots": [
+    {
+      "file": "01_home_full.png",
+      "bytes": 326397,
+      "url": "http://127.0.0.1:42735/index.html#/"
+    },
+    {
+      "file": "02_home_machines.png",
+      "bytes": 89028,
+      "selector": "#executors",
+      "url": "http://127.0.0.1:42735/index.html#/"
+    },
+    {
+      "file": "03_home_running_mac.png",
+      "bytes": 35533,
+      "selector": "article.machine[data-slot=\"mac\"]",
+      "url": "http://127.0.0.1:42735/index.html#/"
+    },
+    {
+      "file": "04_l2_WEB_GAME_AI_RESKIN.png",
+      "bytes": 254329,
+      "url": "http://127.0.0.1:42735/index.html#/t/WEB_GAME_AI_RESKIN"
+    }
+  ],
+  "probe": {
+    "home": {
+      "title": "执行指挥台 · AI BOARD",
+      "href": "http://127.0.0.1:42735/index.html#/",
+      "stamp": "数据截至 · Asia/Shanghai\n2026-11-26 17:00:00",
+      "executorsHead": "执行机槽位\n1 / 3 台在跑",
+      "machines": [
+        {
+          "slot": "company-pc",
+          "task": null,
+          "className": "machine",
+          "text": "公司 PC BJQJPC-0853\n空闲"
+        },
+        {
+          "slot": "home-pc",
+          "task": null,
+          "className": "machine",
+          "text": "家里电脑 Haoyang\n空闲"
+        },
+        {
+          "slot": "mac",
+          "task": "WEB_GAME_AI_RESKIN",
+          "className": "machine active",
+          "text": "Mac\n运行中\nWEB_GAME_AI_RESKIN\n阶段 VERIFY_MAC\n已跑 24 分钟\n心跳 2 分钟前"
+        }
+      ],
+      "macText": "Mac\n运行中\nWEB_GAME_AI_RESKIN\n阶段 VERIFY_MAC\n已跑 24 分钟\n心跳 2 分钟前",
+      "clocks": [
+        {
+          "kind": "elapsed",
+          "time": "2026-11-26T16:36:00+08:00",
+          "text": "已跑 24 分钟",
+          "title": "2026-11-26 16:36:00 Asia/Shanghai"
+        },
+        {
+          "kind": "heartbeat",
+          "time": "2026-11-26T16:57:40+08:00",
+          "text": "心跳 2 分钟前",
+          "title": "2026-11-26 16:57:40 Asia/Shanghai"
+        }
+      ],
+      "alertsText": "严格真异常 0\n\n当前没有需要立刻处理的异常",
+      "error": null,
+      "bodyHas18h": false,
+      "bodyHas24m": true,
+      "bodyHas2m": true
+    },
+    "l2_reskin": {
+      "title": "WEB_GAME_AI_RESKIN · AI BOARD",
+      "href": "http://127.0.0.1:42735/index.html#/t/WEB_GAME_AI_RESKIN",
+      "hash": "#/t/WEB_GAME_AI_RESKIN",
+      "hero": "← 执行指挥台\nWEB_GAME_AI_RESKIN\n运行中\n数据截至 · Asia/Shanghai\n2026-11-26 17:00:00",
+      "h1": "WEB_GAME_AI_RESKIN",
+      "pills": [
+        {
+          "className": "pill run",
+          "text": "运行中"
+        }
+      ],
+      "stamp": "数据截至 · Asia/Shanghai\n2026-11-26 17:00:00",
+      "brief": "核对本趟换皮预览的交付证据。v0.3",
+      "timeline": "本趟事件轨迹\n2 条\n11-26 16:36\n锁记录开工\n\nVERIFY_MAC\n\nRUNNING.lock\n11-26 16:58\nSTATUS\n\n启动收据\n\nSTATUS_VERIFY_MAC_START.md",
+      "clocks": [],
+      "appText": "← 执行指挥台\nWEB_GAME_AI_RESKIN\n运行中\n数据截至 · Asia/Shanghai\n2026-11-26 17:00:00\n核对本趟换皮预览的交付证据。v0.3\n本趟事件轨迹\n2 条\n11-26 16:36\n锁记录开工\n\nVERIFY_MAC\n\nRUNNING.lock\n11-26 16:58\nSTATUS\n\n启动收据\n\nSTATUS_VERIFY_MAC_START.md\n产物审视\n独立稿\n无\n机器门证据\n无\n截图\n无\n可试玩／成片\n无",
+      "bodyHas18h": false,
+      "bodyHas24m": false,
+      "bodyHas2m": false,
+      "error": null
+    }
+  },
+  "log": [
+    "LAUNCH: /usr/bin/google-chrome --remote-debugging-port=52401 --remote-debugging-address=127.0.0.1 --user-data-dir=/tmp/board_next_clockfix_chrome/headless_default --no-first-run --no-default-browser-check --disable-dev-shm-usage --disable-extensions --disable-background-networking --disable-sync --disable-translate --metrics-recording-only --safebrowsing-disable-auto-update --window-size=1440,1100 --headless=new --no-sandbox about:blank",
+    "DEBUG_OK: {\"Browser\": \"Chrome/156.0.8078.47\", \"File-Path-Style\": \"posix\", \"Protocol-Version\": \"1.3\", \"User-Agent\": \"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36\", \"V8-Version\": \"15.6.75.19\", \"WebKit-Version\": \"537.36 (@1d17a2e2ee147bb7d6ae2ab6abdb3a2510c17775)\", \"webSocketDebuggerUrl\": \"ws://127.0.0.1:52401/devtools/browser/9243a3d3-da45-4bd5-b23a-6c5379aac64d\"}",
+    "HOME_READY title=执行指挥台 · AI BOARD hash=#/",
+    "MAC_TEXT='Mac\\n运行中\\nWEB_GAME_AI_RESKIN\\n阶段 VERIFY_MAC\\n已跑 24 分钟\\n心跳 2 分钟前'",
+    "CLOCKS=[{\"kind\": \"elapsed\", \"time\": \"2026-11-26T16:36:00+08:00\", \"text\": \"已跑 24 分钟\", \"title\": \"2026-11-26 16:36:00 Asia/Shanghai\"}, {\"kind\": \"heartbeat\", \"time\": \"2026-11-26T16:57:40+08:00\", \"text\": \"心跳 2 分钟前\", \"title\": \"2026-11-26 16:57:40 Asia/Shanghai\"}]",
+    "L2_READY title=WEB_GAME_AI_RESKIN · AI BOARD hash=#/t/WEB_GAME_AI_RESKIN",
+    "L2_CLOCKS=[]",
+    "L2_18h=False 24m=False 2m=False",
+    "CHROME_EXIT rc=0",
+    "STDERR_TAIL:\n[2811921:2811945:1127/114242.600466:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[2811921:2811945:1127/114242.602650:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[2811921:2811945:1127/114242.602683:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[2811921:2811945:1127/114242.602693:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n\nDevTools listening on ws://127.0.0.1:52401/devtools/browser/9243a3d3-da45-4bd5-b23a-6c5379aac64d\n[2811921:2811945:1127/114242.684667:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[2811921:2811945:1127/114242.684689:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n[2811921:2811921:1127/114242.735001:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.Properties.GetAll: object_path= /org/freedesktop/UPower/devices/DisplayDevice: unknown error type: "
+  ]
+}

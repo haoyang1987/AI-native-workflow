@@ -1,0 +1,68 @@
+{
+  "schema_version": 3,
+  "generated_at": "2026-11-05T12:00:00+08:00",
+  "total": 10,
+  "passed": 10,
+  "cases": [
+    {
+      "id": "missing_exit",
+      "description": "状态要求 EXIT 但没有 EXIT 文件",
+      "passed": true,
+      "evidence": "alerts.type=missing_exit"
+    },
+    {
+      "id": "stale_lock",
+      "description": "running 锁心跳超过 90 分钟",
+      "passed": true,
+      "evidence": "alerts.type=heartbeat_timeout"
+    },
+    {
+      "id": "waiting_ask",
+      "description": "waiting_ask 超时不计残留",
+      "passed": true,
+      "evidence": "state4=等你拍板; no heartbeat_timeout"
+    },
+    {
+      "id": "capacity_retry",
+      "description": "running 锁记录满载重试",
+      "passed": true,
+      "evidence": "alerts.type=capacity_retry"
+    },
+    {
+      "id": "status_exit_conflict",
+      "description": "STATUS 与 EXIT 结论相反",
+      "passed": true,
+      "evidence": "alerts.type=status_exit_conflict"
+    },
+    {
+      "id": "unknown",
+      "description": "无法推出当前步骤时标未知",
+      "passed": true,
+      "evidence": "pipeline_step=未知"
+    },
+    {
+      "id": "multiple_running",
+      "description": "多个 RUNNING_* 锁全部进入 runs[]",
+      "passed": true,
+      "evidence": "runs[] length=2; newest running is primary"
+    },
+    {
+      "id": "no_taskboard",
+      "description": "S3 顶层不再输出 taskboard",
+      "passed": true,
+      "evidence": "top-level taskboard absent"
+    },
+    {
+      "id": "invalid_card_link",
+      "description": "card_link 不符合 render_cards 输入正则",
+      "passed": true,
+      "evidence": "validate_card_links rejects bad/link"
+    },
+    {
+      "id": "missing_task_html",
+      "description": "render 后缺对应 TASK.html",
+      "passed": true,
+      "evidence": "validate_card_links(require_html=True)"
+    }
+  ]
+}

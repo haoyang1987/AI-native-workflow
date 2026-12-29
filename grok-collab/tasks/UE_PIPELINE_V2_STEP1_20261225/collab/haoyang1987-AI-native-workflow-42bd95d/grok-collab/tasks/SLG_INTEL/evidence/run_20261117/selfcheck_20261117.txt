@@ -1,0 +1,58 @@
+SLG_INTEL 2026-11-17 阶段 B 自检
+结果：PASS
+执行时机器时间：2026-11-17T07:37:18.020379+08:00
+session：slg20261117_write；stage：write；hop=1；无转派
+
+PASS | 日报条数 | 7 条，目标 6–8 条
+PASS | 视频原型数 | 7 条；排除背景访谈、赛事祝贺片、剧情动画、商店快照与飞书录屏
+PASS | 正文编号与链接一一对应 | 正文顺序与 selection_audit.json 对齐
+PASS | 正文 1 四行齐 | 四个字段各一行
+PASS | 正文 1 内容格式 | 事实行含短标签链接；课题、用途、岗位、拍板值齐全
+PASS | 正文 2 四行齐 | 四个字段各一行
+PASS | 正文 2 内容格式 | 事实行含短标签链接；课题、用途、岗位、拍板值齐全
+PASS | 正文 3 四行齐 | 四个字段各一行
+PASS | 正文 3 内容格式 | 事实行含短标签链接；课题、用途、岗位、拍板值齐全
+PASS | 正文 4 四行齐 | 四个字段各一行
+PASS | 正文 4 内容格式 | 事实行含短标签链接；课题、用途、岗位、拍板值齐全
+PASS | 正文 5 四行齐 | 四个字段各一行
+PASS | 正文 5 内容格式 | 事实行含短标签链接；课题、用途、岗位、拍板值齐全
+PASS | 正文 6 四行齐 | 四个字段各一行
+PASS | 正文 6 内容格式 | 事实行含短标签链接；课题、用途、岗位、拍板值齐全
+PASS | 正文 7 四行齐 | 四个字段各一行
+PASS | 正文 7 内容格式 | 事实行含短标签链接；课题、用途、岗位、拍板值齐全
+PASS | 视频可打开：Topdeck Automat | 观看页 HTTP 200、视频 ID/标题一致、可播放状态 OK；不等于实机或逐帧核验
+PASS | 视频可打开：Clicky Islands | 观看页 HTTP 200、视频 ID/标题一致、可播放状态 OK；不等于实机或逐帧核验
+PASS | 视频可打开：Dungeonbound | 观看页 HTTP 200、视频 ID/标题一致、可播放状态 OK；不等于实机或逐帧核验
+PASS | 视频可打开：Bannerlings | 观看页 HTTP 200、视频 ID/标题一致、可播放状态 OK；不等于实机或逐帧核验
+PASS | 视频可打开：Order of Battle: World War II | 观看页 HTTP 200、视频 ID/标题一致、可播放状态 OK；不等于实机或逐帧核验
+PASS | 视频可打开：Surviving Mars: Relaunched | 观看页 HTTP 200、视频 ID/标题一致、可播放状态 OK；不等于实机或逐帧核验
+PASS | 视频可打开：Steam Auto-Battler RPG Fest | 观看页 HTTP 200、视频 ID/标题一致、可播放状态 OK；不等于实机或逐帧核验
+PASS | 有无禁用表述 | 正文无禁用表述
+PASS | 开头与缺口说明 | 开头为两句今日结论；本轮数量达标，无须写数量缺口，源级缺口在附录
+PASS | 正文不含附录内容 | 分数、统计、理论编号、配置 SHA 未混入正文
+PASS | 去重 | 已对 11-16 日报 8 条、already_listed、全部 prior_reports 及 weekly_candidates 按视频 ID 与作品名核对，无命中
+PASS | 同对象聚簇 | YouTube 与 Steam 说明合并为同一作品；合集不拆条
+PASS | 附录六节 | 固定六节齐全，名称和顺序一致
+PASS | 事实假设待验证分开 | 原文摘录节分别列出事实、假设与待验证
+PASS | 理论逐项检查 | 实际使用编号已列；其余逐项说明原因，6/9/11/12 的边界明确
+PASS | 停用源位置 | 停用源只在附录未采到的源中出现，无内容条目
+PASS | 登录态源未采 | 登录态源均标未采；本地收件未冒充平台采集
+PASS | 飞书引用边界 | 飞书仅列周一待办；未改写结论，未计视频原型
+PASS | UTF-8 与链接：slg_intel_20261117.md | UTF-8 无 BOM；外链全部为可点击短标签，无裸 URL
+PASS | UTF-8 与链接：slg_intel_20261117_appendix.md | UTF-8 无 BOM；外链全部为可点击短标签，无裸 URL
+PASS | 配置 SHA：filter_rules.yaml | 版本 0.2；Python 实算 9280490b54f3200cddb0622ee3f7f224ed8ae03fadf66199a53e016f114fd4da；与 BRIEF 一致
+PASS | 配置 SHA：sources.yaml | 版本 0.4；Python 实算 a11456c217cf618da96340d31d043fa99b4cb5d9efc83b2a4f9239b058806b09；与 BRIEF 一致
+PASS | 配置 SHA：video_sources_v1.md | 版本 v1；Python 实算 90ca42796139e86b9f5056e9bb5a5a1ea468b62799794a8bbf3af6d1417f41b0；与 BRIEF 一致
+PASS | 配置 SHA：video_sources_scan_rules_v1.md | 版本 v1；Python 实算 d27dc1f89cb6367827043f5158e038ccd2e0125974951c70aff476620252d58c；与 BRIEF 一致
+PASS | 配置 SHA：FORMAT_v3.md | 版本 v3；Python 实算 65d05f3329dc1f7658954b362a02b3b16328ff47b29e426ef292e1a6800c5731；与 BRIEF 一致
+PASS | 分数与等级 | 五维范围、合计、分级及 actionable_gate 已核；无高分但不满足 S 的模糊案例
+PASS | 源级统计对账 | 57 条已抓 = 7 条入报 + 50 条未入报；非来源成效数字，系本轮逐条计数
+PASS | 视频窗口 | 入选视频均处于阶段 A 的冻结窗口
+PASS | 商店变化只留周一 | GP 已知变化仅日期/版本；正文未用商店快照补条
+PASS | 只读输入完整性 | 421 份只读文件前后 SHA 一致，未新增或删改 inputs/raw
+PASS | 未误写周报 | 未生成任何 slg_weekly_*.md；inputs 中历史周报仅作去重只读
+
+审阅边界：链接可打开已经核验；正文机制事实采用已抓说明归属表述，未宣称实机、逐帧核看或效果验证。
+附录飞书等未访问链接只核短标签格式，保持未核实，不计视频原型。
+本轮仅访问已抓候选的观看页；未补抓、登录、下载视频、发消息、上传或发布。
+本自检所有项通过后才写入；退出凭证由 Python 对实际交付文件计算 SHA256。

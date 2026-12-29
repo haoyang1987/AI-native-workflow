@@ -1,0 +1,62 @@
+﻿你是公司 PC 上的 Codex，只执行 K2_006A01 灰模 G3_PHYS（24–40s，S07–S09）。只读 BRIEF.md、_rules/AGENTS.md 第6节、_rules/K2.md，以及 BRIEF 写明的流程 skill 口径（codex-dispatch、blender-greybox-delivery）。不要读 TASK 历史。不要等/sleep 轮询；本会话做完本阶段。hop=1。
+
+工作目录 W = C:\Users\Administrator\k2_replica\K2_006A01_greybox_g3_phys
+工作文件只有 W\work\K2_006A01_greybox_g3_phys.blend（runner pre 已从已核收 G2_PHYS 工作复制件终态拷入，含 work\assets\C18\；起始 sha256 必须是 b0f288932903bc92e86982678b711ffafc108e2e4eb6f98e6b447f6c6fc66ece；先核 SHA 再改）。只改本树。
+
+禁止写入或改动：
+- 母版 C:\Users\Administrator\k2_scn01\v3e_r9_build\（assembled 必须保持 9d32328b6c68c8a09e7b6b36d3581d5cc3a88db9826c6d19e51ca07fefd8d297，modules 必须保持 17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399）
+- 旧目录 K2_006A01_greybox_g1、greybox_g1_phys、greybox_g2、greybox_g2_phys、greybox_g3（含已核收 blend/EXIT/成片）
+- K2_007A01 任何目录、KOA_18149U01、SCN01 MCP r2
+- 已作废的 STITCH 目录
+- 不上传、不发布（C14）；不开 Seedance；不拼 0–40s；不渲 24s 之前；不改 CONFIG 数值；不改 ~/.codex/config.toml。
+
+本阶段目标（浩洋 2026-11-13 16:41：「006 的 9–40 秒按同口径开改」；本阶段只做 24–40s）：成片相机与参考片一致的斜俯视透视跟拍（禁止正下方 ORTHO），砸墙改为可见刚体碎裂而不是隐藏墙体。沿用 G1_PHYS / 已过 G2_PHYS 口径。不要用旧 G3（正下方 ORTHO、砸墙多为隐藏）作起点或参考做法。不要把 G1/G2 机位抄到本段。
+
+Jarvis 本轮两点（必须遵守）：
+① 去重后的 22 件砸墙对象按已批名单全做（跨镜同一对象只在较早一镜砸开并保持破碎，不得后一镜再砸）。独有对象：S07 六件（WALL_STR_2M_INST_058、059、060、061、DOOR_SINGLE_INST_002、WALL_STR_2M_INST_054）；S08 新增 055、056、057、064、065、066、042；S09 新增 043–050、063。不得误砸名单外对象（含 S07 母版清单里的 DOOR_SINGLE_INST_001，它不在要砸名单）。
+② S09 的桶/链爆炸不加新的砸对象：不在已批 walls_to_smash 内，不得另增砸对象；有可复用灰模占位可用并写入 STATUS，无则只留锚点，不作正式爆炸特效。
+
+冻结路线（不得改；穿插=0 优先，局部微调写入 STATUS）：
+S07 英雄 [11.5, 21.0]→[10.0, 24.0]
+S08 [10.0, 24.0]→[7.0, 27.5]
+S09 [7.0, 27.5]→[1.0, 19.5]
+24s 接缝按已批 shotlist：S06 结束 hero_end_xy=[36.2, 12.0]（L10 仓库），S07 开始 hero_start_xy=[11.5, 21.0]（L11 警局楼板），属 L10→L11 切镜，不是连续步行。禁止为「接上」而新造一条穿过实体的连接动线，也不得改 0–24s 已核 G1_PHYS / G2_PHYS 动画。保留 9s、24s 切镜。
+
+相机硬门：成片相机必须是斜俯视透视跟拍，气质对齐参考片 24–40s（W\ref\1614_3588154883786494088.mp4，sha256=42b4b556de141650619f554216766f2009a2b0a81eb9759b12ba24e71797f671）。并排图两侧都应是斜俯视。布局 shotlist 的 ORTHO 只用于俯视验收图，禁止当成本阶段成片相机。写出 qa\camera_vs_ref.json，必须含字段：
+  film_camera_class（字符串，不得含 ortho；建议 oblique_perspective_follow）
+  is_straight_down_ortho（必须为 false）
+  可选 shots[]，每项同样两个字段，并写关键参数与和参考的差异。
+
+物理硬门：要砸对象在砸前须是完整墙段或完整门（不得直接用现成缺口），命中后用刚体碎块崩开并落地，肉眼可见，禁止只隐藏/切开而不出碎块。链球（本段为双头）命中要有可见反馈；本段时间窗外不得砸其他对象。仅这些对象、仅在所属分镜时间窗内可砸：
+  S07 24–28s：WALL_STR_2M_INST_058、059、060、061、DOOR_SINGLE_INST_002、WALL_STR_2M_INST_054
+  S08 28–33s：WALL_STR_2M_INST_054、055、056、057、064、065、066、DOOR_SINGLE_INST_002、WALL_STR_2M_INST_042
+  S09 33–40s：WALL_STR_2M_INST_042、043、044、045、046、047、048、049、050、063、064、065
+上列省略前缀的编号均指 WALL_STR_2M_INST_0xx。先查 C18，有可复用破碎件则用，无则灰色碎块占位并写入 STATUS。狱警/骷髅被击飞可做简化刚体，写入 STATUS。
+开工前先查 C18：双头链球复用 G2_PHYS 已建 G2_DoubleHeadFlail_Placeholder（只读复制到本树，不写回 G2_PHYS 树）；不得把 G1_PHYS 单头占位改称双头，也不得拿旧 G2/G3 的 K2G2_DoubleHeadFlail_Placeholder 冒充本阶段已有物理链球。英雄/骷髅优先复用 G2_PHYS 已载入资产。救援标记若资产库没有，用无贴图灰模占位并写入 STATUS。S09 提取点用 R9_VEHICLE_INST_04，pickup_xy=[-2.0, 13.0] 按 shotlist 标出；是否改放到北侧道路保持待验证、无新证据不得替换。缺失写入 STATUS。
+
+穿插：hits 必须为 0。被砸碎的墙段要从静态固体里退出。动态碎块不要放进胶囊体固体 BVH，但仍要与地面和未砸墙碰撞。写 qa\K2_006A01_g3_phys_collision_summary.json（含 hits）+ 逐帧 CSV（qa\K2_006A01_g3_phys_collision_frames.csv）。
+
+成片规格：16.0s / 480 帧 / 30fps / 800×1000，路径 out\K2_006A01_g3_phys_L11.mp4，H.264，无音轨，内容为参考时间轴 24–40s（Blender 721–1200 帧），不要先拼 G1_PHYS / G2_PHYS。
+
+还要交付（EXIT 证据共 28 项，check 名与路径须与 BRIEF §4 一致）：
+- 俯视 out\K2_006A01_g3_phys_top_S07.png、_S08、_S09、_overview（俯视验收可用 ORTHO，与成片相机分开；路径只穿过本镜「要砸」的墙）
+- 并排 out\compare\K2_006A01_g3_phys_S07_sidebyside.png、_S08、_S09（两边须同为斜俯视）
+- qa\greybox_review.json、qa\camera_vs_ref.json、qa\base_sha_before.json、qa\base_sha_after.json（须含母版 assembled 与 modules sha）
+- qa\physics_events.json、qa\physics_bake_summary.json、qa\physics_replay_check.json、qa\frame_consistency.json、qa\camera_visual_review.json、qa\input_locks.json、qa\c18_asset_search.json
+- qa\keyframe_contact.png、qa\small_screen_contact.png
+- qa\g5_playback.json 与 qa\g5_playback\start.png、end.png
+- 工作 blend、STATUS.md（简体中文，UTF-8，回读无 ?；session 写本会话真实 id，不要 unknown，也不要写成 G2_PHYS 会话号）
+
+G5 实时静音回放为硬项：必须用已放好的 W\ref\run_live_playback.py（不要另写替代脚本）。命令：
+C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe W\ref\run_live_playback.py --expected-sha256 <成片全长sha> --session-id <本会话真实 id>
+脚本使用 ffplay（-an -volume 0 -sync video -noframedrop -autoexit），可见窗口、静音、1.0x、不跳播，墙钟 ≥16.0s，写 qa\g5_playback.json，silent_playback.performed 必须为 true。脚本对 ffplay 设超时（墙钟+60s 后结束它并如实记录）。回放结束后必须确认 ffplay 已退出再收尾，收尾后不要留任何子进程（上轮教训：窗口没自关导致 Codex 完成后仍挂着、runner 不收尾）。环境拒绝就如实写 FAIL，不得用解码或连帧图冒充，不开 Fin-only，不要为 G5 去杀其他任务进程。
+
+MCP：宿主已由 pre 在 127.0.0.1:9876 拉起，只连本工作复制件。缓存键用 bpy.app.driver_namespace['k2_g3_phys']。不要再开第二个 Blender。不要杀其他任务或遗留进程（ChatGPT/Codex 桌面、Echo、pid 20640/36816 等）。Python 用 C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe；ffmpeg/ffprobe/ffplay 用 WinGet Links 绝对路径。Blender 是 5.2：C:\Program Files\Blender Foundation\Blender 5.2\blender.exe。需要命令行跑 Blender 时用 --background --factory-startup 并写日志到 W\logs。MCP 超时 180s，重活分块；Workbench 不可用时用纯灰 + EEVEE。
+
+灰模口径：无贴图灰阶，禁 ImageTexture，禁「贴图去色」；UI/FX 只留锚点。
+
+EXIT：写 W\EXIT_G3_PHYS.json，stage 必须是 "G3_PHYS"。session 必须用本会话 HEADER 里的真实 session id，禁止 unknown，禁止复用 G2_PHYS 的 session。一次写成合法 UTF-8 无 BOM JSON。须含上述 28 项证据。写完后跑官方校验器：
+powershell -NoProfile -ExecutionPolicy Bypass -File W\_runner\validate_exit.ps1 -Root W -Phase G3_PHYS -SessionStart <W\logs\SESSION_G3_PHYS_START.txt 里的时间>
+校验器会在覆盖前备份 EXIT。不要自己另写一套校验去覆盖官方结果。注意：runner finally 里会再跑一次同一校验器并覆写 validation.json，这是预期行为，不要因此再改 EXIT 或重写校验器。未完成不要写 PASS，不要 Fin-only 充数。将近 1.5 小时或约 150 次调用须在完整子交付处收尾，不续旧会话。
+
+不要做 Seedance，不要拼旧成片，不要开 007 / KOA / SCN01 任何阶段。

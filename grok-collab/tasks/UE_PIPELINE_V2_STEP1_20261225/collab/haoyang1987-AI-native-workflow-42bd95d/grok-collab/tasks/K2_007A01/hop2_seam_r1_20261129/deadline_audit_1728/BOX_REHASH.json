@@ -1,0 +1,385 @@
+{
+  "audited_at": "2026-11-29T17:35:00+08:00",
+  "timezone": "Asia/Shanghai",
+  "session": "01a2264b-3225-7262-a15f-51d6b54a93f5",
+  "hop": 2,
+  "exit_result": "FAIL",
+  "official_stitch_exit": "PASS",
+  "g5": "PASS",
+  "evidence_check": {
+    "match": 38,
+    "mismatch": 0,
+    "missing": 0,
+    "total": 38
+  },
+  "files": [
+    {
+      "check": "正式全片",
+      "path": "out/K2_007A01_v0_full_seam_r1.mp4",
+      "expected": "f9ceeb5f178069db3f1ceb0b4179d81d746b4b89ccc885c354e34cd5d1e8070a",
+      "bytes": 32423725,
+      "got": "f9ceeb5f178069db3f1ceb0b4179d81d746b4b89ccc885c354e34cd5d1e8070a",
+      "status": "MATCH"
+    },
+    {
+      "check": "已过门的新 S07",
+      "path": "out/K2_007A01_v0_S07_seam_r1.mp4",
+      "expected": "45915ec71b3c0eeb3de58282cc3e0cef46de44848496e1c0d5d06ede11b06709",
+      "bytes": 10975555,
+      "got": "45915ec71b3c0eeb3de58282cc3e0cef46de44848496e1c0d5d06ede11b06709",
+      "status": "MATCH"
+    },
+    {
+      "check": "可编辑工作副本",
+      "path": "work/K2_007A01_seam_r1.blend",
+      "expected": "112b9f0735b29bf3d5c79023d21b8d78364c81d4ca7e5355e34a5cba9fac1d22",
+      "bytes": 64545159,
+      "got": "112b9f0735b29bf3d5c79023d21b8d78364c81d4ca7e5355e34a5cba9fac1d22",
+      "status": "MATCH"
+    },
+    {
+      "check": "开工全量输入 SHA",
+      "path": "qa/hop2/base_sha_before.json",
+      "expected": "97450e403817b2a78a87614784f5d5ff0c14a2fd8e12bf75da42c1c530f64bdf",
+      "bytes": 6423,
+      "got": "97450e403817b2a78a87614784f5d5ff0c14a2fd8e12bf75da42c1c530f64bdf",
+      "status": "MATCH"
+    },
+    {
+      "check": "出片后输入 SHA",
+      "path": "qa/hop2/base_sha_after.json",
+      "expected": "43b3cdeab636282c81c2d1eefed600f1acd3848c798843196353d998aa5357fc",
+      "bytes": 6412,
+      "got": "43b3cdeab636282c81c2d1eefed600f1acd3848c798843196353d998aa5357fc",
+      "status": "MATCH"
+    },
+    {
+      "check": "执行机、会话与官方宿主",
+      "path": "qa/hop2/production_host.json",
+      "expected": "dbff640fb7b5bbe2a0f83a9a008ccecbbadd79d38c38765e606b72beff0d15ba",
+      "bytes": 748,
+      "got": "dbff640fb7b5bbe2a0f83a9a008ccecbbadd79d38c38765e606b72beff0d15ba",
+      "status": "MATCH"
+    },
+    {
+      "check": "Blender 后台渲染日志",
+      "path": "logs/hop2/blender_s07.log",
+      "expected": "50a391646786b1a4c90bd3ffee15901c55f2d5b4ca0e2f66abcf556dba93344f",
+      "bytes": 7358,
+      "got": "50a391646786b1a4c90bd3ffee15901c55f2d5b4ca0e2f66abcf556dba93344f",
+      "status": "MATCH"
+    },
+    {
+      "check": "Blender 最终渲染范围",
+      "path": "qa/hop2/render_final_result.json",
+      "expected": "1d17de1268cf08950a80cc297bcdc3493a2ee0965f0efa6c595ff41cfb1af12f",
+      "bytes": 134,
+      "got": "1d17de1268cf08950a80cc297bcdc3493a2ee0965f0efa6c595ff41cfb1af12f",
+      "status": "MATCH"
+    },
+    {
+      "check": "接缝段先行验收",
+      "path": "qa/hop2/S07_GATE.json",
+      "expected": "1d6aacad5808363acb2023906af417cb0c135d90ca6d88211e05ca91ddef8d64",
+      "bytes": 1636,
+      "got": "1d6aacad5808363acb2023906af417cb0c135d90ca6d88211e05ca91ddef8d64",
+      "status": "MATCH"
+    },
+    {
+      "check": "S07 视频规格",
+      "path": "qa/hop2/ffprobe_S07.json",
+      "expected": "3603533b83915510166e184e16b0fa5816a93c2a4995cdb059c3800b6dfa778c",
+      "bytes": 2330,
+      "got": "3603533b83915510166e184e16b0fa5816a93c2a4995cdb059c3800b6dfa778c",
+      "status": "MATCH"
+    },
+    {
+      "check": "全片视频规格",
+      "path": "qa/hop2/ffprobe_full.json",
+      "expected": "b4103973531acd155c3691a35f5324b14e0e186367e66dde73137a5e38e8eb3f",
+      "bytes": 2334,
+      "got": "b4103973531acd155c3691a35f5324b14e0e186367e66dde73137a5e38e8eb3f",
+      "status": "MATCH"
+    },
+    {
+      "check": "闭合参考帧与编码交接",
+      "path": "qa/hop2/S07_codec.json",
+      "expected": "7cc5bd114bd4416e0715596e6821ded3f7eeaaf7781429477c6a9d544d1b7f13",
+      "bytes": 384,
+      "got": "7cc5bd114bd4416e0715596e6821ded3f7eeaaf7781429477c6a9d544d1b7f13",
+      "status": "MATCH"
+    },
+    {
+      "check": "冻结片段流拷及逐帧解码汇总",
+      "path": "qa/hop2/STITCH_provenance.json",
+      "expected": "0d0b9c052e3ce18dddacf433a5903948e4730496a684cdc01e3de1c09b85b39c",
+      "bytes": 884,
+      "got": "0d0b9c052e3ce18dddacf433a5903948e4730496a684cdc01e3de1c09b85b39c",
+      "status": "MATCH"
+    },
+    {
+      "check": "全片逐帧双 SHA 表",
+      "path": "qa/hop2/full_frame_provenance.csv",
+      "expected": "30fc223888c83fa6282ecf4a2801fc96c283fd7b2e7a45c1c0ae0deb2e92d4b8",
+      "bytes": 427575,
+      "got": "30fc223888c83fa6282ecf4a2801fc96c283fd7b2e7a45c1c0ae0deb2e92d4b8",
+      "status": "MATCH"
+    },
+    {
+      "check": "软件与 D3D11 硬解比对",
+      "path": "qa/hop2/hardware_decode.json",
+      "expected": "622e285955e01c9dae29c69fe100d1845ceda005f1dc7a4d708bbc1a19c67e87",
+      "bytes": 811,
+      "got": "622e285955e01c9dae29c69fe100d1845ceda005f1dc7a4d708bbc1a19c67e87",
+      "status": "MATCH"
+    },
+    {
+      "check": "S07 穿插、主角线、向心位移及相机锁",
+      "path": "qa/hop2/S07_collision_summary.json",
+      "expected": "8b0fd2689d85233922b43fe477e1f38150f23be85365c879c3d56b152af2aa8b",
+      "bytes": 11215,
+      "got": "8b0fd2689d85233922b43fe477e1f38150f23be85365c879c3d56b152af2aa8b",
+      "status": "MATCH"
+    },
+    {
+      "check": "180 帧碰撞与动线明细",
+      "path": "qa/hop2/S07_collision_frames.csv",
+      "expected": "a9a7fe2016561e4eece9c37699ccacb157a06d1a0527de8924ac13dc10c20384",
+      "bytes": 27352,
+      "got": "a9a7fe2016561e4eece9c37699ccacb157a06d1a0527de8924ac13dc10c20384",
+      "status": "MATCH"
+    },
+    {
+      "check": "前排受击移除与后排前压",
+      "path": "qa/hop2/S07_motion.json",
+      "expected": "5b83730a0514f41093cfbbb6a365470046e286271cfb6927586fbce1d966d5f6",
+      "bytes": 344,
+      "got": "5b83730a0514f41093cfbbb6a365470046e286271cfb6927586fbce1d966d5f6",
+      "status": "MATCH"
+    },
+    {
+      "check": "S07 俯视动线",
+      "path": "qa/hop2/S07_topview.png",
+      "expected": "5c58a33e5b9cdf64f55b622e7e9c8f2b2783126727cd2315c9f45f36d1e54216",
+      "bytes": 59516,
+      "got": "5c58a33e5b9cdf64f55b622e7e9c8f2b2783126727cd2315c9f45f36d1e54216",
+      "status": "MATCH"
+    },
+    {
+      "check": "首帧武器门投影和巨怪边界",
+      "path": "qa/hop2/opening_geometry.json",
+      "expected": "ac9efe4aae194e4532ceef05065185fe61c167c5c968c526b351f4156e0b869d",
+      "bytes": 2052,
+      "got": "ac9efe4aae194e4532ceef05065185fe61c167c5c968c526b351f4156e0b869d",
+      "status": "MATCH"
+    },
+    {
+      "check": "尸潮距离、灰阶材质与轨迹取样",
+      "path": "qa/hop2/shot_evidence.json",
+      "expected": "4faaf9558af5b2d23614277f427c17344515ce70d0a7b8a3504c44a9be068c60",
+      "bytes": 54067,
+      "got": "4faaf9558af5b2d23614277f427c17344515ce70d0a7b8a3504c44a9be068c60",
+      "status": "MATCH"
+    },
+    {
+      "check": "冻结机位与镜头参数",
+      "path": "qa/hop2/camera_shots.csv",
+      "expected": "2a014c8935f8776600a25df1704fbe19045494e7d9caa22bf5d56f1aee44b0a2",
+      "bytes": 2113,
+      "got": "2a014c8935f8776600a25df1704fbe19045494e7d9caa22bf5d56f1aee44b0a2",
+      "status": "MATCH"
+    },
+    {
+      "check": "第 781 帧修复对照",
+      "path": "qa/hop2/S07_opening_reference.png",
+      "expected": "53602be98944f7ab29042b150f74842219adcf9261f7ec83cc44042391ac4381",
+      "bytes": 247604,
+      "got": "53602be98944f7ab29042b150f74842219adcf9261f7ec83cc44042391ac4381",
+      "status": "MATCH"
+    },
+    {
+      "check": "26 秒接缝两侧",
+      "path": "qa/hop2/S07_seam_26s.png",
+      "expected": "629a06b32cc4917e4f35edd6a3fcaabd402f99fe30552a0a874e84c3627a6767",
+      "bytes": 330484,
+      "got": "629a06b32cc4917e4f35edd6a3fcaabd402f99fe30552a0a874e84c3627a6767",
+      "status": "MATCH"
+    },
+    {
+      "check": "32 秒接缝两侧",
+      "path": "qa/hop2/S07_seam_32s.png",
+      "expected": "d9acc9cd49aac4cf1c79dad1b1b073bc785bdeaaab88d46c19a52e68124b1f42",
+      "bytes": 294046,
+      "got": "d9acc9cd49aac4cf1c79dad1b1b073bc785bdeaaab88d46c19a52e68124b1f42",
+      "status": "MATCH"
+    },
+    {
+      "check": "正式全片两切点对照",
+      "path": "qa/hop2/full_cut_comparison.png",
+      "expected": "8ab6a9a0fa656117127a830e84d5a469898e1aa4df0000428975aee257f36b0b",
+      "bytes": 463255,
+      "got": "8ab6a9a0fa656117127a830e84d5a469898e1aa4df0000428975aee257f36b0b",
+      "status": "MATCH"
+    },
+    {
+      "check": "接缝相邻帧及 RG6 同帧差值",
+      "path": "qa/hop2/S07_seam_image_metrics.json",
+      "expected": "049a6ad02bb941fca866afe764c1f2a18fe2ec3490c776cfc7e4b19fe3146436",
+      "bytes": 675,
+      "got": "049a6ad02bb941fca866afe764c1f2a18fe2ec3490c776cfc7e4b19fe3146436",
+      "status": "MATCH"
+    },
+    {
+      "check": "S07 静音播放记录",
+      "path": "qa/hop2/ffplay_s07.json",
+      "expected": "eeb551ccb3cf97ed2e7131a89b8a9288fdb961b712b963d3d581308d1f443a12",
+      "bytes": 1676,
+      "got": "eeb551ccb3cf97ed2e7131a89b8a9288fdb961b712b963d3d581308d1f443a12",
+      "status": "MATCH"
+    },
+    {
+      "check": "S07 实际小屏窗口",
+      "path": "qa/hop2/ffplay_s07_private_window.png",
+      "expected": "38b27aca92d1b5b744a74a6985a93c02e08287115422735878c4cc44217dc633",
+      "bytes": 122045,
+      "got": "38b27aca92d1b5b744a74a6985a93c02e08287115422735878c4cc44217dc633",
+      "status": "MATCH"
+    },
+    {
+      "check": "S07 联系表",
+      "path": "qa/hop2/S07_contact.png",
+      "expected": "178c97179b4797eb48cf1497bbb1cd202c0a88ecd82f74c5fa25e81ed1e19a0e",
+      "bytes": 701013,
+      "got": "178c97179b4797eb48cf1497bbb1cd202c0a88ecd82f74c5fa25e81ed1e19a0e",
+      "status": "MATCH"
+    },
+    {
+      "check": "S07 观感复核",
+      "path": "qa/hop2/S07_visual_review.json",
+      "expected": "bb9ea407c7f7661d275df9a6280e4d8586a709dddc48e3fc6e68ad24bdb596ec",
+      "bytes": 1087,
+      "got": "bb9ea407c7f7661d275df9a6280e4d8586a709dddc48e3fc6e68ad24bdb596ec",
+      "status": "MATCH"
+    },
+    {
+      "check": "G5 三项",
+      "path": "qa/greybox_review.json",
+      "expected": "ada7fd5e305c5f11e407ac38e038fa810aed2670a8fa10aab64b6d5f4ad86841",
+      "bytes": 1592,
+      "got": "ada7fd5e305c5f11e407ac38e038fa810aed2670a8fa10aab64b6d5f4ad86841",
+      "status": "MATCH"
+    },
+    {
+      "check": "全片静音播放记录",
+      "path": "qa/hop2/ffplay_full.json",
+      "expected": "d1b27fb8972baa7e63cb79e243b8a4b2971b88ecd878dcdff9b8ea6fe989b4bf",
+      "bytes": 3246,
+      "got": "d1b27fb8972baa7e63cb79e243b8a4b2971b88ecd878dcdff9b8ea6fe989b4bf",
+      "status": "MATCH"
+    },
+    {
+      "check": "全片 ffplay 日志",
+      "path": "logs/hop2/ffplay_full.log",
+      "expected": "2475dd0dfc1181705622041ec688c181ec23095e5e4aa2652b374fa74ff6cb6f",
+      "bytes": 653648,
+      "got": "2475dd0dfc1181705622041ec688c181ec23095e5e4aa2652b374fa74ff6cb6f",
+      "status": "MATCH"
+    },
+    {
+      "check": "全片实际小屏窗口留帧",
+      "path": "qa/hop2/ffplay_full_private_window.png",
+      "expected": "f1ee47659a2eda4725533d8eb256ab3149b04471e4aac4c2a52eeedaac89f56b",
+      "bytes": 371936,
+      "got": "f1ee47659a2eda4725533d8eb256ab3149b04471e4aac4c2a52eeedaac89f56b",
+      "status": "MATCH"
+    },
+    {
+      "check": "G5 全片关键帧",
+      "path": "qa/hop2/G5_full_contact.png",
+      "expected": "b60f105a545bd0105fbd5a984063836f26c4b6336de3460885a95cf90be9b726",
+      "bytes": 698935,
+      "got": "b60f105a545bd0105fbd5a984063836f26c4b6336de3460885a95cf90be9b726",
+      "status": "MATCH"
+    },
+    {
+      "check": "全片 S07–S10 参考对照",
+      "path": "qa/hop2/full_shot_reference.png",
+      "expected": "478bd342ca62d6d6122cdffbddad8ebc8527e3e0be36a623d88263bf0eeb9130",
+      "bytes": 324272,
+      "got": "478bd342ca62d6d6122cdffbddad8ebc8527e3e0be36a623d88263bf0eeb9130",
+      "status": "MATCH"
+    },
+    {
+      "check": "中文 STATUS UTF-8 回读",
+      "path": "STATUS.md",
+      "expected": "e4a97d6399a13b754d558c3e27c56193f4fe6030025ab1c5db5f0d5ea6a40488",
+      "bytes": 7781,
+      "got": "e4a97d6399a13b754d558c3e27c56193f4fe6030025ab1c5db5f0d5ea6a40488",
+      "status": "MATCH"
+    }
+  ],
+  "ffprobe": {
+    "K2_007A01_v0_full_seam_r1.mp4": {
+      "ffprobe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 720,
+            "height": 900,
+            "r_frame_rate": "30/1",
+            "avg_frame_rate": "30/1",
+            "duration": "50.833333",
+            "nb_frames": "1525"
+          }
+        ],
+        "format": {
+          "nb_streams": 1,
+          "duration": "50.833333",
+          "size": "32423725",
+          "bit_rate": "5102750"
+        }
+      },
+      "sha256": "f9ceeb5f178069db3f1ceb0b4179d81d746b4b89ccc885c354e34cd5d1e8070a",
+      "bytes": 32423725,
+      "stderr": "",
+      "rc": 0
+    },
+    "K2_007A01_v0_S07_seam_r1.mp4": {
+      "ffprobe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 720,
+            "height": 900,
+            "r_frame_rate": "30/1",
+            "avg_frame_rate": "30/1",
+            "duration": "6.000000",
+            "nb_frames": "180"
+          }
+        ],
+        "format": {
+          "nb_streams": 1,
+          "duration": "6.000000",
+          "size": "10975555",
+          "bit_rate": "14634073"
+        }
+      },
+      "sha256": "45915ec71b3c0eeb3de58282cc3e0cef46de44848496e1c0d5d06ede11b06709",
+      "bytes": 10975555,
+      "stderr": "",
+      "rc": 0
+    }
+  },
+  "copied_exit_sha256": "9e9b93d6864476928f24a140cbbab113b492b17019552d8902c8c6c192d8e0b2",
+  "copied_status_sha256": "e4a97d6399a13b754d558c3e27c56193f4fe6030025ab1c5db5f0d5ea6a40488",
+  "copied_gate_sha256": "9885b9f22a129ba8d8f0f9abb66bd82ae808ec8a65baa7039c31b65f3fa92463",
+  "prev_gate_exit_sha256": "8b1cc422a351888f5cb4d5d5435d604b111c1df99d20eb3dbcf88f5064af40ef"
+}

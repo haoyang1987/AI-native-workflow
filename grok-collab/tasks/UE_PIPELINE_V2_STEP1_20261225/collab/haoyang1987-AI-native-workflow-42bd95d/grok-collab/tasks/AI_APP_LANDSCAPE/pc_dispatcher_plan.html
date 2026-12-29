@@ -1,0 +1,570 @@
+<meta charset=utf-8>
+<h1 id="pc-v31-agent-autoloop">调度下沉到 PC 方案 <strong>v3.1</strong>（并入 agent-autoloop｜只出方案）</h1>
+<ul>
+<li>v1：2026-11-05 14:05 Asia/Shanghai；v2：14:12；v3：14:27；<strong>v3.1：2026-11-05 14:56 Asia/Shanghai</strong>（Jarvis 14:5x 定，经岗位写入；v3 备份 <code>/tmp/pc_dispatcher_plan_v3.md</code>）</li>
+<li><strong>v3.1 改动摘要</strong>：①PC→box 的 TASK.md 同步已定走 GitHub <code>grok/collab</code>：中台只往 <code>inbox/</code> 提交回收文件，Jarvis 合进 TASK.md，中台不直写 TASK.md；②Jarvis「飞书拍板回传」webhook 为普通 JSON，可接 <code>task</code>/<code>raw_path</code>/<code>summary</code>，装机时发一条测试；③企业自建应用 / 发送 scope / 长连接出网 / 浩洋 open_id 改为「装机现场核对」，从 §10 待验证移出。§9、§10、§12 随之更新。</li>
+<li><strong>v3 改动摘要</strong>：新增 §12「飞书派单」——中台从「只推不收」改为「可收单、可回收」，和公司 PC 试点 K2_002P01 一起装。①收单首选飞书长连接（lark-oapi，无需公网），回调方式作备选（Cloudflare Tunnel）；②固定派单格式，缺字段/要判断的一律走 webhook 叫醒 Jarvis 拆单，脚本不猜；③按钮/回复写回 TASK.md「飞书回收」段，按 message_id 防重；④只认浩洋 open_id、私聊、去重，高风险单二次确认卡；⑤权限与事件清单。§1、§2、§6、§9、§10、§11 随之更新。</li>
+<li>v2 改动摘要：①试点改到公司 PC（BJQJPC-0853），时长 3 天，推荐任务改为 K2_002P01，备选 K2_SCN01（ECHO_MERGE 跑过家里 PC 和 Mac，排除）；②单机并行上限定为 3；③自动推进限定四类；④gate 键名/格式脚本可按 SPEC 自修，补判别规则和日报格式；⑤ask 直推浩洋飞书并抄送 Jarvis；新增第 11 节「WSL 就绪后的装机步骤」；第 6 节规则建议表随之更新；「需浩洋决定」5 项全部移到第 9 节「已定」。</li>
+</ul>
+<blockquote>
+<p>范围：只写方案。没装任何东西，没改规则、skill、任务卡，也没发消息。标注：【事】=有证据，【设】=假设，【验】=待验证。</p>
+</blockquote>
+<h2 id="_1">结论（先看）</h2>
+<ol>
+<li>先在公司 PC（BJQJPC-0853）常驻 agent-autoloop 中台（试点 3 天，家里 PC 后续再接），加一层本地「dispatch 插件」（rules.json + 3 个脚本：<code>classify_fail</code> / <code>lock_guard</code> / <code>retry_hop</code>）。派活、看守、核 EXIT 三方对齐、满载重试、换机、FAIL 分类都由脚本完成；Grok 只在 3 种情况被叫醒。</li>
+<li>今天 3 个案例按新规则分类：S4c 和 S3 归「gate 脚本 bug」，要叫醒 Grok（改 gate 等于放宽门，须 Jarvis 拍）；S5a r2 的 13:06 FAIL 归「产物缺项」，脚本自动开补件会话，不叫醒；10:13 preflight FAIL 归「gate 脚本 bug（preflight）」，要叫醒。</li>
+<li>Grok 额度粗估每天可省 40%–65%【验】，主要省在例程轮询、核 EXIT 和转述这三类。目前没有按条统计的消息数据，这个区间只能靠试点一周实测来确认。</li>
+<li>落地顺序：公司 PC 重启后离线，先等它上线、Jarvis 核过 WSL → 单机试点 K2_002P01 3 天（备选 K2_SCN01）→ 加家里 PC 做第二台 worker 并启用换机 → 再改 AGENTS §6 和 codex-dispatch。</li>
+<li>回退很简单：停掉中台进程，删掉例程开关，就回到现行「Grok 例程看守」。锁和 EXIT 格式不变，可以直接回退。</li>
+</ol>
+<h2 id="1">1. 架构</h2>
+<pre><code class="language-mermaid">flowchart LR
+  subgraph 公司PC[公司 PC BJQJPC-0853（WSL 常驻，试点）]
+    K[agent-autoloop 内核\nSQLite 事件/事项] --&gt; D[dispatch 插件\nrules.json]
+    D --&gt; L[lock_guard\nRUNNING*.lock 心跳]
+    D --&gt; R[runner\n现有 _start_*.ps1/sh]
+    R --&gt; X[EXIT 三方对齐+SHA]
+    X --&gt; C[classify_fail]
+    C --&gt;|满载/超时/产物缺项| D
+  end
+  T[定时 cron / 文件事件 / 卡片回答] --&gt; K
+  C --&gt;|须拍板 / 分不出类 / 跨任务| G[叫醒 Grok（ask 块）]
+  C --&gt;|ask 块/日报/确认卡| F[send_dm.py 推浩洋私聊]
+  FS[飞书长连接 WS\nlark-oapi（v3）] --&gt;|派单/按钮/回复| I[intake\n验 open_id+p2p+去重]
+  I --&gt;|格式全| K
+  I --&gt;|缺字段/需判断| W[webhook 叫醒 Jarvis 拆单]
+  I --&gt;|回收结果| O[outbox/inbox → GitHub grok/collab\nJarvis 合进 TASK.md【已定】]
+  F -.抄送.-&gt; J[Jarvis（方式待验证，见 §2.3）]
+  D -.换机同档（P3）.-&gt; P2[家里 PC]
+  G --&gt; H[浩洋拍板 → 写 BRIEF → 新事件]
+</code></pre>
+<ul>
+<li>【事】autoloop 的规则模型是 <code>when / to / cwd / skill / group / parallel / tell / emits</code>，加上 askFirst（见 <code>/tmp/aal/docs/protocol.md</code> §规则 40–67 行）。Agent 没跑成时内核会退避重派：5 分钟起步，每次翻倍，最长 1 小时（同文件 §失败时会怎样）。这套退避和我们 §6.2 的「每 10 分钟、满 6 轮换机」不一样，所以满载要由插件接管，不用内核自带的退避。</li>
+<li>【事】公司 PC 11-04 23:49 时 <code>wsl --status</code> 退出码 50，没有发行版（<code>autoloop_install_check.md</code>）；据 Jarvis 转达，这台机已重启，现在离线。</li>
+<li>【验】上线后 WSL 是否就绪、能否常驻（睡眠、自启）。</li>
+</ul>
+<h2 id="2-rulesjson">2. 统一事件格式 + rules.json</h2>
+<p>事件（套用 autoloop 事件字段，<code>detail</code> 放我们自己的键）：</p>
+<pre><code class="language-json">{&quot;source&quot;:&quot;tasks&quot;,&quot;id&quot;:&quot;ECHO_MERGE:S5b:exit:&lt;sha8&gt;&quot;,&quot;type&quot;:&quot;exit.fail|exit.pass|lock.stale|load.full|ask.answered|stage.ready&quot;,
+ &quot;object&quot;:&quot;ECHO_MERGE&quot;,&quot;title&quot;:&quot;一句话&quot;,&quot;url&quot;:&quot;/workspace/tasks/ECHO_MERGE/TASK.md&quot;,
+ &quot;detail&quot;:{&quot;stage&quot;:&quot;S5b&quot;,&quot;hop&quot;:1,&quot;brief_sha&quot;:&quot;…&quot;,&quot;exit_path&quot;:&quot;…&quot;,&quot;machine&quot;:&quot;home|office&quot;,&quot;tier&quot;:&quot;astra-max&quot;}}
+</code></pre>
+<p>rules.json 片段（示意，名字待试点定）：</p>
+<pre><code class="language-jsonc">{&quot;timezone&quot;:&quot;Asia/Shanghai&quot;,
+ &quot;askFirst&quot;:[&quot;部署&quot;,&quot;解冻CONFIG/改数值&quot;,&quot;开新阶段&quot;,&quot;真实上传/提交/发布&quot;,&quot;删除&quot;,&quot;花钱&quot;,&quot;对外发消息&quot;],
+ &quot;autoAdvance&quot;:[&quot;补件&quot;,&quot;Fin复核&quot;,&quot;同BRIEF重渲&quot;,&quot;自检&quot;],      // ③ 只这四类可自动推进
+ &quot;maxParallelPerMachine&quot;:3,                                // ②
+ &quot;gateSelfFix&quot;:{&quot;allow&quot;:&quot;key_or_format_only&quot;,&quot;forbid&quot;:&quot;numeric_threshold&quot;,&quot;log&quot;:&quot;daily_report&quot;}, // ④
+ &quot;channels&quot;:{&quot;feishu&quot;:{&quot;script&quot;:&quot;/workspace/feishu/send_dm.py&quot;,&quot;chat&quot;:&quot;oc_760b3871f16e21e7dd67592a5ebfa99c&quot;,&quot;cc&quot;:&quot;jarvis&quot;}}, // ⑤
+ &quot;intake&quot;:{&quot;mode&quot;:&quot;ws&quot;,&quot;ownerOpenId&quot;:&quot;${FEISHU_OWNER_OPEN_ID}&quot;,&quot;chatType&quot;:&quot;p2p&quot;,&quot;dedup&quot;:[&quot;event_id&quot;,&quot;message_id&quot;],
+   &quot;required&quot;:[&quot;任务编号&quot;,&quot;BRIEF&quot;,&quot;改动&quot;,&quot;优先级&quot;],&quot;onIncomplete&quot;:&quot;wake_jarvis&quot;,&quot;confirmFirst&quot;:[&quot;部署&quot;,&quot;解冻CONFIG&quot;,&quot;开新阶段&quot;]}, // v3 §12
+ &quot;agents&quot;:{
+  &quot;astra-ultra&quot;:{&quot;use&quot;:&quot;codex&quot;,&quot;model&quot;:&quot;gpt-6-astra&quot;,&quot;effort&quot;:&quot;ultra&quot;,&quot;tier&quot;:&quot;default&quot;},
+  &quot;astra-max&quot;:  {&quot;use&quot;:&quot;codex&quot;,&quot;model&quot;:&quot;gpt-6-astra&quot;,&quot;effort&quot;:&quot;max&quot;,&quot;tier&quot;:&quot;default&quot;},
+  &quot;sol-max&quot;:    {&quot;use&quot;:&quot;codex&quot;,&quot;model&quot;:&quot;gpt-6.1-sol&quot;,&quot;effort&quot;:&quot;max&quot;,&quot;tier&quot;:&quot;default&quot;},
+  &quot;terra-max&quot;:  {&quot;use&quot;:&quot;codex&quot;,&quot;model&quot;:&quot;gpt-6.1-terra&quot;,&quot;effort&quot;:&quot;max&quot;,&quot;tier&quot;:&quot;default&quot;}},
+ &quot;rules&quot;:[
+  {&quot;name&quot;:&quot;阶段派活&quot;,&quot;when&quot;:{&quot;source&quot;:&quot;tasks&quot;,&quot;types&quot;:[&quot;stage.ready&quot;]},&quot;to&quot;:&quot;{detail.tier}&quot;,&quot;parallel&quot;:3,&quot;group&quot;:&quot;by-object&quot;},
+  {&quot;name&quot;:&quot;产物缺项补件&quot;,&quot;when&quot;:{&quot;types&quot;:[&quot;exit.fail.missing&quot;]},&quot;to&quot;:&quot;sol-max&quot;,&quot;prompt&quot;:&quot;只补 EXIT 列出的缺项，不改其他&quot;},
+  {&quot;name&quot;:&quot;Fin复核&quot;,&quot;when&quot;:{&quot;types&quot;:[&quot;exit.fail.gate_fixed&quot;]},&quot;to&quot;:&quot;sol-max&quot;,&quot;skill&quot;:&quot;fin-only&quot;}]}
+</code></pre>
+<ul>
+<li>选档（脚本查表，不靠 Grok 判断）：BRIEF 头部新增 <code>kind:</code> 字段 → <code>plan|visual_gate|unknown_rework|redesign</code> 用 astra-ultra；<code>check_sha|screenshot|selftest|list_fix|rerender|param</code> 用 sol-max/terra-max；其余用 astra-max。<code>tier</code> 写死 <code>default</code>，脚本遇到 <code>priority</code> 拒绝启动。</li>
+<li>并行：<code>parallel</code> 按 object（任务编号）分事项，同一 object 一次只跑一轮（等于「同任务禁双开」），不同任务并行。<strong>单机上限 3（浩洋 11-05 14:09 定）</strong>。</li>
+<li>下一阶段：BRIEF 新增 <code>next:</code>，取值只能是 <code>补件|Fin复核|同BRIEF重渲|自检|其他</code>。PASS 后，前四类由脚本自动发 <code>stage.ready</code>；<code>其他</code>（部署、解冻 CONFIG/改数值、开新阶段等）一律写 ask 块，锁改 <code>waiting_ask</code>，等浩洋（11-05 14:09 定）。</li>
+</ul>
+<h3 id="21-gate-411-05-1409">2.1 gate 自修判别规则（④，11-05 14:09 定）</h3>
+<p>「只是键名或格式」必须<strong>同时满足</strong>以下 5 条，有一条不满足就不能自修，归「gate 脚本 bug」并叫醒 Grok：
+1. 失败项指向的产物键名/结构，在 SPEC 里<strong>没有规定</strong>，或 SPEC 列了等价写法（例：<code>topics|categories</code>）。
+2. 只改了取值路径：键名别名、嵌套层级（顶层 ↔ 子对象）、字段名大小写或下划线、JSON/Markdown 标题的写法、编码或换行。
+3. gate 里的数值常量（阈值、计数下限、比例、时长、尺寸）改前改后<strong>逐字节一致</strong>。脚本对 gate 改前改后各抽一遍数字字面量来比对，不一致直接拒绝。
+4. 门的条数不变：不删检查项，不把 FAIL 改成 WARN 或 skip。
+5. 自修后对<strong>原产物</strong>重跑全 gate 通过，并对 gate 自带的反例重跑，反例仍须 FAIL。
+- 按这 5 条套今天的案例：S4c（<code>topics</code>→<code>topics|categories</code>）可以自修；S3 的 card_link 嵌套和 cases 的 id/pass 字段可以自修【验：S3 的 schema 差异是否只涉及键名，需回读 gate diff】；S5a r2 ① preflight 的 SHA 不在预期清单里，涉及 SHA，<strong>不算格式问题，不能自修</strong>。</p>
+<h3 id="22-0900-workspacetasks_dispatcherdailyyyyymmddmd">2.2 日报格式（每天 09:00 推送，同时落 <code>/workspace/tasks/_dispatcher/daily/&lt;YYYYMMDD&gt;.md</code>，目录名待定）</h3>
+<pre><code>【调度日报 2026-11-0X】公司PC 并行峰值 n/3｜PASS a｜FAIL b（满载 c/超时 d/缺项 e/gate f/未分类 g）｜叫醒 Grok h 次
+gate 自修：
+- &lt;任务&gt; &lt;阶段&gt; &lt;gate 文件&gt; 改前 sha256=&lt;64位&gt; → 改后 sha256=&lt;64位&gt;｜改动：&lt;键名/层级一句话&gt;｜数值常量比对：一致｜原产物重跑：PASS｜反例：仍 FAIL｜diff：&lt;路径&gt;
+自动推进：&lt;任务&gt; &lt;阶段&gt; → &lt;补件|Fin复核|同BRIEF重渲|自检&gt;
+待浩洋：&lt;ask id 列表&gt;
+</code></pre>
+<h3 id="23-ask-511-05-1409">2.3 ask 推送（⑤，11-05 14:09 定）</h3>
+<ul>
+<li>中台写 <code>ASK_&lt;阶段&gt;.json</code> → 调 <code>python3 /workspace/feishu/send_dm.py</code>，推到浩洋私聊 <code>oc_760b3871f16e21e7dd67592a5ebfa99c</code>，只推不回收。浩洋的回答仍由 Jarvis 写进 BRIEF「浩洋最新原话」，再投 <code>ask.answered</code> 事件。</li>
+<li>v3：「只推不收」改为可收单/回收，见 §12；本节推送逻辑不变。</li>
+<li>已定：send_dm.py 拷进 WSL，凭据放 WSL env（chmod 600），见 §11 第 5 步。抄送 Jarvis 走方式 C（「飞书拍板回传」webhook）。</li>
+<li>抄送 Jarvis 的方式：</li>
+<li>方式 A（零新通道，建议）：把 ask 和日报原文落到 <code>/workspace/tasks/&lt;任务&gt;/ASK_&lt;阶段&gt;.json</code>，并在 <code>_dispatcher/outbox/</code> 下写一条索引。Jarvis 现有例程或下次被叫醒时读取。【验】现在没有 Jarvis 读 outbox 的例程；落盘前也还要先解决「公司 PC → box」的文件同步。</li>
+<li>方式 B：如果 Jarvis 有飞书身份，send_dm 再推一份给 Jarvis。【验】目前没有找到 Jarvis 的飞书 chat id，也不清楚 bot 能否推给 bot。</li>
+<li>方式 C：调 Grok 唤醒接口直接叫醒 Jarvis。会消耗额度，只在「跨任务协调」时用。【验】目前没有现成接口。</li>
+</ul>
+<h2 id="3-gate_slimming_planmd">3. 由脚本判定的事项（门禁口径沿用 <code>gate_slimming_plan.md</code>，这里不重复）</h2>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>脚本判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EXIT 三方对齐</td>
+<td>runner flag、Codex flag、STATUS 三处的 result 都要一致，evidence 文件都存在，SHA 重算一致，mtime 晚于会话开始；有一项不符就是 FAIL，Codex 写 PASS 也不算</td>
+</tr>
+<tr>
+<td>RUNNING*.lock</td>
+<td>读 <code>RUNNING*.lock</code>（含 <code>RUNNING_&lt;阶段&gt;.lock</code>，见 <code>AI_BOARD/TASK.md</code> 71 行），检查 PID 是否存活和心跳。<code>state=running</code> 且 90 分钟无心跳算残留：在 STATUS 记一笔后接管。<code>waiting_ask</code> 不算残留，超过 24 小时推飞书催一次</td>
+</tr>
+<tr>
+<td>满载</td>
+<td>runner 日志命中满载特征 → 每 10 分钟同档重试；满 6 轮（约 1 小时）没起来 → 改写锁的 <code>machine</code>，停旧 runner，换另一台机同档继续（浩洋 11-04 23:19 已批，AGENTS §6.2）。试点期只有公司 PC 一台，满 1 小时没起只推飞书知会，不换机、不叫醒 Grok；P3 接入家里 PC 后再启用换机</td>
+</tr>
+<tr>
+<td>hop</td>
+<td>大于 3 不启动，推飞书（§6.1 第 8 条）</td>
+</tr>
+<tr>
+<td>自动推进</td>
+<td>只在 PASS 且 <code>next</code> 属于补件、Fin 复核、同 BRIEF 重渲、自检这四类时自动推进；其余一律等浩洋</td>
+</tr>
+<tr>
+<td>gate 自修</td>
+<td>按 §2.1 的 5 条判别；SHA 列进日报（§2.2）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-fail">4. FAIL 分类规则 + 今天的案例校验</h2>
+<p>分类顺序：
+1. <strong>满载</strong>：runner 日志有满载特征，且 Codex 没起或很快退出。
+2. <strong>超时</strong>：锁 90 分钟无心跳，或会话超过 1.5 小时没写 EXIT。
+3. <strong>gate 脚本 bug</strong>：preflight 失败但 BRIEF/TASK 的 SHA 人工可复核一致；或者 Codex flag 是 PASS、自测全过，runner gate 却 FAIL，而且失败项是 BRIEF 产物规格里没写的格式/键名/层级。
+4. <strong>产物缺项</strong>：失败项是 BRIEF 里写明的必需项（文件、章节、字段），而产物里没有。
+5. 都不是 → <strong>分不出类</strong>，叫醒 Grok。</p>
+<p>前提【设】：BRIEF 要附一份机器可读的 <code>SPEC_&lt;阶段&gt;.json</code>（必需文件、章节、键名），否则第 3、4 类没法自动区分。</p>
+<table>
+<thead>
+<tr>
+<th>案例</th>
+<th>事实（证据）</th>
+<th>新规则归类</th>
+<th>叫醒 Grok？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S4c（v2：按 §2.1 改为脚本自修，不叫醒）</td>
+<td>runner <code>FAIL echo_S4c gate:none</code> 12:34:57，Codex flag <code>S4c PASS</code>，node 24/24；gate 写死 <code>topics</code>，产物用的是 <code>categories</code>，BRIEF 没规定顶层键（<code>ECHO_MERGE/TASK.md</code> 281–286 行；<code>ECHO_MERGE/out_S4c/EXIT_runner_echo_S4c_prev_20261105_124051.flag</code>）</td>
+<td>gate 脚本 bug</td>
+<td>v1 判「叫」。<strong>v2：不叫</strong>，<code>topics|categories</code> 属键名别名，脚本按 SPEC 自修，再跑 Fin，改前改后 SHA 列进日报</td>
+</tr>
+<tr>
+<td>S5a r2 ①</td>
+<td>10:13 <code>FAIL brief_sha_not_in_expected</code>，Codex 没起，修好后 10:14 重开（<code>ECHO_MERGE/TASK.md</code> 263 行；<code>out_S5a_r2/extracted/runner/EXIT_runner_echo_S5a_r2_prev_preflight_fail_1013.flag</code>）</td>
+<td>gate 脚本 bug（preflight）</td>
+<td><strong>叫</strong>。现在 TASK 里看不出 SHA 是否人工复核过，修 preflight 要判断【验】</td>
+</tr>
+<tr>
+<td>S5a r2 ②</td>
+<td>13:06:46 <code>FAIL gate:DESIGN_NOTES_S5a_r2.md_lacks_间距</code>，Codex 写 PASS（<code>ECHO_MERGE/TASK.md</code> 294–302 行；<code>out_S5a_r2/EXIT_runner_echo_S5a_r2.flag</code>）</td>
+<td>产物缺项</td>
+<td><strong>不叫</strong>。脚本自动开 sol-max 补件会话（只从现有 token 抄数值、不改 css）再跑 Fin；前提是「间距」节写在 SPEC 里【验】</td>
+</tr>
+<tr>
+<td>S3（AI_BOARD）</td>
+<td>runner FAIL 13:39:57，Codex 写 PASS；cases 的 id/pass 字段 schema 对不上，card_link 嵌在 decision 里，BRIEF 没规定 → 判为 gate 问题，13:53 Jarvis 拍修 gate + Fin-only，14:00 Fin PASS（<code>AI_BOARD/TASK.md</code> 94–98 行；<code>AI_BOARD/out_S3/EXIT_runner_ai_board_s3.flag</code>）</td>
+<td>gate 脚本 bug</td>
+<td>v2：如果 gate diff 确认只涉及键名或层级，<strong>不叫</strong>、自修；否则叫【验】</td>
+</tr>
+<tr>
+<td>参照：满载</td>
+<td>autoloop_install r21–r35 多为满载重试（<code>autoloop_install_check.md</code>）</td>
+<td>满载</td>
+<td>不叫，脚本按 10 分钟重试、满 1 小时换机</td>
+</tr>
+</tbody>
+</table>
+<p>观察【事】：今天 4 次 FAIL 里有 3 次是 gate 或 preflight 自己的 bug。v2 允许键名/格式自修后，预计今天只剩 S5a r2 ①（preflight SHA）这 1 次需要叫醒 Grok【验】。前提仍是 BRIEF 附 SPEC。</p>
+<h2 id="5-grok">5. Grok 额度可省估算【验】</h2>
+<ul>
+<li>证据：今天 13 张任务卡共写了 46 个 <code>## 2026-11-05</code> 小节（ECHO_MERGE 17、AI_BOARD 12、K2_003P01 6，其余各 1–4）；WATCH_HINTS 文件有 8 个；各 STATUS/status/TASK 中「满载」相关行累计 85 条（含历史）。这些都是 rg 计数，<strong>没有 Grok 按条的消息日志</strong>。</li>
+<li>粗分（按今天 ECHO_MERGE/AI_BOARD 的小节类型推测）：</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>估计占比【验】</th>
+<th>下沉后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>例程看守/收结果轮询</td>
+<td>25–40%</td>
+<td>全部改由脚本完成</td>
+</tr>
+<tr>
+<td>核 EXIT/SHA</td>
+<td>10–20%</td>
+<td>由脚本完成，Grok 不再抽查（改为按需）</td>
+</tr>
+<tr>
+<td>转述（报 Jarvis、报浩洋）</td>
+<td>10–15%</td>
+<td>大半改飞书脚本推送</td>
+</tr>
+<tr>
+<td>派活写 BRIEF</td>
+<td>15–25%</td>
+<td>保留；同 BRIEF 重跑、补件、Fin 由脚本派</td>
+</tr>
+<tr>
+<td>拍板/跨任务判断</td>
+<td>10–20%</td>
+<td>保留</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>合计可省约 40%–65%（v2 允许 gate 自修后，上限可能略高，仍需实测）。验证方法：试点前后各统计 3 天，用 CheckSubscriptionUsage 看按 bot/例程的用量（usage-review skill）。</li>
+</ul>
+<h2 id="5b-111-05-1409-pc3-pc">5b. 试点任务选择（①，11-05 14:09 定：公司 PC，3 天，只选只在公司 PC 跑的任务）</h2>
+<p>筛选依据：任务卡、RUNNING*.lock 的 <code>machine</code>/<code>machineId</code>、runner 路径（公司 PC = <code>C:\Users\Administrator\…</code>、BJQJPC-0853、d812de87…；家里 PC = haoyang-home-pc、bf0da956…、<code>/c/Users/Admin/…</code>）。
+| 任务 | 证据 | 只在公司 PC？ |
+|---|---|---|
+| ECHO_MERGE | <code>ECHO_MERGE/RUNNING_S4c.lock</code> 等锁都是 bf0da956（家里 PC）；<code>RUNNING.lock.bak_serial_20261103</code> 记的是 haoyang-mac | <strong>否，排除</strong> |
+| AI_BOARD | <code>RUNNING_AI_BOARD_S3.lock</code> 为 bf0da956 | 否 |
+| K2_003P01 / INC_B_VID01 | 任务卡里同时出现「家里 PC」和 BJQJPC-0853；<code>INC_B_VID01/RUNNING.lock.r2_final.bak</code> 为 bf0da956 | 否 |
+| <strong>K2_002P01</strong> | <code>TASK.md</code> 16 行「执行机：公司 PC BJQJPC-0853」，344/350 行 runner 目录 <code>C:\Users\Administrator\k2_002_v3_7_gate\</code>；在本目录 rg 不到 haoyang-home-pc/bf0da956 | 是 |
+| <strong>K2_SCN01</strong> | <code>TASK.md</code> 107–129 行「公司 PC Codex」「公司 PC Blender 后台直跑」；同样 rg 不到家里 PC 标识 | 是 |
+| KOA_18149U01 | 卡头「Codex on BJQJPC-0853」；但 11-01 后没有下一步 | 是，但没活可跑 |</p>
+<ul>
+<li><strong>推荐 K2_002P01</strong>。理由：①只在公司 PC 跑过，runner 和 gate 目录现成（<code>C:\Users\Administrator\k2_002_v3_7_gate\</code>）；②Phaser 包的 gate 是脚本门（npm/acc10/bot2/G1–G4，TASK 363 行），EXIT 可机判，后续小改按 6.1 sol max 档，能直接覆盖补件、Fin 复核、自检这三类自动推进；③历史有 gate 误判和满载记录（TASK 344–363 行，「runner 空数组误判」），可拿来干跑校验分类器。</li>
+<li>风险【事】：目前锁 <code>state=AWAITING_HAOYANG_PLAYTEST</code>（v3.7 等浩洋实拖，11-04 10:29「先不看，稍后」）。3 天里如果浩洋一直没实拖，就没有新活，试点只能做历史 EXIT 回放加一次 Fin 复核干跑【验】。</li>
+<li><strong>备选 K2_SCN01</strong>（Blender，只在公司 PC）。缺点：要做视觉判断门（按档位规则走 astra ultra），渲染时间长，自动推进能覆盖的只有「同 BRIEF 重渲」和自检；现在状态是「暂不扩面，等浩洋看」。</li>
+</ul>
+<h2 id="6-skill-jarvis-v2">6. 规则/skill 修改建议（只列，不改；Jarvis 落笔；v2 按五点更新）</h2>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>现文</th>
+<th>建议改为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AGENTS §6.1 第 1 条</td>
+<td>由 runner 跑完再唤醒 Codex</td>
+<td>补「由 PC 中台（agent-autoloop + dispatch 插件，先在公司 PC 试点）发起和收口；Grok 例程不再看守」</td>
+</tr>
+<tr>
+<td>§6.1 第 3 条（档位）</td>
+<td>文字规则</td>
+<td>加「BRIEF <code>kind:</code> 字段 → 档位由脚本查表，priority 拒启」</td>
+</tr>
+<tr>
+<td>§6.1 第 4 条（锁、并行）</td>
+<td>岗位在 STATUS 记一笔后接管；不同任务可并行</td>
+<td>改为「中台 lock_guard 判残留，自动在 STATUS 记一笔后接管；锁名统一 <code>RUNNING*.lock</code>，新增 <code>machine</code> 键；<strong>单机并行上限 3</strong>（11-05 14:09 浩洋定）」</td>
+</tr>
+<tr>
+<td>§6.1 第 5、6 条</td>
+<td>Grok 岗位收结果，Jarvis 抽查 SHA</td>
+<td>改为「中台核三方对齐+SHA；Grok/Jarvis 只在被叫醒时看，抽查改为每周随机 1 次」</td>
+</tr>
+<tr>
+<td>§6.1 第 7 条（ask 送达）</td>
+<td>过渡：先一对一报 Jarvis，由 Jarvis 转浩洋</td>
+<td>改为「中台用 send_dm.py 直推浩洋飞书私聊 oc_760b…a99c，只推不收，同时抄送 Jarvis（方式见方案 §2.3）；回答仍由 Jarvis 写 BRIEF」（11-05 14:09 定）</td>
+</tr>
+<tr>
+<td>§6.1 新增第 10 条</td>
+<td>—</td>
+<td>「叫醒 Grok 只有 3 种：须浩洋拍板 / 分不出类的 FAIL / 跨任务协调。自动推进只限补件、Fin 复核、同 BRIEF 重渲、自检四类，其余等浩洋」</td>
+</tr>
+<tr>
+<td>§6.1 新增第 11 条</td>
+<td>—</td>
+<td>「gate 只是键名或格式对不上时，脚本可按 SPEC 自修，判别 5 条见 codex-dispatch；改前改后 SHA 列进日报；数值阈值一律不准改」（11-05 14:09 定）</td>
+</tr>
+<tr>
+<td>§6.2（满载）</td>
+<td>满 6 轮一对一报 Jarvis 换机</td>
+<td>「由中台自动换机同档，换完推飞书知会；只有一台机时只知会」</td>
+</tr>
+<tr>
+<td>codex-dispatch 步骤 1/2/4</td>
+<td>岗位手动选档、上锁、启 runner</td>
+<td>改为「岗位只写 BRIEF（含 kind/next/SPEC）并投 <code>stage.ready</code>；选档、上锁、启动由中台完成」</td>
+</tr>
+<tr>
+<td>步骤 4「失败」、步骤 5</td>
+<td>满载报 Jarvis；长时间无 EXIT 报 Jarvis</td>
+<td>改为「中台判满载/超时，自动处理」</td>
+</tr>
+<tr>
+<td>AGENTS §6.1 新增第 12 条（v3）</td>
+<td>—</td>
+<td>「浩洋可在飞书私聊按固定格式派单（§12）；格式不全或需判断的，中台叫醒 Jarvis 拆，脚本不猜；部署/解冻 CONFIG/开新阶段须飞书确认卡二次确认」（11-05 14:27 定）</td>
+</tr>
+<tr>
+<td>codex-dispatch 新增「飞书来单」</td>
+<td>—</td>
+<td>「来单由中台落盘原文，岗位只读落盘路径，不直接读飞书」</td>
+</tr>
+<tr>
+<td>步骤 7</td>
+<td>父端抽查、删锁、报一次</td>
+<td>改为「中台校验并删锁；FAIL 按 4 类分流；gate 只是键名/格式的按 5 条判别自修；其余 gate bug 和分不出类的才叫醒」</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-v2">7. 分阶段落地（v2）</h2>
+<ul>
+<li><strong>P0</strong>：公司 PC 上线 → Jarvis 核 WSL（见 §11 第 1 步）。</li>
+<li><strong>P1（3 天）</strong>：公司 PC 单机试点 K2_002P01（备选 K2_SCN01）。按 §11 第 6 步，先干跑再实跑。</li>
+<li><strong>P2</strong>：扩到公司 PC 上的其他任务（并行 ≤3）。</li>
+<li><strong>P3</strong>：家里 PC 装 WSL 后作为第二台 worker，启用换机。</li>
+<li><strong>P4</strong>：按第 6 节改规则层并 git 提交（Jarvis 写）。</li>
+</ul>
+<h2 id="8">8. 风险与回退</h2>
+<table>
+<thead>
+<tr>
+<th>风险</th>
+<th>对策/回退</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>公司 PC 重启、离线、睡眠（今天已发生）</td>
+<td>中台每小时心跳推飞书；断了就临时恢复 Grok 例程看守</td>
+</tr>
+<tr>
+<td>WSL 里的 Codex 和 Windows 侧现有 runner 登录态、路径不通</td>
+<td>第 1 步先核；不通就让中台通过 <code>powershell.exe</code> 调 Windows 侧现有 runner【验】</td>
+</tr>
+<tr>
+<td>「至少一次」语义导致重复派活</td>
+<td>启动前 lock_guard 硬拦，同一任务只跑一份</td>
+</tr>
+<tr>
+<td>误判成缺项，自动补件掩盖 gate bug</td>
+<td>同阶段自动补件最多 1 次，第二次 FAIL 归「分不出类」</td>
+</tr>
+<tr>
+<td>gate 自修实际放宽了门</td>
+<td>§2.1 第 3、4、5 条硬校验；日报列出 SHA 和 diff 路径，Jarvis 每天抽 1 条</td>
+</tr>
+<tr>
+<td>自动推进越权</td>
+<td>只认四类白名单，其余进 askFirst</td>
+</tr>
+<tr>
+<td>外部内容注入</td>
+<td>沿用 §6.1 第 9 条，raw/ 只给路径</td>
+</tr>
+<tr>
+<td>回退</td>
+<td><code>agent-autoloop uninstall</code>（INSTALL.md 82 行）或停掉服务，恢复 Grok 例程；锁、EXIT、BRIEF 格式都向后兼容</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9-2026-11-05-1409-jarvis">9. 已定（浩洋 2026-11-05 14:09，经 Jarvis 转达）</h2>
+<ol>
+<li>试点在公司 PC BJQJPC-0853 做 3 天，任务必须只在公司 PC 跑过 → 推荐 K2_002P01，备选 K2_SCN01（§5b）。</li>
+<li>单机并行上限 3。</li>
+<li>自动推进只限补件、Fin 复核、同 BRIEF 重渲、自检四类；其余等浩洋。</li>
+<li>gate 只是键名或格式对不上时脚本按 SPEC 自修，记录改前改后 SHA 并列进日报，数值阈值不准改（§2.1、§2.2）。</li>
+<li>
+<p>ask 直推浩洋飞书私聊并抄送 Jarvis（§2.3）。</p>
+</li>
+<li>
+<p>浩洋 14:14 定：试点用 K2_002P01；须真活，不接受历史回放+空跑，3 天按真实派活计，没活顺延不算结果；装机第 5 步可发一条飞书测试消息到其私聊。</p>
+</li>
+<li>
+<p>Jarvis 定：抄送走 Jarvis 例程「飞书拍板回传」webhook（POST 一次叫醒；URL/key 装机时由 Jarvis 写进 PC 环境变量，不进方案）；send_dm.py 拷进 WSL，FEISHU_APP_ID/FEISHU_APP_SECRET 写 WSL 用户 env 文件（chmod 600），不进仓库。载荷形态见第 10 条（普通 JSON）。</p>
+</li>
+<li>
+<p>浩洋 14:27 定：飞书派单（§12）与公司 PC 试点 K2_002P01 一起装；收单首选长连接。</p>
+</li>
+<li>
+<p>Jarvis 14:5x 定：PC→box 的 TASK.md 同步走 GitHub <code>grok/collab</code>：中台只往 <code>inbox/</code> 提交回收文件，由 Jarvis 合进 TASK.md；<strong>中台不直写 TASK.md</strong>（见 §12③）。</p>
+</li>
+<li>
+<p>Jarvis 14:5x 定：「飞书拍板回传」webhook 是普通 JSON，可接 <code>task</code> / <code>raw_path</code> / <code>summary</code>（拆单与 ask 抄送通用）；装机时发一条测试（见 §11 第 5 / 5b 步）。</p>
+</li>
+</ol>
+<h3 id="_2">仍需浩洋决定</h3>
+<ul>
+<li>无。</li>
+</ul>
+<h2 id="10">10. 待验证</h2>
+<ul>
+<li>公司 PC 上线后的 WSL 发行版，以及 Node 24、git、Codex CLI 在 WSL 里的登录态。</li>
+<li>webhook 从公司 PC 能否连通（装机第 5 步验；载荷形态已定，见 §9 第 10 条）。</li>
+<li>autoloop 插件能否用固定 10 分钟间隔重试替换内核的退避（看 <code>/tmp/aal/docs/plugins.md</code>、<code>kernel/</code>）。</li>
+<li>满载特征串；S3 的 gate diff 是否只涉及键名；S5a r2 ① 的根因。</li>
+<li>第 5 节的额度占比（要用 usage 数据实测）。</li>
+<li>v3 飞书派单·<strong>装机现场核对</strong>（原【验】项已从方案层待验证改为现场核对，见 §12）：浩洋 open_id 取值；公司 PC 出网能否连飞书长连接；现用飞书应用是否企业自建应用（长连接仅支持自建）；<code>im:message:send_as_bot</code> 等发送 scope 名。</li>
+<li>~~公司 PC ↔ box 的 TASK.md 同步通道~~ → <strong>已定</strong>（§9 第 9 条：GitHub <code>grok/collab</code>，中台只提交 <code>inbox/</code>）。</li>
+<li>~~webhook 是否接受「拆单」载荷~~ → <strong>已定</strong>（§9 第 10 条：普通 JSON，<code>task</code>/<code>raw_path</code>/<code>summary</code>）。</li>
+</ul>
+<h2 id="11-wsl-pc-bjqjpc-0853-p0">11. WSL 就绪后的装机步骤（公司 PC BJQJPC-0853；每步有验收标准；全部操作要浩洋批 P0 后才执行）</h2>
+<blockquote>
+<p>【事】agent-autoloop「支持 macOS、Linux，暂不支持 Windows；需要 Node.js 24+、Git、curl、已登录的命令行 Agent」（<code>/tmp/aal/INSTALL.md</code> 7 行），所以必须装在 WSL 里。</p>
+</blockquote>
+<p><strong>1. 前置核查</strong>（Jarvis 核，只读）</p>
+<pre><code class="language-bash">wsl.exe --status; wsl.exe -l -v            # PowerShell 里执行
+# 以下在 WSL 里执行
+node --version; git --version; curl --version | head -1
+command -v codex &amp;&amp; codex --version
+ls /mnt/c/Users/Administrator/k2_002_v3_7_gate/   # 能看到试点 runner 目录
+</code></pre>
+<p>验收：<code>wsl --status</code> 退出码为 0，<code>-l -v</code> 至少有 1 个 VERSION=2 的发行版；node ≥ v24；git、curl 能用；codex 能调起且已登录（不读凭据文件，只看 <code>codex</code> 自报的状态）【验：WSL 侧要不要单独登录 Codex】；<code>/mnt/c</code> 能读到 runner 目录。不满足的话，Node 由浩洋批准后装，Codex 登录由浩洋本人完成。</p>
+<p><strong>2. 装 agent-autoloop（试装不开服务）</strong></p>
+<pre><code class="language-bash">git clone https://github.com/KKKKhazix/agent-autoloop ~/agent-autoloop   # 或拷贝 box /tmp/aal 的同一版本，记下 commit
+port=$(node -e 'const s=require(&quot;node:net&quot;).createServer().listen(0,&quot;127.0.0.1&quot;,()=&gt;{console.log(s.address().port);s.close()})')
+AGENT_AUTOLOOP_REPO=~/agent-autoloop sh ~/agent-autoloop/install.sh --agent codex --no-service --port &quot;$port&quot;
+agent-autoloop --version &amp;&amp; agent-autoloop doctor
+</code></pre>
+<p>验收：<code>doctor</code> 没有报错；记下 commit SHA 和版本号。<code>try</code> 会消耗模型额度，试装阶段不跑，或经浩洋同意后用 sol max 跑一次（INSTALL.md「验证」节）。</p>
+<p><strong>3. 本地调度插件</strong>（新建 <code>~/aal-dispatch/</code>，代码由 Codex 写，6.1 sol max）
+- <code>lock_guard</code>：读 <code>RUNNING*.lock</code>，检查 PID、心跳、<code>state</code>、<code>machine</code>，同一任务只跑一份，单机运行中的任务 ≥3 时拒起。
+- <code>exit_check</code>：EXIT 三方对齐、SHA 重算、mtime 晚于会话开始。
+- <code>classify_fail</code>：按 §4 分出满载/超时/缺项/gate/未分类；gate 再按 §2.1 判能否自修。
+- <code>retry_hop</code>：每 10 分钟重试，满 6 轮知会；<code>hop&gt;3</code> 拒起。
+- <code>feishu-dm</code> 通道插件：按 <code>docs/plugins.md</code>「通道插件」接口包一层 send_dm.py，<code>links: true</code>，只推不收。
+验收：<code>npm test</code> 通过；用今天 4 次 FAIL 的 EXIT 副本做单测，S4c 判 gate 可自修、S5a r2 ② 判缺项、S5a r2 ① 判 gate 不可自修、S3 判 gate【验】，4/4 与 §4 一致。</p>
+<p><strong>4. rules.json 初版</strong>：按 §2 片段，必须包含 <code>maxParallelPerMachine:3</code>、<code>autoAdvance</code> 四类、<code>askFirst</code>、<code>gateSelfFix</code>（<code>forbid:numeric_threshold</code>）和飞书通道。只放 K2_002P01 一条规则对象。
+验收：中台加载没有报错（规则写错时 autoloop 会保留旧规则并推卡，protocol §规则）；<code>agent-autoloop status</code> 里能看到这条规则。</p>
+<p><strong>5. 飞书推送配置</strong>（已定）：
+- 把 send_dm.py 拷到 WSL <code>~/dispatcher/feishu/send_dm.py</code>；浩洋或 Jarvis 把 <code>FEISHU_APP_ID</code>、<code>FEISHU_APP_SECRET</code> 写进 <code>~/.dispatcher.env</code> 并 <code>chmod 600</code>，不进仓库、不进方案文件。
+- 抄送 Jarvis：Jarvis 把「飞书拍板回传」webhook 的 URL 和 key 写进同一 env（<code>JARVIS_WEBHOOK_URL</code>/<code>JARVIS_WEBHOOK_KEY</code>）；每个 ask 推完浩洋后 POST 一次，载荷只放 <code>task</code>、<code>ask_path</code>、<code>summary</code>，不带外部原文。
+- 验收：向浩洋私聊 <code>oc_760b3871f16e21e7dd67592a5ebfa99c</code> 发一条测试消息（浩洋 14:14 已同意），拿到 message_id；webhook POST 返回 2xx 且 Jarvis 被叫醒。
+验收：先用假通道（hello-channel 写文件）确认卡片内容格式；<strong>真推送 1 条测试消息前要浩洋同意</strong>（这一步属于对外发消息）。</p>
+<p><strong>5b. 飞书收单（v3，与试点同装）</strong>
+- 开发者后台按 §12⑤ 开权限、订阅事件，回调配置选「使用长连接」（保存时本地 WS 程序须在线）；发布新版本。
+- <code>~/dispatcher/feishu/intake.py</code>（lark-oapi，Codex 写，6.1 sol max）用 systemd --user 或 tmux 常驻；只起 1 个 client（长连接为集群模式，多 client 只有随机一个收到）。
+- 验收：浩洋私聊发一条 §12② 示例单 → 落盘 <code>_dispatcher/inbox/&lt;message_id&gt;.json</code> → 生成 <code>stage.ready</code>（K2_002P01）；同一消息重放不重复派；群聊里发同样内容被拒并只记日志；发一张缺「优先级」的单 → Jarvis webhook 2xx；发「部署」单 → 先收到确认卡，点确认后才派。</p>
+<p><strong>6. 试点接入：先干跑再实跑</strong>
+- 6a 回放：把 K2_002P01 历史 EXIT/锁的副本喂给 classify 和 exit_check，不启动 Codex。验收：判定结果和任务卡记录一致（例：TASK 363 行「runner 空数组误判」应判为 gate 类）。
+- 6b 干跑：rules 里把 agent 换成 <code>echo</code> 命令（<code>use: command</code>），走一遍 stage.ready → 上锁 → EXIT → 解锁 → 日报。验收：锁生命周期完整，日报按 §2.2 格式生成，没有残留锁。
+- 6c 实跑：等 K2_002P01 有下一个属于四类的阶段（例如浩洋实拖后的补件），或经批准做一次 Fin 复核。验收：EXIT 三方对齐 PASS；推进只发生在四类之内。</p>
+<p><strong>7. 试点 3 天每天看什么</strong>（看日报即可，不必另查）
+- 叫醒 Grok 次数和原因；FAIL 分类准确率（Jarvis 抽 1 条）；gate 自修条数，以及数值常量比对是否全部「一致」；残留锁数（应为 0）；并行峰值 ≤3；满载重试轮数；中台心跳是否断过；对照 CheckSubscriptionUsage 看 Grok 用量的变化。
+- 验收（试点通过）：3 天里没有越权推进、没有残留锁、没有 gate 数值被改，分类抽查全部正确。叫醒次数比基线（试点前 3 天的同类事件）少多少，以实测为准。</p>
+<p><strong>8. 出问题怎么回退</strong>
+- 停中台（<code>agent-autoloop uninstall</code> 或停掉前台的 <code>up</code> 会话），删掉 <code>~/aal-dispatch</code> 的启用开关，恢复 Grok 看守例程；中台写过的锁，如果是 <code>state=running</code> 且 PID 已死，按 §6.1 第 4 条在 STATUS 记一笔后清掉。
+- 验收：现行流程（岗位手动 runner + Grok 例程）在同一任务上能重新起跑。</p>
+<h2 id="12-v3-2026-11-05-1427-jarvis-11">12. 飞书派单（v3 新增，浩洋 2026-11-05 14:27 定，经 Jarvis 转达；与 §11 同装）</h2>
+<h3 id="1-wsl">① 收单入口（WSL 中台）</h3>
+<table>
+<thead>
+<tr>
+<th>方式</th>
+<th>要点</th>
+<th>取舍</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>长连接（首选）</strong></td>
+<td>lark-oapi <code>ws.Client</code> 同时注册 <code>im.message.receive_v1</code> 和 <code>card.action.trigger</code>；只需出网，不要公网 IP/域名</td>
+<td>【事】官方：长连接内置加密鉴权，无需验签解密；<strong>仅企业自建应用</strong>（是否本应用属自建 → <strong>装机现场核对</strong>）；须 3 秒内处理完；集群模式不广播；<strong>新版卡片回传 <code>card.action.trigger</code> 支持长连接，旧版 <code>card.action.trigger_v1</code> 不支持</strong>；公司 PC 出网能否连飞书长连接 → <strong>装机现场核对</strong>（<a href="https://open.feishu.cn/document/event-subscription-guide/callback-subscription/step-1-choose-a-subscription-mode/configure-callback-request-address?lang=zh-CN">使用长连接接收回调</a>、<a href="https://open.feishu.cn/document/server-side-sdk/python--sdk/handle-callbacks?lang=zh-CN">Python SDK 处理回调</a>）。缺点：PC 离线即收不到，回调无补推</td>
+</tr>
+<tr>
+<td>回调（备选）</td>
+<td>WSL 起本地 HTTP（仅监听 127.0.0.1）→ <code>cloudflared</code> Tunnel 挂 <code>feishu-hook.haoyang-lab.org</code>（子域名待定）→ 飞书事件/回调地址指向它</td>
+<td>需配 Encrypt Key + 签名校验（<a href="https://open.feishu.cn/document/event-subscription-guide/callback-subscription/receive-and-handle-callbacks?lang=zh-CN">接收回调·安全校验</a>）；Cloudflare Access 会挡住飞书服务器的无凭据 POST，【设】只能对该路径放行、靠签名兜底【验】；多一个隧道进程和域名配置</td>
+</tr>
+<tr>
+<td>- 处理原则：收到即落盘、先回 toast（3 秒内），派单逻辑异步执行。</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="2">② 派单格式（脚本只认这四个必填字段，固定行首）</h3>
+<pre><code>#派单
+任务编号: K2_002P01
+BRIEF: /workspace/tasks/K2_002P01/BRIEF_S8.md
+改动: 按浩洋实拖意见补件，只改 hit 区，不动 CONFIG 数值
+优先级: 普通
+next: 补件
+</code></pre>
+<ul>
+<li>解析：首行 <code>#派单</code>；四个必填字段全有、BRIEF 文件存在且含 <code>kind:</code>/<code>next:</code>、<code>next</code> 属四类白名单 → 投 <code>stage.ready</code>。</li>
+<li>任一缺失/含糊/需判断（如「看着办」「先弄一下」、BRIEF 不存在、跨任务）→ 不派；原文落盘 <code>_dispatcher/inbox/&lt;message_id&gt;.json</code>，POST Jarvis「飞书拍板回传」webhook（<strong>【已定｜Jarvis 14:5x】</strong> 普通 JSON，可接 <code>task</code>/<code>raw_path</code>/<code>summary</code>；装机时发一条测试），载荷只放 <code>{"task":"&lt;编号或UNKNOWN&gt;","raw_path":"&lt;落盘路径&gt;","summary":"&lt;≤50 字&gt;"}</code>，回浩洋「已转 Jarvis 拆单」。<strong>脚本不准猜着派。</strong></li>
+<li>「优先级」只用于排序展示，<strong>不改档位</strong>（§2：tier 写死 default，脚本遇 <code>priority</code> 键拒启不变）。</li>
+</ul>
+<h3 id="3">③ 回收通道</h3>
+<ul>
+<li>卡片按钮 <code>value</code> 带 <code>{"task","ask_id","choice"}</code>；文字回复须引用原卡（<code>parent_id</code>）或首行写 <code>#回复 &lt;ask_id&gt;</code>，否则当普通消息转 Jarvis。</li>
+<li>写回位置：<code>/workspace/tasks/&lt;编号&gt;/TASK.md</code> 末尾 <code>## 飞书回收</code> 段，每条一行追加：<code>- &lt;时间 Asia/Shanghai&gt; ask=&lt;ask_id&gt; choice=&lt;…&gt; message_id=&lt;om_…&gt; event_id=&lt;…&gt; 原文=&lt;inbox 路径&gt;</code>；不改其它段，「浩洋最新原话」仍由 Jarvis 写 BRIEF。</li>
+<li>防重：<code>_dispatcher/seen.sqlite</code> 存 <code>event_id</code> 和 <code>message_id</code>（官方说重复推送应按 message_id 去重、不要只靠 event_id，<a href="https://open.feishu.cn/document/server-docs/im-v1/message/events/receive?lang=zh-CN">接收消息</a>）；写 TASK.md 前再 grep 该 message_id，已有则跳过。卡片同一 <code>ask_id</code> 只接受第一次点击，之后回 toast「已处理」。</li>
+<li><strong>同步【已定｜Jarvis 14:5x】</strong>：任务卡在 box，中台在公司 PC。走 GitHub <code>grok/collab</code>：中台只把回收文件提交到仓库 <code>inbox/</code>（如 <code>_dispatcher/inbox/&lt;message_id&gt;.md</code> 对应提交），<strong>由 Jarvis 合进</strong> <code>/workspace/tasks/&lt;编号&gt;/TASK.md</code> 的 <code>## 飞书回收</code> 段；<strong>中台不直写 TASK.md</strong>。未合入前 TASK.md 以 box 为准。</li>
+</ul>
+<h3 id="4">④ 安全</h3>
+<ul>
+<li>只认浩洋 open_id：存 <code>FEISHU_OWNER_OPEN_ID</code>。取值 → <strong>装机现场核对</strong>：装机时浩洋私聊发一条消息，从事件 <code>event.sender.sender_id.open_id</code> 读出，由浩洋确认后写入（open_id 按应用区分，不能借用其它应用的值）。非该 open_id 一律丢弃并记日志。</li>
+<li>只收私聊：<code>event.message.chat_type == "p2p"</code> 且 <code>sender_type == "user"</code>，群聊一律拒绝；权限上也不申请群消息 scope。</li>
+<li>长连接模式官方说明已内置鉴权加密；如改回调方式，必须配 Encrypt Key 并校验签名，失败即 4xx。</li>
+<li>去重：见 ③（event_id + message_id）。</li>
+<li>二次确认：<code>改动</code>/<code>next</code> 命中「部署 / 解冻 CONFIG / 开新阶段」（及 askFirst 其余项）→ 先推确认卡（显示任务、BRIEF SHA、改动原文、[确认]/[取消]），浩洋点 [确认] 且 open_id 校验通过后才派；24 小时未确认作废。</li>
+<li>凭据：<code>FEISHU_APP_ID</code>/<code>FEISHU_APP_SECRET</code>/<code>FEISHU_OWNER_OPEN_ID</code>/<code>JARVIS_WEBHOOK_*</code> 都放 <code>~/.dispatcher.env</code>，<code>chmod 600</code>，不进仓库、不进方案、不进日志。</li>
+<li>外部原文只落盘给路径，不拼进 prompt（沿用 §6.1 第 9 条）。</li>
+</ul>
+<h3 id="5">⑤ 开放平台清单</h3>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>名称</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>能力</td>
+<td>开启机器人</td>
+<td><a href="https://open.feishu.cn/document/server-docs/im-v1/message/events/receive?lang=zh-CN">接收消息·前提条件</a></td>
+</tr>
+<tr>
+<td>权限</td>
+<td><code>im:message.p2p_msg:readonly</code>（读取用户发给机器人的单聊消息）</td>
+<td>同上【事】</td>
+</tr>
+<tr>
+<td>权限</td>
+<td>发消息/发卡片：<code>im:message:send_as_bot</code>【装机现场核对：本次未在官方页核到原文】</td>
+<td>send_dm.py 现已能发，现有应用可能已开</td>
+</tr>
+<tr>
+<td>权限</td>
+<td>延时更新卡片所需 scope【装机现场核对】</td>
+<td><a href="https://open.feishu.cn/document/uAjLw4CM/ukzMukzMukzM/feishu-cards/handle-card-callbacks?lang=zh-CN">处理卡片回调</a></td>
+</tr>
+<tr>
+<td>不申请</td>
+<td>群消息类（<code>im:message.group_msg</code> 等）、<code>contact:user.employee_id:readonly</code>（只用 open_id，不需 user_id）</td>
+<td>最小权限</td>
+</tr>
+<tr>
+<td>事件</td>
+<td><code>im.message.receive_v1</code>（接收消息 v2.0）</td>
+<td><a href="https://open.feishu.cn/document/server-docs/im-v1/message/events/receive?lang=zh-CN">接收消息</a></td>
+</tr>
+<tr>
+<td>回调</td>
+<td><code>card.action.trigger</code>（新版卡片回传交互；官方列「权限要求：暂无」）；不加旧版 <code>card.action.trigger_v1</code></td>
+<td><a href="https://open.feishu.cn/document/feishu-cards/card-callback-communication?lang=zh-CN">卡片回传交互</a></td>
+</tr>
+<tr>
+<td>订阅方式</td>
+<td>事件配置、回调配置都选「使用长连接」，改完发布新版本</td>
+<td>长连接文档</td>
+</tr>
+</tbody>
+</table>

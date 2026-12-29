@@ -1,0 +1,73 @@
+{
+  "capture": "Attempted one ordinary desktop Chrome launch with its default GPU configuration and an isolated profile. No game frame was returned.",
+  "stage": "MODIFY_V04",
+  "hop": 1,
+  "started": "2026-11-26T17:43:05.058520+08:00",
+  "exe": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "host": "WIN-GBFB1H6D049",
+  "baseline_zip_sha256": "d848109d5b2b28067ea2520df80f72c63ac13071991c24f7e93381405f38b899",
+  "render_source_sha256": {
+    "v03": {
+      "src/art.js": "43e627e93806a04c858a8d40f0fa53e7d91b9b99bd85e103952282e7fb7383bc",
+      "src/layout.js": "09c1d23b49cd384b42094cf34cbb96dd284f4f927137044fbc2a9aeae52d9ab8",
+      "src/sim.js": "45e0694dcce3e1fb0de093aa6fdd1994fa63ac3a3f383ad41cdf47943e314930",
+      "config.json": "82b5c6442a70a293a0fcddb06b057b99671802dfb9bf43f2ea4fd404e9c5d4ed",
+      "assets/k2/hero.glb": "3fc28f69a80a08b964f2bd13fa3e19b20d09c3de279bcf3330ef21429472ffea",
+      "src/characters.js": "f3a5ff67533d18e0ea15f467f9fd224594e4611ba17ce3cac718fe6e11e7e7cd"
+    },
+    "v04": {
+      "src/art.js": "2a8eb85c3e5cd4f083a261c83f7b8a2536e85e275f4de651aea0d410314a92d4",
+      "src/layout.js": "7cda0b2651f8b06755e19b5095d1a79156cd5abb75d6110b3ac5f819a83d802d",
+      "src/sim.js": "68ba969e08278bde2120b40ee4a0c7f4a2015015be541a5f26373d0f2b8400e4",
+      "config.json": "9e049b67073ae10849943f6ebe5340948a79127bbb07cb03ff0e764844b524d3",
+      "assets/k2/hero.glb": "3fc28f69a80a08b964f2bd13fa3e19b20d09c3de279bcf3330ef21429472ffea",
+      "src/characters.js": "f3a5ff67533d18e0ea15f467f9fd224594e4611ba17ce3cac718fe6e11e7e7cd"
+    }
+  },
+  "gameplay_verified": false,
+  "screenshots": [],
+  "observations": [
+    {
+      "browser_returncode": 2147483651
+    }
+  ],
+  "controls": {
+    "wall": "Seed 606. For ticks 1..168 walk toward -Z, then idle up to 240, A front wall.",
+    "camp": "Seed 606. For ticks 1..78 walk +X, ticks 79..151 walk +Z, then idle up to 240 beside the left-hand shed posts.",
+    "state": "Each independently initialised with createSimulation and createArt; capture after Idle at fixed tick 240. Default game view, no overlay or camera parameters injected."
+  },
+  "switches": [
+    "--user-data-dir=<dedicated temporary profile>",
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--disable-background-networking",
+    "--disable-sync",
+    "--new-window"
+  ],
+  "pid": 12820,
+  "outcome": "BROWSER_EXITED_BEFORE_CAPTURE",
+  "browser_messages": [
+    "[12820:14120:1126/174305.627:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790",
+    "[12820:11648:1126/174305.627:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:157] Failed to open persistent cache files in directory \"C:\\Users\\Administrator\\AppData\\Local\\Temp\\006_v04_chrome_3le7fiwj\\profile\\GPUPersistentCache\\DawnGraphiteCache\\NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX\", error: 0: 另一个程序正在使用此文件，进程无法访问。 (0x20)",
+    "[12820:14120:1126/174305.654:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790",
+    "[12820:14120:1126/174305.686:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790",
+    "[12820:50736:1126/174305.686:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:157] Failed to open persistent cache files in directory \"C:\\Users\\Administrator\\AppData\\Local\\Temp\\006_v04_chrome_3le7fiwj\\profile\\GPUPersistentCache\\DawnGraphiteCache\\NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX\", error: 0: 另一个程序正在使用此文件，进程无法访问。 (0x20)",
+    "[12820:14120:1126/174305.702:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790",
+    "[12820:11648:1126/174305.734:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:157] Failed to open persistent cache files in directory \"C:\\Users\\Administrator\\AppData\\Local\\Temp\\006_v04_chrome_3le7fiwj\\profile\\GPUPersistentCache\\DawnGraphiteCache\\NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX\", error: 0: 另一个程序正在使用此文件，进程无法访问。 (0x20)",
+    "[12820:14120:1126/174305.734:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790",
+    "[12820:11648:1126/174305.734:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:157] Failed to open persistent cache files in directory \"C:\\Users\\Administrator\\AppData\\Local\\Temp\\006_v04_chrome_3le7fiwj\\profile\\GPUPersistentCache\\DawnGraphiteCache\\NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX\", error: 0: 另一个程序正在使用此文件，进程无法访问。 (0x20)"
+  ],
+  "requested_game_resources": [
+    "/v03/wall"
+  ],
+  "ended": "2026-11-26T17:43:06.156514+08:00",
+  "chrome_product_version": "158.0.8127.37",
+  "captured_frames": 0,
+  "planned_scenes": [
+    "v03/wall",
+    "v04/wall",
+    "v03/camp",
+    "v04/camp"
+  ],
+  "conclusion_zh": "普通桌面 Chrome 在首帧前退出。浏览器报告 GPU 子进程意外退出。采集服务只收到 /v03/wall 页面请求，四帧均未取得。"
+}

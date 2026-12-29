@@ -1,0 +1,54 @@
+{
+  "version": "v1.5_layout_inertia",
+  "approved_at": "2026-11-30T18:14:00+08:00",
+  "source_utterance": "场景要靠近视频的布局，不是上一版的，还有就是操作规则上，只需要单摇杆移动就好，不需要单独操作铁球，铁球是靠移动的物理惯性模拟甩起来的",
+  "base_official_zip": {
+    "path": "/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/expand_combat_v1_4/official/006_v1.4_expand_combat_playable.zip",
+    "sha256": "ae67c3ac354a4bfab2addd6ac59a5ef0cbf9f6852886e6572d3c6a0bac5b305f",
+    "bytes": 11163607
+  },
+  "layout": {
+    "reference": "006_original_video",
+    "not_reference": "EFFECT_3_previous_version_layout",
+    "original_video_path": "/workspace/tasks/K2_REPLICA_INBOX/1614_3588154883786494088.mp4",
+    "original_video_sha256": "42b4b556de141650619f554216766f2009a2b0a81eb9759b12ba24e71797f671",
+    "original_video_bytes": 5935383,
+    "original_frames_dir": "/workspace/tasks/WEB_GAME_AI_RESKIN/workflow_v2_006_trial/refs/effect_goals_v1_3_frames/orig/",
+    "unfreeze_tech_plan_section_3_coordinates": true,
+    "unfreeze_boss_foot_point": true,
+    "keep_topology": "open_base_plus_three_longitudinal_rooms",
+    "keep_wall_ids_and_tiers": true,
+    "new_coordinates_must_be_reported": true
+  },
+  "controls": {
+    "input_payload": [
+      "x",
+      "z"
+    ],
+    "swing_input_removed": true,
+    "separate_ball_control_forbidden": true,
+    "forbidden_bindings": [
+      "space_hold_to_swing",
+      "hold_scene_to_swing",
+      "second_stick",
+      "swing_button"
+    ],
+    "joystick": "single_thumbstick_follows_finger_not_fixed",
+    "keyboard_wasd_is_move_only": true,
+    "ball_driven_by_movement_inertia": true,
+    "do_not_force_retract_on_release": true
+  },
+  "unchanged_from_v1_4": {
+    "ball_radius_m": [
+      0.34,
+      0.425,
+      0.51
+    ],
+    "ball_mass_kg": 2.8,
+    "chain_effective_length_m": 2.16,
+    "wall_hit_speed_mps": 4.0,
+    "wall_hit_impulse_ns": 1.15,
+    "gate_clear_width_m": 3.0,
+    "combat_and_economy": "see CONFIG_V1_4_ADDENDUM.json"
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "result": "PASS",
+  "session": "01a22b44-58d2-7952-9a11-827d963aff60",
+  "stage": "EDITOR_COMPARE",
+  "evidence": [
+    {
+      "check": "可运行对照包",
+      "path": "006_editor_compare_playable.zip",
+      "sha256": "69445d927e77422a953f22bfe9d1b857c194ed20c4d1bbd17cff723ad51b6ea5"
+    },
+    {
+      "check": "分层验证与验收原话",
+      "path": "STATUS_EDITOR_COMPARE.md",
+      "sha256": "1467de36673103c6dca52773c13f18e3f03ca330cbb5391ccec4062d8b2435b3"
+    },
+    {
+      "check": "编辑器缺口与最小补法",
+      "path": "PACKAGE_GAPS_EDITOR_COMPARE.md",
+      "sha256": "6ff5266a1b8fee1264452bc8e6718aded0e2e74cc264516491aff0d8e736e551"
+    },
+    {
+      "check": "本会话、机位与档位",
+      "path": "HEADER_EDITOR_COMPARE.json",
+      "sha256": "27830bf06642485af7b8c88ee0adc744bbf5ddc6862fe9022554eb415332767b"
+    },
+    {
+      "check": "只读工坊基线",
+      "path": "whitebox_editor.html",
+      "sha256": "b6fada8f626b187667ef34942ff3f3649bfec31d5f60d2f4858071567d29b301"
+    },
+    {
+      "check": "只读 EFFECT_3 对照包",
+      "path": "compare/006_v1.3_effect_3_playable.zip",
+      "sha256": "08b70208d289247554ce55e853dffff2a9a376c4b0db187bffea5f8f806760f9"
+    },
+    {
+      "check": "本地启动与操作",
+      "path": "playable/README.txt",
+      "sha256": "6d1aa46c6273212e0587e7610952199a80eaaefdebc008ebf5528ae9867e698c"
+    },
+    {
+      "check": "006 工坊关卡文档",
+      "path": "playable/levels/006.json",
+      "sha256": "5381f4b3f1891fad291b172810edbc60a785b13db7385d23a242437fc8806bda"
+    },
+    {
+      "check": "已批 CONFIG 快照",
+      "path": "playable/inputs/CONFIG_APPROVED_SNAPSHOT.json",
+      "sha256": "90f61c67fe504c87a9a97a12175599a48a90c1f75df4ec43c38de57ec270862e"
+    },
+    {
+      "check": "解压、CRC、逐项 HTTP 核对和桌面状态",
+      "path": "evidence/package-check.json",
+      "sha256": "003b7e47b0083bf33e526e8ffaaeef4b1bb75885a36b3f1aa735b39c14ff056b"
+    },
+    {
+      "check": "原生工坊地图指针拖动、文档往返和试玩分派",
+      "path": "evidence/workshop.json",
+      "sha256": "358e2237af7b2bf39c2a90be5a64adcb832eca9e094940207600ed445ff5f981"
+    },
+    {
+      "check": "本机图形运行和同一墙段双门事件",
+      "path": "evidence/gpu.json",
+      "sha256": "a27f3cf6484368ccd15890ca4b948124643ed137d03f3ca110a14075ad4a40e5"
+    },
+    {
+      "check": "三条 B-front 路线、左侧长凳和全关账目",
+      "path": "evidence/simulation.json",
+      "sha256": "da36c35202d0d3f523647a527e96ce44e8552a7cb9a6cb6dda31cb81b3640f8f"
+    },
+    {
+      "check": "全关可复播输入",
+      "path": "evidence/playthrough-input.json",
+      "sha256": "1a0c120d22f2e38b5a72e111749f5d25a64d1acd1b7211f6be1a593dff883463"
+    },
+    {
+      "check": "全关事件与交易记录",
+      "path": "evidence/playthrough-events.json",
+      "sha256": "16186271147fefa16d0143be805f1cd2d2bd1d2cd24bbd1f01075efd1ec18286"
+    },
+    {
+      "check": "K2 贴图、骨骼与握点采样",
+      "path": "evidence/k2-poses.json",
+      "sha256": "471f2bc9b365914d66ad3970f4ac3384356fdb3a3b2fa3e173dceff2da57bb03"
+    },
+    {
+      "check": "连续转身、发力与收势的离屏画面",
+      "path": "evidence/006-grip-motion.mp4",
+      "sha256": "c78c56135603f62ec5537c806718350ec8c3c6109edf64bf81aac83ed1dc7dcf"
+    },
+    {
+      "check": "连续动作的逐帧来源",
+      "path": "evidence/motion.json",
+      "sha256": "88f0585dc50cacad528ba8d45fb05d7d45ff63772ef88f57b1c6a391b465c91f"
+    },
+    {
+      "check": "本机关卡开场",
+      "path": "evidence/006-opening.png",
+      "sha256": "a174fc43e1fb286c4e7b03de6588cfc5d61f2e7948bc39946d3e1270cfc14edc"
+    },
+    {
+      "check": "同一站位转身一",
+      "path": "evidence/006-swing-a.png",
+      "sha256": "eb30f50996f6734c65baec0dc5b7cd2dc6f9ead8c6f3339f90b477e263cd1fd7"
+    },
+    {
+      "check": "同一站位转身二",
+      "path": "evidence/006-swing-b.png",
+      "sha256": "b0eab3b4d95d4afd4b797d4d861ea72a5df4b405ab5c8e8730e1921b7a9e9295"
+    },
+    {
+      "check": "B-front 破墙",
+      "path": "evidence/006-b-break.png",
+      "sha256": "2a1e3d4be353dc749ee572521884f28596b4faed6ba438ec570f84f96fa7fc95"
+    },
+    {
+      "check": "从同一破口进房",
+      "path": "evidence/006-b-entry.png",
+      "sha256": "927dcdee7f123e8440d1a4731aa543aafb8166a5d832a9c39759667f7a7e1624"
+    },
+    {
+      "check": "桌面浏览器启动尝试和失败记录",
+      "path": "evidence/smoke.json",
+      "sha256": "9a8caadb02772c560117fa9936b268f08c5a9174180ebb8c0d5c61c7b577c4ec"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+# START_K2_SKIN（006 v0.2 K2资产皮肤试装）
+
+- **状态**：已正式开工，达到 `HEADER_OK`，Codex 与 runner 进程在 Mac 独立工作目录中运行中（已停止于 `HEADER_OK`，未自建例程或轮询）。
+- **精确开工时间（HEADER_OK）**：`2026-11-25T15:02:16+08:00`（Asia/Shanghai，runner 开始 `2026-11-25T15:02:13+08:00`）
+- **90 分钟截止时间（HEADER_OK + 90min）**：`2026-11-25T16:32:16+08:00`（Asia/Shanghai；runner 兜底硬超时 95 分钟）
+- **实核模型与档位**：
+  - `model`: `gpt-6.2-astra`
+  - `reasoning_effort`: `ultra`
+  - `service_tier`: `default`（未启用 priority/fast，无降档）
+  - `sandbox`: `workspace-write [workdir, /tmp, $TMPDIR] (network access enabled)`
+- **会话与进程**：
+  - `session_id`: `01a21183-1952-73e0-a5c8-a4a4b260f731`（独立新会话，未 queue 无关 thread，不 resume）
+  - `runner_pid`: `83082`
+  - `codex_pid`: `83114`
+  - `machine`: `HaoyangMacBook Pro`（`machineId`: `1c4e281f-300d-4b31-ae1e-6f044a08cd59`）
+- **独立执行目录（W）**：
+  - `/Users/zhaohaoyang/Documents/Codex/2026-11-25/web_game_ai_reskin_006_demo_v02_k2skin`
+  - v0.1 原目录 `/Users/zhaohaoyang/Documents/Codex/2026-11-25/web_game_ai_reskin_006_demo/out` 未改动，已核 `index.html` SHA-256 `e1e55d38baabb61ac5d05a2a9e517c5cc7af260885b6a7912a1435cd87950822` 并复制到 `W/out/` 与 `W/v01_ref/index.html`（已移除副本 `W/out/` 内冗余的 v0.1 zip）。
+- **Mac 端回执与监控路径**：
+  - `HEADER`: `/Users/zhaohaoyang/Documents/Codex/2026-11-25/web_game_ai_reskin_006_demo_v02_k2skin/HEADER.json`
+  - `RUNNING.lock`: `/Users/zhaohaoyang/Documents/Codex/2026-11-25/web_game_ai_reskin_006_demo_v02_k2skin/RUNNING.lock`
+  - `runner STATUS`: `/Users/zhaohaoyang/Documents/Codex/2026-11-25/web_game_ai_reskin_006_demo_v02_k2skin/runner/STATUS_runner_K2_SKIN.md`
+  - `runner EXIT flag`（完工后写入）: `/Users/zhaohaoyang/Documents/Codex/2026-11-25/web_game_ai_reskin_006_demo_v02_k2skin/runner/EXIT_runner_K2_SKIN.flag`
+  - `runner log`: `/Users/zhaohaoyang/Documents/Codex/2026-11-25/web_game_ai_reskin_006_demo_v02_k2skin/runner/logs/K2_SKIN.runner.log`
+  - `Codex STATUS`（完工后写入）: `/Users/zhaohaoyang/Documents/Codex/2026-11-25/web_game_ai_reskin_006_demo_v02_k2skin/STATUS.md`
+  - `Codex EXIT`（完工后写入）: `/Users/zhaohaoyang/Documents/Codex/2026-11-25/web_game_ai_reskin_006_demo_v02_k2skin/EXIT_K2_SKIN.json`
+- **最小资产清单（11 个文件，已随 `EXPECTED.sha256` 19 项 preflight 全部通过）**：
+  - 主角：`SKL-0052_zhujiao_Rig_mesh.fbx`、`npc_man_01_d.png`、`ANM-0088_hero_run.fbx`、`ANM-0089_hero_idle.fbx`、`CHR-0001_zhujiao_Rig.fbx`（骨架备用对照）
+  - 幸存者：`CHR-0074_hero_civilian_1.fbx`、`CHR-0074_hero_civilian_1_d.png`
+  - 可选骷髅参考：`SKL-0044_kulou_mesh.fbx`、`TEX-0319_kulou_d.png`、`ANM-0045_kulou_idle.fbx`、`ANM-0039_kulou_walk.fbx`
+- **v0.1 runner 丢旗根因修复**：
+  - 已在 `runner/run_k2_skin.sh` 改为将 stdout/stderr 写入 `runner/logs/runner_bootstrap.log`（非 `/dev/null`）并设 `trap '' HUP`；Python 校验结果落盘 `runner/logs/exit_result_K2_SKIN.txt`；先写 `STATUS_runner_K2_SKIN.md` 收尾行与原子写入 `EXIT_runner_K2_SKIN.flag` 再释放锁与心跳，并增加 `EXIT` trap 兜底防异常退出漏旗。
+- **注意**：公司 PC `BJQJPC-0853` 仅做 4 个只读资产的中转读取，临时目录 `C:\Users\Administrator\_k2_skin_stage\` 可后续顺手清理，`D:\K2_AssetLib\` 未修改且未占公司 PC 灰模/Blender。

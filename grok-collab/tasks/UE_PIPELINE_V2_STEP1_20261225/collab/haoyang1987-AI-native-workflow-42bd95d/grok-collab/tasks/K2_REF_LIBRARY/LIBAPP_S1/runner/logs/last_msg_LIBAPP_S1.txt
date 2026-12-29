@@ -1,0 +1,9 @@
+**LIBAPP_S1 已交付本地预览，结果为 `PARTIAL`。** 数据迁移和界面验收通过。页内实播硬门仍待复验。
+
+[打开本地预览](/Users/zhaohaoyang/Documents/Codex/K2_REF_LIBRARY_LIBAPP_S1/out/preview/index.html) · [桌面截图](/Users/zhaohaoyang/Documents/Codex/K2_REF_LIBRARY_LIBAPP_S1/out/evidence/desktop.png) · [窄屏截图](/Users/zhaohaoyang/Documents/Codex/K2_REF_LIBRARY_LIBAPP_S1/out/evidence/mobile.png)
+
+- **数据**：SQLite 已对账 64 张方向卡、207 张视频卡、40 条日报、4 张研究卡。186 条导出索引逐字段匹配，87–93 的 21 张原有导出缺口已保留。底稿 SHA-256 一致。[迁移报告](/Users/zhaohaoyang/Documents/Codex/K2_REF_LIBRARY_LIBAPP_S1/out/MIGRATION_VERIFY.md)
+- **播放**：实点 3 条真实片源，YouTube 和哔哩哔哩播放器域名均解析失败，确认实播 **0/3**。放大、还原、关闭释放及网页后备已验证，原链接均可查看。可在能访问片源的 Mac 上启动回环服务复验播放与暂停。[播放记录及原链接](/Users/zhaohaoyang/Documents/Codex/K2_REF_LIBRARY_LIBAPP_S1/out/PLAYBACK_VERIFY.md) · [本地启动器](/Users/zhaohaoyang/Documents/Codex/K2_REF_LIBRARY_LIBAPP_S1/out/启动本地预览.command)
+- **界面与持久化**：桌面和窄屏均已在 Chromium 实测，搜索「Dome Keeper」并筛选 K2 新包装方向命中 2 张。两次独立预览进程回读结果一致；沙箱禁止监听本地端口，重启核验使用同一 HTTP 处理器的标准流模式。Figma MCP 本会话不可调用，实际使用了 `prototype` 和 `UI.md`。[设计与验收说明](/Users/zhaohaoyang/Documents/Codex/K2_REF_LIBRARY_LIBAPP_S1/out/DESIGN_NOTES.md)
+
+本阶段仅在本地交付。独立部署准备已写好，40 项产物的 SHA-256 已回读匹配。[部署准备](/Users/zhaohaoyang/Documents/Codex/K2_REF_LIBRARY_LIBAPP_S1/out/DEPLOY.md) · [STATUS.md](/Users/zhaohaoyang/Documents/Codex/K2_REF_LIBRARY_LIBAPP_S1/STATUS.md) · [EXIT 回执](/Users/zhaohaoyang/Documents/Codex/K2_REF_LIBRARY_LIBAPP_S1/EXIT_LIBAPP_S1.json)

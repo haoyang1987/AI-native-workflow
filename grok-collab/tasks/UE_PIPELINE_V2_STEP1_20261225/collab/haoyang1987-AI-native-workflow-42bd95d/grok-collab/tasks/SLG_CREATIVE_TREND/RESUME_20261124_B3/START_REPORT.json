@@ -1,0 +1,46 @@
+{
+  "result": "HEADER_OK",
+  "checked_at": "2026-11-24T23:48:35+08:00",
+  "header_ok_at": "2026-11-24T23:47:45+08:00",
+  "deadline_90min": "2026-11-25T01:17:45+08:00",
+  "thread": "01a07190-b4f6-77d1-8dae-fec4f1f4e7c0",
+  "turn_id": "01a20e3b-16ba-79d3-a095-fca28ff053fd",
+  "session": "01a07190-b4f6-77d1-8dae-fec4f1f4e7c0",
+  "queue_message_id": "01a20e3b-16b3-7543-88bf-0f16b10e0a65",
+  "pid": 93986,
+  "requested": {
+    "model": "gpt-6.2-astra",
+    "effort": "ultra",
+    "service_tier": "default"
+  },
+  "actual": {
+    "model": "gpt-6.2-astra",
+    "effort": "max",
+    "service_tier": null
+  },
+  "speed_evidence": "本轮 turn_context 未披露速度",
+  "brief_sha256": "298828f8dd69c55e84ca3ad8e277397ab2d99ac50ccecd385f64359597d5329f",
+  "header_sha256": "29ab0a7ee01018b70b11ff65bd9ed6a3f1750788db13d10558ad0efe4556239f",
+  "status_sha256": "c1557d94585092a5436cd166625e2a96b135d70d0647dc252115d2e3f9aab4d8",
+  "lock_sha256": "52a6dad2ed338ae3cdaef55c9112e99fd574b7f6d6fdcbdce460ad4a7b7b9af8",
+  "lock_pid": 93986,
+  "frozen_inputs_verified": {
+    "all_match": true,
+    "B1": {
+      "EXIT_RESUME.json": "ce9290df5275d102289bd5c59950be78c88a5f544e9b771b0838f6e5c187b2d5",
+      "RESUME_FINDINGS.html": "38d7a2d6267f7b074bde6f8ff68aaf84570378799de0adec092e95d529efc5c8",
+      "REUSE_GAPS.csv": "3bdc11e310348e2960e704a48bd173d2b410a5a6b13f41fa2debf096a9a51a72"
+    },
+    "B2": {
+      "EXIT_RESUME.json": "3891df3ad7072664218a16489a177c5e836f9ab40e826173fceca40cd96aebc3",
+      "RESUME_FINDINGS.html": "51a36de23ce3fd13b23e9ddf993b608ef2b9c73849ee85b0f26051d2cc430ac9",
+      "REUSE_GAPS.csv": "0220261208318b1727dc77b9a056939335978407b5259d63660633f2bdf8c72d",
+      "BRIEF_RESUME_B2_20261124.md": "6c71db8cb42129aa08b2d404209e37cd35f38449a24da27a55100ff01ee5298c",
+      "HEADER.json": "78a19ac8923b0a4f5685ad29ab1c7e66745f84cd992032fd4a6f7d97b2bacdc3",
+      "STATUS.md": "709a37ded2f52007533ecc606255c4c91f7eb5abb7be96118fc92beffe0926ed"
+    }
+  },
+  "do_not_poll_exit": true,
+  "do_not_create_routine": true,
+  "note": "23:44:43 入队后立刻被 B2 遗留的可见会话 resume（PID 83240，其 Python pty keeper 83239 仍为上轮 SIGSTOP 状态）消费，task_started 同秒，未另开新 resume，本轮未对新进程 SIGSTOP。23:47:45 HEADER_OK。未另开线程改档，本轮实际继承 astra/max。请父端建唯一一次性截止例程，到点只核一次。"
+}

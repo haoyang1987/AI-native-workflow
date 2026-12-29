@@ -1,0 +1,4722 @@
+{
+ "S1 size<=2MiB & version K2_003P01_K2B v0.1.3": {
+  "pass": true,
+  "d": {
+   "bytes": 890013,
+   "ver": "K2_003P01_K2B v0.1.3",
+   "title": "K2_003P01_K2B v0.1.3"
+  }
+ },
+ "S2 CONFIG SHA = sha256(src/config.ts), != v1.2.10": {
+  "pass": true,
+  "d": {
+   "meta": "3a94b0bec06d0b551c89f5084b370a28717b05f7b0b72ed7482ee453b73d7622",
+   "cfgSha": "3a94b0bec06d0b551c89f5084b370a28717b05f7b0b72ed7482ee453b73d7622"
+  }
+ },
+ "O1 first 3s = v1.2.10 opening, no new text": {
+  "pass": true,
+  "d": {
+   "t1": [
+    ":SURVIVAL",
+    ":WHITEOUT",
+    "v129playnow:Play Now",
+    "v12hint:Swipe to move",
+    "v12info:$ 0"
+   ],
+   "t3": [
+    ":SURVIVAL",
+    ":WHITEOUT",
+    "v129playnow:Play Now",
+    "v12hint:Swipe to move",
+    "v12info:$ 0"
+   ],
+   "stage": "S0"
+  }
+ },
+ "configDiff": [
+  {
+   "key": "v12.stickers.d1.shownAtStartOfS2",
+   "old": "(无)",
+   "new": false
+  },
+  {
+   "key": "v12.stickers.d2.appearOn",
+   "old": "(无)",
+   "new": "milestone"
+  },
+  {
+   "key": "v12.stickers.d5.shownAtStartOfS2",
+   "old": "(无)",
+   "new": false
+  },
+  {
+   "key": "v12.stickers.firstCashReveal",
+   "old": [
+    "d1",
+    "d5"
+   ],
+   "new": [
+    "u_cutter",
+    "u_grill",
+    "u_counter"
+   ]
+  },
+  {
+   "key": "v12.stickers.u_cutter",
+   "old": "(无)",
+   "new": {
+    "pos": [
+     16.8,
+     2.8
+    ],
+    "building": "cutter_qierouji",
+    "levels": [
+     {
+      "cost": 200,
+      "legsPerRaw": 2,
+      "timeMul": 0.7
+     },
+     {
+      "cost": 350,
+      "legsPerRaw": 2,
+      "timeMul": 0.5
+     },
+     {
+      "cost": 550,
+      "legsPerRaw": 1,
+      "timeMul": 0.35
+     }
+    ]
+   }
+  },
+  {
+   "key": "v12.stickers.u_grill",
+   "old": "(无)",
+   "new": {
+    "pos": [
+     24.5,
+     11.2
+    ],
+    "building": "grill_kaorouji",
+    "levels": [
+     {
+      "cost": 300,
+      "roastMul": 0.75
+     },
+     {
+      "cost": 450,
+      "roastMul": 0.55
+     },
+     {
+      "cost": 650,
+      "roastMul": 0.4
+     }
+    ]
+   }
+  },
+  {
+   "key": "v12.stickers.u_counter",
+   "old": "(无)",
+   "new": {
+    "pos": [
+     24,
+     0.7
+    ],
+    "building": "counter_shoumaizhuo",
+    "levels": [
+     {
+      "cost": 200,
+      "revenueMul": 1.25
+     },
+     {
+      "cost": 400,
+      "revenueMul": 1.5
+     },
+     {
+      "cost": 600,
+      "revenueMul": 2
+     }
+    ]
+   }
+  },
+  {
+   "key": "v12.milestones",
+   "old": "(无)",
+   "new": {
+    "cumSpend": [
+     200,
+     300,
+     600
+    ],
+    "effects": [
+     "heroToYouJin",
+     "bothBelts",
+     "revealSettle"
+    ]
+   }
+  }
+ ],
+ "C0 CONFIG diff only approved keys": {
+  "pass": true,
+  "d": [
+   "v12.stickers.d1.shownAtStartOfS2",
+   "v12.stickers.d2.appearOn",
+   "v12.stickers.d5.shownAtStartOfS2",
+   "v12.stickers.firstCashReveal",
+   "v12.stickers.u_cutter",
+   "v12.stickers.u_grill",
+   "v12.stickers.u_counter",
+   "v12.milestones"
+  ]
+ },
+ "C1 CONFIG new keys = spec §6": {
+  "pass": true,
+  "d": {
+   "firstCashReveal": true,
+   "u_cutter": true,
+   "u_grill": true,
+   "u_counter": true,
+   "milestones": true
+  }
+ },
+ "C2 d1/d5 shownAtStartOfS2=false, d2 settle/600 appearOn milestone, payStep 5": {
+  "pass": true,
+  "d": {
+   "d1": {
+    "pos": [
+     8,
+     1.8
+    ],
+    "cost": 200,
+    "effect": "heroToYouJin",
+    "d2Delay": 4,
+    "shownAtStartOfS2": false
+   },
+   "d5": {
+    "pos": [
+     20.1,
+     0.8
+    ],
+    "cost": 300,
+    "effect": "bothBelts",
+    "shownAtStartOfS2": false
+   },
+   "d2": {
+    "pos": [
+     8,
+     1.8
+    ],
+    "cost": 600,
+    "effect": "settle",
+    "appearOn": "milestone"
+   }
+  }
+ },
+ "K1 first cash -> u_cutter/u_grill/u_counter same frame; d1/d5/d2 hidden": {
+  "pass": true,
+  "d": {
+   "tCash": 131.523,
+   "shownT": [
+    131.523,
+    131.523,
+    131.523
+   ],
+   "d1": false,
+   "d5": false,
+   "d2": false
+  }
+ },
+ "overlap": {
+  "u_cutter": {
+   "y": 0.14,
+   "depthTest": false,
+   "renderOrder": 30,
+   "sticker": [
+    15.4,
+    1.4,
+    18.2,
+    4.2
+   ],
+   "building": [
+    15.2,
+    3,
+    18.4,
+    6
+   ],
+   "xzOverlapArea": 3.36,
+   "stickerArea": 7.84,
+   "priceCentreFirstHit": {
+    "name": "sticker_u_cutter",
+    "isSticker": true
+   }
+  },
+  "u_grill": {
+   "y": 0.14,
+   "depthTest": false,
+   "renderOrder": 30,
+   "sticker": [
+    23.1,
+    9.8,
+    25.9,
+    12.6
+   ],
+   "building": [
+    25.85,
+    9.65,
+    29.15,
+    12.75
+   ],
+   "xzOverlapArea": 0.14,
+   "stickerArea": 7.84,
+   "priceCentreFirstHit": {
+    "name": "sticker_u_grill",
+    "isSticker": true
+   }
+  },
+  "u_counter": {
+   "y": 0.14,
+   "depthTest": false,
+   "renderOrder": 30,
+   "sticker": [
+    22.6,
+    -0.7,
+    25.4,
+    2.1
+   ],
+   "building": [
+    24.95,
+    -0.8,
+    28.73,
+    2.2
+   ],
+   "xzOverlapArea": 1.26,
+   "stickerArea": 7.84,
+   "priceCentreFirstHit": {
+    "name": "sticker_u_counter",
+    "isSticker": true
+   }
+  }
+ },
+ "occlusion": {
+  "u_cutter": {
+   "renderOrder": 30,
+   "depthTest": false,
+   "transparent": true,
+   "nAll": 27,
+   "nAllVis": 27,
+   "nOcc": 6,
+   "nOccVis": 6,
+   "occBy": {
+    "cutter_qierouji": 6
+   },
+   "hiddenOccluded": []
+  },
+  "u_grill": {
+   "renderOrder": 30,
+   "depthTest": false,
+   "transparent": true,
+   "nAll": 49,
+   "nAllVis": 48,
+   "nOcc": 14,
+   "nOccVis": 14,
+   "occBy": {
+    "grill_kaorouji": 14
+   },
+   "hiddenOccluded": []
+  },
+  "u_counter": {
+   "renderOrder": 30,
+   "depthTest": false,
+   "transparent": true,
+   "nAll": 49,
+   "nAllVis": 48,
+   "nOcc": 21,
+   "nOccVis": 21,
+   "occBy": {
+    "counter_shoumaizhuo": 21
+   },
+   "hiddenOccluded": []
+  }
+ },
+ "occlusionViews": {
+  "at_21_4": {
+   "u_cutter": {
+    "renderOrder": 30,
+    "depthTest": false,
+    "transparent": true,
+    "nAll": 27,
+    "nAllVis": 27,
+    "nOcc": 6,
+    "nOccVis": 6,
+    "occBy": {
+     "cutter_qierouji": 6
+    },
+    "hiddenOccluded": []
+   },
+   "u_grill": {
+    "renderOrder": 30,
+    "depthTest": false,
+    "transparent": true,
+    "nAll": 49,
+    "nAllVis": 48,
+    "nOcc": 14,
+    "nOccVis": 14,
+    "occBy": {
+     "grill_kaorouji": 14
+    },
+    "hiddenOccluded": []
+   },
+   "u_counter": {
+    "renderOrder": 30,
+    "depthTest": false,
+    "transparent": true,
+    "nAll": 49,
+    "nAllVis": 48,
+    "nOcc": 21,
+    "nOccVis": 21,
+    "occBy": {
+     "counter_shoumaizhuo": 21
+    },
+    "hiddenOccluded": []
+   }
+  },
+  "at_12_6": {
+   "u_cutter": {
+    "renderOrder": 30,
+    "depthTest": false,
+    "transparent": true,
+    "nAll": 49,
+    "nAllVis": 49,
+    "nOcc": 18,
+    "nOccVis": 18,
+    "occBy": {
+     "cutter_qierouji": 18
+    },
+    "hiddenOccluded": []
+   },
+   "u_grill": {
+    "renderOrder": 30,
+    "depthTest": false,
+    "transparent": true,
+    "nAll": 49,
+    "nAllVis": 48,
+    "nOcc": 14,
+    "nOccVis": 14,
+    "occBy": {
+     "grill_kaorouji": 14
+    },
+    "hiddenOccluded": []
+   },
+   "u_counter": {
+    "renderOrder": 30,
+    "depthTest": false,
+    "transparent": true,
+    "nAll": 49,
+    "nAllVis": 48,
+    "nOcc": 21,
+    "nOccVis": 21,
+    "occBy": {
+     "counter_shoumaizhuo": 21
+    },
+    "hiddenOccluded": []
+   }
+  },
+  "at_20_-3": {
+   "u_cutter": {
+    "renderOrder": 30,
+    "depthTest": false,
+    "transparent": true,
+    "nAll": 49,
+    "nAllVis": 49,
+    "nOcc": 21,
+    "nOccVis": 21,
+    "occBy": {
+     "cutter_qierouji": 21
+    },
+    "hiddenOccluded": []
+   },
+   "u_grill": {
+    "renderOrder": 30,
+    "depthTest": false,
+    "transparent": true,
+    "nAll": 0,
+    "nAllVis": 0,
+    "nOcc": 0,
+    "nOccVis": 0,
+    "occBy": {},
+    "hiddenOccluded": [
+     [
+      -121,
+      615,
+      "grill_kaorouji",
+      null,
+      null
+     ],
+     [
+      -121,
+      608,
+      "grill_kaorouji",
+      null,
+      null
+     ],
+     [
+      -121,
+      602,
+      "grill_kaorouji",
+      null,
+      null
+     ],
+     [
+      -121,
+      595,
+      "grill_kaorouji",
+      null,
+      null
+     ],
+     [
+      -121,
+      588,
+      "grill_kaorouji",
+      null,
+      null
+     ],
+     [
+      -121,
+      581,
+      "grill_kaorouji",
+      null,
+      null
+     ],
+     [
+      -111,
+      615,
+      "grill_kaorouji",
+      null,
+      null
+     ],
+     [
+      -111,
+      608,
+      "grill_kaorouji",
+      null,
+      null
+     ]
+    ]
+   },
+   "u_counter": {
+    "renderOrder": 30,
+    "depthTest": false,
+    "transparent": true,
+    "nAll": 49,
+    "nAllVis": 48,
+    "nOcc": 21,
+    "nOccVis": 21,
+    "occBy": {
+     "counter_shoumaizhuo": 21
+    },
+    "hiddenOccluded": []
+   }
+  },
+  "at_28_4": {
+   "u_cutter": {
+    "renderOrder": 30,
+    "depthTest": false,
+    "transparent": true,
+    "nAll": 49,
+    "nAllVis": 49,
+    "nOcc": 21,
+    "nOccVis": 21,
+    "occBy": {
+     "cutter_qierouji": 21
+    },
+    "hiddenOccluded": []
+   },
+   "u_grill": {
+    "renderOrder": 30,
+    "depthTest": false,
+    "transparent": true,
+    "nAll": 49,
+    "nAllVis": 49,
+    "nOcc": 14,
+    "nOccVis": 14,
+    "occBy": {
+     "grill_kaorouji": 14
+    },
+    "hiddenOccluded": []
+   },
+   "u_counter": {
+    "renderOrder": 30,
+    "depthTest": false,
+    "transparent": true,
+    "nAll": 49,
+    "nAllVis": 49,
+    "nOcc": 21,
+    "nOccVis": 21,
+    "occBy": {
+     "counter_shoumaizhuo": 21
+    },
+    "hiddenOccluded": []
+   }
+  }
+ },
+ "occBest": {
+  "u_cutter": {
+   "view": "at_20_-3",
+   "renderOrder": 30,
+   "depthTest": false,
+   "transparent": true,
+   "nAll": 49,
+   "nAllVis": 49,
+   "nOcc": 21,
+   "nOccVis": 21,
+   "occBy": {
+    "cutter_qierouji": 21
+   },
+   "hiddenOccluded": []
+  },
+  "u_grill": {
+   "view": "at_21_4",
+   "renderOrder": 30,
+   "depthTest": false,
+   "transparent": true,
+   "nAll": 49,
+   "nAllVis": 48,
+   "nOcc": 14,
+   "nOccVis": 14,
+   "occBy": {
+    "grill_kaorouji": 14
+   },
+   "hiddenOccluded": []
+  },
+  "u_counter": {
+   "view": "at_21_4",
+   "renderOrder": 30,
+   "depthTest": false,
+   "transparent": true,
+   "nAll": 49,
+   "nAllVis": 48,
+   "nOcc": 21,
+   "nOccVis": 21,
+   "occBy": {
+    "counter_shoumaizhuo": 21
+   },
+   "hiddenOccluded": []
+  }
+ },
+ "K2a upgrade stickers on ground layer (y<0.3), drawn over facility (depthTest off, transparent, renderOrder > facility)": {
+  "pass": true,
+  "d": {
+   "y": {
+    "u_cutter": 0.14,
+    "u_grill": 0.14,
+    "u_counter": 0.14
+   },
+   "OC": {
+    "u_cutter": {
+     "ro": 30,
+     "dt": false
+    },
+    "u_grill": {
+     "ro": 30,
+     "dt": false
+    },
+    "u_counter": {
+     "ro": 30,
+     "dt": false
+    }
+   },
+   "facilityRO": {
+    "u_cutter": 0,
+    "u_grill": 0,
+    "u_counter": 0
+   }
+  }
+ },
+ "K2b price centre visible on screen (pixel toggle at sticker grid: >=90% points change, all 3 stickers)": {
+  "pass": true,
+  "d": {
+   "u_cutter": "27/27",
+   "u_grill": "48/49",
+   "u_counter": "48/49"
+  }
+ },
+ "N1 u_cutter/u_counter no longer occluded (7x7 grid: where camera ray hits the facility first, sticker still shows: pixel changes when sticker hidden, or unchanged when facility hidden)": {
+  "pass": true,
+  "d": {
+   "u_cutter": {
+    "view": "at_20_-3",
+    "occludedPts": 21,
+    "visibleOfThose": 21,
+    "by": {
+     "cutter_qierouji": 21
+    },
+    "bad": []
+   },
+   "u_grill": {
+    "view": "at_21_4",
+    "occludedPts": 14,
+    "visibleOfThose": 14,
+    "by": {
+     "grill_kaorouji": 14
+    },
+    "bad": []
+   },
+   "u_counter": {
+    "view": "at_21_4",
+    "occludedPts": 21,
+    "visibleOfThose": 21,
+    "by": {
+     "counter_shoumaizhuo": 21
+    },
+    "bad": []
+   }
+  }
+ },
+ "eff": {
+  "L0": {
+   "rawOutFor6Legs": 2,
+   "grillDelay": 0.95,
+   "billsPerCustomer": 4
+  },
+  "cutterL1": {
+   "level": 1,
+   "cum": 310,
+   "vis": {
+    "scale": 1.08,
+    "lvl": 1
+   },
+   "rect": [
+    288.70164516435545,
+    467.4860415947377,
+    375.2639026324316,
+    607.1025847373735
+   ],
+   "rawOutFor6Legs": 3,
+   "grillDelay": 0.95,
+   "billsPerCustomer": 4
+  },
+  "cutterL2": {
+   "level": 2,
+   "cum": 655,
+   "vis": {
+    "scale": 1.16,
+    "lvl": 2
+   },
+   "rect": [
+    285.49818951949965,
+    462.28004806003986,
+    378.48732993908436,
+    609.5414634502714
+   ],
+   "rawOutFor6Legs": 3,
+   "grillDelay": 0.95,
+   "billsPerCustomer": 4
+  },
+  "cutterL3": {
+   "level": 3,
+   "cum": 1150,
+   "vis": {
+    "scale": 1.25,
+    "lvl": 3
+   },
+   "rect": [
+    281.8832077623975,
+    452.82700586116573,
+    382.02260090863575,
+    612.1772552144349
+   ],
+   "rawOutFor6Legs": 6,
+   "grillDelay": 0.95,
+   "billsPerCustomer": 4
+  },
+  "grillL1": {
+   "level": 1,
+   "cum": 1510,
+   "vis": {
+    "scale": 1.08,
+    "lvl": 1
+   },
+   "rect": [
+    137.73984825840876,
+    393.4552913144662,
+    227.12357643591804,
+    545.733504421472
+   ],
+   "rawOutFor6Legs": 6,
+   "grillDelay": 0.7,
+   "billsPerCustomer": 4
+  },
+  "grillL2": {
+   "level": 2,
+   "cum": 1995,
+   "vis": {
+    "scale": 1.16,
+    "lvl": 2
+   },
+   "rect": [
+    134.41927839995776,
+    386.7579773148931,
+    230.43114827938916,
+    548.230475138553
+   ],
+   "rawOutFor6Legs": 6,
+   "grillDelay": 0.55,
+   "billsPerCustomer": 4
+  },
+  "grillL3": {
+   "level": 3,
+   "cum": 2550,
+   "vis": {
+    "scale": 1.25,
+    "lvl": 3
+   },
+   "rect": [
+    130.69835147726894,
+    379.2333806853839,
+    234.1566913883422,
+    551.0322071995283
+   ],
+   "rawOutFor6Legs": 6,
+   "grillDelay": 0.4,
+   "billsPerCustomer": 4
+  },
+  "counterL1": {
+   "level": 1,
+   "cum": 2720,
+   "vis": {
+    "scale": 1.1,
+    "lvl": 1
+   },
+   "rect": [
+    173.05952657511665,
+    383.88275905828715,
+    261.1872297125361,
+    518.767915736257
+   ],
+   "rawOutFor6Legs": 6,
+   "grillDelay": 0.383,
+   "billsPerCustomer": 5
+  },
+  "counterL2": {
+   "level": 2,
+   "cum": 3120,
+   "vis": {
+    "scale": 1.22,
+    "lvl": 2
+   },
+   "rect": [
+    168.27513327460085,
+    377.3340667466208,
+    265.99508400075746,
+    523.8114305165643
+   ],
+   "rawOutFor6Legs": 6,
+   "grillDelay": 0.4,
+   "billsPerCustomer": 6
+  },
+  "counterL3": {
+   "level": 3,
+   "cum": 3700,
+   "vis": {
+    "scale": 1.35,
+    "lvl": 3
+   },
+   "rect": [
+    163.08022410848395,
+    370.2283378456019,
+    271.201346035103,
+    529.279263990121
+   ],
+   "rawOutFor6Legs": 6,
+   "grillDelay": 0.4,
+   "billsPerCustomer": 8
+  }
+ },
+ "fxSeen": {
+  "cutter1": {
+   "active": 1,
+   "wall": 3738
+  },
+  "cutter2": {
+   "active": 1,
+   "wall": 3827
+  },
+  "cutter3": {
+   "active": 1,
+   "wall": 6407
+  },
+  "grill1": {
+   "active": 1,
+   "wall": 3109
+  },
+  "grill2": {
+   "active": 1,
+   "wall": 4083
+  },
+  "grill3": {
+   "active": 1,
+   "wall": 6044
+  },
+  "counter1": {
+   "active": 1,
+   "wall": 1696
+  },
+  "counter2": {
+   "active": 1,
+   "wall": 5253
+  },
+  "counter3": {
+   "active": 1,
+   "wall": 7579
+  }
+ },
+ "outline": {
+  "cutter1": {
+   "rect": [
+    289,
+    493,
+    375,
+    607
+   ],
+   "lines": 0,
+   "edgeLines": 0,
+   "boxHelpers": 0,
+   "groupVisible": false,
+   "shells": {
+    "primary": 1,
+    "glow": 1,
+    "primaryVis": 0,
+    "glowVis": 0,
+    "expand": {},
+    "side": [
+     1
+    ]
+   },
+   "outlinePx": 0,
+   "interiorPx": 0,
+   "interiorFrac": 0,
+   "goldPx": 0,
+   "buildingMaskPx": 3585
+  },
+  "cutter2": {
+   "rect": [
+    286,
+    487,
+    379,
+    610
+   ],
+   "lines": 0,
+   "edgeLines": 0,
+   "boxHelpers": 0,
+   "groupVisible": true,
+   "shells": {
+    "primary": 1,
+    "glow": 1,
+    "primaryVis": 1,
+    "glowVis": 0,
+    "expand": {
+     "primary": 0.14
+    },
+    "side": [
+     1
+    ]
+   },
+   "outlinePx": 771,
+   "interiorPx": 103,
+   "interiorFrac": 0.134,
+   "goldPx": 695,
+   "buildingMaskPx": 4144
+  },
+  "cutter3": {
+   "rect": [
+    282,
+    482,
+    382,
+    612
+   ],
+   "lines": 0,
+   "edgeLines": 0,
+   "boxHelpers": 0,
+   "groupVisible": true,
+   "shells": {
+    "primary": 1,
+    "glow": 1,
+    "primaryVis": 1,
+    "glowVis": 1,
+    "expand": {
+     "primary": 0.28,
+     "glow": 0.36
+    },
+    "side": [
+     1
+    ]
+   },
+   "outlinePx": 2198,
+   "interiorPx": 203,
+   "interiorFrac": 0.092,
+   "goldPx": 1531,
+   "buildingMaskPx": 6046
+  },
+  "grill1": {
+   "rect": [
+    138,
+    422,
+    227,
+    546
+   ],
+   "lines": 0,
+   "edgeLines": 0,
+   "boxHelpers": 0,
+   "groupVisible": false,
+   "shells": {
+    "primary": 1,
+    "glow": 1,
+    "primaryVis": 0,
+    "glowVis": 0,
+    "expand": {},
+    "side": [
+     1
+    ]
+   },
+   "outlinePx": 0,
+   "interiorPx": 0,
+   "interiorFrac": 0,
+   "goldPx": 0,
+   "buildingMaskPx": 3420
+  },
+  "grill2": {
+   "rect": [
+    134,
+    415,
+    230,
+    548
+   ],
+   "lines": 0,
+   "edgeLines": 0,
+   "boxHelpers": 0,
+   "groupVisible": true,
+   "shells": {
+    "primary": 1,
+    "glow": 1,
+    "primaryVis": 1,
+    "glowVis": 0,
+    "expand": {
+     "primary": 0.14
+    },
+    "side": [
+     1
+    ]
+   },
+   "outlinePx": 990,
+   "interiorPx": 22,
+   "interiorFrac": 0.022,
+   "goldPx": 832,
+   "buildingMaskPx": 3657
+  },
+  "grill3": {
+   "rect": [
+    131,
+    408,
+    234,
+    551
+   ],
+   "lines": 0,
+   "edgeLines": 0,
+   "boxHelpers": 0,
+   "groupVisible": true,
+   "shells": {
+    "primary": 1,
+    "glow": 1,
+    "primaryVis": 1,
+    "glowVis": 1,
+    "expand": {
+     "primary": 0.28,
+     "glow": 0.36
+    },
+    "side": [
+     1
+    ]
+   },
+   "outlinePx": 2543,
+   "interiorPx": 26,
+   "interiorFrac": 0.01,
+   "goldPx": 1802,
+   "buildingMaskPx": 6182
+  },
+  "counter1": {
+   "rect": [
+    173,
+    412,
+    261,
+    519
+   ],
+   "lines": 0,
+   "edgeLines": 0,
+   "boxHelpers": 0,
+   "groupVisible": false,
+   "shells": {
+    "primary": 1,
+    "glow": 1,
+    "primaryVis": 0,
+    "glowVis": 0,
+    "expand": {},
+    "side": [
+     1
+    ]
+   },
+   "outlinePx": 0,
+   "interiorPx": 0,
+   "interiorFrac": 0,
+   "goldPx": 0,
+   "buildingMaskPx": 2185
+  },
+  "counter2": {
+   "rect": [
+    168,
+    406,
+    266,
+    524
+   ],
+   "lines": 0,
+   "edgeLines": 0,
+   "boxHelpers": 0,
+   "groupVisible": true,
+   "shells": {
+    "primary": 1,
+    "glow": 1,
+    "primaryVis": 1,
+    "glowVis": 0,
+    "expand": {
+     "primary": 0.14
+    },
+    "side": [
+     1
+    ]
+   },
+   "outlinePx": 579,
+   "interiorPx": 0,
+   "interiorFrac": 0,
+   "goldPx": 514,
+   "buildingMaskPx": 2806
+  },
+  "counter3": {
+   "rect": [
+    163,
+    399,
+    271,
+    529
+   ],
+   "lines": 0,
+   "edgeLines": 0,
+   "boxHelpers": 0,
+   "groupVisible": true,
+   "shells": {
+    "primary": 1,
+    "glow": 1,
+    "primaryVis": 1,
+    "glowVis": 1,
+    "expand": {
+     "primary": 0.28,
+     "glow": 0.36
+    },
+    "side": [
+     1
+    ]
+   },
+   "outlinePx": 1237,
+   "interiorPx": 0,
+   "interiorFrac": 0,
+   "goldPx": 845,
+   "buildingMaskPx": 4217
+  }
+ },
+ "knife": {
+  "cutter1": {
+   "meas": {
+    "priceTex": 66,
+    "padKnifeTex": 82,
+    "iconTex": 82,
+    "pricePx": 13.63,
+    "padKnifePx": 16.93,
+    "fxKnifePx": 14.54,
+    "fxRatio": 1.067,
+    "padRatio": 1.242
+   },
+   "fxAlive": true,
+   "iconScale": [
+    0.85,
+    0.85,
+    0.85
+   ],
+   "iconImgH": 128,
+   "iconImgW": 128,
+   "pxPerUnit": 26.696009222655842,
+   "pad": {
+    "top": 483.0203091107992,
+    "bottom": 535.8757098361611,
+    "left": 241.16831067745818,
+    "right": 315.91713522792963
+   },
+   "cvW": 256,
+   "cvH": 256
+  },
+  "cutter2": {
+   "meas": {
+    "priceTex": 65,
+    "padKnifeTex": 82,
+    "iconTex": 82,
+    "pricePx": 13.42,
+    "padKnifePx": 16.93,
+    "fxKnifePx": 14.53,
+    "fxRatio": 1.083,
+    "padRatio": 1.262
+   },
+   "fxAlive": true,
+   "iconScale": [
+    0.85,
+    0.85,
+    0.85
+   ],
+   "iconImgH": 128,
+   "iconImgW": 128,
+   "pxPerUnit": 26.691050716517566,
+   "pad": {
+    "top": 483.0197481233605,
+    "bottom": 535.8653315076078,
+    "left": 241.1736658625247,
+    "right": 315.90860659604544
+   },
+   "cvW": 256,
+   "cvH": 256
+  },
+  "cutter3": {
+   "meas": {
+    "priceTex": 65,
+    "padKnifeTex": 82,
+    "iconTex": 82,
+    "pricePx": 13.41,
+    "padKnifePx": 16.92,
+    "fxKnifePx": 14.53,
+    "fxRatio": 1.083,
+    "padRatio": 1.262
+   },
+   "fxAlive": true,
+   "iconScale": [
+    0.85,
+    0.85,
+    0.85
+   ],
+   "iconImgH": 128,
+   "iconImgW": 128,
+   "pxPerUnit": 26.679680522479785,
+   "pad": {
+    "top": 483.0184617325596,
+    "bottom": 535.8415332815293,
+    "left": 241.1859456718144,
+    "right": 315.88904986257154
+   },
+   "cvW": 256,
+   "cvH": 256
+  }
+ },
+ "badge": {
+  "spot_cutter1": [
+   {
+    "id": "u_cutter",
+    "level": 1,
+    "badgeRect": {
+     "x": 244.4,
+     "y": 504.89,
+     "width": 35.14,
+     "height": 22,
+     "left": 244.4,
+     "top": 504.89,
+     "right": 279.54,
+     "bottom": 526.89
+    },
+    "priceRect": {
+     "x": 365.71,
+     "y": 576.36,
+     "width": 47.34,
+     "height": 20.66,
+     "left": 365.71,
+     "top": 576.36,
+     "right": 413.05,
+     "bottom": 597.02
+    },
+    "overlap": false
+   },
+   {
+    "id": "u_grill",
+    "level": 0,
+    "badgeRect": {
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "left": 0,
+     "top": 0,
+     "right": 0,
+     "bottom": 0
+    },
+    "priceRect": {
+     "x": 141.29,
+     "y": 721.82,
+     "width": 47.34,
+     "height": 20.66,
+     "left": 141.29,
+     "top": 721.82,
+     "right": 188.63,
+     "bottom": 742.49
+    },
+    "overlap": false
+   },
+   {
+    "id": "u_counter",
+    "level": 0,
+    "badgeRect": {
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "left": 0,
+     "top": 0,
+     "right": 0,
+     "bottom": 0
+    },
+    "priceRect": {
+     "x": 421.82,
+     "y": 712.38,
+     "width": 47.34,
+     "height": 20.66,
+     "left": 421.82,
+     "top": 712.38,
+     "right": 469.16,
+     "bottom": 733.04
+    },
+    "overlap": false
+   }
+  ],
+  "spot_cutter2": [
+   {
+    "id": "u_cutter",
+    "level": 2,
+    "badgeRect": {
+     "x": 244.41,
+     "y": 504.89,
+     "width": 35.14,
+     "height": 22,
+     "left": 244.41,
+     "top": 504.89,
+     "right": 279.55,
+     "bottom": 526.89
+    },
+    "priceRect": {
+     "x": 365.73,
+     "y": 576.38,
+     "width": 47.35,
+     "height": 20.67,
+     "left": 365.73,
+     "top": 576.38,
+     "right": 413.08,
+     "bottom": 597.05
+    },
+    "overlap": false
+   },
+   {
+    "id": "u_grill",
+    "level": 0,
+    "badgeRect": {
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "left": 0,
+     "top": 0,
+     "right": 0,
+     "bottom": 0
+    },
+    "priceRect": {
+     "x": 141.26,
+     "y": 721.88,
+     "width": 47.35,
+     "height": 20.67,
+     "left": 141.26,
+     "top": 721.88,
+     "right": 188.61,
+     "bottom": 742.55
+    },
+    "overlap": false
+   },
+   {
+    "id": "u_counter",
+    "level": 0,
+    "badgeRect": {
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "left": 0,
+     "top": 0,
+     "right": 0,
+     "bottom": 0
+    },
+    "priceRect": {
+     "x": 421.85,
+     "y": 712.43,
+     "width": 47.35,
+     "height": 20.67,
+     "left": 421.85,
+     "top": 712.43,
+     "right": 469.2,
+     "bottom": 733.1
+    },
+    "overlap": false
+   }
+  ],
+  "spot_cutter3": [
+   {
+    "id": "u_cutter",
+    "level": 3,
+    "badgeRect": {
+     "x": 240.24,
+     "y": 504.88,
+     "width": 43.42,
+     "height": 22,
+     "left": 240.24,
+     "top": 504.88,
+     "right": 283.66,
+     "bottom": 526.88
+    },
+    "priceRect": {
+     "x": 365.67,
+     "y": 576.31,
+     "width": 47.32,
+     "height": 20.65,
+     "left": 365.67,
+     "top": 576.31,
+     "right": 412.99,
+     "bottom": 596.97
+    },
+    "overlap": false
+   },
+   {
+    "id": "u_grill",
+    "level": 0,
+    "badgeRect": {
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "left": 0,
+     "top": 0,
+     "right": 0,
+     "bottom": 0
+    },
+    "priceRect": {
+     "x": 141.35,
+     "y": 721.71,
+     "width": 47.32,
+     "height": 20.65,
+     "left": 141.35,
+     "top": 721.71,
+     "right": 188.67,
+     "bottom": 742.37
+    },
+    "overlap": false
+   },
+   {
+    "id": "u_counter",
+    "level": 0,
+    "badgeRect": {
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "left": 0,
+     "top": 0,
+     "right": 0,
+     "bottom": 0
+    },
+    "priceRect": {
+     "x": 421.75,
+     "y": 712.27,
+     "width": 47.32,
+     "height": 20.65,
+     "left": 421.75,
+     "top": 712.27,
+     "right": 469.06,
+     "bottom": 732.92
+    },
+    "overlap": false
+   }
+  ],
+  "moment_grill1": [
+   {
+    "id": "u_cutter",
+    "level": 3,
+    "badgeRect": {
+     "x": 365.51,
+     "y": 297.38,
+     "width": 43.42,
+     "height": 22,
+     "left": 365.51,
+     "top": 297.38,
+     "right": 408.93,
+     "bottom": 319.38
+    },
+    "priceRect": {
+     "x": 490.9,
+     "y": 368.74,
+     "width": 47.26,
+     "height": 20.63,
+     "left": 490.9,
+     "top": 368.74,
+     "right": 538.16,
+     "bottom": 389.37
+    },
+    "overlap": false
+   },
+   {
+    "id": "u_grill",
+    "level": 1,
+    "badgeRect": {
+     "x": 330.96,
+     "y": 499.17,
+     "width": 35.14,
+     "height": 22,
+     "left": 330.96,
+     "top": 499.17,
+     "right": 366.1,
+     "bottom": 521.17
+    },
+    "priceRect": {
+     "x": 266.87,
+     "y": 513.96,
+     "width": 47.26,
+     "height": 20.63,
+     "left": 266.87,
+     "top": 513.96,
+     "right": 314.12,
+     "bottom": 534.58
+    },
+    "overlap": false
+   },
+   {
+    "id": "u_counter",
+    "level": 0,
+    "badgeRect": {
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "left": 0,
+     "top": 0,
+     "right": 0,
+     "bottom": 0
+    },
+    "priceRect": {
+     "x": 546.91,
+     "y": 504.53,
+     "width": 47.26,
+     "height": 20.63,
+     "left": 546.91,
+     "top": 504.53,
+     "right": 594.16,
+     "bottom": 525.16
+    },
+    "overlap": false
+   }
+  ],
+  "spot_grill1": [
+   {
+    "id": "u_cutter",
+    "level": 3,
+    "badgeRect": {
+     "x": 269.59,
+     "y": 240.56,
+     "width": 43.42,
+     "height": 22,
+     "left": 269.59,
+     "top": 240.56,
+     "right": 313.01,
+     "bottom": 262.56
+    },
+    "priceRect": {
+     "x": 395.02,
+     "y": 311.99,
+     "width": 47.31,
+     "height": 20.65,
+     "left": 395.02,
+     "top": 311.99,
+     "right": 442.32,
+     "bottom": 332.64
+    },
+    "overlap": false
+   },
+   {
+    "id": "u_grill",
+    "level": 1,
+    "badgeRect": {
+     "x": 234.85,
+     "y": 442.56,
+     "width": 35.14,
+     "height": 22,
+     "left": 234.85,
+     "top": 442.56,
+     "right": 269.99,
+     "bottom": 464.56
+    },
+    "priceRect": {
+     "x": 170.75,
+     "y": 457.36,
+     "width": 47.31,
+     "height": 20.65,
+     "left": 170.75,
+     "top": 457.36,
+     "right": 218.05,
+     "bottom": 478.01
+    },
+    "overlap": false
+   },
+   {
+    "id": "u_counter",
+    "level": 0,
+    "badgeRect": {
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "left": 0,
+     "top": 0,
+     "right": 0,
+     "bottom": 0
+    },
+    "priceRect": {
+     "x": 451.08,
+     "y": 447.92,
+     "width": 47.31,
+     "height": 20.65,
+     "left": 451.08,
+     "top": 447.92,
+     "right": 498.39,
+     "bottom": 468.57
+    },
+    "overlap": false
+   }
+  ],
+  "moment_grill2": [
+   {
+    "id": "u_cutter",
+    "level": 3,
+    "badgeRect": {
+     "x": 365.49,
+     "y": 297.39,
+     "width": 43.42,
+     "height": 22,
+     "left": 365.49,
+     "top": 297.39,
+     "right": 408.91,
+     "bottom": 319.39
+    },
+    "priceRect": {
+     "x": 490.87,
+     "y": 368.76,
+     "width": 47.25,
+     "height": 20.62,
+     "left": 490.87,
+     "top": 368.76,
+     "right": 538.12,
+     "bottom": 389.38
+    },
+    "overlap": false
+   },
+   {
+    "id": "u_grill",
+    "level": 2,
+    "badgeRect": {
+     "x": 330.96,
+     "y": 499.16,
+     "width": 35.14,
+     "height": 22,
+     "left": 330.96,
+     "top": 499.16,
+     "right": 366.1,
+     "bottom": 521.16
+    },
+    "priceRect": {
+     "x": 266.87,
+     "y": 513.95,
+     "width": 47.25,
+     "height": 20.62,
+     "left": 266.87,
+     "top": 513.95,
+     "right": 314.12,
+     "bottom": 534.58
+    },
+    "overlap": false
+   },
+   {
+    "id": "u_counter",
+    "level": 0,
+    "badgeRect": {
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "left": 0,
+     "top": 0,
+     "right": 0,
+     "bottom": 0
+    },
+    "priceRect": {
+     "x": 546.88,
+     "y": 504.53,
+     "width": 47.25,
+     "height": 20.62,
+     "left": 546.88,
+     "top": 504.53,
+     "right": 594.13,
+     "bottom": 525.15
+    },
+    "overlap": false
+   }
+  ],
+  "spot_grill2": [
+   {
+    "id": "u_cutter",
+    "level": 3,
+    "badgeRect": {
+     "x": 269.6,
+     "y": 240.55,
+     "width": 43.42,
+     "height": 22,
+     "left": 269.6,
+     "top": 240.55,
+     "right": 313.02,
+     "bottom": 262.55
+    },
+    "priceRect": {
+     "x": 395.03,
+     "y": 311.98,
+     "width": 47.31,
+     "height": 20.65,
+     "left": 395.03,
+     "top": 311.98,
+     "right": 442.34,
+     "bottom": 332.63
+    },
+    "overlap": false
+   },
+   {
+    "id": "u_grill",
+    "level": 2,
+    "badgeRect": {
+     "x": 234.85,
+     "y": 442.56,
+     "width": 35.14,
+     "height": 22,
+     "left": 234.85,
+     "top": 442.56,
+     "right": 269.99,
+     "bottom": 464.56
+    },
+    "priceRect": {
+     "x": 170.74,
+     "y": 457.36,
+     "width": 47.31,
+     "height": 20.65,
+     "left": 170.74,
+     "top": 457.36,
+     "right": 218.05,
+     "bottom": 478.01
+    },
+    "overlap": false
+   },
+   {
+    "id": "u_counter",
+    "level": 0,
+    "badgeRect": {
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "left": 0,
+     "top": 0,
+     "right": 0,
+     "bottom": 0
+    },
+    "priceRect": {
+     "x": 451.1,
+     "y": 447.92,
+     "width": 47.31,
+     "height": 20.65,
+     "left": 451.1,
+     "top": 447.92,
+     "right": 498.41,
+     "bottom": 468.57
+    },
+    "overlap": false
+   }
+  ],
+  "moment_grill3": [
+   {
+    "id": "u_cutter",
+    "level": 3,
+    "badgeRect": {
+     "x": 365.48,
+     "y": 297.41,
+     "width": 43.42,
+     "height": 22,
+     "left": 365.48,
+     "top": 297.41,
+     "right": 408.9,
+     "bottom": 319.41
+    },
+    "priceRect": {
+     "x": 490.87,
+     "y": 368.76,
+     "width": 47.25,
+     "height": 20.62,
+     "left": 490.87,
+     "top": 368.76,
+     "right": 538.12,
+     "bottom": 389.38
+    },
+    "overlap": false
+   },
+   {
+    "id": "u_grill",
+    "level": 3,
+    "badgeRect": {
+     "x": 326.82,
+     "y": 499.16,
+     "width": 43.42,
+     "height": 22,
+     "left": 326.82,
+     "top": 499.16,
+     "right": 370.24,
+     "bottom": 521.16
+    },
+    "priceRect": {
+     "x": 266.87,
+     "y": 513.95,
+     "width": 47.25,
+     "height": 20.62,
+     "left": 266.87,
+     "top": 513.95,
+     "right": 314.12,
+     "bottom": 534.58
+    },
+    "overlap": false
+   },
+   {
+    "id": "u_counter",
+    "level": 0,
+    "badgeRect": {
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "left": 0,
+     "top": 0,
+     "right": 0,
+     "bottom": 0
+    },
+    "priceRect": {
+     "x": 546.87,
+     "y": 504.52,
+     "width": 47.25,
+     "height": 20.62,
+     "left": 546.87,
+     "top": 504.52,
+     "right": 594.12,
+     "bottom": 525.15
+    },
+    "overlap": false
+   }
+  ],
+  "spot_grill3": [
+   {
+    "id": "u_cutter",
+    "level": 3,
+    "badgeRect": {
+     "x": 269.59,
+     "y": 240.55,
+     "width": 43.42,
+     "height": 22,
+     "left": 269.59,
+     "top": 240.55,
+     "right": 313.01,
+     "bottom": 262.55
+    },
+    "priceRect": {
+     "x": 395.02,
+     "y": 311.99,
+     "width": 47.31,
+     "height": 20.65,
+     "left": 395.02,
+     "top": 311.99,
+     "right": 442.33,
+     "bottom": 332.63
+    },
+    "overlap": false
+   },
+   {
+    "id": "u_grill",
+    "level": 3,
+    "badgeRect": {
+     "x": 230.71,
+     "y": 442.56,
+     "width": 43.42,
+     "height": 22,
+     "left": 230.71,
+     "top": 442.56,
+     "right": 274.13,
+     "bottom": 464.56
+    },
+    "priceRect": {
+     "x": 170.74,
+     "y": 457.36,
+     "width": 47.31,
+     "height": 20.65,
+     "left": 170.74,
+     "top": 457.36,
+     "right": 218.05,
+     "bottom": 478.01
+    },
+    "overlap": false
+   },
+   {
+    "id": "u_counter",
+    "level": 0,
+    "badgeRect": {
+     "x": 0,
+     "y": 0,
+     "width": 0,
+     "height": 0,
+     "left": 0,
+     "top": 0,
+     "right": 0,
+     "bottom": 0
+    },
+    "priceRect": {
+     "x": 451.09,
+     "y": 447.92,
+     "width": 47.31,
+     "height": 20.65,
+     "left": 451.09,
+     "top": 447.92,
+     "right": 498.4,
+     "bottom": 468.57
+    },
+    "overlap": false
+   }
+  ],
+  "spot_counter1": [
+   {
+    "id": "u_cutter",
+    "level": 3,
+    "badgeRect": {
+     "x": 23.91,
+     "y": 219.72,
+     "width": 43.42,
+     "height": 22,
+     "left": 23.91,
+     "top": 219.72,
+     "right": 67.34,
+     "bottom": 241.72
+    },
+    "priceRect": {
+     "x": 149.36,
+     "y": 291.17,
+     "width": 47.32,
+     "height": 20.65,
+     "left": 149.36,
+     "top": 291.17,
+     "right": 196.68,
+     "bottom": 311.83
+    },
+    "overlap": false
+   },
+   {
+    "id": "u_grill",
+    "level": 3,
+    "badgeRect": {
+     "x": -15.01,
+     "y": 421.78,
+     "width": 43.42,
+     "height": 22,
+     "left": -15.01,
+     "top": 421.78,
+     "right": 28.41,
+     "bottom": 443.78
+    },
+    "priceRect": {
+     "x": -74.97,
+     "y": 436.58,
+     "width": 47.32,
+     "height": 20.65,
+     "left": -74.97,
+     "top": 436.58,
+     "right": -27.65,
+     "bottom": 457.23
+    },
+    "overlap": false
+   },
+   {
+    "id": "u_counter",
+    "level": 1,
+    "badgeRect": {
+     "x": 129.54,
+     "y": 402.89,
+     "width": 35.14,
+     "height": 22,
+     "left": 129.54,
+     "top": 402.89,
+     "right": 164.68,
+     "bottom": 424.89
+    },
+    "priceRect": {
+     "x": 205.44,
+     "y": 427.14,
+     "width": 47.32,
+     "height": 20.65,
+     "left": 205.44,
+     "top": 427.14,
+     "right": 252.76,
+     "bottom": 447.79
+    },
+    "overlap": false
+   }
+  ],
+  "spot_counter2": [
+   {
+    "id": "u_cutter",
+    "level": 3,
+    "badgeRect": {
+     "x": 23.96,
+     "y": 219.78,
+     "width": 43.42,
+     "height": 22,
+     "left": 23.96,
+     "top": 219.78,
+     "right": 67.38,
+     "bottom": 241.78
+    },
+    "priceRect": {
+     "x": 149.38,
+     "y": 291.21,
+     "width": 47.31,
+     "height": 20.65,
+     "left": 149.38,
+     "top": 291.21,
+     "right": 196.69,
+     "bottom": 311.86
+    },
+    "overlap": false
+   },
+   {
+    "id": "u_grill",
+    "level": 3,
+    "badgeRect": {
+     "x": -14.93,
+     "y": 421.8,
+     "width": 43.42,
+     "height": 22,
+     "left": -14.93,
+     "top": 421.8,
+     "right": 28.49,
+     "bottom": 443.8
+    },
+    "priceRect": {
+     "x": -74.9,
+     "y": 436.59,
+     "width": 47.31,
+     "height": 20.65,
+     "left": -74.9,
+     "top": 436.59,
+     "right": -27.59,
+     "bottom": 457.24
+    },
+    "overlap": false
+   },
+   {
+    "id": "u_counter",
+    "level": 2,
+    "badgeRect": {
+     "x": 129.55,
+     "y": 402.91,
+     "width": 35.14,
+     "height": 22,
+     "left": 129.55,
+     "top": 402.91,
+     "right": 164.7,
+     "bottom": 424.91
+    },
+    "priceRect": {
+     "x": 205.45,
+     "y": 427.15,
+     "width": 47.31,
+     "height": 20.65,
+     "left": 205.45,
+     "top": 427.15,
+     "right": 252.76,
+     "bottom": 447.8
+    },
+    "overlap": false
+   }
+  ],
+  "spot_counter3": [
+   {
+    "id": "u_cutter",
+    "level": 3,
+    "badgeRect": {
+     "x": 23.98,
+     "y": 219.81,
+     "width": 43.42,
+     "height": 22,
+     "left": 23.98,
+     "top": 219.81,
+     "right": 67.4,
+     "bottom": 241.81
+    },
+    "priceRect": {
+     "x": 149.4,
+     "y": 291.24,
+     "width": 47.3,
+     "height": 20.65,
+     "left": 149.4,
+     "top": 291.24,
+     "right": 196.7,
+     "bottom": 311.88
+    },
+    "overlap": false
+   },
+   {
+    "id": "u_grill",
+    "level": 3,
+    "badgeRect": {
+     "x": -14.9,
+     "y": 421.8,
+     "width": 43.42,
+     "height": 22,
+     "left": -14.9,
+     "top": 421.8,
+     "right": 28.52,
+     "bottom": 443.8
+    },
+    "priceRect": {
+     "x": -74.86,
+     "y": 436.59,
+     "width": 47.3,
+     "height": 20.65,
+     "left": -74.86,
+     "top": 436.59,
+     "right": -27.56,
+     "bottom": 457.24
+    },
+    "overlap": false
+   },
+   {
+    "id": "u_counter",
+    "level": 3,
+    "badgeRect": {
+     "x": 125.41,
+     "y": 402.92,
+     "width": 43.42,
+     "height": 22,
+     "left": 125.41,
+     "top": 402.92,
+     "right": 168.84,
+     "bottom": 424.92
+    },
+    "priceRect": {
+     "x": 205.46,
+     "y": 427.15,
+     "width": 47.3,
+     "height": 20.65,
+     "left": 205.46,
+     "top": 427.15,
+     "right": 252.76,
+     "bottom": 447.8
+    },
+    "overlap": false
+   }
+  ]
+ },
+ "hero": {
+  "cutter1": {
+   "heroPtsOverSticker": 84,
+   "changedWhenStickerHidden": 1
+  },
+  "cutter2": {
+   "heroPtsOverSticker": 69,
+   "changedWhenStickerHidden": 0
+  },
+  "grill1": {
+   "heroPtsOverSticker": 70,
+   "changedWhenStickerHidden": 1
+  },
+  "grill2": {
+   "heroPtsOverSticker": 60,
+   "changedWhenStickerHidden": 1
+  },
+  "counter1": {
+   "heroPtsOverSticker": 8,
+   "changedWhenStickerHidden": 1
+  },
+  "counter2": {
+   "heroPtsOverSticker": 7,
+   "changedWhenStickerHidden": 0
+  }
+ },
+ "ring": {
+  "cutter1": {
+   "rings": [
+    {
+     "name": "",
+     "gt": "TorusGeometry",
+     "parent": "lock",
+     "pos": [
+      0,
+      -0.2
+     ]
+    },
+    {
+     "name": "",
+     "gt": "TorusGeometry",
+     "parent": "lock",
+     "pos": [
+      0,
+      -0.2
+     ]
+    },
+    {
+     "name": "",
+     "gt": "TorusGeometry",
+     "parent": "lock",
+     "pos": [
+      0,
+      -0.2
+     ]
+    },
+    {
+     "name": "",
+     "gt": "TorusGeometry",
+     "parent": "lock",
+     "pos": [
+      0,
+      -0.2
+     ]
+    },
+    {
+     "name": "",
+     "gt": "RingGeometry",
+     "parent": "g1_cash",
+     "pos": [
+      0,
+      0.01
+     ]
+    },
+    {
+     "name": "",
+     "gt": "RingGeometry",
+     "parent": "g2_putCounter",
+     "pos": [
+      0,
+      0.01
+     ]
+    },
+    {
+     "name": "",
+     "gt": "RingGeometry",
+     "parent": "g3_putLegs",
+     "pos": [
+      0,
+      0.01
+     ]
+    },
+    {
+     "name": "",
+     "gt": "RingGeometry",
+     "parent": "heroRing",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "bmat": {
+    "swap": [],
+    "col": [
+     [
+      "grill_kaorouji/grillMouth",
+      "ffc161",
+      "ffc661"
+     ]
+    ],
+    "white": []
+   },
+   "fx": 0
+  },
+  "cutter2": {
+   "rings": [
+    {
+     "name": "",
+     "gt": "TorusGeometry",
+     "parent": "lock",
+     "pos": [
+      0,
+      -0.2
+     ]
+    },
+    {
+     "name": "",
+     "gt": "TorusGeometry",
+     "parent": "lock",
+     "pos": [
+      0,
+      -0.2
+     ]
+    },
+    {
+     "name": "",
+     "gt": "TorusGeometry",
+     "parent": "lock",
+     "pos": [
+      0,
+      -0.2
+     ]
+    },
+    {
+     "name": "",
+     "gt": "TorusGeometry",
+     "parent": "lock",
+     "pos": [
+      0,
+      -0.2
+     ]
+    },
+    {
+     "name": "",
+     "gt": "RingGeometry",
+     "parent": "g1_cash",
+     "pos": [
+      0,
+      0.01
+     ]
+    },
+    {
+     "name": "",
+     "gt": "RingGeometry",
+     "parent": "g2_putCounter",
+     "pos": [
+      0,
+      0.01
+     ]
+    },
+    {
+     "name": "",
+     "gt": "RingGeometry",
+     "parent": "g3_putLegs",
+     "pos": [
+      0,
+      0.01
+     ]
+    },
+    {
+     "name": "",
+     "gt": "RingGeometry",
+     "parent": "heroRing",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "bmat": {
+    "swap": [],
+    "col": [
+     [
+      "grill_kaorouji/grillMouth",
+      "ffc161",
+      "ffc461"
+     ]
+    ],
+    "white": []
+   },
+   "fx": 0
+  },
+  "cutter3": {
+   "rings": [
+    {
+     "name": "",
+     "gt": "TorusGeometry",
+     "parent": "lock",
+     "pos": [
+      0,
+      -0.2
+     ]
+    },
+    {
+     "name": "",
+     "gt": "TorusGeometry",
+     "parent": "lock",
+     "pos": [
+      0,
+      -0.2
+     ]
+    },
+    {
+     "name": "",
+     "gt": "TorusGeometry",
+     "parent": "lock",
+     "pos": [
+      0,
+      -0.2
+     ]
+    },
+    {
+     "name": "",
+     "gt": "TorusGeometry",
+     "parent": "lock",
+     "pos": [
+      0,
+      -0.2
+     ]
+    },
+    {
+     "name": "",
+     "gt": "RingGeometry",
+     "parent": "g1_cash",
+     "pos": [
+      0,
+      0.01
+     ]
+    },
+    {
+     "name": "",
+     "gt": "RingGeometry",
+     "parent": "g2_putCounter",
+     "pos": [
+      0,
+      0.01
+     ]
+    },
+    {
+     "name": "",
+     "gt": "RingGeometry",
+     "parent": "g3_putLegs",
+     "pos": [
+      0,
+      0.01
+     ]
+    },
+    {
+     "name": "",
+     "gt": "RingGeometry",
+     "parent": "heroRing",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "bmat": {
+    "swap": [],
+    "col": [
+     [
+      "grill_kaorouji/grillMouth",
+      "ffc161",
+      "ffc761"
+     ]
+    ],
+    "white": []
+   },
+   "fx": 0
+  },
+  "grill1": {
+   "rings": [
+    {
+     "name": "",
+     "gt": "TorusGeometry",
+     "parent": "lock",
+     "pos": [
+      0,
+      -0.2
+     ]
+    },
+    {
+     "name": "",
+     "gt": "TorusGeometry",
+     "parent": "lock",
+     "pos": [
+      0,
+      -0.2
+     ]
+    },
+    {
+     "name": "",
+     "gt": "TorusGeometry",
+     "parent": "lock",
+     "pos": [
+      0,
+      -0.2
+     ]
+    },
+    {
+     "name": "",
+     "gt": "TorusGeometry",
+     "parent": "lock",
+     "pos": [
+      0,
+      -0.2
+     ]
+    },
+    {
+     "name": "",
+     "gt": "RingGeometry",
+     "parent": "g1_cash",
+     "pos": [
+      0,
+      0.01
+     ]
+    },
+    {
+     "name": "",
+     "gt": "RingGeometry",
+     "parent": "g2_putCounter",
+     "pos": [
+      0,
+      0.01
+     ]
+    },
+    {
+     "name": "",
+     "gt": "RingGeometry",
+     "parent": "g3_putLegs",
+     "pos": [
+      0,
+      0.01
+     ]
+    },
+    {
+     "name": "",
+     "gt": "RingGeometry",
+     "parent": "heroRing",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "bmat": {
+    "swap": [],
+    "col": [
+     [
+      "grill_kaorouji/grillMouth",
+      "ffc161",
+      "ffc361"
+     ]
+    ],
+    "white": []
+   },
+   "fx": 0
+  },
+  "grill2": {
+   "rings": [
+    {
+     "name": "",
+     "gt": "TorusGeometry",
+     "parent": "lock",
+     "pos": [
+      0,
+      -0.2
+     ]
+    },
+    {
+     "name": "",
+     "gt": "TorusGeometry",
+     "parent": "lock",
+     "pos": [
+      0,
+      -0.2
+     ]
+    },
+    {
+     "name": "",
+     "gt": "TorusGeometry",
+     "parent": "lock",
+     "pos": [
+      0,
+      -0.2
+     ]
+    },
+    {
+     "name": "",
+     "gt": "TorusGeometry",
+     "parent": "lock",
+     "pos": [
+      0,
+      -0.2
+     ]
+    },
+    {
+     "name": "",
+     "gt": "RingGeometry",
+     "parent": "g1_cash",
+     "pos": [
+      0,
+      0.01
+     ]
+    },
+    {
+     "name": "",
+     "gt": "RingGeometry",
+     "parent": "g2_putCounter",
+     "pos": [
+      0,
+      0.01
+     ]
+    },
+    {
+     "name": "",
+     "gt": "RingGeometry",
+     "parent": "g3_putLegs",
+     "pos": [
+      0,
+      0.01
+     ]
+    },
+    {
+     "name": "",
+     "gt": "RingGeometry",
+     "parent": "heroRing",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "bmat": {
+    "swap": [],
+    "col": [
+     [
+      "grill_kaorouji/grillMouth",
+      "ffc161",
+      "ffcb61"
+     ]
+    ],
+    "white": []
+   },
+   "fx": 0
+  },
+  "grill3": {
+   "rings": [
+    {
+     "name": "",
+     "gt": "TorusGeometry",
+     "parent": "lock",
+     "pos": [
+      0,
+      -0.2
+     ]
+    },
+    {
+     "name": "",
+     "gt": "TorusGeometry",
+     "parent": "lock",
+     "pos": [
+      0,
+      -0.2
+     ]
+    },
+    {
+     "name": "",
+     "gt": "TorusGeometry",
+     "parent": "lock",
+     "pos": [
+      0,
+      -0.2
+     ]
+    },
+    {
+     "name": "",
+     "gt": "TorusGeometry",
+     "parent": "lock",
+     "pos": [
+      0,
+      -0.2
+     ]
+    },
+    {
+     "name": "",
+     "gt": "RingGeometry",
+     "parent": "g1_cash",
+     "pos": [
+      0,
+      0.01
+     ]
+    },
+    {
+     "name": "",
+     "gt": "RingGeometry",
+     "parent": "g2_putCounter",
+     "pos": [
+      0,
+      0.01
+     ]
+    },
+    {
+     "name": "",
+     "gt": "RingGeometry",
+     "parent": "g3_putLegs",
+     "pos": [
+      0,
+      0.01
+     ]
+    },
+    {
+     "name": "",
+     "gt": "RingGeometry",
+     "parent": "heroRing",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "bmat": {
+    "swap": [],
+    "col": [
+     [
+      "grill_kaorouji/grillMouth",
+      "ffc161",
+      "ffc461"
+     ]
+    ],
+    "white": []
+   },
+   "fx": 0
+  },
+  "counter1": {
+   "rings": [
+    {
+     "name": "",
+     "gt": "TorusGeometry",
+     "parent": "lock",
+     "pos": [
+      0,
+      -0.2
+     ]
+    },
+    {
+     "name": "",
+     "gt": "TorusGeometry",
+     "parent": "lock",
+     "pos": [
+      0,
+      -0.2
+     ]
+    },
+    {
+     "name": "",
+     "gt": "TorusGeometry",
+     "parent": "lock",
+     "pos": [
+      0,
+      -0.2
+     ]
+    },
+    {
+     "name": "",
+     "gt": "TorusGeometry",
+     "parent": "lock",
+     "pos": [
+      0,
+      -0.2
+     ]
+    },
+    {
+     "name": "",
+     "gt": "RingGeometry",
+     "parent": "g1_cash",
+     "pos": [
+      0,
+      0.01
+     ]
+    },
+    {
+     "name": "",
+     "gt": "RingGeometry",
+     "parent": "g2_putCounter",
+     "pos": [
+      0,
+      0.01
+     ]
+    },
+    {
+     "name": "",
+     "gt": "RingGeometry",
+     "parent": "g3_putLegs",
+     "pos": [
+      0,
+      0.01
+     ]
+    },
+    {
+     "name": "",
+     "gt": "RingGeometry",
+     "parent": "heroRing",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "bmat": {
+    "swap": [],
+    "col": [
+     [
+      "grill_kaorouji/grillMouth",
+      "ffc161",
+      "ffc061"
+     ]
+    ],
+    "white": []
+   },
+   "fx": 0
+  },
+  "counter2": {
+   "rings": [
+    {
+     "name": "",
+     "gt": "TorusGeometry",
+     "parent": "lock",
+     "pos": [
+      0,
+      -0.2
+     ]
+    },
+    {
+     "name": "",
+     "gt": "TorusGeometry",
+     "parent": "lock",
+     "pos": [
+      0,
+      -0.2
+     ]
+    },
+    {
+     "name": "",
+     "gt": "TorusGeometry",
+     "parent": "lock",
+     "pos": [
+      0,
+      -0.2
+     ]
+    },
+    {
+     "name": "",
+     "gt": "TorusGeometry",
+     "parent": "lock",
+     "pos": [
+      0,
+      -0.2
+     ]
+    },
+    {
+     "name": "",
+     "gt": "RingGeometry",
+     "parent": "g1_cash",
+     "pos": [
+      0,
+      0.01
+     ]
+    },
+    {
+     "name": "",
+     "gt": "RingGeometry",
+     "parent": "g2_putCounter",
+     "pos": [
+      0,
+      0.01
+     ]
+    },
+    {
+     "name": "",
+     "gt": "RingGeometry",
+     "parent": "g3_putLegs",
+     "pos": [
+      0,
+      0.01
+     ]
+    },
+    {
+     "name": "",
+     "gt": "RingGeometry",
+     "parent": "heroRing",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "bmat": {
+    "swap": [],
+    "col": [
+     [
+      "grill_kaorouji/grillMouth",
+      "ffc161",
+      "ffc561"
+     ]
+    ],
+    "white": []
+   },
+   "fx": 0
+  },
+  "counter3": {
+   "rings": [
+    {
+     "name": "",
+     "gt": "TorusGeometry",
+     "parent": "lock",
+     "pos": [
+      0,
+      -0.2
+     ]
+    },
+    {
+     "name": "",
+     "gt": "TorusGeometry",
+     "parent": "lock",
+     "pos": [
+      0,
+      -0.2
+     ]
+    },
+    {
+     "name": "",
+     "gt": "TorusGeometry",
+     "parent": "lock",
+     "pos": [
+      0,
+      -0.2
+     ]
+    },
+    {
+     "name": "",
+     "gt": "TorusGeometry",
+     "parent": "lock",
+     "pos": [
+      0,
+      -0.2
+     ]
+    },
+    {
+     "name": "",
+     "gt": "RingGeometry",
+     "parent": "g1_cash",
+     "pos": [
+      0,
+      0.01
+     ]
+    },
+    {
+     "name": "",
+     "gt": "RingGeometry",
+     "parent": "g2_putCounter",
+     "pos": [
+      0,
+      0.01
+     ]
+    },
+    {
+     "name": "",
+     "gt": "RingGeometry",
+     "parent": "g3_putLegs",
+     "pos": [
+      0,
+      0.01
+     ]
+    },
+    {
+     "name": "",
+     "gt": "RingGeometry",
+     "parent": "heroRing",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "bmat": {
+    "swap": [],
+    "col": [
+     [
+      "grill_kaorouji/grillMouth",
+      "ffc161",
+      "ffc361"
+     ]
+    ],
+    "white": []
+   },
+   "fx": 0
+  }
+ },
+ "stroke": {
+  "cutter1": {
+   "alive": true,
+   "pad": {
+    "A": 1936,
+    "P": 336,
+    "wTex": 11.524,
+    "mean": "#1f3248"
+   },
+   "icon": {
+    "A": 1944,
+    "P": 324,
+    "wTex": 12,
+    "mean": "#1d3047"
+   },
+   "padStrokePx": 2.379,
+   "iconStrokePx": 2.127,
+   "strokeRatio": 0.894,
+   "iconParams": {
+    "pad": {
+     "knife": 0.94,
+     "flame": 0.9,
+     "coin": 1.35
+    },
+    "fx": {
+     "knife": 0.85,
+     "flame": 1.1,
+     "coin": 1.25
+    },
+    "knife": {
+     "stroke": 11,
+     "color": "#1d3047"
+    }
+   }
+  },
+  "cutter2": {
+   "alive": true,
+   "pad": {
+    "A": 1936,
+    "P": 336,
+    "wTex": 11.524,
+    "mean": "#1f3248"
+   },
+   "icon": {
+    "A": 1944,
+    "P": 324,
+    "wTex": 12,
+    "mean": "#1d3047"
+   },
+   "padStrokePx": 2.379,
+   "iconStrokePx": 2.127,
+   "strokeRatio": 0.894,
+   "iconParams": {
+    "pad": {
+     "knife": 0.94,
+     "flame": 0.9,
+     "coin": 1.35
+    },
+    "fx": {
+     "knife": 0.85,
+     "flame": 1.1,
+     "coin": 1.25
+    },
+    "knife": {
+     "stroke": 11,
+     "color": "#1d3047"
+    }
+   }
+  },
+  "cutter3": {
+   "alive": true,
+   "pad": {
+    "A": 1936,
+    "P": 336,
+    "wTex": 11.524,
+    "mean": "#1f3248"
+   },
+   "icon": {
+    "A": 1944,
+    "P": 324,
+    "wTex": 12,
+    "mean": "#1d3047"
+   },
+   "padStrokePx": 2.378,
+   "iconStrokePx": 2.126,
+   "strokeRatio": 0.894,
+   "iconParams": {
+    "pad": {
+     "knife": 0.94,
+     "flame": 0.9,
+     "coin": 1.35
+    },
+    "fx": {
+     "knife": 0.85,
+     "flame": 1.1,
+     "coin": 1.25
+    },
+    "knife": {
+     "stroke": 11,
+     "color": "#1d3047"
+    }
+   }
+  }
+ },
+ "cover": {
+  "cutter1": {
+   "outerPerimeterPx": 260,
+   "coveredPx": 0,
+   "coverage": 0,
+   "avgWidthPx": 0,
+   "outlinePx": 0,
+   "codexOutlineStats": {
+    "outlinePx": 0,
+    "interiorPx": 0,
+    "interiorFrac": 0,
+    "goldPx": 0,
+    "buildingMaskPx": 3432,
+    "perimeterPx": 233,
+    "coveredPerimeterPx": 0,
+    "perimeterCoverage": 0,
+    "avgWidthPx": 0,
+    "goldFrac": 0,
+    "expand": {
+     "primary": 0,
+     "glow": 0
+    }
+   }
+  },
+  "cutter2": {
+   "outerPerimeterPx": 282,
+   "coveredPx": 227,
+   "coverage": 0.805,
+   "avgWidthPx": 3.396,
+   "outlinePx": 771,
+   "codexOutlineStats": {
+    "outlinePx": 706,
+    "interiorPx": 52,
+    "interiorFrac": 0.073654,
+    "goldPx": 706,
+    "buildingMaskPx": 3946,
+    "perimeterPx": 250,
+    "coveredPerimeterPx": 217,
+    "perimeterCoverage": 0.868,
+    "avgWidthPx": 3.253,
+    "goldFrac": 1,
+    "expand": {
+     "primary": 0.14,
+     "glow": 0
+    }
+   }
+  },
+  "cutter3": {
+   "outerPerimeterPx": 299,
+   "coveredPx": 293,
+   "coverage": 0.98,
+   "avgWidthPx": 7.502,
+   "outlinePx": 2198,
+   "codexOutlineStats": {
+    "outlinePx": 2130,
+    "interiorPx": 86,
+    "interiorFrac": 0.040376,
+    "goldPx": 1969,
+    "buildingMaskPx": 5753,
+    "perimeterPx": 282,
+    "coveredPerimeterPx": 282,
+    "perimeterCoverage": 1,
+    "avgWidthPx": 7.553,
+    "goldFrac": 0.924413,
+    "expand": {
+     "primary": 0.28,
+     "glow": 0.36
+    }
+   }
+  },
+  "grill1": {
+   "outerPerimeterPx": 351,
+   "coveredPx": 0,
+   "coverage": 0,
+   "avgWidthPx": 0,
+   "outlinePx": 0,
+   "codexOutlineStats": {
+    "outlinePx": 0,
+    "interiorPx": 0,
+    "interiorFrac": 0,
+    "goldPx": 0,
+    "buildingMaskPx": 3253,
+    "perimeterPx": 233,
+    "coveredPerimeterPx": 0,
+    "perimeterCoverage": 0,
+    "avgWidthPx": 0,
+    "goldFrac": 0,
+    "expand": {
+     "primary": 0,
+     "glow": 0
+    }
+   }
+  },
+  "grill2": {
+   "outerPerimeterPx": 373,
+   "coveredPx": 176,
+   "coverage": 0.472,
+   "avgWidthPx": 5.619,
+   "outlinePx": 989,
+   "codexOutlineStats": {
+    "outlinePx": 713,
+    "interiorPx": 1,
+    "interiorFrac": 0.001403,
+    "goldPx": 713,
+    "buildingMaskPx": 3463,
+    "perimeterPx": 283,
+    "coveredPerimeterPx": 224,
+    "perimeterCoverage": 0.791519,
+    "avgWidthPx": 3.183,
+    "goldFrac": 1,
+    "expand": {
+     "primary": 0.14,
+     "glow": 0
+    }
+   }
+  },
+  "grill3": {
+   "outerPerimeterPx": 550,
+   "coveredPx": 338,
+   "coverage": 0.615,
+   "avgWidthPx": 7.524,
+   "outlinePx": 2543,
+   "codexOutlineStats": {
+    "outlinePx": 2372,
+    "interiorPx": 3,
+    "interiorFrac": 0.001265,
+    "goldPx": 2263,
+    "buildingMaskPx": 5849,
+    "perimeterPx": 315,
+    "coveredPerimeterPx": 294,
+    "perimeterCoverage": 0.933333,
+    "avgWidthPx": 8.068,
+    "goldFrac": 0.954047,
+    "expand": {
+     "primary": 0.28,
+     "glow": 0.36
+    }
+   }
+  },
+  "counter1": {
+   "outerPerimeterPx": 268,
+   "coveredPx": 0,
+   "coverage": 0,
+   "avgWidthPx": 0,
+   "outlinePx": 0,
+   "codexOutlineStats": {
+    "outlinePx": 0,
+    "interiorPx": 0,
+    "interiorFrac": 0,
+    "goldPx": 0,
+    "buildingMaskPx": 2051,
+    "perimeterPx": 234,
+    "coveredPerimeterPx": 0,
+    "perimeterCoverage": 0,
+    "avgWidthPx": 0,
+    "goldFrac": 0,
+    "expand": {
+     "primary": 0,
+     "glow": 0
+    }
+   }
+  },
+  "counter2": {
+   "outerPerimeterPx": 338,
+   "coveredPx": 224,
+   "coverage": 0.663,
+   "avgWidthPx": 2.585,
+   "outlinePx": 579,
+   "codexOutlineStats": {
+    "outlinePx": 458,
+    "interiorPx": 0,
+    "interiorFrac": 0,
+    "goldPx": 458,
+    "buildingMaskPx": 2667,
+    "perimeterPx": 276,
+    "coveredPerimeterPx": 197,
+    "perimeterCoverage": 0.713768,
+    "avgWidthPx": 2.325,
+    "goldFrac": 1,
+    "expand": {
+     "primary": 0.14,
+     "glow": 0
+    }
+   }
+  },
+  "counter3": {
+   "outerPerimeterPx": 457,
+   "coveredPx": 206,
+   "coverage": 0.451,
+   "avgWidthPx": 6.005,
+   "outlinePx": 1237,
+   "codexOutlineStats": {
+    "outlinePx": 1118,
+    "interiorPx": 0,
+    "interiorFrac": 0,
+    "goldPx": 1073,
+    "buildingMaskPx": 4031,
+    "perimeterPx": 323,
+    "coveredPerimeterPx": 216,
+    "perimeterCoverage": 0.668731,
+    "avgWidthPx": 5.176,
+    "goldFrac": 0.95975,
+    "expand": {
+     "primary": 0.28,
+     "glow": 0.36
+    }
+   }
+  }
+ },
+ "upgrades": {
+  "cumSpend": 3700,
+  "levels": {
+   "cutter": 3,
+   "grill": 3,
+   "counter": 3
+  },
+  "milestones": [
+   200,
+   300,
+   600
+  ],
+  "stickers": {
+   "u_cutter": {
+    "shown": false,
+    "paid": 0,
+    "cost": 0,
+    "level": 3
+   },
+   "u_grill": {
+    "shown": false,
+    "paid": 0,
+    "cost": 0,
+    "level": 3
+   },
+   "u_counter": {
+    "shown": false,
+    "paid": 0,
+    "cost": 0,
+    "level": 3
+   }
+  }
+ },
+ "K3 three buildings Lv3 via payStep 5 sticker pay, events upgrade:*:1..3": {
+  "pass": true,
+  "d": {
+   "levels": {
+    "cutter": 3,
+    "grill": 3,
+    "counter": 3
+   },
+   "cum": 3700
+  }
+ },
+ "K4 cutter legsPerRaw 3->2->2->1 (rawOut per 6 legs 2,3,3,6)": {
+  "pass": true,
+  "d": [
+   2,
+   3,
+   3,
+   6
+  ]
+ },
+ "K5 grill roast time x1/.75/.55/.40 (±0.06s)": {
+  "pass": true,
+  "d": {
+   "got": [
+    0.95,
+    0.7,
+    0.55,
+    0.4
+   ],
+   "want": [
+    0.933,
+    0.7,
+    0.513,
+    0.373
+   ]
+  }
+ },
+ "K6 counter bills per customer 4->5->6->8 (x1.25/1.5/2.0)": {
+  "pass": true,
+  "d": [
+   4,
+   5,
+   6,
+   8
+  ]
+ },
+ "K7 milestones 200 youjin / 300 belts / 600 d2 (auto, no d1/d5 pay)": {
+  "pass": true,
+  "d": {
+   "200": {
+    "form": "youjin"
+   },
+   "300": {
+    "belts": {
+     "belt1": true,
+     "belt2": true
+    }
+   },
+   "600": {
+    "d2": true
+   }
+  }
+ },
+ "levelScales": {
+  "cutter": [
+   1,
+   1.08,
+   1.16,
+   1.25
+  ],
+  "grill": [
+   1,
+   1.08,
+   1.16,
+   1.25
+  ],
+  "counter": [
+   1,
+   1.1,
+   1.22,
+   1.35
+  ]
+ },
+ "overlapNew": {
+  "cutter": {
+   "base": {
+    "s": 1,
+    "tot": 0.06,
+    "per": {
+     "rawBoard_zhuangrouban_1": 0.06
+    }
+   },
+   "levels": [
+    {
+     "s": 1.1,
+     "tot": 0.161,
+     "per": {
+      "rawBoard_zhuangrouban_1": 0.161
+     },
+     "inc": 0.101,
+     "press": true
+    },
+    {
+     "s": 1.22,
+     "tot": 0.346,
+     "per": {
+      "rawBoard_zhuangrouban_1": 0.346
+     },
+     "inc": 0.286,
+     "press": true
+    },
+    {
+     "s": 1.35,
+     "tot": 0.624,
+     "per": {
+      "rawBoard_zhuangrouban_1": 0.624
+     },
+     "inc": 0.564,
+     "press": true
+    }
+   ]
+  },
+  "grill": {
+   "base": {
+    "s": 1,
+    "tot": 0.743,
+    "per": {
+     "belt1": 0.743
+    }
+   },
+   "levels": [
+    {
+     "s": 1.1,
+     "tot": 1.28,
+     "per": {
+      "belt1": 1.28
+     },
+     "inc": 0.537,
+     "press": true
+    },
+    {
+     "s": 1.22,
+     "tot": 1.992,
+     "per": {
+      "belt1": 1.992
+     },
+     "inc": 1.249,
+     "press": true
+    },
+    {
+     "s": 1.35,
+     "tot": 2.846,
+     "per": {
+      "belt1": 2.846
+     },
+     "inc": 2.103,
+     "press": true
+    }
+   ]
+  },
+  "counter": {
+   "base": {
+    "s": 1,
+    "tot": 0,
+    "per": {}
+   },
+   "levels": [
+    {
+     "s": 1.1,
+     "tot": 0,
+     "per": {},
+     "inc": 0,
+     "press": false
+    },
+    {
+     "s": 1.22,
+     "tot": 0,
+     "per": {},
+     "inc": 0,
+     "press": false
+    },
+    {
+     "s": 1.35,
+     "tot": 0,
+     "per": {},
+     "inc": 0,
+     "press": false
+    }
+   ]
+  }
+ },
+ "overlapAdopted": {
+  "cutter": {
+   "base": {
+    "s": 1,
+    "tot": 0.06,
+    "per": {
+     "rawBoard_zhuangrouban_1": 0.06
+    }
+   },
+   "levels": [
+    {
+     "s": 1.08,
+     "tot": 0.137,
+     "per": {
+      "rawBoard_zhuangrouban_1": 0.137
+     },
+     "inc": 0.077,
+     "press": true
+    },
+    {
+     "s": 1.16,
+     "tot": 0.245,
+     "per": {
+      "rawBoard_zhuangrouban_1": 0.245
+     },
+     "inc": 0.185,
+     "press": true
+    },
+    {
+     "s": 1.25,
+     "tot": 0.402,
+     "per": {
+      "rawBoard_zhuangrouban_1": 0.402
+     },
+     "inc": 0.342,
+     "press": true
+    }
+   ]
+  },
+  "grill": {
+   "base": {
+    "s": 1,
+    "tot": 0.743,
+    "per": {
+     "belt1": 0.743
+    }
+   },
+   "levels": [
+    {
+     "s": 1.08,
+     "tot": 1.169,
+     "per": {
+      "belt1": 1.169
+     },
+     "inc": 0.426,
+     "press": true
+    },
+    {
+     "s": 1.16,
+     "tot": 1.627,
+     "per": {
+      "belt1": 1.627
+     },
+     "inc": 0.884,
+     "press": true
+    },
+    {
+     "s": 1.25,
+     "tot": 2.181,
+     "per": {
+      "belt1": 2.181
+     },
+     "inc": 1.438,
+     "press": true
+    }
+   ]
+  },
+  "counter": {
+   "base": {
+    "s": 1,
+    "tot": 0,
+    "per": {}
+   },
+   "levels": [
+    {
+     "s": 1.1,
+     "tot": 0,
+     "per": {},
+     "inc": 0,
+     "press": false
+    },
+    {
+     "s": 1.22,
+     "tot": 0,
+     "per": {},
+     "inc": 0,
+     "press": false
+    },
+    {
+     "s": 1.35,
+     "tot": 0,
+     "per": {},
+     "inc": 0,
+     "press": false
+    }
+   ]
+  }
+ },
+ "tint": {},
+ "K8 building scale per level = 1.10/1.22/1.35 (fallback 1.08/1.16/1.25 only where pressed), strictly up, no emissive tint vs Lv0": {
+  "pass": true,
+  "d": {
+   "measured": [
+    [
+     1.08,
+     1.16,
+     1.25
+    ],
+    [
+     1.08,
+     1.16,
+     1.25
+    ],
+    [
+     1.1,
+     1.22,
+     1.35
+    ]
+   ],
+   "want": [
+    [
+     1.08,
+     1.16,
+     1.25
+    ],
+    [
+     1.08,
+     1.16,
+     1.25
+    ],
+    [
+     1.1,
+     1.22,
+     1.35
+    ]
+   ],
+   "levelScalesApi": {
+    "cutter": [
+     1,
+     1.08,
+     1.16,
+     1.25
+    ],
+    "grill": [
+     1,
+     1.08,
+     1.16,
+     1.25
+    ],
+    "counter": [
+     1,
+     1.1,
+     1.22,
+     1.35
+    ]
+   },
+   "tint": {}
+  }
+ },
+ "N2": [
+  {
+   "k": "cutter",
+   "pressedNew": true,
+   "adopted": [
+    1.08,
+    1.16,
+    1.25
+   ],
+   "followsRule": true,
+   "residualAtAdopted": [
+    [
+     1.08,
+     0.077,
+     {
+      "rawBoard_zhuangrouban_1": 0.137
+     }
+    ],
+    [
+     1.16,
+     0.185,
+     {
+      "rawBoard_zhuangrouban_1": 0.245
+     }
+    ],
+    [
+     1.25,
+     0.342,
+     {
+      "rawBoard_zhuangrouban_1": 0.402
+     }
+    ]
+   ]
+  },
+  {
+   "k": "grill",
+   "pressedNew": true,
+   "adopted": [
+    1.08,
+    1.16,
+    1.25
+   ],
+   "followsRule": true,
+   "residualAtAdopted": [
+    [
+     1.08,
+     0.426,
+     {
+      "belt1": 1.169
+     }
+    ],
+    [
+     1.16,
+     0.884,
+     {
+      "belt1": 1.627
+     }
+    ],
+    [
+     1.25,
+     1.438,
+     {
+      "belt1": 2.181
+     }
+    ]
+   ]
+  },
+  {
+   "k": "counter",
+   "pressedNew": false,
+   "adopted": [
+    1.1,
+    1.22,
+    1.35
+   ],
+   "followsRule": true,
+   "residualAtAdopted": []
+  }
+ ],
+ "N2 enlarged buildings vs neighbours (XZ bbox overlap increase vs Lv0 > 0.05 m2 = pressed): new 1.10/1.22/1.35 kept only where not pressed, pressed building fell back to 1.08/1.16/1.25": {
+  "pass": true,
+  "d": [
+   {
+    "k": "cutter",
+    "pressedNew": true,
+    "adopted": [
+     1.08,
+     1.16,
+     1.25
+    ],
+    "followsRule": true,
+    "residualAtAdopted": [
+     [
+      1.08,
+      0.077,
+      {
+       "rawBoard_zhuangrouban_1": 0.137
+      }
+     ],
+     [
+      1.16,
+      0.185,
+      {
+       "rawBoard_zhuangrouban_1": 0.245
+      }
+     ],
+     [
+      1.25,
+      0.342,
+      {
+       "rawBoard_zhuangrouban_1": 0.402
+      }
+     ]
+    ]
+   },
+   {
+    "k": "grill",
+    "pressedNew": true,
+    "adopted": [
+     1.08,
+     1.16,
+     1.25
+    ],
+    "followsRule": true,
+    "residualAtAdopted": [
+     [
+      1.08,
+      0.426,
+      {
+       "belt1": 1.169
+      }
+     ],
+     [
+      1.16,
+      0.884,
+      {
+       "belt1": 1.627
+      }
+     ],
+     [
+      1.25,
+      1.438,
+      {
+       "belt1": 2.181
+      }
+     ]
+    ]
+   },
+   {
+    "k": "counter",
+    "pressedNew": false,
+    "adopted": [
+     1.1,
+     1.22,
+     1.35
+    ],
+    "followsRule": true,
+    "residualAtAdopted": []
+   }
+  ]
+ },
+ "upgradeFx": {
+  "active": 0,
+  "history": [
+   {
+    "key": "cutter",
+    "level": 1,
+    "t": 157.7406000000025,
+    "flash": true,
+    "arrows": 8,
+    "icon": "knife"
+   },
+   {
+    "key": "cutter",
+    "level": 2,
+    "t": 171.60720000000552,
+    "flash": true,
+    "arrows": 8,
+    "icon": "knife"
+   },
+   {
+    "key": "cutter",
+    "level": 3,
+    "t": 187.53990000000906,
+    "flash": true,
+    "arrows": 8,
+    "icon": "knife"
+   },
+   {
+    "key": "grill",
+    "level": 1,
+    "t": 210.58700000001102,
+    "flash": true,
+    "arrows": 8,
+    "icon": "flame"
+   },
+   {
+    "key": "grill",
+    "level": 2,
+    "t": 239.33150000001254,
+    "flash": true,
+    "arrows": 8,
+    "icon": "flame"
+   },
+   {
+    "key": "grill",
+    "level": 3,
+    "t": 275.6602000000136,
+    "flash": true,
+    "arrows": 8,
+    "icon": "flame"
+   },
+   {
+    "key": "counter",
+    "level": 1,
+    "t": 294.07360000001506,
+    "flash": true,
+    "arrows": 8,
+    "icon": "coin"
+   },
+   {
+    "key": "counter",
+    "level": 2,
+    "t": 320.5876000000161,
+    "flash": true,
+    "arrows": 8,
+    "icon": "coin"
+   },
+   {
+    "key": "counter",
+    "level": 3,
+    "t": 355.2182000000169,
+    "flash": true,
+    "arrows": 8,
+    "icon": "coin"
+   }
+  ]
+ },
+ "colorDiff": [
+  [
+   "u_grill",
+   "grillMouth",
+   "ffc161",
+   "ffc569"
+  ]
+ ],
+ "N3 upgrade feedback fired on all 9 upgrades (flash + arrow particles + per-building icon), live fx objects seen right after upgrade, flash colour restored": {
+  "pass": true,
+  "d": {
+   "per": {
+    "cutter1": true,
+    "cutter2": true,
+    "cutter3": true,
+    "grill1": true,
+    "grill2": true,
+    "grill3": true,
+    "counter1": true,
+    "counter2": true,
+    "counter3": true
+   },
+   "seenActive": {
+    "cutter1": {
+     "active": 1,
+     "wall": 3738
+    },
+    "cutter2": {
+     "active": 1,
+     "wall": 3827
+    },
+    "cutter3": {
+     "active": 1,
+     "wall": 6407
+    },
+    "grill1": {
+     "active": 1,
+     "wall": 3109
+    },
+    "grill2": {
+     "active": 1,
+     "wall": 4083
+    },
+    "grill3": {
+     "active": 1,
+     "wall": 6044
+    },
+    "counter1": {
+     "active": 1,
+     "wall": 1696
+    },
+    "counter2": {
+     "active": 1,
+     "wall": 5253
+    },
+    "counter3": {
+     "active": 1,
+     "wall": 7579
+    }
+   },
+   "activeAtEnd": 0,
+   "colorBack": true,
+   "colorDiff": [
+    [
+     "u_grill",
+     "grillMouth",
+     "ffc161",
+     "ffc569"
+    ]
+   ],
+   "colorDiffCount": 1
+  }
+ },
+ "V2a no LineSegments/EdgesGeometry/BoxHelper/Line in scene at any level (no wireframe)": {
+  "pass": true,
+  "d": {
+   "cutter1": [
+    0,
+    0,
+    0,
+    [
+     1
+    ]
+   ],
+   "cutter2": [
+    0,
+    0,
+    0,
+    [
+     1
+    ]
+   ],
+   "cutter3": [
+    0,
+    0,
+    0,
+    [
+     1
+    ]
+   ],
+   "grill1": [
+    0,
+    0,
+    0,
+    [
+     1
+    ]
+   ],
+   "grill2": [
+    0,
+    0,
+    0,
+    [
+     1
+    ]
+   ],
+   "grill3": [
+    0,
+    0,
+    0,
+    [
+     1
+    ]
+   ],
+   "counter1": [
+    0,
+    0,
+    0,
+    [
+     1
+    ]
+   ],
+   "counter2": [
+    0,
+    0,
+    0,
+    [
+     1
+    ]
+   ],
+   "counter3": [
+    0,
+    0,
+    0,
+    [
+     1
+    ]
+   ]
+  }
+ },
+ "V2b Lv1 outline 0 px & group hidden; Lv2 gold outline px>0 (primary only); Lv3 thicker (px > Lv2) + glow shells visible": {
+  "pass": true,
+  "d": {
+   "cutter": [
+    {
+     "px": 0,
+     "gold": 0,
+     "vis": false,
+     "glow": 0,
+     "expand": {}
+    },
+    {
+     "px": 771,
+     "gold": 695,
+     "vis": true,
+     "glow": 0,
+     "expand": {
+      "primary": 0.14
+     }
+    },
+    {
+     "px": 2198,
+     "gold": 1531,
+     "vis": true,
+     "glow": 1,
+     "expand": {
+      "primary": 0.28,
+      "glow": 0.36
+     }
+    }
+   ],
+   "grill": [
+    {
+     "px": 0,
+     "gold": 0,
+     "vis": false,
+     "glow": 0,
+     "expand": {}
+    },
+    {
+     "px": 990,
+     "gold": 832,
+     "vis": true,
+     "glow": 0,
+     "expand": {
+      "primary": 0.14
+     }
+    },
+    {
+     "px": 2543,
+     "gold": 1802,
+     "vis": true,
+     "glow": 1,
+     "expand": {
+      "primary": 0.28,
+      "glow": 0.36
+     }
+    }
+   ],
+   "counter": [
+    {
+     "px": 0,
+     "gold": 0,
+     "vis": false,
+     "glow": 0,
+     "expand": {}
+    },
+    {
+     "px": 579,
+     "gold": 514,
+     "vis": true,
+     "glow": 0,
+     "expand": {
+      "primary": 0.14
+     }
+    },
+    {
+     "px": 1237,
+     "gold": 845,
+     "vis": true,
+     "glow": 1,
+     "expand": {
+      "primary": 0.28,
+      "glow": 0.36
+     }
+    }
+   ]
+  }
+ },
+ "V2c 内部金线占比 <15%（3px 腐蚀剪影内描边像素/描边像素，三栋 Lv2/Lv3）": {
+  "pass": true,
+  "d": {
+   "cutter": [
+    "0.134 (103/771)",
+    "0.092 (203/2198)"
+   ],
+   "grill": [
+    "0.022 (22/990)",
+    "0.01 (26/2543)"
+   ],
+   "counter": [
+    "0 (0/579)",
+    "0 (0/1237)"
+   ]
+  }
+ },
+ "V2d Lv2 一眼可见：三栋 Lv2 外轮廓覆盖率 >=60% 且平均宽 >=2px（box 外边界口径）；Lv3 宽 > Lv2": {
+  "pass": false,
+  "d": {
+   "cutter": [
+    {
+     "cov": 0.805,
+     "w": 3.396,
+     "codex": {
+      "interior": 0.073654,
+      "cov": 0.868,
+      "w": 3.253
+     }
+    },
+    {
+     "cov": 0.98,
+     "w": 7.502,
+     "codex": {
+      "interior": 0.040376,
+      "cov": 1,
+      "w": 7.553
+     }
+    }
+   ],
+   "grill": [
+    {
+     "cov": 0.472,
+     "w": 5.619,
+     "codex": {
+      "interior": 0.001403,
+      "cov": 0.791519,
+      "w": 3.183
+     }
+    },
+    {
+     "cov": 0.615,
+     "w": 7.524,
+     "codex": {
+      "interior": 0.001265,
+      "cov": 0.933333,
+      "w": 8.068
+     }
+    }
+   ],
+   "counter": [
+    {
+     "cov": 0.663,
+     "w": 2.585,
+     "codex": {
+      "interior": 0,
+      "cov": 0.713768,
+      "w": 2.325
+     }
+    },
+    {
+     "cov": 0.451,
+     "w": 6.005,
+     "codex": {
+      "interior": 0,
+      "cov": 0.668731,
+      "w": 5.176
+     }
+    }
+   ]
+  }
+ },
+ "V5 Lv badge never overlaps price rect (labelOverlap() + own rect test, all samples; grill Lv1-3 sampled)": {
+  "pass": true,
+  "d": {
+   "samples": 36,
+   "bad": [],
+   "grill": [
+    {
+     "lv": 1,
+     "badge": [
+      330.96,
+      499.17,
+      366.1,
+      521.17
+     ],
+     "price": [
+      266.87,
+      513.96,
+      314.12,
+      534.58
+     ]
+    },
+    {
+     "lv": 2,
+     "badge": [
+      330.96,
+      499.16,
+      366.1,
+      521.16
+     ],
+     "price": [
+      266.87,
+      513.95,
+      314.12,
+      534.58
+     ]
+    },
+    {
+     "lv": 3,
+     "badge": [
+      326.82,
+      499.16,
+      370.24,
+      521.16
+     ],
+     "price": [
+      266.87,
+      513.95,
+      314.12,
+      534.58
+     ]
+    }
+   ]
+  }
+ },
+ "V4a 刀尺寸与 v0.1.2 一致（弹出刀/贴上刀屏幕高度 ±3%）": {
+  "pass": false,
+  "d": {
+   "cutter1": {
+    "fx": 14.54,
+    "pad": 16.93,
+    "fx12": 14.89,
+    "pad12": 16.1,
+    "okFx": true,
+    "okPad": false
+   },
+   "cutter2": {
+    "fx": 14.53,
+    "pad": 16.93,
+    "fx12": 14.89,
+    "pad12": 16.31,
+    "okFx": true,
+    "okPad": false
+   },
+   "cutter3": {
+    "fx": 14.53,
+    "pad": 16.92,
+    "fx12": 14.88,
+    "pad12": 16.3,
+    "okFx": true,
+    "okPad": false
+   }
+  }
+ },
+ "V4b 弹出刀笔画粗细与贴上刀一致（屏幕 px 比 0.8–1.25）且深色均值色差 <=45": {
+  "pass": true,
+  "d": {
+   "cutter1": {
+    "alive": true,
+    "iconStrokePx": 2.127,
+    "padStrokePx": 2.379,
+    "ratio": 0.894,
+    "iconMean": "#1d3047",
+    "padMean": "#1f3248",
+    "colorDist": 5,
+    "iconParams": {
+     "pad": {
+      "knife": 0.94,
+      "flame": 0.9,
+      "coin": 1.35
+     },
+     "fx": {
+      "knife": 0.85,
+      "flame": 1.1,
+      "coin": 1.25
+     },
+     "knife": {
+      "stroke": 11,
+      "color": "#1d3047"
+     }
+    }
+   },
+   "cutter2": {
+    "alive": true,
+    "iconStrokePx": 2.127,
+    "padStrokePx": 2.379,
+    "ratio": 0.894,
+    "iconMean": "#1d3047",
+    "padMean": "#1f3248",
+    "colorDist": 5,
+    "iconParams": {
+     "pad": {
+      "knife": 0.94,
+      "flame": 0.9,
+      "coin": 1.35
+     },
+     "fx": {
+      "knife": 0.85,
+      "flame": 1.1,
+      "coin": 1.25
+     },
+     "knife": {
+      "stroke": 11,
+      "color": "#1d3047"
+     }
+    }
+   },
+   "cutter3": {
+    "alive": true,
+    "iconStrokePx": 2.126,
+    "padStrokePx": 2.378,
+    "ratio": 0.894,
+    "iconMean": "#1d3047",
+    "padMean": "#1f3248",
+    "colorDist": 5,
+    "iconParams": {
+     "pad": {
+      "knife": 0.94,
+      "flame": 0.9,
+      "coin": 1.35
+     },
+     "fx": {
+      "knife": 0.85,
+      "flame": 1.1,
+      "coin": 1.25
+     },
+     "knife": {
+      "stroke": 11,
+      "color": "#1d3047"
+     }
+    }
+   }
+  }
+ },
+ "R3 hero drawn over upgrade sticker (hero px changed when sticker hidden <=5% = edge AA; v0.1.1 r2 baseline 1-5px)": {
+  "pass": true,
+  "d": {
+   "cutter1": {
+    "heroPtsOverSticker": 84,
+    "changedWhenStickerHidden": 1
+   },
+   "cutter2": {
+    "heroPtsOverSticker": 69,
+    "changedWhenStickerHidden": 0
+   },
+   "grill1": {
+    "heroPtsOverSticker": 70,
+    "changedWhenStickerHidden": 1
+   },
+   "grill2": {
+    "heroPtsOverSticker": 60,
+    "changedWhenStickerHidden": 1
+   },
+   "counter1": {
+    "heroPtsOverSticker": 8,
+    "changedWhenStickerHidden": 1
+   },
+   "counter2": {
+    "heroPtsOverSticker": 7,
+    "changedWhenStickerHidden": 0
+   }
+  }
+ },
+ "R2 no residual gold ring after upgrade (no new Ring/Torus mesh at step-off frames vs first cash)": {
+  "pass": true,
+  "d": {
+   "base": [
+    {
+     "name": "",
+     "gt": "TorusGeometry",
+     "parent": "lock",
+     "pos": [
+      0,
+      -0.2
+     ]
+    },
+    {
+     "name": "",
+     "gt": "TorusGeometry",
+     "parent": "lock",
+     "pos": [
+      0,
+      -0.2
+     ]
+    },
+    {
+     "name": "",
+     "gt": "TorusGeometry",
+     "parent": "lock",
+     "pos": [
+      0,
+      -0.2
+     ]
+    },
+    {
+     "name": "",
+     "gt": "TorusGeometry",
+     "parent": "lock",
+     "pos": [
+      0,
+      -0.2
+     ]
+    },
+    {
+     "name": "",
+     "gt": "RingGeometry",
+     "parent": "g1_cash",
+     "pos": [
+      0,
+      0.01
+     ]
+    },
+    {
+     "name": "",
+     "gt": "RingGeometry",
+     "parent": "g2_putCounter",
+     "pos": [
+      0,
+      0.01
+     ]
+    },
+    {
+     "name": "",
+     "gt": "RingGeometry",
+     "parent": "g3_putLegs",
+     "pos": [
+      0,
+      0.01
+     ]
+    },
+    {
+     "name": "",
+     "gt": "RingGeometry",
+     "parent": "g4_takeRaw",
+     "pos": [
+      0,
+      0.01
+     ]
+    },
+    {
+     "name": "",
+     "gt": "RingGeometry",
+     "parent": "g5_putGrill",
+     "pos": [
+      0,
+      0.01
+     ]
+    },
+    {
+     "name": "",
+     "gt": "RingGeometry",
+     "parent": "g6_takeRoast",
+     "pos": [
+      0,
+      0.01
+     ]
+    },
+    {
+     "name": "",
+     "gt": "RingGeometry",
+     "parent": "heroRing",
+     "pos": [
+      0,
+      0
+     ]
+    }
+   ],
+   "per": {
+    "cutter1": 8,
+    "cutter2": 8,
+    "cutter3": 8,
+    "grill1": 8,
+    "grill2": 8,
+    "grill3": 8,
+    "counter1": 8,
+    "counter2": 8,
+    "counter3": 8
+   }
+  }
+ },
+ "R1 no permanent white: building meshes keep material objects (no swap), no colour brightened >0.15 L / to white, no emissive glow (step-off frames >=1s after each upgrade)": {
+  "pass": true,
+  "d": {
+   "cutter1": {
+    "swap": 0,
+    "white": [],
+    "colChanged": [
+     [
+      "grill_kaorouji/grillMouth",
+      "ffc161",
+      "ffc661"
+     ]
+    ]
+   },
+   "cutter2": {
+    "swap": 0,
+    "white": [],
+    "colChanged": [
+     [
+      "grill_kaorouji/grillMouth",
+      "ffc161",
+      "ffc461"
+     ]
+    ]
+   },
+   "cutter3": {
+    "swap": 0,
+    "white": [],
+    "colChanged": [
+     [
+      "grill_kaorouji/grillMouth",
+      "ffc161",
+      "ffc761"
+     ]
+    ]
+   },
+   "grill1": {
+    "swap": 0,
+    "white": [],
+    "colChanged": [
+     [
+      "grill_kaorouji/grillMouth",
+      "ffc161",
+      "ffc361"
+     ]
+    ]
+   },
+   "grill2": {
+    "swap": 0,
+    "white": [],
+    "colChanged": [
+     [
+      "grill_kaorouji/grillMouth",
+      "ffc161",
+      "ffcb61"
+     ]
+    ]
+   },
+   "grill3": {
+    "swap": 0,
+    "white": [],
+    "colChanged": [
+     [
+      "grill_kaorouji/grillMouth",
+      "ffc161",
+      "ffc461"
+     ]
+    ]
+   },
+   "counter1": {
+    "swap": 0,
+    "white": [],
+    "colChanged": [
+     [
+      "grill_kaorouji/grillMouth",
+      "ffc161",
+      "ffc061"
+     ]
+    ]
+   },
+   "counter2": {
+    "swap": 0,
+    "white": [],
+    "colChanged": [
+     [
+      "grill_kaorouji/grillMouth",
+      "ffc161",
+      "ffc561"
+     ]
+    ]
+   },
+   "counter3": {
+    "swap": 0,
+    "white": [],
+    "colChanged": [
+     [
+      "grill_kaorouji/grillMouth",
+      "ffc161",
+      "ffc361"
+     ]
+    ]
+   }
+  }
+ },
+ "K9 d2 step -> settle (d3/d4 display) -> CTA once": {
+  "pass": true,
+  "d": {
+   "stage": "S5",
+   "cta": 1,
+   "d3": true
+  }
+ },
+ "S3 no external links (static+runtime)": {
+  "pass": true,
+  "d": {
+   "bytes": 890013,
+   "staticExt": [],
+   "appHttp": 0,
+   "appNet": false,
+   "meta": "3a94b0bec06d0b551c89f5084b370a28717b05f7b0b72ed7482ee453b73d7622",
+   "ver": "K2_003P01_K2B v0.1.3",
+   "title": "K2_003P01_K2B v0.1.3",
+   "requests": []
+  }
+ },
+ "S4 boot/run 0 pageerror/console.error": {
+  "pass": true,
+  "d": []
+ },
+ "summary": {
+  "S1 size<=2MiB & version K2_003P01_K2B v0.1.3": true,
+  "S2 CONFIG SHA = sha256(src/config.ts), != v1.2.10": true,
+  "O1 first 3s = v1.2.10 opening, no new text": true,
+  "C0 CONFIG diff only approved keys": true,
+  "C1 CONFIG new keys = spec §6": true,
+  "C2 d1/d5 shownAtStartOfS2=false, d2 settle/600 appearOn milestone, payStep 5": true,
+  "K1 first cash -> u_cutter/u_grill/u_counter same frame; d1/d5/d2 hidden": true,
+  "K2a upgrade stickers on ground layer (y<0.3), drawn over facility (depthTest off, transparent, renderOrder > facility)": true,
+  "K2b price centre visible on screen (pixel toggle at sticker grid: >=90% points change, all 3 stickers)": true,
+  "N1 u_cutter/u_counter no longer occluded (7x7 grid: where camera ray hits the facility first, sticker still shows: pixel changes when sticker hidden, or unchanged when facility hidden)": true,
+  "K3 three buildings Lv3 via payStep 5 sticker pay, events upgrade:*:1..3": true,
+  "K4 cutter legsPerRaw 3->2->2->1 (rawOut per 6 legs 2,3,3,6)": true,
+  "K5 grill roast time x1/.75/.55/.40 (±0.06s)": true,
+  "K6 counter bills per customer 4->5->6->8 (x1.25/1.5/2.0)": true,
+  "K7 milestones 200 youjin / 300 belts / 600 d2 (auto, no d1/d5 pay)": true,
+  "K8 building scale per level = 1.10/1.22/1.35 (fallback 1.08/1.16/1.25 only where pressed), strictly up, no emissive tint vs Lv0": true,
+  "N2 enlarged buildings vs neighbours (XZ bbox overlap increase vs Lv0 > 0.05 m2 = pressed): new 1.10/1.22/1.35 kept only where not pressed, pressed building fell back to 1.08/1.16/1.25": true,
+  "N3 upgrade feedback fired on all 9 upgrades (flash + arrow particles + per-building icon), live fx objects seen right after upgrade, flash colour restored": true,
+  "V2a no LineSegments/EdgesGeometry/BoxHelper/Line in scene at any level (no wireframe)": true,
+  "V2b Lv1 outline 0 px & group hidden; Lv2 gold outline px>0 (primary only); Lv3 thicker (px > Lv2) + glow shells visible": true,
+  "V2c 内部金线占比 <15%（3px 腐蚀剪影内描边像素/描边像素，三栋 Lv2/Lv3）": true,
+  "V2d Lv2 一眼可见：三栋 Lv2 外轮廓覆盖率 >=60% 且平均宽 >=2px（box 外边界口径）；Lv3 宽 > Lv2": false,
+  "V5 Lv badge never overlaps price rect (labelOverlap() + own rect test, all samples; grill Lv1-3 sampled)": true,
+  "V4a 刀尺寸与 v0.1.2 一致（弹出刀/贴上刀屏幕高度 ±3%）": false,
+  "V4b 弹出刀笔画粗细与贴上刀一致（屏幕 px 比 0.8–1.25）且深色均值色差 <=45": true,
+  "R3 hero drawn over upgrade sticker (hero px changed when sticker hidden <=5% = edge AA; v0.1.1 r2 baseline 1-5px)": true,
+  "R2 no residual gold ring after upgrade (no new Ring/Torus mesh at step-off frames vs first cash)": true,
+  "R1 no permanent white: building meshes keep material objects (no swap), no colour brightened >0.15 L / to white, no emissive glow (step-off frames >=1s after each upgrade)": true,
+  "K9 d2 step -> settle (d3/d4 display) -> CTA once": true,
+  "S3 no external links (static+runtime)": true,
+  "S4 boot/run 0 pageerror/console.error": true
+ },
+ "lvShots": {
+  "cutter": [
+   "/workspace/playable/wos1/shots_K2B_v0.1.3/box/_acc/K2B13box_cutter_Lv1.png",
+   "/workspace/playable/wos1/shots_K2B_v0.1.3/box/_acc/K2B13box_cutter_Lv2.png",
+   "/workspace/playable/wos1/shots_K2B_v0.1.3/box/_acc/K2B13box_cutter_Lv3.png"
+  ],
+  "grill": [
+   "/workspace/playable/wos1/shots_K2B_v0.1.3/box/_acc/K2B13box_grill_Lv1.png",
+   "/workspace/playable/wos1/shots_K2B_v0.1.3/box/_acc/K2B13box_grill_Lv2.png",
+   "/workspace/playable/wos1/shots_K2B_v0.1.3/box/_acc/K2B13box_grill_Lv3.png"
+  ],
+  "counter": [
+   "/workspace/playable/wos1/shots_K2B_v0.1.3/box/_acc/K2B13box_counter_Lv1.png",
+   "/workspace/playable/wos1/shots_K2B_v0.1.3/box/_acc/K2B13box_counter_Lv2.png",
+   "/workspace/playable/wos1/shots_K2B_v0.1.3/box/_acc/K2B13box_counter_Lv3.png"
+  ]
+ }
+}

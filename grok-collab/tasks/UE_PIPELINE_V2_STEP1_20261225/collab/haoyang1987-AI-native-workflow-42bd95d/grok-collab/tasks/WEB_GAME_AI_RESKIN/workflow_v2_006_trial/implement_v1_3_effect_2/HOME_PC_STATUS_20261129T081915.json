@@ -1,0 +1,20 @@
+{
+  "receipt": "HOME_PC_STATUS_20261129T081915",
+  "note": "Live status only. Does not overwrite HOME_PC_STATUS_20261129T081509.json. This trip must not start implementation on home PC.",
+  "machine_label": "WIN-20261115RFX",
+  "machineId": "087ab802-b470-4619-a432-169f1d9776e8",
+  "connected": true,
+  "online": true,
+  "checked_at_asia_shanghai": "2026-11-29T08:19:15+08:00",
+  "checked_at_iso": "2026-11-29T08:19:15.8090071+08:00",
+  "whoami": "win-20261115rfx\\administrator",
+  "computername": "WIN-20261115RFX",
+  "command": "powershell -NoProfile -Command 'Get-Date -Format o; $env:COMPUTERNAME; whoami; tasklist /FI ''IMAGENAME eq LogonUI.exe'''",
+  "tasklist_raw": [
+    "信息: 没有运行的任务匹配指定标准。"
+  ],
+  "logonui_present": false,
+  "locked": false,
+  "implementation_started": false,
+  "reason": "Home PC is online and unlocked (no LogonUI), but this trip must not start implementation here. Same authorized flags already failed with CryptUnprotectData."
+}

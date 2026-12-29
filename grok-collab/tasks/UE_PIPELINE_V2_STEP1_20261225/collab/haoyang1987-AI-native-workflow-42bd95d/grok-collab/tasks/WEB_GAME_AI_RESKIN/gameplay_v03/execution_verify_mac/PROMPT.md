@@ -1,0 +1,1 @@
+只做 006 v0.3 在 Mac 的正式核验（stage=VERIFY_MAC，hop=1）。先读同目录 BRIEF.md 与 APPROVAL.json，只按 BRIEF 执行。不要改 app 或批准数值，不要重开制作，不要出包或录屏，不要启 T-2，不要换回公司 PC，不要改写旧正式 EXIT。桌面 Chrome 实玩证据才能支持「能玩」；软件渲染或 Headless 不能当能玩证据。写 STATUS_VERIFY_MAC.md 与 EXIT_VERIFY_MAC.json 后结束。

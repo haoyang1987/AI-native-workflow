@@ -1,0 +1,19 @@
+{
+  "task": "T-3",
+  "stage": "MODIFY",
+  "box_path": "/workspace/tasks/WEB_GAME_AI_RESKIN/gameplay_v03/execution/dispatch_T3.zip",
+  "bytes": 2600455,
+  "sha256": "54219efb3384182212a56243a789b492cc84e992b120506952fd2689dbc8372a",
+  "target_machineId": "d812de87-cbd5-4df2-999c-d02ba6616ca1",
+  "target_archive": "C:\\Users\\Administrator\\Downloads\\006_gameplay_v03_T3_dispatch.zip",
+  "target_workdir": "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v03_T3",
+  "model": "gpt-6.2-astra",
+  "effort": "ultra",
+  "tier": "default",
+  "priority": false,
+  "runner": "runner/run_modify.py",
+  "runner_sha256": "591c48f7ac3081154ab9bfea200a6ea051457e285499a700812d6064e08586a7",
+  "stage_scope": "MODIFY only; packaging/full-delivery selfcheck subsequent stages",
+  "notification": "未验通webhook不调用；runner终态写NOTIFICATION_PENDING.json并由父端唯一截止收口；无自建例程",
+  "state": "已批准未启动"
+}

@@ -1,0 +1,15 @@
+{
+  "start": "2026-11-26T00:06:37+08:00",
+  "finish": "2026-11-26T00:06:39+08:00",
+  "command": [
+    "/Users/zhaohaoyang/.local/bin/datalens",
+    "sql",
+    "SELECT table_name, comment\nFROM rs_dw.information_schema.tables\nWHERE table_schema = 'ad_tech' AND lower(table_name) LIKE 'v_koa_%'\n  AND (lower(table_name) LIKE '%material%' OR lower(table_name) LIKE '%asset%')\nORDER BY table_name",
+    "--max-rows",
+    "10000",
+    "--json"
+  ],
+  "exit_code": 1,
+  "ok": false,
+  "error": "ValueError"
+}

@@ -421,3 +421,28 @@
 - 创意库整合：以本地干净源 v8.3.28（sha256 6567366dcc149fc1a2f9faab60a7a8cc6a6fb6bae6468fbea96a2aaa799aabcf）为基底，将 12-25 日报 4 条全部作为新条目并入，本地源更新为 v8.3.29（sha256 679fd0b3391b1d9cb8a407277bee4d7b051d9126193a5414e7710217f7e1da0e，2,011,951 字节，U+FFFD 0），去重后共 176 条（12-25 为 4 条；历史 3 条去重仍保留），原有 172 张日报卡逐字未变，未改原有孵化事实，未新开库。沿用当前入口 96329208-b516-4445-82cb-d0f5285c2b0e（11-26 浩洋选定另建），未写旧报告 7cb15bca / c7ff5ea9 / cd50d25e。执行 report update --if-version 22 一次成功，官方回执 version 23、/v23.html、content_bytes 2011957、updated_at 2026-12-25 09:11:00 +08。
 - 部署副本回读 sha256 38ac678f638538abc8c44a429ed13838a3b531d8cb69b940156d753cfa380a7f（2,011,957 字节）与本地源不一致，U+FFFD 3：旧资料 evidence_note「源清单证据等级：B」中的「据」字变成 3 个替换符；今天 12-25 的 4 条 U+FFFD 0，日报卡整体 U+FFFD 0。脚本 node --check 通过。点击验证：日报页签「灵感日报（176）」，可见 176/176，「能怎么用」与链接 176/176；K1 筛出 50 条，全部课题回到 176；日期 12-25 为 4 条、12-24 为 6 条、12-23 为 5 条且落入视口；往返新孵化（88 + 研究 4）后再回日报 176 条，K2 5 张可见；脚本错误 0。因部署副本有 1 处旧资料编码损坏，不按字节一致宣称干净入库。明细见 K2_REF_LIBRARY 任务卡与 v8_3_29/。
 
+
+## 2026-12-28 09:16 Asia/Shanghai · Jarvis 推送
+- 日期：2026-12-28（周一，日报和周报都有；周末 12-26、12-27 没有日报文件）
+- 日报卡片 message_id：om_x100b7c2fc6cdec84dea98b5f5a6d5e2
+- 周报卡片 message_id：om_x100b7c2fc6ea68acdc28eb198c0082a
+- 日报 md sha256：cce8d1f246746ab64579b0a00f371bb56db230b7b788ee362f873efaa9ac30d6
+- 日报 HTML sha256：f574c134cdd6321314f03ae4284027291592624ab05c7152ee67f888bf5aa8fc（27,143 字节，用 tools/render_full_html.py 生成，先重渲 12-25 核对与已发布文件一致）
+- 周报 md sha256：3986f5fca0b06624b6257855d063f6cbd9250018637f7268de4aeb80fbbc5578
+- 周报 HTML sha256：08ec959de54788c13e2326b0e6dd531efeccdb9e685f1c44aadacaaf84abb05b（18,900 字节，先重渲 12-21 周报核对与已发布文件一致）
+- 日报完整报告：https://adclaw.funplus.com.cn/creativeplus/html_report/dc1f69ab-4e93-41af-bf25-a709fb8e4286/v1.html（id dc1f69ab-4e93-41af-bf25-a709fb8e4286，version 1）
+- 周报完整报告：https://adclaw.funplus.com.cn/creativeplus/html_report/48fba999-3a30-4911-8a5f-b0bbc66083f4/v1.html（id 48fba999-3a30-4911-8a5f-b0bbc66083f4，version 1）
+- 说明：日报 7 条、全部是可参考视频原型，达到 6 条和至少 3 条视频原型的要求。周报含 3 条趋势判断与 K1/K2/NEO/孵化建议。公司 PC adclaw-cli 0.3.17 report upload 两次均成功，上传前公司 PC 文件 SHA 与 box 一致。两份部署副本回读 HTTP 200，SHA 与本地一致，U+FFFD 0。飞书私聊沿用 12-21 周一做法推两张摘要卡：「SLG 灵感日报 12-28」按钮「打开完整报告」指向日报链接、「打开创意库」指向更新后的当前库 v24；「SLG 市场周报 12-28」按钮指向周报链接。未发 md/PDF，未另附 HTML。自 12-25 09:12 推送以来飞书私聊 1 条，为 12-25 日报卡本身，未见浩洋「做 / 不做 / 改」选题回复，无回流可处理。例程未自行暂停。
+- 创意库整合：发布前线上当前入口 96329208 仍为官方 version 23、标题 v8.3.29，v8.3.30（W11 134–143）未发布。因此以本地干净源 v8.3.30（sha256 a28fdb2716dc087a25bc2affda239f50ff1b7244b47b010b0f620297c6fa3511）为基底，不用 v8.3.29 覆盖 W11。将 12-28 日报 7 条全部作为新条目并入，本地源更新为 v8.3.31（sha256 ff41baae5b663e7397bbdd40633cc10dc852d3e63527b13a4a6e35834e464203，2,145,975 字节，U+FFFD 0），去重后共 183 条（12-28 为 7 条；历史 3 条去重仍保留），原有 176 张日报卡逐字未变，W11 方向卡 10 张保留，未改原有孵化事实，未新开库。沿用当前入口 96329208-b516-4445-82cb-d0f5285c2b0e，未写旧报告 7cb15bca / c7ff5ea9 / cd50d25e。执行 report update --if-version 23 一次成功，官方回执 version 24、/v24.html、content_bytes 2145975、updated_at 2026-12-28 09:15:26 +08。
+- 部署副本回读 sha256 ff41baae5b663e7397bbdd40633cc10dc852d3e63527b13a4a6e35834e464203（2,145,975 字节），与本地源字节一致，U+FFFD 0。脚本 node --check 通过。点击验证：日报页签「灵感日报（183）」，可见 183/183，「能怎么用」与链接 183/183；K1 筛出 52 条，全部课题回到 183；日期 12-28 为 7 条、12-25 为 4 条、12-24 为 6 条且落入视口；往返新孵化（98 + 研究 4，W11 方向卡 10 张可见且均为候选）后再回日报 183 条，K2 5 张可见；脚本错误 0。明细见 K2_REF_LIBRARY 任务卡与 v8_3_31/。
+
+
+## 2026-12-29 09:25 Asia/Shanghai · Jarvis 推送
+- 日期：2026-12-29（周二，无周报）
+- 日报卡片 message_id：om_x100b7c048ecf7ca4ddd99e14b8cc483
+- 日报 md sha256：37814fef8cf67eaaf1dfbcdfec36acb556a2bed7dbd86bfad33e85bf3b82d410
+- 日报 HTML sha256：c0e31c3d31b2d496577df1a5487d5731fd2ed4882dff7a0a44161e501b669954（50,228 字节，用 tools/render_full_html.py 生成，先重渲 12-28 核对与已发布文件一致）
+- 日报完整报告：https://adclaw.funplus.com.cn/creativeplus/html_report/251cf7b1-5835-4b49-b6cd-e15f41b7868c/v1.html（id 251cf7b1-5835-4b49-b6cd-e15f41b7868c，version 1）
+- 说明：公司 PC 于 07:57 成稿自查 PASS，正文 8 条、全部是可参考视频原型。09:15 例程启动时 box 的 reports/slg_intel_20261229.md 尚不存在，正文仍在公司 PC C:\Users\Administrator\slg_intel\run_20261229\reports\。已按原字节归档到 box reports/，SHA 与成稿回执一致，未重新采集、未改内容。公司 PC adclaw-cli 0.3.17 report upload 成功。部署副本回读 HTTP 200，SHA 与本地一致，U+FFFD 0。飞书私聊只推一张摘要卡「SLG 灵感日报 12-29」，按钮「打开完整报告」指向日报链接，「打开创意库」指向更新后的当前库 v25。未发 md/PDF，未另附 HTML。自 12-28 09:16 推送以来飞书私聊均为应用消息，未见浩洋「做 / 不做 / 改」选题回复，无回流可处理。例程未自行暂停。
+- 创意库整合：以本地干净源 v8.3.31（sha256 ff41baae5b663e7397bbdd40633cc10dc852d3e63527b13a4a6e35834e464203）为基底，将 12-29 日报 8 条全部作为新条目并入，本地源更新为 v8.3.32（sha256 57502181d01141ebc8c93387862192463c0b871a119c808006e69baed48a2aa0，2,166,494 字节，U+FFFD 0），去重后共 191 条（12-29 为 8 条；历史 3 条去重仍保留），原有 183 张日报卡逐字未变，未改原有孵化事实，未新开库。沿用当前入口 96329208-b516-4445-82cb-d0f5285c2b0e，未写旧报告 7cb15bca / c7ff5ea9 / cd50d25e。执行 report update --if-version 24 一次成功，官方回执 version 25、/v25.html、content_bytes 2166500、updated_at 2026-12-29 09:22:22 +08。
+- 部署副本回读 sha256 74426f26ca48c8b04eab4da8a27a691a6dbd7a580bba2f501f7edcf6cd56aa9d（2,166,500 字节），与本地源不一致，U+FFFD 3：旧条目 daily-20261116-01 的 data-search 中「轻操作战斗」的「斗」变成 3 个替换符。今天 12-29 的 8 条与本地逐字一致，U+FFFD 0。脚本 node --check 通过。点击验证：日报页签「灵感日报（191）」，可见 191/191，「能怎么用」与链接 191/191；K1 筛出 55 条，全部课题回到 191；日期 12-29 为 8 条、12-28 为 7 条且落入视口；往返新孵化（98 + 研究 4）后再回日报 191 条，K2 5 张可见；脚本错误 0。因部署副本有 1 处旧资料编码损坏，不按字节一致宣称干净入库。明细见 K2_REF_LIBRARY 任务卡与 v8_3_32/。

@@ -1,0 +1,99 @@
+{
+  "stage": "G2",
+  "session": "01a1cdf2-68ae-7600-b96c-0c2a97c53a80",
+  "scope": "仅16–26秒，S05–S06，止于G5。",
+  "silent": {
+    "performed": true,
+    "evidence": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_greybox_g2\\qa\\g5_playback.json",
+    "wall_clock_sec": 10.172471,
+    "normal_speed": true,
+    "muted": true,
+    "frame_log_count": 300,
+    "dropped_frames": 0
+  },
+  "small_screen": {
+    "reviewed": true,
+    "per_frame_size": [
+      360,
+      450
+    ],
+    "image": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_greybox_g2\\qa\\small_screen.png",
+    "observations": [
+      "宽排多排尸潮从第一帧就可读。",
+      "S06后半因保留实体围墙分为前后两片，局部留空。",
+      "门和武器保留灰模锚点；武器文字偏弱、部分门标签受现有遮挡。",
+      "未调整灯光和曝光；纯灰材质区分小队与尸潮。"
+    ]
+  },
+  "keyframe_contact_table": {
+    "reviewed": true,
+    "image": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_greybox_g2\\qa\\contact_sheet.png",
+    "rows": [
+      {
+        "frame": 1,
+        "reference_time_s": 16.0,
+        "visible_horde": 155,
+        "keyframe": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_greybox_g2\\qa\\key_001.png"
+      },
+      {
+        "frame": 61,
+        "reference_time_s": 18.0,
+        "visible_horde": 142,
+        "keyframe": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_greybox_g2\\qa\\key_061.png"
+      },
+      {
+        "frame": 121,
+        "reference_time_s": 20.0,
+        "visible_horde": 133,
+        "keyframe": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_greybox_g2\\qa\\key_121.png"
+      },
+      {
+        "frame": 211,
+        "reference_time_s": 23.0,
+        "visible_horde": 105,
+        "keyframe": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_greybox_g2\\qa\\key_211.png"
+      },
+      {
+        "frame": 300,
+        "reference_time_s": 25.96666666666667,
+        "visible_horde": 97,
+        "keyframe": "C:\\Users\\Administrator\\k2_replica\\K2_007A01_greybox_g2\\qa\\key_300.png"
+      }
+    ]
+  },
+  "collision": {
+    "hits": 0,
+    "min_clearance_m": 0.05001562568876476,
+    "frames_checked": 300
+  },
+  "camera": {
+    "location_delta_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rotation_delta_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "lens_delta_mm": 0.0,
+    "type": "PERSP"
+  },
+  "seam_note": "G1的0–16秒窄队列保持原样，16秒尸潮阵型直接变为宽密阵列；相机与原有两人姿态差值为0。",
+  "facts": [
+    "未改变任何母版几何或母版显隐。",
+    "无ImageTexture节点。",
+    "未渲染0–16秒、26秒后、Boss或CTA；未拼接、未调用Seedance。"
+  ],
+  "assumptions": [
+    "加三人演示时间19.3、19.5、19.7秒为本段动画假设，未证明门的实际触发规则。",
+    "约40m有效长度、第二tile约6.5m、参考尸潮200–380可见实例仍为假设。"
+  ],
+  "to_verify": [
+    "x=14/x=26候选接缝的业务含义",
+    "镜头是否出台阶的参考语义；本段相机只沿批准的y=29、z=10移动",
+    "正式门/武器触发时序与战斗承接"
+  ],
+  "review_result": "本阶段要求的证据已齐备，等待官方验证器结果。"
+}

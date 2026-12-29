@@ -1,0 +1,18 @@
+{
+  "testedAt": "2026-11-25T04:45:55.859Z",
+  "machine": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "release": "25.6.0"
+  },
+  "installed": "Google Chrome 158.0.8127.38",
+  "path": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "bundleOpened": false,
+  "verifiedBrowser": "见 report.json 的 browser、launch 字段",
+  "launch": "failed",
+  "diagnostic": [
+    "browserType.launch: Target page, context or browser has been closed",
+    "- [pid=70217] <process did exit: exitCode=null, signal=SIGABRT>"
+  ],
+  "limit": "本环境不能用已安装的桌面 Chrome 完成交互，实测使用独立的官方 Chromium Headless Shell。桌面 Chrome、手机真机与硬件 GPU 表现未验证。"
+}

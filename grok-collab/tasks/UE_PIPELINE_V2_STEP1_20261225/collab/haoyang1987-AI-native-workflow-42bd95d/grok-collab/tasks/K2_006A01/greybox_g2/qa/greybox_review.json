@@ -1,0 +1,113 @@
+{
+  "stage": "G5",
+  "segment": "K2_006A01 G2 L10 9–24秒",
+  "silent_playback": {
+    "status": "通过",
+    "audio_streams": 0,
+    "duration_s": 15,
+    "frames": 450,
+    "fps": 30,
+    "codec": "h264"
+  },
+  "small_screen_check": {
+    "status": "通过",
+    "resolution": "800x1000",
+    "checked_frames": [
+      "S04首帧",
+      "S05首帧",
+      "S06首帧",
+      "S06末帧"
+    ],
+    "critical_elements": [
+      "英雄",
+      "双头链球灰模",
+      "砸墙对象",
+      "幸存者点位",
+      "S06皮卡占位"
+    ],
+    "note": "灰模帧与俯视动线在小屏仍可读"
+  },
+  "keyframe_contact_table": [
+    {
+      "smash": [
+        {
+          "object": "R1C_CORRIDOR_WALL_S_A",
+          "frame": 346
+        }
+      ],
+      "hero_start_xy": [
+        27,
+        9.5
+      ],
+      "shot": "S04",
+      "frame_end": 390,
+      "frame_start": 271,
+      "time": "9–13秒",
+      "hero_end_xy": [
+        29,
+        11.2
+      ]
+    },
+    {
+      "smash": [
+        {
+          "object": "R1C_SIDE_ROOM_N_E",
+          "frame": 435
+        },
+        {
+          "object": "R1C_CORRIDOR_WALL_N_B",
+          "frame": 495
+        }
+      ],
+      "hero_start_xy": [
+        29,
+        11.2
+      ],
+      "shot": "S05",
+      "frame_end": 540,
+      "frame_start": 391,
+      "time": "13–18秒",
+      "hero_end_xy": [
+        30.8,
+        15
+      ]
+    },
+    {
+      "smash": [
+        {
+          "object": "R1C_CORRIDOR_WALL_N_C",
+          "frame": 585
+        },
+        {
+          "object": "R1C_CHAIN_DOOR_01",
+          "frame": 645
+        },
+        {
+          "object": "R1C_CHAIN_DOOR_CHAIN_01",
+          "frame": 645
+        },
+        {
+          "object": "R1C_CHAIN_DOOR_CHAIN_02",
+          "frame": 645
+        },
+        {
+          "object": "R1C_CHAIN_DOOR_LOCK",
+          "frame": 645
+        }
+      ],
+      "hero_start_xy": [
+        30.8,
+        15
+      ],
+      "shot": "S06",
+      "frame_end": 720,
+      "frame_start": 541,
+      "time": "18–24秒",
+      "hero_end_xy": [
+        36.2,
+        12
+      ]
+    }
+  ],
+  "review_boundary": "止于 G5；未调用 Seedance"
+}

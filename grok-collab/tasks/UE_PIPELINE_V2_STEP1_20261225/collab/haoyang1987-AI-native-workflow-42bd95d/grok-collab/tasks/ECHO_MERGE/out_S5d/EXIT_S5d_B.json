@@ -1,0 +1,174 @@
+{
+  "status": "PASS",
+  "result": "PASS",
+  "stage": "echo_S5d_B",
+  "session": null,
+  "model": "gpt-6.1-sol",
+  "effort": "max",
+  "tier": "default",
+  "priority": false,
+  "machine_time": "2026-11-13T23:51:56+08:00",
+  "machines": {
+    "pack": "BJQJPC-0853",
+    "pack_machineId": "d812de87-cbd5-4df2-999c-d02ba6616ca1",
+    "deploy": "box",
+    "wrangler": "4.156.0",
+    "note": "公司 PC 打包并核 SHA；box 复算 zip 后用 wrangler 按 ①关 workers.dev ②部署 learn 的固定顺序执行"
+  },
+  "package": {
+    "path": "out_S5d/box_sync_echo_S5d_A2_r3.zip",
+    "sha256": "1816ae5c28b56d290eac97968a303f646348400036b4d2baeae315a5e348f238",
+    "bytes": 42736405,
+    "webp_count": 390,
+    "buildSha": "2f1360ab52472f555e5871f7df6da207faa14ca05100dd785f72004aa271326c",
+    "frozen": {
+      "index.html": "281d1f5c1db0e014231fbcc69187dd339d85f1fc69e3cb76a04401f67ee2a96e",
+      "views/render.mjs": "4818c30ee22620db12a541bb4efebe4374503a62871bd2e13227238c407529b3",
+      "content/s4c_words.json": "4782c32523ba0df2fc65ab0e79828b9456bca149abb07921b7de45076aac3107",
+      "content/s4c_topics_taxonomy.json": "42912e87c6068dafbe0f036efd87daa2dcf9e4a37d59e733f65559cd2e010b2a"
+    },
+    "r2_zip_untouched": {
+      "path": "out_S5d/box_sync_echo_S5d_A2_r2.zip",
+      "sha256": "6ec5fa3cac5996c88679d38c2e58ee69e17f69905edd99388802378de3099d09"
+    }
+  },
+  "deploy": {
+    "worker": "echo-learn",
+    "custom_domain": "learn.haoyang-lab.org",
+    "account_id": "338929e0ba2670d38e2584731e156a63",
+    "project": "/workspace/side-tools/eng-echo/echo-s5d-deploy",
+    "order": [
+      "close_workers_dev_with_s5b3_assets",
+      "deploy_s5d_a2_r3_package_workers_dev_false"
+    ],
+    "old_version": "dc0a4573-3796-41df-a664-628c272f5431",
+    "step1_version": "6a375849-4b7e-490b-a0c0-7a8856069063",
+    "new_version": "b099b58f-29e2-4fa1-b780-01f8ab6a059c",
+    "rollback_target": "dc0a4573-3796-41df-a664-628c272f5431",
+    "rollback_command": "cd /workspace/side-tools/eng-echo/echo-s5d-deploy && /workspace/side-tools/eng-echo/echo-type-cf/node_modules/.bin/wrangler rollback --name echo-learn dc0a4573-3796-41df-a664-628c272f5431",
+    "workers_dev_closed": true,
+    "workers_dev_http": 404,
+    "learn_anonymous_http": 302,
+    "learn_webp_anonymous_http": 302,
+    "access_changed": false,
+    "git_push": false,
+    "live_webp_count": 390,
+    "live_webp_by_book": {
+      "bikao": 111,
+      "buchong": 18,
+      "chaogang": 60,
+      "jianji": 65,
+      "jichu": 136
+    },
+    "live_webp_count_method": "deploy_dir_and_wrangler_upload; anonymous GET blocked by Access 302",
+    "wrangler_read_files": 428,
+    "public_file_count": 417
+  },
+  "checks": {
+    "workers_dev_unreachable": true,
+    "learn_access_redirect": true,
+    "access_unchanged": true,
+    "webp_390": true,
+    "no_s3_in_product": true,
+    "r2_zip_preserved": true,
+    "no_git_push": true
+  },
+  "soft_notes": [
+    "回滚到 dc0a4573-3796-41df-a664-628c272f5431 可能恢复该 version 当时的 workers_dev（当时公开 200）；回滚目标仍必须是 dc0a4573，不要回到 S3。",
+    "wrangler 日志 Read 428 files，部署目录计数 417 个文件（含 390 张 webp）。差 11 记软注，不挡 390 张计数。",
+    "本阶段无 Codex session（打包在公司 PC、部署在 box wrangler）。"
+  ],
+  "evidence": [
+    {
+      "check": "合并包 zip",
+      "path": "out_S5d/box_sync_echo_S5d_A2_r3.zip",
+      "sha256": "1816ae5c28b56d290eac97968a303f646348400036b4d2baeae315a5e348f238"
+    },
+    {
+      "check": "STATUS",
+      "path": "out_S5d/STATUS_ECHO_MERGE_S5d_B.md",
+      "sha256": "bac3735d1ad736a4f275234e18056338945f8eccc1d7869ffbee6202cb09c4ef"
+    },
+    {
+      "check": "webp 清单",
+      "path": "out_S5d/deploy_B/webp_inventory.json",
+      "sha256": "6db871d3850b45e40908d7c562617d78798953d9888508caa7a1f1fbe8a9a588"
+    },
+    {
+      "check": "部署目录文件计数",
+      "path": "out_S5d/deploy_B/public_file_count.txt",
+      "sha256": "5fbb164df0d771c9861108d333fd15b66cceaf68ab9bdb0bc4a79e19915e9779"
+    },
+    {
+      "check": "关入口前 workers.dev 头（已脱敏）",
+      "path": "out_S5d/deploy_B/pre_workers_dev.sanitized.headers",
+      "sha256": "09fd7dd1d33529e5f710f72573b36c359ff3df146e5d1f128d38612b934cc1dd"
+    },
+    {
+      "check": "关入口前 learn 头（已脱敏）",
+      "path": "out_S5d/deploy_B/pre_learn.sanitized.headers",
+      "sha256": "01b360761c259fd2d8b36a3feda55197a9d3ae67292841b13e887e7eb5f86654"
+    },
+    {
+      "check": "步骤① wrangler 日志（已核无 token）",
+      "path": "out_S5d/deploy_B/step1_wrangler_deploy.sanitized.log",
+      "sha256": "ece7d93a01c62c911d1742b28d53c88853413fbdaa7d1af13bf43d99705ffc30"
+    },
+    {
+      "check": "步骤① workers.dev 失败证据（已脱敏）",
+      "path": "out_S5d/deploy_B/step1_workers_dev.sanitized.headers",
+      "sha256": "b1ec336c18601877070a7ee4d0894f6790491cc2a0f8ea06ca20c9aec0b73bc9"
+    },
+    {
+      "check": "步骤① learn Access 证据（已脱敏）",
+      "path": "out_S5d/deploy_B/step1_learn.sanitized.headers",
+      "sha256": "476841e8b07dc25a2535d33b842a4eec7261a2876e1edcfaabbf2246b0ed47b1"
+    },
+    {
+      "check": "步骤① 确认",
+      "path": "out_S5d/deploy_B/step1_confirm.txt",
+      "sha256": "e494fa456827dc0cb8e7491dfd46e19de3cf9ed4176b5e2b38b25c8f58f1a13c"
+    },
+    {
+      "check": "步骤② wrangler 日志（已核无 token）",
+      "path": "out_S5d/deploy_B/step2_wrangler_deploy.sanitized.log",
+      "sha256": "808a7465a496dc109a7b622bda60a4ac1502eb2d5df1e12fc971a6a981c52a03"
+    },
+    {
+      "check": "部署后 deployments status（已脱敏）",
+      "path": "out_S5d/deploy_B/post_deployments_status.sanitized.txt",
+      "sha256": "97e544cb2d8f4df35ac7b03634262d1257305b922417440c92065db07da2892b"
+    },
+    {
+      "check": "部署后 deployments list（已脱敏）",
+      "path": "out_S5d/deploy_B/post_deployments_list.sanitized.txt",
+      "sha256": "a5f4f7b69ffeeeafe9501bb7636580a548ce5773cb4c619ab4d5fc1d71e03e95"
+    },
+    {
+      "check": "部署后 workers.dev 失败证据（已脱敏）",
+      "path": "out_S5d/deploy_B/post_workers_dev.sanitized.headers",
+      "sha256": "0719bd918a7ea0fd271b80da4bd543220cc9909778aa361759c28162656cac68"
+    },
+    {
+      "check": "部署后 learn Access 证据（已脱敏）",
+      "path": "out_S5d/deploy_B/post_learn.sanitized.headers",
+      "sha256": "81db3a1d517878c130b3dddb3c6711435dba9ade124c82671b5488a3b6693c62"
+    },
+    {
+      "check": "部署后 webp Access 证据（已脱敏）",
+      "path": "out_S5d/deploy_B/post_learn_webp.sanitized.headers",
+      "sha256": "23810cd690f1d88f993eca79c3df5705aa61047b22faa458023e98580e963299"
+    },
+    {
+      "check": "部署后确认",
+      "path": "out_S5d/deploy_B/post_confirm.txt",
+      "sha256": "3e3333e6c246f21467f9f84faba3b7fb7b1888e80c62d332f0ffcee6e9f5c6a3"
+    },
+    {
+      "check": "r2 残包未被覆盖（对照，非部署包）",
+      "path": "out_S5d/box_sync_echo_S5d_A2_r2.zip",
+      "sha256": "6ec5fa3cac5996c88679d38c2e58ee69e17f69905edd99388802378de3099d09"
+    }
+  ],
+  "why": ""
+}

@@ -1,0 +1,9 @@
+{
+  "time": "2026-11-27T11:18:52+08:00",
+  "hits": [
+    {
+      "source": "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v05_wall\\runner\\codex_modify_v05.err.log",
+      "line": "2026-11-27T03:18:52.304727Z ERROR codex_core::tools::router: error=exec_command failed: CreateProcess { message: \"Rejected(\\\"`\\\\\\\"C:\\\\\\\\\\\\\\\\Windows\\\\\\\\\\\\\\\\System32\\\\\\\\\\\\\\\\WindowsPowerShell\\\\\\\\\\\\\\\\v1.0\\\\\\\\\\\\\\\\powershell.exe\\\\\\\" -Command '$tempRoot=[System.IO.Path]::GetFullPath([System.IO.Path]::GetTempPath()).TrimEnd('\\\\\\\"'\\\\\\\\\\\\\\\\')\\\\n\\\\\\\"'$target=(Resolve-Path -LiteralPath (Join-Path $tempRoot '\\\\\\\"'006_v05_wall_desktop_57vsj7rg')).Path\\\\nif ((Split-Path -LiteralPath \\\\\\\"'$target) -ne $tempRoot -or [System.IO.Path]::GetFileName($target) -cne '\\\\\\\"'006_v05_wall_desktop_57vsj7rg') { throw 'Unexpected temporary capture path' }\\\\nif ((Get-Item -LiteralPath \\\\\\\"'$target -Force).Attributes -band [System.IO.FileAttributes]::ReparsePoint) {throw '\\\\\\\"'Unexpected temporary capture directory type'}\\\\nRemove-Item -Recurse -Force -LiteralPath \\\\\\\"'$target -ErrorAction Stop\\\\nTest-Path -LiteralPath $target'` rejected: blocked by policy\\\")\" }"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+HEADER r1 model=gpt-6-astra reasoning_effort=max session=01a1a23e-a4c0-7b61-a34f-46819cc9db49 2026-11-04T00:29:47.5610162+08:00
+HEADER r2 model=gpt-6-astra reasoning_effort=max session=01a1a248-450b-7bb3-9d4e-342771c1499d 2026-11-04T00:40:18.8971871+08:00
+HEADER r3 model=gpt-6-astra reasoning_effort=max session=01a1a251-e78f-7f01-a82f-98b6f14b16db 2026-11-04T00:50:53.6787749+08:00
+HEADER r4 model=gpt-6-astra reasoning_effort=max session=01a1a25c-3062-7633-88f5-fca0f1a4bd5d 2026-11-04T01:02:03.4286697+08:00
+HEADER r5 model=gpt-6-astra reasoning_effort=max session=01a1a265-ceae-77d3-8164-38cdb9605849 2026-11-04T01:12:33.7970096+08:00
+HEADER r6 model=gpt-6-astra reasoning_effort=max session=01a1a26f-6d13-78a2-bba5-a28bf7f1231d 2026-11-04T01:23:08.3468177+08:00
+HEADER r7 model=gpt-6-astra reasoning_effort=max session=01a1a281-19a8-79f0-85f8-d4f0cf473979 2026-11-04T01:42:26.7329435+08:00
+HEADER r8 model=gpt-6-astra reasoning_effort=max session=01a1a28a-ca89-7833-9203-62c182f665c9 2026-11-04T01:53:01.8149298+08:00
+HEADER r9 model=gpt-6-astra reasoning_effort=max session=01a1a295-1532-7241-8956-e41bd3bcdf4b 2026-11-04T02:04:16.2755540+08:00
+HEADER r10 model=gpt-6-astra reasoning_effort=max session=01a1a29f-8e21-7061-8933-eadfa7a4d36e 2026-11-04T02:15:42.5507182+08:00
+HEADER r11 model=gpt-6-astra reasoning_effort=max session=01a1a2a9-929a-7473-8a76-6db7998fe72f 2026-11-04T02:26:39.0855141+08:00
+HEADER r12 model=gpt-6-astra reasoning_effort=max session=01a1a2b3-403c-7782-b5b1-15bdd284cd26 2026-11-04T02:37:13.2722758+08:00
+HEADER r13 model=gpt-6-astra reasoning_effort=max session=01a1a2c3-77c9-78e0-8774-1abdadefc4be 2026-11-04T02:54:56.1749994+08:00
+HEADER r14 model=gpt-6-astra reasoning_effort=max session=01a1a2d6-822b-7911-b01a-9571ba720e37 2026-11-04T03:15:43.9744984+08:00
+HEADER r15 model=gpt-6-astra reasoning_effort=max session=01a1a2e5-1be9-7a21-a207-0cd5eb39c10f 2026-11-04T03:31:40.8917539+08:00
+GATE_RUN shots1 exit=0 sec=91
+SHOTS ok=True
+GATE_RUN acc_base exit=0 sec=101
+GATE_RUN acc_new exit=0 sec=1
+GATE_RUN bot_v027_par1 exit=0 sec=3890
+GATE_RUN bot_ctrl_v024_par1 exit=0 sec=4034
+JSONGATE ACC_BASE OK pass=true total=41 min=41 passed=41 failed=0
+JSONGATE ACC_NEW OK pass=true total=33 min=20 passed=33 failed=0
+JSONGATE BOT OK par=1 guard=5/5 cutter=5/5
+JSONGATE BOT_guard cta_avg=195.9 t300_avg=186.0 lost_avg=32.6 shoo_avg=0.9 d2ToSettle=5/5
+JSONGATE BOT_cutter cta_avg=198.3 t300_avg=188.3 lost_avg=39.0 shoo_avg=1.3 d2ToSettle=5/5
+JSONGATE CTA_SPEED SLOW(>180s avg; gap only, not FAIL)
+ATTRIB CTA_ATTRIB written v25=true v24ctrl=true
+GATE codex_exit=0 npm_test=True tools_unchanged=True protected_watch=OK dist_sha=562CB19E3B10EBCA97E5AD587F2BC9F12DD5BB9951165046696B0D5A4D6B8072 size=922501 le_2000000=True version=True meta_cfg=True ext_links=0 config_sha=1C83BC65C1CFF0C0F12242ED44A93BD0848D9C499A4B04C449B50DF524D582AA shots=True acc_base=True acc_new=True bot=True cta_slow=True status=True 2026-11-04T05:55:10.8612859+08:00
+DIST K2_003P01_K2B_v0.2.7.html 922501 562CB19E3B10EBCA97E5AD587F2BC9F12DD5BB9951165046696B0D5A4D6B8072

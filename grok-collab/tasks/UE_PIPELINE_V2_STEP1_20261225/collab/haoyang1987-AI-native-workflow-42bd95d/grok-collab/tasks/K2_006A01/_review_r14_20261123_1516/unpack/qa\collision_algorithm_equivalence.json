@@ -1,0 +1,20 @@
+{
+  "stage": "G1_FLAIL_r14",
+  "source_sha256": "3f7cf956ff03008ff4e001d887542241d52ce82b09d92c47feb24eb169596902",
+  "entry_guard_changes": [
+    {
+      "original": "if not cache or not cache.is_baked or (not cache.use_disk_cache):\n    raise ValueError('An existing baked disk cache is required; this audit never bakes')",
+      "replacement": "if not removed_from_simulation():\n    raise ValueError('Expected verified r14 keyframes and empty rigid-body world')",
+      "lines": [
+        274,
+        275
+      ]
+    }
+  ],
+  "root_injected": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_flail_r14",
+  "old_module_top_level_executed": false,
+  "original_geometry_functions_ast_identical": true,
+  "original_measurement_loop_ast_identical": true,
+  "eligibility": "original r6 result returned unchanged; assert equality with locked pre-conversion per-frame state for each obstacle",
+  "hit_predicate": "signed_clearance_m < -1e-6"
+}

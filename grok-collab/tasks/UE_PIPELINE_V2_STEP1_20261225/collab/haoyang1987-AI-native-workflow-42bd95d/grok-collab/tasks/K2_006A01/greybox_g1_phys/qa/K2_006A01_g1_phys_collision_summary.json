@@ -1,0 +1,3289 @@
+{
+  "stage": "G1_PHYS",
+  "generated_at": "2026-11-12T02:35:48.535330+00:00",
+  "blend": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_phys\\work\\K2_006A01_greybox_g1_phys.blend",
+  "frames": 270,
+  "frame_start": 1,
+  "frame_end": 270,
+  "fps": 30,
+  "hits": 0,
+  "hit_character_frames": 0,
+  "checked_character_frames": 2970,
+  "characters": [
+    {
+      "name": "K2G1_Hero",
+      "radius_m": 0.14,
+      "radius_source": "object_property",
+      "bottom_z_m": 0.102,
+      "top_z_m": 1.4
+    },
+    {
+      "name": "K2G1_Skeleton_01",
+      "radius_m": 0.18,
+      "radius_source": "explicit_default",
+      "bottom_z_m": 0.102,
+      "top_z_m": 0.85
+    },
+    {
+      "name": "K2G1_Skeleton_02",
+      "radius_m": 0.18,
+      "radius_source": "explicit_default",
+      "bottom_z_m": 0.102,
+      "top_z_m": 0.85
+    },
+    {
+      "name": "K2G1_Skeleton_03",
+      "radius_m": 0.18,
+      "radius_source": "explicit_default",
+      "bottom_z_m": 0.102,
+      "top_z_m": 0.85
+    },
+    {
+      "name": "K2G1_Skeleton_04",
+      "radius_m": 0.18,
+      "radius_source": "explicit_default",
+      "bottom_z_m": 0.102,
+      "top_z_m": 0.85
+    },
+    {
+      "name": "K2G1_Skeleton_05",
+      "radius_m": 0.18,
+      "radius_source": "explicit_default",
+      "bottom_z_m": 0.102,
+      "top_z_m": 0.85
+    },
+    {
+      "name": "K2G1_Skeleton_06",
+      "radius_m": 0.18,
+      "radius_source": "explicit_default",
+      "bottom_z_m": 0.102,
+      "top_z_m": 0.85
+    },
+    {
+      "name": "K2G1_Survivor_01",
+      "radius_m": 0.18,
+      "radius_source": "explicit_default",
+      "bottom_z_m": 0.102,
+      "top_z_m": 0.85
+    },
+    {
+      "name": "K2G1_Survivor_02",
+      "radius_m": 0.18,
+      "radius_source": "explicit_default",
+      "bottom_z_m": 0.102,
+      "top_z_m": 0.85
+    },
+    {
+      "name": "K2G1_Survivor_03",
+      "radius_m": 0.18,
+      "radius_source": "explicit_default",
+      "bottom_z_m": 0.102,
+      "top_z_m": 0.85
+    },
+    {
+      "name": "K2G1_Survivor_04",
+      "radius_m": 0.18,
+      "radius_source": "explicit_default",
+      "bottom_z_m": 0.102,
+      "top_z_m": 0.85
+    }
+  ],
+  "method": "Evaluated world-space triangle meshes; BVH conservative candidate search followed by exact finite-segment-to-triangle distance; closed-mesh containment ray parity.",
+  "axis_sample_spacing_m": 0.07,
+  "penetration_tolerance_m": 0.0001,
+  "static_candidates": [
+    {
+      "name": "DESK_EXEC.001",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 564,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "CHAIR_OFFICE.001",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 1468,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "MONITOR_DESK.001",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 376,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "DESK_WORK.001",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 940,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "CHAIR_OFFICE.002",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 1468,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "MONITOR_DESK.002",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 376,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "DESK_WORK.002",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 940,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "CHAIR_OFFICE.003",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 1468,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "CABINET_FILE.001",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 940,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WATER_COOLER.001",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 2264,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "LOOT_CRATE_M.001",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 108,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "SOFA_3S.001",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 752,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "TABLE_COFFEE.001",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 940,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "SHELF_TALL.001",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 940,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "DESK_EXEC.002",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 564,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "CHAIR_OFFICE.004",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 1468,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "SAFE_OPEN.001",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 940,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "LOOT_CRATE_L.001",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 276,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "DESK_EXEC.003",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "CHAIR_OFFICE.005",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "MONITOR_DESK.003",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "CABINET_FILE.002",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "RUG_RECT.001",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "DESK_WORK.003",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "CHAIR_OFFICE.006",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "MONITOR_DESK.004",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "DESK_WORK.004",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "CHAIR_OFFICE.007",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "MONITOR_DESK.005",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "TABLE_COFFEE.002",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "CHAIR_OFFICE.008",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "CHAIR_OFFICE.009",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "SHELF_TALL.002",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "CABINET_FILE.003",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "SAFE_OPEN.002",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "LOOT_CRATE_H.001",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WATER_COOLER.002",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "SOFA_3S.002",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "TABLE_COFFEE.003",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "PLANT_POT_M.001",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "DESK_WORK.006",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "CHAIR_OFFICE.011",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "MONITOR_DESK.006",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "CABINET_FILE.004",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "SHELF_TALL.010",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "LOOT_CRATE_M.004",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R1C_CORRIDOR_WALL_N_A",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R1C_CORRIDOR_WALL_N_B",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R1C_CORRIDOR_WALL_N_C",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R1C_CORRIDOR_WALL_S_A",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R1C_CORRIDOR_WALL_S_B",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R1C_SIDE_ROOM_N_W",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R1C_SIDE_ROOM_N_E",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R1C_SIDE_ROOM_N_BACK",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R1C_SIDE_ROOM_S_W",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R1C_SIDE_ROOM_S_E",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R1C_SIDE_ROOM_S_BACK",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R1C_CHAIN_DOOR_01",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": true
+    },
+    {
+      "name": "R1C_CHAIN_DOOR_FRAME_L",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R1C_CHAIN_DOOR_FRAME_R",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R1C_CHAIN_DOOR_LOCK",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": true
+    },
+    {
+      "name": "R1C_CHAIN_DOOR_CHAIN_01",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R1C_CHAIN_DOOR_CHAIN_02",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R1C_CHEST_01_BASE",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": true
+    },
+    {
+      "name": "R1C_CHEST_01_LID",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": true
+    },
+    {
+      "name": "R1C_CHEST_01_LOCK",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": true
+    },
+    {
+      "name": "LANE_DASH_000",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "LANE_DASH_001",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "LANE_DASH_002",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "LANE_DASH_003",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "LANE_DASH_004",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "LANE_DASH_005",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "LANE_DASH_006",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "LANE_DASH_007",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "LANE_DASH_008",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "LANE_DASH_009",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "LANE_DASH_010",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "LANE_DASH_011",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "LANE_DASH_012",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "LANE_DASH_015",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "LANE_DASH_016",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "LANE_DASH_017",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "LANE_DASH_020",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "LANE_DASH_021",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "LANE_DASH_022",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "LANE_DASH_023",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "LANE_DASH_024",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "SITE_PERIMETER_WALL",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 864,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": true
+    },
+    {
+      "name": "WALL_STR_2M_INST_000",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 188,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": true
+    },
+    {
+      "name": "WALL_WIN_2M_INST_000",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 564,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": true
+    },
+    {
+      "name": "WALL_DOOR_2M_INST_000",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 376,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": true
+    },
+    {
+      "name": "WALL_DOOR_2M_INST_001",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 376,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": true
+    },
+    {
+      "name": "WALL_WIN_2M_INST_001",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 564,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": true
+    },
+    {
+      "name": "WALL_STR_2M_INST_001",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 188,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": true
+    },
+    {
+      "name": "WALL_STR_2M_INST_002",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 188,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": true
+    },
+    {
+      "name": "WALL_STR_2M_INST_003",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 188,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": true
+    },
+    {
+      "name": "WALL_STR_2M_INST_004",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 188,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": true
+    },
+    {
+      "name": "WALL_STR_2M_INST_005",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 188,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": true
+    },
+    {
+      "name": "WALL_STR_2M_INST_006",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 188,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": true
+    },
+    {
+      "name": "WALL_STR_2M_INST_007",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 188,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": true
+    },
+    {
+      "name": "WALL_STR_2M_INST_008",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 188,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": true
+    },
+    {
+      "name": "WALL_STR_2M_INST_009",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 188,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": true
+    },
+    {
+      "name": "WALL_STR_2M_INST_010",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 188,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": true
+    },
+    {
+      "name": "WALL_STR_2M_INST_011",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 188,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": true
+    },
+    {
+      "name": "WALL_STR_2M_INST_012",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 188,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": true
+    },
+    {
+      "name": "WALL_STR_2M_INST_013",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 188,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": true
+    },
+    {
+      "name": "WALL_WIN_2M_INST_002",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 564,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": true
+    },
+    {
+      "name": "WALL_STR_2M_INST_014",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 188,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": true
+    },
+    {
+      "name": "WALL_STR_2M_INST_015",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 188,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": true
+    },
+    {
+      "name": "WALL_STR_2M_INST_016",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 188,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": true
+    },
+    {
+      "name": "WALL_WIN_2M_INST_003",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 564,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": true
+    },
+    {
+      "name": "WALL_STR_2M_INST_017",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 188,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": true
+    },
+    {
+      "name": "WALL_STR_2M_INST_018",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 188,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": true
+    },
+    {
+      "name": "WALL_STR_1M_INST_000",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 188,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": true
+    },
+    {
+      "name": "WALL_BREACH_3M_INST_000",
+      "active_frames": 105,
+      "first_active_frame": 1,
+      "last_active_frame": 105,
+      "triangles": 12,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": true
+    },
+    {
+      "name": "WALL_STR_2M_INST_019",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 188,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": true
+    },
+    {
+      "name": "WALL_STR_2M_INST_020",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 188,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": true
+    },
+    {
+      "name": "BREACH_FRAME_INST_000",
+      "active_frames": 105,
+      "first_active_frame": 1,
+      "last_active_frame": 105,
+      "triangles": 12,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": true
+    },
+    {
+      "name": "WALL_BREACH_DEBRIS_INST_000",
+      "active_frames": 105,
+      "first_active_frame": 1,
+      "last_active_frame": 105,
+      "triangles": 12,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": true
+    },
+    {
+      "name": "WALL_STR_2M_INST_021",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 188,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": true
+    },
+    {
+      "name": "WALL_STR_1M_INST_001",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 188,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": true
+    },
+    {
+      "name": "WALL_STR_2M_INST_022",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 188,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": true
+    },
+    {
+      "name": "WALL_STR_1M_INST_002",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 188,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": true
+    },
+    {
+      "name": "WALL_STR_2M_INST_023",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 188,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": true
+    },
+    {
+      "name": "WALL_STR_2M_INST_024",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 188,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": true
+    },
+    {
+      "name": "DOOR_SINGLE_INST_000",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 752,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": true
+    },
+    {
+      "name": "DOOR_DOUBLE_INST_000",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 940,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": true
+    },
+    {
+      "name": "WALL_STR_2M_INST_025",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_026",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_027",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_028",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_029",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_030",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_031",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_032",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_033",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_034",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_035",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_036",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_037",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_038",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_039",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_040",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_041",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_042",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_043",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_044",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_045",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_046",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_047",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_048",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_049",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_050",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_051",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_052",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_053",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_054",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_055",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_056",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_057",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_058",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_059",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_060",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_061",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_062",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_063",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_064",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_065",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_066",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_067",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_068",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "DOOR_SINGLE_INST_001",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "DOOR_SINGLE_INST_002",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "DOOR_SINGLE_INST_003",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "GATE_YARD_3M_INST_000",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 324,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "GUARD_BOOTH_INST_000",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 216,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_069",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_070",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_071",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_072",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_073",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_074",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_075",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_076",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_077",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_078",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_079",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_080",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_081",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_082",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_083",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_084",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_085",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_086",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_087",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_088",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_089",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_090",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_091",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_092",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_093",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_094",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_102",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "DOOR_SINGLE_INST_006",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_103",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_104",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_105",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_106",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_107",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_108",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_109",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_110",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_111",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_112",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_113",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_114",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_115",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_116",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_117",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_118",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_119",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_120",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_121",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_122",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_123",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_124",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_125",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_126",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "WALL_STR_2M_INST_127",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "DOOR_SINGLE_INST_007",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "DOOR_SINGLE_INST_008",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "DOOR_SINGLE_INST_009",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "LAMP_STREET_INST_000",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "LAMP_STREET_INST_001",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "CONTAINER_20FT_INST_000",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "TRASH_BIN_S_INST_000",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "LOOT_CRATE_L_INST_002",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "BARRIER_BOLLARD_INST_000",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "BARRIER_BOLLARD_INST_001",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "CAR_WRECK_INST_000",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "CAR_SEDAN_INST_000",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "TRASH_BIN_S_INST_001",
+      "active_frames": 270,
+      "first_active_frame": 1,
+      "last_active_frame": 270,
+      "triangles": 108,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "LAMP_STREET_INST_002",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "LAMP_STREET_INST_004",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "LAMP_STREET_INST_005",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R9_HOUSE_ORANGE_ROOF_INST_000",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R9_HOUSE_ORANGE_ROOF_INST_001",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R9_CAFE_UMBRELLA_INST_000",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R9_CAFE_UMBRELLA_INST_001",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R9_CAFE_TABLE_INST_000",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R9_PARK_FENCE_N_00",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R9_PARK_FENCE_S_00",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R9_PARK_FENCE_N_01",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R9_PARK_FENCE_S_01",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R9_PARK_FENCE_N_02",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R9_PARK_FENCE_S_02",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R9_PARK_FENCE_N_03",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R9_PARK_FENCE_S_03",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R9_PARK_FENCE_N_04",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R9_PARK_FENCE_S_04",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R9_PARK_FENCE_N_05",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R9_PARK_FENCE_S_05",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R9_PARK_FENCE_N_06",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R9_PARK_FENCE_S_06",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R9_PARK_FENCE_SIDE_0_0",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R9_PARK_FENCE_SIDE_0_1",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R9_PARK_FENCE_SIDE_1_0",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R9_PARK_FENCE_SIDE_1_1",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R9_PARK_HEDGE_00",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R9_PARK_HEDGE_01",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R9_PARK_HEDGE_02",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R9_PARK_HEDGE_03",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R9_PARK_FOUNTAIN_INST_000",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R9_PARK_BENCH_INST_000",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R9_PARK_TREE_INST_00",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R9_PARK_TREE_INST_01",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R9_LAMP_STREET_INST_00",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R9_LAMP_STREET_INST_01",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R9_LAMP_STREET_INST_02",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R9_LAMP_STREET_INST_03",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R9_LAMP_STREET_INST_04",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R9_LAMP_STREET_INST_05",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R9_LAMP_STREET_INST_06",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R9_LAMP_STREET_INST_07",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R9_PERSON_SCALE_INST_00",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R9_PERSON_SCALE_INST_01",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R9_PERSON_SCALE_INST_02",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R9_PERSON_SCALE_INST_03",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R9_PERSON_SCALE_INST_04",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R9_PERSON_SCALE_INST_05",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    },
+    {
+      "name": "R9_PERSON_SCALE_INST_06",
+      "active_frames": 0,
+      "first_active_frame": null,
+      "last_active_frame": null,
+      "triangles": 0,
+      "closed_mesh": null,
+      "animated_geometry_or_transform": false
+    }
+  ],
+  "excluded_meshes": [
+    {
+      "name": "K2G1_Hero",
+      "reason": "character_or_character_attachment"
+    },
+    {
+      "name": "K2G1_ChainHandle",
+      "reason": "character_or_character_attachment"
+    },
+    {
+      "name": "K2G1_ChainLink_1",
+      "reason": "character_or_character_attachment"
+    },
+    {
+      "name": "K2G1_ChainLink_2",
+      "reason": "character_or_character_attachment"
+    },
+    {
+      "name": "K2G1_ChainLink_3",
+      "reason": "character_or_character_attachment"
+    },
+    {
+      "name": "K2G1_ChainBall",
+      "reason": "character_or_character_attachment"
+    },
+    {
+      "name": "K2G1_Skeleton_01_Body",
+      "reason": "character_or_character_attachment"
+    },
+    {
+      "name": "K2G1_Skeleton_01_Head",
+      "reason": "character_or_character_attachment"
+    },
+    {
+      "name": "K2G1_Skeleton_02_Body",
+      "reason": "character_or_character_attachment"
+    },
+    {
+      "name": "K2G1_Skeleton_02_Head",
+      "reason": "character_or_character_attachment"
+    },
+    {
+      "name": "K2G1_Skeleton_03_Body",
+      "reason": "character_or_character_attachment"
+    },
+    {
+      "name": "K2G1_Skeleton_03_Head",
+      "reason": "character_or_character_attachment"
+    },
+    {
+      "name": "K2G1_Skeleton_04_Body",
+      "reason": "character_or_character_attachment"
+    },
+    {
+      "name": "K2G1_Skeleton_04_Head",
+      "reason": "character_or_character_attachment"
+    },
+    {
+      "name": "K2G1_Skeleton_05_Body",
+      "reason": "character_or_character_attachment"
+    },
+    {
+      "name": "K2G1_Skeleton_05_Head",
+      "reason": "character_or_character_attachment"
+    },
+    {
+      "name": "K2G1_Skeleton_06_Body",
+      "reason": "character_or_character_attachment"
+    },
+    {
+      "name": "K2G1_Skeleton_06_Head",
+      "reason": "character_or_character_attachment"
+    },
+    {
+      "name": "K2G1_Survivor_01_Body",
+      "reason": "character_or_character_attachment"
+    },
+    {
+      "name": "K2G1_Survivor_01_Head",
+      "reason": "character_or_character_attachment"
+    },
+    {
+      "name": "K2G1_Survivor_02_Body",
+      "reason": "character_or_character_attachment"
+    },
+    {
+      "name": "K2G1_Survivor_02_Head",
+      "reason": "character_or_character_attachment"
+    },
+    {
+      "name": "K2G1_Survivor_03_Body",
+      "reason": "character_or_character_attachment"
+    },
+    {
+      "name": "K2G1_Survivor_03_Head",
+      "reason": "character_or_character_attachment"
+    },
+    {
+      "name": "K2G1_Survivor_04_Body",
+      "reason": "character_or_character_attachment"
+    },
+    {
+      "name": "K2G1_Survivor_04_Head",
+      "reason": "character_or_character_attachment"
+    },
+    {
+      "name": "K2G1_RescueAnchor",
+      "reason": "character_or_character_attachment"
+    },
+    {
+      "name": "K2G1_ASSET_hero_对象001",
+      "reason": "character_or_character_attachment"
+    },
+    {
+      "name": "K2G1_ASSET_skeleton_kulou01_lod2",
+      "reason": "character_or_character_attachment"
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_DEBRIS_INST_000_00_00",
+      "reason": "dynamic_rigid_body_outside_capsule_static_gate"
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_DEBRIS_INST_000_00_01",
+      "reason": "dynamic_rigid_body_outside_capsule_static_gate"
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_DEBRIS_INST_000_00_02",
+      "reason": "dynamic_rigid_body_outside_capsule_static_gate"
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_DEBRIS_INST_000_00_03",
+      "reason": "dynamic_rigid_body_outside_capsule_static_gate"
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_DEBRIS_INST_000_00_04",
+      "reason": "dynamic_rigid_body_outside_capsule_static_gate"
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_DEBRIS_INST_000_00_05",
+      "reason": "dynamic_rigid_body_outside_capsule_static_gate"
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_DEBRIS_INST_000_00_06",
+      "reason": "dynamic_rigid_body_outside_capsule_static_gate"
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_DEBRIS_INST_000_00_07",
+      "reason": "dynamic_rigid_body_outside_capsule_static_gate"
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_DEBRIS_INST_000_00_08",
+      "reason": "dynamic_rigid_body_outside_capsule_static_gate"
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_DEBRIS_INST_000_00_09",
+      "reason": "dynamic_rigid_body_outside_capsule_static_gate"
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_00_00",
+      "reason": "dynamic_rigid_body_outside_capsule_static_gate"
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_00_01",
+      "reason": "dynamic_rigid_body_outside_capsule_static_gate"
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_00_02",
+      "reason": "dynamic_rigid_body_outside_capsule_static_gate"
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_00_03",
+      "reason": "dynamic_rigid_body_outside_capsule_static_gate"
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_00_04",
+      "reason": "dynamic_rigid_body_outside_capsule_static_gate"
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_00_05",
+      "reason": "dynamic_rigid_body_outside_capsule_static_gate"
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_00_06",
+      "reason": "dynamic_rigid_body_outside_capsule_static_gate"
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_00_07",
+      "reason": "dynamic_rigid_body_outside_capsule_static_gate"
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_00_08",
+      "reason": "dynamic_rigid_body_outside_capsule_static_gate"
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_00_09",
+      "reason": "dynamic_rigid_body_outside_capsule_static_gate"
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_01_00",
+      "reason": "dynamic_rigid_body_outside_capsule_static_gate"
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_01_01",
+      "reason": "dynamic_rigid_body_outside_capsule_static_gate"
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_01_02",
+      "reason": "dynamic_rigid_body_outside_capsule_static_gate"
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_01_03",
+      "reason": "dynamic_rigid_body_outside_capsule_static_gate"
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_01_04",
+      "reason": "dynamic_rigid_body_outside_capsule_static_gate"
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_01_05",
+      "reason": "dynamic_rigid_body_outside_capsule_static_gate"
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_01_06",
+      "reason": "dynamic_rigid_body_outside_capsule_static_gate"
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_01_07",
+      "reason": "dynamic_rigid_body_outside_capsule_static_gate"
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_01_08",
+      "reason": "dynamic_rigid_body_outside_capsule_static_gate"
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_01_09",
+      "reason": "dynamic_rigid_body_outside_capsule_static_gate"
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_02_00",
+      "reason": "dynamic_rigid_body_outside_capsule_static_gate"
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_02_01",
+      "reason": "dynamic_rigid_body_outside_capsule_static_gate"
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_02_02",
+      "reason": "dynamic_rigid_body_outside_capsule_static_gate"
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_02_03",
+      "reason": "dynamic_rigid_body_outside_capsule_static_gate"
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_02_04",
+      "reason": "dynamic_rigid_body_outside_capsule_static_gate"
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_02_05",
+      "reason": "dynamic_rigid_body_outside_capsule_static_gate"
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_02_06",
+      "reason": "dynamic_rigid_body_outside_capsule_static_gate"
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_02_07",
+      "reason": "dynamic_rigid_body_outside_capsule_static_gate"
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_02_08",
+      "reason": "dynamic_rigid_body_outside_capsule_static_gate"
+    },
+    {
+      "name": "GP_Shard_WALL_BREACH_3M_INST_000_02_09",
+      "reason": "dynamic_rigid_body_outside_capsule_static_gate"
+    },
+    {
+      "name": "GP_Shard_BREACH_FRAME_INST_000_00_00",
+      "reason": "dynamic_rigid_body_outside_capsule_static_gate"
+    },
+    {
+      "name": "GP_Shard_BREACH_FRAME_INST_000_00_01",
+      "reason": "dynamic_rigid_body_outside_capsule_static_gate"
+    },
+    {
+      "name": "GP_Shard_BREACH_FRAME_INST_000_00_02",
+      "reason": "dynamic_rigid_body_outside_capsule_static_gate"
+    },
+    {
+      "name": "GP_Shard_BREACH_FRAME_INST_000_00_03",
+      "reason": "dynamic_rigid_body_outside_capsule_static_gate"
+    },
+    {
+      "name": "GP_Shard_BREACH_FRAME_INST_000_00_04",
+      "reason": "dynamic_rigid_body_outside_capsule_static_gate"
+    },
+    {
+      "name": "GP_Shard_BREACH_FRAME_INST_000_00_05",
+      "reason": "dynamic_rigid_body_outside_capsule_static_gate"
+    },
+    {
+      "name": "GP_Shard_BREACH_FRAME_INST_000_00_06",
+      "reason": "dynamic_rigid_body_outside_capsule_static_gate"
+    },
+    {
+      "name": "GP_Shard_BREACH_FRAME_INST_000_00_07",
+      "reason": "dynamic_rigid_body_outside_capsule_static_gate"
+    },
+    {
+      "name": "GP_Shard_BREACH_FRAME_INST_000_00_08",
+      "reason": "dynamic_rigid_body_outside_capsule_static_gate"
+    },
+    {
+      "name": "GP_Shard_BREACH_FRAME_INST_000_00_09",
+      "reason": "dynamic_rigid_body_outside_capsule_static_gate"
+    },
+    {
+      "name": "GP_PhysicsFloor",
+      "reason": "physics_helper_or_dynamic_object"
+    },
+    {
+      "name": "SITE_SIDEWALK",
+      "reason": "walkable_ground"
+    },
+    {
+      "name": "ROAD_SOUTH",
+      "reason": "walkable_ground"
+    },
+    {
+      "name": "ROAD_BEND_E",
+      "reason": "walkable_ground"
+    },
+    {
+      "name": "ROAD_NORTH",
+      "reason": "walkable_ground"
+    },
+    {
+      "name": "ROAD_LINK_W",
+      "reason": "walkable_ground"
+    },
+    {
+      "name": "ROAD_WEST",
+      "reason": "walkable_ground"
+    },
+    {
+      "name": "ROAD_MID_S",
+      "reason": "walkable_ground"
+    },
+    {
+      "name": "ROAD_MOUTH",
+      "reason": "walkable_ground"
+    },
+    {
+      "name": "CURB_SOUTH_L",
+      "reason": "ground_trim"
+    },
+    {
+      "name": "CURB_SOUTH_R",
+      "reason": "ground_trim"
+    },
+    {
+      "name": "CURB_BEND_L",
+      "reason": "ground_trim"
+    },
+    {
+      "name": "CURB_BEND_R",
+      "reason": "ground_trim"
+    },
+    {
+      "name": "CURB_NORTH_L",
+      "reason": "ground_trim"
+    },
+    {
+      "name": "CURB_NORTH_R",
+      "reason": "ground_trim"
+    },
+    {
+      "name": "CURB_LINK_L",
+      "reason": "ground_trim"
+    },
+    {
+      "name": "CURB_LINK_R",
+      "reason": "ground_trim"
+    },
+    {
+      "name": "CURB_WEST_L",
+      "reason": "ground_trim"
+    },
+    {
+      "name": "CURB_WEST_R",
+      "reason": "ground_trim"
+    },
+    {
+      "name": "CURB_MID_L",
+      "reason": "ground_trim"
+    },
+    {
+      "name": "CURB_MID_R",
+      "reason": "ground_trim"
+    },
+    {
+      "name": "YARD_POLICE",
+      "reason": "walkable_ground"
+    },
+    {
+      "name": "YARD_NORTH",
+      "reason": "walkable_ground"
+    },
+    {
+      "name": "YARD_WH",
+      "reason": "walkable_ground"
+    },
+    {
+      "name": "SIGN_ASH_INST_000",
+      "reason": "sign_decoration"
+    },
+    {
+      "name": "WINDOW_SASH_INST_000",
+      "reason": "window_decoration"
+    },
+    {
+      "name": "WINDOW_SASH_INST_001",
+      "reason": "window_decoration"
+    },
+    {
+      "name": "WINDOW_SASH_INST_002",
+      "reason": "window_decoration"
+    },
+    {
+      "name": "WINDOW_SASH_INST_003",
+      "reason": "window_decoration"
+    },
+    {
+      "name": "BUSH_S_INST_000",
+      "reason": "vegetation"
+    },
+    {
+      "name": "BUSH_S_INST_001",
+      "reason": "vegetation"
+    },
+    {
+      "name": "TREE_BLOB_M_INST_000",
+      "reason": "vegetation"
+    },
+    {
+      "name": "TREE_BLOB_M_INST_001",
+      "reason": "vegetation"
+    },
+    {
+      "name": "TREE_BLOB_M_INST_002",
+      "reason": "vegetation"
+    },
+    {
+      "name": "TREE_BLOB_M_INST_003",
+      "reason": "vegetation"
+    },
+    {
+      "name": "TREE_BLOB_M_INST_004",
+      "reason": "vegetation"
+    },
+    {
+      "name": "TREE_BLOB_M_INST_005",
+      "reason": "vegetation"
+    },
+    {
+      "name": "TREE_BLOB_M_INST_006",
+      "reason": "vegetation"
+    },
+    {
+      "name": "TREE_BLOB_M_INST_007",
+      "reason": "vegetation"
+    },
+    {
+      "name": "TREE_BLOB_M_INST_008",
+      "reason": "vegetation"
+    },
+    {
+      "name": "BUSH_S_INST_002",
+      "reason": "vegetation"
+    },
+    {
+      "name": "BUSH_S_INST_003",
+      "reason": "vegetation"
+    },
+    {
+      "name": "BUSH_S_INST_004",
+      "reason": "vegetation"
+    },
+    {
+      "name": "BUSH_S_INST_005",
+      "reason": "vegetation"
+    },
+    {
+      "name": "BUSH_S_INST_006",
+      "reason": "vegetation"
+    },
+    {
+      "name": "R9_VEHICLE_INST_00",
+      "reason": "vehicle_outside_static_gate"
+    },
+    {
+      "name": "R9_VEHICLE_INST_01",
+      "reason": "vehicle_outside_static_gate"
+    },
+    {
+      "name": "R9_VEHICLE_INST_02",
+      "reason": "vehicle_outside_static_gate"
+    },
+    {
+      "name": "R9_VEHICLE_INST_03",
+      "reason": "vehicle_outside_static_gate"
+    },
+    {
+      "name": "R9_VEHICLE_INST_04",
+      "reason": "vehicle_outside_static_gate"
+    },
+    {
+      "name": "INDOOR_FLOOR_SLAB_police",
+      "reason": "walkable_floor"
+    },
+    {
+      "name": "INDOOR_FLOOR_SLAB_warehouse",
+      "reason": "walkable_floor"
+    },
+    {
+      "name": "INDOOR_FLOOR_SLAB_clinic",
+      "reason": "walkable_floor"
+    },
+    {
+      "name": "INDOOR_FLOOR_SLAB_main",
+      "reason": "walkable_floor"
+    }
+  ],
+  "breach_presence": {
+    "BREACH_FRAME_INST_000": {
+      "name": "BREACH_FRAME_INST_000",
+      "active_frames": 105,
+      "first_active_frame": 1,
+      "last_active_frame": 105,
+      "triangles": 12,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": true
+    },
+    "WALL_BREACH_3M_INST_000": {
+      "name": "WALL_BREACH_3M_INST_000",
+      "active_frames": 105,
+      "first_active_frame": 1,
+      "last_active_frame": 105,
+      "triangles": 12,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": true
+    },
+    "WALL_BREACH_DEBRIS_INST_000": {
+      "name": "WALL_BREACH_DEBRIS_INST_000",
+      "active_frames": 105,
+      "first_active_frame": 1,
+      "last_active_frame": 105,
+      "triangles": 12,
+      "closed_mesh": true,
+      "animated_geometry_or_transform": true
+    }
+  },
+  "csv": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_phys\\qa\\K2_006A01_g1_phys_collision_frames.csv",
+  "hit_details": "C:\\Users\\Administrator\\k2_replica\\K2_006A01_greybox_g1_phys\\qa\\K2_006A01_g1_phys_collision_hits.json",
+  "math_self_checks": "passed",
+  "scope_notes": [
+    "角色检查使用声明胶囊，不等价于衣物、四肢和链球的逐顶点穿插检查。",
+    "英雄半径沿用工作复制件 collision_radius_m；未为得到零穿插缩小半径。",
+    "动态碎块不进入静态固体 BVH；碎块与地面及未砸墙的刚体接触须由单独物理记录验证。",
+    "对封闭网格补充体内检测；非封闭网格仅检查实际三角面穿插。",
+    "地板接触不是本项墙门家具穿插；高度为指定绝对地面包络。",
+    "每帧读取 hide_render；已隐藏的完整墙段立即退出静态候选，未改场景可见性。"
+  ]
+}

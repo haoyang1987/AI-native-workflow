@@ -1,0 +1,1827 @@
+{
+  "schema": "koa_r2_3b_selfcheck_v1_waiver",
+  "checks": {
+    "1_sha256sums": true,
+    "2_ffprobe": true,
+    "3_collision_zero": true,
+    "4_camera_clearance": true,
+    "5_overlay_zero": true,
+    "6_paths": true,
+    "6b_B_window_12_24s": true,
+    "7_shot_png_count": true,
+    "8_base_sha": true,
+    "9_framing_gate": true,
+    "10_WALL_DOOR_occluded_frames_zero": true,
+    "11_hidden_and_scene_unchanged": true,
+    "12_ref_measure_evidence": true,
+    "seam_gate": true,
+    "10_note": "WAIVED this round: DOOR_JAMB* unavoidable frames <=20 (measured 18). Strict zero no longer required for jambs only.",
+    "seam_gate_note": "WAIVED this round: screen-space Δx not gating at strip->full cut; world-space seam authoritative."
+  },
+  "overall": "PASS",
+  "phase_C_done": true,
+  "video_probe": {
+    "track1_A_strip": {
+      "path": "C:\\Users\\Administrator\\koa_18149u01\\r2_3b\\track1\\greybox_A_strip.mp4",
+      "bytes": 1048785,
+      "codec_name": "h264",
+      "profile": "High",
+      "level": 31,
+      "width": 608,
+      "height": 1080,
+      "sample_aspect_ratio": "1:1",
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "30/1",
+      "avg_frame_rate": "30/1",
+      "nb_frames": 300,
+      "duration_s": 10.0,
+      "expected": {
+        "width": 608,
+        "height": 1080,
+        "frames": 300,
+        "duration_s": 10.0
+      },
+      "pass": true
+    },
+    "track1_A": {
+      "path": "C:\\Users\\Administrator\\koa_18149u01\\r2_3b\\track1\\greybox_A.mp4",
+      "bytes": 1110169,
+      "codec_name": "h264",
+      "profile": "High",
+      "level": 31,
+      "width": 1280,
+      "height": 720,
+      "sample_aspect_ratio": "1:1",
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "30/1",
+      "avg_frame_rate": "30/1",
+      "nb_frames": 300,
+      "duration_s": 10.0,
+      "expected": {
+        "width": 1280,
+        "height": 720,
+        "frames": 300,
+        "duration_s": 10.0
+      },
+      "pass": true
+    },
+    "track1_B": {
+      "path": "C:\\Users\\Administrator\\koa_18149u01\\r2_3b\\track1\\greybox_B.mp4",
+      "bytes": 1002046,
+      "codec_name": "h264",
+      "profile": "High",
+      "level": 31,
+      "width": 1280,
+      "height": 720,
+      "sample_aspect_ratio": "1:1",
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "30/1",
+      "avg_frame_rate": "30/1",
+      "nb_frames": 360,
+      "duration_s": 12.0,
+      "expected": {
+        "width": 1280,
+        "height": 720,
+        "frames": 360,
+        "duration_s": 12.0
+      },
+      "pass": true
+    },
+    "track1_spliced": {
+      "path": "C:\\Users\\Administrator\\koa_18149u01\\r2_3b\\track1\\greybox_spliced.mp4",
+      "bytes": 2054984,
+      "codec_name": "h264",
+      "profile": "High",
+      "level": 31,
+      "width": 1280,
+      "height": 720,
+      "sample_aspect_ratio": "1:1",
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "30/1",
+      "avg_frame_rate": "30/1",
+      "nb_frames": 660,
+      "duration_s": 22.0,
+      "expected": {
+        "width": 1280,
+        "height": 720,
+        "frames": 660,
+        "duration_s": 22.0
+      },
+      "pass": true
+    },
+    "track2_A_strip": {
+      "path": "C:\\Users\\Administrator\\koa_18149u01\\r2_3b\\track2\\greybox_A_strip.mp4",
+      "bytes": 1241598,
+      "codec_name": "h264",
+      "profile": "High",
+      "level": 31,
+      "width": 608,
+      "height": 1080,
+      "sample_aspect_ratio": "1:1",
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "30/1",
+      "avg_frame_rate": "30/1",
+      "nb_frames": 300,
+      "duration_s": 10.0,
+      "expected": {
+        "width": 608,
+        "height": 1080,
+        "frames": 300,
+        "duration_s": 10.0
+      },
+      "pass": true
+    },
+    "track2_A": {
+      "path": "C:\\Users\\Administrator\\koa_18149u01\\r2_3b\\track2\\greybox_A.mp4",
+      "bytes": 1120485,
+      "codec_name": "h264",
+      "profile": "High",
+      "level": 31,
+      "width": 1280,
+      "height": 720,
+      "sample_aspect_ratio": "1:1",
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "30/1",
+      "avg_frame_rate": "30/1",
+      "nb_frames": 300,
+      "duration_s": 10.0,
+      "expected": {
+        "width": 1280,
+        "height": 720,
+        "frames": 300,
+        "duration_s": 10.0
+      },
+      "pass": true
+    },
+    "track2_B": {
+      "path": "C:\\Users\\Administrator\\koa_18149u01\\r2_3b\\track2\\greybox_B.mp4",
+      "bytes": 1721684,
+      "codec_name": "h264",
+      "profile": "High",
+      "level": 31,
+      "width": 1280,
+      "height": 720,
+      "sample_aspect_ratio": "1:1",
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "30/1",
+      "avg_frame_rate": "30/1",
+      "nb_frames": 360,
+      "duration_s": 12.0,
+      "expected": {
+        "width": 1280,
+        "height": 720,
+        "frames": 360,
+        "duration_s": 12.0
+      },
+      "pass": true
+    },
+    "track2_spliced": {
+      "path": "C:\\Users\\Administrator\\koa_18149u01\\r2_3b\\track2\\greybox_spliced.mp4",
+      "bytes": 2777900,
+      "codec_name": "h264",
+      "profile": "High",
+      "level": 31,
+      "width": 1280,
+      "height": 720,
+      "sample_aspect_ratio": "1:1",
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "30/1",
+      "avg_frame_rate": "30/1",
+      "nb_frames": 660,
+      "duration_s": 22.0,
+      "expected": {
+        "width": 1280,
+        "height": 720,
+        "frames": 660,
+        "duration_s": 22.0
+      },
+      "pass": true
+    }
+  },
+  "collision": {
+    "schema": "koa_r2_3b_collision_summary_v1",
+    "segments": {
+      "track1_A": {
+        "track": "track1",
+        "segment": "A",
+        "frames": 300,
+        "total_hits": 0,
+        "tight_frames": 0,
+        "floor_penetrations": 0,
+        "min_clearance_m": 0.316228,
+        "min_clearance_frame": 1,
+        "min_clearance_actor": "A_ENEMY_2",
+        "min_clearance_obstacle": "A_CHEST"
+      },
+      "track1_B": {
+        "track": "track1",
+        "segment": "B",
+        "frames": 360,
+        "total_hits": 0,
+        "tight_frames": 0,
+        "floor_penetrations": 0,
+        "min_clearance_m": 0.474506,
+        "min_clearance_frame": 68,
+        "min_clearance_actor": "B_HERO",
+        "min_clearance_obstacle": "B_CAGE"
+      },
+      "track2_A": {
+        "track": "track2",
+        "segment": "A",
+        "frames": 300,
+        "total_hits": 0,
+        "tight_frames": 0,
+        "floor_penetrations": 0,
+        "min_clearance_m": 0.375,
+        "min_clearance_frame": 155,
+        "min_clearance_actor": "KOA_HERO",
+        "min_clearance_obstacle": "R22_A_SOUTH_DOOR_JAMB_E"
+      },
+      "track2_B": {
+        "track": "track2",
+        "segment": "B",
+        "frames": 360,
+        "total_hits": 0,
+        "tight_frames": 0,
+        "floor_penetrations": 0,
+        "min_clearance_m": 0.5,
+        "min_clearance_frame": 76,
+        "min_clearance_actor": "KOA_HERO",
+        "min_clearance_obstacle": "WALL_STR_2M_INST_000"
+      }
+    },
+    "total_hits": 0,
+    "tight_frames": 0,
+    "floor_penetrations": 0,
+    "hard_gate_pass": true
+  },
+  "camera_clearance": {
+    "schema": "koa_r2_2_camera_clearance_v1",
+    "method": "evaluated camera point to visible non-ground mesh BVH nearest surface; LOS via BVH ray cast",
+    "camera_clearance_threshold_m": 0.3,
+    "segments": [
+      {
+        "track": "track1",
+        "segment": "A",
+        "blend": "C:\\Users\\Administrator\\koa_18149u01\\r2_3b\\scene\\r2_3b_track1_A.blend",
+        "frames": 300,
+        "min_clearance_m": 14.764575004577637,
+        "min_clearance_obstacle": "A_WALL_N",
+        "min_clearance_frame": 91,
+        "camera_inside_frames": 0,
+        "camera_inside_ratio": 0.0,
+        "los_blocked_frames": 0,
+        "los_blocked_ratio": 0.0,
+        "clearance_gate_pass": true,
+        "los_target": "A_HERO"
+      },
+      {
+        "track": "track1",
+        "segment": "B",
+        "blend": "C:\\Users\\Administrator\\koa_18149u01\\r2_3b\\scene\\r2_3b_track1_B.blend",
+        "frames": 360,
+        "min_clearance_m": 15.511366844177246,
+        "min_clearance_obstacle": "B_BOSS_PROXY",
+        "min_clearance_frame": 251,
+        "camera_inside_frames": 0,
+        "camera_inside_ratio": 0.0,
+        "los_blocked_frames": 5,
+        "los_blocked_ratio": 0.013888888888888888,
+        "clearance_gate_pass": true,
+        "los_target": "B_HERO"
+      },
+      {
+        "track": "track2",
+        "segment": "A",
+        "blend": "C:\\Users\\Administrator\\koa_18149u01\\r2_3b\\scene\\r2_3b_track2_A.blend",
+        "frames": 300,
+        "min_clearance_m": 6.495543003082275,
+        "min_clearance_obstacle": "LAMP_STREET_INST_005",
+        "min_clearance_frame": 150,
+        "camera_inside_frames": 0,
+        "camera_inside_ratio": 0.0,
+        "los_blocked_frames": 12,
+        "los_blocked_ratio": 0.04,
+        "clearance_gate_pass": true,
+        "los_target": "KOA_HERO"
+      },
+      {
+        "track": "track2",
+        "segment": "B",
+        "blend": "C:\\Users\\Administrator\\koa_18149u01\\r2_3b\\scene\\r2_3b_track2_B.blend",
+        "frames": 360,
+        "min_clearance_m": 7.833772659301758,
+        "min_clearance_obstacle": "R9_LAMP_STREET_INST_07",
+        "min_clearance_frame": 270,
+        "camera_inside_frames": 0,
+        "camera_inside_ratio": 0.0,
+        "los_blocked_frames": 6,
+        "los_blocked_ratio": 0.016666666666666666,
+        "clearance_gate_pass": true,
+        "los_target": "KOA_HERO"
+      }
+    ],
+    "all_clearance_gate_pass": true,
+    "all_los_unblocked": false
+  },
+  "overlay": {
+    "solid_obstacle_crossings": 0,
+    "ground_only_crossings": true,
+    "crossed_object_names": [
+      "A_FLOOR_IN",
+      "A_GROUND_OUT",
+      "B_FLOOR_ARENA",
+      "B_FLOOR_ATRIUM",
+      "B_FLOOR_CORR",
+      "INDOOR_FLOOR_SLAB_main",
+      "R22_A_SOUTH_DOOR_MARKER",
+      "ROAD_MID_S",
+      "ROAD_MOUTH",
+      "ROAD_SOUTH",
+      "SITE_SIDEWALK"
+    ]
+  },
+  "straight_line_metrics": {
+    "schema": "koa_r2_3b_straight_line_metrics_v1",
+    "segments": {
+      "track1_A": {
+        "frames": 300,
+        "first_last_straight_m": 11.610770861575041,
+        "cumulative_horizontal_path_m": 14.080224210735965,
+        "max_turn_deg": 54.46336745263018,
+        "straight_ge_8m": true,
+        "track2_A_turn_le_60": true
+      },
+      "track1_B": {
+        "frames": 360,
+        "first_last_straight_m": 21.00095235935742,
+        "cumulative_horizontal_path_m": 21.004996879009976,
+        "max_turn_deg": 2.8621051748228012,
+        "straight_ge_8m": true,
+        "track2_A_turn_le_60": true
+      },
+      "track2_A": {
+        "frames": 300,
+        "first_last_straight_m": 15.383757668398186,
+        "cumulative_horizontal_path_m": 21.100084173630894,
+        "max_turn_deg": 53.745706872089386,
+        "straight_ge_8m": true,
+        "track2_A_turn_le_60": true
+      },
+      "track2_B": {
+        "frames": 360,
+        "first_last_straight_m": 11.779643458101777,
+        "cumulative_horizontal_path_m": 13.652248813793639,
+        "max_turn_deg": 90.0,
+        "straight_ge_8m": true,
+        "track2_A_turn_le_60": true
+      }
+    },
+    "pass": true
+  },
+  "seams": {
+    "schema": "koa_seam_check_r2_3b_v1",
+    "track1_screen": {
+      "A_f300": {
+        "canvas_x": 683.7384893894196,
+        "canvas_y": 395.0329113006592,
+        "canvas_h": 79.04000043869019,
+        "strip_center_xy": [
+          0.6077302694320679,
+          0.5486568212509155
+        ],
+        "hero_facing_deg": 0.0
+      },
+      "B_f1": {
+        "canvas_x": 603.9999389648438,
+        "canvas_y": 416.1005473136902,
+        "canvas_h": 96.99998617172241,
+        "frame_center_xy": [
+          0.4718749523162842,
+          0.5779174268245697
+        ],
+        "hero_facing_deg": 0.0
+      },
+      "delta_px": {
+        "dx": 79.7385504245758,
+        "dy": 21.067636013031006
+      },
+      "height_ratio_B_over_A": 1.2272265388834789,
+      "facing_diff_deg": 0.0,
+      "gates": {
+        "dx_max_px": 20.3,
+        "dy_max_px": 36.0,
+        "height_ratio_range": [
+          0.8,
+          1.25
+        ],
+        "facing_max_deg": 30.0
+      },
+      "pass": false
+    },
+    "track2_world": {
+      "A_f300_world": {
+        "position": [
+          11.0,
+          -1.600000023841858,
+          0.10000000149011612
+        ],
+        "rotation_deg": 0.0,
+        "velocity_xy": [
+          0.02,
+          0.04,
+          0.0
+        ]
+      },
+      "B_f1_world": {
+        "position": [
+          11.0,
+          -1.600000023841858,
+          0.10000000149011612
+        ],
+        "rotation_deg": 0.0,
+        "velocity_xy": [
+          0.0,
+          0.059091,
+          0.0
+        ]
+      },
+      "delta": {
+        "position_m": 0.0,
+        "rotation_deg": 0.0,
+        "velocity_direction_deg": 26.565597590127187
+      },
+      "gates": {
+        "position_max_m": 0.05,
+        "rotation_max_deg": 15.0,
+        "velocity_direction_max_deg": 30.0
+      },
+      "pass": true
+    },
+    "pass": false
+  },
+  "shot_count": 14,
+  "framing": [
+    {
+      "shot_id": "A_sh01",
+      "ref_hero_frac": 0.1037037037037037,
+      "gb_hero_frac_median": 0.10370370745658875,
+      "ref_pitch_deg": 50.0,
+      "gb_pitch_deg_median": 50.000002797448744,
+      "ref_center_xy": [
+        0.5888157894736842,
+        0.5180555555555556
+      ],
+      "gb_center_xy_median": [
+        0.5888157784938812,
+        0.5180555284023285
+      ],
+      "pass": true
+    },
+    {
+      "shot_id": "A_sh02",
+      "ref_hero_frac": 0.11851851851851852,
+      "gb_hero_frac_median": 0.11851853132247925,
+      "ref_pitch_deg": 50.0,
+      "gb_pitch_deg_median": 50.00000670241378,
+      "ref_center_xy": [
+        0.5888157894736842,
+        0.5282407407407408
+      ],
+      "gb_center_xy_median": [
+        0.5888157784938812,
+        0.5282407850027084
+      ],
+      "pass": true
+    },
+    {
+      "shot_id": "A_sh03",
+      "ref_hero_frac": 0.13055555555555556,
+      "gb_hero_frac_median": 0.13055557012557983,
+      "ref_pitch_deg": 50.0,
+      "gb_pitch_deg_median": 50.000005085186444,
+      "ref_center_xy": [
+        0.6537828947368421,
+        0.5171296296296296
+      ],
+      "gb_center_xy_median": [
+        0.6537829041481018,
+        0.5171296298503876
+      ],
+      "pass": true
+    },
+    {
+      "shot_id": "A_sh04",
+      "ref_hero_frac": 0.12407407407407407,
+      "gb_hero_frac_median": 0.1240740716457367,
+      "ref_pitch_deg": 50.0,
+      "gb_pitch_deg_median": 50.00000203715607,
+      "ref_center_xy": [
+        0.615953947368421,
+        0.49722222222222223
+      ],
+      "gb_center_xy_median": [
+        0.6159538924694061,
+        0.4972222298383713
+      ],
+      "pass": true
+    },
+    {
+      "shot_id": "A_sh05",
+      "ref_hero_frac": 0.10555555555555556,
+      "gb_hero_frac_median": 0.1097777783870697,
+      "ref_pitch_deg": 50.0,
+      "gb_pitch_deg_median": 50.00000203715607,
+      "ref_center_xy": [
+        0.6077302631578947,
+        0.5027777777777778
+      ],
+      "gb_center_xy_median": [
+        0.6077302694320679,
+        0.5027777999639511
+      ],
+      "pass": true
+    },
+    {
+      "shot_id": "B_sh01",
+      "ref_hero_frac": 0.13472222222222222,
+      "gb_hero_frac_median": 0.13472220301628113,
+      "ref_pitch_deg": 48.0,
+      "gb_pitch_deg_median": 47.99999867346819,
+      "ref_center_xy": [
+        0.471875,
+        0.5201388888888889
+      ],
+      "gb_center_xy_median": [
+        0.4718749523162842,
+        0.5201389044523239
+      ],
+      "pass": true
+    },
+    {
+      "shot_id": "B_sh02",
+      "ref_hero_frac": 0.14166666666666666,
+      "gb_hero_frac_median": 0.14166668057441711,
+      "ref_pitch_deg": 48.0,
+      "gb_pitch_deg_median": 47.99999867346819,
+      "ref_center_xy": [
+        0.474609375,
+        0.49444444444444446
+      ],
+      "gb_center_xy_median": [
+        0.474609375,
+        0.4944444000720978
+      ],
+      "pass": true
+    },
+    {
+      "shot_id": "A_sh01",
+      "ref_hero_frac": 0.1037037037037037,
+      "gb_hero_frac_median": 0.10370367765426636,
+      "ref_pitch_deg": 50.0,
+      "gb_pitch_deg_median": 49.99999812920749,
+      "ref_center_xy": [
+        0.5888157894736842,
+        0.5180555555555556
+      ],
+      "gb_center_xy_median": [
+        0.5888158082962036,
+        0.5180555433034897
+      ],
+      "pass": true
+    },
+    {
+      "shot_id": "A_sh02",
+      "ref_hero_frac": 0.11851851851851852,
+      "gb_hero_frac_median": 0.11851853132247925,
+      "ref_pitch_deg": 50.0,
+      "gb_pitch_deg_median": 50.000003919407696,
+      "ref_center_xy": [
+        0.5888157894736842,
+        0.5282407407407408
+      ],
+      "gb_center_xy_median": [
+        0.5888157486915588,
+        0.5282406955957413
+      ],
+      "pass": true
+    },
+    {
+      "shot_id": "A_sh03",
+      "ref_hero_frac": 0.13055555555555556,
+      "gb_hero_frac_median": 0.13055552542209625,
+      "ref_pitch_deg": 50.0,
+      "gb_pitch_deg_median": 49.99999812920749,
+      "ref_center_xy": [
+        0.6537828947368421,
+        0.5171296296296296
+      ],
+      "gb_center_xy_median": [
+        0.6537829041481018,
+        0.5171297043561935
+      ],
+      "pass": true
+    },
+    {
+      "shot_id": "A_sh04",
+      "ref_hero_frac": 0.12407407407407407,
+      "gb_hero_frac_median": 0.1240740716457367,
+      "ref_pitch_deg": 50.0,
+      "gb_pitch_deg_median": 50.00000011235427,
+      "ref_center_xy": [
+        0.615953947368421,
+        0.49722222222222223
+      ],
+      "gb_center_xy_median": [
+        0.6159539371728897,
+        0.4972222149372101
+      ],
+      "pass": true
+    },
+    {
+      "shot_id": "A_sh05",
+      "ref_hero_frac": 0.10555555555555556,
+      "gb_hero_frac_median": 0.10555553436279297,
+      "ref_pitch_deg": 50.0,
+      "gb_pitch_deg_median": 49.99999812920749,
+      "ref_center_xy": [
+        0.6077302631578947,
+        0.5027777777777778
+      ],
+      "gb_center_xy_median": [
+        0.6077302694320679,
+        0.5027777925133705
+      ],
+      "pass": true
+    },
+    {
+      "shot_id": "B_sh01",
+      "ref_hero_frac": 0.13472222222222222,
+      "gb_hero_frac_median": 0.13472220301628113,
+      "ref_pitch_deg": 48.0,
+      "gb_pitch_deg_median": 47.99999719996042,
+      "ref_center_xy": [
+        0.471875,
+        0.5201388888888889
+      ],
+      "gb_center_xy_median": [
+        0.47187498211860657,
+        0.5201389044523239
+      ],
+      "pass": true
+    },
+    {
+      "shot_id": "B_sh02",
+      "ref_hero_frac": 0.14166666666666666,
+      "gb_hero_frac_median": 0.14166665077209473,
+      "ref_pitch_deg": 48.0,
+      "gb_pitch_deg_median": 47.99999719996042,
+      "ref_center_xy": [
+        0.474609375,
+        0.49444444444444446
+      ],
+      "gb_center_xy_median": [
+        0.4746094048023224,
+        0.49444445967674255
+      ],
+      "pass": true
+    }
+  ],
+  "WALL_DOOR_frames": [
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    162,
+    163,
+    164,
+    165,
+    166,
+    167,
+    168,
+    169,
+    170,
+    171,
+    172,
+    173
+  ],
+  "ACTOR_frames_info": [
+    356,
+    357,
+    358,
+    359,
+    360
+  ],
+  "unavoidable_precheck_items": [
+    {
+      "shot_id": "A_s03",
+      "track": 2,
+      "segment": "A",
+      "type": "WALL_DOOR",
+      "unavoidable": true,
+      "frames": [
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180
+      ],
+      "blockers": {
+        "R22_A_SOUTH_DOOR_JAMB_E": [
+          {
+            "frame": 154,
+            "ray": "corner2",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 12.4388
+          },
+          {
+            "frame": 155,
+            "ray": "corner2",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 12.3331
+          },
+          {
+            "frame": 156,
+            "ray": "corner2",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 12.2274
+          },
+          {
+            "frame": 157,
+            "ray": "corner2",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 12.1217
+          },
+          {
+            "frame": 158,
+            "ray": "corner2",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 12.016
+          },
+          {
+            "frame": 159,
+            "ray": "corner2",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.9726
+          },
+          {
+            "frame": 160,
+            "ray": "corner2",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.9726
+          },
+          {
+            "frame": 161,
+            "ray": "corner2",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.9726
+          },
+          {
+            "frame": 162,
+            "ray": "center",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 12.2516
+          },
+          {
+            "frame": 162,
+            "ray": "top",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.8113
+          },
+          {
+            "frame": 162,
+            "ray": "corner0",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 12.3802
+          },
+          {
+            "frame": 162,
+            "ray": "corner2",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.9726
+          },
+          {
+            "frame": 162,
+            "ray": "corner3",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 12.1166
+          },
+          {
+            "frame": 163,
+            "ray": "center",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 12.1399
+          },
+          {
+            "frame": 163,
+            "ray": "top",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.7036
+          },
+          {
+            "frame": 163,
+            "ray": "corner0",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 12.2673
+          },
+          {
+            "frame": 163,
+            "ray": "corner2",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.9726
+          },
+          {
+            "frame": 163,
+            "ray": "corner3",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 12.0061
+          },
+          {
+            "frame": 164,
+            "ray": "center",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 12.0282
+          },
+          {
+            "frame": 164,
+            "ray": "top",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.6908
+          },
+          {
+            "frame": 164,
+            "ray": "corner0",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 12.1544
+          },
+          {
+            "frame": 164,
+            "ray": "corner2",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.9726
+          },
+          {
+            "frame": 164,
+            "ray": "corner3",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.8956
+          },
+          {
+            "frame": 165,
+            "ray": "center",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.9165
+          },
+          {
+            "frame": 165,
+            "ray": "top",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.6908
+          },
+          {
+            "frame": 165,
+            "ray": "corner0",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 12.0415
+          },
+          {
+            "frame": 165,
+            "ray": "corner2",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.9726
+          },
+          {
+            "frame": 165,
+            "ray": "corner3",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.7851
+          },
+          {
+            "frame": 166,
+            "ray": "center",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.8699
+          },
+          {
+            "frame": 166,
+            "ray": "top",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.6908
+          },
+          {
+            "frame": 166,
+            "ray": "corner0",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.9945
+          },
+          {
+            "frame": 166,
+            "ray": "corner2",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.9726
+          },
+          {
+            "frame": 166,
+            "ray": "corner3",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.7391
+          },
+          {
+            "frame": 167,
+            "ray": "center",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.8699
+          },
+          {
+            "frame": 167,
+            "ray": "top",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.6908
+          },
+          {
+            "frame": 167,
+            "ray": "corner0",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.9945
+          },
+          {
+            "frame": 167,
+            "ray": "corner3",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.7391
+          },
+          {
+            "frame": 168,
+            "ray": "center",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.8699
+          },
+          {
+            "frame": 168,
+            "ray": "top",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.6908
+          },
+          {
+            "frame": 168,
+            "ray": "corner0",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.9945
+          },
+          {
+            "frame": 168,
+            "ray": "corner3",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.7391
+          },
+          {
+            "frame": 169,
+            "ray": "center",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.8699
+          },
+          {
+            "frame": 169,
+            "ray": "top",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.6908
+          },
+          {
+            "frame": 169,
+            "ray": "corner0",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.9945
+          },
+          {
+            "frame": 169,
+            "ray": "corner1",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 12.1433
+          },
+          {
+            "frame": 169,
+            "ray": "corner3",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.7391
+          },
+          {
+            "frame": 170,
+            "ray": "center",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.8699
+          },
+          {
+            "frame": 170,
+            "ray": "top",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.6908
+          },
+          {
+            "frame": 170,
+            "ray": "corner0",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.9945
+          },
+          {
+            "frame": 170,
+            "ray": "corner1",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 12.025
+          },
+          {
+            "frame": 170,
+            "ray": "corner3",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.7391
+          },
+          {
+            "frame": 171,
+            "ray": "center",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.8699
+          },
+          {
+            "frame": 171,
+            "ray": "top",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.6908
+          },
+          {
+            "frame": 171,
+            "ray": "corner0",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.9945
+          },
+          {
+            "frame": 171,
+            "ray": "corner1",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.9067
+          },
+          {
+            "frame": 171,
+            "ray": "corner3",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.7391
+          },
+          {
+            "frame": 172,
+            "ray": "center",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.8699
+          },
+          {
+            "frame": 172,
+            "ray": "corner0",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.9945
+          },
+          {
+            "frame": 172,
+            "ray": "corner1",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.7896
+          },
+          {
+            "frame": 172,
+            "ray": "corner3",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.7391
+          },
+          {
+            "frame": 173,
+            "ray": "center",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.8699
+          },
+          {
+            "frame": 173,
+            "ray": "corner0",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.9945
+          },
+          {
+            "frame": 173,
+            "ray": "corner1",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.7896
+          },
+          {
+            "frame": 173,
+            "ray": "corner3",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.7391
+          },
+          {
+            "frame": 174,
+            "ray": "corner1",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.7896
+          },
+          {
+            "frame": 175,
+            "ray": "corner1",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.7896
+          },
+          {
+            "frame": 176,
+            "ray": "corner1",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.7896
+          },
+          {
+            "frame": 177,
+            "ray": "corner1",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.7896
+          },
+          {
+            "frame": 178,
+            "ray": "corner1",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.7896
+          },
+          {
+            "frame": 179,
+            "ray": "corner1",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.7896
+          },
+          {
+            "frame": 180,
+            "ray": "corner1",
+            "object": "R22_A_SOUTH_DOOR_JAMB_E",
+            "distance_m": 11.7896
+          }
+        ],
+        "R22_A_SOUTH_DOOR_LINTEL": [
+          {
+            "frame": 160,
+            "ray": "top",
+            "object": "R22_A_SOUTH_DOOR_LINTEL",
+            "distance_m": 12.0267
+          },
+          {
+            "frame": 161,
+            "ray": "top",
+            "object": "R22_A_SOUTH_DOOR_LINTEL",
+            "distance_m": 11.919
+          }
+        ]
+      },
+      "tested_camera_sweep": {
+        "pitch_ref_deg": 50.0,
+        "yaw_search_deg": [
+          -20,
+          20
+        ],
+        "note": "Remaining static blocker frames persisted after bounded yaw/XY sweep while keeping framing gates."
+      },
+      "reason": "Static wall/door/jamb/lintel ray hit remains; retained item-by-item for precheck review."
+    },
+    {
+      "shot_id": "B_s01",
+      "track": 2,
+      "segment": "B",
+      "type": "WALL_DOOR",
+      "unavoidable": true,
+      "frames": [
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100
+      ],
+      "blockers": {
+        "R21_B_DOOR_LINTEL": [
+          {
+            "frame": 71,
+            "ray": "top",
+            "object": "R21_B_DOOR_LINTEL",
+            "distance_m": 13.4716
+          },
+          {
+            "frame": 72,
+            "ray": "top",
+            "object": "R21_B_DOOR_LINTEL",
+            "distance_m": 13.4094
+          },
+          {
+            "frame": 72,
+            "ray": "corner2",
+            "object": "R21_B_DOOR_LINTEL",
+            "distance_m": 13.4222
+          },
+          {
+            "frame": 72,
+            "ray": "corner3",
+            "object": "R21_B_DOOR_LINTEL",
+            "distance_m": 13.1888
+          },
+          {
+            "frame": 73,
+            "ray": "top",
+            "object": "R21_B_DOOR_LINTEL",
+            "distance_m": 13.3472
+          },
+          {
+            "frame": 73,
+            "ray": "corner2",
+            "object": "R21_B_DOOR_LINTEL",
+            "distance_m": 13.3599
+          },
+          {
+            "frame": 73,
+            "ray": "corner3",
+            "object": "R21_B_DOOR_LINTEL",
+            "distance_m": 13.1276
+          },
+          {
+            "frame": 74,
+            "ray": "top",
+            "object": "R21_B_DOOR_LINTEL",
+            "distance_m": 13.285
+          },
+          {
+            "frame": 74,
+            "ray": "corner2",
+            "object": "R21_B_DOOR_LINTEL",
+            "distance_m": 13.2977
+          },
+          {
+            "frame": 74,
+            "ray": "corner3",
+            "object": "R21_B_DOOR_LINTEL",
+            "distance_m": 13.0664
+          },
+          {
+            "frame": 75,
+            "ray": "top",
+            "object": "R21_B_DOOR_LINTEL",
+            "distance_m": 13.2228
+          },
+          {
+            "frame": 75,
+            "ray": "corner2",
+            "object": "R21_B_DOOR_LINTEL",
+            "distance_m": 13.2354
+          },
+          {
+            "frame": 75,
+            "ray": "corner3",
+            "object": "R21_B_DOOR_LINTEL",
+            "distance_m": 13.0052
+          },
+          {
+            "frame": 76,
+            "ray": "top",
+            "object": "R21_B_DOOR_LINTEL",
+            "distance_m": 13.1606
+          },
+          {
+            "frame": 76,
+            "ray": "corner2",
+            "object": "R21_B_DOOR_LINTEL",
+            "distance_m": 13.1732
+          },
+          {
+            "frame": 76,
+            "ray": "corner3",
+            "object": "R21_B_DOOR_LINTEL",
+            "distance_m": 12.9441
+          },
+          {
+            "frame": 77,
+            "ray": "top",
+            "object": "R21_B_DOOR_LINTEL",
+            "distance_m": 13.0984
+          },
+          {
+            "frame": 77,
+            "ray": "corner2",
+            "object": "R21_B_DOOR_LINTEL",
+            "distance_m": 13.1109
+          },
+          {
+            "frame": 77,
+            "ray": "corner3",
+            "object": "R21_B_DOOR_LINTEL",
+            "distance_m": 12.8829
+          },
+          {
+            "frame": 78,
+            "ray": "top",
+            "object": "R21_B_DOOR_LINTEL",
+            "distance_m": 13.0807
+          },
+          {
+            "frame": 78,
+            "ray": "corner2",
+            "object": "R21_B_DOOR_LINTEL",
+            "distance_m": 13.0572
+          },
+          {
+            "frame": 78,
+            "ray": "corner3",
+            "object": "R21_B_DOOR_LINTEL",
+            "distance_m": 12.8301
+          },
+          {
+            "frame": 79,
+            "ray": "top",
+            "object": "R21_B_DOOR_LINTEL",
+            "distance_m": 13.0807
+          },
+          {
+            "frame": 79,
+            "ray": "corner2",
+            "object": "R21_B_DOOR_LINTEL",
+            "distance_m": 13.0572
+          },
+          {
+            "frame": 79,
+            "ray": "corner3",
+            "object": "R21_B_DOOR_LINTEL",
+            "distance_m": 12.8301
+          },
+          {
+            "frame": 80,
+            "ray": "top",
+            "object": "R21_B_DOOR_LINTEL",
+            "distance_m": 13.0807
+          },
+          {
+            "frame": 80,
+            "ray": "corner2",
+            "object": "R21_B_DOOR_LINTEL",
+            "distance_m": 13.0572
+          },
+          {
+            "frame": 80,
+            "ray": "corner3",
+            "object": "R21_B_DOOR_LINTEL",
+            "distance_m": 12.8301
+          },
+          {
+            "frame": 81,
+            "ray": "top",
+            "object": "R21_B_DOOR_LINTEL",
+            "distance_m": 13.0807
+          },
+          {
+            "frame": 81,
+            "ray": "corner2",
+            "object": "R21_B_DOOR_LINTEL",
+            "distance_m": 13.0572
+          },
+          {
+            "frame": 81,
+            "ray": "corner3",
+            "object": "R21_B_DOOR_LINTEL",
+            "distance_m": 12.8301
+          },
+          {
+            "frame": 82,
+            "ray": "top",
+            "object": "R21_B_DOOR_LINTEL",
+            "distance_m": 13.0807
+          },
+          {
+            "frame": 82,
+            "ray": "corner2",
+            "object": "R21_B_DOOR_LINTEL",
+            "distance_m": 13.0572
+          },
+          {
+            "frame": 82,
+            "ray": "corner3",
+            "object": "R21_B_DOOR_LINTEL",
+            "distance_m": 12.8301
+          },
+          {
+            "frame": 83,
+            "ray": "top",
+            "object": "R21_B_DOOR_LINTEL",
+            "distance_m": 13.0807
+          },
+          {
+            "frame": 83,
+            "ray": "corner2",
+            "object": "R21_B_DOOR_LINTEL",
+            "distance_m": 13.0572
+          },
+          {
+            "frame": 83,
+            "ray": "corner3",
+            "object": "R21_B_DOOR_LINTEL",
+            "distance_m": 12.8301
+          },
+          {
+            "frame": 84,
+            "ray": "top",
+            "object": "R21_B_DOOR_LINTEL",
+            "distance_m": 13.0807
+          },
+          {
+            "frame": 84,
+            "ray": "corner2",
+            "object": "R21_B_DOOR_LINTEL",
+            "distance_m": 13.0572
+          },
+          {
+            "frame": 84,
+            "ray": "corner3",
+            "object": "R21_B_DOOR_LINTEL",
+            "distance_m": 12.8301
+          },
+          {
+            "frame": 89,
+            "ray": "center",
+            "object": "R21_B_DOOR_LINTEL",
+            "distance_m": 12.7471
+          },
+          {
+            "frame": 90,
+            "ray": "center",
+            "object": "R21_B_DOOR_LINTEL",
+            "distance_m": 12.6829
+          },
+          {
+            "frame": 94,
+            "ray": "center",
+            "object": "R21_B_DOOR_LINTEL",
+            "distance_m": 12.3872
+          }
+        ],
+        "R21_B_DOOR_JAMB_N": [
+          {
+            "frame": 91,
+            "ray": "center",
+            "object": "R21_B_DOOR_JAMB_N",
+            "distance_m": 12.5806
+          },
+          {
+            "frame": 91,
+            "ray": "corner1",
+            "object": "R21_B_DOOR_JAMB_N",
+            "distance_m": 13.0013
+          },
+          {
+            "frame": 92,
+            "ray": "center",
+            "object": "R21_B_DOOR_JAMB_N",
+            "distance_m": 12.4783
+          },
+          {
+            "frame": 92,
+            "ray": "corner1",
+            "object": "R21_B_DOOR_JAMB_N",
+            "distance_m": 12.8956
+          },
+          {
+            "frame": 93,
+            "ray": "center",
+            "object": "R21_B_DOOR_JAMB_N",
+            "distance_m": 12.3872
+          },
+          {
+            "frame": 93,
+            "ray": "corner1",
+            "object": "R21_B_DOOR_JAMB_N",
+            "distance_m": 12.7898
+          },
+          {
+            "frame": 94,
+            "ray": "corner1",
+            "object": "R21_B_DOOR_JAMB_N",
+            "distance_m": 12.7992
+          },
+          {
+            "frame": 95,
+            "ray": "center",
+            "object": "R21_B_DOOR_JAMB_N",
+            "distance_m": 12.4301
+          },
+          {
+            "frame": 95,
+            "ray": "corner1",
+            "object": "R21_B_DOOR_JAMB_N",
+            "distance_m": 12.8458
+          },
+          {
+            "frame": 96,
+            "ray": "center",
+            "object": "R21_B_DOOR_JAMB_N",
+            "distance_m": 12.4753
+          },
+          {
+            "frame": 96,
+            "ray": "corner0",
+            "object": "R21_B_DOOR_JAMB_N",
+            "distance_m": 12.6827
+          },
+          {
+            "frame": 96,
+            "ray": "corner1",
+            "object": "R21_B_DOOR_JAMB_N",
+            "distance_m": 12.8925
+          },
+          {
+            "frame": 97,
+            "ray": "corner0",
+            "object": "R21_B_DOOR_JAMB_N",
+            "distance_m": 12.5752
+          },
+          {
+            "frame": 98,
+            "ray": "corner0",
+            "object": "R21_B_DOOR_JAMB_N",
+            "distance_m": 12.4869
+          },
+          {
+            "frame": 99,
+            "ray": "corner0",
+            "object": "R21_B_DOOR_JAMB_N",
+            "distance_m": 12.5317
+          },
+          {
+            "frame": 100,
+            "ray": "corner0",
+            "object": "R21_B_DOOR_JAMB_N",
+            "distance_m": 12.5766
+          }
+        ]
+      },
+      "tested_camera_sweep": {
+        "pitch_ref_deg": 48.0,
+        "yaw_search_deg": [
+          -20,
+          20
+        ],
+        "note": "Remaining static blocker frames persisted after bounded yaw/XY sweep while keeping framing gates."
+      },
+      "reason": "Static wall/door/jamb/lintel ray hit remains; retained item-by-item for precheck review."
+    },
+    {
+      "type": "SEAM_TRACK1_SCREEN",
+      "unavoidable": true,
+      "framing_seam_conflict": true,
+      "details": {
+        "A_f300": {
+          "canvas_x": 683.7385256886482,
+          "canvas_y": 362.0000159740448,
+          "canvas_h": 79.04000043869019,
+          "strip_center_xy": [
+            0.607730358839035,
+            0.5027777999639511
+          ],
+          "hero_facing_deg": 0.0
+        },
+        "B_f1": {
+          "canvas_x": 603.9999389648438,
+          "canvas_y": 374.5000112056732,
+          "canvas_h": 96.99998617172241,
+          "frame_center_xy": [
+            0.4718749523162842,
+            0.5201389044523239
+          ],
+          "hero_facing_deg": 0.0
+        },
+        "delta_px": {
+          "dx": 79.73858672380447,
+          "dy": 12.499995231628418
+        },
+        "height_ratio_B_over_A": 1.2272265388834789,
+        "facing_diff_deg": 0.0,
+        "gates": {
+          "dx_max_px": 20.3,
+          "dy_max_px": 36.0,
+          "height_ratio_range": [
+            0.8,
+            1.25
+          ],
+          "facing_max_deg": 30.0
+        },
+        "pass": false
+      },
+      "reason": "Measured reference A_s05/B_s01 centers cannot satisfy screen-space seam dx while each remains within its 0.08 framing gate."
+    }
+  ],
+  "base_sha": {
+    "assembled": {
+      "actual": "DD325ECD673F4404AC8D58695F8DEBDCDC03703E4FC4253FE68CECA817DFD13B",
+      "expected": "DD325ECD673F4404AC8D58695F8DEBDCDC03703E4FC4253FE68CECA817DFD13B",
+      "pass": true
+    },
+    "modules": {
+      "actual": "17E241179EF0CD9B2159E9E69E403F71504FA2DCD8AA0C8245082CE009A5D399",
+      "expected": "17E241179EF0CD9B2159E9E69E403F71504FA2DCD8AA0C8245082CE009A5D399",
+      "pass": true
+    }
+  },
+  "hidden_objects_pass": true,
+  "scene_unchanged_pass": true,
+  "ref_measure_evidence": {
+    "shot_count": 8,
+    "missing": [],
+    "pass": true
+  },
+  "spliced_sha256": {
+    "track1": "3273486095D303F7B050E7C23DCAF27A53CC63BBA564B464C6C161F00278AAD6",
+    "track2": "BC182F1060A3D81D69CC741B0F3A6D09EC2F232FFA80D4D9B39ACDD37842127A"
+  },
+  "waiver": {
+    "round": "r2.3b_only",
+    "decided_by": "Jarvis",
+    "decided_at_Asia_Shanghai": "2026-10-31 ~01:31",
+    "rules": [
+      "WALL_DOOR: frames whose blocker name matches DOOR_JAMB* AND marked unavoidable in precheck are waived, total waived frames <= 20. Walls/cages/solid blockers and hits/penetration remain hard = 0. B_BOSS combat occlusion remains acceptable.",
+      "Seam: at the portrait-strip -> full-frame cut only, screen-space Δx does not gate. World-space seam is authoritative (track2 already PASS). Track1 screen jump is accepted as matching reference A_s05 vs B_s01 centre difference and recorded as a STATUS deviation."
+    ],
+    "wall_door_waived": [
+      {
+        "track": "track2",
+        "segment": "A",
+        "shot": "sh03",
+        "blocker": "R22_A_SOUTH_DOOR_JAMB_E",
+        "frames": [
+          162,
+          163,
+          164,
+          165,
+          166,
+          167,
+          168,
+          169,
+          170,
+          171,
+          172,
+          173
+        ],
+        "count": 12
+      },
+      {
+        "track": "track2",
+        "segment": "B",
+        "shot": "sh01",
+        "blocker": "R21_B_DOOR_JAMB_N",
+        "frames": [
+          91,
+          92,
+          93,
+          94,
+          95,
+          96
+        ],
+        "count": 6
+      }
+    ],
+    "wall_door_waived_frame_count": 18,
+    "wall_door_waived_cap": 20,
+    "wall_door_still_hard": [],
+    "precheck_jamb_unavoidable": [
+      {
+        "track": 2,
+        "segment": "A",
+        "shot_id": "A_s03",
+        "frames": [
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161,
+          162,
+          163,
+          164,
+          165,
+          166,
+          167,
+          168,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179,
+          180
+        ],
+        "blockers": [
+          "R22_A_SOUTH_DOOR_JAMB_E",
+          "R22_A_SOUTH_DOOR_LINTEL"
+        ],
+        "unavoidable": true
+      },
+      {
+        "track": 2,
+        "segment": "B",
+        "shot_id": "B_s01",
+        "frames": [
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100
+        ],
+        "blockers": [
+          "R21_B_DOOR_LINTEL",
+          "R21_B_DOOR_JAMB_N"
+        ],
+        "unavoidable": true
+      }
+    ],
+    "seam_waiver": {
+      "track1_screen_dx_px": 79.7385504245758,
+      "track1_screen_dx_limit_px": 20.3,
+      "track1_screen_pass_under_strict": false,
+      "track1_screen_accepted_under_waiver": true,
+      "track2_world_pass": true,
+      "note": "Portrait strip to full-frame cut; screen Δx not gating this round."
+    },
+    "measured_WALL_DOOR_blockers": [
+      "R21_B_DOOR_JAMB_N",
+      "R22_A_SOUTH_DOOR_JAMB_E"
+    ],
+    "measured_WALL_DOOR_frame_count": 18
+  },
+  "waiver_applied_at": "2026-10-31T01:32:12+08:00",
+  "previous_overall": "FAIL",
+  "previous_fail_items": [
+    "10_WALL_DOOR_occluded_frames_zero",
+    "seam_gate"
+  ]
+}

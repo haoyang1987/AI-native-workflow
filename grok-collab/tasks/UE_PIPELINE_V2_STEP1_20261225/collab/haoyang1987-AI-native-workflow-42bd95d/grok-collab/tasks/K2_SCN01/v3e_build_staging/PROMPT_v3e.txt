@@ -1,0 +1,12 @@
+﻿# K2_SCN01 v3e r2
+W=`C:\Users\Administrator\k2_scn01\v3e_build`
+Blender: `C:\Program Files\Blender Foundation\Blender 5.2\blender.exe` --background --factory-startup --python
+Python: `C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe`
+
+优先直接跑：
+```
+blender --background --factory-startup --python scripts\build_modules_v3e.py
+blender --background --factory-startup --python scripts\assemble_street_v3e.py
+python scripts\finalize_v3e.py
+```
+或 run_direct_v3e.cmd。修好可读街道分层、机位填满(≥40px边)、CMP 用 metrics 投影点。全灰，主屋冻结，55°/-20°。

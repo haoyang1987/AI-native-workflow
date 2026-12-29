@@ -1,0 +1,19 @@
+{
+  "source": "/workspace/tasks/K2_006A01/_pc_stage_g1_flail_r6/run_live_playback.py",
+  "source_sha256": "a4e8169d0bf89d9f1c459af693d6fb0ece24d4bc067b1cad43d226115fb63d63",
+  "target": "/workspace/k2_r7_prep/run_live_playback.py",
+  "target_sha256": "e044c58fab514d34fcbe4f6d020d93edfc758444dfe2533bb0b3909bc3b9221c",
+  "change": "仅 W 路径 r6→r7，一处字节替换",
+  "replaced_from": "K2_006A01_greybox_g1_flail_r6",
+  "replaced_to": "K2_006A01_greybox_g1_flail_r7",
+  "occurrence_count": 1,
+  "reverse_replace_matches_source": true,
+  "timing_and_thresholds_unchanged": true,
+  "unchanged_constants": {
+    "DURATION": 9.0,
+    "FRAME_COUNT": 270,
+    "TIMEOUT_AFTER_WALL": 60.0,
+    "no_autoexit": true
+  },
+  "note": "写在 /workspace/k2_r7_prep/，未写入 tasks 目录，供 Jarvis 审后采用，避免 r6 回放路径冲突。"
+}

@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light">
+<title>选题台 · 社媒选题工作台</title>
+<style>
+:root{
+  --bg:#f7f8f4;--paper:#fff;--rail:#fafbf7;--ink:#202e29;--sub:#50615a;--muted:#63736b;
+  --line:#dce2d8;--hair:#e9ede6;--green:#176650;--deep:#164c3c;--mint:#e5efe6;--amber:#995921;
+  --ochre:#f7edde;--mono:"IBM Plex Mono","Cascadia Mono",Consolas,monospace;
+  --sans:Inter,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;--rail-width:205px;
+}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
+a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #218269;outline-offset:3px}
+h1,h2,h3,p{margin:0}[hidden]{display:none!important}
+.mono,.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}.small{font-size:12px}
+.ico{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.symbols{position:absolute;width:0;height:0;overflow:hidden}
+.shell{display:flex;min-height:100vh}
+.rail{width:var(--rail-width);position:fixed;inset:0 auto 0 0;background:var(--rail);border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:12}
+.brand{display:flex;align-items:center;gap:11px;padding:28px 20px 22px 22px}
+.brand-mark{width:28px;height:28px;border-radius:8px;background:var(--green);color:#fff;display:grid;place-items:center;font:700 13px var(--sans)}
+.brand strong{display:block;font-size:18px;letter-spacing:.02em;line-height:1.3}
+.brand small{display:block;font:9px/1.4 var(--mono);letter-spacing:.18em;color:var(--muted)}
+.nav-sec{padding:8px 12px 4px;font:10px/1.4 var(--mono);letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.nav a{display:flex;align-items:center;gap:10px;margin:2px 10px;padding:9px 12px;border-radius:10px;color:var(--sub);font-size:13.5px}
+.nav a:hover{background:#f0f3ec}.nav a.active{background:var(--mint);color:var(--deep);font-weight:650}
+.nav a .ico{opacity:.85}
+.rail-foot{margin-top:auto;padding:14px 18px 22px;border-top:1px solid var(--hair);color:var(--muted);font-size:11px;line-height:1.5}
+.main{margin-left:var(--rail-width);flex:1;min-width:0}
+.top{display:flex;align-items:center;gap:16px;padding:16px 28px;border-bottom:1px solid var(--line);background:rgba(247,248,244,.92);backdrop-filter:blur(8px);position:sticky;top:0;z-index:8}
+.crumb{color:var(--muted);font-size:12px}.crumb b{color:var(--ink);font-weight:600}
+.search{flex:1;max-width:420px;display:flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 14px}
+.search input{border:0;outline:0;background:transparent;width:100%}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--mint);color:var(--deep);display:grid;place-items:center;font:650 12px var(--mono)}
+.content{padding:26px 28px 60px;max-width:1180px}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.page-head h1{font-size:clamp(26px,3vw,34px);letter-spacing:-.04em;line-height:1.2}
+.page-head .sub{color:var(--muted);margin-top:6px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-weight:600}
+.btn:hover{border-color:#c5d0c4}.btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+.btn.primary:hover{background:var(--deep)}
+.grid-2{display:grid;grid-template-columns:1.4fr .9fr;gap:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h2,.section-title{font-size:15px;letter-spacing:-.02em;margin-bottom:10px}
+.empty{padding:34px 18px;text-align:center;color:var(--muted)}
+.empty strong{display:block;color:var(--ink);font-size:15px;margin-bottom:6px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.chip{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--sub);font-size:12.5px}
+.chip.active{background:var(--mint);border-color:#c9ddd0;color:var(--deep);font-weight:650}
+.list{display:flex;flex-direction:column;gap:12px}
+.item{border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px 16px}
+.item .meta{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;color:var(--muted);font-size:12px;margin-bottom:8px}
+.tag{display:inline-flex;padding:3px 8px;border-radius:999px;background:var(--mint);color:var(--deep);font-size:11px;font-weight:650}
+.item h3{font-size:16px;letter-spacing:-.02em;margin-bottom:6px}
+.item .body{color:var(--sub);font-size:13.5px;line-height:1.65}
+.feedback{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.feedback button{padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:#f6f7f3;color:var(--sub);font-size:12px}
+.feedback button:hover{border-color:#b9c8ba}.feedback button.on{background:var(--mint);border-color:#b7d0c0;color:var(--deep);font-weight:650}
+.rank-row{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--hair)}
+.rank-row:last-child{border-bottom:0}
+.rank-no{width:28px;font:650 13px var(--mono);color:var(--muted)}
+.stat{font:12px var(--mono);color:var(--sub)}
+.form{display:grid;gap:10px;max-width:560px}
+.form label{display:grid;gap:6px;font-size:12.5px;color:var(--sub)}
+.form input,.form textarea,.form select{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.form textarea{min-height:88px;resize:vertical}
+.toast{position:fixed;right:18px;bottom:18px;background:var(--deep);color:#fff;padding:10px 14px;border-radius:10px;font-size:13px;z-index:40;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.panel-note{background:var(--ochre);border:1px solid #ead9be;border-radius:12px;padding:12px 14px;color:#6a5230;font-size:12.5px;margin-bottom:14px}
+.switch{display:inline-flex;gap:6px}
+.switch button{padding:7px 12px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--sub);font-size:12.5px}
+.switch button.active{background:var(--green);border-color:var(--green);color:#fff}
+@media(max-width:920px){
+  .rail{position:static;width:100%;border-right:0;border-bottom:1px solid var(--line)}
+  .shell{flex-direction:column}.main{margin-left:0}.grid-2{grid-template-columns:1fr}
+  .nav{display:flex;flex-wrap:wrap;padding-bottom:10px}.nav a{margin:4px}
+  .rail-foot{display:none}.content{padding:18px 16px 48px}.top{padding:12px 16px}
+}
+</style>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true"><defs>
+<symbol id="i-featured" viewBox="0 0 24 24"><path d="m13 2-8 12h6l-1 8 9-13h-7z"/></symbol>
+<symbol id="i-stream" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r=".85"/><circle cx="4" cy="12" r=".85"/><circle cx="4" cy="18" r=".85"/></symbol>
+<symbol id="i-trends" viewBox="0 0 24 24"><path d="M3 18 9 12l4 3 8-10M15 5h6v6"/></symbol>
+<symbol id="i-editions" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.2"/><path d="M8 9h4v5H8zM15 9h3m-3 3h3m-10 5h10"/></symbol>
+<symbol id="i-rivals" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.3"/><rect x="14" y="3" width="7" height="7" rx="1.3"/><rect x="3" y="14" width="7" height="7" rx="1.3"/><rect x="14" y="14" width="7" height="7" rx="1.3"/></symbol>
+<symbol id="i-saved" viewBox="0 0 24 24"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5v16l-6-4-6 4z"/></symbol>
+<symbol id="i-sources" viewBox="0 0 24 24"><path d="M3 13h4l3-7 4 13 3-8 2 2h2"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h7m5 0h4M4 17h3m5 0h8"/><circle cx="13.5" cy="7" r="2.5"/><circle cx="9.5" cy="17" r="2.5"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+</defs></svg>
+<div class="shell">
+  <aside class="rail">
+    <div class="brand"><div class="brand-mark">选</div><div><strong>选题台</strong><small>TOPIC DESK</small></div></div>
+    <div class="nav-sec">阅读</div>
+    <nav class="nav" id="nav">
+      <a href="#/featured" data-view="featured" class="active"><svg class="ico"><use href="#i-featured"/></svg>精选</a>
+      <a href="#/feed" data-view="feed"><svg class="ico"><use href="#i-stream"/></svg>全部动态</a>
+      <a href="#/trends" data-view="trends"><svg class="ico"><use href="#i-trends"/></svg>热点榜</a>
+      <a href="#/daily" data-view="daily"><svg class="ico"><use href="#i-editions"/></svg>日报</a>
+      <a href="#/topics" data-view="topics"><svg class="ico"><use href="#i-rivals"/></svg>对标主题</a>
+      <a href="#/saved" data-view="saved"><svg class="ico"><use href="#i-saved"/></svg>收藏</a>
+    </nav>
+    <div class="nav-sec">配置</div>
+    <nav class="nav">
+      <a href="#/sources" data-view="sources"><svg class="ico"><use href="#i-sources"/></svg>信源与设置</a>
+    </nav>
+    <div class="rail-foot">个人副业选题台<br>空库启动 · 数据在 Cloudflare D1</div>
+  </aside>
+  <div class="main">
+    <header class="top">
+      <div class="crumb">个人工作台 / <b id="crumb">精选</b></div>
+      <div class="search"><svg class="ico"><use href="#i-search"/></svg><input id="q" placeholder="按标题、问题或链接检索（当前页过滤）" /></div>
+      <div class="avatar" title="个人">HY</div>
+    </header>
+    <main class="content" id="app"></main>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+<script>
+const FEEDBACK = [
+  {key:'agree', label:'理解一致'},
+  {key:'disagree', label:'不一致'},
+  {key:'pivot', label:'换方向'},
+  {key:'used', label:'已用过'},
+];
+const state = { view:'featured', window:'48h', feed:[], trends:[], issue:null, sources:null, q:'' };
+const labels = {featured:'精选',feed:'全部动态',trends:'热点榜',daily:'日报',topics:'对标主题',saved:'收藏',sources:'信源与设置'};
+
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>el.hidden=true,2600)}
+async function api(path, opts){
+  const res = await fetch(path, {headers:{'content-type':'application/json',...(opts&&opts.headers||{})}, ...opts});
+  const data = await res.json().catch(()=>({ok:false,error:'invalid json'}));
+  if(!res.ok || data.ok===false) throw new Error(data.error || ('HTTP '+res.status));
+  return data;
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function matchesQuery(item){
+  const q=state.q.trim().toLowerCase();
+  if(!q) return true;
+  return [item.title,item.reader_question,item.summary,item.angle,item.primary_url].filter(Boolean).join('\n').toLowerCase().includes(q);
+}
+function emptyBox(title, body){
+  return `<div class="card"><div class="empty"><strong>${esc(title)}</strong><div>${esc(body)}</div></div></div>`;
+}
+function feedbackBar(id, current){
+  return `<div class="feedback">${FEEDBACK.map(f=>`<button type="button" data-fb="${f.key}" data-id="${esc(id)}" class="${current===f.key?'on':''}">${f.label}</button>`).join('')}</div>`;
+}
+function itemCard(it){
+  const gaps=(it.gaps||[]).length?`<span class="tag">${esc((it.gaps||[]).join(' · '))}</span>`:'';
+  const plat=it.primary_platform?`<span>${esc(it.primary_platform)}</span>`:'';
+  const link=it.primary_url?`<a href="${esc(it.primary_url)}" target="_blank" rel="noopener">原链</a>`:'';
+  return `<article class="item" data-id="${esc(it.id)}">
+    <div class="meta">${gaps}${plat}${link}<span class="mono">${esc((it.updated_at||'').replace('T',' ').slice(0,16))}</span></div>
+    <h3>${esc(it.title||'未命名选题')}</h3>
+    <div class="body">${esc(it.reader_question || it.summary || '暂无读者问题摘要')}</div>
+    ${it.angle?`<div class="body" style="margin-top:6px"><b>切入</b> · ${esc(it.angle)}</div>`:''}
+    ${feedbackBar(it.id, it.feedback)}
+  </article>`;
+}
+
+async function loadFeed(){
+  const data=await api('/api/feed');
+  state.feed=data.items||[];
+}
+async function loadTrends(){
+  const data=await api('/api/trends?window='+encodeURIComponent(state.window));
+  state.trends=data.items||[];
+}
+async function loadIssue(){
+  const d=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Shanghai'});
+  state.issue=await api('/api/issues/'+d);
+}
+async function loadSources(){
+  state.sources=await api('/api/sources');
+}
+
+function render(){
+  document.getElementById('crumb').textContent=labels[state.view]||'';
+  document.querySelectorAll('#nav a,[data-view]').forEach(a=>{
+    if(!a.dataset.view) return;
+    a.classList.toggle('active', a.dataset.view===state.view);
+  });
+  const app=document.getElementById('app');
+  const today=new Date().toLocaleDateString('zh-CN',{timeZone:'Asia/Shanghai',year:'numeric',month:'long',day:'numeric',weekday:'long'});
+
+  if(state.view==='featured' || state.view==='feed' || state.view==='topics'){
+    const featuredOnly=state.view==='featured';
+    let items=state.feed.filter(matchesQuery);
+    if(featuredOnly) items=items.filter(x=>x.featured);
+    if(state.view==='topics') items=items; // same pool; empty until clustered themes exist
+    app.innerHTML=`
+      <div class="page-head"><div><h1>${state.view==='featured'?'今日精选':state.view==='topics'?'对标主题':'全部动态'}</h1><div class="sub">${esc(today)} · 空库不编造热度</div></div>
+      <a class="btn" href="#/sources">手动投喂</a></div>
+      <div class="panel-note">初版热度按窗口内独立原作者数，再按后半窗新增作者数。没有真实观测时显示空状态。</div>
+      ${items.length?`<div class="list">${items.map(itemCard).join('')}</div>`:emptyBox('还没有选题', featuredOnly?'精选为空。可先到「信源与设置」投喂一条链接，或等采集任务写入 D1。':'动态为空。投喂链接后会出现在这里，并带待核验标记。')}`;
+  } else if(state.view==='trends'){
+    const items=state.trends.filter(matchesQuery);
+    app.innerHTML=`
+      <div class="page-head"><div><h1>热点榜</h1><div class="sub">按独立原作者数排序</div></div>
+      <div class="switch">
+        <button type="button" data-win="48h" class="${state.window==='48h'?'active':''}">近 48 小时</button>
+        <button type="button" data-win="7d" class="${state.window==='7d'?'active':''}">近 7 天</button>
+      </div></div>
+      ${items.length?`<div class="card">${items.map(it=>`<div class="rank-row">
+        <div class="rank-no">${String(it.rank).padStart(2,'0')}</div>
+        <div style="flex:1">
+          <h3 style="font-size:15px;margin-bottom:4px">${esc(it.title)}</h3>
+          <div class="body muted">${esc(it.reader_question||it.summary||'')}</div>
+          <div class="stat" style="margin-top:6px">作者 ${it.authors_full} · 后半窗 ${it.authors_half}${it.missing_interaction?' · 缺互动增量':''}</div>
+          ${feedbackBar(it.id, null)}
+        </div></div>`).join('')}</div>`:emptyBox('榜单为空', '当前窗口没有可统计的独立作者观测。')}`;
+  } else if(state.view==='daily'){
+    const issue=state.issue;
+    app.innerHTML=`
+      <div class="page-head"><div><h1>日报</h1><div class="sub">${esc(issue&&issue.issue_date||today)}</div></div></div>
+      ${issue&&!issue.empty?`<div class="card"><pre class="mono small">${esc(JSON.stringify(issue.layout,null,2))}</pre></div>`
+        :emptyBox('今日未出刊', '证据不足时允许留空。冻结版本后会显示主选题与备选方向。')}`;
+  } else if(state.view==='saved'){
+    const items=state.feed.filter(x=>x.saved).filter(matchesQuery);
+    app.innerHTML=`
+      <div class="page-head"><div><h1>收藏</h1><div class="sub">保留选题版本与个人判断</div></div></div>
+      ${items.length?`<div class="list">${items.map(itemCard).join('')}</div>`:emptyBox('还没有收藏', '在卡片上标记后会出现在这里。')}`;
+  } else if(state.view==='sources'){
+    const src=(state.sources&&state.sources.sources)||[];
+    const cron=state.sources&&state.sources.cron;
+    app.innerHTML=`
+      <div class="page-head"><div><h1>信源与设置</h1><div class="sub">手动投喂 · 个人信源 · 采集心跳</div></div></div>
+      <div class="grid-2">
+        <div class="card">
+          <h2>手动投喂</h2>
+          <p class="muted small" style="margin-bottom:12px">POST /intake · 不接入公司信源 · 第一版不爬小红书</p>
+          <form class="form" id="intake-form">
+            <label>平台
+              <select name="platform">
+                <option value="">自动识别</option>
+                <option>xiaohongshu</option><option>bilibili</option><option>youtube</option>
+                <option>douyin</option><option>weibo</option><option>zhihu</option><option>web</option>
+              </select>
+            </label>
+            <label>链接<input name="url" required placeholder="https://..." /></label>
+            <label>说明（可选）<textarea name="note" placeholder="读者问题、为何值得看…"></textarea></label>
+            <button class="btn primary" type="submit">写入 D1</button>
+          </form>
+        </div>
+        <div>
+          <div class="card" style="margin-bottom:12px">
+            <h2>定时任务</h2>
+            <p class="muted small">Cron 目前只记心跳，不抓外网。</p>
+            <p class="mono small" style="margin-top:8px">上次：${esc((cron&&cron.last_run_at)||'从未运行')}<br>状态：${esc((cron&&cron.last_status)||'never')}</p>
+          </div>
+          <div class="card">
+            <h2>个人信源</h2>
+            ${src.length?`<ul class="list">${src.map(s=>`<li class="item"><b>${esc(s.name)}</b><div class="muted small">${esc(s.platform||'')} ${esc(s.url||'')}</div></li>`).join('')}</ul>`
+              :`<div class="empty"><strong>尚未配置信源</strong><div>可在后续版本添加；现在用手动投喂即可。</div></div>`}
+          </div>
+        </div>
+      </div>`;
+  }
+}
+
+async function refresh(){
+  try{
+    if(['featured','feed','topics','saved'].includes(state.view)) await loadFeed();
+    if(state.view==='trends') await loadTrends();
+    if(state.view==='daily') await loadIssue();
+    if(state.view==='sources') await loadSources();
+    render();
+  }catch(e){
+    document.getElementById('app').innerHTML=emptyBox('加载失败', e.message||String(e));
+    toast('加载失败：'+(e.message||e));
+  }
+}
+
+function setView(v){state.view=v;location.hash='#/'+v;refresh()}
+window.addEventListener('hashchange',()=>{
+  const v=(location.hash.replace(/^#\/?/,'')||'featured').split('?')[0];
+  state.view=labels[v]?v:'featured';
+  refresh();
+});
+document.getElementById('q').addEventListener('input',e=>{state.q=e.target.value;render()});
+document.body.addEventListener('click', async (e)=>{
+  const win=e.target.closest('[data-win]');
+  if(win){state.window=win.dataset.win;refresh();return}
+  const fb=e.target.closest('[data-fb]');
+  if(fb){
+    try{
+      await api('/api/feedback/'+encodeURIComponent(fb.dataset.id),{method:'PUT',body:JSON.stringify({choice:fb.dataset.fb})});
+      toast('已记录反馈');
+      await loadFeed();
+      render();
+    }catch(err){toast(err.message||String(err))}
+  }
+});
+document.body.addEventListener('submit', async (e)=>{
+  if(e.target.id!=='intake-form') return;
+  e.preventDefault();
+  const fd=new FormData(e.target);
+  const payload={platform:fd.get('platform')||undefined,url:fd.get('url'),note:fd.get('note')||undefined};
+  try{
+    const r=await api('/api/intake',{method:'POST',body:JSON.stringify(payload)});
+    toast(r.duplicate?'已存在：'+r.clue_id:'已写入：'+r.clue_id);
+    e.target.reset();
+  }catch(err){toast(err.message||String(err))}
+});
+
+(async function init(){
+  const v=(location.hash.replace(/^#\/?/,'')||'featured').split('?')[0];
+  state.view=labels[v]?v:'featured';
+  try{await api('/api/health')}catch(e){toast('API 不可用：'+(e.message||e))}
+  refresh();
+})();
+</script>
+</body>
+</html>

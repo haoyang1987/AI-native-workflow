@@ -1,0 +1,1036 @@
+{
+  "schema": "koa_r2_2_status_facts_v1",
+  "session_id": "01a18b58-07a4-7bc3-a744-0a396c6d77e4",
+  "thread_id": "01a18b58-07a4-7bc3-a744-0a396c6d77e4",
+  "scope": "track2 A changed; track2 B reused from r2_1; no STATUS file requested",
+  "hard_gates": {
+    "collision": {
+      "schema": "koa_r2_2_collision_summary_v1",
+      "track": "track2",
+      "segments": {
+        "A": {
+          "frames": 300,
+          "total_hits": 0,
+          "tight_frames": 0,
+          "floor_penetrations": 0,
+          "min_clearance_m": 0.375,
+          "min_clearance_actor": "KOA_HERO",
+          "min_clearance_obstacle": "R22_A_SOUTH_DOOR_JAMB_E",
+          "min_clearance_frame": 155
+        },
+        "B": {
+          "frames": 360,
+          "total_hits": 0,
+          "tight_frames": 0,
+          "floor_penetrations": 0,
+          "min_clearance_m": 0.5,
+          "min_clearance_actor": "KOA_HERO",
+          "min_clearance_obstacle": "WALL_STR_2M_INST_000",
+          "min_clearance_frame": 76
+        }
+      },
+      "total_hits": 0,
+      "tight_frames": 0,
+      "floor_penetrations": 0,
+      "displacement": {
+        "A": {
+          "first_last_straight_m": 15.383757668398186,
+          "cumulative_horizontal_path_m": 21.100084164716122,
+          "max_turn_deg": 53.7461622625552,
+          "headings_deg": [
+            -90.0,
+            -90.0,
+            -97.59464336859143,
+            -111.03751102542182,
+            -97.12501634890181,
+            -90.0,
+            -143.7461622625552,
+            -170.9097230791777,
+            180.0,
+            175.23635830927384,
+            168.69006752597977,
+            174.28940686250033,
+            147.99461679191654,
+            116.56505117707795,
+            90.0,
+            63.43494882292208
+          ],
+          "no_reverse": true,
+          "meets_8m_straight": true
+        },
+        "B": {
+          "first_last_straight_m": 11.779643458101777,
+          "cumulative_horizontal_path_m": 13.652248812712198,
+          "max_turn_deg": 90.0,
+          "headings_deg": [
+            90.0,
+            0.0,
+            23.805943518457713,
+            36.86989764584402,
+            63.43494882292201,
+            0.0
+          ],
+          "no_reverse": false,
+          "meets_8m_straight": true
+        }
+      },
+      "hard_gate_pass": true
+    },
+    "overlay_solid_obstacle_crossings": 0,
+    "overlay_ground_only_crossings": true,
+    "seam": {
+      "hero_position_le_0.05m": true,
+      "hero_rotation_le_15deg": true,
+      "velocity_angle_le_30deg": true,
+      "camera_position_exact_for_seam": true,
+      "camera_rotation_continuous": true
+    }
+  },
+  "displacement": {
+    "A": {
+      "first_last_straight_m": 15.383757668398186,
+      "cumulative_horizontal_path_m": 21.100084164716122,
+      "max_turn_deg": 53.7461622625552,
+      "headings_deg": [
+        -90.0,
+        -90.0,
+        -97.59464336859143,
+        -111.03751102542182,
+        -97.12501634890181,
+        -90.0,
+        -143.7461622625552,
+        -170.9097230791777,
+        180.0,
+        175.23635830927384,
+        168.69006752597977,
+        174.28940686250033,
+        147.99461679191654,
+        116.56505117707795,
+        90.0,
+        63.43494882292208
+      ],
+      "no_reverse": true,
+      "meets_8m_straight": true
+    },
+    "B": {
+      "first_last_straight_m": 11.779643458101777,
+      "cumulative_horizontal_path_m": 13.652248812712198,
+      "max_turn_deg": 90.0,
+      "headings_deg": [
+        90.0,
+        0.0,
+        23.805943518457713,
+        36.86989764584402,
+        63.43494882292201,
+        0.0
+      ],
+      "no_reverse": false,
+      "meets_8m_straight": true
+    }
+  },
+  "seam_values": {
+    "hero_position_delta_m": 0.0,
+    "hero_rotation_delta_deg": 0.0,
+    "velocity_max_angle_deg": 26.565594727256627,
+    "camera_position_delta_m": 0.0,
+    "camera_rotation_delta_deg": 0.0,
+    "B_frame_1_hero_location": [
+      11.0,
+      -1.600000023841858,
+      0.10000000149011612
+    ],
+    "B_frame_2_hero_location": [
+      11.0,
+      -1.5409090518951416,
+      0.10000000149011612
+    ],
+    "A_frame_300_hero_location": [
+      11.0,
+      -1.600000023841858,
+      0.10000000149011612
+    ]
+  },
+  "hidden_objects": {
+    "A": [
+      {
+        "name": "CURB_SOUTH_R",
+        "world_bbox": {
+          "min": [
+            11.716249465942383,
+            -3.5008771419525146,
+            0.15000000596046448
+          ],
+          "max": [
+            11.9299955368042,
+            1.4314161539077759,
+            0.27000001072883606
+          ]
+        },
+        "reason": "door_opening_clearance"
+      },
+      {
+        "name": "CURB_MID_R",
+        "world_bbox": {
+          "min": [
+            3.4728877544403076,
+            0.5738121271133423,
+            0.15000000596046448
+          ],
+          "max": [
+            12.131563186645508,
+            2.2840616703033447,
+            0.27000001072883606
+          ]
+        },
+        "reason": "door_opening_clearance"
+      },
+      {
+        "name": "WALL_DOOR_2M_INST_001",
+        "world_bbox": {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            2.0,
+            0.5,
+            1.2000000476837158
+          ]
+        },
+        "reason": "atrium_sightline_partition"
+      },
+      {
+        "name": "WALL_STR_2M_INST_006",
+        "world_bbox": {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            2.0,
+            0.5,
+            1.2000000476837158
+          ]
+        },
+        "reason": "door_opening_clearance"
+      },
+      {
+        "name": "WALL_STR_2M_INST_018",
+        "world_bbox": {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            2.0,
+            0.5,
+            1.2000000476837158
+          ]
+        },
+        "reason": "atrium_sightline_partition"
+      },
+      {
+        "name": "WALL_STR_1M_INST_000",
+        "world_bbox": {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            1.0,
+            0.5,
+            1.2000000476837158
+          ]
+        },
+        "reason": "atrium_sightline_partition"
+      },
+      {
+        "name": "WALL_BREACH_3M_INST_000",
+        "world_bbox": {
+          "min": [
+            0.0,
+            -0.03944271802902222,
+            0.0
+          ],
+          "max": [
+            3.0,
+            0.5394427180290222,
+            1.2000000476837158
+          ]
+        },
+        "reason": "atrium_sightline_partition"
+      },
+      {
+        "name": "WALL_STR_2M_INST_019",
+        "world_bbox": {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            2.0,
+            0.5,
+            1.2000000476837158
+          ]
+        },
+        "reason": "atrium_sightline_partition"
+      },
+      {
+        "name": "WALL_STR_2M_INST_020",
+        "world_bbox": {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            2.0,
+            0.5,
+            1.2000000476837158
+          ]
+        },
+        "reason": "atrium_sightline_partition"
+      },
+      {
+        "name": "WALL_BREACH_DEBRIS_INST_000",
+        "world_bbox": {
+          "min": [
+            -0.2850375175476074,
+            -0.19899186491966248,
+            0.0
+          ],
+          "max": [
+            2.1904962062835693,
+            0.6628115177154541,
+            0.46000000834465027
+          ]
+        },
+        "reason": "atrium_sightline_partition"
+      },
+      {
+        "name": "WALL_STR_2M_INST_021",
+        "world_bbox": {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            2.0,
+            0.5,
+            1.2000000476837158
+          ]
+        },
+        "reason": "atrium_sightline_partition"
+      },
+      {
+        "name": "WALL_STR_1M_INST_001",
+        "world_bbox": {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            1.0,
+            0.5,
+            1.2000000476837158
+          ]
+        },
+        "reason": "atrium_sightline_partition"
+      },
+      {
+        "name": "WALL_STR_2M_INST_022",
+        "world_bbox": {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            2.0,
+            0.5,
+            1.2000000476837158
+          ]
+        },
+        "reason": "atrium_sightline_partition"
+      },
+      {
+        "name": "WALL_STR_1M_INST_002",
+        "world_bbox": {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            1.0,
+            0.5,
+            1.2000000476837158
+          ]
+        },
+        "reason": "atrium_sightline_partition"
+      },
+      {
+        "name": "WALL_STR_2M_INST_023",
+        "world_bbox": {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            2.0,
+            0.5,
+            1.2000000476837158
+          ]
+        },
+        "reason": "atrium_sightline_partition"
+      },
+      {
+        "name": "WALL_STR_2M_INST_024",
+        "world_bbox": {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            2.0,
+            0.5,
+            1.2000000476837158
+          ]
+        },
+        "reason": "atrium_sightline_partition"
+      }
+    ],
+    "B": [
+      {
+        "name": "CURB_SOUTH_R",
+        "world_bbox": {
+          "min": [
+            11.716249465942383,
+            -3.5008771419525146,
+            0.15000000596046448
+          ],
+          "max": [
+            11.9299955368042,
+            1.4314161539077759,
+            0.27000001072883606
+          ]
+        },
+        "reason": "door_opening_clearance"
+      },
+      {
+        "name": "CURB_MID_R",
+        "world_bbox": {
+          "min": [
+            3.4728877544403076,
+            0.5738121271133423,
+            0.15000000596046448
+          ],
+          "max": [
+            12.131563186645508,
+            2.2840616703033447,
+            0.27000001072883606
+          ]
+        },
+        "reason": "door_opening_clearance"
+      },
+      {
+        "name": "WALL_STR_2M_INST_006",
+        "world_bbox": {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            2.0,
+            0.5,
+            1.2000000476837158
+          ]
+        },
+        "reason": "door_opening_clearance"
+      },
+      {
+        "name": "WALL_STR_2M_INST_018",
+        "world_bbox": {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            2.0,
+            0.5,
+            1.2000000476837158
+          ]
+        },
+        "reason": "atrium_sightline_partition"
+      },
+      {
+        "name": "WALL_STR_1M_INST_000",
+        "world_bbox": {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            1.0,
+            0.5,
+            1.2000000476837158
+          ]
+        },
+        "reason": "atrium_sightline_partition"
+      },
+      {
+        "name": "WALL_BREACH_3M_INST_000",
+        "world_bbox": {
+          "min": [
+            0.0,
+            -0.03944271802902222,
+            0.0
+          ],
+          "max": [
+            3.0,
+            0.5394427180290222,
+            1.2000000476837158
+          ]
+        },
+        "reason": "atrium_sightline_partition"
+      },
+      {
+        "name": "WALL_STR_2M_INST_019",
+        "world_bbox": {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            2.0,
+            0.5,
+            1.2000000476837158
+          ]
+        },
+        "reason": "atrium_sightline_partition"
+      },
+      {
+        "name": "WALL_STR_2M_INST_020",
+        "world_bbox": {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            2.0,
+            0.5,
+            1.2000000476837158
+          ]
+        },
+        "reason": "atrium_sightline_partition"
+      },
+      {
+        "name": "WALL_BREACH_DEBRIS_INST_000",
+        "world_bbox": {
+          "min": [
+            -0.2850375175476074,
+            -0.19899186491966248,
+            0.0
+          ],
+          "max": [
+            2.1904962062835693,
+            0.6628115177154541,
+            0.46000000834465027
+          ]
+        },
+        "reason": "atrium_sightline_partition"
+      },
+      {
+        "name": "WALL_STR_2M_INST_021",
+        "world_bbox": {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            2.0,
+            0.5,
+            1.2000000476837158
+          ]
+        },
+        "reason": "atrium_sightline_partition"
+      },
+      {
+        "name": "WALL_STR_1M_INST_001",
+        "world_bbox": {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            1.0,
+            0.5,
+            1.2000000476837158
+          ]
+        },
+        "reason": "atrium_sightline_partition"
+      },
+      {
+        "name": "WALL_STR_2M_INST_022",
+        "world_bbox": {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            2.0,
+            0.5,
+            1.2000000476837158
+          ]
+        },
+        "reason": "atrium_sightline_partition"
+      },
+      {
+        "name": "WALL_STR_1M_INST_002",
+        "world_bbox": {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            1.0,
+            0.5,
+            1.2000000476837158
+          ]
+        },
+        "reason": "atrium_sightline_partition"
+      },
+      {
+        "name": "WALL_STR_2M_INST_023",
+        "world_bbox": {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            2.0,
+            0.5,
+            1.2000000476837158
+          ]
+        },
+        "reason": "atrium_sightline_partition"
+      },
+      {
+        "name": "WALL_STR_2M_INST_024",
+        "world_bbox": {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            2.0,
+            0.5,
+            1.2000000476837158
+          ]
+        },
+        "reason": "atrium_sightline_partition"
+      }
+    ]
+  },
+  "atrium_frames": [
+    {
+      "segment": "A",
+      "frame": 60,
+      "time_s": 2.0,
+      "blend": "C:\\Users\\Administrator\\koa_18149u01\\r2_2\\scene\\r2_2_track2_A.blend",
+      "evidence_path": "C:\\Users\\Administrator\\koa_18149u01\\r2_2\\qa\\atrium_check_A_f0060.png",
+      "camera": "CAM_V3E",
+      "visible_objects": {
+        "columns": [
+          "R21_A_ATRIUM_COLUMN_1",
+          "R21_A_ATRIUM_COLUMN_2",
+          "R21_A_ATRIUM_COLUMN_3",
+          "R21_A_ATRIUM_COLUMN_4"
+        ],
+        "walls": [
+          "BREACH_FRAME_INST_000",
+          "DOOR_SINGLE_INST_000",
+          "R22_A_SOUTH_DOOR_JAMB_E",
+          "R22_A_SOUTH_DOOR_LINTEL",
+          "SITE_PERIMETER_WALL",
+          "WALL_STR_2M_INST_004",
+          "WALL_STR_2M_INST_005",
+          "WALL_STR_2M_INST_007",
+          "WALL_STR_2M_INST_008",
+          "WALL_STR_2M_INST_010",
+          "WALL_STR_2M_INST_013",
+          "WALL_STR_2M_INST_014",
+          "WALL_STR_2M_INST_016",
+          "WALL_STR_2M_INST_017",
+          "WALL_STR_2M_INST_069",
+          "WALL_STR_2M_INST_070",
+          "WALL_STR_2M_INST_071",
+          "WALL_STR_2M_INST_072",
+          "WALL_STR_2M_INST_090",
+          "WALL_STR_2M_INST_091",
+          "WALL_STR_2M_INST_092",
+          "WALL_STR_2M_INST_094",
+          "WALL_STR_2M_INST_127",
+          "WALL_WIN_2M_INST_000",
+          "WALL_WIN_2M_INST_001",
+          "WALL_WIN_2M_INST_002",
+          "WALL_WIN_2M_INST_003"
+        ],
+        "furniture": [
+          "SHELF_TALL.003",
+          "SHELF_TALL.005",
+          "SOFA_3S.001"
+        ],
+        "cover": [
+          "BOX_STACK.001",
+          "KOA_CHEST"
+        ]
+      },
+      "counts": {
+        "columns": 4,
+        "walls": 27,
+        "furniture": 3,
+        "cover": 2
+      },
+      "non_ground_visible_count": 36
+    },
+    {
+      "segment": "A",
+      "frame": 120,
+      "time_s": 4.0,
+      "blend": "C:\\Users\\Administrator\\koa_18149u01\\r2_2\\scene\\r2_2_track2_A.blend",
+      "evidence_path": "C:\\Users\\Administrator\\koa_18149u01\\r2_2\\qa\\atrium_check_A_f0120.png",
+      "camera": "CAM_V3E",
+      "visible_objects": {
+        "columns": [
+          "R21_A_ATRIUM_COLUMN_1",
+          "R21_A_ATRIUM_COLUMN_2",
+          "R21_A_ATRIUM_COLUMN_4"
+        ],
+        "walls": [
+          "BREACH_FRAME_INST_000",
+          "DOOR_DOUBLE_INST_000",
+          "DOOR_SINGLE_INST_000",
+          "R21_A_DOOR_JAMB_N",
+          "R21_A_DOOR_JAMB_S",
+          "R21_A_DOOR_LINTEL",
+          "R22_A_SOUTH_DOOR_JAMB_E",
+          "R22_A_SOUTH_DOOR_JAMB_W",
+          "R22_A_SOUTH_DOOR_LINTEL",
+          "R22_A_SOUTH_DOOR_MARKER",
+          "WALL_STR_2M_INST_000",
+          "WALL_STR_2M_INST_005",
+          "WALL_STR_2M_INST_007",
+          "WALL_STR_2M_INST_008",
+          "WALL_STR_2M_INST_009",
+          "WALL_STR_2M_INST_013",
+          "WALL_STR_2M_INST_014",
+          "WALL_STR_2M_INST_016",
+          "WALL_STR_2M_INST_017",
+          "WALL_STR_2M_INST_069",
+          "WALL_STR_2M_INST_070",
+          "WALL_STR_2M_INST_092",
+          "WALL_STR_2M_INST_094",
+          "WALL_STR_2M_INST_108",
+          "WALL_WIN_2M_INST_002",
+          "WALL_WIN_2M_INST_003"
+        ],
+        "furniture": [],
+        "cover": [
+          "KOA_CHEST"
+        ]
+      },
+      "counts": {
+        "columns": 3,
+        "walls": 26,
+        "furniture": 0,
+        "cover": 1
+      },
+      "non_ground_visible_count": 30
+    },
+    {
+      "segment": "B",
+      "frame": 30,
+      "time_s": 1.0,
+      "blend": "C:\\Users\\Administrator\\koa_18149u01\\r2_1\\scene\\r2_1_track2_B.blend",
+      "evidence_path": "C:\\Users\\Administrator\\koa_18149u01\\r2_2\\qa\\atrium_check_B_f0030.png",
+      "camera": "CAM_V3E",
+      "visible_objects": {
+        "columns": [
+          "R21_B_ATRIUM_COLUMN_1",
+          "R21_B_ATRIUM_COLUMN_2"
+        ],
+        "walls": [
+          "BREACH_FRAME_INST_000",
+          "DOOR_DOUBLE_INST_000",
+          "DOOR_SINGLE_INST_000",
+          "DOOR_SINGLE_INST_007",
+          "DOOR_SINGLE_INST_008",
+          "KOA_SPLICE_DOOR",
+          "R21_B_DOOR_JAMB_N",
+          "R21_B_DOOR_JAMB_S",
+          "R21_B_DOOR_LINTEL",
+          "WALL_DOOR_2M_INST_001",
+          "WALL_STR_2M_INST_000",
+          "WALL_STR_2M_INST_007",
+          "WALL_STR_2M_INST_008",
+          "WALL_STR_2M_INST_009",
+          "WALL_STR_2M_INST_010",
+          "WALL_STR_2M_INST_011",
+          "WALL_STR_2M_INST_104",
+          "WALL_STR_2M_INST_105",
+          "WALL_STR_2M_INST_106",
+          "WALL_STR_2M_INST_107",
+          "WALL_STR_2M_INST_108",
+          "WALL_STR_2M_INST_109",
+          "WALL_STR_2M_INST_110",
+          "WALL_STR_2M_INST_111",
+          "WALL_STR_2M_INST_121",
+          "WALL_STR_2M_INST_126",
+          "WALL_STR_2M_INST_127",
+          "WALL_WIN_2M_INST_002"
+        ],
+        "furniture": [
+          "CABINET_FILE.004",
+          "DESK_WORK.006",
+          "MONITOR_DESK.006"
+        ],
+        "cover": []
+      },
+      "counts": {
+        "columns": 2,
+        "walls": 28,
+        "furniture": 3,
+        "cover": 0
+      },
+      "non_ground_visible_count": 33
+    },
+    {
+      "segment": "B",
+      "frame": 150,
+      "time_s": 5.0,
+      "blend": "C:\\Users\\Administrator\\koa_18149u01\\r2_1\\scene\\r2_1_track2_B.blend",
+      "evidence_path": "C:\\Users\\Administrator\\koa_18149u01\\r2_2\\qa\\atrium_check_B_f0150.png",
+      "camera": "CAM_V3E",
+      "visible_objects": {
+        "columns": [
+          "R21_B_ATRIUM_COLUMN_1",
+          "R21_B_ATRIUM_COLUMN_2",
+          "R21_B_ATRIUM_COLUMN_3",
+          "R21_B_ATRIUM_COLUMN_4"
+        ],
+        "walls": [
+          "BREACH_FRAME_INST_000",
+          "DOOR_DOUBLE_INST_000",
+          "DOOR_SINGLE_INST_000",
+          "KOA_SPLICE_DOOR",
+          "R21_B_DOOR_JAMB_N",
+          "R21_B_DOOR_JAMB_S",
+          "R21_B_DOOR_LINTEL",
+          "WALL_DOOR_2M_INST_001",
+          "WALL_STR_2M_INST_000",
+          "WALL_STR_2M_INST_004",
+          "WALL_STR_2M_INST_007",
+          "WALL_STR_2M_INST_008",
+          "WALL_STR_2M_INST_009",
+          "WALL_STR_2M_INST_010",
+          "WALL_STR_2M_INST_013",
+          "WALL_STR_2M_INST_014",
+          "WALL_STR_2M_INST_016",
+          "WALL_STR_2M_INST_105",
+          "WALL_STR_2M_INST_106",
+          "WALL_STR_2M_INST_108",
+          "WALL_STR_2M_INST_109",
+          "WALL_STR_2M_INST_127",
+          "WALL_WIN_2M_INST_002"
+        ],
+        "furniture": [
+          "DESK_WORK.006",
+          "MONITOR_DESK.006",
+          "SOFA_3S.001"
+        ],
+        "cover": []
+      },
+      "counts": {
+        "columns": 4,
+        "walls": 23,
+        "furniture": 3,
+        "cover": 0
+      },
+      "non_ground_visible_count": 30
+    },
+    {
+      "segment": "B",
+      "frame": 240,
+      "time_s": 8.0,
+      "blend": "C:\\Users\\Administrator\\koa_18149u01\\r2_1\\scene\\r2_1_track2_B.blend",
+      "evidence_path": "C:\\Users\\Administrator\\koa_18149u01\\r2_2\\qa\\atrium_check_B_f0240.png",
+      "camera": "CAM_V3E",
+      "visible_objects": {
+        "columns": [
+          "R21_B_ATRIUM_COLUMN_1",
+          "R21_B_ATRIUM_COLUMN_2",
+          "R21_B_ATRIUM_COLUMN_3",
+          "R21_B_ATRIUM_COLUMN_4"
+        ],
+        "walls": [
+          "BREACH_FRAME_INST_000",
+          "DOOR_SINGLE_INST_000",
+          "R21_B_DOOR_JAMB_N",
+          "R21_B_DOOR_JAMB_S",
+          "R21_B_DOOR_LINTEL",
+          "SITE_PERIMETER_WALL",
+          "WALL_DOOR_2M_INST_000",
+          "WALL_DOOR_2M_INST_001",
+          "WALL_STR_2M_INST_000",
+          "WALL_STR_2M_INST_004",
+          "WALL_STR_2M_INST_005",
+          "WALL_STR_2M_INST_007",
+          "WALL_STR_2M_INST_008",
+          "WALL_STR_2M_INST_010",
+          "WALL_STR_2M_INST_013",
+          "WALL_STR_2M_INST_014",
+          "WALL_STR_2M_INST_016",
+          "WALL_STR_2M_INST_017",
+          "WALL_STR_2M_INST_069",
+          "WALL_STR_2M_INST_070",
+          "WALL_STR_2M_INST_071",
+          "WALL_STR_2M_INST_092",
+          "WALL_STR_2M_INST_093",
+          "WALL_STR_2M_INST_094",
+          "WALL_STR_2M_INST_107",
+          "WALL_STR_2M_INST_108",
+          "WALL_STR_2M_INST_127",
+          "WALL_WIN_2M_INST_000",
+          "WALL_WIN_2M_INST_001",
+          "WALL_WIN_2M_INST_002",
+          "WALL_WIN_2M_INST_003"
+        ],
+        "furniture": [
+          "DESK_WORK.006",
+          "SHELF_TALL.003",
+          "SOFA_3S.001"
+        ],
+        "cover": []
+      },
+      "counts": {
+        "columns": 4,
+        "walls": 31,
+        "furniture": 3,
+        "cover": 0
+      },
+      "non_ground_visible_count": 38
+    }
+  ],
+  "video_probe": {
+    "schema": "koa_r2_2_video_probe_v1",
+    "videos": {
+      "greybox_A.mp4": {
+        "path": "C:\\Users\\Administrator\\koa_18149u01\\r2_2\\track2\\greybox_A.mp4",
+        "bytes": 3419103,
+        "width": 1280,
+        "height": 720,
+        "r_frame_rate": "30/1",
+        "avg_frame_rate": "30/1",
+        "nb_frames": 300,
+        "duration_s": 10.0,
+        "pix_fmt": "yuv420p",
+        "codec_name": "h264",
+        "format_duration_s": 10.0
+      },
+      "greybox_B.mp4": {
+        "path": "C:\\Users\\Administrator\\koa_18149u01\\r2_2\\track2\\greybox_B.mp4",
+        "bytes": 4485680,
+        "width": 1280,
+        "height": 720,
+        "r_frame_rate": "30/1",
+        "avg_frame_rate": "30/1",
+        "nb_frames": 360,
+        "duration_s": 12.0,
+        "pix_fmt": "yuv420p",
+        "codec_name": "h264",
+        "format_duration_s": 12.0
+      },
+      "greybox_spliced.mp4": {
+        "path": "C:\\Users\\Administrator\\koa_18149u01\\r2_2\\track2\\greybox_spliced.mp4",
+        "bytes": 7204333,
+        "width": 1280,
+        "height": 720,
+        "r_frame_rate": "30/1",
+        "avg_frame_rate": "30/1",
+        "nb_frames": 660,
+        "duration_s": 22.0,
+        "pix_fmt": "yuv420p",
+        "codec_name": "h264",
+        "format_duration_s": 22.0
+      }
+    },
+    "expected": {
+      "A_frames": 300,
+      "B_frames": 360,
+      "spliced_frames": 660,
+      "fps": "30/1",
+      "resolution": "1280x720",
+      "spliced_duration_s": 22.0,
+      "seam_s": 10.0
+    }
+  },
+  "video_sha256": {
+    "greybox_A.mp4": "3828E8D781018107D583EF34BC815025F5FE9D51F8621204831579ABA8E7422D",
+    "greybox_B.mp4": "07AD2572D0D83FABD228B272CD67857D36C6DB4F0B8C1BA93F2B8387A3853B02",
+    "greybox_B_r2_1.mp4": "07AD2572D0D83FABD228B272CD67857D36C6DB4F0B8C1BA93F2B8387A3853B02",
+    "greybox_spliced.mp4": "8827EAD7CCFABF3EFC115773D21D8A3595549C21603923FD1A35B594EB731F98",
+    "B_sha_same_as_r2_1": true
+  },
+  "base_sha_before": {
+    "base\\K2_SCN01_assembled_v3e_r9.blend": {
+      "sha256": "DD325ECD673F4404AC8D58695F8DEBDCDC03703E4FC4253FE68CECA817DFD13B",
+      "bytes": 685956
+    },
+    "base\\K2_SCN01_modules_v3e_r9.blend": {
+      "sha256": "17E241179EF0CD9B2159E9E69E403F71504FA2DCD8AA0C8245082CE009A5D399",
+      "bytes": 545738
+    }
+  },
+  "base_sha_after": {
+    "base\\K2_SCN01_assembled_v3e_r9.blend": {
+      "sha256": "DD325ECD673F4404AC8D58695F8DEBDCDC03703E4FC4253FE68CECA817DFD13B",
+      "bytes": 685956
+    },
+    "base\\K2_SCN01_modules_v3e_r9.blend": {
+      "sha256": "17E241179EF0CD9B2159E9E69E403F71504FA2DCD8AA0C8245082CE009A5D399",
+      "bytes": 545738
+    }
+  },
+  "base_sha_matches_expected": true,
+  "scene_edit_contract": {
+    "door_width_m": 2.0,
+    "door_height_m": 2.15,
+    "new_exit": "south wall module WALL_DOOR_2M_INST_001 hidden; R22_A_SOUTH_DOOR_JAMB_W/E and LINTEL added"
+  },
+  "deviations": [
+    "A door opening clear height is 2.15m, below the 2.2m recommendation; width is 2.0m.",
+    "B scene and B video are reused from r2_1 without modification; B path max_turn_deg remains 90.0 from the inherited route, while the <=60 degree single-way gate applies to A.",
+    "A relative Blender render output initially resolved to C:\\r2_2; the completed 300 PNGs were collected into the workspace r2_2\\track2\\A_frames before encoding. No second render was run."
+  ]
+}

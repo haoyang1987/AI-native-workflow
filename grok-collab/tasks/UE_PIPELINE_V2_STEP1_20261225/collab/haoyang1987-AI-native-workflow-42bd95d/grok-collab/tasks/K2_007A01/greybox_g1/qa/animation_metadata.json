@@ -1,0 +1,44 @@
+{
+  "squad_count_start": 1,
+  "squad_count_end": 2,
+  "horde_instances": 36,
+  "horde_depth_m": 12,
+  "local_lateral_max_m": 0.95,
+  "route_x_start": 2,
+  "route_x_end": 18,
+  "camera_ground_projection": "相机投影沿 y=29，不转入支路或台阶外区域；台阶语义未有可核对实体",
+  "asset_hits": [
+    "CHR-0001_zhujiao_Rig.blend",
+    "CHR-0004_kulou01.blend"
+  ],
+  "asset_gaps": [
+    "正式加人门与触发器",
+    "正式武器图标与触发器",
+    "尸潮控制模块",
+    "本段不启用 Boss 与 CTA"
+  ],
+  "provisional_add_time_s": 6,
+  "gate_contact_time_s": 12,
+  "weapon_contact": "本段止于 x=18，x=20 武器仅作前方可见锚点",
+  "notes": [
+    "S02 加一表现为临时演示时序，并非已验证的门触发",
+    "S04 通过 x=14 坐标，不验证该处作为正式接缝",
+    "沿中心线局部绕墙，母版墙体与道路保持原样",
+    "跨越 L2 门底部占位时局部抬脚 0.36m"
+  ],
+  "camera_lens_mm": 14,
+  "camera_height_m": 10,
+  "horde_centers_in_frustum_keyframes": [
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36
+  ],
+  "reproduction": "setup_g1.py 后执行 finalize_scene_g1.py；渲染仅通过本轮 Blender MCP 宿主"
+}

@@ -1,0 +1,4 @@
+# 'captureStream' total=1 showing=1
+
+----- L8967 off=7127807 -----
+Z=be(()=>{Xt();gl();Sm();fu();Kh();Ru();MZ();wD();Ja();MD();No();GZ();lr();Go();RD()});function VZ(i,e,t){let n=document.createElement("canvas");n.width=1280,n.height=720;let r=n.getContext("2d"),s=n.captureStream(30),a=[],l=["video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"].find(d=>MediaRecorder.isTypeSupported(d)),o=new MediaRecorder(s,{mimeType:l,videoBitsPerSecond:75e5}),c=0,h=!1;o.ondataavaila

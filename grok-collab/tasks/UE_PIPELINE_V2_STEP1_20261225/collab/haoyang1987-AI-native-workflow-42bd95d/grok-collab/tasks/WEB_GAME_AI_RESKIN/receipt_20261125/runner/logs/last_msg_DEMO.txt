@@ -1,0 +1,11 @@
+**006 v0.1 的 DEMO 阶段已通过。** 试玩可离线打开。手动操作和自动脚本均已完成破墙、碎柜、救人，并导出可解码的 9:16 WebM。
+
+[打开试玩](/Users/zhaohaoyang/Documents/Codex/2026-11-25/web_game_ai_reskin_006_demo/out/index.html) · [下载便携工程包](/Users/zhaohaoyang/Documents/Codex/2026-11-25/web_game_ai_reskin_006_demo/out/WEB_GAME_AI_RESKIN_006_v0.1.zip) · [中文操作说明](/Users/zhaohaoyang/Documents/Codex/2026-11-25/web_game_ai_reskin_006_demo/out/README.md)
+
+WASD 或方向键移动，按住空格甩球。点「自动」可观看脚本，按移动键即可原地接管。若被残砖挡住，横移半步对准缺口再前进。
+
+[手动键盘实录 · 5.15 秒](/Users/zhaohaoyang/Documents/Codex/2026-11-25/web_game_ai_reskin_006_demo/evidence/browser/manual.webm) · [自动脚本实录 · 6.94 秒](/Users/zhaohaoyang/Documents/Codex/2026-11-25/web_game_ai_reskin_006_demo/evidence/browser/auto.webm) · [五个玩法环节截图](/Users/zhaohaoyang/Documents/Codex/2026-11-25/web_game_ai_reskin_006_demo/evidence/sequence.jpg)
+
+两份下载日志均已在新页面重播。每局 11 条碰撞与救援事件的最大漂移为 **0 个物理步**，英雄、铁球和幸存者的终点位置误差均为 0。
+
+实测使用 Chromium Headless Shell 141，手动样片由浏览器自动化发送键盘输入。本机桌面 Chrome 158 在当前环境启动时退出，桌面人工实拖和手机真机仍待确认。34 项证据已通过 SHA-256 校验。[阶段报告](/Users/zhaohaoyang/Documents/Codex/2026-11-25/web_game_ai_reskin_006_demo/STATUS.md) · [EXIT_DEMO.json](/Users/zhaohaoyang/Documents/Codex/2026-11-25/web_game_ai_reskin_006_demo/EXIT_DEMO.json) · [校验回执](/Users/zhaohaoyang/Documents/Codex/2026-11-25/web_game_ai_reskin_006_demo/evidence/exit_validation.json)

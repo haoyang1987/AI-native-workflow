@@ -1,0 +1,9 @@
+﻿续跑（同一会话 01a18ad3），最终对账，不改场景、不重渲。
+背景：我方旧 runner 的重试误开了另一个 Codex 会话 01a18af7-7afc-7573-a5a7-02d2805fc09f（TRY3，12:00–12:34），与你并行写同一 r2 目录，已于 12:4x 被终止（仅终止我方进程树）。它在你结束后改写了 qa\r2_collision_check_track1.csv、qa\r2_collision_check_track2.csv、qa\r2_collision_summary.json、scripts\collision_audit.py、新增 scripts\finalize_qa.py、qa\audit_eval_test\，并用 GBK 覆盖了 r2\STATUS_r2.md 与 r2\SHA256SUMS.txt（1395 行，含帧 PNG）。
+请：
+1) 不动 scene\*.blend、track*\*.mp4、qa\path_overlay_*.png、CMP_*.png（确认 SHA 与你上轮 SHA256SUMS 一致：spliced track1 F64E9029…，track2 F06A4C76…）。
+2) 用当前 collision_audit.py 对四个 r2 blend 逐帧重跑审计（Blender --background --factory-startup，日志重定向），输出覆盖 qa\r2_collision_check_track1.csv / track2.csv / r2_collision_summary.json；min_clearance 须报真实 BVH 最近距离（不要包围盒下界 0.0），并给出每段最小余量与对应 actor/障碍。要求 hits=0、tight=0、floor=0；若不为 0 停下报告，不要改场景。
+3) 删除 qa\audit_eval_test\ 和 scripts\__pycache__\ 之外不要删任何文件（这两个是 TRY3 的临时物，可删）。
+4) 重写 r2\STATUS_r2.md（UTF-8 无乱码）：Session ID=01a18ad3-e225-7761-9463-78d9b6f2aa44；注明 TRY1 01a18ac9 满载失败、TRY3 01a18af7 误开并行已终止；r1 统计；r2 逐帧结果与最小余量；ground_classification；敌人原地隐藏；r1 A_FIRE 清除；轨② 路线走南侧道路/前场而非室内实体门洞的偏差；base SHA 前后。
+5) 重写 r2\SHA256SUMS.txt：格式“SHA256  相对路径  bytes”，路径以 r2/ 开头，排除 *_frames\*.png、logs\、__pycache__；最后核对 STATUS_r2.md 的 SHA 与清单一致（STATUS 内不要嵌自身 SHA）。
+完成后输出：两条 spliced 路径+SHA、审计结果、最小余量。

@@ -1,0 +1,113 @@
+{
+  "shots": [
+    {
+      "shot": "S07",
+      "scene_frame_range": [
+        781,
+        960
+      ],
+      "frame": 931,
+      "time_s": 31.0,
+      "camera": "K2_L3_纵向连续透视",
+      "type": "PERSP",
+      "location": [
+        2.0637035369873047,
+        29.399999618530273,
+        8.979999542236328
+      ],
+      "rotation_euler_rad": [
+        0.7853982448577881,
+        3.893860878179112e-08,
+        1.5707964897155762
+      ],
+      "lens_mm": 31.799999237060547,
+      "position_delta_vs_plan_m": 0.0,
+      "rotation_delta_vs_plan_rad": 0.0,
+      "lens_delta_vs_plan_mm": 0.0,
+      "deviation": "参考中的横道位于队列下方。灰模横道已经到达队员脚下，近景命中特效较淡，敌群排布也更规整。",
+      "comparison": "out/compare/K2_007A01_rg3_S07_sidebyside.png"
+    },
+    {
+      "shot": "S08",
+      "scene_frame_range": [
+        961,
+        1140
+      ],
+      "frame": 1051,
+      "time_s": 35.0,
+      "camera": "K2_L3_纵向连续透视",
+      "type": "PERSP",
+      "location": [
+        1.484999656677246,
+        29.399999618530273,
+        8.979999542236328
+      ],
+      "rotation_euler_rad": [
+        0.7853982448577881,
+        3.893860878179112e-08,
+        1.5707964897155762
+      ],
+      "lens_mm": 31.799999237060547,
+      "position_delta_vs_plan_m": 0.0,
+      "rotation_delta_vs_plan_rad": 0.0,
+      "lens_delta_vs_plan_mm": 0.0,
+      "deviation": "横扫与横排仍可辨。灰模弧带由两条细边界勾出，参考里的宽扫带与路面残迹更醒目。",
+      "comparison": "out/compare/K2_007A01_rg3_S08_sidebyside.png"
+    },
+    {
+      "shot": "S09",
+      "scene_frame_range": [
+        1141,
+        1400
+      ],
+      "frame": 1291,
+      "time_s": 43.0,
+      "camera": "K2_L3_纵向连续透视",
+      "type": "PERSP",
+      "location": [
+        5.016976356506348,
+        29.399999618530273,
+        8.979999542236328
+      ],
+      "rotation_euler_rad": [
+        0.7853982448577881,
+        3.893860878179112e-08,
+        1.5707964897155762
+      ],
+      "lens_mm": 31.799999237060547,
+      "position_delta_vs_plan_m": 0.0,
+      "rotation_delta_vs_plan_rad": 0.0,
+      "lens_delta_vs_plan_mm": 0.0,
+      "deviation": "两名幸存者与回血环带可辨。灰模两人之间的间距更大，螺带中可见躯干，参考的旋涡遮挡更密。",
+      "comparison": "out/compare/K2_007A01_rg3_S09_sidebyside.png"
+    },
+    {
+      "shot": "S10",
+      "scene_frame_range": [
+        1401,
+        1525
+      ],
+      "frame": 1519,
+      "time_s": 50.6,
+      "camera": "K2_L4_宣传棚透视机位",
+      "type": "PERSP",
+      "location": [
+        302.54998779296875,
+        295.79998779296875,
+        1.8600000143051147
+      ],
+      "rotation_euler_rad": [
+        1.4772531986236572,
+        -5.8138748926239714e-08,
+        0.5421669483184814
+      ],
+      "lens_mm": 54.0,
+      "position_delta_vs_plan_m": 0.0,
+      "rotation_delta_vs_plan_rad": 0.0,
+      "lens_delta_vs_plan_mm": 0.0,
+      "deviation": "相同帧切入宣传棚。灰模首个宣传帧的摩托轮廓已清楚，参考首帧带有明显运动模糊。末段双行标志和两个徽标沿用灰模版位。",
+      "comparison": "out/compare/K2_007A01_rg3_S10_sidebyside.png"
+    }
+  ],
+  "source": "参考视频和交付 H.264 分别按全局帧号减 1、本段帧号减 781 解码；机位参数从 RG3 场景取样。参考原机位内参未知。"
+}

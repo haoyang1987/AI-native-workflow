@@ -1,0 +1,131 @@
+{
+  "decision": "停住待定",
+  "stage": "SEAM_R1 precheck",
+  "checked_at": "2026-11-29T11:25:26.727218+08:00",
+  "timezone": "Asia/Shanghai",
+  "opened_session": false,
+  "header_ok": false,
+  "lock_renamed": false,
+  "new_running_lock_written": false,
+  "W_created": false,
+  "company_pc": {
+    "machine": "BJQJPC-0853",
+    "machineId": "d812de87-cbd5-4df2-999c-d02ba6616ca1",
+    "computername": "WIN-GBFB1H6D049",
+    "locked": true,
+    "logonui_pid": 66460,
+    "logonui_since": "2026-11-27T22:07:13+08:00",
+    "quser": "administrator console session 1 STATE=Active IDLE=none LOGON=2026-11-19 19:08",
+    "security_last_4800": "2026-11-27T22:07:13+08:00",
+    "security_last_4801": "2026-11-27T20:31:48+08:00",
+    "port_9876": "idle (no listeners)",
+    "blender_count": 0,
+    "task_codex_exec": 0,
+    "official_blender_5_2_4": "C:\\Users\\Administrator\\blender\\blender-5.2.4-windows-x64\\blender.exe present (version 5.2.4 LTS earlier this precheck); zip sha256 bbd78f8931dc940444da4ff2983374930f9f5c092ae0e330588e9760bb9d967c; Program Files 5.2.1 not used",
+    "seam_W_exists": false,
+    "rg6_work_blend_sha256": "604f8211f606f8e18186d7c94e66f8eee4e672e288e15c4e6c91aaf3e987ea43",
+    "rg6_film_sha256": "e514d241d51f56fcd4bc4c39512dc9fce7470fb4fd4d6b25b8beede0cb05a7f9",
+    "route": "不解锁、不抢前台，不在公司 PC 开制"
+  },
+  "mac": {
+    "machine": "HaoyangMacBook-Pro.local / HaoyangMacBook Pro",
+    "machineId": "1c4e281f-300d-4b31-ae1e-6f044a08cd59",
+    "user": "zhaohaoyang",
+    "locked": true,
+    "CGSSessionScreenIsLocked": true,
+    "CGSSessionScreenLockedTime": "2026-11-27T21:13:50+08:00",
+    "UserIsActive": 0,
+    "port_9876": "idle (no sockets)",
+    "task_codex_exec": 0,
+    "desktop_codex_leftovers_not_killed": [
+      "ChatGPT.app Codex app-server / exec-server / code-mode-host since 2026-11-27 15:00",
+      "codex-router litellm :4200 since 2026-09-21"
+    ],
+    "blender_user_process": 0,
+    "blender_thumbnailer_appex_pid": 88632,
+    "applications_blender": {
+      "path": "/Applications/Blender.app",
+      "version": "5.3.0 Alpha",
+      "build": "2026-08-04 hash 91996a59888c branch main",
+      "used": false,
+      "overwritten": false
+    },
+    "official_blender_5_2_4_found": false,
+    "other_blender_artifacts": [
+      "/Users/zhaohaoyang/Downloads/blender-5.3.0-alpha+main.91996a59888c-darwin.arm64-release.dmg"
+    ],
+    "codex_official": {
+      "chatgpt_app": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
+      "cli": "0.171.0-alpha.13.2"
+    },
+    "codex_npm_symlink": {
+      "path": "/Users/zhaohaoyang/.local/bin/codex",
+      "cli": "0.169.0",
+      "used": false
+    },
+    "dir_006": {
+      "path": "/Users/zhaohaoyang/Documents/Codex/2026-11-29/006_workflow_v2_impl_v1_3_effect_2",
+      "touched": false,
+      "lock": "RUNNING_IMPLEMENT_v1_3_EFFECT_2.lock",
+      "lock_state": "exited",
+      "result": "PASS",
+      "session": "01a224bc-c8ad-7000-8dbf-78571eb83b57",
+      "pids_77528_77531": "DEAD",
+      "heartbeat": "2026-11-29T09:05:43+08:00",
+      "live_occupancy": false
+    },
+    "proposed_isolated_W_if_later_authorized": "/Users/zhaohaoyang/Documents/Codex/2026-11-29/K2_007A01_seam_r1",
+    "W_created": false,
+    "route": "未开制：无官方 Blender 5.2.4 LTS，禁止静默改用 5.3.0 Alpha；不解锁、不抢前台、不用 006 实现目录"
+  },
+  "home_pc": "not used",
+  "box": {
+    "BRIEF_SEAM_R1": {
+      "sha256": "18ef07171ec1101bd2b372daabffa1c1c5ddbec2238d04239ffa40657ce74916",
+      "bytes": 10540,
+      "mtime": "2026-11-29T11:14:27.267250+08:00",
+      "match": true
+    },
+    "INPUT_LOCKS_SEAM_R1": {
+      "sha256": "046d541d7019213c02606538b4fec084c157907ff7027c173cf6bc63f5a92a62",
+      "bytes": 4481,
+      "mtime": "2026-11-29T11:14:27.271250+08:00",
+      "match": true
+    },
+    "TASK": {
+      "sha256": "ee9102e64c92361df52c1ebe778eb95c6932268bc4a4531a2816de8933f937ca",
+      "bytes": 89273,
+      "mtime": "2026-11-29T11:14:38.455462+08:00",
+      "match": true
+    },
+    "RUNNING.lock": {
+      "path": "/workspace/tasks/K2_007A01/RUNNING.lock",
+      "sha256": "97ddb048da879f300a9c8e6004a2d27f5fa23a2d08eccbd0116f3ed4103b5cf9",
+      "bytes": 5162,
+      "mtime": "2026-11-28T16:50:55.150748+08:00",
+      "state": "exited",
+      "result": "PASS",
+      "session": "01a220d7-8c28-7160-b917-4939d3ee58ae",
+      "note": "RG6 hop2 exited/PASS closeout snapshot, not a live lock. Not renamed because this hop did not open."
+    },
+    "bak_locks_untouched": [
+      "RUNNING.lock.bak_header_ok_20261128_rg6",
+      "RUNNING.lock.bak_20261128_rg6_hop1_exited",
+      "RUNNING.lock.bak_20261128_rg6_hop2_running",
+      "RUNNING.lock.bak_20261123_rg5_stale"
+    ],
+    "AGENTS_expected": "e3f6632dcd15fd9e1424f33ef153eacaa3c877259eba537993a3ae39fd83f34b",
+    "K2_expected": "6e0eb753a21f6647ee2fbc77847f207b21dfcc562028434f976cd2dfc40c6505"
+  },
+  "unchanged": [
+    "boxed BRIEF_SEAM_R1.md / INPUT_LOCKS_SEAM_R1.json / TASK.md (bytes+SHA unchanged, no touch)",
+    "boxed RUNNING.lock and all bak locks (no rename, no delete, no rewrite)",
+    "greybox_full_stitch_rg6 and full film SHA 32ebe461...",
+    "0-26s source SHA 2a1c82f0...",
+    "RG6 film SHA e514d241... and RG6 work blend on PC SHA 604f8211... (read-only verify only)",
+    "K2_006A01 and Mac 006 impl directory",
+    "no session launched, no --resume, no runner, no Blender started by this dispatcher",
+    "no message to 浩洋, no Jarvis self-report, no deadline/polling routine"
+  ],
+  "stop_step": "现场预检未通过开制门。公司 PC 仍锁屏，按裁定改 Mac；Mac 亦锁屏且没有官方 Blender 5.2.4 LTS（仅有不可用的 5.3.0 Alpha）。家里电脑禁用。因此停住交回父端/Jarvis，未开 hop=1 会话。"
+}

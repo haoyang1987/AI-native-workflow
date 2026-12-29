@@ -1,0 +1,144 @@
+
+> wos1-three-v1@1.2.0 test
+> node tools/build_v12.mjs && node tools/test_v12.mjs
+
+{
+  "bytes": 906454,
+  "distSha": "bbb39d9a37f54db8f26f55fc09bf177e1467ced43e9efef4e90456e5d06c9099",
+  "configSha": "c8acdec03e4cb7256d2dca5f2e520e6b71d369b4894680513f0c97fcb38c557e",
+  "output": "C:\\Users\\Administrator\\playable_k2\\inc_b_v0_2_3\\dist\\INC_B_P01_v0.2.3.html",
+  "box": "(not copied)"
+}
+{
+  "status": "PASS",
+  "failures": 0,
+  "fails": [],
+  "configSha": "c8acdec03e4cb7256d2dca5f2e520e6b71d369b4894680513f0c97fcb38c557e",
+  "checks": [
+    {
+      "name": "config.ts SHA changed from v1.2.10 base",
+      "ok": true,
+      "detail": "c8acdec03e4cb7256d2dca5f2e520e6b71d369b4894680513f0c97fcb38c557e"
+    },
+    {
+      "name": "config.ts v0.2.3 display-only; CONFIG locked C8ACDEC0; runner cfg_diff_incb023.cjs identity",
+      "ok": true,
+      "detail": "c8acdec03e4cb7256d2dca5f2e520e6b71d369b4894680513f0c97fcb38c557e"
+    },
+    {
+      "name": "dist exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "size <= 2 MiB",
+      "ok": true,
+      "detail": "906454"
+    },
+    {
+      "name": "config sha embedded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "package tag INC_B_P01 v0.2.3",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no external tags",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no css url(http)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "app code has no http(s) literal",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "app code no fetch/XHR/import()",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no U+FFFD / GBK mojibake",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "OrthographicCamera used",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no PerspectiveCamera in app",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reads camera values from CONFIG.v12.camera",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "debug hook __WOS1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CTA via smoud shell",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no hard-coded bear list (must use CONFIG.v12.bear.positions)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no old patch chain",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "state S0 present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "state S1 present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "state S2 present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "state S3a present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "state S3b present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "state S4 present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "state S5 present",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

@@ -1,0 +1,658 @@
+{
+  "overall": "PASS",
+  "generated_at": "2026-10-30T11:29:53.476Z",
+  "spliced_sha": {
+    "track1": "ED7D35C128BE8A67823C6EEC668E14FF200524019B65054E8D5D2CF5BB0B4048",
+    "track2": "15A07902D0FD010BA57AE4DA8B6B73321F676DF252B6A74CC3DFFAF585BCC7A7"
+  },
+  "checks": [
+    {
+      "id": "1",
+      "name": "SHA256SUMS line hashes and byte sizes",
+      "result": "PASS",
+      "measured": {
+        "line_count": 118,
+        "checked_entries": 118,
+        "format_errors": [],
+        "missing": [],
+        "mismatches": [],
+        "excluded_entries_present": [],
+        "duplicate_paths": []
+      },
+      "expected": {
+        "format": "SHA256  r2_2/relative/path  bytes",
+        "all_lines_match": true,
+        "missing_count": 0,
+        "mismatch_count": 0,
+        "excluded_entries_present": 0,
+        "duplicate_count": 0
+      }
+    },
+    {
+      "id": "2",
+      "name": "ffprobe video geometry, timing, codec and splice timestamps",
+      "result": "PASS",
+      "measured": {
+        "videos": [
+          {
+            "path": "C:\\Users\\Administrator\\koa_18149u01\\r2_2\\track1\\greybox_A.mp4",
+            "bytes": 2304495,
+            "sha256": "8CEF2B2A71B599EA203EAAB2557222DD68D2209EF15B6AC60715E2E81719B275",
+            "width": 1280,
+            "height": 720,
+            "r_frame_rate": "30/1",
+            "avg_frame_rate": "30/1",
+            "nb_frames": 300,
+            "duration_s": 10.0,
+            "pix_fmt": "yuv420p",
+            "codec_name": "h264",
+            "format_duration_s": 10.0,
+            "pass": true
+          },
+          {
+            "path": "C:\\Users\\Administrator\\koa_18149u01\\r2_2\\track1\\greybox_B.mp4",
+            "bytes": 1917429,
+            "sha256": "359C94D7271036FB36421EC9033AE45B8AC9864EFB58130E82EEC275B1737455",
+            "width": 1280,
+            "height": 720,
+            "r_frame_rate": "30/1",
+            "avg_frame_rate": "30/1",
+            "nb_frames": 360,
+            "duration_s": 12.0,
+            "pix_fmt": "yuv420p",
+            "codec_name": "h264",
+            "format_duration_s": 12.0,
+            "pass": true
+          },
+          {
+            "path": "C:\\Users\\Administrator\\koa_18149u01\\r2_2\\track1\\greybox_spliced.mp4",
+            "bytes": 4221227,
+            "sha256": "ED7D35C128BE8A67823C6EEC668E14FF200524019B65054E8D5D2CF5BB0B4048",
+            "width": 1280,
+            "height": 720,
+            "r_frame_rate": "30/1",
+            "avg_frame_rate": "30/1",
+            "nb_frames": 660,
+            "duration_s": 22.0,
+            "pix_fmt": "yuv420p",
+            "codec_name": "h264",
+            "format_duration_s": 22.0,
+            "pass": true
+          },
+          {
+            "path": "C:\\Users\\Administrator\\koa_18149u01\\r2_2\\track2\\greybox_A.mp4",
+            "bytes": 3849506,
+            "sha256": "0C583F60DA4D7ADABF6D5E5234AEC9FFADFFFE886265ED21DF2C9DFF82E2D96D",
+            "width": 1280,
+            "height": 720,
+            "r_frame_rate": "30/1",
+            "avg_frame_rate": "30/1",
+            "nb_frames": 300,
+            "duration_s": 10.0,
+            "pix_fmt": "yuv420p",
+            "codec_name": "h264",
+            "format_duration_s": 10.0,
+            "pass": true
+          },
+          {
+            "path": "C:\\Users\\Administrator\\koa_18149u01\\r2_2\\track2\\greybox_B.mp4",
+            "bytes": 3441738,
+            "sha256": "87377EED7403026DD42B03E2389EA01FCED6DE31DC070DC034478884F194E331",
+            "width": 1280,
+            "height": 720,
+            "r_frame_rate": "30/1",
+            "avg_frame_rate": "30/1",
+            "nb_frames": 360,
+            "duration_s": 12.0,
+            "pix_fmt": "yuv420p",
+            "codec_name": "h264",
+            "format_duration_s": 12.0,
+            "pass": true
+          },
+          {
+            "path": "C:\\Users\\Administrator\\koa_18149u01\\r2_2\\track2\\greybox_spliced.mp4",
+            "bytes": 7290543,
+            "sha256": "15A07902D0FD010BA57AE4DA8B6B73321F676DF252B6A74CC3DFFAF585BCC7A7",
+            "width": 1280,
+            "height": 720,
+            "r_frame_rate": "30/1",
+            "avg_frame_rate": "30/1",
+            "nb_frames": 660,
+            "duration_s": 22.0,
+            "pix_fmt": "yuv420p",
+            "codec_name": "h264",
+            "format_duration_s": 22.0,
+            "pass": true
+          }
+        ],
+        "spliced_seam_frames": [
+          {
+            "track": "track1",
+            "frame_count": 660,
+            "frame300_time_s": 9.966667,
+            "frame301_time_s": 10.0,
+            "pass": true
+          },
+          {
+            "track": "track2",
+            "frame_count": 660,
+            "frame300_time_s": 9.966667,
+            "frame301_time_s": 10.0,
+            "pass": true
+          }
+        ]
+      },
+      "expected": {
+        "resolution": "1280x720",
+        "frame_rate": "30/1",
+        "codec_name": "h264",
+        "pix_fmt": "yuv420p",
+        "track_A_frames": 300,
+        "track_A_duration_s": 10.0,
+        "track_B_frames": 360,
+        "track_B_duration_s": 12.0,
+        "spliced_frames": 660,
+        "spliced_duration_s": 22.0,
+        "spliced_frame300_time_s": 9.966667,
+        "spliced_frame301_time_s": 10.0
+      }
+    },
+    {
+      "id": "3",
+      "name": "Collision row sums, minima and sentinel rows",
+      "result": "PASS",
+      "measured": {
+        "segments": [
+          {
+            "track": "track1",
+            "segment": "A",
+            "frames": 300,
+            "hits": 0,
+            "tight": 0,
+            "floor": 0,
+            "min_clearance_m": 0.316228,
+            "summary_min_clearance_m": 0.316228,
+            "sentinel_rows": 0,
+            "min_matches_summary": true,
+            "frame_count_matches_summary": true,
+            "pass": true
+          },
+          {
+            "track": "track1",
+            "segment": "B",
+            "frames": 360,
+            "hits": 0,
+            "tight": 0,
+            "floor": 0,
+            "min_clearance_m": 0.474506,
+            "summary_min_clearance_m": 0.474506,
+            "sentinel_rows": 0,
+            "min_matches_summary": true,
+            "frame_count_matches_summary": true,
+            "pass": true
+          },
+          {
+            "track": "track2",
+            "segment": "A",
+            "frames": 300,
+            "hits": 0,
+            "tight": 0,
+            "floor": 0,
+            "min_clearance_m": 0.375,
+            "summary_min_clearance_m": 0.375,
+            "sentinel_rows": 0,
+            "min_matches_summary": true,
+            "frame_count_matches_summary": true,
+            "pass": true
+          },
+          {
+            "track": "track2",
+            "segment": "B",
+            "frames": 360,
+            "hits": 0,
+            "tight": 0,
+            "floor": 0,
+            "min_clearance_m": 0.5,
+            "summary_min_clearance_m": 0.5,
+            "sentinel_rows": 0,
+            "min_matches_summary": true,
+            "frame_count_matches_summary": true,
+            "pass": true
+          }
+        ],
+        "total_hits": 0,
+        "total_tight": 0,
+        "total_floor": 0
+      },
+      "expected": {
+        "segments": 4,
+        "hits": 0,
+        "tight": 0,
+        "floor": 0,
+        "sentinel_values": [
+          0,
+          999
+        ],
+        "sentinel_rows": 0,
+        "min_matches_summary": true
+      }
+    },
+    {
+      "id": "4",
+      "name": "Camera clearance threshold and occlusion ratios",
+      "result": "PASS",
+      "measured": {
+        "threshold_m": 0.3,
+        "segments": [
+          {
+            "track": "track1",
+            "segment": "A",
+            "frames": 300,
+            "min_clearance_m": 14.764575,
+            "min_clearance_frame": "91",
+            "frames_below_0_30m": 0,
+            "camera_inside_frames": 0,
+            "camera_inside_ratio": 0.0,
+            "los_blocked_frames": 0,
+            "los_blocked_ratio": 0.0,
+            "summary_min_clearance_m": 14.764575004577637,
+            "summary_camera_inside_ratio": 0.0,
+            "summary_los_blocked_ratio": 0.0,
+            "ratios_match_summary": true,
+            "pass": true
+          },
+          {
+            "track": "track1",
+            "segment": "B",
+            "frames": 360,
+            "min_clearance_m": 15.603927,
+            "min_clearance_frame": "41",
+            "frames_below_0_30m": 0,
+            "camera_inside_frames": 0,
+            "camera_inside_ratio": 0.0,
+            "los_blocked_frames": 36,
+            "los_blocked_ratio": 0.1,
+            "summary_min_clearance_m": 15.603926658630371,
+            "summary_camera_inside_ratio": 0.0,
+            "summary_los_blocked_ratio": 0.1,
+            "ratios_match_summary": true,
+            "pass": true
+          },
+          {
+            "track": "track2",
+            "segment": "A",
+            "frames": 300,
+            "min_clearance_m": 6.495543,
+            "min_clearance_frame": "150",
+            "frames_below_0_30m": 0,
+            "camera_inside_frames": 0,
+            "camera_inside_ratio": 0.0,
+            "los_blocked_frames": 12,
+            "los_blocked_ratio": 0.04,
+            "summary_min_clearance_m": 6.495543003082275,
+            "summary_camera_inside_ratio": 0.0,
+            "summary_los_blocked_ratio": 0.04,
+            "ratios_match_summary": true,
+            "pass": true
+          },
+          {
+            "track": "track2",
+            "segment": "B",
+            "frames": 360,
+            "min_clearance_m": 7.833773,
+            "min_clearance_frame": "270",
+            "frames_below_0_30m": 0,
+            "camera_inside_frames": 0,
+            "camera_inside_ratio": 0.0,
+            "los_blocked_frames": 6,
+            "los_blocked_ratio": 0.016666666666666666,
+            "summary_min_clearance_m": 7.833772659301758,
+            "summary_camera_inside_ratio": 0.0,
+            "summary_los_blocked_ratio": 0.016666666666666666,
+            "ratios_match_summary": true,
+            "pass": true
+          }
+        ]
+      },
+      "expected": {
+        "every_frame_clearance_m_at_least": 0.3,
+        "occlusion_ratios_match_summary": true
+      }
+    },
+    {
+      "id": "5",
+      "name": "Overlay solid obstacle crossings",
+      "result": "PASS",
+      "measured": {
+        "overlay_crossing_check.json": {
+          "segment_count": 4,
+          "segments": [
+            {
+              "track": "track1",
+              "segment": "A",
+              "solid_obstacle_crossings": 0
+            },
+            {
+              "track": "track1",
+              "segment": "B",
+              "solid_obstacle_crossings": 0
+            },
+            {
+              "track": "track2",
+              "segment": "A",
+              "solid_obstacle_crossings": 0
+            },
+            {
+              "track": "track2",
+              "segment": "B",
+              "solid_obstacle_crossings": 0
+            }
+          ],
+          "solid_obstacle_crossings_total": 0
+        },
+        "overlay_crossing_check_four.json": {
+          "segment_count": 4,
+          "segments": [
+            {
+              "track": "track1",
+              "segment": "A",
+              "solid_obstacle_crossings": 0
+            },
+            {
+              "track": "track1",
+              "segment": "B",
+              "solid_obstacle_crossings": 0
+            },
+            {
+              "track": "track2",
+              "segment": "A",
+              "solid_obstacle_crossings": 0
+            },
+            {
+              "track": "track2",
+              "segment": "B",
+              "solid_obstacle_crossings": 0
+            }
+          ],
+          "solid_obstacle_crossings_total": 0
+        }
+      },
+      "expected": {
+        "four_segments": true,
+        "solid_obstacle_crossings": 0
+      }
+    },
+    {
+      "id": "6",
+      "name": "Hero hard gates and seam continuity",
+      "result": "PASS",
+      "measured": {
+        "straight_line_displacements": [
+          {
+            "path": "track1_A",
+            "first_frame": 1,
+            "last_frame": 300,
+            "first_xy": [
+              0.0,
+              -4.5
+            ],
+            "last_xy": [
+              10.0,
+              1.399999976158142
+            ],
+            "recomputed_first_last_straight_m": 11.610770849459827,
+            "status_first_last_straight_m": 11.610771,
+            "delta_m": 1.50540172327851e-07,
+            "min_required_m": 8,
+            "pass": true
+          },
+          {
+            "path": "track1_B",
+            "first_frame": 1,
+            "last_frame": 360,
+            "first_xy": [
+              -4.0,
+              -1.0
+            ],
+            "last_xy": [
+              17.0,
+              -0.800000011920929
+            ],
+            "recomputed_first_last_straight_m": 21.000952359243893,
+            "status_first_last_straight_m": 21.000952,
+            "delta_m": 3.5924389152341973e-07,
+            "min_required_m": 8,
+            "pass": true
+          },
+          {
+            "path": "track2_A",
+            "first_frame": 1,
+            "last_frame": 300,
+            "first_xy": [
+              20.5,
+              10.5
+            ],
+            "last_xy": [
+              11.0,
+              -1.6
+            ],
+            "recomputed_first_last_straight_m": 15.383757668398186,
+            "status_first_last_straight_m": 15.383758,
+            "delta_m": 3.3160181445168746e-07,
+            "min_required_m": 8,
+            "pass": true
+          },
+          {
+            "path": "track2_B",
+            "first_frame": 1,
+            "last_frame": 360,
+            "first_xy": [
+              11.0,
+              -1.6
+            ],
+            "last_xy": [
+              20.0,
+              6.0
+            ],
+            "recomputed_first_last_straight_m": 11.779643458101777,
+            "status_first_last_straight_m": 11.779643,
+            "delta_m": 4.5810177695670973e-07,
+            "min_required_m": 8,
+            "pass": true
+          }
+        ],
+        "track2_A_max_turn_deg": 53.74616226255522,
+        "track2_A_status_max_turn_deg": 53.746162,
+        "track2_A_max_turn_pass": true,
+        "seam": {
+          "track1": {
+            "gate_type": "screen_space",
+            "center_abs_dx_norm": 1.1920928955078125e-07,
+            "center_abs_dy_norm": 0.0003329068422317505,
+            "height_ratio_B_over_A": 0.884615702325735,
+            "facing_angle_diff_deg": 1.1788990974537228e-05,
+            "thresholds": {
+              "center_abs_dx_norm_le": 0.05,
+              "center_abs_dy_norm_le": 0.05,
+              "height_ratio_B_over_A_range": [
+                0.8,
+                1.25
+              ],
+              "facing_angle_diff_deg_le": 30.0
+            },
+            "gates": {
+              "center_x_pass": true,
+              "center_y_pass": true,
+              "height_ratio_pass": true,
+              "facing_pass": true,
+              "camera_motion_not_reversed_pass": true
+            },
+            "pass": true,
+            "rationale_quote": "Track1 A and B are two separately direct-built scenes with different world origins and endpoints. Their world-space hero position delta is therefore not a comparable seam metric; the seam is judged in screen space using projected hero bbox center, projected height, projected forward angle, and fixed-world-point camera motion direction."
+          },
+          "track2": {
+            "gate_type": "world_space",
+            "hero_position_delta_m": 0.0,
+            "hero_rotation_delta_deg": 0.0,
+            "velocity_angle_deg": 26.5655947273,
+            "thresholds": {
+              "hero_position_delta_m_le": 0.05,
+              "hero_rotation_delta_deg_le": 15.0,
+              "velocity_angle_deg_le": 30.0
+            },
+            "pass": true
+          }
+        },
+        "distance_pass": true,
+        "seam_pass": true
+      },
+      "expected": {
+        "each_track_segment_first_last_straight_m_at_least": 8,
+        "track2_A_max_turn_deg_at_most": 60,
+        "track1_seam_gate": "screen space: center offset <=0.05 frame width, height ratio 0.8-1.25, facing <=30 deg",
+        "track1_screen_gate_rationale_quoted": "Track1 A and B are two separately direct-built scenes with different world origins and endpoints. Their world-space hero position delta is therefore not a comparable seam metric; the seam is judged in screen space using projected hero bbox center, projected height, projected forward angle, and fixed-world-point camera motion direction.",
+        "track2_seam_gate": "world space: position <=0.05m, rotation <=15deg, velocity <=30deg"
+      }
+    },
+    {
+      "id": "6b",
+      "name": "B reference window coverage (source 12-24s, local 0-12s)",
+      "result": "PASS",
+      "measured": {
+        "shot_params_local_B": [
+          {
+            "track": "track1",
+            "rows": 2,
+            "coverage": {
+              "want_start_s": 0,
+              "want_end_s": 12,
+              "observed_start_s": 0.0,
+              "observed_end_s": 12.0,
+              "cursor_end_s": 12.0,
+              "gaps": [],
+              "pass": true
+            }
+          },
+          {
+            "track": "track2",
+            "rows": 2,
+            "coverage": {
+              "want_start_s": 0,
+              "want_end_s": 12,
+              "observed_start_s": 0.0,
+              "observed_end_s": 12.0,
+              "cursor_end_s": 12.0,
+              "gaps": [],
+              "pass": true
+            }
+          }
+        ],
+        "ref_source_intervals": [
+          {
+            "shot_id": "B_s01",
+            "start": 12.0,
+            "end": 18.0,
+            "local_start": 2.0,
+            "local_end": 8.0
+          },
+          {
+            "shot_id": "B_s02",
+            "start": 18.0,
+            "end": 24.0,
+            "local_start": 8.0,
+            "local_end": 14.0
+          },
+          {
+            "shot_id": "B_s03",
+            "start": 24.0,
+            "end": 28.0,
+            "local_start": 14.0,
+            "local_end": 18.0
+          }
+        ],
+        "ref_source_12_24_coverage": {
+          "want_start_s": 12,
+          "want_end_s": 24,
+          "observed_start_s": 12.0,
+          "observed_end_s": 28.0,
+          "cursor_end_s": 28.0,
+          "gaps": [],
+          "pass": true
+        },
+        "ref_tail_after_24s": [
+          {
+            "shot_id": "B_s03",
+            "start": 24.0,
+            "end": 28.0,
+            "local_start": 14.0,
+            "local_end": 18.0
+          }
+        ],
+        "ref_analysis_window": {
+          "tc_in": "00:12.000",
+          "tc_out": "00:28.000",
+          "source_fps": 30,
+          "canvas": "1280x720",
+          "local_clip_window": "00:02.000..00:16.000",
+          "note": "clip filename/probe indicates source material through approximately 00:26; 24-28 goal tail is only partially present"
+        }
+      },
+      "expected": {
+        "reference_id": "KOA_12933A05",
+        "source_window": "12.000-24.000s",
+        "local_B_window": "0.000-12.000s",
+        "rendered_movie_window": "10.000-22.000s",
+        "coverage_no_gap": true,
+        "source_18s_only_is_fail": true
+      }
+    },
+    {
+      "id": "7",
+      "name": "Shot comparison PNG count and existence",
+      "result": "PASS",
+      "measured": {
+        "shot_params_rows": 14,
+        "expected_png_count": 14,
+        "actual_png_count": 14,
+        "missing": [],
+        "unexpected": []
+      },
+      "expected": {
+        "one_existing_png_per_shot": true,
+        "count_equals_shot_params_rows": true
+      }
+    },
+    {
+      "id": "8",
+      "name": "Base blend SHA256 immutability gate",
+      "result": "PASS",
+      "measured": {
+        "files": [
+          {
+            "name": "K2_SCN01_assembled_v3e_r9.blend",
+            "sha256": "DD325ECD673F4404AC8D58695F8DEBDCDC03703E4FC4253FE68CECA817DFD13B",
+            "bytes": 685956,
+            "expected_sha256": "DD325ECD673F4404AC8D58695F8DEBDCDC03703E4FC4253FE68CECA817DFD13B",
+            "before_record_match": true,
+            "after_record_match": true,
+            "pass": true
+          },
+          {
+            "name": "K2_SCN01_modules_v3e_r9.blend",
+            "sha256": "17E241179EF0CD9B2159E9E69E403F71504FA2DCD8AA0C8245082CE009A5D399",
+            "bytes": 545738,
+            "expected_sha256": "17E241179EF0CD9B2159E9E69E403F71504FA2DCD8AA0C8245082CE009A5D399",
+            "before_record_match": true,
+            "after_record_match": true,
+            "pass": true
+          }
+        ],
+        "before_after_records_match": true
+      },
+      "expected": {
+        "assembled_sha256": "DD325ECD673F4404AC8D58695F8DEBDCDC03703E4FC4253FE68CECA817DFD13B",
+        "modules_sha256": "17E241179EF0CD9B2159E9E69E403F71504FA2DCD8AA0C8245082CE009A5D399"
+      }
+    }
+  ]
+}

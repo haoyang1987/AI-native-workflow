@@ -1,0 +1,20 @@
+query,status,ad_rows,dl_rows,diagnosis,evidence
+catalog,元数据两侧未返回,,,目录权限不足。由 DataLens 语义返回的 K1 项目表另行逐表查询。,raw/creative/catalog.sql
+followup,双源一致,8,8,列、行、排序及全部返回值相同。两入口同一底层对象。字段数 16。,raw/creative/followup.sql
+google,双源一致,36,36,列、行、排序及全部返回值相同。两入口同一底层对象。字段数 29。,raw/creative/google.sql
+google_state_history,双源一致,525,525,列、行、排序及全部返回值相同。两入口同一底层对象。字段数 17。,raw/creative/google_state_history.sql
+google_state_transitions,双源一致,20,20,列、行、排序及全部返回值相同。两入口同一底层对象。字段数 17。,raw/creative/google_state_transitions.sql
+google_states,双源一致,4,4,列、行、排序及全部返回值相同。两入口同一底层对象。字段数 9。,raw/creative/google_states.sql
+main_denominator,双源一致,33,33,列、行、排序及全部返回值相同。两入口同一底层对象。字段数 5。,raw/creative/main_denominator.sql
+material,双源一致,100,100,列、行、排序及全部返回值相同。两入口同一底层对象。字段数 29。,raw/creative/material.sql
+profile_google,双源一致,2,2,列、行、排序及全部返回值相同。两入口同一底层对象。字段数 7。,raw/creative/profile_google.sql
+profile_material,双源一致,17,17,列、行、排序及全部返回值相同。两入口同一底层对象。字段数 7。,raw/creative/profile_material.sql
+schema_apl,双源一致,0,0,列、行、排序及全部返回值相同。两入口同一底层对象。字段数 14。,raw/creative/schema_apl.sql
+schema_gg,双源一致,0,0,列、行、排序及全部返回值相同。两入口同一底层对象。字段数 99。,raw/creative/schema_gg.sql
+schema_main,双源一致,0,0,列、行、排序及全部返回值相同。两入口同一底层对象。字段数 760。,raw/creative/schema_main.sql
+schema_mat,双源一致,0,0,列、行、排序及全部返回值相同。两入口同一底层对象。字段数 340。,raw/creative/schema_mat.sql
+video_profile,双源一致,8,8,列、行、排序及全部返回值相同。两入口同一底层对象。字段数 7。,raw/creative/video_profile.sql
+semantic_fields,单源,,5,DataLens 语义元数据，仅用于确定视图和字段。,raw/creative/semantic_fields.out
+semantic_google,单源,,5,DataLens 语义元数据，仅用于确定视图和字段。,raw/creative/semantic_google.out
+semantic_initial,单源,,5,DataLens 语义元数据，仅用于确定视图和字段。,raw/creative/semantic_initial.out
+semantic_media,单源,,5,DataLens 语义元数据，仅用于确定视图和字段。,raw/creative/semantic_media.out

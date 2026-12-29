@@ -1,0 +1,16 @@
+official_exe=C:\Program Files\WindowsApps\OpenAI.Codex_26.1120.6357.0_x64__2p2nqsd0c76g0\app\resources\codex.exe
+official_windowsapps=true
+do_not_use_local_bin=C:\Users\Administrator\AppData\Local\OpenAI\Codex\bin
+official_version=codex-cli 0.171.0-alpha.13.2
+workdir=C:\Users\Administrator\Documents\Codex\2026-11-29\006_exec_probe_cryptunprotect
+machine=WIN-20261115RFX
+machineId=087ab802-b470-4619-a432-169f1d9776e8
+flags=--ignore-user-config --skip-git-repo-check -s workspace-write -m gpt-6.2-sol -c model_reasoning_effort="max" -c service_tier="default" -c windows.sandbox="elevated" -c project_doc_max_bytes=0 -C "C:\Users\Administrator\Documents\Codex\2026-11-29\006_exec_probe_cryptunprotect" --json --color never -o last_message.md
+prompt=Run exactly this shell command and then stop: echo probe. Do not edit, create, or delete any files. Do not install anything. Do not start any other task.
+not_resume=true
+no_danger_full_access=true
+no_bypass=true
+no_priority=true
+no_global_config_change=true
+no_implement_session=true
+purpose=probe whether unified exec still fails with CryptUnprotectData failed: 2148073483 under authorized flags

@@ -1,0 +1,358 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='32' height='32' rx='8' fill='%2311181e'/%3E%3Cpath d='M8 21h16M8 16h11M8 11h7' stroke='%23d6a24a' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E"><title>INC_B_VID01 · 任务卡</title><style>
+:root{color-scheme:dark;--bg:#0f151a;--bg-deep:#0b1014;--panel:#172127;--panel-raised:#1d2a30;--panel-soft:#141e23;--line:#34454b;--line-soft:rgba(132,157,160,.18);--text:#f0f4f1;--muted:#c0ccca;--dim:#94a6a6;--faint:#6c7d80;--signal:#56d3c1;--signal-soft:rgba(86,211,193,.14);--amber:#d6a24a;--amber-soft:rgba(214,162,74,.15);--alert:#ff7b72;--done:#8ed39e;--pause:#9aa6ad;--other:#8fb3e0;--bar:56px;font-family:"Microsoft YaHei","微软雅黑","PingFang SC",sans-serif}
+*{box-sizing:border-box}
+html{background:var(--bg-deep);scroll-padding-top:calc(var(--bar) + 16px)}
+body{margin:0;min-width:0;background:radial-gradient(circle at 14% -4%,rgba(86,211,193,.08),transparent 30rem),linear-gradient(180deg,#10171c 0%,#0e1519 60%,#0a1014 100%);color:var(--text);font-size:15px;line-height:1.75;-webkit-text-size-adjust:100%}
+a{color:var(--signal);text-decoration:none;border-bottom:1px solid rgba(86,211,193,.35)}
+a:hover{color:var(--text);border-color:var(--signal)}
+:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+.bar{position:sticky;top:0;z-index:20;background:rgba(11,16,20,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1240px;margin:0 auto;padding:9px 24px;display:flex;align-items:center;gap:10px 14px;min-height:var(--bar);flex-wrap:wrap}
+.back{flex:none;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border:1px solid var(--line);border-radius:8px;color:var(--muted);font-size:13px;background:rgba(23,33,39,.8)}
+.back:hover{border-color:var(--signal);color:var(--text)}
+.bar-id{font-weight:750;font-size:15px;letter-spacing:.01em;overflow-wrap:anywhere}
+.pill{flex:none;display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:650;border:1px solid currentColor;line-height:1.6}
+.pill:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.c-run{color:var(--signal)}.c-wait{color:var(--amber)}.c-alert{color:var(--alert)}.c-done{color:var(--done)}.c-pause{color:var(--pause)}.c-other{color:var(--other)}
+.bar-meta{flex:1 1 320px;min-width:0;display:flex;gap:4px 16px;flex-wrap:wrap;color:var(--dim);font-size:12.5px;line-height:1.5}
+.bar-meta span{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-meta b{color:var(--faint);font-weight:600;margin-right:5px}
+.bar-meta .nx{flex:1 1 280px;color:var(--muted)}
+.wrap{max-width:1240px;margin:0 auto;padding:24px 24px 64px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px;align-items:start}
+.toc{position:sticky;top:calc(var(--bar) + 16px);max-height:calc(100vh - var(--bar) - 32px);overflow:auto;padding:14px 10px 14px 12px;border:1px solid var(--line);border-radius:14px;background:rgba(20,30,35,.86);font-size:13px;line-height:1.45;scrollbar-width:thin}
+.toc summary{list-style:none;cursor:default;color:var(--signal);font-size:11px;font-weight:700;letter-spacing:.14em;margin-bottom:8px}
+.toc summary::-webkit-details-marker{display:none}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc li a{display:block;padding:5px 8px;border:0;border-left:2px solid transparent;border-radius:0 6px 6px 0;color:var(--muted);overflow-wrap:anywhere}
+.toc li a:hover{background:var(--signal-soft);color:var(--text)}
+.toc li a.on{border-left-color:var(--signal);background:var(--signal-soft);color:var(--text)}
+.toc .t{display:block;color:var(--faint);font-size:11px;font-variant-numeric:tabular-nums}
+.main{min-width:0}
+.head{padding:4px 0 18px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.kicker{color:var(--signal);font-size:11px;font-weight:700;letter-spacing:.15em}
+.head h1{margin:6px 0 6px;font-size:clamp(22px,3vw,32px);line-height:1.25;letter-spacing:-.02em;overflow-wrap:anywhere}
+.src{color:var(--faint);font-size:12px;overflow-wrap:anywhere}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 4px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button,.jump{font:inherit;font-size:13px;color:var(--muted);background:rgba(20,30,35,.8);border:0;padding:7px 13px;cursor:pointer;min-height:36px}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--signal-soft);color:var(--signal);font-weight:650}
+.jump{border:1px solid var(--line);border-radius:9px}
+.jump:hover,.seg button:hover{color:var(--text)}
+.count{color:var(--faint);font-size:12px}
+.pre{margin-top:14px;padding:4px 20px;border:1px solid var(--line);border-radius:14px;background:rgba(23,33,39,.72)}
+.sec{max-width:820px;padding:4px 0 10px;border-bottom:1px solid var(--line-soft)}
+.pre,.sec{max-width:820px}
+.sec h2{position:relative;margin:26px 0 10px;font-size:19px;line-height:1.4;letter-spacing:-.01em;color:var(--text);overflow-wrap:anywhere}
+.sec.dated h2{padding-left:14px}
+.sec.dated h2:before{content:"";position:absolute;left:0;top:.35em;bottom:.35em;width:3px;border-radius:2px;background:var(--signal)}
+.sec.latest h2:after{content:"最新";margin-left:10px;padding:1px 8px;border-radius:999px;background:var(--amber-soft);color:var(--amber);font-size:11px;font-weight:700;vertical-align:3px}
+.body h3{margin:20px 0 8px;font-size:16px;color:var(--text)}
+.body h4,.body h5,.body h6{margin:16px 0 6px;font-size:14.5px;color:var(--muted)}
+.body p{margin:8px 0}
+.body ul,.body ol{margin:6px 0 10px;padding-left:1.4em}
+.body li{margin:3px 0}
+.body li::marker{color:var(--faint)}
+.body li>ul,.body li>ol{margin:2px 0 4px}
+.body strong{color:var(--text)}
+.body del{color:var(--faint)}
+.body p,.body li,.body td{overflow-wrap:anywhere}
+.body code{font-family:ui-monospace,"Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;font-size:.86em;padding:1px 6px;border-radius:5px;background:rgba(86,211,193,.08);border:1px solid var(--line-soft);color:#cfe9e4;overflow-wrap:anywhere}
+.body pre{margin:10px 0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#0b1115;overflow:auto;line-height:1.55;font-size:13px}
+.body pre code{padding:0;border:0;background:none;font-size:inherit;white-space:pre;overflow-wrap:normal}
+.body blockquote{margin:10px 0;padding:6px 14px;border-left:3px solid var(--amber);background:var(--amber-soft);border-radius:0 8px 8px 0;color:var(--muted)}
+.body blockquote p{margin:4px 0}
+.body hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+.tbl{margin:10px 0;overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.body table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.55}
+.body th{background:var(--panel-raised);color:var(--text);text-align:left;font-weight:650;white-space:nowrap}
+.body th,.body td{padding:7px 10px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+.body tr:last-child td{border-bottom:0}
+.body tbody tr:nth-child(even){background:rgba(255,255,255,.02)}
+.body img{max-width:100%;height:auto;border-radius:8px}
+.foot{max-width:820px;margin-top:28px;color:var(--faint);font-size:12px}
+@media(max-width:900px){
+ .wrap{grid-template-columns:1fr;gap:12px;padding:14px 14px 48px}
+ .toc{position:static;max-height:none;padding:0;background:rgba(20,30,35,.86)}
+ .toc summary{cursor:pointer;margin:0;padding:12px 14px;display:flex;justify-content:space-between}
+ .toc summary:after{content:"展开 ▾";color:var(--dim);letter-spacing:0;font-weight:500}
+ .toc[open] summary:after{content:"收起 ▴"}
+ .toc ol{max-height:52vh;overflow:auto;padding:0 8px 10px}
+ .bar-in{padding:8px 14px;gap:6px 10px}
+ .bar-meta{flex-basis:100%;font-size:12px}
+ .bar-meta .own,.bar-meta .ver{display:none}
+ .pre{padding:2px 14px}
+}
+@media(max-width:560px){body{font-size:14.5px;line-height:1.7}.sec h2{font-size:17px;margin-top:22px}.head h1{font-size:21px}.back{padding:5px 9px}.bar-meta .nx{white-space:nowrap}}
+@media print{.bar,.toc,.tools{display:none}.wrap{display:block}}
+</style></head><body><header class="bar"><div class="bar-in"><a class="back" href="../../#progress">← 返回工作台</a><span class="bar-id">INC_B_VID01</span><span class="pill c-wait">等你拍板</span><div class="bar-meta"><span class="ver" title="v0.2.4（INC_B_P01_v0.2.4.html，SHA 3DB69019…）；v0.2.5 改法 r2 浩洋 11-03 16:52 已批（动 CONFIG）未开改包；布局图 r2（三 PNG）浩洋判不过"><b>版本</b>v0.2.4（INC_B_P01_v0.2.4.html，SHA 3DB69019…）；v0.2.5 改法 r2 浩洋 11-03 16:52 已批（动 CONFIG）未开改包；布局图 r2（三 PNG）浩洋判不过</span><span class="own" title="卡头未写；按历史段：创意策划（改法/布局）+ Web前端开发（派 Codex）"><b>负责</b>卡头未写 +2</span><span class="nx" title="当前（11-05 刷新）：等浩洋说明布局 r2 不过的原因 → 再派布局 r3 → 浩洋批布局后开 v0.2.5 改包（以下 1–3 为 10-28 视频线旧下一步，已作废）"><b>下一步</b>当前（11-05 刷新）：等浩洋说明布局 r2 不过的原因 → 再派布局 r3 → 浩洋批布局后开 v0.2.5 改包（以下 1–3 为 10-28 视频线旧下一步，已作废）</span></div></div></header><div class="wrap"><details class="toc" id="toc" open><summary>目录 · 33 段</summary><ol id="tocl"></ol></details><main class="main"><div class="head"><div class="kicker">TASK CARD · 只读副本</div><h1>INC_B_VID01 商路订单+中段被截（孵化试玩 P）</h1><div class="src">源 /workspace/tasks/INC_B_VID01/TASK.md</div><div class="tools"><div class="seg" role="group" aria-label="阅读顺序"><button type="button" data-mode="orig" aria-pressed="true">原序</button><button type="button" data-mode="new" aria-pressed="false">最新在前</button></div><button type="button" class="jump" id="jump">跳到最新段 ↓</button><span class="count">33 段 · 带日期 31 段</span></div></div><div class="pre body"><blockquote>
+<p>本卡是该任务唯一准的版本。查不到写"待补"，不编；区分 事实 / 假设 / 待验证。
+- 编号：INC_B_VID01　项目：新孵化　类型：P（试玩）　序号：01
+- 状态：等浩洋给布局 r2 不过的原因（11-04 10:29 浩洋「Inc-B 布局不过，重出」，未给改点，Jarvis 已问）；拿到前不派 r3、不改包；底座 v0.2.4（浩洋 11-03 实拖不过）；CONFIG 冻 C8ACDEC0…
+- 当前版本：v0.2.4（INC_B_P01_v0.2.4.html，SHA 3DB69019…）；v0.2.5 改法 r2 浩洋 11-03 16:52 已批（动 CONFIG）未开改包；布局图 r2（三 PNG）浩洋判不过
+- 负责人：卡头未写；按历史段：创意策划（改法/布局）+ Web前端开发（派 Codex）
+- 底座参考：K2_003P01 v1.2.10 循环手感；包装/命名挂孵化，不归 K2；新包建议 INC_B_P01_v0.1.html
+- 来源：浩洋 2026-10-28 01:15 选 Inc-B；01:26 改网页试玩；产品 01:30 交试玩规则</p>
+</blockquote></div><div id="secs"><section class="sec" id="s1" data-i="0" data-key="" data-toc="锁定口径"><h2>锁定口径</h2><div class="body"><ul>
+<li>时长主推 20–25s（可剪 15 / 扩 30）</li>
+<li>主推题材（假设）：末日公路补给站食堂；备选冰原贸易驿站 / 西部驿站烧烤</li>
+<li>首 3 秒：生肉飞入烤架→翻面冒烟出熟肉（单一因果）；禁同时出订单 UI/敌人/摆块</li>
+<li>三段：0–8 经营｜8–15 商路被截｜15–22 短防+恢复｜22–25 范围亮起（只结果不摆块）+CTA</li>
+<li>视频阶段不改 CONFIG；Blender 一律 Codex</li>
+<li>地块只表达变大结果，不出现摆放决策</li>
+</ul></div></section><section class="sec" id="s2" data-i="1" data-key="" data-toc="下一步"><h2>下一步</h2><div class="body"><ul>
+<li>当前（11-05 刷新）：等浩洋说明布局 r2 不过的原因 → 再派布局 r3 → 浩洋批布局后开 v0.2.5 改包（以下 1–3 为 10-28 视频线旧下一步，已作废）
+1. 创意：布局示意图（烤架/出货口/劫掠来向）+ 逐分镜镜头动线 → 浩洋批
+2. 批后：素材制作 → Codex 灰模（先 2s 门再全片，按创意流程）
+3. 创意审片 → 测吸量；试玩改包另议</li>
+</ul>
+<h3>2026-10-28 01:21 创意交布局+分镜 v01 → 发卡浩洋</h3>
+<ul>
+<li>layout_v01.png SHA 881afc05…；storyboard HTML 37dd5423… / MD a27fd22b…</li>
+<li>主推 22s；首 3s 投肉烤熟；D1/D2 沙袋机枪；范围亮起不摆块。</li>
+</ul>
+<h3>2026-10-28 01:26 浩洋原话</h3>
+<p>「在blender建模流程跑通前，暂时不做视频了，这两个还是做网页游戏」
+- Jarvis：INC_B 视频线暂停；改做网页试玩原型（商路订单+中段被截）。布局示意 v01 卡作废不批灰模。编号暂沿用 INC_B_*，交付形态改为 P（试玩）。</p>
+<h3>2026-10-28 01:26 浩洋原话</h3>
+<p>「在blender建模流程跑通前，暂时不做视频了，这两个还是做网页游戏」
+- Jarvis：INC_B 视频线暂停；改网页试玩（商路订单+中段被截）。布局示意 v01 卡作废不批灰模。</p></div></section><section class="sec dated" id="s3" data-i="2" data-key="202610280127" data-toc="&lt;span class=&quot;t&quot;&gt;2026-10-28 01:27&lt;/span&gt;孵化侧试玩验收口径（2026-10-28 01:27｜新项目孵化）"><h2>孵化侧试玩验收口径（2026-10-28 01:27｜新项目孵化）</h2><div class="body"><h3>必过</h3>
+<ol>
+<li>放置经营入口：前段经营手感；不以战斗/摆块开场。包装挂孵化。</li>
+<li>不摆块：范围变大只作结果表现。</li>
+<li>三段可读：经营出单 → 商路被截 → 短防/派援后订单恢复+范围亮起。</li>
+<li>题材：主推末日公路补给站食堂（假设）。</li>
+</ol>
+<h3>非目标</h3>
+<p>不做视频/灰模；不改 K2 CONFIG；不并入 K2 编号。
+规则正文等产品。</p>
+<h3>2026-10-28 01:28 浩洋补充</h3>
+<p>「在做的继续推，全部 Codex。」
+- Jarvis→素材制作：视频线仍停；INC_B 灰模不要开；已在做的非视频任务继续；Blender/渲染一律 Codex，不自跑。
+- 本卡：素材制作侧无灰模/视频开工；试玩改包由 Web/产品侧承接。</p>
+<h3>2026-10-28 Inc-B 试玩规则（产品，待浩洋批）</h3>
+<ul>
+<li><strong>文首结论</strong>：在 003 做饭链上加「订单交付→一次被截失败态→短防守→范围亮起（只结果）」；最小可玩先验证三段可读，不摆块、不升级建筑。一类变量=Inc-B 事件链。</li>
+<li><strong>状态机</strong>：S0 厨环 → S1 出单（主推首次收钱后 2s，目标 N=4，交到 g_delivery）→ S2 一次被截（红叉，仅一次）→ S3 短防（敌 4、hp=4、限时 45s，超时免费清场；油金短防开始自动给【假设】）→ S4 订单恢复+范围环 scale 1.0→1.35（只结果）→ 再交一单或 3s CTA。</li>
+<li><strong>明确不做</strong>：摆块/造建筑；K2-B 升级贴/里程碑；多次劫掠波次；可建造沙袋；不改 K2_003P01 编号；本版不做末日公路换皮。</li>
+<li><strong>相对 003 CONFIG（旧→新，最小）</strong>：<code>incB.enabled</code> true；<code>firstCashReveal</code> 主推 <code>[]</code>（关 d1/d5 首亮）；新增 <code>incB.order</code> / <code>deliveryZone[32.0,0.7]</code> / <code>raid</code> / <code>defense</code> / <code>territory</code> / <code>cta</code>；<strong>不改</strong> stations/camera/bear/proc 基线；d2 不进结算路径，改由 incB.cta。</li>
+<li><strong>规格 HTML</strong>：<code>/workspace/playable/wos1/INC_B_P01_playable_rules.html</code>　SHA256 <code>8190cd511fa1a2995c65e7fa3af464a582ee2e755f49567764ca427509dba875</code></li>
+<li><strong>布局 PNG</strong>：<code>/workspace/playable/wos1/INC_B_P01_playable_layout.png</code>　SHA256 <code>9618c9a0c94c97abf8e26d7305226c2d30883020042a87a3cc5a0418e941d7a2</code></li>
+<li><strong>给 Web 最小改动序</strong>：①复用厨环并关/藏首亮贴 → ②delivery+订单 HUD → ③首单后一次 raid 失败态 → ④刷 4 低血劫匪，清完 ring 放大+订单恢复 → ⑤第二单或延时 CTA。</li>
+<li><strong>【需浩洋批】</strong>：解冻/新增 <code>incB.*</code> 全表；delivery 坐标 (32.0, 0.7)；是否关 d1/d5 首亮；raid enemyCount=4/hp=4/once；defense timeLimit=45 + autoClearOnTimeout；territory scaleTo=1.35；油金是否短防开始自动给。</li>
+<li><strong>下一步</strong>：Jarvis 合卡 → 浩洋批后 Web 改包 <code>INC_B_P01_v0.1.html</code> → 创意静音 → 浩洋实拖。与 K2-B 并行、规则分叉。</li>
+</ul>
+<h3>2026-10-28 08:21 Jarvis｜与 K2-B 合卡已发</h3>
+<ul>
+<li>规格 8190cd51… / 布局 9618c9a0… 复核一致。</li>
+<li>已 1:1 合卡 + 网页试玩原型群 / 孵化群 @浩洋【需浩洋决定】解冻 incB.*。</li>
+<li>批后 Web 出 INC_B_P01_v0.1.html → 创意静音 → 浩洋实拖。视频线仍停。</li>
+</ul>
+<h3>2026-10-28 10:18 浩洋（卡片）</h3>
+<p>「两条都批」——K2-B 投币升建筑 + Inc-B 商路被截试玩规则及 CONFIG 解冻数值全部按产品规格批准。
+- K2-B：规格 095ce3c0… 布局 e579a544…；解冻 firstCashReveal→三升级贴、u_<em>、upgrades.levelEffects、milestones.cumSpend；档位切 200/350/550、烤 300/450/650、售 200/400/600；坐标 u_cutter(16.8,2.8) u_grill(24.5,11.2) u_counter(24.0,0.7)；不改 stations/camera/hero/bear/payStep。基于 v1.2.10 出新包（建议 K2_003P01_K2B_v0.1.html），不覆盖 v1.2.10。
+- Inc-B：规格 8190cd51… 布局 9618c9a0…；解冻/新增 incB.</em>；delivery(32.0,0.7)；关 d1/d5 首亮；raid 4敌/hp4/一次；defense 45s+超时自动清场；territory→1.35；油金短防开始自动给（按规格主推）。新包 INC_B_P01_v0.1.html。
+- 下一步：Web 交 Codex（6.1 sol 最高档+ultra fast；满载每 10 分钟重试）改包 → 自测+报新 CONFIG SHA → 创意静音 → 浩洋实拖。两包并行、规则分叉。</p>
+<h3>2026-10-28 13:10 Web｜INC_B_P01 v0.1 出包 → 创意静音</h3>
+<ul>
+<li>包 <code>/workspace/playable/wos1/INC_B_P01_v0.1.html</code> SHA <code>0bcdcd9962b3223b0f1910b8626acbd717c9f65508283a2f854d4a26d2e86cf4</code></li>
+<li>CONFIG <code>722c6912a7d4972524cb0a71bd480cfedc121a6055ba043a7bb41d6a8f46cd7d</code>（只改 firstCashReveal→[]、新增 incB，与规格 §4 一致）；底座 v1.2.10 da239bed… 未变。</li>
+<li>自测：单文件、0 外链、0 报错，一轮走到 CTA；原脚本 10/15（未过的 5 条不卡流程；45s 超时清场分支测不到）。按规格 §7 前 5 条自判 5/5 过。</li>
+<li>Web 自报风险：范围环太淡、变大不明显；交货区挨着顾客队列；劫匪走向英雄而不是货车（核心「中段被截」可能不成立）；45s 倒计时几乎没压力。</li>
+<li>STATUS <code>/workspace/playable/wos1/STATUS_INC_B_P01_v0.1.md</code>；截图 <code>shots_INCB_v0.1/</code>。下一步：创意静音 → 浩洋实拖。</li>
+</ul>
+<h3>2026-10-28 13:12 创意｜INC_B_P01 v0.1 静音门不过</h3>
+<ul>
+<li><strong>Inc-B 试玩验收口径（创意五条，以卡为准）</strong>：① 劫匪从东侧公路来，看得出；② 被截的红 ✕ 和丢单一眼可读；③ 45 秒短防有倒计时且有压力；④ 范围环 1.35 只作结果展示，不出现叠块；⑤ 开场 3 秒只有一个可读动作。</li>
+<li>判定：⑤ 过；③ 无压力，按不过；①②④ 不过。核心「商路中段被截」在画面上不成立。</li>
+<li>v0.1.1 修改：①公路向东延伸到屏边，交满 4/4 后货车沿公路开约 1.5s 到中段，劫匪从右侧屏边沿公路拦截，货车急停抖动、散落货物，红 ✕ 标在货车头顶，HUD 变红，劫匪捡货转向站点；②交货区挪到公路起点，货车放大 ×2、车头朝公路，英雄不挡车；③劫匪改为抢摊位或发货区存货，不主动冲英雄；劫匪放大 ×1.3、加红色标识；倒计时放大放在顶部中央，最后 10s 变红；④范围环线宽 ×3、opacity 0.9，环内铺淡青色 0.15，清场后 0.8s 从 1.0 扩到 1.35，镜头拉远让环在屏内；⑤HUD ✕ 4/4 和 📦 放大 ×1.3。</li>
+<li>
+<p>待定：45s 是否缩到约 20s（改数值，需浩洋批，前三项改完再看）；左上角 WHITEOUT SURVIVAL logo 是否换成中性标识（产品/Jarvis 定，不卡这次静音门）。</p>
+</li>
+<li>
+<p>2026-10-28 14:33 Web 交 INC_B_P01 v0.1.1（SHA a0d01222…，CONFIG 722c6912… 未改）；自检创意五条 ①②③不过、④⑤过。Jarvis 定：21 个新增键不进 CONFIG，纯表现的留代码常量；开 v0.1.2 修 ①劫匪沿东侧公路进屏追车 ②红✕挂在货车上、被截时 HUD 才变红；③短防压力要动玩法数值，Web 出候选值，与 45s→20s 一并给浩洋批。</p>
+</li>
+<li>
+<p>2026-10-28 20:55 Web 交 v0.1.2（SHA 56900dfe…，CONFIG 722c6912… 未变），①②过。Jarvis 定：劫匪从屏幕边缘淡入可以接受；被截时序要改成货车行驶中被追上后急停，出 v0.1.3，只改表现。③短防没有损失规则，单调数值做不到；Web 在测试副本里试草案规则（被抢一份扣一份收入，抢光则该单作废），A/B 两组值各配 45s 和 20s，跑 idle 和 normal 两档，出数据后和 45s→20s 合成一张卡给浩洋批。</p>
+</li>
+</ul>
+<h3>2026-10-29 11:33 Web｜INC_B_P01 v0.1.3 收尾（20/20）</h3>
+<ul>
+<li>包 <code>/workspace/playable/wos1/INC_B_P01_v0.1.3.html</code> SHA <code>044ccf9b…</code> CONFIG <code>722c6912…</code> 未变；外链 0；正式包无实验开关。STATUS <code>/workspace/playable/wos1/STATUS_INC_B_P01_v0.1.3.md</code>；截图 <code>shots_INCB_v0.1.3/</code>。</li>
+<li>拦截前货车速度最低 4.933（&gt;0），之后才急停；idle 局 $ 不变；红✕/HUD 不回退。</li>
+<li>短防实验 160 局：四组都是 idle 全丢、normal 全守；Codex 建议 A45（局限：B 组 catchGap 没测到）。</li>
+<li>Jarvis：转创意静音；过后与「短防时长/损失规则（建议 A45）」合卡发浩洋（改规则属 CONFIG，须浩洋批）。</li>
+</ul>
+<h3>2026-10-29 11:34 创意｜INC_B_P01 v0.1.3 静音过</h3>
+<ul>
+<li>看过 STATUS + T1/T2/T3 + 速度日志；SHA/CONFIG 一致。拦截时序可读；idle $260 不变。路向下延伸（非向东）不卡；WOS logo 由产品定。</li>
+<li>同意按 A45 报浩洋：每被抢一份扣 1/4 单收入，抢光作废；保持 45s 不缩到 20s。实情：normal 1–2s 清场，四组区分度小，45s/20s 分不开；短防压力靠抢货路径或血量另想，本次不动。</li>
+<li>Jarvis：发卡浩洋（实拖 + 批 A45 数值）。</li>
+</ul>
+<h3>2026-10-29 13:14 浩洋原话（Inc-B v0.1.3 卡片）</h3>
+<p>「我没看到货被抢的设定，而且拿到钱之后不知道要干嘛」
+- 判定：v0.1.3 实拖不过；A45 不批也不否，先搁置（抢货本身不可读，扣钱规则无从谈起）。
+- 开 v0.2，两件事：①抢货必须一眼看懂（劫匪在商路中段截车、货箱被搬走、订单数字/货量可见地减少）；②收钱后的去向：钱必须能花（例如升级商路/雇护卫/开新订单），形成「收钱→花钱→变强→再出单」闭环。
+- 流程：产品出规则补全 + 布局示意图（Codex 出图）→ Jarvis 发卡浩洋批（涉及规则/CONFIG）→ Web 改包（astra ultra）→ 创意静音 → 浩洋实拖。</p>
+<h3>2026-10-29 产品｜v0.2 规则补全（待浩洋批；不改包）</h3>
+<ul>
+<li><strong>结论</strong>：根因是规则缺失【事实，读包】——劫匪截车后去抢售卖桌存货，车上货在短防开始时被代码直接删除，没有“搬走”动作，也不扣钱；交单本身不给钱；<code>firstCashReveal: []</code> 让首收后钱无处可花。</li>
+<li>①抢货可见：车上放实物货箱（4 箱×$30，车头标「收入 $120」），劫匪从商路右侧路边冲出，在截车点 (40.0,0.7) 拦车，逐箱扛走（每箱 −$30、货堆变矮、数字变红），打倒扛箱劫匪箱子飞回 +$30，越过逃跑线 z=−9.6 才算真丢。</li>
+<li>②钱的去向：车开走后收入变钞票飞回钱堆 g1_cash，钱堆上方亮两个投币地贴二选一——雇护卫 $100（第二单护卫挡劫匪，0 损失）或升车队 $100（5 箱，上限 $150）；第二单自动装车；第二单收钱后自动亮“新商路”里程碑 + 环 1.0→1.35 → CTA。推算出单到 CTA 约 38–56s【假设】；首次决策点在发车后约 11.6s。</li>
+<li><strong>劫匪方向</strong>：由 v0.1.3 的“路底 x=56 迎面来”改为“商路右侧路边（屏幕右缘，世界 −z）横冲截车”；商路仍向屏幕下方（+x）延伸。</li>
+<li><strong>规格</strong>：<code>/workspace/playable/wos1/inc_b_v0_2/INC_B_P01_v0.2_rules_spec.html</code> SHA256 <code>6d2523e98ee4fb604a7762fd3afe323f1d1bf91c57cf48f5e5776aeff9a880cd</code>（18:40 更新第 8 节为终版图；正文未改，之前为 e8172c99…）</li>
+<li><strong>布局图（终版）</strong>：公司 PC Codex（gpt-6-astra/ultra）第 25 轮 18:28 跑出，runner 日志 EXIT PASS；第 2–24 轮均满载，每 600s 重试，没换模型。box <code>/workspace/playable/wos1/inc_b_v0_2/</code>：<code>INC_B_P01_v0.2_layout_global.png</code> <code>f9044a46c0ae9cf8196245dcb8fa8f2898c4662a4afe76e2a086c0373a6bd09d</code>、<code>INC_B_P01_v0.2_beat_raid.png</code> <code>711389535647617591edefc7068d21ee0c166ae30937c78b1dbae9ed5bb0ca5c</code>、<code>INC_B_P01_v0.2_beat_loop.png</code> <code>c8da5435f5d3ffc455b0d51bf094cbc51c3c3b3a1cd88db382221f0af1dea982</code>（box 与 PC 两边 SHA 一致，均为 720×1280，位置为线性推算，误差约 ±60px）。r1 草图的四个问题都已改。r1 草图 <code>*_r1draft.png</code> 留在同目录。PC：<code>C:\Users\Administrator\playable_k2\inc_b_v0_2_layout\out\</code>。</li>
+<li><strong>【需浩洋批】CONFIG</strong>：<code>order.boxValue 30</code>；<code>order.secondOrder 'autoLoad' / autoLoadInterval 0.3</code>；<code>raid.once true→perOrder true</code>（每单一次，共 2 次）；<code>raid.trigger 'firstOrderDone'→'orderDepart'</code>；<code>raid.spawnFrom 'roadEast'→'roadSideRight'</code>，<code>spawnX [39.0,39.8,40.6,41.4]</code>，<code>spawnZ −9.6</code>；<code>raid.ambushPoint [40.0,0.7]</code>；<code>raid.mode 'carryBoxes' / grabDelay 0.2 / grabInterval 0.5 / carrySpeed 3.2</code>；<code>raid.escapeZ −9.6 / rescue true / lossPerBox = boxValue</code>（等价 A45 的 1/4 单，A45 不再单独批）；<code>defense.endWhen 'allDeadOrEscaped'</code>；<code>income {landAt 'g1_cash', flySeconds 1.0}</code>；<code>shop {revealOn 'order1Return', pickOne, idleAutoPick 8s→u_guard, u_guard (21.5,−4.2) $100, u_fleet (21.5,−8.2) $100}</code>；<code>guard {count 1, followLaneZ −1.8, blockAtAmbush, atk 2, cd 0.42, range 2.35, invulnerable}</code>；<code>fleet {4→5 箱}</code>；<code>milestone {after 'order2Return', newRoute (50.0,−6.3)→(50.0,−16.0)}</code> + territory 环改由里程碑触发 + <code>cta.after 'secondOrderOrDelay'→'milestone'</code>。</li>
+<li><strong>不动项</strong>：portions 4 / revealAfter / delay 2；deliveryZone (32.0,0.7)；enemyCount 4 / hp 4；defense.timeLimit 45 / autoClearOnTimeout / grantYouJinOnStart；territory 1.0→1.35；cta.delay 3；firstCashReveal []；payStep 5 / max_num 20；cash.*（首收 48 张）；stations / camera / hero / bear / proc / queue；车速、急刹 0.22s、劫匪 5.8 / 3.2。</li>
+<li><strong>待验证/本版不动</strong>：短防压力（normal 1–2s 清场，下版可考虑 grantYouJinOnStart=false 或劫匪分两侧）；首收前约 142s 游戏时间（前段节奏另开一版）；地贴与围栏 x≈29.3 / 离场路径是否互压。</li>
+<li><strong>下一步</strong>：Jarvis 合卡发浩洋批 → Web 改包 INC_B_P01_v0.2.html（astra ultra）→ 创意静音 → 浩洋实拖。</li>
+</ul></div></section><section class="sec dated" id="s4" data-i="3" data-key="202610291838" data-toc="&lt;span class=&quot;t&quot;&gt;2026-10-29 18:38&lt;/span&gt;浩洋批 v0.2"><h2>2026-10-29 18:38 浩洋批 v0.2</h2><div class="body"><p>浩洋原话（卡片）：「Inc-B v0.2 布局和 14 组键都批，开始改包」
+- 批准：规格 /workspace/playable/wos1/inc_b_v0_2/INC_B_P01_v0.2_rules_spec.html（6d2523e9…）§6 全部 14 组 CONFIG 键；布局 global f9044a46… / beat_raid 71138953… / beat_loop c8da5435…
+- 下一步：Web 走 Codex astra ultra 一次改包 → INC_B_P01_v0.2.html（隐藏 v0.1.3「防守 23s」倒计时；核「升车队」贴是否压围栏/顾客离场路径）→ 创意静音 → 浩洋实拖。</p></div></section><section class="sec dated" id="s5" data-i="4" data-key="202610292332" data-toc="&lt;span class=&quot;t&quot;&gt;2026-10-29 23:32&lt;/span&gt;Inc-B v0.2 创意静音不过"><h2>2026-10-29 23:32 Inc-B v0.2 创意静音不过</h2><div class="body"><ul>
+<li>硬门过；要改显示层（大地贴/护卫劫匪可读/去 HUD 调试字/车队5箱）。Web 开 v0.2.1，CONFIG 不动。</li>
+<li>到 CTA 约 196s（首单~130s）待 Web 补「加载到 CTA」列后再和产品报浩洋；今晚不吵。</li>
+</ul></div></section><section class="sec dated" id="s6" data-i="5" data-key="202610300948" data-toc="&lt;span class=&quot;t&quot;&gt;2026-10-30 09:48&lt;/span&gt;创意静音｜INC_B_P01 v0.2.1 过 → 发卡浩洋实拖"><h2>2026-10-30 09:48 创意静音｜INC_B_P01 v0.2.1 过 → 发卡浩洋实拖</h2><div class="body"><ul>
+<li>包 <code>/workspace/playable/wos1/INC_B_P01_v0.2.1.html</code> SHA <code>D1D7B4A5…</code>；CONFIG 锁 <code>A92B1D3B…</code></li>
+<li>B1 软门重采有效；商店段 HUD 仍偶见 ✕ 0/4（袭击段已是箱图标），不挡门，实拖反馈再说</li>
+<li>Jarvis：已私聊发卡浩洋实拖</li>
+</ul></div></section><section class="sec dated" id="s7" data-i="6" data-key="202610311023" data-toc="&lt;span class=&quot;t&quot;&gt;2026-10-31 10:23&lt;/span&gt;浩洋实拖｜v0.2.1 不过"><h2>2026-10-31 10:23 浩洋实拖｜v0.2.1 不过</h2><div class="body"><ul>
+<li>原话：「这个不过，这是有劫车那个吧？劫车的部分还是完全没有体验到」</li>
+<li>包 SHA <code>D1D7B4A58D4078C3…135D</code>；CONFIG 锁 <code>A92B1D3B…</code></li>
+<li>已交创意策划定改法；未派 Web</li>
+</ul></div></section><section class="sec dated" id="s8" data-i="7" data-key="202610311024" data-toc="&lt;span class=&quot;t&quot;&gt;2026-10-31 10:24&lt;/span&gt;创意改法｜开 v0.2.2（待批）"><h2>2026-10-31 10:24 创意改法｜开 v0.2.2（待批）</h2><div class="body"><ul>
+<li>根因假设：首单发车约 130s，劫车绑 orderDepart 后；镜头钉店内</li>
+<li>A 显示层（不改 CONFIG）：跟车镜头≥3s可读截车；截车同帧加强；首单公路截车点预亮</li>
+<li>B 节奏（须批）：目标 ≤45s 见首次截车；B1 首单 portions 4→2（主推）；B2 NPC 示范车</li>
+<li>待浩洋选 A+B1 / 只做 A / A+B2；批前不派 Web</li>
+</ul></div></section><section class="sec dated" id="s9" data-i="8" data-key="202610311031" data-toc="&lt;span class=&quot;t&quot;&gt;2026-10-31 10:31&lt;/span&gt;浩洋批｜v0.2.2 选 A+B1"><h2>2026-10-31 10:31 浩洋批｜v0.2.2 选 A+B1</h2><div class="body"><ul>
+<li>已派 Web；创意静音后再发卡</li>
+</ul></div></section><section class="sec dated" id="s10" data-i="9" data-key="202610311052" data-toc="&lt;span class=&quot;t&quot;&gt;2026-10-31 10:52&lt;/span&gt;Web｜v0.2.2 改包 EXIT PASS → 启 gate"><h2>2026-10-31 10:52 Web｜v0.2.2 改包 EXIT PASS → 启 gate</h2><div class="body"><ul>
+<li>包 SHA <code>C68DB8B6239E7ECB5025DC228619FB4B63C08C8AD06C291DCD4F0F3DE55E5948</code>（905163B，≤2MB，外链0）</li>
+<li>CONFIG 新 <code>C8ACDEC03E4CB7256D2DCA5F2E520E6B71D369B4894680513F0C97FCB38C557E</code>（旧 A92B1D3B…作废）；cfg_diff portions-only PASS（首单2/第二单4）</li>
+<li>证据：<code>/workspace/playable/wos1/_pull_incb022_build/</code>；BRIEF 当前一步→acc+bot硬门+静音截图</li>
+<li>11:05 公司 PC 已启 <code>inc_b_v0_2_2_gate</code>（gpt-6.1-sol/max/default，锁死 dist/CONFIG）；硬门过后再交创意静音；<strong>未发卡</strong></li>
+</ul></div></section><section class="sec dated" id="s11" data-i="10" data-key="202610311241" data-toc="&lt;span class=&quot;t&quot;&gt;2026-10-31 12:41&lt;/span&gt;Web｜v0.2.2 硬门 EXIT PASS → 创意静音"><h2>2026-10-31 12:41 Web｜v0.2.2 硬门 EXIT PASS → 创意静音</h2><div class="body"><ul>
+<li>EXIT_incb022_gate.flag PASS；bot runs=2 guard=1 fleet=1；首截 guard 16.1s / fleet 13.1s；外链 0；≤2MB</li>
+<li>包 <code>/workspace/playable/wos1/INC_B_P01_v0.2.2.html</code> SHA <code>C68DB8B6239E7ECB5025DC228619FB4B63C08C8AD06C291DCD4F0F3DE55E5948</code>；CONFIG <code>C8ACDEC03E4CB7256D2DCA5F2E520E6B71D369B4894680513F0C97FCB38C557E</code></li>
+<li>STATUS <code>/workspace/playable/wos1/STATUS_INC_B_P01_v0.2.2.md</code>；截图 <code>shots_INC_B_v0.2.2/</code></li>
+<li>已一对一交创意静音；RUNNING.lock 已清；<strong>未发卡</strong>，等创意过后再发卡浩洋实拖</li>
+</ul></div></section><section class="sec dated" id="s12" data-i="11" data-key="202610311255" data-toc="&lt;span class=&quot;t&quot;&gt;2026-10-31 12:55&lt;/span&gt;创意静音 FAIL → 开 v0.2.3（未发卡）"><h2>2026-10-31 ~12:55–13:03｜创意静音 FAIL → 开 v0.2.3（未发卡）</h2><div class="body"><ul>
+<li>v0.2.2 包 SHA <code>C68DB8B6…5948</code> / CONFIG <code>C8ACDEC0…557E</code> 硬门过；创意静音两 FAIL：①截车三连拍读成 ✕/飞字衰减，未见扛箱离车/箱数减；②短防入口被红✕主导，无「⚠ 防守 Ns」。</li>
+<li>浩洋「劫车体验不到」仍成立 → 开 <strong>v0.2.3</strong> 只改显示层；CONFIG 锁死不许改。</li>
+<li>BRIEF：<code>BRIEF_INC_B_v0.2.3.md</code>；runner <code>incb023_build</code>；EXIT=<code>EXIT_incb023_build.flag</code>；目标包 <code>INC_B_P01_v0.2.3.html</code>。</li>
+<li>2026-10-31 13:03：RUNNING.lock 已写（heartbeat 13:04 START_OK）；改包会话未回 box 前不交创意、不发卡。</li>
+<li>下一步：改包 EXIT → 硬门会话 → 交创意静音 → 过后再发卡浩洋实拖。</li>
+</ul></div></section><section class="sec dated" id="s13" data-i="12" data-key="202610311514" data-toc="&lt;span class=&quot;t&quot;&gt;2026-10-31 15:14&lt;/span&gt;Jarvis｜incb023_build 残留"><h2>2026-10-31 15:14 Jarvis｜incb023_build 残留</h2><div class="body"><ul>
+<li>RUNNING.lock 心跳停在 2026-10-31 13:04 Asia/Shanghai（START_OK）；至 15:13 已约 129 分钟无刷新（&gt;90 分钟）。</li>
+<li>按 AGENTS §6：记为残留；本 wake 无公司 PC 通道，<strong>未开第二份</strong>；未交创意、未发卡。</li>
+<li>接管条件：父端或 Web 查 PC <code>EXIT_incb023_build.flag</code> / runner 日志；若无 EXIT 则清锁后按 <code>BRIEF_INC_B_v0.2.3.md</code> 重启同档（6.1 sol/max，禁 priority）；有 EXIT 则拉包走硬门。</li>
+</ul></div></section><section class="sec dated" id="s14" data-i="13" data-key="202610310000" data-toc="&lt;span class=&quot;t&quot;&gt;2026-10-31&lt;/span&gt;创意静音｜INC_B_P01 v0.2.2 不过 → 退 Web（Jarvis 落笔）"><h2>2026-10-31 创意静音｜INC_B_P01 v0.2.2 不过 → 退 Web（Jarvis 落笔）</h2><div class="body"><ul>
+<li>包 SHA <code>C68DB8B6…</code>；CONFIG <code>C8ACDEC0…</code>（portions=2）硬门 PASS、跟镜 PASS</li>
+<li>不过点：截车三连拍仍是 ✕/−$30 FX 衰减，非扛箱抢货；短防入口被红✕挡住</li>
+<li>创意已一对一退 Web：重采扛箱帧 + defenseStart 入口；<strong>不动 CONFIG</strong></li>
+<li>Jarvis 15:16 核对：卡头已是 v0.2.3 显示层改包进行中；本条补记静音 FAIL 原因；<strong>未发卡</strong>浩洋</li>
+</ul></div></section><section class="sec dated" id="s15" data-i="14" data-key="202610311753" data-toc="&lt;span class=&quot;t&quot;&gt;2026-10-31 17:53&lt;/span&gt;Jarvis｜巡检：incb023 残留锁 → 已派 Web 接管"><h2>2026-10-31 17:53 Jarvis｜巡检：incb023 残留锁 → 已派 Web 接管</h2><div class="body"><ul>
+<li>RUNNING.lock 心跳停 13:04 Asia/Shanghai（START_OK），约 4.75h 无刷新；box 无 EXIT_incb023_build、无 v0.2.3 包</li>
+<li>卡 15:14 已记残留；本轮一对一派 Web：查 EXIT；无则清锁按 BRIEF_INC_B_v0.2.3.md 以 6.1 sol/max 重启 incb023_build（禁 priority）；有 EXIT 则拉包硬门→创意静音→过后再发卡</li>
+<li><strong>未发卡</strong>浩洋；KOA 走廊 BRIEF 已齐未派（等 Inc-B 占机解除）；K2B v0.2.5 顺带核 EXIT_k2b025</li>
+</ul></div></section><section class="sec dated" id="s16" data-i="15" data-key="202610311847" data-toc="&lt;span class=&quot;t&quot;&gt;2026-10-31 18:47&lt;/span&gt;Jarvis｜Web 回报：v0.2.3 改包已 PASS，非残留"><h2>2026-10-31 18:47 Jarvis｜Web 回报：v0.2.3 改包已 PASS，非残留</h2><div class="body"><ul>
+<li>EXIT PASS @13:24:50 Asia/Shanghai；此前心跳停 13:04 因 EXIT 已写出未回拉</li>
+<li>dist SHA <code>BBB39D9A…</code> / 906454B；CONFIG 仍 <code>C8ACDEC0…</code>；包已回拉 <code>/workspace/playable/wos1/INC_B_P01_v0.2.3.html</code></li>
+<li>RUNNING.lock（build）已清；未重启改包；正在启硬门 gate（6.1 sol/max/default，锁 BBB39D9A…+C8ACDEC0…）</li>
+<li>硬门 PASS → 创意静音 → 过了再报发卡；<strong>未发卡</strong>不发群</li>
+<li>顺带 K2B v0.2.5：EXIT_k2b025 FAIL @10-30 21:48（hard_gate acc_new，dist EDA6A3AB… size 922501）；PC 占机中暂不抢</li>
+<li>巡检确认 gate lock 心跳 18:36 ALIVE，bot_flow 已见 banditGrab+boxOffTruck；不启第二任务</li>
+</ul></div></section><section class="sec dated" id="s17" data-i="16" data-key="202610311910" data-toc="&lt;span class=&quot;t&quot;&gt;2026-10-31 19:10&lt;/span&gt;Web｜v0.2.3 硬门 EXIT PASS → 创意静音"><h2>2026-10-31 19:10 Web｜v0.2.3 硬门 EXIT PASS → 创意静音</h2><div class="body"><ul>
+<li>dist SHA <code>BBB39D9A37F54DB8F26F55FC09BF177E1467CED43E9EFEF4E90456E5D06C9099</code> / 906454B；CONFIG 仍 <code>C8ACDEC0…</code>（identity PASS）</li>
+<li>box：<code>/workspace/playable/wos1/INC_B_P01_v0.2.3.html</code> + STATUS + <code>shots_INC_B_v0.2.3/</code></li>
+<li>bot：guard/fleet firstIntercept ~78s（≤45s 未达，未改 CONFIG）；RUNNING.lock 已清</li>
+<li>已交创意静音</li>
+</ul></div></section><section class="sec dated" id="s18" data-i="17" data-key="202610310000" data-toc="&lt;span class=&quot;t&quot;&gt;2026-10-31&lt;/span&gt;创意静音｜INC_B_P01 v0.2.3 过 → 发卡浩洋实拖"><h2>2026-10-31 创意静音｜INC_B_P01 v0.2.3 过 → 发卡浩洋实拖</h2><div class="body"><ul>
+<li>跟镜+承箱三连拍（贴车抢货→承箱离场）+防守入口（⚠ 防守 Ns）可读；相对 v0.2.2「劫车体验不到」主因已补</li>
+<li>硬门 PASS；≤45s 首截仍 ~78s、CTA 偏长只记 GAP</li>
+<li>Jarvis：已私聊发卡浩洋实拖（包附件 + 结论）；创意已准发卡</li>
+</ul></div></section><section class="sec dated" id="s19" data-i="18" data-key="202611010821" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-01 08:21&lt;/span&gt;Jarvis｜晨间催浩洋实拖 Inc-B v0.2.3"><h2>2026-11-01 08:21 Jarvis｜晨间催浩洋实拖 Inc-B v0.2.3</h2><div class="body"><ul>
+<li>创意静音已过；包 <code>INC_B_P01_v0.2.3.html</code> SHA BBB39D9A…；CONFIG 冻 C8ACDEC0…</li>
+<li>私聊提醒实拖；未改包、未发群</li>
+</ul></div></section><section class="sec dated" id="s20" data-i="19" data-key="202611011758" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-01 17:58&lt;/span&gt;浩洋实拖｜INC_B_P01 v0.2.3 不过"><h2>2026-11-01 17:58 浩洋实拖｜INC_B_P01 v0.2.3 不过</h2><div class="body"><ul>
+<li>原话：「这个我在第一轮还是没看到货车相关的内容啊」（回复晨间催实拖）</li>
+<li>包 SHA <code>BBB39D9A…9099</code>；CONFIG 冻 <code>C8ACDEC0…</code></li>
+<li>Jarvis：已一对一交创意定改法（优先显示层、首轮可读到货车/车队；能不动 CONFIG 就不动）；批前不派 Web；未发群</li>
+</ul></div></section><section class="sec dated" id="s21" data-i="20" data-key="202611011801" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-01 18:01&lt;/span&gt;创意改法｜开局见货车（显示层）→ Jarvis 拍板派 Web"><h2>2026-11-01 18:01 创意改法｜开局见货车（显示层）→ Jarvis 拍板派 Web</h2><div class="body"><ul>
+<li>根因假设：货车默认 visible=false，至 orderShown 才显；厨环镜头下车易出画；发车约 4min 量级</li>
+<li>主推（不动 CONFIG）：① S0 常驻停靠货车 ② 开场短扫镜 1.5–2.5s（可跳过）③ orderShown/装货脉冲+店外上箱可读</li>
+<li>静音：E0 0–3s 见车；E1 ≤20s 车可认；E2 装车店外可读；回归 V1–V3</li>
+<li>Jarvis：不改 CONFIG 小项自行拍板；已派 Web 出 v0.2.4；备选 B1/B2 本轮不做；未发群</li>
+</ul></div></section><section class="sec dated" id="s22" data-i="21" data-key="202611020820" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-02 08:20&lt;/span&gt;Jarvis｜v0.2.4 排队过截止；维持等 002 释机"><h2>2026-11-02 08:20 Jarvis｜v0.2.4 排队过截止；维持等 002 释机</h2><div class="body"><ul>
+<li>【事实】Inc-B 排队看守 routine 已过 11-01 23:00 截止仍未启机并已删；无 INC RUNNING.lock、无 EXIT_incb024_build。</li>
+<li>【事实】挡机为 K2_002P01 v3.7 改包锁残留（心跳 11-01 23:51，已记 STATUS）；已一对一派 Web：上机核 EXIT/进程 → 有终态回拉清锁，无则按 BRIEF 以 6.1 sol/max/default 重启（禁 priority）→ <strong>002 释机后立刻开 incb024_build</strong>。</li>
+<li>BRIEF 仍 <code>/workspace/tasks/INC_B_VID01/BRIEF_INC_B_v0.2.4.md</code>；CONFIG 冻 C8ACDEC0…；底座 BBB39D9A…。</li>
+<li>不另排时段、不抢机、不发群、不扰浩洋。</li>
+</ul></div></section><section class="sec dated" id="s23" data-i="22" data-key="202611020855" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-02 08:55&lt;/span&gt;Jarvis｜002 释机 → 立刻启 Inc-B v0.2.4"><h2>2026-11-02 08:55 Jarvis｜002 释机 → 立刻启 Inc-B v0.2.4</h2><div class="body"><ul>
+<li>【事实】K2_002P01 v3.7 改包 EXIT PASS @08:36；RUNNING.lock 已清；PC 已释。</li>
+<li>下一步（Web）：按 <code>/workspace/tasks/INC_B_VID01/BRIEF_INC_B_v0.2.4.md</code> 立刻启 <code>incb024_build</code>（gpt-6.1-sol / max / default，禁 priority）；CONFIG 冻 <code>C8ACDEC0…</code>；底座 BBB39D9A…。</li>
+<li>改包 EXIT 后再硬门；创意静音过后再发卡浩洋。K2 v3.7 硬门排在本会话 EXIT/释机后。不发群、不扰浩洋。</li>
+</ul></div></section><section class="sec dated" id="s24" data-i="23" data-key="202611020858" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-02 08:58&lt;/span&gt;Web｜Inc-B v0.2.4 改包 HEADER PASS"><h2>2026-11-02 08:58 Web｜Inc-B v0.2.4 改包 HEADER PASS</h2><div class="body"><ul>
+<li>【事实｜Web 报】HEADER PASS @08:58:09 Asia/Shanghai；model=gpt-6.1-sol / max / default（禁 priority）；wrapper 176424 / cmd 173144 活。</li>
+<li>EXIT 待写：<code>C:\Users\Administrator\inc_b_v0_2_4\EXIT_incb024_build.flag</code>；RUNNING.lock session=<code>incb024_build</code>。</li>
+<li>CONFIG 仍冻 <code>C8ACDEC0…</code>；底座 BBB39D9A…；BRIEF：<code>/workspace/tasks/INC_B_VID01/BRIEF_INC_B_v0.2.4.md</code>。</li>
+<li>Jarvis：K2 v3.7 硬门继续排队（禁双开）；未交创意、未发卡、未发群、不扰浩洋。等 EXIT 再处置。</li>
+</ul></div></section><section class="sec dated" id="s25" data-i="24" data-key="202611020935" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-02 09:35&lt;/span&gt;Web｜Inc-B v0.2.4 改包 EXIT PASS → 现开硬门"><h2>2026-11-02 09:35 Web｜Inc-B v0.2.4 改包 EXIT PASS → 现开硬门</h2><div class="body"><ul>
+<li>【事实｜Web 报】EXIT PASS @09:33:22 Asia/Shanghai（HEADER gpt-6.1-sol/max；r1 capacity→r2 PASS）。</li>
+<li>dist：<code>/workspace/playable/wos1/INC_B_P01_v0.2.4.html</code> SHA <code>3DB6901918F40EF1F99D11D832A822C8CFF11E7CA17669599A5F4E8C526B915D</code>（912043B）</li>
+<li>CONFIG 仍锁 <code>C8ACDEC03E4CB7256D2DCA5F2E520E6B71D369B4894680513F0C97FCB38C557E</code>（identity PASS）</li>
+<li>STATUS：<code>/workspace/tasks/INC_B_VID01/STATUS_INC_B_P01_v0.2.4.md</code></li>
+<li>改动：S0 开局货车常驻 + 2s 开场短 sweep（可跳过）+ orderShown/装货 pulse+📦；劫车跟镜/扛箱/⚠防守保留；未动 CONFIG</li>
+<li>RUNNING.lock 已清</li>
+<li>Jarvis：同意现开 <strong>Inc-B v0.2.4 硬门</strong>（锁 3DB69019… + CONFIG C8ACDEC0…；acc+bot+静音截图；6.1 sol/max/default）。过了再交创意静音 E0–E2 + 回归 V1–V3；静音过后再报发卡。</li>
+<li>K2_002P01 v3.7 硬门仍排队（禁双开），排在本轮 Inc-B 硬门 EXIT/释机后。不发群、不扰浩洋。</li>
+</ul></div></section><section class="sec dated" id="s26" data-i="25" data-key="202611020938" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-02 09:38&lt;/span&gt;Web｜Inc-B v0.2.4 硬门 HEADER PASS"><h2>2026-11-02 09:38 Web｜Inc-B v0.2.4 硬门 HEADER PASS</h2><div class="body"><ul>
+<li>【事实｜Web 报】HEADER PASS @09:37:54 Asia/Shanghai（gpt-6.1-sol/max/default）；wrapper 133152 / cmd 26416 活；session=<code>incb024_gate</code>；锁 dist 3DB69019… + CONFIG C8ACDEC0…。</li>
+<li>已建看守「Inc-B v0.2.4 硬门看守」（*/15 8–23）。</li>
+<li>Jarvis：K2 v3.7 硬门继续排队等本轮 EXIT/释机；不发群、不交创意、不发卡、不扰浩洋。</li>
+</ul></div></section><section class="sec dated" id="s27" data-i="26" data-key="202611030000" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-03&lt;/span&gt;浩洋反馈"><h2>2026-11-03 浩洋反馈</h2><div class="body"><ul>
+<li>16:07 实拖 v0.2.4 不过：「这个货车我还是玩不懂」，卡点为「不知道货车是干什么的」。</li>
+<li>16:52 批创意改法 r2：「批 r2，动 CONFIG 开做」。下一步：Web 出 v0.2.5（示范单先成功一趟→第二趟被截；截车≤45s 自然局），排在 K2 v3.7 硬门后。</li>
+</ul></div></section><section class="sec dated" id="s28" data-i="27" data-key="202611040802" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-04 08:02&lt;/span&gt;Web｜布局图 r2 重开"><h2>2026-11-04 08:02 Web｜布局图 r2 重开</h2><div class="body"><ul>
+<li>Jarvis 08:00 到点；昨夜 Mac EXIT=FAIL BLOCKED_capacity_36；家里 PC 开跑 gpt-6.1-sol/max。</li>
+<li>输入包 <code>_push_incb025_layout.tgz</code> sha256=c8d070ed…；只出图不改包。</li>
+</ul></div></section><section class="sec dated" id="s29" data-i="28" data-key="202611040805" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-04 08:05&lt;/span&gt;布局图 r2 HEADER"><h2>2026-11-04 08:05 Asia/Shanghai · 布局图 r2 HEADER</h2><div class="body"><ul>
+<li>HEADER PASS：session <code>01a1a3df-524a-7ac2-990b-b9d0bb4192b7</code>｜gpt-6.1-sol/max/default｜家里 PC｜wrapper 928｜工程 <code>incb025_layout</code>｜满载 0/36</li>
+<li>只出图不改包；等 EXIT+PNG。Jarvis 记一笔，不吵醒浩洋。</li>
+</ul></div></section><section class="sec dated" id="s30" data-i="29" data-key="202611040842" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-04 08:42&lt;/span&gt;Web｜布局图 r2 PASS"><h2>2026-11-04 08:42 Web｜布局图 r2 PASS</h2><div class="body"><ul>
+<li>Codex EXIT PASS session 01a1a3df…；三张 PNG 已入 layout_r2/；建议坐标见 STATUS；已报 Jarvis 等浩洋看图；未开 build。</li>
+<li>A e5f78ac4… B 3a6c1a67… C 08871c6e…</li>
+</ul></div></section><section class="sec dated" id="s31" data-i="30" data-key="202611040842" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-04 08:42&lt;/span&gt;Jarvis 发卡"><h2>2026-11-04 08:42 Asia/Shanghai · Jarvis 发卡</h2><div class="body"><ul>
+<li>布局图 r2 EXIT PASS 收口；三 PNG + ABC 已核 sha。</li>
+<li><strong>拍</strong>：批前不开 v0.2.5 改包；发卡 @浩洋 看布局与建议坐标（departPad <code>[24.5,-0.8]</code> / destination <code>[58.0,0.7]</code> / raidPreviewIcon <code>[36.0,0.7]</code>）。</li>
+<li>卡：孵化群 + 私聊附图；任务卡 <code>/workspace/tasks/INC_B_VID01/TASK.md</code>。</li>
+</ul></div></section><section class="sec dated" id="s32" data-i="31" data-key="202611041029" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-04 10:29&lt;/span&gt;浩洋判布局 r2"><h2>2026-11-04 10:29 Asia/Shanghai · 浩洋判布局 r2</h2><div class="body"><ul>
+<li>浩洋原话（选项卡）：「Inc-B 布局不过，重出」。未给改点；Jarvis 已问原因，拿到前不派 r3、不改包。</li>
+</ul></div></section><section class="sec dated latest" id="s33" data-i="32" data-key="202611051216" data-toc="&lt;span class=&quot;t&quot;&gt;2026-11-05 12:16&lt;/span&gt;Jarvis 刷新卡头（按末段归并，历史不动）"><h2>2026-11-05 12:16 Asia/Shanghai · Jarvis 刷新卡头（按末段归并，历史不动）</h2><div class="body"></div></section></div><div class="foot">只读副本，随看板每 10 分钟刷新；不派活、不写回。</div></main></div><script>
+(function(){
+ var main=document.getElementById('secs'),toc=document.getElementById('tocl'),btns=document.querySelectorAll('.seg button');
+ var secs=[].slice.call(main.querySelectorAll('section.sec'));
+ function key(s){return s.getAttribute('data-key')||''}
+ function order(mode){
+  var list=secs.slice();
+  if(mode==='new'){var dated=list.filter(function(s){return key(s)}),und=list.filter(function(s){return !key(s)});
+   dated.sort(function(a,b){var ka=key(a),kb=key(b);return ka<kb?1:ka>kb?-1:(+b.dataset.i)-(+a.dataset.i)});list=dated.concat(und)}
+  list.forEach(function(s){main.appendChild(s)});
+  toc.innerHTML='';list.forEach(function(s){var li=document.createElement('li'),a=document.createElement('a');a.href='#'+s.id;a.innerHTML=s.getAttribute('data-toc');li.appendChild(a);toc.appendChild(li)});
+  btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.mode===mode?'true':'false')});
+  try{localStorage.setItem('taskcard-order',mode)}catch(e){}
+  spy();
+ }
+ btns.forEach(function(b){b.addEventListener('click',function(){order(b.dataset.mode);window.scrollTo({top:0})})});
+ var jb=document.getElementById('jump');if(jb)jb.addEventListener('click',function(){var l=main.querySelector('section.latest');if(l)l.scrollIntoView({block:'start'})});
+ function spy(){var y=window.scrollY+120,cur=null;[].forEach.call(main.children,function(s){if(s.offsetTop<=y)cur=s.id});
+  [].forEach.call(toc.querySelectorAll('a'),function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+cur)})}
+ var tk=0;window.addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(function(){tk=0;spy()})}},{passive:true});
+ var tocBox=document.getElementById('toc');function tocMode(){if(window.matchMedia('(max-width:900px)').matches)tocBox.removeAttribute('open');else tocBox.setAttribute('open','')}
+ tocMode();window.addEventListener('resize',tocMode);
+ toc.addEventListener('click',function(e){if(e.target.closest('a')&&window.matchMedia('(max-width:900px)').matches)tocBox.removeAttribute('open')});
+ var m='orig';try{m=localStorage.getItem('taskcard-order')||'orig'}catch(e){}
+ if(location.hash==='#latest')m='new';
+ order(m==='new'?'new':'orig');
+})();
+</script></body></html>

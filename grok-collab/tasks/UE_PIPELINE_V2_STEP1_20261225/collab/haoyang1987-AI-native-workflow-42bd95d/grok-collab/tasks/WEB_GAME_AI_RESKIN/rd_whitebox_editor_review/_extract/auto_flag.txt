@@ -1,0 +1,43 @@
+# 'i.auto' total=14
+
+----- L176 -----
+J}function m(R){let J=!1,A=d(R);A===null?g(a,l):A&&A.isColor&&(g(A,1),J=!0);let j=i.xr.getEnvironmentBlendMode();j==="additive"?t.buffers.color.setClear(0,0,0,1,s):j==="alpha-blend"&&t.buffers.color.setClear(0,0,0,0,s),(i.autoClear||J)&&(t.buffers.depth.setTest(!0),t.buffers.depth.setMask(!0),t.buffers.color.setMask(!0),i.clear(i.autoClearColor,i.autoClearDepth,i.autoClearStencil))}function p(R,J){let A=d(J);A&&A.isCubeTexture?(c===void 0&&(c
+
+----- L176 -----
+();j==="additive"?t.buffers.color.setClear(0,0,0,1,s):j==="alpha-blend"&&t.buffers.color.setClear(0,0,0,0,s),(i.autoClear||J)&&(t.buffers.depth.setTest(!0),t.buffers.depth.setMask(!0),t.buffers.color.setMask(!0),i.clear(i.autoClearColor,i.autoClearDepth,i.autoClearStencil))}function p(R,J){let A=d(J);A&&A.isCubeTexture?(c===void 0&&(c=new at(new ki(1,1,1),new Pi({name:"BackgroundCubeMaterial",uniforms:tl(Ur.backgroundCube.uniforms),vertexShad
+
+----- L176 -----
+?t.buffers.color.setClear(0,0,0,1,s):j==="alpha-blend"&&t.buffers.color.setClear(0,0,0,0,s),(i.autoClear||J)&&(t.buffers.depth.setTest(!0),t.buffers.depth.setMask(!0),t.buffers.color.setMask(!0),i.clear(i.autoClearColor,i.autoClearDepth,i.autoClearStencil))}function p(R,J){let A=d(J);A&&A.isCubeTexture?(c===void 0&&(c=new at(new ki(1,1,1),new Pi({name:"BackgroundCubeMaterial",uniforms:tl(Ur.backgroundCube.uniforms),vertexShader:Ur.backgroundC
+
+----- L176 -----
+setClear(0,0,0,1,s):j==="alpha-blend"&&t.buffers.color.setClear(0,0,0,0,s),(i.autoClear||J)&&(t.buffers.depth.setTest(!0),t.buffers.depth.setMask(!0),t.buffers.color.setMask(!0),i.clear(i.autoClearColor,i.autoClearDepth,i.autoClearStencil))}function p(R,J){let A=d(J);A&&A.isCubeTexture?(c===void 0&&(c=new at(new ki(1,1,1),new Pi({name:"BackgroundCubeMaterial",uniforms:tl(Ur.backgroundCube.uniforms),vertexShader:Ur.backgroundCube.vertexShader,
+
+----- L8552 -----
+T}function g(v){let T=!1,M=f(v);M===null?m(a,o):M&&M.isColor&&(m(M,1),T=!0);let C=i.xr.getEnvironmentBlendMode();C==="additive"?e.buffers.color.setClear(0,0,0,1,r):C==="alpha-blend"&&e.buffers.color.setClear(0,0,0,0,r),(i.autoClear||T)&&(e.buffers.depth.setTest(!0),e.buffers.depth.setMask(!0),e.buffers.color.setMask(!0),i.clear(i.autoClearColor,i.autoClearDepth,i.autoClearStencil))}function S(v,T){let M=f(T);M&&M.isCubeTexture?(c===void 0&&(c
+
+----- L8552 -----
+();C==="additive"?e.buffers.color.setClear(0,0,0,1,r):C==="alpha-blend"&&e.buffers.color.setClear(0,0,0,0,r),(i.autoClear||T)&&(e.buffers.depth.setTest(!0),e.buffers.depth.setMask(!0),e.buffers.color.setMask(!0),i.clear(i.autoClearColor,i.autoClearDepth,i.autoClearStencil))}function S(v,T){let M=f(T);M&&M.isCubeTexture?(c===void 0&&(c=new pe(new ii(1,1,1),new Rn({name:"BackgroundCubeMaterial",uniforms:Ri(Ln.backgroundCube.uniforms),vertexShad
+
+----- L8552 -----
+?e.buffers.color.setClear(0,0,0,1,r):C==="alpha-blend"&&e.buffers.color.setClear(0,0,0,0,r),(i.autoClear||T)&&(e.buffers.depth.setTest(!0),e.buffers.depth.setMask(!0),e.buffers.color.setMask(!0),i.clear(i.autoClearColor,i.autoClearDepth,i.autoClearStencil))}function S(v,T){let M=f(T);M&&M.isCubeTexture?(c===void 0&&(c=new pe(new ii(1,1,1),new Rn({name:"BackgroundCubeMaterial",uniforms:Ri(Ln.backgroundCube.uniforms),vertexShader:Ln.backgroundC
+
+----- L8552 -----
+setClear(0,0,0,1,r):C==="alpha-blend"&&e.buffers.color.setClear(0,0,0,0,r),(i.autoClear||T)&&(e.buffers.depth.setTest(!0),e.buffers.depth.setMask(!0),e.buffers.color.setMask(!0),i.clear(i.autoClearColor,i.autoClearDepth,i.autoClearStencil))}function S(v,T){let M=f(T);M&&M.isCubeTexture?(c===void 0&&(c=new pe(new ii(1,1,1),new Rn({name:"BackgroundCubeMaterial",uniforms:Ri(Ln.backgroundCube.uniforms),vertexShader:Ln.backgroundCube.vertexShader,
+
+----- L8965 -----
+oup=null,i.stageAt=i.time,i.age=0,i.shopOpen=!1,i.order=null,i.trail=[],i.destination=null,i.replan=0;let e=Ut(i);if(i.history.push({action:e||"won",time:i.time,hp:i.hero.hp,army:Ea(i.allies).length}),!e){i.status="won",i.auto=!1,Ri(i,"晨湾远征胜利");return}if(e==="withdraw"&&(i.enemyTime=0,oi(i,"alert",i.role.red),Ri(i,"猩红蒸汽堡正在追击！")),e==="deposit"&&(i.depositTotal=i.gold,i.depositMoved=0,i.dawnAt=i.time,Ri(i,"靠台投币 · 金币送入营区")),e==="refit"&&(i.shopO
+
+----- L8965 -----
+,s)<5){i.doc.marchRevision>=3?Xr(i,r,s,e,3.7,2.7):ln(i,r,s,e,3.7,2.7);let l=Mi(r,s);l.gap<.35&&i.time>i.enemyTime&&(s.hp=Math.max(30,s.hp-35),DD(i,3),oi(i,"drill",l),i.enemyTime=i.time+.75)}}if(s.hp<=0&&(i.status="lost",i.auto=!1,Ri(i,"堡体失去动力")),i.doc.marchRevision>=4)for(let[l,o]of[...i.bodies.values()].filter(c=>c.marchRole==="small"&&c.active).entries()){if(Mi(o,s).gap<.38){o.moving=0;continue}let c=i.doc.objects.find(f=>f.id===o.id),h=o.p
+
+----- L8965 -----
+ime>=n.until&&(i.upgrades[n.key]=!0,n.key==="armor"&&(t.maxHp=145),n.key==="saw"&&(t.sawFitted=!0),oi(i,"grow",t),Ri(i,"已完成 · "+n.title),i.installing=null,i.swapTime=i.time+.3,tu(i).every(r=>i.upgrades[r[0]])&&ru(i))}if(i.auto&&i.shopOpen&&!i.installing&&i.time>i.swapTime){let n=tu(i).find(r=>!i.upgrades[r[0]]);n&&AD(i,n[0])}if(!i.shopOpen){let n=_n(i),r=i.sweepGroup&&n.filter(u=>u.harvestGroup===i.sweepGroup);r?.length?n=r:(i.sweepGroup=null
+
+----- L8965 -----
+);r?.length?n=r:(i.sweepGroup=null,i.doc.marchRevision>=4&&["reap","raid"].includes(Ut(i))&&n.some(u=>u.kind==="farm")&&(n=n.filter(u=>u.kind==="farm")));let s=Ut(i)==="encounter"&&i.role.green.state==="approaching";if((i.auto||i.sweepGroup)&&!i.order&&n.length&&!s&&!(i.time<i.flankUntil)){let u=n.reduce((d,m)=>Ge(t,d)<Ge(t,m)?d:m);Yo(i,u,u.id)}if(i.auto&&Ut(i)==="encounter"&&i.encounterHits>=2&&!i.exchangeStep){let u=zi(t,i.role.green),d=Ji(
+
+----- L8965 -----
+r(u=>u.kind==="farm")));let s=Ut(i)==="encounter"&&i.role.green.state==="approaching";if((i.auto||i.sweepGroup)&&!i.order&&n.length&&!s&&!(i.time<i.flankUntil)){let u=n.reduce((d,m)=>Ge(t,d)<Ge(t,m)?d:m);Yo(i,u,u.id)}if(i.auto&&Ut(i)==="encounter"&&i.encounterHits>=2&&!i.exchangeStep){let u=zi(t,i.role.green),d=Ji({...t,heading:u},2.2,0);Yo(i,d,null)&&(i.exchangeStep=!0,i.flankUntil=i.time+1.25)}if(i.auto&&Ut(i)==="duel"&&i.strike&&i.flankAt!
+
+----- L8965 -----
+>Ge(t,d)<Ge(t,m)?d:m);Yo(i,u,u.id)}if(i.auto&&Ut(i)==="encounter"&&i.encounterHits>=2&&!i.exchangeStep){let u=zi(t,i.role.green),d=Ji({...t,heading:u},2.2,0);Yo(i,d,null)&&(i.exchangeStep=!0,i.flankUntil=i.time+1.25)}if(i.auto&&Ut(i)==="duel"&&i.strike&&i.flankAt!==i.strike.time){let u=i.role.green,d=i.strike.az,m=Math.cos(d)*(t.x-u.x)-Math.sin(d)*(t.z-u.z)>=0?1:-1,p={x:u.x+Math.cos(d)*m*2.26-Math.sin(d)*.52,z:u.z-Math.sin(d)*m*2.26-Math.cos(

@@ -1,0 +1,20 @@
+K2_SCN01 v3e_r9_corridor_r1 PROMOTE phase R (verify mother + SELFCHECK). Tier: gpt-6.1-sol max.
+Roots: R=C:\Users\Administrator\k2_scn01 ; W=R\v3e_r9_corridor_r1 ; M=R\v3e_r9_build .
+If W\logs\PHASE_PROMOTE_C_DONE.flag missing: write W\SELFCHECK_PROMOTE.txt OVERALL=FAIL reason=phase_C_incomplete and stop.
+No Seedance, no process killing, no sleep/wait/polling. Blender only "--background --factory-startup" with logs in W\logs. Do not redesign corridor; verify only. Modules must remain unchanged.
+
+Steps:
+1. Hash M\K2_SCN01_assembled_v3e_r9.blend and M\K2_SCN01_modules_v3e_r9.blend into W\qa\promote_base_sha_after.json. Confirm modules == 17e241179ef0cd9b2159e9e69e403f71504fa2dcd8aa0c8245082ce009a5d399. Confirm assembled != old dd325ecd... (promoted). Confirm backup file still exists and still hashes to dd325ecd....
+2. Frozen route check: road objects / entry / spawn / wave markers still present vs W\qa\frozen_route_check.json from r1 (or re-probe). Write W\qa\frozen_route_check_promote.json pass/fail.
+3. Full collision audit on MOTHER assembled (not only working copy): animate/use the same walk path camera+agent if present (R1C_WALK_*), else recreate path from W\qa\corridor_layout.json stopping short of lock. Every frame BVH capsule vs walls/doors/furniture. hits=0, tight=0, min_clearance_m >=0.15. Write W\qa\collision_summary_promote.json + collision_frame_report_promote.csv.
+4. Optional short re-render (<=15s) W\qa\walkthrough_eye_promote.mp4 only if needed for evidence; otherwise reuse path stills. Update W\qa\path_overlay_walk_promote.png if easy.
+5. W\SHA256SUMS_PROMOTE.txt for: mother assembled, mother modules, backup assembled, promote working copy, collision json, SELFCHECK files.
+6. SELFCHECK -> W\SELFCHECK_PROMOTE.json + W\SELFCHECK_PROMOTE.txt (ASCII):
+   1 backup exists and SHA == dd325ecd...
+   2 mother modules unchanged 17e24117...
+   3 mother assembled promoted (new SHA, contains R1C_* objects)
+   4 collision hits=0 tight=0 min_clearance_m >=0.15 (report measured min)
+   5 frozen routes intact
+   6 modules_not_modified_reason recorded
+   OVERALL=PASS only if all pass.
+Final message: ASCII summary with OVERALL, new mother SHA, backup path, measured min clearance.

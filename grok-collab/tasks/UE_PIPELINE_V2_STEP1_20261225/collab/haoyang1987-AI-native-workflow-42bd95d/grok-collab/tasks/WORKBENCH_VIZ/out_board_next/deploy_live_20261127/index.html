@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BOARD_NEXT 现网换版复核 · 2026-11-27</title>
+  <style>
+    :root { --bg:#f6f4ef; --ink:#1b1e1c; --muted:#5c635f; --line:#d7d2c8; --ok:#1f6b46; --warn:#8a5a00; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:16px/1.55 "Noto Sans CJK SC","Noto Sans",sans-serif; color:var(--ink); background:var(--bg); }
+    main { max-width:1100px; margin:0 auto; padding:32px 24px 64px; }
+    h1 { font-size:28px; margin:0 0 8px; line-height:1.25; }
+    h2 { font-size:20px; margin:36px 0 12px; border-bottom:1px solid var(--line); padding-bottom:6px; }
+    .lede { color:var(--muted); margin:0 0 20px; }
+    .verdict { background:#fff; border:1px solid var(--line); border-left:6px solid var(--ok); padding:16px 18px; border-radius:8px; }
+    .tag { display:inline-block; font-size:12px; font-weight:700; letter-spacing:.04em; padding:2px 8px; border-radius:999px; margin-right:6px; }
+    .tag.ok { background:#e3f4ea; color:var(--ok); }
+    .tag.fact { background:#e8eef7; color:#1d3a66; }
+    .tag.note { background:#fff3d6; color:var(--warn); }
+    table { width:100%; border-collapse:collapse; background:#fff; }
+    th,td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+    th { background:#efece4; font-size:13px; }
+    code, .sha { font-family: ui-monospace, "Noto Sans Mono CJK SC", monospace; font-size:12px; word-break:break-all; }
+    figure { margin:0 0 22px; background:#fff; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+    figcaption { padding:10px 12px 14px; font-size:13px; color:var(--muted); }
+    figcaption strong { color:var(--ink); }
+    img { display:block; width:100%; height:auto; background:#0e1714; }
+    ul.tight li { margin:4px 0; }
+    a { color:#1a4f8b; }
+    .note { font-size:14px; color:var(--muted); }
+  </style>
+</head>
+<body>
+<main>
+  <h1>指挥台现网换版复核（v4 + 相对时间补丁）</h1>
+  <p class="lede">入口 <a href="https://board.haoyang-lab.org">https://board.haoyang-lab.org</a>。部署时间 2026-11-27 14:33:18 Asia/Shanghai。本包只做复核证据，不宣布已告知浩洋，也不宣布可反复对外传播。</p>
+
+  <section class="verdict">
+    <p><span class="tag ok">结论</span>已部署成功。Worker <code>ai-board</code> 自定义域仍为 board.haoyang-lab.org。Current Version ID：<strong>472d5842-8740-4fb7-9a12-d8a7b56618f4</strong>。</p>
+    <ul class="tight">
+      <li>真实数据：<code>schema_version=4</code>，<code>generated_at=2026-11-27T14:32:31+08:00</code>，任务 22。<code>data.json</code> SHA-256 <code>7a848cd1719b1880743bd2ad84909c51aadbdbb5a79a2a8e9b41e94bfbe8ae72</code>，不是夹具 <code>f6f87ba0…</code>，也不是 17:00 冻结时间。</li>
+      <li>页面为相对时间补丁：<code>snapshotNow()</code> / <code>generated_at</code>，部署的 index.html 不含 <code>Date.now()</code>，SHA 与补丁页一致 <code>b0799390c27b77390a824c4e2d4a8c8678906db0168b16f204ef6702ab4837a3</code>。</li>
+      <li>未改 Cloudflare Access、wrangler routes、<code>wrangler.jsonc</code>、crontab 10 分钟间隔。未扩大三个原定缺口。</li>
+      <li>现网受 Access 保护，盒上未登录直接打开会被 302 到 Cloudflare Access。截图改用与已部署字节相同的 <code>public/</code> 回环 HTTP，未改 Access，也未让浩洋再登录。</li>
+    </ul>
+  </section>
+
+  <h2>1. 版本与部署记录</h2>
+  <table>
+    <thead><tr><th>项</th><th>值</th></tr></thead>
+    <tbody>
+      <tr><td>入口</td><td><a href="https://board.haoyang-lab.org">https://board.haoyang-lab.org</a></td></tr>
+      <tr><td>Version ID</td><td><code>472d5842-8740-4fb7-9a12-d8a7b56618f4</code></td></tr>
+      <tr><td>部署时间</td><td>2026-11-27 14:33:18 Asia/Shanghai（refresh.log 记为 14:33:18 UTC+8）</td></tr>
+      <tr><td>数据生成</td><td><code>python3 s2/gen_board.py --root /workspace/tasks --out-dir build</code>，未传 <code>--now</code>；<code>generated_at=2026-11-27T14:32:31+08:00</code></td></tr>
+      <tr><td>s2/gen_board.py</td><td>SHA-256 <code>c67afcd8fb7ce824fc6c04c722061709811de3d022461b327683bd6555a78178</code></td></tr>
+      <tr><td>s2/index.html 与 public/index.html</td><td>SHA-256 <code>b0799390c27b77390a824c4e2d4a8c8678906db0168b16f204ef6702ab4837a3</code>（clock_fix 补丁页）</td></tr>
+      <tr><td>s2/render_cards.py</td><td>未改，仍为 <code>b0ef1c0ec0973d4ee014ebcead0e2cb229fbc3531c59d34d6dc4a8b141bb022e</code></td></tr>
+      <tr><td>public/data.json</td><td>SHA-256 <code>7a848cd1719b1880743bd2ad84909c51aadbdbb5a79a2a8e9b41e94bfbe8ae72</code>；schema 4；tasks 22</td></tr>
+      <tr><td>state_counts</td><td>异常 1；等你拍板 9；运行中 0；已完成 0；暂停 6；其他进行中 6</td></tr>
+      <tr><td>.last_deployed_hash</td><td><code>501f319ff26e2be2fe5cd474e265305414a557761f47498ca160047b6634c69c</code>（refresh.sh 同款规范化内容哈希）</td></tr>
+      <tr><td>换版前基线</td><td>备份于 <code>/workspace/side-tools/ai-board/s2.bak_pre_v4_20261127/</code>。当时现网已是 14:30:21 的 Version ID <code>6f56610c-45f9-4b56-b8da-149ca50484e5</code>（schema 3，generated_at=2026-11-27T14:30:10+08:00）。父端转述的 14:20:11 / <code>273520d5-…</code> 是更早一轮，其后 cron 又刷过一次，源 SHA 仍为旧版。</td></tr>
+      <tr><td>完整部署日志</td><td><a href="wrangler_deploy.full.log">wrangler_deploy.full.log</a></td></tr>
+    </tbody>
+  </table>
+
+  <h2>2. 相对时间抽查</h2>
+  <p>本趟真实数据里三机槽均为空闲（运行中 0），首页没有 <code>data-clock</code> 节点，因此页面上<strong>不会出现</strong>「已跑 / 心跳」文案。这与 occupancy 为空一致，不是判定失败，也没有因此改回 <code>Date.now()</code>。</p>
+  <table>
+    <thead><tr><th>检查</th><th>手算 / 源数据</th><th>页面实况</th><th>判定</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>快照钟</td>
+        <td>generated_at=2026-11-27T14:32:31+08:00</td>
+        <td>页眉「数据截至」为 2026-11-27 14:32:31。脚本含 <code>snapshotNow</code>，不含 <code>Date.now()</code>。</td>
+        <td><span class="tag ok">符合</span></td>
+      </tr>
+      <tr>
+        <td>首页机槽相对时间</td>
+        <td>三机 occupancy 均为 null，无 started_at / heartbeat_at 可显示</td>
+        <td>0 / 3 台在跑，三槽「空闲」，DOM 时钟节点 0 个。无「18 小时」残留。</td>
+        <td><span class="tag ok">符合（无占用，无相对时间文案）</span></td>
+      </tr>
+      <tr>
+        <td>残留锁手算（不进机槽）</td>
+        <td>K2_007A01 residual：started_at 2026-11-23T21:00:49，heartbeat_at 2026-11-23T21:01:49，对 generated_at 地板差 5370 分钟 → 「已跑 3 天」「心跳 3 天前」。与 data.json 的 heartbeat_age_min=5370 一致。因 occupies=false，按页面逻辑不应出现在机槽。</td>
+        <td>K2_007A01 在待拍板；L2 徽章「待拍板」，卫生项在课题提示。机槽未占用。</td>
+        <td><span class="tag ok">手算与数据一致；未误显示到机槽</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="note">generated_at 接近部署此刻，页眉时间看起来会像墙钟。抽查以手算和 DOM 对照为准：页眉等于 generated_at，脚本走 snapshotNow。未因「看起来像现在」改回 Date.now()。</p>
+
+  <h2>3. 真实数据下的页面（回环截图）</h2>
+  <p class="note">因 Access，盒上不能直接打开现网。下列 PNG 来自 <code>127.0.0.1</code> 上的 <code>public/</code>，index/data SHA 与已部署字节相同。视口 1440×1100，Chrome <code>--headless=new --no-sandbox</code>。</p>
+
+  <figure>
+    <img src="screenshots/01_home_full.png" alt="现网真实数据首页全貌">
+    <figcaption>
+      <strong>01 首页全貌</strong> — 三机空闲，严格真异常 1（WORKBENCH_VIZ EXIT FAIL），待你出场。<br>
+      SHA-256 <code>c39a0c9733c68f0fd6dea529d626c8cfef941ec9ef1556f7bb9667465463eee1</code>
+    </figcaption>
+  </figure>
+  <figure>
+    <img src="screenshots/02_home_machines.png" alt="三机槽均空闲">
+    <figcaption>
+      <strong>02 三机槽</strong> — 0 / 3 台在跑，全部空闲。<br>
+      SHA-256 <code>18d60262a5ea5aa78a230882e06ea00781d742903f7144e7c58d9e587fdfb333</code>
+    </figcaption>
+  </figure>
+  <figure>
+    <img src="screenshots/03_home_alerts.png" alt="严格真异常 WORKBENCH_VIZ">
+    <figcaption>
+      <strong>03 严格真异常</strong> — WORKBENCH_VIZ：「最新有效 EXIT 为 FAIL，尚无更新结果」。指向换版前公司 PC 的 BOARD_NEXT FAIL 封存 EXIT，不是本趟部署失败。<br>
+      SHA-256 <code>0d95021b5bf9efa0974b52e7c7d513f55233aed7aacd7867d6d9b94caca0f5bc</code>
+    </figcaption>
+  </figure>
+  <figure>
+    <img src="screenshots/04_home_waiting.png" alt="待你出场队列">
+    <figcaption>
+      <strong>04 待你出场</strong> — 待拍板 7、待验收 2。队列区域可滚动，截图可见前列；DOM 完整 id 见 <a href="dom_probe.json">dom_probe.json</a>。<br>
+      SHA-256 <code>bdbaf00f5d74e945834e9cd8473e2fdf42a696c2a1d7774b8bd3c37b8d460f0d</code>
+    </figcaption>
+  </figure>
+  <figure>
+    <img src="screenshots/05_l2_WORKBENCH_VIZ.png" alt="L2 WORKBENCH_VIZ 异常卡">
+    <figcaption>
+      <strong>05 L2</strong> — <code>#/t/WORKBENCH_VIZ</code>，徽章「异常」。轨迹记录公司 PC BOARD_NEXT FAIL。<br>
+      SHA-256 <code>e4eb975c822e875a4274dbe1814f7af5227a74c4265428106ff68a8fb0cb3ac1</code>
+    </figcaption>
+  </figure>
+  <figure>
+    <img src="screenshots/06_l2_K2_007A01.png" alt="L2 K2_007A01 待拍板">
+    <figcaption>
+      <strong>06 L2</strong> — <code>#/t/K2_007A01</code>，徽章「待拍板」（卫生项，未进首页红灯）。<br>
+      SHA-256 <code>019c385052179cbda78843d6d4932356770cb00d121354d8e8a66dd9efab9564</code>
+    </figcaption>
+  </figure>
+
+  <h2>4. 范围与现网可达性</h2>
+  <ul>
+    <li><span class="tag fact">事实</span>现网直接打开：HTTPS 302 至 <code>proud-recipe-1817.cloudflareaccess.com</code> 登录页。未改 Access。</li>
+    <li><span class="tag fact">事实</span>换版只用了 company_pc 的 gen_board.py 与 clock_fix 的 index.html。未部署夹具 data.json。未用家里电脑，未查 GPU。</li>
+    <li><span class="tag fact">事实</span>操作期间占用 <code>/tmp/ai-board.lock</code>（与 refresh.sh 同一把 flock），避免 cron 夹在半更新状态。</li>
+    <li>备份未覆盖 <code>s2.bak_pre_s3_20261105_142435</code>。已部署快照另存在本包 <a href="deployed_snapshot/data.json">deployed_snapshot/</a>，以免后续 10 分钟刷新覆盖后无法对证。</li>
+  </ul>
+  <p>SHA 清单见 <a href="SHA256SUMS.txt">SHA256SUMS.txt</a>。备份说明见 <a href="BASELINE.md">BASELINE.md</a>。</p>
+</main>
+</body>
+</html>

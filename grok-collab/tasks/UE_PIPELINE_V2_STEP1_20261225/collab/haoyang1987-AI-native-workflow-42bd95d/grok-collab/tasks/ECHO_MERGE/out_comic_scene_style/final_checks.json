@@ -1,0 +1,123 @@
+{
+  "result": "PASS",
+  "checked_at_utc": "2026-11-14T13:31:02.475215+00:00",
+  "checks": [
+    {
+      "check": "输入 BRIEF、底座 zip 和参考 SHA",
+      "result": "PASS",
+      "details": {
+        "brief": "1479d58af14c8329cf67e578c7cb9458dbccd728054f7e7df886c3e84ce2e23d",
+        "zip": "69956cac92268affe44bb90e1b38f5582251e92562a76564b7a25f5a76de0625",
+        "reference": "一致"
+      }
+    },
+    {
+      "check": "全站清单、最小文件范围与全部冻结字节",
+      "result": "PASS",
+      "details": {
+        "files": 416,
+        "unchanged": 412,
+        "changed": [
+          "app.mjs",
+          "styles.css",
+          "views/render.mjs"
+        ],
+        "added": [
+          "views/comic-scene.mjs"
+        ],
+        "removed": [],
+        "webp_identical": 390,
+        "frozen": {
+          "content/s4c_words.json": "4782c32523ba0df2fc65ab0e79828b9456bca149abb07921b7de45076aac3107",
+          "content/s4c_topics_taxonomy.json": "42912e87c6068dafbe0f036efd87daa2dcf9e4a37d59e733f65559cd2e010b2a",
+          "content/comics_s4d.json": "57f1dc072c58d64ffec8f9c7ae11d64b789311af3a26b0a81d422813b8d42f2d",
+          "comics_webp/bikao/page_001.webp": "bf0ebddadf8dbb116cb639ee91b8f98e3ab53358d122d6ab14497d72f4a88a60",
+          "index.html": "281d1f5c1db0e014231fbcc69187dd339d85f1fc69e3cb76a04401f67ee2a96e",
+          "build.sha256": "8af14d6e008ebe1e557bf2b1041836f9edd7d5d3cdeb0f3fef3849a313084686"
+        }
+      }
+    },
+    {
+      "check": "实际补丁回放四文件与最终交付一致",
+      "result": "PASS",
+      "details": {
+        "count": 4,
+        "report": "out/patch_verification.json"
+      }
+    },
+    {
+      "check": "最终副本与预览器 Node 语法检查",
+      "result": "PASS",
+      "details": {
+        "files": [
+          "app.mjs",
+          "views/render.mjs",
+          "views/comic-scene.mjs",
+          "out/preview.mjs"
+        ]
+      }
+    },
+    {
+      "check": "已执行浏览器测试与输出目录本地服务实测",
+      "result": "PASS",
+      "details": {
+        "browser_groups": 14,
+        "supplement_groups": 3,
+        "http_files": 11,
+        "english_before_after_sha256": "ee79c0b8df33dab3c2c39f773799554fef2b964556e75526b1a85e2293e63ed8"
+      }
+    },
+    {
+      "check": "真实截图与已完成图像复核证据",
+      "result": "PASS",
+      "details": {
+        "screenshots": 18,
+        "board": 1,
+        "scope": "Codex 查看，不代表用户人工批准"
+      }
+    },
+    {
+      "check": "三个 skill 加载/应用与映射边界证据",
+      "result": "PASS",
+      "details": {
+        "skills": [
+          {
+            "path": "in/skills/ui-ux-pro-max/SKILL.md",
+            "sha256": "1bdfb422c97d5e813768af422750882b71ff1554978da0b8a43c95de242765f7",
+            "characters": 16597
+          },
+          {
+            "path": "in/skills/redesign-existing-projects/SKILL.md",
+            "sha256": "98ad3e5b051bfb71b2795f7e8a6aa0d32b51ee095606c098a4b2822ac07926c9",
+            "characters": 15032
+          },
+          {
+            "path": "in/skills/canvas-design/SKILL.md",
+            "sha256": "a1f288079624402f30682753c1d43920b6664785698d21d3e7aa197450a6448b",
+            "characters": 11937
+          }
+        ],
+        "precise_coordinates": false,
+        "mapped_words": 6468,
+        "gap": 515
+      }
+    },
+    {
+      "check": "本轮临时浏览器配置与缓存清理",
+      "result": "PASS",
+      "details": {
+        "removed": 11,
+        "logs": "work/browser_run_logs/"
+      }
+    },
+    {
+      "check": "最终状态报告、独立核对与编码",
+      "result": "PASS",
+      "details": {
+        "status": "out/STATUS_COMIC_SCENE_STYLE.md",
+        "peer": "out/status_review.md",
+        "encoding": "UTF-8 无 BOM"
+      }
+    }
+  ]
+}

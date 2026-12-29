@@ -1,0 +1,40 @@
+{
+  "time": "2026-11-25T19:40:51+08:00",
+  "native_transfer": {
+    "success": true,
+    "attempts": 1,
+    "archive_sha256": "54219efb3384182212a56243a789b492cc84e992b120506952fd2689dbc8372a",
+    "bytes": 2600455
+  },
+  "pc_preflight": {
+    "effective_user": "Administrator",
+    "codex_home": "C:\\Users\\Administrator\\.codex",
+    "T3_directory_existed": false,
+    "T2_directory_existed": false,
+    "free_memory_kib": 18978156,
+    "disk_free_bytes": 347710271488,
+    "strategy_lock_state": "completed",
+    "strategy_lock_pids_dead": [
+      13076,
+      52508
+    ],
+    "available_model": "gpt-6.2-astra",
+    "available_effort": "ultra"
+  },
+  "preheader_failure": {
+    "runner_pid": 29492,
+    "time": "2026-11-25T19:39:46+08:00",
+    "reason": "runner dispatch BRIEF_MODIFY.md typo; actual BRIEF.md",
+    "model_session_created": false,
+    "preserved_remote_suffix": ".prev_preheader_typo"
+  },
+  "correction": {
+    "scope": "仅runner文档引用；不改已批配置、不重建任务",
+    "runner_sha256": "178daac51ee15f5ab61e5c71b7236434332334874ef06c8f0ffeecaf3b5bd3d0",
+    "pc_runner_pid": 25448,
+    "config_sha256": "90f61c67fe504c87a9a97a12175599a48a90c1f75df4ec43c38de57ec270862e"
+  },
+  "header_state": "pending actual native read",
+  "machineId": "d812de87-cbd5-4df2-999c-d02ba6616ca1",
+  "workdir": "C:\\Users\\Administrator\\codex-runs\\006_gameplay_v03_T3"
+}

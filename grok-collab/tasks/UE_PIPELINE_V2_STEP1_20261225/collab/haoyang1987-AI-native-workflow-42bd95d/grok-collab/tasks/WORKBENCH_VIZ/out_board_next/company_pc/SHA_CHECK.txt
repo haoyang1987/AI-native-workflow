@@ -1,0 +1,16 @@
+BOARD_NEXT 公司 PC 截止看守收口 SHA 抽查
+time=2026-11-26 约 20:55 Asia/Shanghai
+source=C:\Users\Administrator\codex-runs\board_next
+dest=/workspace/tasks/WORKBENCH_VIZ/out_board_next/company_pc
+session=01a21797-0ec4-73a0-86a4-cde27355f0a7
+EXIT first line=BOARD_NEXT FAIL
+EXIT sha256=2df34eec2e59b9bc3f433834af1ce0f5bf47b8956e5e1bc748f7c1177d0e48a6
+STATUS.md sha256=5bec9f070ee94ceae733eb022a056dc2e2183f7eb8e795a66e9ca3ae72649273
+RUNNER_DONE.txt sha256=7401b7b42b0989908c2903c367f00bc8d8b5ff0f3d306b8d39ce00a42d962108
+board_next.runner.log sha256=08924235c35af34ba069f00ff7dedbb5a0f53780fd4a4b3114ff24d26dbd7b7d
+codex_r1.last.md sha256=99e796f1ea05977436ec3f31e0142c217c18d785c0a497bc74cbc14d99e9e7d4
+codex_r1.stdout.log sha256=c9a65c41d116437c9662ad515cf49dbbf0371264c43a17298c783cc358c1dbd8
+HEADER_OK.txt sha256=4dbd572564278ec2dd965ce76d77694e9c0a4a97f129f403f5edb8e3c216be84
+STATUS_runner.md sha256=661f9c864a4c8dcc65afb28ba20909b2407486f9957151d0f5f766b2aa0352c5
+check=EXIT 25 条 evidence 全部与 box 重算 SHA 一致；另 6 个 runner/EXIT 文件与公司 PC certutil 一致；mismatch=0 missing=0
+note=未改写 RUNNING_BOARD_NEXT.lock（仅复制 snapshot）；未杀会话、未重开、未部署、未再试家里 PC。
