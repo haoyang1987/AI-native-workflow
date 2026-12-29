@@ -1,11 +1,11 @@
-"""本机编号台账。正式号仅按调用方提供的值回填。"""
+"""本机编号台账。正式编号等叫号 skill 自动回填。"""
 import json
 import re
 from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path
 
-from .config import is_placeholder, pick
+from .config import pick
 from .local import atomic_json, local_path
 
 
@@ -16,8 +16,8 @@ ASSET = re.compile(r"(?P<base>[^\W_]+(?:_[^\W_]+)*-(?P<date>[0-9]{8})-[0-9]{2})"
 
 def add_arguments(parser):
     parser.add_argument("--asset-id", required=True, help="项目-YYYYMMDD-两位序号，可附轮次和画幅")
-    parser.add_argument("--material-number", help="企业系统返回的正式叫号")
-    parser.add_argument("--material-id", help="企业系统返回的素材编号")
+    parser.add_argument("--material-number", help="预留，不手工填写")
+    parser.add_argument("--material-id", help="预留，不手工填写")
     parser.add_argument("--ledger", help="本机台账 JSON，默认取 ledger_path 或当前目录 ue_mat_ledger.json")
     parser.add_argument("--dry-run", action="store_true", help="校验并预览，不写台账")
 
@@ -37,14 +37,14 @@ def base_id(value):
 
 
 @contextmanager
-def writing(path):
+def writing(path, label="台账"):
     # 原子替换保护读取；独占锁覆盖读取到替换的全过程，避免并发回填丢失。
     path.parent.mkdir(parents=True, exist_ok=True)
     lock = path.with_name(path.name + ".lock")
     try:
         handle = lock.open("x")
     except FileExistsError:
-        raise ValueError("台账被锁定，请核查其他写入任务：" + str(lock)) from None
+        raise ValueError(label + "被锁定，请核查其他写入任务：" + str(lock)) from None
     try:
         with handle:
             yield
@@ -78,18 +78,6 @@ def update(args, path):
     if row is None:
         row = dict(asset_id=key, material_number=None, material_id=None, variants=[])
         rows.append(row)
-    for field in ("material_number", "material_id"):
-        value = getattr(args, field)
-        if value is None:
-            continue
-        if is_placeholder(value) or any(c.isspace() for c in value):
-            raise ValueError(field + " 不能为空、含空白或使用占位符")
-        old = row.get(field)
-        if old is not None and old != value:
-            raise ValueError("%s 的 %s 冲突，已登记 %s，收到 %s，未写入" % (key, field, old, value))
-        if old is None:
-            row[field] = value
-            changed = True
     if args.asset_id != key and args.asset_id not in row["variants"]:
         row["variants"].append(args.asset_id)
         changed = True
@@ -102,6 +90,8 @@ def update(args, path):
 
 
 def run(args, cfg):
+    if args.material_number or args.material_id:
+        raise ValueError("正式编号仅预留，等正式叫号 skill 自动回填，不手工填写")
     target = pick(args.ledger, cfg, "ledger_path") or Path.cwd() / "ue_mat_ledger.json"
     path = local_path(target, cfg)
     if args.dry_run:

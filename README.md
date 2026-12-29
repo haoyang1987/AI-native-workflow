@@ -55,10 +55,10 @@ flowchart TB
 
   subgraph UE["UE 制作线 · Codex · 公司 PC"]
     direction TB
-    spec["规格卡<br/>浩洋确认"]
-    sketch["场景示意图<br/>浩洋选定场景"]
-    layout["短试片 / layout<br/>合看风格和战斗节奏 · 浩洋认可"]
-    film["约 45 秒成片<br/>浩洋确认 · 画面锁定"]
+    spec["规格卡<br/>制作人自行确认"]
+    sketch["场景示意图<br/>制作人选定场景"]
+    layout["短试片 / layout<br/>制作人确认风格和战斗节奏"]
+    film["约 45 秒成片<br/>制作人确认 · 画面锁定"]
     audio["配音效与 BGM<br/>默认不加人声配音"]
     sizes["三尺寸 9:16 / 16:9 / 1:1<br/>UE 原生重渲，不裁切"]
     spec --> sketch --> layout --> film --> audio --> sizes
@@ -121,7 +121,7 @@ flowchart TB
   style REPO fill:#f8fafc,stroke:#94a3b8,color:#0f172a
 ```
 
-图中 UE 制作线的「规格卡」是 2026-12-25 定的 UE 流程第二次修正：下一条新 UE 素材起，示意图之前先交一页规格卡给浩洋确认。
+每条 UE 素材由制作人负责。示意图前先填一页[规格卡](workflow/lines/ue-spec-card.md)，过程改动由制作人自行确认，不加抽查。试点看首条成片耗时、每步返工轮数、卡点数和制作人打分。正式叫号 skill 接入后再看投放结果对同期。
 
 | 想知道 | 看 |
 |---|---|

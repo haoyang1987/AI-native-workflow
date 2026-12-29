@@ -19,16 +19,14 @@ HERE = Path(__file__).resolve().parent.parent
 KNOWN_KEYS = {
     "member_alias": ("制作人代号", False),
     "ue_editor_path": ("本机 UE 编辑器可执行文件", False),
-    "asset_library_root": ("本机 UE 资产库根目录", False),
     "nas_readonly_source": ("NAS 只读资产源（KOA 工程压缩包）", True),
-    "nas_writable_index_root": ("NAS 可写资产库和日志区", True),
+    "nas_writable_index_root": ("缩略图映射和共享状态表目录，不存资产", True),
     "local_temp_project_dir": ("本机临时解压工程目录（按本机剩余空间大的本地盘填写，不放 NAS）", True),
     "output_root": ("成片输出目录", False),
     "repo_root": ("工作流仓库本机克隆目录", False),
     "usage_logs_branch": ("使用记录分支", False),
     "usage_logs_remote": ("使用记录远端名", False),
     "skill_install_dir": ("ue-material skill 安装目录", False),
-    "skill_version": ("skill 版本", False),
 }
 
 DEFAULTS = {

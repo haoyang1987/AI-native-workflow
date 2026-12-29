@@ -1,5 +1,5 @@
-"""ue-mat doctor：环境体检。逐项输出 OK / WARN / FAIL。"""
-import json
+"""ue-mat doctor：环境体检。逐项输出 PASS / OK / WARN / FAIL。"""
+import re
 import os
 import platform
 import shutil
@@ -7,7 +7,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from . import config as C
+from . import VERSION, config as C
 
 OK, WARN, FAIL = "OK", "WARN", "FAIL"
 
@@ -49,9 +49,23 @@ def _tool_version(cmd, args):
         return exe, ""
 
 
+def version_check(path):
+    """比对实际安装的 skill 展示行与 CLI 版本，忽略旧配置残留版本。"""
+    try:
+        doc = path.read_text(encoding="utf-8-sig")
+    except (OSError, UnicodeError):
+        doc = ""
+    found = re.findall(r"^skill 版本：`([^`\n]+)`[ \t]*$", doc, re.M)
+    ok = found == [VERSION]
+    detail = "skill %s / CLI %s" % (found[0] if len(found) == 1 else "缺失或重复", VERSION)
+    if not ok:
+        detail += "，请按团队包重新更新整个 ue-material 目录，再运行 doctor"
+    return ("PASS" if ok else FAIL, "skill 与 CLI 版本一致性", detail)
+
+
 def run(cfg, cfg_path, cfg_source, cfg_err, overrides=None):
     overrides = overrides or {}
-    rows = []
+    rows = [version_check(C.HERE / "SKILL.md")]
 
     def add(status, item, detail):
         rows.append((status, item, detail))
@@ -69,7 +83,7 @@ def run(cfg, cfg_path, cfg_source, cfg_err, overrides=None):
 
     if cfg_path is not None and not cfg_err:
         for key, (label, required) in C.KNOWN_KEYS.items():
-            if key in ("usage_logs_branch", "usage_logs_remote", "skill_version"):
+            if key in ("usage_logs_branch", "usage_logs_remote"):
                 continue
             val = overrides.get(key) or cfg.get(key)
             if key not in cfg and not overrides.get(key):
@@ -105,15 +119,17 @@ def run(cfg, cfg_path, cfg_source, cfg_err, overrides=None):
 
     wr = overrides.get("nas_writable_index_root") or C.pick(None, cfg, "nas_writable_index_root")
     if not wr:
-        add(FAIL, "NAS 可写资产库区", "未配置 nas_writable_index_root")
+        add(FAIL, "缩略图映射和共享状态表", "未配置 nas_writable_index_root")
     else:
         p = Path(wr).expanduser()
-        if p.exists():
-            add(OK, "NAS 可写资产库区", "可达：" + str(p))
+        if ro and (p.resolve() == ro.resolve() or ro.resolve() in p.resolve().parents):
+            add(FAIL, "缩略图映射和共享状态表", "共享目录不能位于只读资产源内")
+        elif p.is_dir():
+            add(OK, "缩略图映射和共享状态表", "可达：" + str(p))
         elif p.parent.exists():
-            add(WARN, "NAS 可写资产库区", "目录尚不存在，上级目录可达：" + str(p))
+            add(WARN, "缩略图映射和共享状态表", "目录尚不存在，上级目录可达：" + str(p))
         else:
-            add(FAIL, "NAS 可写资产库区", "路径不可达：" + str(p))
+            add(FAIL, "缩略图映射和共享状态表", "路径不可达：" + str(p))
 
     tmp = overrides.get("local_temp_project_dir") or C.pick(None, cfg, "local_temp_project_dir")
     if not tmp:
@@ -196,5 +212,5 @@ def format_rows(rows):
     n_fail = sum(1 for r in rows if r[0] == FAIL)
     n_warn = sum(1 for r in rows if r[0] == WARN)
     lines.append("")
-    lines.append("体检结果：OK %d，WARN %d，FAIL %d" % (len(rows) - n_fail - n_warn, n_warn, n_fail))
+    lines.append("体检结果：PASS/OK %d，WARN %d，FAIL %d" % (len(rows) - n_fail - n_warn, n_warn, n_fail))
     return "\n".join(lines), n_fail, n_warn

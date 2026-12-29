@@ -1,4 +1,7 @@
 {
+  "schema_version": 2,
+  "_comment": "正式叫号 skill 接入后自动回填 material_id，当前留空，不手工填。skill_version 由工具写入。下方仅为示例，按实际确认节点逐条填写，每个问题记一次规则编号。",
+  "material_id": "",
   "member_alias": "<your_alias>",
   "date": "YYYY-MM-DD",
   "project": "K2",
@@ -20,11 +23,25 @@
     "final": 0
   },
   "duration_minutes": 0,
+  "referenced_rule_ids": ["CP-02", "UE-16"],
+  "tested_hypothesis": "让主角和目标同框，能否让观众更早看懂行动目的？",
+  "confirmation_nodes": [
+    {
+      "stage": "layout",
+      "ai_suggestions": ["拉远镜头", "缩短停顿"],
+      "selected_suggestions": ["拉远镜头"],
+      "actual_changes": [
+        {"param": "camera_distance", "old_value": 800, "new_value": 960}
+      ],
+      "reason_category": "构图"
+    }
+  ],
+  "qc_rule_ids": ["UE-16"],
+  "ai_rule_ids": ["CP-02"],
   "qc_summary": "<自动检查和 AI 看片的简要结果>",
   "outcome": "pass",
   "blockers": [
     "<卡在哪里，或人工改了什么>"
   ],
-  "lesson_learned": "<一条经验或坑>",
-  "skill_version": "0.1.0"
+  "lesson_learned": "<一条经验或坑>"
 }

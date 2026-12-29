@@ -1,8 +1,8 @@
-<#
+﻿<#
 .SYNOPSIS
   安装或更新 ue-material skill。
 .DESCRIPTION
-  从 haoyang1987/AI-native-workflow 的 main 分支取最新的 .agents/skills/ue-material/，
+  只认团队包的版本。默认使用本地包，或用 -Ref 指定对应的仓库发布引用，
   复制到本机 Codex skills 目录（默认 %USERPROFILE%\.agents\skills\ue-material）。
   已有的 local.config.json 会保留，不会被覆盖。
   也可以用 -SourceDir 指定已经拿到的团队包目录，从本地安装。
@@ -11,7 +11,7 @@
 #>
 param(
     [string]$RepoUrl = "https://github.com/haoyang1987/AI-native-workflow.git",
-    [string]$Ref = "main",
+    [string]$Ref = "",
     [string]$DestRoot = (Join-Path $HOME ".agents\skills"),
     [string]$SourceDir = ""
 )
@@ -31,6 +31,7 @@ function Get-SkillVersion([string]$dir) {
 
 $tmp = $null
 try {
+    if (-not $SourceDir -and -not $Ref) { $SourceDir = $PSScriptRoot }
     if ($SourceDir) {
         $src = $SourceDir
         if (Test-Path (Join-Path $src ".agents\skills\$SkillName")) {
@@ -54,6 +55,15 @@ try {
         throw "来源目录里没有 SKILL.md：$src"
     }
 
+    if ([IO.Path]::GetFullPath($src) -eq [IO.Path]::GetFullPath($Dest)) {
+        throw "请从解压后的团队包执行，或用 -SourceDir 指定团队包目录。"
+    }
+    $cli = Join-Path $src "ue_mat_lib\__init__.py"
+    $version = Get-SkillVersion $src
+    if ($version -eq "未知" -or -not (Test-Path $cli) -or
+        -not (Select-String -LiteralPath $cli -Pattern ('^VERSION = "' + [regex]::Escape($version) + '"$') -Encoding UTF8)) {
+        throw "skill 与 CLI 版本缺失或不一致，请按团队包重新更新。"
+    }
     $before = Get-SkillVersion $Dest
     $saved = $null
     if (Test-Path $LocalConfig) {

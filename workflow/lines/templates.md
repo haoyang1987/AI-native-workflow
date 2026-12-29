@@ -7,16 +7,16 @@
 | 组成 | 网页线（`playable-core`） | UE 线 |
 |---|---|---|
 | 骨架 | `rules.js`，导出 `createState`、`update`、`bot`、`scene` | Python 脚本：`build_scene.py` 搭场景，`sequence.py` 放镜头和节奏，`render.py` 用命令行调用 Movie Render Queue 出片 |
-| 基础规格 | `game.spec.json` | `template.json`：测过的 UE 版本、需要的插件、底图在资产库里的路径 |
+| 基础规格 | `game.spec.json` | `template.json`：测过的 UE 版本、需要的插件、底图的套件编号 |
 | 参数表 | `params.schema.json` | `params.schema.json` |
-| 资产 | 内嵌 GLB（`tools/packages/asset-pack` 编译） | `assets.json`：引用公司 PC 资产库里的路径。资产文件不进 git |
+| 资产 | 内嵌 GLB（`tools/packages/asset-pack` 编译） | `assets.json`：只引用 NAS 套件编号。资产文件和内网路径不进 git |
 | 录制 | 种子、bot 走法或输入轨迹、剪辑表、画幅 | 镜头预设、节拍时间点、画幅 |
 | 变体样例 | `variants/*.json`，至少 3 份 | `examples/*.params.json`，至少 3 份 |
 | 说明卡 | `README.md`，按[模板说明卡](../../templates/template-card.md)写 | 同左 |
 
 目录：`tools/material-templates/web/<模板号>/`、`tools/material-templates/ue/<模板号>/`。模板号格式 `T-<线路>-<玩法>`，例 `T-WEB-gate-runner`、`T-UE-castle-siege`。
 
-UE 模板不存场景文件（`.umap`、`.uasset`）：新版本保存的文件旧版本打不开，资产也不能离开公司 PC。脚本在目标机器上用资产库现场搭场景。
+UE 模板不存场景文件（`.umap`、`.uasset`）：新版本保存的文件旧版本打不开，资产只在 NAS。每人申请对应目录权限后直接用，脚本按配置解析套件，在本机临时工程搭场景。
 
 ## 输出规格
 
@@ -48,7 +48,7 @@ UE 模板不存场景文件（`.umap`、`.uasset`）：新版本保存的文件�
 |---|---|---|---|---|---|
 | L0 皮肤 | 配色、材质、角色外观 | spec 的 `skin` | 换材质实例、角色 | 不改 | 不用 |
 | L1 数值 | 数量、血量、速度、倍数 | spec 的 `rules` 里的数值 | 兵力、敌人数量、节奏时长 | 改 | 在预批范围内不用；超出要浩洋批，见下节 |
-| L2 布局 | 节点、站位、路线 | spec 的 `nodes`、`rooms` 等 | 阵型、路线点 | 改 | 套用模板已有布局不用；新布局先出布局示意图交浩洋看 |
+| L2 布局 | 节点、站位、路线 | spec 的 `nodes`、`rooms` 等 | 阵型、路线点 | 改 | 套用模板已有布局不用；新布局先出示意图，UE 制作人自行确认，网页线交浩洋看 |
 | L3 剧本 | 结局走向：碾压、惜败、逆转 | 剧本包装（如 007 的 rush、close、rally） | 节拍表 | 改 | 不用 |
 | L4 包装 | 前 3 秒钩子、标题字幕、CTA、语言、画幅、剪辑 | 钩子、剪辑表、字幕 | 同左 | 不改 | 不用 |
 
@@ -173,7 +173,7 @@ UE 模板不存场景文件（`.umap`、`.uasset`）：新版本保存的文件�
 ## 新建一个模板
 
 1. Grok 确认登记表里没有能用的模板，在表里加一行，状态“计划”。
-2. 新玩法或新场景先出布局示意图交浩洋看。
+2. 新玩法或新场景先出布局示意图。UE 制作人自行确认，网页线交浩洋看。
 3. Codex 按上面的组成搭骨架，跑通一条成片，状态改“草稿”。
 4. 只改参数做出 3 条以上变体并过两层检查，状态改“试产”。
 5. 过毕业检查，把参数范围做成拍板卡交浩洋预批，批完状态改“可用”。

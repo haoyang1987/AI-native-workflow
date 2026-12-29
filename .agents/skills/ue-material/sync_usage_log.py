@@ -13,24 +13,42 @@
 import argparse
 import datetime
 import json
+import math
 import os
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
+from pathlib import Path
 
-SKILL_VERSION = "0.1.0"
-FIELDS = [
+if Path(__file__).resolve().parent.name == "vendor":
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from ue_mat_lib import VERSION, rules
+from ue_mat_lib.ledger import base_id
+from ue_mat_lib.usage_weekly import weekly_summary
+
+V1_FIELDS = [
     "member_alias", "date", "project", "asset_id", "stage_reached", "assets_used",
     "rounds", "duration_minutes", "qc_summary", "outcome", "blockers",
     "lesson_learned", "skill_version",
 ]
+LIST_FIELDS = ("referenced_rule_ids", "confirmation_nodes", "qc_rule_ids", "ai_rule_ids")
+V2_FIELDS = ["material_id", "tested_hypothesis", *LIST_FIELDS]
+FIELDS = V1_FIELDS + ["schema_version"] + V2_FIELDS
+REASONS = {"构图", "节奏", "资产", "动作", "特效", "声音", "其他"}
+UPSTREAM = "haoyang1987/AI-native-workflow"
+BRANCH = "ue-usage-logs"
 PROJECTS = {"K1", "K2", "K3"}
 OUTCOMES = {"pass", "rework", "dropped"}
-STAGES = {"spec_card", "schematic", "layout", "final", "audio", "sizes", "delivered"}
+STAGES = {"spec_card", "asset", "schematic", "layout", "final", "audio", "sizes", "delivered"}
 SAFE_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+MONEY_UNIT = r"(?:[¥￥$]|美元|人民币|usd|cny|rmb|元)"
+MONEY_GAP = r"[\s:：=＝;；,，、。()（）【】]*"
+MONEY_LABEL = re.compile(r"(?i)(?:[¥￥$]|美元|人民币|(?<![a-z])(?:usd|cny|rmb)(?![a-z])"
+                         r"|(?:^|[_（(])元(?:$|[_）)])|金额|单价|花费)")
 
 # 脱敏规则：命中任意一条就拒绝写入。
 SENSITIVE_RULES = [
@@ -46,7 +64,10 @@ SENSITIVE_RULES = [
         r"|\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9]{20,}|xox[abpr]-[A-Za-z0-9-]{10,})"
         r"|-----BEGIN [A-Z ]*PRIVATE KEY-----"
     )),
-    ("金额", re.compile(r"(?i)[¥￥$]\s*\d|\d[\d,.]*\s*(?:元|美元|人民币|usd|cny|rmb)\b|\b(?:usd|cny|rmb)\s*\d")),
+    ("金额", re.compile(MONEY_UNIT + MONEY_GAP + r"[-+＋−]?\s*[.．]?\d"
+                      + r"|\d[\d,.]*\s*[万亿]?" + MONEY_GAP + MONEY_UNIT, re.I)),
+    ("内部路径或分享标识", re.compile(r"(?i)(?:/(?:Users|home|Volumes)/|//[^/\s]+/|webhook|app[_-]?token|"
+                               r"(?:app|tbl)[A-Za-z0-9]{14,})")),
 ]
 
 
@@ -149,7 +170,7 @@ def normalize(data, cfg):
             rec[k] = data[k]
     rec.setdefault("member_alias", cfg.get("member_alias", ""))
     rec.setdefault("date", datetime.date.today().isoformat())
-    rec.setdefault("skill_version", cfg.get("skill_version") or SKILL_VERSION)
+    rec.setdefault("skill_version", VERSION)
     rec["project"] = str(rec.get("project", "")).strip().upper()
     rec["outcome"] = str(rec.get("outcome", "")).strip().lower()
     rec["stage_reached"] = str(rec.get("stage_reached", "")).strip().lower()
@@ -169,15 +190,77 @@ def normalize(data, cfg):
             rec[k] = str(rec[k]).strip()
     rec.setdefault("qc_summary", "")
     rec.setdefault("lesson_learned", "")
+    # 旧记录缺少版本和 v2 字段时保持原形，不能将历史记录升级成虚构的制作过程。
+    if not any(k in data for k in V2_FIELDS):
+        if "schema_version" not in data or str(data["schema_version"]) == "1":
+            return {k: rec.get(k) for k in V1_FIELDS + (["schema_version"] if "schema_version" in data else [])}
+    version = data.get("schema_version", 2)
+    rec["schema_version"] = 2 if str(version) == "2" else version
+    rec.setdefault("material_id", "")
+    for key in LIST_FIELDS:
+        if isinstance(rec.get(key), str):
+            try:
+                rec[key] = json.loads(rec[key])
+            except ValueError:
+                pass  # validate_v2 会指出具体字段
     return {k: rec.get(k) for k in FIELDS}
 
 
-def validate(rec):
+def string_list(value):
+    return isinstance(value, list) and all(isinstance(x, str) and x.strip() for x in value)
+
+
+def validate_v2(rec):
+    errs = []
+    if rec.get("schema_version") != 2:
+        errs.append("含确认节点或规则字段时 schema_version 必须为 2")
+    if rec.get("material_id") not in ("", None):
+        errs.append("material_id 留空，等正式叫号 skill 自动回填")
+    try:
+        identifier = base_id(re.sub(r"_[A-Z]{2}\Z", "", rec.get("asset_id") or ""))
+        if identifier.partition("-")[0] != rec.get("project"):
+            errs.append("asset_id 的项目前缀须与 project 一致")
+    except ValueError:
+        errs.append("asset_id 请使用有效的项目-立项日期-两位序号，可带轮次、画幅和语言后缀")
+    if not isinstance(rec.get("tested_hypothesis"), str) or not rec["tested_hypothesis"].strip():
+        errs.append("tested_hypothesis 须填写本次验证的假设")
+    for key in ("referenced_rule_ids", "qc_rule_ids", "ai_rule_ids"):
+        ids = rec.get(key)
+        if not string_list(ids) or any(not re.fullmatch(r"(?:CP|UE)-[0-9]{2,}", i) for i in ids):
+            errs.append(key + " 必须是规则编号数组，例如 CP-02、UE-16，没有时填 []")
+    nodes = rec.get("confirmation_nodes")
+    if not isinstance(nodes, list) or not nodes:
+        return errs + ["confirmation_nodes 至少填写一个实际确认节点"]
+    for index, node in enumerate(nodes):
+        label = "confirmation_nodes[%d]." % index
+        if not isinstance(node, dict) or set(node) != {
+            "stage", "ai_suggestions", "selected_suggestions", "actual_changes", "reason_category"
+        }:
+            errs.append(label + "请按模板填写且只保留规定字段")
+            continue
+        if not isinstance(node["stage"], str) or node["stage"] not in STAGES:
+            errs.append(label + "stage 须为 " + " / ".join(sorted(STAGES)))
+        if not isinstance(node["reason_category"], str) or node["reason_category"] not in REASONS:
+            errs.append(label + "reason_category 须为 " + " / ".join(sorted(REASONS)))
+        choices, selected = node["ai_suggestions"], node["selected_suggestions"]
+        if not string_list(choices) or not string_list(selected) or not set(selected).issubset(choices):
+            errs.append(label + "selected_suggestions 必须从 ai_suggestions 字符串数组中勾选")
+        changes = node["actual_changes"]
+        if not isinstance(changes, list) or any(
+            not isinstance(c, dict) or set(c) != {"param", "old_value", "new_value"}
+            or not isinstance(c["param"], str) or not c["param"].strip()
+            for c in changes
+        ):
+            errs.append(label + "actual_changes 必须为含 param、old_value、new_value 的数组")
+    return errs
+
+
+def validate(rec, cfg=None):
     errs = []
     for k in ("member_alias", "asset_id"):
         v = rec.get(k) or ""
         if not SAFE_NAME.match(v) or "<" in v:
-            errs.append("%s 缺失或含不允许的字符（只允许字母、数字、点、下划线、连字符）：%r" % (k, v))
+            errs.append("%s 缺失或含不允许的字符（只允许字母、数字、点、下划线、连字符）" % k)
     if not DATE_RE.match(rec.get("date") or ""):
         errs.append("date 必须是 YYYY-MM-DD")
     else:
@@ -191,15 +274,42 @@ def validate(rec):
         errs.append("outcome 必须是 pass / rework / dropped")
     if rec.get("stage_reached") and rec["stage_reached"] not in STAGES:
         errs.append("stage_reached 必须是 " + " / ".join(sorted(STAGES)))
-    if rec.get("duration_minutes") is not None and not isinstance(rec["duration_minutes"], (int, float)):
-        errs.append("duration_minutes 必须是数字")
+    minutes = rec.get("duration_minutes")
+    if minutes is not None and (not isinstance(minutes, (int, float)) or not math.isfinite(minutes)):
+        errs.append("duration_minutes 必须是有限数字")
+    if any(k in rec for k in V2_FIELDS) or str(rec.get("schema_version", 1)) != "1":
+        errs.extend(validate_v2(rec))
+        # 只核对本次新提交。历史周报不依赖当前版本的知识包。
+        if not errs and cfg is not None:
+            try:
+                catalog = rules.catalog(cfg)
+            except FileNotFoundError:
+                pass  # 兼容单独安装、没有知识包的团队包
+            else:
+                for key in ("referenced_rule_ids", "qc_rule_ids", "ai_rule_ids"):
+                    if any(i not in catalog for i in rec[key]):
+                        errs.append(key + " 含当前知识包未收录的编号，请先用 ue-mat rule show 核对")
+    try:
+        json.dumps(rec, allow_nan=False)
+    except ValueError:
+        errs.append("记录内有无效数值")
     return errs
+
+
+def split_amount(obj):
+    """识别单位和金额分列的参数改动、字典项，避免只扫独立字符串漏判。"""
+    pairs = list(obj.items())
+    if isinstance(obj.get("param"), str):
+        pairs.extend((obj["param"], obj.get(k)) for k in ("old_value", "new_value"))
+    return any(MONEY_LABEL.search(k) and re.search(r"\d", str(v)) for k, v in pairs)
 
 
 def walk_strings(obj, path=""):
     if isinstance(obj, str):
         yield path, obj
     elif isinstance(obj, dict):
+        if split_amount(obj):
+            yield path, None
         for k, v in obj.items():
             yield from walk_strings(v, path + "." + str(k) if path else str(k))
             if isinstance(k, str):
@@ -209,42 +319,119 @@ def walk_strings(obj, path=""):
             yield from walk_strings(v, "%s[%d]" % (path, i))
 
 
-def redact_preview(s):
-    """报告里只显示片段，避免把敏感内容再抄一遍。"""
-    s = s.strip()
-    return s if len(s) <= 10 else s[:5] + "…"
-
-
 def desensitize_check(rec):
     hits = []
     for path, s in walk_strings(rec):
+        if s is None:
+            hits.append((path.split(".")[0], "分列金额"))
+            continue
+        # 中英文紧挨时也要识别域名、链接与凭据的英文边界。
+        ascii_text = None if s.isascii() else s.encode("ascii", "replace").decode()
         for name, rx in SENSITIVE_RULES:
-            m = rx.search(s)
-            if m:
-                hits.append((path, name, redact_preview(m.group(0))))
+            if rx.search(s) or (ascii_text and rx.search(ascii_text)):
+                hits.append((path.split(".")[0], name))
                 break
     return hits
+
+
+def check_draft(data, cfg, historical=False):
+    # 原值先扫一遍，避免资产路径、金额等被文本解析器拆成若干看似安全的字段。
+    hits = desensitize_check({k: data[k] for k in FIELDS if k in data})
+    rec = normalize(data, cfg)
+    hits.extend(desensitize_check(rec))
+    return rec, validate(rec, None if historical else cfg), list(dict.fromkeys(hits))
 
 
 def git(args, cwd=None, check=True):
     p = subprocess.run(["git"] + args, cwd=cwd, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if check and p.returncode != 0:
-        raise RuntimeError("git %s 失败：%s" % (" ".join(args), (p.stderr or p.stdout).strip()))
+        raise RuntimeError("git %s 失败，请检查本地仓库、远端连接与权限" % args[0])
     return p
 
 
-def push_record(rec, repo_root, remote, branch, replace=False):
+def manual_steps(commit, head):
+    print("手动回退（将 LOGIN 替换为自己的 GitHub 用户名）")
+    print("1. 在 https://github.com/%s/fork 创建或打开自己的 Fork。" % UPSTREAM)
+    print("2. 在本机工作流仓库目录执行以下命令，推送本次已校验的记录提交。")
+    print("git push https://github.com/LOGIN/AI-native-workflow.git %s:refs/heads/%s" % (commit, head))
+    print("3. 打开下方地址，核对只改一份记录，向 %s 提 PR，不合并。" % BRANCH)
+    print("https://github.com/%s/compare/%s...LOGIN:%s?expand=1" % (UPSTREAM, BRANCH, head))
+
+
+def fork_pr(wt):
+    commit = git(["rev-parse", "HEAD"], cwd=wt).stdout.strip()
+    head = "ue-log-" + commit[:12]
+
+    def gh(*args):
+        result = subprocess.run(["gh", *args], cwd=wt, capture_output=True, text=True,
+                                encoding="utf-8", errors="replace")
+        if result.returncode:
+            raise RuntimeError("gh %s 失败" % args[0])
+        return result.stdout.strip()
+
+    try:
+        if not shutil.which("gh"):
+            raise RuntimeError("未找到 gh")
+        login = gh("api", "user", "--jq", ".login")
+        if not re.fullmatch(r"[A-Za-z0-9-]+", login):
+            raise RuntimeError("无法确认 Fork 所属账号")
+        gh("repo", "fork", UPSTREAM, "--clone=false", "--remote=false")
+        url = "https://github.com/%s/AI-native-workflow.git" % login
+        git(["push", url, "HEAD:refs/heads/" + head], cwd=wt)
+        pr = gh("pr", "create", "--repo", UPSTREAM, "--base", BRANCH, "--head", login + ":" + head,
+                "--title", "同步 UE 使用记录 " + head, "--body", "仅提交本次已脱敏的使用记录。")
+        print("已提交使用记录 PR：" + pr)
+    except (RuntimeError, OSError) as exc:
+        manual_steps(commit, head)
+        raise RuntimeError("无法自动提 PR，请检查 gh 登录、Fork 与推送状态后按提示继续。") from exc
+
+
+def fetch_logs(repo, remote):
+    # 仅克隆了 main 的工作流仓库也需要能取到使用记录分支。
+    target = "refs/remotes/%s/%s" % (remote, BRANCH)
+    git(["fetch", remote, "refs/heads/%s:%s" % (BRANCH, target)], cwd=repo)
+    return target
+
+
+def publish(wt, remote, route):
+    if route == "fork":
+        return fork_pr(wt)
+    for attempt in range(2):
+        p = git(["push", remote, "HEAD:refs/heads/" + BRANCH], cwd=wt, check=False)
+        if p.returncode == 0:
+            print("已直接推送到 " + BRANCH)
+            return
+        reason = (p.stderr + p.stdout).lower()
+        if route == "auto" and re.search(
+            r"permission to .+ denied|write access .+not granted|permission denied \(publickey\)|"
+            r"returned error: 403|gh006|protected branch|must be made through a pull request", reason
+        ):
+            print("直接写入受限，改为向使用记录分支提交 Fork PR。")
+            return fork_pr(wt)
+        if attempt or not re.search(r"non-fast-forward|fetch first", reason):
+            raise RuntimeError("直推失败，请检查连接、认证或远端冲突，未自动转 Fork。")
+        git(["rebase", fetch_logs(wt, remote)], cwd=wt)
+
+
+def push_record(rec, repo_root, remote, branch, replace=False, route="auto"):
     if not repo_root or not os.path.isdir(repo_root):
         die("repo_root 不存在，请检查 local.config.json")
-    if branch in ("main", "master"):
-        die("使用记录分支不能是 main")
-    git(["fetch", remote, branch], cwd=repo_root)
+    if branch != BRANCH or not SAFE_NAME.fullmatch(remote):
+        die("请配置正确的 usage_logs_remote 和 ue-usage-logs 分支")
+    for flag in ([], ["--push"]):
+        urls = git(["remote", "get-url", "--all", *flag, remote], cwd=repo_root).stdout.strip()
+        if not re.fullmatch(r"(?:https://github\.com/|git@github\.com:|ssh://git@github\.com/)"
+                            + re.escape(UPSTREAM) + r"(?:\.git)?/?", urls, re.I):
+            die("usage_logs_remote 必须唯一指向 " + UPSTREAM + " 上游仓库")
+    target_ref = fetch_logs(repo_root, remote)
     tmp = tempfile.mkdtemp(prefix="ue_usage_log_")
     wt = os.path.join(tmp, "wt")
     rel = "usage-logs/%s/%s_%s.json" % (rec["member_alias"], rec["date"], rec["asset_id"])
     try:
-        git(["worktree", "add", "--detach", wt, "%s/%s" % (remote, branch)], cwd=repo_root)
+        git(["worktree", "add", "--detach", wt, target_ref], cwd=repo_root)
         target = os.path.join(wt, *rel.split("/"))
+        if Path(target).resolve() != Path(wt).resolve() / rel:
+            die("记录文件或目录含重定向，拒绝写入")
         if os.path.exists(target) and not replace:
             die("记录已存在：%s。要覆盖请加 --replace" % rel, 3)
         os.makedirs(os.path.dirname(target), exist_ok=True)
@@ -257,18 +444,24 @@ def push_record(rec, repo_root, remote, branch, replace=False):
             return rel
         msg = "usage log: %s %s %s" % (rec["member_alias"], rec["date"], rec["asset_id"])
         git(["commit", "-m", msg], cwd=wt)
-        # 普通推送，不强推；被别人先推了就取回远端、rebase 后再试一次。
-        p = git(["push", remote, "HEAD:refs/heads/%s" % branch], cwd=wt, check=False)
-        if p.returncode != 0:
-            git(["fetch", remote, branch], cwd=wt)
-            git(["rebase", "%s/%s" % (remote, branch)], cwd=wt)
-            git(["push", remote, "HEAD:refs/heads/%s" % branch], cwd=wt)
-        print("已推送：%s -> %s/%s" % (rel, remote, branch))
+        publish(wt, remote, route)
         return rel
     finally:
         git(["worktree", "remove", "--force", wt], cwd=repo_root, check=False)
         shutil.rmtree(tmp, ignore_errors=True)
-        git(["worktree", "prune"], cwd=repo_root, check=False)
+
+
+def checked_logs(path):
+    root = Path(path)
+    paths = sorted(root.rglob("*.json")) if root.is_dir() else [root]
+    for i, p in enumerate(paths, 1):
+        data = load_json(p)
+        if not isinstance(data, dict) or not data.get("date"):
+            raise ValueError("第 %d 份记录缺少 date 或格式不正确" % i)
+        rec, errs, hits = check_draft(data, {}, historical=True)
+        if errs or hits:
+            raise ValueError("第 %d 份记录未通过校验，请用 log check 复核" % i)
+        yield rec
 
 
 def main(argv=None):
@@ -276,19 +469,38 @@ def main(argv=None):
     ap.add_argument("--config", help="local.config.json 路径")
     ap.add_argument("--input", help="记录草稿（JSON 或 Markdown/文本）")
     ap.add_argument("--out", help="把整理后的记录另存到这个本地文件")
+    ap.add_argument("--week", help="ISO 周，例如 2026-W53，默认本周")
+    ap.add_argument("--feedback", help="本地问题反馈表 CSV 或 JSON")
+    ap.add_argument("--route", choices=("auto", "direct", "fork"), default="auto")
     mode = ap.add_mutually_exclusive_group()
-    mode.add_argument("--dry-run", action="store_true", help="只预览，不写入、不推送（默认）")
+    mode.add_argument("--weekly-summary", action="store_true", help="只汇总本地使用记录")
+    mode.add_argument("--check", action="store_true", help="只校验，不预览同步路径")
+    mode.add_argument("--dry-run", action="store_true", help="预览同步路径，不推送（默认）")
     mode.add_argument("--push", action="store_true", help="通过检查后推送到使用记录分支")
     ap.add_argument("--replace", action="store_true", help="远端已有同名记录时允许覆盖")
     for k in FIELDS:
         ap.add_argument("--" + k.replace("_", "-"), dest=k)
     a = ap.parse_args(argv)
 
+    if a.weekly_summary:
+        if not a.input:
+            die("周报须指定 --input usage-logs 目录或单份记录")
+        if a.out and (Path(a.out).suffix.lower() == ".json" or
+                      any(v and Path(v).resolve() == Path(a.out).resolve() for v in (a.input, a.feedback))):
+            die("周报请另存 Markdown，不能覆盖原始记录或反馈")
+        report = weekly_summary(checked_logs(a.input), a.week, a.feedback)
+        if a.out:
+            Path(a.out).write_text(report, encoding="utf-8")
+        print(report, end="")
+        return 0
+
     cfg = {}
     if a.config:
         if not os.path.isfile(a.config):
             die("找不到配置文件：" + a.config)
         cfg = load_json(a.config)
+        if not isinstance(cfg, dict):
+            die("配置文件顶层必须为对象")
     data = read_draft(a.input) if a.input else {}
     for k in FIELDS:
         v = getattr(a, k)
@@ -297,22 +509,22 @@ def main(argv=None):
     if not data:
         die("没有输入：请提供 --input 或命令行字段")
 
-    rec = normalize(data, cfg)
-    errs = validate(rec)
-    hits = desensitize_check(rec)
-    text = json.dumps(rec, ensure_ascii=False, indent=2)
+    rec, errs, hits = check_draft(data, cfg)
 
     if errs or hits:
         print("未通过检查，不会写入或推送。")
         for e in errs:
             print("  字段问题：" + e)
-        for path, name, frag in hits:
-            print("  脱敏拦截：字段 %s 含%s（%s），请删掉后再跑" % (path, name, frag))
+        for path, name in hits:
+            print("  脱敏拦截：字段 %s 含%s，请删掉后再跑" % (path, name))
         return 1
 
+    text = json.dumps(rec, ensure_ascii=False, indent=2)
     print("脱敏检查通过。整理后的记录：")
     print(text)
-    branch = cfg.get("usage_logs_branch", "ue-usage-logs")
+    branch = cfg.get("usage_logs_branch", BRANCH)
+    if branch != BRANCH:
+        die("同步仅允许写入 " + BRANCH)
     rel = "usage-logs/%s/%s_%s.json" % (rec["member_alias"], rec["date"], rec["asset_id"])
     print("目标位置：%s 分支的 %s" % (branch, rel))
 
@@ -323,18 +535,22 @@ def main(argv=None):
 
     if a.push:
         push_record(rec, cfg.get("repo_root", ""), cfg.get("usage_logs_remote", "origin"),
-                    branch, a.replace)
-    else:
-        print("dry-run：没有写入远端。确认无误后加 --push 推送。")
+                    branch, a.replace, a.route)
+    elif not a.check:
+        print("dry-run：未联网、未推送。")
+        if a.route != "fork":
+            print("路径 A：直接推送 %s 的 %s 分支。" % (UPSTREAM, BRANCH))
+        if a.route != "direct":
+            print("路径 B%s：gh repo fork → git push 到个人分支 → gh pr create --repo %s --base %s" %
+                  ("（无写权限时）" if a.route == "auto" else "", UPSTREAM, BRANCH))
+            if not shutil.which("gh"):
+                print("未找到 gh。正式执行时会提供可用提交号与手动 Fork、推送和 PR 步骤。")
     return 0
 
 
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except RuntimeError as e:
-        print("错误：" + str(e), file=sys.stderr)
-        sys.exit(2)
-    except OSError as e:
+    except (RuntimeError, OSError, ValueError) as e:
         print("错误：" + str(e), file=sys.stderr)
         sys.exit(2)

@@ -2,9 +2,10 @@
 import json
 import os
 import re
+import sys
 from pathlib import Path
 
-from . import archives as A, config as C
+from . import archives as A, asset_status, config as C
 from .local import local_path, reparse
 
 
@@ -114,11 +115,26 @@ def show(items):
     for row in items:
         print("%s\t%s\t%s\t%d\t%s" % (row["relative_path"], row["type"], row["status"],
                                         row["size_bytes"], row["error"] or row["basis"]))
+        if row.get("kit_status") is not None:
+            print("  " + (" / ".join(map(asset_status.describe, row["kit_status"])) or "未核验"))
     print("共 %d 个包" % len(items))
 
 
 def query(a, cfg):
     rows = select(a, cfg)
+    try:
+        table = asset_status.read(asset_status.table_path(cfg))
+    except (OSError, ValueError) as exc:
+        print("共享状态不可用：" + str(exc), file=sys.stderr)
+        for row in rows:
+            row["kit_status"] = None
+    else:
+        for row in rows:
+            # 搜索可用短号，核验结果仅按完整目录或精确包路径关联。
+            rel = row["relative_path"].casefold()
+            keys = sorted({rel, rel.partition("/")[0]})
+            row["kit_status"] = [table[key, kind] for key in keys
+                                 for kind in asset_status.KINDS if (key, kind) in table]
     if a.json:
         print(json.dumps(rows, ensure_ascii=False, indent=2))
     else:
