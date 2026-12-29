@@ -40,9 +40,7 @@ RATIO_CODES = {"9x16": "916", "16x9": "169", "1x1": "11", "4x5": "45"}
 DEFAULT_RATIOS = ("9x16", "16x9", "1x1")
 DEFAULT_LANGUAGE = "EN"
 PREFIX = "KOA"
-LANG = re.compile(r"[A-Z]{2,3}")
-LANGUAGES = ("EN", "ZH", "CN", "KR", "JP", "RU", "TW", "DE", "FR", "ES",
-             "PL", "TR", "AR", "LD", "ARB", "PT", "TH", "IT", "VN", "AE")
+LANGUAGES = ledger.LANGUAGES
 PIXEL_SIZES = {
     "10801920": "9x16", "19201080": "16x9", "10801080": "1x1", "480480": "1x1",
 }
@@ -62,10 +60,10 @@ def add_arguments(parser, action):
     elif action in ("list", "status"):
         parser.add_argument("--status", choices=STATUSES, help="只看某种状态")
     elif action == "assign":
-        parser.add_argument("--asset-id", required=True, help="内部编号，可附轮次、画幅和语言后缀")
+        parser.add_argument("--asset-id", required=True, help=ledger.ASSET_HELP)
         parser.add_argument("--id", dest="material_id", help="指定使用的正式编号，默认取号池里最早导入且未使用的一个")
         parser.add_argument("--variant", help="同一内部编号下的投放变体标记，例如 A、B；默认按语言区分")
-        parser.add_argument("--language", help="语言，两位大写，例如 EN、JP；默认取内部编号的语言后缀，否则 EN")
+        parser.add_argument("--language", help="语言，例如 EN、JP、ARB。未指定时取内部编号的语言后缀，无后缀时用 EN")
         parser.add_argument("--ratio", action="append", default=[],
                             help="要命名的画幅，可重复；可用 9x16、16x9、1x1、4x5，或比例简称 916、169、11、45，或像素尺寸如 10801920、19201080。默认 9x16、16x9、1x1")
         parser.add_argument("--size-style", choices=("ratio", "pixel"), default="ratio",
@@ -311,7 +309,8 @@ def check_usage(paths, asset_key, material_id):
         rows = _usage_records(bundle)
         if not rows or not all(isinstance(rec, dict) for rec in rows):
             raise ValueError("使用记录必须是 JSON 对象，或每行一个 JSON 对象：" + str(path))
-        if not any(ledger.base_id(rec.get("asset_id")) == asset_key for rec in rows):
+        # 混合新旧记录的 JSONL 先逐行校验，避免取号写入后才发现后面的行格式有误。
+        if asset_key not in [ledger.base_id(rec.get("asset_id"), allow_legacy=True) for rec in rows]:
             raise ValueError("使用记录 %s 里没有内部编号 %s" % (path, asset_key))
         records.append((path, bundle))
     return records
@@ -333,7 +332,7 @@ def _apply_usage(rec, material_id):
 def write_usage(records, material_id, asset_key=None):
     for path, bundle in records:
         for rec in _usage_records(bundle):
-            if asset_key and ledger.base_id(rec.get("asset_id")) != asset_key:
+            if asset_key and ledger.base_id(rec.get("asset_id"), allow_legacy=True) != asset_key:
                 continue
             _apply_usage(rec, material_id)
         if bundle["jsonl"]:
@@ -485,11 +484,9 @@ def do_list(args, cfg, path):
     return 0
 
 
-def _binding(args):
-    key, lang_suffix = ledger.split_id(args.asset_id)
-    language = (args.language or lang_suffix or DEFAULT_LANGUAGE).upper()
-    if language not in LANGUAGES:
-        raise ValueError("语言不在白名单内：%s。可用：%s" % (language, "、".join(LANGUAGES)))
+def _binding(args, cfg):
+    key, lang_suffix = ledger.working_id(args.asset_id, cfg, explicit=args.ledger)
+    language = ledger.check_language((args.language or lang_suffix or DEFAULT_LANGUAGE).upper())
     variant = args.variant.strip() if args.variant else None
     if variant and not re.fullmatch(r"[A-Za-z0-9_-]{1,16}", variant):
         raise ValueError("变体标记只能含字母、数字、下划线和连字符：" + variant)
@@ -525,7 +522,7 @@ def do_assign(args, cfg, path):
 
 
 def _do_assign(args, cfg, path, stack):
-    key, variant, language = _binding(args)
+    key, variant, language = _binding(args, cfg)
     ratios = normalize_ratios(args.ratio) or list(DEFAULT_RATIOS)
     fields = naming_fields(args, cfg)
     led_path = ledger.ledger_path(args.ledger, cfg)
@@ -821,7 +818,8 @@ def run(args, cfg):
 
 def assigned_for(cfg, asset_id, variant=None, language=None, explicit_pool=None):
     """render 查询：返回该内部编号已分配的号池记录。"""
-    key, lang_suffix = ledger.split_id(asset_id)
+    key, lang_suffix = ledger.working_id(asset_id, cfg)
+    language = ledger.check_language(language.upper()) if language else lang_suffix
     path = pool_path(explicit_pool, cfg)
     data = load(path)
     hits = [e for e in data["entries"] if e["status"] == "assigned" and e.get("asset_id") == key]
@@ -832,5 +830,5 @@ def assigned_for(cfg, asset_id, variant=None, language=None, explicit_pool=None)
     if variant is not None:
         hits = [e for e in hits if (e.get("variant") or "") == variant]
     if language:
-        hits = [e for e in hits if e.get("language") == language.upper()]
+        hits = [e for e in hits if e.get("language") == language]
     return path, hits

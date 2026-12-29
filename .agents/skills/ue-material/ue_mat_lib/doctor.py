@@ -7,7 +7,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from . import VERSION, config as C
+from . import VERSION, config as C, rules
 
 OK, WARN, FAIL = "OK", "WARN", "FAIL"
 
@@ -63,6 +63,28 @@ def version_check(path):
     return ("PASS" if ok else FAIL, "skill 与 CLI 版本一致性", detail)
 
 
+def knowledge_check(cfg):
+    """实际解析两张规则表，并读取同一版本的项目快照和制作说明。"""
+    item = "知识包可读"
+    try:
+        folder = rules.knowledge_dir(cfg)
+        titles = rules.catalog(cfg, folder)
+        for prefix in ("CP-", "UE-"):
+            if not any(key.startswith(prefix) for key in titles):
+                raise ValueError("缺少 " + prefix + " 规则")
+        for name in ("K1.md", "K2.md", "K3.md"):
+            path = folder / "project-snapshots" / name
+            if not path.read_text(encoding="utf-8-sig").strip():
+                raise ValueError("项目快照为空：" + str(path))
+        for name in ("ue.md", "ue-spec-card.md", "ue-ai-review.md"):
+            path = folder.parent / "workflow" / "lines" / name
+            if not path.read_text(encoding="utf-8-sig").strip():
+                raise ValueError("UE 说明为空：" + str(path))
+    except (OSError, ValueError) as exc:
+        return FAIL, item, "%s。请重新安装完整团队包" % exc
+    return "PASS", item, "%s，2 张规则表共 %d 条规则，3 份项目快照，3 份 UE 说明" % (folder, len(titles))
+
+
 def pool_rows(cfg, add):
     """正式号池：路径须为本机路径；已有号池文件须能读取且结构正确。未建号池不算问题。"""
     from . import ledger, pool
@@ -92,7 +114,7 @@ def pool_rows(cfg, add):
 
 def run(cfg, cfg_path, cfg_source, cfg_err, overrides=None):
     overrides = overrides or {}
-    rows = [version_check(C.HERE / "SKILL.md")]
+    rows = [version_check(C.HERE / "SKILL.md"), knowledge_check(cfg)]
 
     def add(status, item, detail):
         rows.append((status, item, detail))

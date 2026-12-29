@@ -111,12 +111,12 @@ class VideoSizeTests(unittest.TestCase):
         self.cli("pool", "import", "00001")
         folder, videos = self.videos()
         rec = dict(log.load_json(SKILL / "usage_log_template.json"), member_alias="artist",
-                   date="2026-12-29", asset_id="K2-20261229-01", project="K2")
+                   date="2026-12-29", asset_id="K2-20261229-DEMO-01", project="K2")
         rec.pop("_comment", None)
         usage = self.root / "usage.json"
         usage.write_text(json.dumps(rec, ensure_ascii=False), encoding="utf-8")
         before = (self.pool.read_bytes(), usage.read_bytes())
-        args = ["pool", "assign", "--asset-id", "K2-20261229-01", "--type", "U",
+        args = ["pool", "assign", "--asset-id", "K2-20261229-DEMO-01", "--type", "U",
                 "--rename-dir", folder, "--usage-log", usage]
         for i, video in enumerate(videos):
             original = video.stat().st_size
@@ -143,7 +143,7 @@ class VideoSizeTests(unittest.TestCase):
         folder, videos = self.videos()
         bad = make_file(self.root / "master.mov", LIMIT + 1)
         before = self.pool.read_bytes()
-        base = ["pool", "assign", "--asset-id", "K2-20261229-01", "--type", "U"]
+        base = ["pool", "assign", "--asset-id", "K2-20261229-DEMO-01", "--type", "U"]
         self.assert_advice(self.cli(*base, "--final-video", videos[0], "--final-video", bad, rc=2))
         self.assert_advice(self.cli(*base, "--rename-dir", folder, "--source", "9x16=" + str(bad), rc=2))
         self.assertEqual(self.pool.read_bytes(), before)
@@ -156,7 +156,7 @@ class VideoSizeTests(unittest.TestCase):
         folder, videos = self.videos()
         import ue_mat
         args = ue_mat.build_parser().parse_args([
-            "pool", "assign", "--asset-id", "K2-20261229-01", "--type", "U", "--rename-dir", str(folder)])
+            "pool", "assign", "--asset-id", "K2-20261229-DEMO-01", "--type", "U", "--rename-dir", str(folder)])
         cfg = dict(ledger_path=str(self.ledger), material_id_pool_path=str(self.pool))
         real_copy = shutil.copy2
 

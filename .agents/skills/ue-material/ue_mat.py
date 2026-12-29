@@ -227,6 +227,8 @@ def cmd_log(a, mode):
         if a.feedback:
             cmd += ["--feedback", a.feedback]
         return subprocess.run(cmd).returncode
+    if a.ledger:
+        cmd += ["--ledger", a.ledger]
     if mode == "sync":
         cmd += ["--route", a.route]
     for k in a.fields or []:
@@ -275,11 +277,15 @@ def cmd_qc(a):
 # ---------------------------------------------------------------- record
 def cmd_record(a):
     cfg, cfg_path, _, cfg_err = get_cfg(a)
+    if cfg_err:
+        return err(cfg_err)
+    if a.ledger:
+        cfg = dict(cfg, ledger_path=a.ledger)
     try:
         rounds = record.parse_rounds(a.round, a.rounds_manifest)
         md, evidence, board = record.build(
             a.asset_id, rounds, spec_card=a.spec_card, qc_reports=a.qc_report, ai_reviews=a.ai_review,
-            artifacts=a.artifacts_dir, material_id=a.material_id, project=a.project, notes=a.notes)
+            artifacts=a.artifacts_dir, material_id=a.material_id, project=a.project, notes=a.notes, cfg=cfg)
     except (record.RecordError, ValueError, OSError) as e:
         return err(str(e))
     out_dir = a.out_dir
@@ -396,7 +402,7 @@ def build_parser():
         p.add_argument("--non-interactive", action="store_true", default=argparse.SUPPRESS, help="不在终端里提问")
         p.set_defaults(func=lambda a, m=mode: cmd_install(a, m))
 
-    p = sub.add_parser("doctor", help="环境体检", description="逐项检查 Python、配置、NAS 只读源、缩略图映射和共享状态表、本机临时解压目录和外部工具。有 FAIL 时退出码 1。")
+    p = sub.add_parser("doctor", help="环境体检", description="逐项检查团队包版本、知识包、Python、配置、NAS 只读源、缩略图映射和共享状态表、本机临时解压目录和外部工具。有 FAIL 时退出码 1。")
     add_config_arg(p)
     p.add_argument("--nas-readonly-source", help="覆盖配置里的 nas_readonly_source")
     p.add_argument("--nas-writable-index-root", help="缩略图映射和共享状态表目录，不存资产")
@@ -419,6 +425,7 @@ def build_parser():
                        ("sync", "校验通过后推送到使用记录分支；加 --dry-run 只预览")):
         p = lsub.add_parser(mode, help=text, description=text)
         add_config_arg(p)
+        p.add_argument("--ledger", help="核对已登记旧编号的本机台账，默认读 ledger_path")
         p.add_argument("--input", help="记录草稿（JSON 或 Markdown/文本）")
         p.add_argument("--out", help="把整理后的记录另存到本地文件")
         if mode == "sync":
@@ -460,7 +467,8 @@ def build_parser():
     rsub = r.add_subparsers(dest="action", metavar="<build|ledger>", required=True)
     p = rsub.add_parser("build", help="生成制作档案", description="按轮次目录生成标准制作档案和证据文件。")
     add_config_arg(p)
-    p.add_argument("--asset-id", required=True, help="素材编号，叫号前用两段式内部编号")
+    p.add_argument("--ledger", help="续作时与取号使用同一本机台账，默认读 ledger_path")
+    p.add_argument("--asset-id", required=True, help=ledger.ASSET_HELP)
     p.add_argument("--round", action="append", help="轮次，格式 阶段=目录，可重复，按先后顺序")
     p.add_argument("--rounds-manifest", help="轮次清单 JSON：[{\"stage\": ..., \"dir\": ...}]")
     p.add_argument("--spec-card", help="规格卡文件")

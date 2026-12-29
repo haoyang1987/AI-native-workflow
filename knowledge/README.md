@@ -29,7 +29,7 @@ v1 建立于 2026-12-28，浩洋批准。
 - 读：UE 素材在规格卡阶段读，见 [UE 规格卡模板](../workflow/lines/ue-spec-card.md)。其他素材 skill 接入时同样在创意单或规格卡阶段读。
 - 用：引用的规律要和本条素材的项目、玩法对得上。快照里的项目事实不跨项目套用。
 - 记：过程回流只记规律是否好用和原因，不记投放金额和内部链接。
-- 验：UE 试点的 material_id 仅预留空值，不手工对数。接入后结果回流按[实验证据规则](../reference/experiment-evidence.md)和[素材规律库](../topics/creative-patterns/README.md)的口径，同一编号贯穿计划、结果和复盘。
+- 验：UE 试点的 `material_id` 取号前留空，由个人号池回填，不手工对数。结果回流按[实验证据规则](../reference/experiment-evidence.md)和[素材规律库](../topics/creative-patterns/README.md)的口径，同一编号贯穿计划、结果和复盘。
 - 提炼：候选结论未经浩洋确认，不写进本目录的正式规则。
 
 ## 每条规则的标准格式

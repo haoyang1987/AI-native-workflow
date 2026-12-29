@@ -30,7 +30,8 @@ class TeamTest(unittest.TestCase):
 
     def save_config(self, share):
         cfg = dict(nas_readonly_source=str(self.source), nas_writable_index_root=str(share),
-                   local_temp_project_dir=str(self.local), member_alias="artist", skill_version="obsolete")
+                   local_temp_project_dir=str(self.local), material_id_pool_path=str(self.root / "pool.json"),
+                   member_alias="artist", skill_version="obsolete")
         self.config.write_text(json.dumps(cfg), encoding="utf-8")
 
     def cli(self, *args, rc=0, skill=SKILL):
@@ -43,7 +44,7 @@ class TeamTest(unittest.TestCase):
     def test_doctor_reads_installed_skill_even_with_stale_config(self):
         self.assertEqual(self.cli("--version").strip(), "ue-mat " + VERSION)
         with patch.object(doctor, "_tool_version", return_value=("tool", "")):
-            self.assertEqual(doctor.run({}, None, "", "")[0][0], "PASS")
+            self.assertEqual(doctor.run({"material_id_pool_path": str(self.root / "pool.json")}, None, "", "")[0][0], "PASS")
         other = self.root / "skill"
         shutil.copytree(SKILL, other, ignore=shutil.ignore_patterns("local.config.json", "__pycache__"))
         doc = other / "SKILL.md"
@@ -131,7 +132,7 @@ class TeamTest(unittest.TestCase):
 
     def test_no_manual_number_even_on_existing_ledger(self):
         path = self.local / "ledger.json"
-        args = ("record", "ledger", "--asset-id", "K1-20261229-01", "--ledger", path)
+        args = ("record", "ledger", "--asset-id", "K1-20261229-DEMO-01", "--ledger", path)
         self.cli(*args)
         before = path.read_bytes()
         self.assertIsNone(json.loads(before)["records"][0]["material_id"])

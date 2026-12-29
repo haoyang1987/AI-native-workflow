@@ -26,7 +26,7 @@ if Path(__file__).resolve().parent.name == "vendor":
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from ue_mat_lib import VERSION, rules
-from ue_mat_lib.ledger import MATERIAL, base_id
+from ue_mat_lib.ledger import MATERIAL, base_id, working_id
 from ue_mat_lib.usage_weekly import weekly_summary
 
 V1_FIELDS = [
@@ -219,7 +219,18 @@ def string_list(value):
     return isinstance(value, list) and all(isinstance(x, str) and x.strip() for x in value)
 
 
-def validate_v2(rec):
+def validate_asset_id(rec, cfg, *, historical=False):
+    value = rec.get("asset_id")
+    try:
+        identifier = base_id(value, allow_legacy=True) if historical else working_id(value, cfg)[0]
+    except (ValueError, OSError) as e:
+        return [str(e)]
+    if identifier.partition("-")[0] != rec.get("project"):
+        return ["asset_id 的项目前缀须与 project 一致"]
+    return []
+
+
+def validate_v2(rec, cfg=None, *, historical=False):
     errs = []
     if rec.get("schema_version") != 2:
         errs.append("含确认节点或规则字段时 schema_version 必须为 2")
@@ -232,12 +243,7 @@ def validate_v2(rec):
             errs.append("material_ids 必须是正式编号数组，例如 19351A01")
         elif mid and mid not in ids:
             errs.append("material_ids 应包含 material_id")
-    try:
-        identifier = base_id(re.sub(r"_[A-Z]{2}\Z", "", rec.get("asset_id") or ""))
-        if identifier.partition("-")[0] != rec.get("project"):
-            errs.append("asset_id 的项目前缀须与 project 一致")
-    except ValueError:
-        errs.append("asset_id 请使用有效的项目-立项日期-两位序号，可带轮次、画幅和语言后缀")
+    errs.extend(validate_asset_id(rec, cfg, historical=historical))
     if not isinstance(rec.get("tested_hypothesis"), str) or not rec["tested_hypothesis"].strip():
         errs.append("tested_hypothesis 须填写本次验证的假设")
     for key in ("referenced_rule_ids", "qc_rule_ids", "ai_rule_ids"):
@@ -271,7 +277,7 @@ def validate_v2(rec):
     return errs
 
 
-def validate(rec, cfg=None):
+def validate(rec, cfg=None, *, historical=False):
     errs = []
     for k in ("member_alias", "asset_id"):
         v = rec.get(k) or ""
@@ -294,7 +300,7 @@ def validate(rec, cfg=None):
     if minutes is not None and (not isinstance(minutes, (int, float)) or not math.isfinite(minutes)):
         errs.append("duration_minutes 必须是有限数字")
     if any(k in rec for k in V2_FIELDS) or str(rec.get("schema_version", 1)) != "1":
-        errs.extend(validate_v2(rec))
+        errs.extend(validate_v2(rec, cfg, historical=historical))
         # 只核对本次新提交。历史周报不依赖当前版本的知识包。
         if not errs and cfg is not None:
             try:
@@ -355,7 +361,7 @@ def check_draft(data, cfg, historical=False):
     hits = desensitize_check({k: data[k] for k in FIELDS if k in data})
     rec = normalize(data, cfg)
     hits.extend(desensitize_check(rec))
-    return rec, validate(rec, None if historical else cfg), list(dict.fromkeys(hits))
+    return rec, validate(rec, None if historical else cfg, historical=historical), list(dict.fromkeys(hits))
 
 
 def git(args, cwd=None, check=True):
@@ -483,6 +489,7 @@ def checked_logs(path):
 def main(argv=None):
     ap = argparse.ArgumentParser(description="整理并同步 UE 素材使用记录")
     ap.add_argument("--config", help="local.config.json 路径")
+    ap.add_argument("--ledger", help="核对已登记旧编号的本机台账，默认读 ledger_path")
     ap.add_argument("--input", help="记录草稿（JSON 或 Markdown/文本）")
     ap.add_argument("--out", help="把整理后的记录另存到这个本地文件")
     ap.add_argument("--week", help="ISO 周，例如 2026-W53，默认本周")
@@ -517,6 +524,8 @@ def main(argv=None):
         cfg = load_json(a.config)
         if not isinstance(cfg, dict):
             die("配置文件顶层必须为对象")
+    if a.ledger:
+        cfg["ledger_path"] = a.ledger
     data = read_draft(a.input) if a.input else {}
     for k in FIELDS:
         v = getattr(a, k)
@@ -526,6 +535,9 @@ def main(argv=None):
         die("没有输入：请提供 --input 或命令行字段")
 
     rec, errs, hits = check_draft(data, cfg)
+    # 旧 v1 仍可本地校验和汇总，不能借旧格式绕过新提交的编号检查。
+    if not a.check and str(rec.get("schema_version", 1)) == "1":
+        errs.extend(validate_asset_id(rec, cfg))
 
     if errs or hits:
         print("未通过检查，不会写入或推送。")

@@ -10,10 +10,15 @@ from .local import atomic_json, local_path
 
 
 SCHEMA = "ue-mat-ledger/v1"
-# 项目-YYYYMMDD-两位序号，可附轮次、画幅，最后可附两位大写语言后缀（如 _EN）。
-ASSET = re.compile(r"(?P<base>[^\W_]+(?:_[^\W_]+)*-(?P<date>[0-9]{8})-[0-9]{2})"
-                   r"(?P<suffix>(?:_(?:v[1-9][0-9]*|[1-9][0-9]*x[1-9][0-9]*)){0,2})"
-                   r"(?:_(?P<lang>[A-Z]{2,3}))?")
+ASSET_HELP = "项目-YYYYMMDD-制作人代号-两位序号，代号用英文字母或数字，可附 _v2、_9x16，语言放最后（如 _EN、_ARB）"
+LANGUAGES = ("EN", "ZH", "CN", "KR", "JP", "RU", "TW", "DE", "FR", "ES",
+             "PL", "TR", "AR", "LD", "ARB", "PT", "TH", "IT", "VN", "AE")
+_PREFIX = r"(?P<base>[^\W_]+(?:_[^\W_]+)*-(?P<date>[0-9]{8})-"
+_TAIL = (r"[0-9]{2})(?P<suffix>(?:_(?:v[1-9][0-9]*|[1-9][0-9]*x[1-9][0-9]*)){0,2})"
+         r"(?:_(?P<lang>[A-Z]{2,3}))?")
+ASSET = re.compile(_PREFIX + r"[A-Za-z0-9]+-" + _TAIL)
+# 读取旧台账、历史周报时保留原基编号，不给历史数据猜代号。
+_LEGACY_ASSET = re.compile(_PREFIX + _TAIL)
 # 叫号系统正式编号：作品编号 + 类型字母 + 两位变体号，例如 19351A01、19431U01。
 MATERIAL = re.compile(r"(?P<number>[0-9]{4,6})(?P<kind>[A-Z])(?P<variant>[0-9]{2})")
 OFFICIAL_FIELDS = ("variant", "language", "material_number", "material_id", "files", "folder",
@@ -21,18 +26,28 @@ OFFICIAL_FIELDS = ("variant", "language", "material_number", "material_id", "fil
 
 
 def add_arguments(parser):
-    parser.add_argument("--asset-id", required=True, help="项目-YYYYMMDD-两位序号，可附轮次、画幅和语言后缀")
+    parser.add_argument("--asset-id", required=True, help=ASSET_HELP)
     parser.add_argument("--material-number", help="不手工填写，由正式号池 ue-mat pool assign 回填")
     parser.add_argument("--material-id", help="不手工填写，由正式号池 ue-mat pool assign 回填")
     parser.add_argument("--ledger", help="本机台账 JSON，默认取 ledger_path 或当前目录 ue_mat_ledger.json")
     parser.add_argument("--dry-run", action="store_true", help="校验并预览，不写台账")
 
 
-def split_id(value):
+def check_language(code):
+    if code not in LANGUAGES:
+        raise ValueError("语言不在白名单内：%s。可用：%s" % (code, "、".join(LANGUAGES)))
+    return code
+
+
+def split_id(value, *, allow_legacy=False):
     """返回 (基编号, 语言或 None)。语言后缀不参与归属判断。"""
     match = ASSET.fullmatch(value) if isinstance(value, str) else None
+    if match and match["lang"]:
+        check_language(match["lang"])
+    if not match and allow_legacy and isinstance(value, str):
+        match = _LEGACY_ASSET.fullmatch(value)
     if not match:
-        raise ValueError("asset_id 格式错误，应为 项目-YYYYMMDD-两位序号，可附 _v2、_9x16、_EN 等后缀")
+        raise ValueError("asset_id 格式错误，应为 " + ASSET_HELP)
     suffixes = match["suffix"].split("_")[1:]
     if len({s.startswith("v") for s in suffixes}) != len(suffixes):
         raise ValueError("asset_id 只能附一个轮次和一个画幅")
@@ -43,8 +58,8 @@ def split_id(value):
     return match["base"], match["lang"]
 
 
-def base_id(value):
-    return split_id(value)[0]
+def base_id(value, *, allow_legacy=False):
+    return split_id(value, allow_legacy=allow_legacy)[0]
 
 
 def material_parts(value):
@@ -80,8 +95,9 @@ def load(path):
     for row in data["records"]:
         if not isinstance(row, dict) or not isinstance(row.get("variants"), list):
             raise ValueError("台账记录结构异常，拒绝覆盖")
-        key = base_id(row.get("asset_id"))
-        if key != row["asset_id"] or key in seen or any(base_id(v) != key for v in row["variants"]):
+        key = base_id(row.get("asset_id"), allow_legacy=True)
+        if key != row["asset_id"] or key in seen or any(
+                base_id(v, allow_legacy=True) != key for v in row["variants"]):
             raise ValueError("台账编号重复或归属异常：" + key)
         official = row.get("official", [])
         if not isinstance(official, list) or any(
@@ -94,6 +110,20 @@ def load(path):
 def ledger_path(explicit, cfg):
     target = pick(explicit, cfg, "ledger_path") or Path.cwd() / "ue_mat_ledger.json"
     return local_path(target, cfg)
+
+
+def working_id(value, cfg=None, *, explicit=None, data=None):
+    """新任务用四段编号。仅本机台账中已登记的三段基号可以原名续作。"""
+    key, language = split_id(value, allow_legacy=True)
+    if _LEGACY_ASSET.fullmatch(key):
+        if language:
+            check_language(language)
+        # 登记和回填复用当前台账，避免检查后另读一份数据再创建记录。
+        if data is None:
+            data = load(ledger_path(explicit, cfg or {}))
+        if not any(row["asset_id"] == key for row in data["records"]):
+            raise ValueError("本机台账没有该历史基编号，新任务须填写制作人代号：" + ASSET_HELP)
+    return key, language
 
 
 def _row(data, key):
@@ -112,8 +142,8 @@ def _note_variant(row, asset_id, key):
 
 
 def update(args, path):
-    key = base_id(args.asset_id)
     data = load(path)
+    key, _ = working_id(args.asset_id, data=data)
     existed = any(r["asset_id"] == key for r in data["records"])
     row = _row(data, key)
     changed = _note_variant(row, args.asset_id, key) or not existed
@@ -138,8 +168,8 @@ def refresh_primary(row):
 
 def bind_official(path, asset_id, entry, dry_run=False):
     """把号池分配的正式编号写进台账。同一内部编号可挂多个正式编号（多个投放变体）。"""
-    key = base_id(asset_id)
     data = load(path)
+    key, _ = working_id(asset_id, data=data)
     row = _row(data, key)
     _note_variant(row, asset_id, key)
     official = row.setdefault("official", [])

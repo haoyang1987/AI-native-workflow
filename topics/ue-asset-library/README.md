@@ -11,7 +11,7 @@
 | `nas_writable_archive_root` | 最终工程的 NAS 可写归档目录，须与只读原库和共享索引目录分开 | 最终三尺寸出完后，按现有 NAS 工程文件命名规则归档对应工程；校验完整后才删除本地临时文件 |
 | `archive_index_dir`、`local_temp_project_dir` | 制作人本机磁盘 | 本机索引和按需解压的单包临时副本，绝不在 NAS 解压 |
 
-【待浩洋确认：NAS 权限审批人与申请入口】
+申请入口与看板维护联系方式见团队内部说明。
 
 1. 用 `ue-mat asset index --incremental` 从只读源刷新本机索引。用 `ue-mat asset list --kit kit_01` 看包和共享核验结果。归档清单读取成功只说明包能读。
 2. 状态表按完整一级目录或精确相对包路径和套件类型配对。不要用模糊短号登记。同一目录有多个版本时，用带版本的精确相对包路径。相同版本已有核验结果就复用。换包或补齐缺项后更新对应记录。
@@ -37,7 +37,7 @@ ue-mat asset status set --kit kit_01 --kind character --status incomplete --miss
 - 表的 `schema` 是 `ue-asset-status/v1`，`records` 是数组。一条记录含 `kit`、`kind`（scene / character）、`status`、`missing`（数组）、`verifier`（默认本机制作人代号）、`date`（默认当天）和 `notes`。同一键再次核验更新该行，其他套件不变。
 - 完整填 `complete`，缺项填 `incomplete` 并逐项列出。制作人自行确认替代方案。`asset list --json` 的 `kit_status` 为空数组表示未核验，`null` 表示共享表不可用。缺失和不可达均不能当作完整。
 - 写入只锁住这次读改写，完成后原子替换。遇锁先确认其他人是否在更新，遇到表结构异常停止覆盖。状态表不进公开仓库。
-- 使用记录只写脱敏的套件编号和本次改动。`material_id` 预留空值，待正式叫号 skill 自动关联。制作规则见 [UE 线](../../workflow/lines/ue.md)。
+- 使用记录只写脱敏的套件编号和本次改动。`material_id` 预留空值，成片确认后由个人号池取号回填。制作规则见 [UE 线](../../workflow/lines/ue.md)。
 
 ## 资产库建设目标
 
@@ -49,7 +49,7 @@ ue-mat asset status set --kit kit_01 --kind character --status incomplete --miss
 | 编号撞号 | 工程、文件、套件各用一套新编号，旧编号只当别名，业务单号单独一个字段 |
 | 新工程入库靠手工 | 先不开 UE 读副本，再用无界面 UE 批量导出一次，不保存 |
 | 场景没有缩略图 | UE 空闲时排队补拍 |
-| 投放结果不回流 | 内部编号关联套件与制作人反馈，等正式叫号 skill 自动关联投放数据 |
+| 投放结果不回流 | 内部编号关联套件与制作人反馈，按号池回填的正式编号关联投放数据 |
 
 两点要直说：
 
@@ -72,5 +72,5 @@ ue-mat asset status set --kit kit_01 --kind character --status incomplete --miss
 
 ## 看进度
 
-- 实时进度：Jarvis 的任务卡。
+- 实时进度见团队任务卡。
 - 资产库和任务状态看板：2026-12-23 做了网页样稿，接真实数据的开发交公司 PC 的 Codex；Grok 里发「/状态」看白话简报。
