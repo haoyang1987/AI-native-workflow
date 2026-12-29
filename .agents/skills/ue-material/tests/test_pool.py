@@ -238,3 +238,20 @@ class NumericPoolTest(PoolTest):
         out = json.loads(self.cli("pool", "assign", "--asset-id", "K2-20261223-01", "--json"))
         self.assertEqual(out["material_id"], "19351A01")
         self.assertIn("不一致", self.cli("pool", "assign", "--asset-id", "K2-20261223-01", "--type", "U", rc=2))
+
+
+class PrefixedTypeImportTest(PoolTest):
+    def test_project_prefix_and_prebound_type_need_confirmation(self):
+        out = self.cli("pool", "import", "PROJ_19011", "PROJ_19012", "--type", "U")
+        self.assertIn("19011", out)
+        entries = {e["material_id"]: e for e in self.pool_data()["entries"]}
+        self.assertEqual(entries["19011"]["material_type"], "U")
+        self.assertEqual(entries["19012"]["status"], "available")
+        msg = self.cli("pool", "assign", "--asset-id", "K2-20261229-01", rc=2)
+        self.assertIn("预先登记的素材类型是 U - AI拟真的玩法", msg)
+        self.assertIn("UE管线/AI管线常用", msg)
+        self.assertIn("E 商店图", msg)
+        confirmed = json.loads(self.cli("pool", "assign", "--asset-id", "K2-20261229-01", "--type", "U", "--json"))
+        self.assertEqual(confirmed["material_id"], "19011U01")
+        override = json.loads(self.cli("pool", "assign", "--asset-id", "K2-20261229-02", "--type", "A", "--json"))
+        self.assertEqual(override["material_id"], "19012A01")

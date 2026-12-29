@@ -20,12 +20,18 @@ SCHEMA = "ue-mat-material-pool/v1"
 STATUSES = ("available", "assigned", "void")
 # 素材类型字母字典（单字母，位于纯数字编号和两位版本号之间）。X 是指定拼接字符，禁止作为类型字母。
 TYPE_LETTERS = {
-    "A": "UE原创", "B": "UE剪辑/二创", "C": "竞品素材测试", "D": "迭代", "E": "常规测试",
-    "F": "AI混剪", "G": "AI素材", "H": "CG", "J": "录屏剪辑", "K": "KOL/口播",
-    "M": "常规口播", "N": "PV", "P": "Playable素材", "Q": "AI短剧", "R": "AI制作的PA",
-    "S": "撒网测试", "T": "玩法测试/贴片", "U": "AI拟真的玩法", "V": "图片", "Z": "真人",
+    "A": "UE原创", "B": "UE剪辑素材/二创", "C": "竞品素材测试", "D": "迭代", "E": "商店图",
+    "F": "AI混剪", "G": "AI素材", "H": "游戏CG视频", "J": "游戏录屏剪辑+包装", "K": "KOL/口播",
+    "M": "不带人的口播素材", "N": "游戏PV视频", "P": "Playable", "Q": "AI短剧", "R": "AI制作的PA",
+    "S": "撒网测试", "T": "贴片", "U": "AI拟真的玩法", "V": "图片", "Z": "真人",
 }
-COMMON_TYPES = ("U", "A", "G", "B", "F")
+COMMON_TYPES = ("A", "B", "U", "G", "F", "D", "K", "Q", "R")
+TYPE_PIPELINES = {
+    "A": "UE管线、AI管线", "B": "UE管线、AI管线", "K": "UE管线、AI管线",
+    "F": "AI管线", "G": "AI管线", "U": "AI管线", "Q": "AI管线", "R": "AI管线",
+    "D": "其他管线、AI管线", "S": "其他管线、AI管线", "T": "其他管线、AI管线", "V": "其他管线、AI管线", "Z": "其他管线、AI管线", "E": "其他管线、AI管线",
+    "C": "其他管线", "H": "其他管线", "J": "其他管线", "M": "其他管线", "N": "其他管线", "P": "其他管线",
+}
 PA_TYPES = ("P", "R")
 NUMBER_ONLY = re.compile(r"[0-9]{4,6}")
 # KOA 正式成片文件名：KOA_<编号><类型><变体>_<画幅>_<语言>_<制作者缩写>_<日期>_<制作方>_<描述>
@@ -51,6 +57,7 @@ def add_arguments(parser, action):
     if action == "import":
         parser.add_argument("ids", nargs="*", help="正式编号，可带 KOA_ 前缀或完整 KOA 文件名")
         parser.add_argument("--file", help="正式编号清单（txt 每行一个，或 csv），- 表示从标准输入读取")
+        parser.add_argument("--type", dest="type_letter", help="叫号系统申领时已给出的素材大类字母，例如 U；只预先登记，最终命名前仍须制作人确认")
         parser.add_argument("--dry-run", action="store_true", help="只校验和预览，不写号池")
     elif action in ("list", "status"):
         parser.add_argument("--status", choices=STATUSES, help="只看某种状态")
@@ -133,9 +140,9 @@ def check_type(letter):
 
 def type_hint():
     common = "、".join("%s %s" % (k, TYPE_LETTERS[k]) for k in COMMON_TYPES)
-    full = "、".join("%s %s" % (k, v) for k, v in TYPE_LETTERS.items())
+    full = "、".join("%s %s（%s）" % (k, v, TYPE_PIPELINES[k]) for k, v in TYPE_LETTERS.items())
     return ("请先向制作人确认素材类型字母，再带 --type <字母> 重新执行；不要替制作人猜类型。\n"
-            "常用：" + common + "\n完整字典：" + full + "\nX 禁止作为类型字母。")
+            "UE管线/AI管线常用：" + common + "\n完整字典：" + full + "\nX 禁止作为类型字母。")
 
 
 def check_pool_key(value):
@@ -280,22 +287,37 @@ def _usage_paths(values, cfg):
     return [local_path(v, cfg) for v in values]
 
 
+def _read_usage(path):
+    text = path.read_text(encoding="utf-8-sig")
+    if path.suffix.lower() == ".jsonl":
+        rows = [json.loads(line) for line in text.splitlines() if line.strip()]
+        return {"jsonl": True, "rows": rows}
+    rec = json.loads(text)
+    if not isinstance(rec, dict):
+        raise ValueError("使用记录顶层必须是 JSON 对象：" + str(path))
+    return {"jsonl": False, "rec": rec}
+
+
+def _usage_records(bundle):
+    return bundle["rows"] if bundle["jsonl"] else [bundle["rec"]]
+
+
 def check_usage(paths, asset_key, material_id):
     records = []
     for path in paths:
         if not path.is_file():
             raise ValueError("找不到使用记录：" + str(path))
-        rec = json.loads(path.read_text(encoding="utf-8-sig"))
-        if not isinstance(rec, dict):
-            raise ValueError("使用记录顶层必须是 JSON 对象：" + str(path))
-        if ledger.base_id(rec.get("asset_id")) != asset_key:
-            raise ValueError("使用记录 %s 的内部编号 %s 与本次 %s 不一致" % (path, rec.get("asset_id"), asset_key))
-        records.append((path, rec))
+        bundle = _read_usage(path)
+        rows = _usage_records(bundle)
+        if not rows or not all(isinstance(rec, dict) for rec in rows):
+            raise ValueError("使用记录必须是 JSON 对象，或每行一个 JSON 对象：" + str(path))
+        if not any(ledger.base_id(rec.get("asset_id")) == asset_key for rec in rows):
+            raise ValueError("使用记录 %s 里没有内部编号 %s" % (path, asset_key))
+        records.append((path, bundle))
     return records
 
 
-def write_usage(records, material_id):
-    for path, rec in records:
+def _apply_usage(rec, material_id):
         current = rec.get("material_id") or ""
         ids = list(rec.get("material_ids") or [])
         if not current:
@@ -306,7 +328,18 @@ def write_usage(records, material_id):
             ids.insert(0, current)
         if ids:
             rec["material_ids"] = ids
-        atomic_json(path, rec)
+
+
+def write_usage(records, material_id, asset_key=None):
+    for path, bundle in records:
+        for rec in _usage_records(bundle):
+            if asset_key and ledger.base_id(rec.get("asset_id")) != asset_key:
+                continue
+            _apply_usage(rec, material_id)
+        if bundle["jsonl"]:
+            path.write_text("".join(json.dumps(rec, ensure_ascii=False) + "\n" for rec in bundle["rows"]), encoding="utf-8")
+        else:
+            atomic_json(path, bundle["rec"])
 
 
 def clear_usage(paths, material_id, dry_run):
@@ -387,6 +420,8 @@ def do_import(args, cfg, path):
     data = load(path)
     existing = {e["material_id"] for e in data["entries"]}
     added, duplicate, invalid = [], [], []
+    bound_type = check_type(args.type_letter) if getattr(args, "type_letter", None) else None
+    by_id = {e["material_id"]: e for e in data["entries"]}
     for token in tokens:
         try:
             mid = normalize_id(token)
@@ -395,17 +430,31 @@ def do_import(args, cfg, path):
             continue
         if mid in existing:
             duplicate.append(mid)
+            entry = by_id.get(mid)
+            if bound_type and entry is not None and not entry.get("material_type"):
+                entry["material_type"] = bound_type
+                entry["history"].append(dict(at=now(), action="bind-type", material_type=bound_type))
             continue
         existing.add(mid)
         number = mid if NUMBER_ONLY.fullmatch(mid) else ledger.material_parts(mid)[0]
-        data["entries"].append(dict(material_id=mid, material_number=number, status="available", asset_id=None,
-                                    variant=None, language=None, files={}, assigned_at=None,
-                                    history=[dict(at=now(), action="import")]))
+        entry = dict(material_id=mid, material_number=number, status="available", asset_id=None,
+                     variant=None, language=None, files={}, assigned_at=None,
+                     history=[dict(at=now(), action="import")])
+        own_type = bound_type
+        if not NUMBER_ONLY.fullmatch(mid):
+            own_type = mid[len(number)]
+            if bound_type and bound_type != own_type:
+                raise ValueError("编号 %s 已带类型字母 %s，与 --type %s 不一致，整批未导入" % (mid, own_type, bound_type))
+        if own_type:
+            entry["material_type"] = own_type
+            entry["history"][0]["material_type"] = own_type
+        data["entries"].append(entry)
+        by_id[mid] = entry
         added.append(mid)
     invalid = [t for t in invalid if t.strip().lower() not in ("material_id", "material_number", "id", "正式编号")]
     if invalid:
         raise ValueError("以下编号不符合正式编号格式（纯数字编号，或 编号+类型字母+两位版本号），整批未导入：" + "、".join(invalid))
-    if added and not args.dry_run:
+    if (added or bound_type) and not args.dry_run:
         atomic_json(path, data)
     c = counts(data)
     emit(args, dict(pool=str(path), added=added, duplicate=duplicate, counts=c, dry_run=args.dry_run),
@@ -425,7 +474,9 @@ def do_list(args, cfg, path):
         bind = ""
         if e["status"] == "assigned" and not NUMBER_ONLY.fullmatch(e["material_id"]):
             bind = " -> %s（变体 %s，语言 %s）" % (e.get("asset_id"), e.get("variant") or "-", e.get("language") or "-")
-        lines.append("%s  %s%s" % (e["material_id"], e["status"], bind))
+        kind = e.get("material_type")
+        kind_text = "  类型 %s %s" % (kind, TYPE_LETTERS.get(kind, "")) if kind else ""
+        lines.append("%s  %s%s%s" % (e["material_id"], e["status"], kind_text, bind))
         for v in e.get("versions", []):
             lines.append("  %s  %s -> %s（变体 %s，语言 %s）" % (
                 v["material_id"], v.get("status"), v.get("asset_id") or "-", v.get("variant") or "-", v.get("language") or "-"))
@@ -525,6 +576,11 @@ def do_assign(args, cfg, path):
             reused = True
         else:
             if not want_type:
+                pre = entry.get("material_type")
+                if pre:
+                    raise ValueError(
+                        "号池编号 %s 预先登记的素材类型是 %s - %s。请制作人确认沿用，或改成其他类型；确认后再带 --type <字母> 执行，不要替制作人直接采用。\n%s"
+                        % (entry["material_id"], pre, TYPE_LETTERS.get(pre, ""), type_hint()))
                 raise ValueError("号池编号 %s 是纯数字编号，最终成片命名前必须确认素材类型。\n%s" % (entry["material_id"], type_hint()))
             mid = entry["material_id"] + want_type + version_no
             type_letter = want_type
@@ -590,7 +646,7 @@ def do_assign(args, cfg, path):
     with ledger.writing(led_path) if not args.dry_run else _noop():
         row = ledger.bind_official(led_path, args.asset_id, official, dry_run=args.dry_run)
     if usage and not args.dry_run:
-        write_usage(check_usage(usage, key, mid), mid)
+        write_usage(check_usage(usage, key, mid), mid, key)
     copied = []
     if copies:
         target_dir, plan = copies
