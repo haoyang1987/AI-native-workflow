@@ -22,6 +22,7 @@ KNOWN_KEYS = {
     "nas_readonly_source": ("NAS 只读资产源（KOA 工程压缩包）", True),
     "nas_writable_index_root": ("缩略图映射和共享状态表目录，不存资产", True),
     "local_temp_project_dir": ("本机临时解压工程目录（按本机剩余空间大的本地盘填写，不放 NAS）", True),
+    "nas_writable_archive_root": ("最终工程的 NAS 可写归档目录，须与只读原库和共享索引目录分开", False),
     "output_root": ("成片输出目录", False),
     "repo_root": ("工作流仓库本机克隆目录", False),
     "usage_logs_branch": ("使用记录分支", False),
@@ -135,7 +136,7 @@ def is_network_path(path, cfg=None):
             return True, "位于网络文件系统 " + fstype
     if cfg:
         target = os.path.normcase(os.path.abspath(os.path.expanduser(s)))
-        for key in ("nas_readonly_source", "nas_writable_index_root"):
+        for key in ("nas_readonly_source", "nas_writable_index_root", "nas_writable_archive_root"):
             root = cfg.get(key)
             if is_placeholder(root):
                 continue

@@ -88,7 +88,22 @@ def norm(s):
     return "".join(c for c in unicodedata.normalize("NFKC", s).casefold() if c.isalnum())
 
 
-def inspect(video, rig, out, samples, expected_seconds=None, regions=None, fps=None, size=None):
+MAX_FINAL_VIDEO_BYTES = 100_000_000
+
+
+def file_size_check(video):
+    video = Path(video)
+    size = video.stat().st_size
+    result = {"pass": size <= MAX_FINAL_VIDEO_BYTES, "bytes": size, "max_bytes": MAX_FINAL_VIDEO_BYTES}
+    if not result["pass"]:
+        result["error"] = (f"已拦截最终成片 {video.name}：{size:,} 字节，超过单个文件上限 100 MB（100,000,000 字节）。"
+            "请保持原分辨率和帧率，用 ffmpeg -c:v libx264 -preset slow -b:v <按时长计算的码率> "
+            "-pix_fmt yuv420p -fps_mode passthrough -c:a aac -b:a 192k -movflags +faststart 另存新文件，"
+            "再运行 ue-mat qc size 复查；详细二遍压制命令见 workflow/lines/ue.md。")
+    return result
+
+
+def inspect(video, rig, out, samples, expected_seconds=None, regions=None, fps=None, size=None, final=False):
     if not samples or any(not norm(s) for s in samples.values()):
         raise ValueError("At least one timestamp and nonempty expected OCR text required")
     fps = DEFAULT_FPS if fps is None else fps
@@ -98,6 +113,12 @@ def inspect(video, rig, out, samples, expected_seconds=None, regions=None, fps=N
         raise ValueError(f"Unknown rig {rig!r}: pass an explicit size or declare it in the template")
     width, height = check_size(size) if size is not None else DEFAULT_SIZES[rig]
     video, out = Path(video).resolve(), Path(out).resolve()
+    size_check = file_size_check(video) if final else None
+    if size_check is not None and not size_check["pass"]:
+        result = {"ok": False, "video": str(video), "checks": {"file_size": size_check}, "error": size_check["error"]}
+        out.mkdir(parents=True, exist_ok=True)
+        write(out / "qa.json", result)
+        return result
     out.mkdir(parents=True, exist_ok=True)
     probe = json.loads(run([FFPROBE, "-v", "error", "-show_format", "-show_streams", "-of", "json", video]).stdout)
     v = next(s for s in probe["streams"] if s["codec_type"] == "video")
@@ -160,6 +181,8 @@ def inspect(video, rig, out, samples, expected_seconds=None, regions=None, fps=N
             "lufs":lufs, "seconds":a.get("duration"),"channels":a.get("channels")},
         "ocr": {"pass": all(e["pass"] for e in expectation), "engine":"Swift Vision accurate zh-Hans/en-US", "samples":expectation},
     }
+    if final:
+        checks["file_size"] = file_size_check(video)
     tile_w = 320
     tile_h = round(tile_w * height / width)
     from PIL import Image, ImageDraw
@@ -188,10 +211,13 @@ if __name__ == "__main__":
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--sample", action="append", required=True, help="seconds=expected text")
     ap.add_argument("--seconds", type=float)
+    ap.add_argument("--final", action="store_true", help="final delivery video: each file must be <= 100,000,000 bytes")
     opt = ap.parse_args()
     profile = output_profile(opt.template)
     size = parse_size(opt.size) if opt.size else profile["sizes"].get(opt.rig)
     result = inspect(opt.video, opt.rig, opt.out, {float(t):s for t,s in (x.split("=",1) for x in opt.sample)},
-                     opt.seconds, fps=opt.fps or profile["fps"], size=size)
+                     opt.seconds, fps=opt.fps or profile["fps"], size=size, final=opt.final)
+    if result.get("error"):
+        print(result["error"], file=sys.stderr)
     print(json.dumps({"ok":result["ok"],"qa":str((opt.out/"qa.json").resolve())}))
     sys.exit(0 if result["ok"] else 1)

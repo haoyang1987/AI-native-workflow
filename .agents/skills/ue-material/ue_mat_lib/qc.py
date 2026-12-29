@@ -19,7 +19,7 @@ import csv
 import json
 from pathlib import Path
 
-from . import qc_rules
+from . import qc_rules, video_size
 from .qc_rules import UNKNOWN
 
 FRAME_NAMES = ["frames.json", "逐帧.json", "frames.csv", "逐帧.csv"]
@@ -182,6 +182,24 @@ def load_inputs(run_dir=None, normalized=None, frames=None, events=None, spec=No
     if not loaded:
         raise QcInputError("没有找到任何检查输入。请给 --run-dir（含逐帧、事件、规格、资产清单），或 --input / --frames 等参数。")
 
+    spec_data = d.get("spec", {})
+    if isinstance(spec_data, dict) and "final_videos" in spec_data:
+        declared = spec_data["final_videos"]
+        if not isinstance(declared, list) or any(not isinstance(x, str) or not x.strip() for x in declared):
+            raise QcInputError("spec.final_videos 必须是最终成片路径列表")
+        if "spec" in loaded:
+            base = Path(loaded["spec"]).expanduser().absolute().parent
+        elif rd is not None:
+            base = rd.expanduser().absolute()
+        elif p_norm:
+            base = Path(p_norm).expanduser().absolute().parent
+        else:
+            base = Path(next(iter(loaded.values()))).expanduser().absolute().parent
+        d["_final_videos"] = [str(base / Path(x).expanduser()) for x in declared]
+    elif "_final_videos" in d:
+        # 只接受规格声明，忽略规范化输入中的内部字段。
+        del d["_final_videos"]
+
     if isinstance(d.get("frames"), list):
         fr = d["frames"]
         # 没有帧号时按顺序补帧号；有帧号则保持原样，由判定逻辑核对连续性。
@@ -239,8 +257,24 @@ def render_markdown(d, checks, counts, loaded):
     return "\n".join(lines)
 
 
-def run_check(d, loaded, out_json=None, out_md=None, report_dir=None):
+def run_check(d, loaded, out_json=None, out_md=None, report_dir=None, final_videos=None):
     checks = qc_rules.measure(d)
+    videos = []
+    requested = final_videos is not None and len(final_videos) > 0
+    if "_final_videos" in d:
+        requested = True
+        videos.extend(d["_final_videos"])
+    elif isinstance(d.get("spec"), dict) and "final_videos" in d["spec"]:
+        requested = True
+        declared = d["spec"]["final_videos"]
+        if not isinstance(declared, list) or any(not isinstance(x, str) or not x.strip() for x in declared):
+            raise QcInputError("spec.final_videos 必须是最终成片路径列表")
+        videos.extend(declared)
+    if final_videos:
+        videos.extend(str(Path(x).expanduser().absolute()) for x in final_videos)
+    if requested:
+        unique = list(dict.fromkeys(videos))
+        checks.append(video_size.qc_check(unique))
     counts = summarize(checks)
     v = verdict(counts)
     result = {
