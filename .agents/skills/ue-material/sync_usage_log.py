@@ -26,7 +26,7 @@ if Path(__file__).resolve().parent.name == "vendor":
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from ue_mat_lib import VERSION, rules
-from ue_mat_lib.ledger import MATERIAL, base_id
+from ue_mat_lib.ledger import MATERIAL, base_id, working_id
 from ue_mat_lib.usage_weekly import weekly_summary
 
 V1_FIELDS = [
@@ -219,17 +219,18 @@ def string_list(value):
     return isinstance(value, list) and all(isinstance(x, str) and x.strip() for x in value)
 
 
-def validate_asset_id(rec, *, historical=False):
+def validate_asset_id(rec, cfg, *, historical=False):
+    value = rec.get("asset_id")
     try:
-        identifier = base_id(rec.get("asset_id"), allow_legacy=historical)
-    except ValueError as e:
+        identifier = base_id(value, allow_legacy=True) if historical else working_id(value, cfg)[0]
+    except (ValueError, OSError) as e:
         return [str(e)]
     if identifier.partition("-")[0] != rec.get("project"):
         return ["asset_id 的项目前缀须与 project 一致"]
     return []
 
 
-def validate_v2(rec, *, historical=False):
+def validate_v2(rec, cfg=None, *, historical=False):
     errs = []
     if rec.get("schema_version") != 2:
         errs.append("含确认节点或规则字段时 schema_version 必须为 2")
@@ -242,7 +243,7 @@ def validate_v2(rec, *, historical=False):
             errs.append("material_ids 必须是正式编号数组，例如 19351A01")
         elif mid and mid not in ids:
             errs.append("material_ids 应包含 material_id")
-    errs.extend(validate_asset_id(rec, historical=historical))
+    errs.extend(validate_asset_id(rec, cfg, historical=historical))
     if not isinstance(rec.get("tested_hypothesis"), str) or not rec["tested_hypothesis"].strip():
         errs.append("tested_hypothesis 须填写本次验证的假设")
     for key in ("referenced_rule_ids", "qc_rule_ids", "ai_rule_ids"):
@@ -299,7 +300,7 @@ def validate(rec, cfg=None, *, historical=False):
     if minutes is not None and (not isinstance(minutes, (int, float)) or not math.isfinite(minutes)):
         errs.append("duration_minutes 必须是有限数字")
     if any(k in rec for k in V2_FIELDS) or str(rec.get("schema_version", 1)) != "1":
-        errs.extend(validate_v2(rec, historical=historical))
+        errs.extend(validate_v2(rec, cfg, historical=historical))
         # 只核对本次新提交。历史周报不依赖当前版本的知识包。
         if not errs and cfg is not None:
             try:
@@ -532,8 +533,8 @@ def main(argv=None):
 
     rec, errs, hits = check_draft(data, cfg)
     # 旧 v1 仍可本地校验和汇总，不能借旧格式绕过新提交的编号检查。
-    if not a.check and str(rec.get("schema_version", 1)) == "1":
-        errs.extend(validate_asset_id(rec))
+    if (not a.check or a.out) and str(rec.get("schema_version", 1)) == "1":
+        errs.extend(validate_asset_id(rec, cfg))
 
     if errs or hits:
         print("未通过检查，不会写入或推送。")

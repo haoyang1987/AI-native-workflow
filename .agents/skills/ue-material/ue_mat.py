@@ -275,11 +275,13 @@ def cmd_qc(a):
 # ---------------------------------------------------------------- record
 def cmd_record(a):
     cfg, cfg_path, _, cfg_err = get_cfg(a)
+    if cfg_err:
+        return err(cfg_err)
     try:
         rounds = record.parse_rounds(a.round, a.rounds_manifest)
         md, evidence, board = record.build(
             a.asset_id, rounds, spec_card=a.spec_card, qc_reports=a.qc_report, ai_reviews=a.ai_review,
-            artifacts=a.artifacts_dir, material_id=a.material_id, project=a.project, notes=a.notes)
+            artifacts=a.artifacts_dir, material_id=a.material_id, project=a.project, notes=a.notes, cfg=cfg)
     except (record.RecordError, ValueError, OSError) as e:
         return err(str(e))
     out_dir = a.out_dir

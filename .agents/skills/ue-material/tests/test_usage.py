@@ -100,15 +100,19 @@ class UsageLogTest(unittest.TestCase):
 
     def test_historical_ids_are_preserved_but_new_submissions_require_a_producer(self):
         old = dict(sample(), asset_id="K2-20300101-01_JP")
+        cfg = {"ledger_path": str(self.root / "missing.json")}
+        config = self.root / "settings.json"
+        self.write(config, cfg)
         self.write(self.draft, old)
         self.assertEqual(next(log.checked_logs(self.draft))["asset_id"], old["asset_id"])
-        self.assertTrue(log.check_draft(old, {})[1])
-        self.assertFalse(log.check_draft(dict(old, asset_id="K2-20300101-DEMO-01_v2_9x16_ARB"), {})[1])
+        self.assertTrue(log.check_draft(old, cfg)[1])
+        self.assertFalse(log.check_draft(dict(old, asset_id="K2-20300101-DEMO-01_v2_9x16_ARB"), cfg)[1])
         v1 = {k: v for k, v in old.items() if k in log.V1_FIELDS}
         self.write(self.draft, v1)
         with contextlib.redirect_stdout(io.StringIO()), patch.object(log, "push_record") as push:
-            self.assertEqual(log.main(["--check", "--input", str(self.draft)]), 0)
-            self.assertEqual(log.main(["--push", "--input", str(self.draft)]), 1)
+            args = ["--input", str(self.draft), "--config", str(config)]
+            self.assertEqual(log.main(["--check", *args]), 0)
+            self.assertEqual(log.main(["--push", *args]), 1)
             push.assert_not_called()
 
     def test_secret_or_amount_stops_before_preview_and_write(self):

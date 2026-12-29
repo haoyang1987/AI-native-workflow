@@ -12,7 +12,7 @@ from collections import Counter
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
-from .ledger import base_id
+from .ledger import working_id
 
 MISSING = "无记录"
 CN = timezone(timedelta(hours=8))
@@ -238,13 +238,13 @@ def qc_section(path):
 
 
 def build(asset_id, rounds, spec_card=None, qc_reports=None, ai_reviews=None, artifacts=None,
-          material_id=None, project=None, notes=None):
+          material_id=None, project=None, notes=None, cfg=None):
     if material_id:
         raise RecordError("material_id 仅预留，等正式叫号 skill 自动回填，不手工填写")
     if not ASSET_ID_RE.match(asset_id or ""):
         raise RecordError("素材编号缺失或含不允许的字符：" + repr(asset_id))
     try:
-        key = base_id(asset_id)
+        key, _ = working_id(asset_id, cfg)
     except ValueError as e:
         raise RecordError(str(e)) from e
     if project and key.partition("-")[0] != project:

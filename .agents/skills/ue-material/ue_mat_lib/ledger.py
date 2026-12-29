@@ -112,6 +112,20 @@ def ledger_path(explicit, cfg):
     return local_path(target, cfg)
 
 
+def working_id(value, cfg=None, *, explicit=None, data=None):
+    """新任务用四段编号。仅本机台账中已登记的三段基号可以原名续作。"""
+    key, language = split_id(value, allow_legacy=True)
+    if _LEGACY_ASSET.fullmatch(key):
+        if language:
+            check_language(language)
+        # 登记和回填复用当前台账，避免检查后另读一份数据再创建记录。
+        if data is None:
+            data = load(ledger_path(explicit, cfg or {}))
+        if not any(row["asset_id"] == key for row in data["records"]):
+            raise ValueError("本机台账没有该历史基编号，新任务须填写制作人代号：" + ASSET_HELP)
+    return key, language
+
+
 def _row(data, key):
     row = next((r for r in data["records"] if r["asset_id"] == key), None)
     if row is None:
@@ -128,8 +142,8 @@ def _note_variant(row, asset_id, key):
 
 
 def update(args, path):
-    key = base_id(args.asset_id)
     data = load(path)
+    key, _ = working_id(args.asset_id, data=data)
     existed = any(r["asset_id"] == key for r in data["records"])
     row = _row(data, key)
     changed = _note_variant(row, args.asset_id, key) or not existed
@@ -154,8 +168,8 @@ def refresh_primary(row):
 
 def bind_official(path, asset_id, entry, dry_run=False):
     """把号池分配的正式编号写进台账。同一内部编号可挂多个正式编号（多个投放变体）。"""
-    key = base_id(asset_id)
     data = load(path)
+    key, _ = working_id(asset_id, data=data)
     row = _row(data, key)
     _note_variant(row, asset_id, key)
     official = row.setdefault("official", [])

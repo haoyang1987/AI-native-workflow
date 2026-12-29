@@ -216,14 +216,15 @@ class NumericPoolTest(PoolTest):
         first = "K2-20300101-A1-01"
         second = "K2-20300101-B2-01"
         variant = first + "_v2_9x16_ARB"
+        cfg = {"ledger_path": str(self.ledger), "material_id_pool_path": str(self.pool)}
         self.assertEqual(ledger.split_id(variant), (first, "ARB"))
-        self.assertEqual(record.build(variant, [], project="K2")[1]["asset_id"], variant)
+        self.assertEqual(record.build(variant, [], project="K2", cfg=cfg)[1]["asset_id"], variant)
         for bad in (old, "K2-20300101--01", "K2-20300101-A_1-01", "K2-20300101-A1-1",
                     first + "_EN_JP", first + "_XX", first + "_v1_v2", first + "_JP_9x16"):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 ledger.split_id(bad)
             with self.assertRaises(record.RecordError):
-                record.build(bad, [])
+                record.build(bad, [], cfg=cfg)
 
         self.cli("pool", "import", "00001", "00002", "00003")
         before = self.pool.read_bytes()
@@ -248,10 +249,51 @@ class NumericPoolTest(PoolTest):
         rows = [json.loads(line) for line in usage.read_text(encoding="utf-8").splitlines()]
         self.assertEqual([r.get("material_id") for r in rows], [None, a["material_id"], None])
         self.assertEqual(assign(variant, "--language", "JP")["language"], "JP")
-        cfg = {"material_id_pool_path": str(self.pool)}
         self.assertEqual(len(pool.assigned_for(cfg, first)[1]), 2)
         self.assertEqual([e["language"] for e in pool.assigned_for(cfg, variant)[1]], ["ARB"])
         self.assertEqual([e["language"] for e in pool.assigned_for(cfg, variant, language="JP")[1]], ["JP"])
+
+    def test_resume_only_registered_legacy_ledger_keys(self):
+        from ue_mat_lib import pool
+        from unittest.mock import patch
+        key = "K2-20300101-01"
+        variant = key + "_v2_9x16_ARB"
+        cfg = json.loads(self.config.read_text(encoding="utf-8"))
+        self.ledger.write_text(json.dumps(dict(schema=ledger.SCHEMA, records=[
+            dict(asset_id=key, variants=[])])), encoding="utf-8")
+        self.cli("pool", "import", "00001")
+        before = self.pool.read_bytes(), self.ledger.read_bytes()
+        for invalid in ("K2-20000101-01", "K2-20300101-02", "K1-20300101-01", "K2-20300230-01",
+                        key + "_XX", key + "_JP_EN", key + "_v1_v2"):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                ledger.working_id(invalid, cfg)
+        self.cli("pool", "assign", "--asset-id", variant, "--type", "U",
+                 "--ledger", self.root / "other.json", rc=2)
+        self.cli("record", "ledger", "--asset-id", "K2-20000101-01", rc=2)
+        self.assertEqual((self.pool.read_bytes(), self.ledger.read_bytes()), before)
+
+        shared = dict(cfg, nas_writable_index_root=str(self.root))
+        with patch.object(ledger, "load", side_effect=AssertionError("不应读取此台账")):
+            self.assertIsNone(ledger.working_id("K2-20300101-DEMO-01", shared)[1])
+            with self.assertRaisesRegex(ValueError, "拒绝 NAS"):
+                ledger.working_id(variant, shared)
+
+        self.cli("record", "ledger", "--asset-id", variant)
+        archive = self.root / "archive"
+        self.cli("record", "build", "--asset-id", variant, "--project", "K2",
+                 "--round", "layout=" + str(self.root), "--out-dir", archive)
+        self.assertTrue((archive / (variant + "_制作档案.md")).is_file())
+        usage = self.usage(variant)
+        result = json.loads(self.cli("pool", "assign", "--asset-id", variant, "--type", "U",
+                                     "--usage-log", usage, "--json"))
+        self.assertEqual(result["asset_id"], key)
+        self.assertEqual(self.ledger_row(key)["variants"], [variant])
+        self.assertEqual(log.load_json(usage)["material_id"], result["material_id"])
+        self.assertEqual(pool.assigned_for(cfg, variant)[1][0]["material_id"], result["material_id"])
+        with self.assertRaisesRegex(ValueError, "制作人代号"):
+            pool.assigned_for(dict(cfg, ledger_path=str(self.root / "other.json")), variant)
+        self.cli("log", "check", "--input", usage)
+        self.cli("log", "sync", "--dry-run", "--input", usage)
 
     def test_numeric_import_requires_confirmed_type(self):
         out = self.cli("pool", "import", "19431", "19432", "19351A01", "PROJ_00001U01")

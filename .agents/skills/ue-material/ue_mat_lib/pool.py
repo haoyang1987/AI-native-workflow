@@ -484,8 +484,8 @@ def do_list(args, cfg, path):
     return 0
 
 
-def _binding(args):
-    key, lang_suffix = ledger.split_id(args.asset_id)
+def _binding(args, cfg):
+    key, lang_suffix = ledger.working_id(args.asset_id, cfg, explicit=args.ledger)
     language = ledger.check_language((args.language or lang_suffix or DEFAULT_LANGUAGE).upper())
     variant = args.variant.strip() if args.variant else None
     if variant and not re.fullmatch(r"[A-Za-z0-9_-]{1,16}", variant):
@@ -522,7 +522,7 @@ def do_assign(args, cfg, path):
 
 
 def _do_assign(args, cfg, path, stack):
-    key, variant, language = _binding(args)
+    key, variant, language = _binding(args, cfg)
     ratios = normalize_ratios(args.ratio) or list(DEFAULT_RATIOS)
     fields = naming_fields(args, cfg)
     led_path = ledger.ledger_path(args.ledger, cfg)
@@ -818,7 +818,7 @@ def run(args, cfg):
 
 def assigned_for(cfg, asset_id, variant=None, language=None, explicit_pool=None):
     """render 查询：返回该内部编号已分配的号池记录。"""
-    key, lang_suffix = ledger.split_id(asset_id)
+    key, lang_suffix = ledger.working_id(asset_id, cfg)
     language = ledger.check_language(language.upper()) if language else lang_suffix
     path = pool_path(explicit_pool, cfg)
     data = load(path)
