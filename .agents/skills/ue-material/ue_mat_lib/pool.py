@@ -11,7 +11,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-from . import ledger
+from . import ledger, video_size
 from .config import pick
 from .local import atomic_json, local_path
 
@@ -82,6 +82,7 @@ def add_arguments(parser, action):
         parser.add_argument("--usage-log", action="append", default=[], help="要回填 material_id 的使用记录 JSON，可重复")
         parser.add_argument("--rename-dir", help="最终三尺寸成片所在目录：按正式名复制到该目录下以正式编号命名的文件夹")
         parser.add_argument("--source", action="append", default=[], help="源成片，格式 画幅=文件，可重复；默认在 --rename-dir 里按画幅查找")
+        parser.add_argument("--final-video", action="append", default=[], help="取号前检查的最终成片，单个文件须 ≤ 100,000,000 字节，可重复；不复制归档时也可用")
         parser.add_argument("--dry-run", action="store_true", help="只预览取号、命名和回填，不写入")
     elif action in ("release", "void"):
         parser.add_argument("--id", dest="material_id", required=True, help="正式编号")
@@ -403,6 +404,7 @@ def plan_copies(args, cfg, material_id, names, ratios):
         if dst.exists():
             raise ValueError("目标已存在，不覆盖：" + str(dst))
         plan.append((ratio, sources[ratio], dst))
+    video_size.enforce([src for _, src, dst in plan if video_size.applies_to_copy(src, dst)])
     return target_dir, plan
 
 
@@ -517,6 +519,12 @@ def _same_slot(rec, key, slot, language):
 
 
 def do_assign(args, cfg, path):
+    from contextlib import ExitStack
+    with ExitStack() as stack:
+        return _do_assign(args, cfg, path, stack)
+
+
+def _do_assign(args, cfg, path, stack):
     key, variant, language = _binding(args)
     ratios = normalize_ratios(args.ratio) or list(DEFAULT_RATIOS)
     fields = naming_fields(args, cfg)
@@ -612,9 +620,23 @@ def do_assign(args, cfg, path):
                 names = {"pa": old_files["pa"]}
             complete = True
     check_usage(usage, key, mid)
+    video_size.enforce([local_path(p, cfg) for p in getattr(args, "final_video", None) or []])
     copies = None if type_letter in PA_TYPES else plan_copies(args, cfg, mid, names, ratios)
     if type_letter in PA_TYPES and (args.rename_dir or args.source):
         raise ValueError("PA 素材不按三尺寸复制命名")
+
+    staged = []
+    if copies and not args.dry_run:
+        import shutil
+        import tempfile
+        target_dir, plan = copies
+        staging = Path(stack.enter_context(tempfile.TemporaryDirectory(prefix=".ue-mat-final-", dir=str(target_dir.parent))))
+        for ratio, src, dst in plan:
+            temp = staging / dst.name
+            shutil.copy2(src, temp)
+            if video_size.applies_to_copy(src, dst):
+                video_size.enforce([temp])
+            staged.append((temp, dst))
 
     stamp = now()
     if numeric:
@@ -652,8 +674,20 @@ def do_assign(args, cfg, path):
         if not args.dry_run:
             import shutil
             target_dir.mkdir(parents=True, exist_ok=True)
-            for ratio, src, dst in plan:
-                shutil.copy2(src, dst)
+            created = []
+            try:
+                for temp, dst in staged:
+                    if dst.exists():
+                        raise ValueError("目标已存在，不覆盖：" + str(dst))
+                    temp.rename(dst)
+                    created.append(dst)
+            except (OSError, ValueError):
+                for dst in created:
+                    try:
+                        dst.unlink()
+                    except OSError:
+                        pass
+                raise
         copied = [str(dst) for _, _, dst in plan]
 
     c = counts(data)

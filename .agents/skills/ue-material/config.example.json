@@ -5,6 +5,8 @@
   "nas_readonly_source": "<nas_readonly_source_path>",
   "nas_readonly_note": "公司 NAS 只读资产源，按素材编号存放工程压缩包。只读，禁止写入、删除或改名。具体地址由负责人在安装时告知，只填进 local.config.json。",
   "nas_writable_index_root": "<nas_writable_index_root>",
+  "nas_writable_archive_root": "<nas_writable_archive_root>",
+  "nas_writable_archive_note": "最终三尺寸出完后，按现有 NAS 工程文件命名规则归档对应工程。须与 nas_readonly_source 和 nas_writable_index_root 分开；归档校验完整后才删除本地临时文件。",
   "nas_writable_note": "仅存缩略图映射和共享状态表 asset_status.json。不得存资产或日志，须与只读源分开。",
   "local_temp_project_dir": "<local_temp_project_dir>",
   "local_temp_project_note": "按需拷贝的单套场景和角色只解压到本机临时目录。每个制作人按自己电脑上剩余空间大的本地盘填写。必须是本机磁盘，绝不往 NAS 解压。做完只清理 ue-mat 自己登记的临时目录。",

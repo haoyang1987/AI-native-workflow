@@ -66,7 +66,10 @@ def audit(path, scope="full", masters=None):
         q=json.loads(Path(i["qa"]).read_text(encoding='utf-8'))
         v=json.loads(Path(i["verify"]).read_text(encoding='utf-8'))
         checks=q["checks"]
-        return (i["ok"] is True and q["ok"] is True and set(checks)==CHECKS and all(j["pass"] is True for j in checks.values())
+        if "file_size" in checks:
+            if checks["file_size"].get("bytes") != Path(i["path"]).stat().st_size or checks["file_size"]["bytes"] > 100_000_000:
+                return False
+        return (i["ok"] is True and q["ok"] is True and set(checks) in (CHECKS, CHECKS | {"file_size"}) and all(j["pass"] is True for j in checks.values())
                 and digest(i["path"])==q["sha256"]==i["sha256"] and digest(i["contact_sheet"])==q["contact_sheet_sha256"]
                 and v["ok"] is True and v["project"]=="k2-007a01-"+i["story"] and len(v["replay"]["stateSha"])>=2
                 and len(set(v["replay"]["stateSha"]))==1 and digest(i["hook"]["path"])==i["hook"]["sha256"]

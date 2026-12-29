@@ -8,13 +8,14 @@
 |---|---|---|
 | `nas_readonly_source` | 对应项目的场景、角色和工程压缩包目录，申请列目录与读取权限 | 原资产、工程和归档只读，不移动或改名 |
 | `nas_writable_index_root` | 缩略图映射读取、共享状态表读写，须与只读源分开 | 只存缩略图映射和 `asset_status.json`，不存资产、归档、日志和数据库快照 |
+| `nas_writable_archive_root` | 最终工程的 NAS 可写归档目录，须与只读原库和共享索引目录分开 | 最终三尺寸出完后，按现有 NAS 工程文件命名规则归档对应工程；校验完整后才删除本地临时文件 |
 | `archive_index_dir`、`local_temp_project_dir` | 制作人本机磁盘 | 本机索引和按需解压的单包临时副本，绝不在 NAS 解压 |
 
 【待浩洋确认：NAS 权限审批人与申请入口】
 
 1. 用 `ue-mat asset index --incremental` 从只读源刷新本机索引。用 `ue-mat asset list --kit kit_01` 看包和共享核验结果。归档清单读取成功只说明包能读。
 2. 状态表按完整一级目录或精确相对包路径和套件类型配对。不要用模糊短号登记。同一目录有多个版本时，用带版本的精确相对包路径。相同版本已有核验结果就复用。换包或补齐缺项后更新对应记录。
-3. 需要制作时用 `ue-mat asset pull` 只读拷到本机临时工程。结束后先用 `ue-mat asset clean --dry-run` 核对本工具登记的范围，按授权清理。原库和工程只读，同一台电脑同时只跑一个 UE 任务。
+3. 需要制作时用 `ue-mat asset pull` 只读拷到本机临时工程。结束后先把对应工程归档到 `nas_writable_archive_root` 并校验完整，再用 `ue-mat asset clean --dry-run` 核对本工具登记的范围，按授权清理。原库和工程只读，同一台电脑同时只跑一个 UE 任务。
 
 ## 套件核验清单
 

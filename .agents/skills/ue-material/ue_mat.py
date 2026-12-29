@@ -18,7 +18,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 from ue_mat_lib import VERSION, config as C, doctor, qc, record  # noqa: E402
-from ue_mat_lib import asset_status, assets, storage, ledger, pool, render, rules  # noqa: E402
+from ue_mat_lib import asset_status, assets, storage, ledger, pool, render, rules, video_size  # noqa: E402
 from ue_mat_lib.local import local_path  # noqa: E402
 
 VENDOR = HERE / "vendor"
@@ -260,7 +260,8 @@ def cmd_qc(a):
     try:
         d, loaded = qc.load_inputs(run_dir=a.run_dir, normalized=a.input, frames=a.frames, events=a.events,
                                    spec=a.spec, assets=a.assets, name=a.name)
-        result, md, written = qc.run_check(d, loaded, out_json=a.out_json, out_md=a.out_md, report_dir=a.report_dir)
+        result, md, written = qc.run_check(d, loaded, out_json=a.out_json, out_md=a.out_md, report_dir=a.report_dir,
+                                           final_videos=getattr(a, "final_video", None))
     except (qc.QcInputError, ValueError, OSError) as e:
         return err(str(e))
     print(md)
@@ -441,12 +442,19 @@ def build_parser():
     p.add_argument("--events", help="事件文件（JSON）")
     p.add_argument("--spec", help="规格文件（JSON）")
     p.add_argument("--assets", help="资产清单文件（JSON）")
+    p.add_argument("--final-video", action="append", default=[], help="最终三尺寸成片，可重复；每个文件须 ≤ 100,000,000 字节，也可写在 spec.final_videos")
     p.add_argument("--name", help="报告里的轮次名称，默认取目录名")
     p.add_argument("--questions", help="外部问题清单 Markdown，默认用内置清单")
     p.add_argument("--out-json", help="JSON 报告输出路径")
     p.add_argument("--out-md", help="Markdown 报告输出路径")
     p.add_argument("--report-dir", help="报告目录，写出 qc_report.json 和 qc_report.md")
     p.set_defaults(func=cmd_qc)
+    p = qsub.add_parser("size", help="检查最终三尺寸成片大小", description=(
+        "逐个检查最终三尺寸成片，每个文件须不超过 100,000,000 字节。取正式编号前即可运行。"
+        "退出码：0 全部通过；1 有超限或读不到的文件；2 输入错误。"))
+    p.add_argument("videos", nargs="+", metavar="VIDEO", help="最终成片文件")
+    p.set_defaults(func=video_size.standalone)
+
 
     r = sub.add_parser("record", help="制作档案与台账", description="制作档案（P0）与台账回填（P1）。")
     rsub = r.add_subparsers(dest="action", metavar="<build|ledger>", required=True)

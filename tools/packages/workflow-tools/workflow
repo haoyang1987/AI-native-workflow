@@ -28,6 +28,7 @@ def main():
             cmd.add_argument('files', nargs='+',type=Path)
         cmd.add_argument('--out',required=True,type=Path)
     c=cmds.add_parser('av-batch',help='Four local AV inspection lanes from explicit OCR expectations')
+    c.add_argument('--final',action='store_true',help='Check each final delivery video is <= 100,000,000 bytes')
     c.add_argument('manifest',type=Path)
     c.add_argument('--out',type=Path,required=True)
     c=cmds.add_parser('contract')
@@ -86,9 +87,15 @@ def main():
             # Optional per entry: template (template.json or game.spec.json), fps, size "WxH".
             profile=output_profile(entry.get('template'))
             size=parse_size(entry['size']) if entry.get('size') else profile['sizes'].get(entry['rig'])
+            final=a.final or entry.get('final',False)
+            if type(final) is not bool:
+                raise ValueError('final must be a boolean')
             record=inspect(entry['video'],entry['rig'],dest,samples,entry['seconds'],
-                           fps=entry.get('fps') or profile['fps'],size=size)
-            return {'ok':record['ok'],'qa':str((dest/'qa.json').resolve())}
+                           fps=entry.get('fps') or profile['fps'],size=size,final=final)
+            summary_item={'ok':record['ok'],'qa':str((dest/'qa.json').resolve())}
+            if record.get('error'):
+                summary_item['error']=record['error']
+            return summary_item
         with ThreadPoolExecutor(max_workers=4) as pool:
             results=list(pool.map(inspect_item,enumerate(entries)))
         summary=write(a.out/'quality.json',{'items':results,'ok':all(r['ok'] for r in results)})
