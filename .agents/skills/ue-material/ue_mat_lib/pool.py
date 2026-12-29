@@ -1,6 +1,6 @@
 """正式号池：导入叫号系统批量申领的正式编号，终版成片按 KOA 命名规则取号命名，并回填台账和使用记录。
 
-叫号系统目前没有开放接口。制作人先在叫号系统批量申领一批正式编号，交给 Codex；
+叫号系统目前没有开放接口。号池由每个制作人在本机独立维护。制作人各自在叫号系统批量申领一批正式编号，交给本机 Codex；
 Codex 用 ue-mat pool import 导入号池，最终成片导出时用 ue-mat pool assign 取号。
 """
 import csv
@@ -52,7 +52,7 @@ BAD_NAME = re.compile(r'[\\/:*?"<>|\s]')
 
 
 def add_arguments(parser, action):
-    parser.add_argument("--pool", help="本机正式号池 JSON，默认取 material_id_pool_path，否则放在台账同目录 material_id_pool.json")
+    parser.add_argument("--pool", help="本机正式号池 JSON，默认取 material_id_pool_path，否则放在当前用户的 ~/.ue-mat/material_id_pool.json")
     parser.add_argument("--json", action="store_true", help="以 JSON 输出")
     if action == "import":
         parser.add_argument("ids", nargs="*", help="正式编号，可带 KOA_ 前缀或完整 KOA 文件名")
@@ -95,8 +95,7 @@ def add_arguments(parser, action):
 def pool_path(explicit, cfg):
     target = pick(explicit, cfg, "material_id_pool_path")
     if not target:
-        led = pick(None, cfg, "ledger_path")
-        target = Path(led).expanduser().with_name("material_id_pool.json") if led else Path.cwd() / "material_id_pool.json"
+        target = Path.home() / ".ue-mat" / "material_id_pool.json"
     return local_path(target, cfg)
 
 

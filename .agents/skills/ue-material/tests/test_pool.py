@@ -181,6 +181,30 @@ class PoolTest(unittest.TestCase):
         self.assertEqual(rows["正式号池"][0], "FAIL")
 
 
+    def test_default_pool_is_personal_user_path(self):
+        from unittest.mock import patch
+        from ue_mat_lib import pool
+        home = self.root / "personal-home"
+        home.mkdir()
+        expected = home / ".ue-mat" / "material_id_pool.json"
+        with patch.object(Path, "home", return_value=home):
+            self.assertEqual(pool.pool_path(None, {}), expected)
+            self.assertEqual(pool.pool_path(None, {"ledger_path": str(self.ledger)}), expected)
+            self.assertEqual(pool.pool_path(None, {"material_id_pool_path": str(self.pool)}), self.pool)
+            for shared in (r"\\server\share\material_id_pool.json",):
+                with self.assertRaises(ValueError):
+                    pool.pool_path(shared, {})
+        env = dict(os.environ, PYTHONUTF8="1", UE_MAT_CONFIG=str(self.config),
+                   PYTHONDONTWRITEBYTECODE="1", HOME=str(home), USERPROFILE=str(home))
+        self.config.write_text(json.dumps(dict(ledger_path=str(self.ledger))), encoding="utf-8")
+        for args in (("pool", "import", "PROJ_19001", "--type", "U"), ("pool", "list", "--json")):
+            p = subprocess.run([sys.executable, "-B", str(SKILL / "ue_mat.py"), *args],
+                               cwd=self.root, env=env, capture_output=True, encoding="utf-8")
+            self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        self.assertEqual(json.loads(expected.read_text(encoding="utf-8"))["entries"][0]["material_id"], "19001")
+        self.assertFalse(self.pool.exists())
+
+
 if __name__ == "__main__":
     unittest.main()
 
