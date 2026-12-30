@@ -40,6 +40,7 @@
 ## 改规则和接新能力
 
 - `main` 的规则、模板、工具：在功能分支上改，提 PR，由浩洋合并。不直接推 `main`。
+- 每次更新工作流、规则、模板、知识包或素材技能，在同一个 PR 中按说明记录到 [`workflow/CHANGELOG.md`](workflow/CHANGELOG.md)。
 - Grok 的运维规则（派活、飞书、群聊、额度）：在 Grok box 的 `_rules/` 里改，不能放宽本文件的硬规则。
 - 冲突时听谁的：见[角色与终端](workflow/roles.md#冲突时听谁的)。
 - 新的 AI 能力、工具、制作线、数据源：按[能力接入](workflow/capabilities.md)登记后再用。
