@@ -18,7 +18,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 from ue_mat_lib import VERSION, config as C, doctor, qc, record  # noqa: E402
-from ue_mat_lib import asset_status, assets, storage, ledger, pool, render, rules, video_size, deliver  # noqa: E402
+from ue_mat_lib import asset_status, assets, storage, ledger, pool, render, rules, video_size, deliver, review  # noqa: E402
 from ue_mat_lib.local import local_path  # noqa: E402
 
 VENDOR = HERE / "vendor"
@@ -519,6 +519,7 @@ def build_parser():
     render.add_arguments(p)
 
     deliver.add_parser(sub, p1_options)
+    review.add_parser(sub)
 
     def walk(parser):
         for act in parser._actions:
