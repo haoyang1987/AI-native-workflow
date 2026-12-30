@@ -5,7 +5,7 @@ description: 团队成员在自己电脑上用 Codex 和 UE 制作 UE 视频素�
 
 # UE 素材制作（团队版）
 
-skill 版本：`0.4.3`
+skill 版本：`0.4.4`
 
 **只认团队包的版本。** 唯一版本源为 `ue_mat_lib/__init__.py` 的 `VERSION`。上方展示行随包同步，`doctor` 与自动测试核对两者。保持公开仓库，真实路径只在本机配置和内部说明里使用。制作流程见 [UE 线](../../../workflow/lines/ue.md) 和 [UE 规格卡模板](../../../workflow/lines/ue-spec-card.md)。每条素材由制作人负责，过程改动自行确认，不加抽查节点。
 
@@ -26,6 +26,7 @@ skill 版本：`0.4.3`
 | --- | --- |
 | 安装、更新 | `ue-mat install`、`ue-mat update`。仍由原安装脚本执行，已有 `local.config.json` 不会被覆盖。装好或更新后跑一次 `ue-mat doctor`，把不通过的项告诉制作人 |
 | 示意图、layout、成片的自动检查 | `ue-mat qc check --run-dir <本轮导出目录> --report-dir <本轮报告目录>`。导出目录按统一规范放逐帧、事件、规格和资产清单。有不通过项，或有数据不足，都不算通过，把这些项交给制作人看。AI 看片分工见下文 |
+| AI 看片卡片 | `ue-mat review prepare` 准备抽帧和提示，`ue-mat review render` 按知识包依据输出便于扫读的看片卡片。layout 默认并行跑，成片修改后可选跑，不卡流程 |
 | 制作档案 | `ue-mat record build --asset-id <素材编号> --round 示意图=<目录> --round layout=<目录> --round 成片=<目录> --spec-card <规格卡> --qc-report <自动检查报告> --ai-review <AI 看片结果>` |
 | 使用记录脱敏预览 | `ue-mat log check --input <本条素材的记录草稿.json>` |
 | 使用记录推送 | 制作人确认预览后：`ue-mat log sync --input <本条素材的记录草稿.json>` |
@@ -148,7 +149,7 @@ ue-mat deliver upload --material-id 00001U01 --source-dir <本机最终成片目
 | 10. 制作档案与使用记录 | 用 `ue-mat record build` 写制作档案，再用 `ue-mat log check` / `ue-mat log sync` 同步一份使用记录，见下文 | 不新增确认 |
 
 - 示意图和 layout 前的自动检查、AI 看片是制作自查，不额外增加确认环节。同一步自查退回最多 3 次，还不过就带着问题由制作人自行判断是否继续。
-- AI 看片多半只看抽帧，只负责构图、可读性和节奏。按[看片模板](../../../workflow/lines/ue-ai-review.md)逐条写规则编号、时码、证据与建议，制作人自行勾选。开火同步、受击反馈、打击感全部交给 `ue-mat qc` [事件检查](../../../workflow/lines/ue.md#事件检查和问题编号)，AI 不代判。每个检查问题都要带规则编号。
+- AI 看片多半只看抽帧，只负责构图、可读性和节奏。按[看片模板](../../../workflow/lines/ue-ai-review.md)对照知识包出卡片。layout / 短试片默认与制作人审片并行跑一轮；成片或修改后，由制作人选择是否再跑一轮。先用 `ue-mat review prepare --video <片子> --mode layout|final --out <目录>` 准备抽帧和提示，写好观察 JSON 后用 `ue-mat review render --findings <观察.json> --out <看片卡片.md>` 出卡片。卡片先列改动建议一览，每条先写怎么改，再写画面和依据。已定规则、L3、L4 归「建议优先改」，L1、L2 归「方向参考（制作人自决）」，最多 5 条。制作人自行勾选，不卡流程。开火同步、受击反馈、打击感全部交给 `ue-mat qc` [事件检查](../../../workflow/lines/ue.md#事件检查和问题编号)，AI 不代判。每个检查问题都要带规则编号。
 - 构图、颜色、位置这类小改，先出关键帧或低清短片，确认后再正式渲染。
 
 ## 硬规则
