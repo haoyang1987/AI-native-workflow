@@ -28,6 +28,7 @@ if Path(__file__).resolve().parent.name == "vendor":
 from ue_mat_lib import VERSION, rules
 from ue_mat_lib.ledger import MATERIAL, base_id, working_id
 from ue_mat_lib.usage_weekly import weekly_summary
+from ue_mat_lib.adoption import validate_adoptions
 
 V1_FIELDS = [
     "member_alias", "date", "project", "asset_id", "stage_reached", "assets_used",
@@ -88,7 +89,7 @@ def parse_text_draft(text):
     for raw in text.splitlines():
         line = raw.strip().lstrip("-*").strip()
         m = re.match(r"^`?([a-z_]+)`?\s*[:：]\s*(.*)$", line)
-        if not m or m.group(1) not in FIELDS:
+        if not m or m.group(1) not in FIELDS + ["review_adoptions"]:
             continue
         key, val = m.group(1), m.group(2).strip().strip("`")
         if val[:1] in "[{":
@@ -165,6 +166,19 @@ def parse_rounds(val):
 
 
 def normalize(data, cfg):
+    out = _normalize(data, cfg)
+    if data.get("review_adoptions") is not None:
+        value = data["review_adoptions"]
+        if isinstance(value, str):
+            try:
+                value = json.loads(value)
+            except ValueError:
+                pass
+        out["review_adoptions"] = value
+    return out
+
+
+def _normalize(data, cfg):
     rec = {}
     for k in FIELDS:
         if k in data and data[k] not in (None, ""):
@@ -311,6 +325,19 @@ def validate(rec, cfg=None, *, historical=False):
                 for key in ("referenced_rule_ids", "qc_rule_ids", "ai_rule_ids"):
                     if any(i not in catalog for i in rec[key]):
                         errs.append(key + " 含当前知识包未收录的编号，请先用 ue-mat rule show 核对")
+    if "review_adoptions" in rec:
+        adoption_errors = validate_adoptions(rec["review_adoptions"])
+        errs.extend(adoption_errors)
+        if rec.get("schema_version") != 2:
+            errs.append("review_adoptions 只能写入 schema_version 为 2 的使用记录")
+        if not adoption_errors and cfg is not None and rec["review_adoptions"]:
+            try:
+                catalog = rules.catalog(cfg)
+            except FileNotFoundError:
+                pass
+            else:
+                if any(e["rule_id"] not in catalog for e in rec["review_adoptions"]):
+                    errs.append("review_adoptions 含当前知识包未收录的编号，请先用 ue-mat rule show 核对")
     try:
         json.dumps(rec, allow_nan=False)
     except ValueError:
@@ -358,7 +385,7 @@ def desensitize_check(rec):
 
 def check_draft(data, cfg, historical=False):
     # 原值先扫一遍，避免资产路径、金额等被文本解析器拆成若干看似安全的字段。
-    hits = desensitize_check({k: data[k] for k in FIELDS if k in data})
+    hits = desensitize_check({k: data[k] for k in FIELDS + ["review_adoptions"] if k in data})
     rec = normalize(data, cfg)
     hits.extend(desensitize_check(rec))
     return rec, validate(rec, None if historical else cfg, historical=historical), list(dict.fromkeys(hits))
