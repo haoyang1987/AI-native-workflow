@@ -4,6 +4,7 @@
   ue-mat review catalog   列出规则编号、标题、置信度和分级
   ue-mat review prepare   按 layout / final 生成抽帧联系表和看片提示
   ue-mat review render    校验观察 JSON，写出看片卡片
+  ue-mat review adopt     记录制作人对建议的采纳情况
 
 只负责构图、可读性和节奏。开火同步、受击反馈、打击感交给 qc 事件检查。
 输出只给制作人参考，制作人自行决定是否采纳，不卡流程。
@@ -453,6 +454,158 @@ def cmd_render(args):
     return 0
 
 
+CARD_ITEM = re.compile(r"^### \[([ xX~-])\] (\d+)\. ")
+CARD_RULE = re.compile(r"^- \*\*依据\*\*：`((?:CP|UE)-[0-9]{2,})` ")
+CHECKBOXES = {"x": "adopted", "X": "adopted", "~": "partial", "-": "skipped"}
+
+
+def _numbered_args(values, name):
+    result = {}
+    for value in values or []:
+        key, sep, val = value.partition("=")
+        if not sep or not key.strip().isdigit() or not val.strip():
+            raise ValueError(name + " 格式应为 编号=内容，例如 1=采纳")
+        number = int(key.strip())
+        if number in result:
+            raise ValueError("%s 的第 %d 条重复" % (name, number))
+        result[number] = val.strip()
+    return result
+
+
+def card_items(text):
+    lines = text.lstrip("\ufeff").splitlines()
+    title = lines[0].strip() if lines else ""
+    mode = None
+    for key, info in MODES.items():
+        if title == "# AI 看片 · " + info["label"]:
+            mode = key
+    if mode is None:
+        raise ValueError("不是 ue-mat review render 生成的看片卡片")
+    items = {}
+    current = None
+    active = False
+    for line in lines[1:]:
+        if line.startswith("## "):
+            active = line[3:].strip() in (PRIORITY, REFERENCE)
+            current = None
+            continue
+        if not active:
+            continue
+        if line.startswith("### "):
+            m = CARD_ITEM.match(line)
+            if not m:
+                raise ValueError("看片卡片的勾选框只能是 [ ]、[x]、[~] 或 [-]")
+            number = int(m.group(2))
+            if number in items:
+                raise ValueError("看片卡片的建议编号重复：%d" % number)
+            current = {"checkbox": m.group(1), "rule_id": None}
+            items[number] = current
+        elif current is not None:
+            m = CARD_RULE.match(line)
+            if m:
+                current["rule_id"] = m.group(1)
+    for number, item in items.items():
+        if not item["rule_id"]:
+            raise ValueError("看片卡片第 %d 条缺少规则依据" % number)
+    return mode, items
+
+
+def collect_adoptions(text, choices=None, reasons=None):
+    from .adoption import ALIASES, validate_adoptions
+    mode, items = card_items(text)
+    chosen = _numbered_args(choices, "--set")
+    why = _numbered_args(reasons, "--reason")
+    for number in list(chosen) + list(why):
+        if number not in items:
+            raise ValueError("看片卡片没有第 %d 条建议" % number)
+    entries = []
+    recorded = set()
+    for number, item in items.items():
+        value = chosen.get(number)
+        if value is not None:
+            status = ALIASES.get(value)
+            if not status:
+                raise ValueError("第 %d 条的采纳情况须为 采纳、部分采纳或未采纳" % number)
+        else:
+            status = CHECKBOXES.get(item["checkbox"])
+        if not status:
+            continue
+        entry = {"rule_id": item["rule_id"], "mode": mode, "status": status}
+        if number in why:
+            entry["reason"] = why[number]
+        entries.append(entry)
+        recorded.add(number)
+    extra = set(why) - recorded
+    if extra:
+        raise ValueError("第 %d 条还没有标采纳情况，不能只写原因" % min(extra))
+    errors = validate_adoptions(entries)
+    if errors:
+        raise ValueError("\n".join(errors))
+    return entries, [n for n in items if n not in recorded]
+
+
+def _sync_log_module():
+    import importlib.util
+    here = Path(__file__).resolve().parents[1]
+    for path in (here / "sync_usage_log.py", here / "vendor" / "sync_usage_log.py"):
+        if path.is_file():
+            spec = importlib.util.spec_from_file_location("_ue_adoption_sync_log", str(path))
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            return module
+    raise ValueError("找不到 sync_usage_log.py，无法做脱敏检查")
+
+
+def cmd_adopt(args):
+    import sys
+    from .adoption import validate_adoptions
+    from .local import atomic_json
+    text = Path(args.card).read_text(encoding="utf-8-sig")
+    entries, pending = collect_adoptions(text, args.set, args.reason)
+    hits = _sync_log_module().desensitize_check({"review_adoptions": entries})
+    if hits:
+        kinds = "、".join(dict.fromkeys(name for _, name in hits))
+        raise ValueError("采纳记录含%s，请删掉后再记" % kinds)
+
+    cfg, _, _, error = load_config(getattr(args, "config", None))
+    if error:
+        raise ValueError(error)
+    try:
+        titles = rule_catalog.catalog(cfg, args.knowledge)
+    except FileNotFoundError:
+        if args.knowledge:
+            raise
+        titles = None
+    if titles is not None:
+        for entry in entries:
+            if entry["rule_id"] not in titles:
+                raise ValueError("知识包没有规则：" + entry["rule_id"])
+
+    if args.usage_log:
+        path = Path(args.usage_log)
+        if not path.is_file():
+            raise ValueError("找不到使用记录草稿")
+        draft = json.loads(path.read_text(encoding="utf-8-sig"))
+        if not isinstance(draft, dict):
+            raise ValueError("使用记录草稿必须是 JSON 对象")
+        if str(draft.get("schema_version", 2)) != "2":
+            raise ValueError("采纳情况只能写入 schema_version 为 2 的使用记录")
+        existing = draft.get("review_adoptions", [])
+        errors = validate_adoptions(existing)
+        if errors:
+            raise ValueError("\n".join(errors))
+        if entries:
+            draft["schema_version"] = 2
+            draft["review_adoptions"] = existing + entries
+            atomic_json(path, draft)
+        print("已记录 %d 条采纳情况" % len(entries))
+    else:
+        print(json.dumps({"review_adoptions": entries}, ensure_ascii=False, indent=2))
+    if pending:
+        print("第 %s 条未标记，没有记录；不影响收尾。" % "、".join(str(n) for n in pending), file=sys.stderr)
+    return 0
+
+
 def add_parser(sub):
     group = sub.add_parser(
         "review",
@@ -485,9 +638,23 @@ def add_parser(sub):
     ren.set_defaults(func=run)
 
 
+    adopt = actions.add_parser("adopt", help="按看片卡片记录制作人的采纳情况，可选，不卡流程")
+    adopt.add_argument("--card", required=True, help="看片卡片 Markdown")
+    adopt.add_argument("--set", action="append", default=[], metavar="编号=状态",
+                       help="制作人的决定，例如 1=采纳、2=部分采纳、3=未采纳，可重复")
+    adopt.add_argument("--reason", action="append", default=[], metavar="编号=原因",
+                       help="可选的一句话原因，可重复")
+    adopt.add_argument("--usage-log", help="追加写入本机使用记录草稿 JSON；省略时只打印")
+    adopt.add_argument("--knowledge", help="指定 knowledge 目录")
+    adopt.add_argument("--config", default=argparse.SUPPRESS)
+    adopt.set_defaults(func=run)
+
+
 def run(args):
     import sys
     try:
+        if args.action == "adopt":
+            return cmd_adopt(args)
         if args.action == "catalog":
             return cmd_catalog(args)
         if args.action == "prepare":

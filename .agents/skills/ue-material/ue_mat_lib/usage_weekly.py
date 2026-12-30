@@ -6,6 +6,8 @@ from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+from .adoption import STATUSES
+
 
 def week_bounds(week):
     if week:
@@ -48,6 +50,7 @@ def weekly_summary(records, week=None, feedback=None):
     start, end = week_bounds(week)
     qc, ai, refs, issues, levels = (Counter() for _ in range(5))
     logs = blockers = count = untagged = 0
+    adoptions = {}
     for rec in records:
         if start <= date.fromisoformat(rec["date"]) <= end:
             logs += 1
@@ -55,6 +58,16 @@ def weekly_summary(records, week=None, feedback=None):
             refs.update(set(rec.get("referenced_rule_ids", [])))
             qc.update(rec.get("qc_rule_ids", []))
             ai.update(rec.get("ai_rule_ids", []))
+            for entry in rec.get("review_adoptions") or []:
+                row = adoptions.setdefault(entry["rule_id"], {
+                    "counts": Counter(), "modes": Counter(), "reasons": []})
+                row["counts"][entry["status"]] += 1
+                row["modes"][entry["mode"]] += 1
+                reason = (entry.get("reason") or "").strip()
+                if reason and entry["status"] in ("partial", "skipped"):
+                    note = "%s：%s" % (STATUSES[entry["status"]], reason)
+                    if note not in row["reasons"]:
+                        row["reasons"].append(note)
 
     if feedback:
         for row in feedback_rows(feedback):
@@ -86,6 +99,28 @@ def weekly_summary(records, week=None, feedback=None):
                      (key, refs[key], qc[key], ai[key], issues[key] if feedback else "—", totals[key]))
     if not ranking:
         lines.append("| 本周无规则编号 | — | — | — | — | — |")
+    lines += ["", "## AI 看片建议采纳情况", ""]
+    if adoptions:
+        lines += [
+            "制作人自行选择是否采纳。只统计已记录的建议，供持续学习和每周提炼知识包参考，不作为人员考核。", "",
+            "| 规则 | 采纳 | 部分采纳 | 未采纳 | 已记录 | layout / final | 部分采纳或未采纳的原因 |",
+            "|---|---:|---:|---:|---:|---|---|",
+        ]
+        def adoption_order(k):
+            c = adoptions[k]["counts"]
+            return (-(c["skipped"] + c["partial"]), -sum(c.values()), k)
+        for key in sorted(adoptions, key=adoption_order):
+            row = adoptions[key]
+            c = row["counts"]
+            notes = "；".join(row["reasons"][:3])
+            if len(row["reasons"]) > 3:
+                notes += "；等 %d 条" % len(row["reasons"])
+            notes = notes.replace("|", "\\|").replace("\n", " ")
+            lines.append("| %s | %d | %d | %d | %d | %d / %d | %s |" % (
+                key, c["adopted"], c["partial"], c["skipped"], sum(c.values()),
+                row["modes"]["layout"], row["modes"]["final"], notes or "—"))
+    else:
+        lines.append("本周没有记录采纳情况。")
     lines += ["", "## skill 修订建议", ""]
     suggestions = []
     for key in ranking:

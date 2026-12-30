@@ -133,6 +133,7 @@ flowchart TB
 | 数据怎么抓、编号怎么对、项目怎么路由 | [每周抓数](workflow/data/weekly-pull.md) · [编号匹配](workflow/data/material-matching.md) · [项目路由](workflow/data/projects.md) |
 | 用了哪些 AI 能力、怎么接新的 | [能力登记表](workflow/capabilities.md) |
 | 不定期评审 | [评审](workflow/review.md) |
+| 流程最近改了什么、以后怎么记录更新 | [工作流变更记录](workflow/CHANGELOG.md) |
 | 工具的已知问题 | [待办](workflow/backlog.md) |
 
 ## 课题

@@ -26,6 +26,7 @@ skill 版本：`0.4.4`
 | --- | --- |
 | 安装、更新 | `ue-mat install`、`ue-mat update`。仍由原安装脚本执行，已有 `local.config.json` 不会被覆盖。装好或更新后跑一次 `ue-mat doctor`，把不通过的项告诉制作人 |
 | 示意图、layout、成片的自动检查 | `ue-mat qc check --run-dir <本轮导出目录> --report-dir <本轮报告目录>`。导出目录按统一规范放逐帧、事件、规格和资产清单。有不通过项，或有数据不足，都不算通过，把这些项交给制作人看。AI 看片分工见下文 |
+| 记录看片建议采纳情况 | 收尾时可选：`ue-mat review adopt --card <看片卡片.md> --set 1=采纳 --usage-log <本条素材的记录草稿.json>`，写入本机使用记录草稿 |
 | AI 看片卡片 | `ue-mat review prepare` 准备抽帧和提示，`ue-mat review render` 按知识包依据输出便于扫读的看片卡片。layout 默认并行跑，成片修改后可选跑，不卡流程 |
 | 制作档案 | `ue-mat record build --asset-id <素材编号> --round 示意图=<目录> --round layout=<目录> --round 成片=<目录> --spec-card <规格卡> --qc-report <自动检查报告> --ai-review <AI 看片结果>` |
 | 使用记录脱敏预览 | `ue-mat log check --input <本条素材的记录草稿.json>` |
@@ -149,7 +150,7 @@ ue-mat deliver upload --material-id 00001U01 --source-dir <本机最终成片目
 | 10. 制作档案与使用记录 | 用 `ue-mat record build` 写制作档案，再用 `ue-mat log check` / `ue-mat log sync` 同步一份使用记录，见下文 | 不新增确认 |
 
 - 示意图和 layout 前的自动检查、AI 看片是制作自查，不额外增加确认环节。同一步自查退回最多 3 次，还不过就带着问题由制作人自行判断是否继续。
-- AI 看片多半只看抽帧，只负责构图、可读性和节奏。按[看片模板](../../../workflow/lines/ue-ai-review.md)对照知识包出卡片。layout / 短试片默认与制作人审片并行跑一轮；成片或修改后，由制作人选择是否再跑一轮。先用 `ue-mat review prepare --video <片子> --mode layout|final --out <目录>` 准备抽帧和提示，写好观察 JSON 后用 `ue-mat review render --findings <观察.json> --out <看片卡片.md>` 出卡片。卡片先列改动建议一览，每条先写怎么改，再写画面和依据。已定规则、L3、L4 归「建议优先改」，L1、L2 归「方向参考（制作人自决）」，最多 5 条。制作人自行勾选，不卡流程。开火同步、受击反馈、打击感全部交给 `ue-mat qc` [事件检查](../../../workflow/lines/ue.md#事件检查和问题编号)，AI 不代判。每个检查问题都要带规则编号。
+- AI 看片多半只看抽帧，只负责构图、可读性和节奏。按[看片模板](../../../workflow/lines/ue-ai-review.md)对照知识包出卡片。layout / 短试片默认与制作人审片并行跑一轮；成片或修改后，由制作人选择是否再跑一轮。先用 `ue-mat review prepare --video <片子> --mode layout|final --out <目录>` 准备抽帧和提示，写好观察 JSON 后用 `ue-mat review render --findings <观察.json> --out <看片卡片.md>` 出卡片。卡片先列改动建议一览，每条先写怎么改，再写画面和依据。已定规则、L3、L4 归「建议优先改」，L1、L2 归「方向参考（制作人自决）」，最多 5 条。制作人自行勾选，不卡流程；收尾时把采纳情况记入使用记录，见[制作档案与使用记录](#制作档案与使用记录)。开火同步、受击反馈、打击感全部交给 `ue-mat qc` [事件检查](../../../workflow/lines/ue.md#事件检查和问题编号)，AI 不代判。每个检查问题都要带规则编号。
 - 构图、颜色、位置这类小改，先出关键帧或低清短片，确认后再正式渲染。
 
 ## 硬规则
@@ -199,6 +200,7 @@ ue-mat deliver upload --material-id 00001U01 --source-dir <本机最终成片目
 - 用 [v2 模板](usage_log_template.json) 记内部编号、总耗时与各步轮数、卡点、结果、引用的 `referenced_rule_ids` 和 `tested_hypothesis`。旧 v1 记录可直接校验和汇总。
 - 每个实际确认节点在 `confirmation_nodes` 里记阶段、AI 建议清单、制作人勾选的原建议、实际参数变化（`param`、`old_value`、`new_value`）和原因（构图 / 节奏 / 资产 / 动作 / 特效 / 声音 / 其他）。没有建议或改动填空数组。
 - 从自动报告取 `qc_rule_ids`，从看片记录取 `ai_rule_ids`，每个问题计一次。公开记录不含任何内网地址、路径、内部表格、金额、密钥或原始明细。
+- **AI 看片建议采纳情况。** 收尾写使用记录时，Codex 按制作人已表达的决定填写 `review_adoptions`，每条建议写 `rule_id`、`mode`（`layout` / `final`）、`status`（`adopted` 采纳 / `partial` 部分采纳 / `skipped` 未采纳）和可选的一句话 `reason`。卡片标题 `[x]` 对应采纳、`[~]` 对应部分采纳、`[-]` 对应未采纳；`[ ]` 表示还没标记，不记录。制作人直接口述即可，用 `ue-mat review adopt` 写入，每张卡片只写一次，详见[看片模板](../../../workflow/lines/ue-ai-review.md#记录制作人的采纳情况)。原因不写金额、内部链接、路径或人名。没记录不卡收尾；每周汇总按规则统计，供持续学习和提炼知识包参考。
 - `log sync` 默认直推 `ue-usage-logs`。无写权限时用 gh 自动 Fork、推个人分支、向上游 `ue-usage-logs` 提 PR。缺 gh 或未登录时按打印的提交号与命令手动完成，不合并。网络或冲突错误先保留本地草稿。两路预演分别加 `--dry-run --route direct`、`--dry-run --route fork`，都不联网。
 - `ue-mat log weekly-summary --input usage-logs --week 2026-W53 --feedback 反馈.csv --out 周报.md` 从本地记录和反馈导出统计每个规则编号的频次，附最多 3 条 skill 修订建议。未提供反馈文件时标缺失。
 - 试点记首条成片耗时、每步返工轮数、卡点数、制作人打分。正式编号由号池取号回填后，再增加「投放结果对同期」，按台账里的正式编号对齐投放数据。
