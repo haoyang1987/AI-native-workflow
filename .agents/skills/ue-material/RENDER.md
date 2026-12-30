@@ -43,7 +43,7 @@ ue-mat render sizes --project-dir <工程目录> --manifest <本机清单文件>
 
 PNG 序列编码并加完声音、字幕等后期内容后，三个尺寸的最终视频每个都不得超过 **100,000,000 字节（100 MB）**。取号和交付前运行 `ue-mat qc size <9x16成片> <16x9成片> <1x1成片>`。超限时按报错建议压缩，再重新检查。
 
-三尺寸出完后，把对应工程按现有 NAS 工程文件命名规则存入本机 `local.config.json` 配置的 `nas_writable_archive_root`，严禁写入 `nas_readonly_source`。校验归档完整后才能删除本地临时文件，见[终版收尾清单](SKILL.md#终版收尾清单)。之后按[上传三尺寸成片到 NAS 投放目录](SKILL.md#上传三尺寸成片到-nas-投放目录)，由制作人确认目标目录后执行 `ue-mat deliver upload`。
+三尺寸出完后，把对应工程按现有 NAS 工程文件命名规则存入本机 `local.config.json` 配置的 `nas_writable_archive_root`，严禁写入 `nas_readonly_source`。校验归档完整后才能删除本地临时文件，见[终版收尾清单](SKILL.md#终版收尾清单)。之后按[上传三尺寸成片到 NAS 投放目录](SKILL.md#上传三尺寸成片到-nas-投放目录)，由制作人确认目标目录后执行 `ue-mat deliver upload`。选择路径时制作人也可以选择「不上传」，此时不复制到 NAS，保留本地最终成片，可选用 `ue-mat deliver skip` 记录，并直接写制作档案和使用记录。
 
 ## 正式文件名
 

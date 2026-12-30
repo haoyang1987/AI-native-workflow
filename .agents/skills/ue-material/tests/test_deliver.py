@@ -314,5 +314,53 @@ class DeliveryTests(unittest.TestCase):
         self.assertEqual(self.cli(args=a)["subfolder"], "K2_跑酷/0101")
 
 
+    def test_skip_upload_records_local_decision_without_nas(self):
+        self.cfg.pop("nas_writable_delivery_root")
+        self.cfg.pop("nas_readonly_source")
+        self.save_cfg()
+        before_nas = sorted(str(p) for p in self.nas.rglob("*"))
+        a = ["--config", str(self.config), "deliver", "skip", "--material-id", MID, "--json"]
+        before = self.ledger.read_bytes()
+        self.assertTrue(self.cli("--dry-run", args=a)["dry_run"])
+        self.assertEqual(self.ledger.read_bytes(), before)
+        with mock.patch.object(D, "root_path", side_effect=AssertionError("不应访问 NAS")):
+            r = self.cli("--reason", "内部留存", args=a)
+            r2 = self.cli(args=a)
+        self.assertEqual(r["status"], "skipped")
+        self.assertIsNone(r2["delivery"]["reason"])
+        history = self.entry()["delivery_uploads"]
+        self.assertEqual(history[0], dict(status="skipped", verified=False,
+                         timestamp="2030-01-02T10:00:00+08:00", reason="内部留存", confirmed_by="producer"))
+        self.assertEqual(len(history), 2)
+        self.assertEqual(sorted(str(p) for p in self.nas.rglob("*")), before_nas)
+        self.assertEqual(sorted(p.name for p in self.source.iterdir()), sorted(self.names.values()))
+
+    def test_preview_offers_skip_and_later_upload_is_possible(self):
+        for selected in (False, True):
+            a = [x for x in self.args(selected) if x != "--json"]
+            p = subprocess.run([sys.executable, "-B", str(SKILL / "ue_mat.py"), *a,
+                                "--dry-run", "--month", "2030-01"],
+                               cwd=self.root, env=dict(os.environ, PYTHONUTF8="1"),
+                               capture_output=True, encoding="utf-8")
+            self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+            self.assertIn("也可以选择「不上传」", p.stdout)
+            self.assertIn("ue-mat deliver skip", p.stdout)
+        previous = self.cli()
+        self.assertTrue(previous["can_skip"])
+        alt = self.root / "alt-ledger.json"
+        self.ledger.rename(alt)
+        a = ["--config", str(self.config), "deliver", "skip", "--material-id", MID,
+             "--ledger", str(alt), "--json"]
+        self.cli(args=a)
+        self.assertFalse(self.ledger.exists())
+        alt.rename(self.ledger)
+        self.assertIn("确认码", self.upload(previous, rc=2))
+        self.upload()
+        self.assertEqual([x["status"] for x in self.entry()["delivery_uploads"]], ["skipped", "verified"])
+        r = self.cli(args=["--config", str(self.config), "deliver", "skip", "--material-id", MID, "--json"])
+        self.assertTrue(r["previously_uploaded"])
+        self.assertEqual(len(list(self.target.iterdir())), 3)
+
+
 if __name__ == "__main__":
     unittest.main()

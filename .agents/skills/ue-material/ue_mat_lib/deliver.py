@@ -47,6 +47,16 @@ def add_parser(sub, options):
     p.add_argument("--archive-verified", action="store_true", help="表示对应工程的 NAS 归档已校验完整；正式上传必填")
     p.add_argument("--json", action="store_true", help="输出 JSON")
 
+    s = actions.add_parser("skip", help="制作人选择不上传；只记录到本机台账，保留本地成片",
+                           description="制作人在选择路径阶段选择不上传。不需要投放目录或确认码，不复制任何文件到 NAS。")
+    options(s)
+    s.add_argument("--material-id", required=True, help="本机台账中已分配的正式编号")
+    s.add_argument("--asset-id", help="可选，核对对应的内部编号")
+    s.add_argument("--reason", help="可选，不上传的原因，只写入本机台账")
+    s.add_argument("--ledger", help="本机台账，须与取号时相同")
+    s.add_argument("--dry-run", action="store_true", help="只预览不上传的决定，不写台账")
+    s.add_argument("--json", action="store_true", help="输出 JSON")
+
 
 def now():
     return datetime.now(BEIJING)
@@ -443,21 +453,60 @@ def execute(args, cfg, led_path):
         return p
 
 
+def skip(args, led_path):
+    """制作人选择不上传。只写本机台账，不访问投放目录。"""
+    def apply(write):
+        data = ledger.load(led_path)
+        row, entry = find_entry(data, args)
+        history = entry.get("delivery_uploads", [])
+        if not isinstance(history, list):
+            raise ValueError("台账中的投放上传记录结构异常")
+        reason = (args.reason or "").strip() or None
+        meta = dict(status="skipped", verified=False, timestamp=now().isoformat(timespec="seconds"),
+                    reason=reason, confirmed_by="producer")
+        previous = any(isinstance(x, dict) and x.get("status") == "verified" for x in history)
+        if write:
+            entry.setdefault("delivery_uploads", []).append(meta)
+            atomic_json(led_path, data)
+        return dict(asset_id=row["asset_id"], material_id=args.material_id, status="skipped",
+                    dry_run=not write, ledger=str(led_path), delivery=meta, previously_uploaded=previous)
+
+    if args.dry_run:
+        result = apply(False)
+    else:
+        with ledger.writing(led_path):
+            result = apply(True)
+    if args.json:
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return 0
+    if args.dry_run:
+        print("预演：制作人选择不上传；未写台账，未复制任何文件到 NAS。")
+    else:
+        print("已选择不上传：已记录到本机台账，未复制任何文件到 NAS。台账：" + str(led_path))
+    print("本地最终成片已保留。可以直接收尾，写制作档案和使用记录。")
+    if result["previously_uploaded"]:
+        print("注意：该正式编号此前已有上传成功记录；本次不上传不会删除 NAS 上已有的成片。")
+    return 0
+
+
 def run(args, cfg):
     # 投放目录也属于 NAS，不能把本机台账写进去。
     cfg = dict(cfg)
-    delivery_root = args.delivery_root or os.environ.get(ENV_ROOT) or C.pick(None, cfg, "nas_writable_delivery_root")
+    delivery_root = getattr(args, "delivery_root", None) or os.environ.get(ENV_ROOT) or C.pick(None, cfg, "nas_writable_delivery_root")
     if not C.is_placeholder(delivery_root):
         cfg["nas_writable_delivery_root"] = delivery_root
     led_path = ledger.ledger_path(args.ledger, cfg)
     if not led_path.is_file():
         raise ValueError("本机台账不存在：" + str(led_path))
+    if args.action == "skip":
+        return skip(args, led_path)
     if args.confirm is not None:
         result = execute(args, cfg, led_path)
         result["dry_run"] = False
     else:
         result = plan(args, cfg, led_path, now())
         result["dry_run"] = True
+        result["can_skip"] = True
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0
@@ -483,4 +532,7 @@ def run(args, cfg):
                   "--confirm %s --archive-verified 上传。" % result["confirmation"])
         else:
             print("本地最终成片已保留。台账：" + result["ledger"])
+    if result["dry_run"]:
+        print("制作人也可以选择「不上传」：不需要选择目录，保留本地最终成片，直接收尾写制作档案和使用记录。"
+              "需要记录时运行 ue-mat deliver skip --material-id %s [--reason <原因>]。" % args.material_id)
     return 0
