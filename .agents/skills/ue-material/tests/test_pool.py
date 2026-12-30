@@ -165,7 +165,7 @@ class PoolTest(unittest.TestCase):
         self.assertFalse(log.validate(log.normalize(dict(rec, material_id="19431U01"), {})))
 
     def test_doctor_reports_pool_and_unified_version(self):
-        self.assertEqual(VERSION, "0.4.2")
+        self.assertEqual(VERSION, "0.4.3")
         self.assertEqual(doctor.version_check(SKILL / "SKILL.md")[0], "PASS")
         rows = {item: (status, detail) for status, item, detail in doctor.run(
             json.loads(self.config.read_text(encoding="utf-8")), self.config, "test", None)}

@@ -18,7 +18,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 from ue_mat_lib import VERSION, config as C, doctor, qc, record  # noqa: E402
-from ue_mat_lib import asset_status, assets, storage, ledger, pool, render, rules, video_size  # noqa: E402
+from ue_mat_lib import asset_status, assets, storage, ledger, pool, render, rules, video_size, deliver  # noqa: E402
 from ue_mat_lib.local import local_path  # noqa: E402
 
 VENDOR = HERE / "vendor"
@@ -354,6 +354,8 @@ def cmd_p1(a):
             raise ValueError(cfg_err)
         if a.command == "record":
             return ledger.run(a, cfg)
+        if a.command == "deliver":
+            return deliver.run(a, cfg)
         if a.command == "pool":
             return pool.run(a, cfg)
         if a.command == "render":
@@ -515,6 +517,8 @@ def build_parser():
     p = rdsub.add_parser("sizes", help="校验 70_CAM，使用三台相机分别原生重渲")
     p1_options(p)
     render.add_arguments(p)
+
+    deliver.add_parser(sub, p1_options)
 
     def walk(parser):
         for act in parser._actions:

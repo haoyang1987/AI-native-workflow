@@ -7,6 +7,8 @@
   "nas_writable_index_root": "<nas_writable_index_root>",
   "nas_writable_archive_root": "<nas_writable_archive_root>",
   "nas_writable_archive_note": "最终三尺寸出完后，按现有 NAS 工程文件命名规则归档对应工程。须与 nas_readonly_source 和 nas_writable_index_root 分开；归档校验完整后才删除本地临时文件。",
+  "nas_writable_delivery_root": "<nas_writable_delivery_root>",
+  "nas_writable_delivery_note": "填写包含【年份】年KOA广告汇总的上级目录。三尺寸检查和工程归档完成后，由制作人确认分类和子目录，再用 ue-mat deliver upload 上传。",
   "nas_writable_note": "仅存缩略图映射和共享状态表 asset_status.json。不得存资产或日志，须与只读源分开。",
   "local_temp_project_dir": "<local_temp_project_dir>",
   "local_temp_project_note": "按需拷贝的单套场景和角色只解压到本机临时目录。每个制作人按自己电脑上剩余空间大的本地盘填写。必须是本机磁盘，绝不往 NAS 解压。做完只清理 ue-mat 自己登记的临时目录。",
