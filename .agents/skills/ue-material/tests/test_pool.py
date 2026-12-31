@@ -13,7 +13,7 @@ from ue_mat_lib import VERSION, doctor, ledger  # noqa: E402
 
 import sync_usage_log as log  # noqa: E402
 
-FULL = ["--creator", "ZHY^WW", "--date", "20261207", "--producer", "FP", "--description", "突围"]
+FULL = ["--creator", "ZHY^WW", "--date", "20261207", "--description", "突围"]
 
 
 class PoolTest(unittest.TestCase):
@@ -52,7 +52,7 @@ class PoolTest(unittest.TestCase):
     def test_import_dedupe_formats_and_invalid_batch(self):
         csv_file = self.root / "ids.csv"
         csv_file.write_text("material_id\n19351A01\nKOA_19351A02\n"
-                            "KOA_19351A01_916_EN_ZHY^WW_20261207_FP_突围.mp4\n", encoding="utf-8")
+                            "KOA_19351A01_916_EN_ZHY^WW_20261207_AI&agent_突围.mp4\n", encoding="utf-8")
         out = self.cli("pool", "import", "--file", csv_file)
         self.assertIn("新增：19351A01、19351A02", out)
         self.assertIn("重复跳过：19351A01", out)
@@ -75,9 +75,9 @@ class PoolTest(unittest.TestCase):
                                   "--usage-log", usage, "--json", *FULL))
         self.assertEqual(out["material_id"], "19351A01")
         self.assertEqual(out["files"], {
-            "9x16": "KOA_19351A01_916_EN_ZHY^WW_20261207_FP_突围.mp4",
-            "16x9": "KOA_19351A01_169_EN_ZHY^WW_20261207_FP_突围.mp4",
-            "1x1": "KOA_19351A01_11_EN_ZHY^WW_20261207_FP_突围.mp4"})
+            "9x16": "KOA_19351A01_916_EN_ZHY^WW_20261207_AI&agent_突围.mp4",
+            "16x9": "KOA_19351A01_169_EN_ZHY^WW_20261207_AI&agent_突围.mp4",
+            "1x1": "KOA_19351A01_11_EN_ZHY^WW_20261207_AI&agent_突围.mp4"})
         self.assertTrue(out["name_complete"])
         row = self.ledger_row()
         self.assertEqual((row["material_number"], row["material_id"]), ("19351", "19351A01"))
@@ -88,7 +88,7 @@ class PoolTest(unittest.TestCase):
         # 重复执行同一绑定不再取新号，且不把完整文件名降级
         again = json.loads(self.cli("pool", "assign", "--asset-id", "K2-20261223-DEMO-01", "--json"))
         self.assertTrue(again["reused"])
-        self.assertEqual(again["files"]["9x16"], "KOA_19351A01_916_EN_ZHY^WW_20261207_FP_突围.mp4")
+        self.assertEqual(again["files"]["9x16"], "KOA_19351A01_916_EN_ZHY^WW_20261207_AI&agent_突围.mp4")
         self.assertEqual(self.pool_data()["entries"][1]["status"], "available")
 
     def test_language_suffix_and_multiple_variants_under_one_asset(self):
@@ -99,7 +99,7 @@ class PoolTest(unittest.TestCase):
         self.cli("pool", "assign", "--asset-id", "K2-20261223-DEMO-01", "--usage-log", usage, *FULL)
         jp = json.loads(self.cli("pool", "assign", "--asset-id", "K2-20261223-DEMO-01_JP", "--usage-log", usage, "--json", *FULL))
         self.assertEqual((jp["material_id"], jp["language"]), ("19351A02", "JP"))
-        self.assertEqual(jp["files"]["16x9"], "KOA_19351A02_169_JP_ZHY^WW_20261207_FP_突围.mp4")
+        self.assertEqual(jp["files"]["16x9"], "KOA_19351A02_169_JP_ZHY^WW_20261207_AI&agent_突围.mp4")
         b = json.loads(self.cli("pool", "assign", "--asset-id", "K2-20261223-DEMO-01", "--variant", "B",
                                 "--usage-log", usage, "--json"))
         self.assertEqual(b["material_id"], "19351A03")
@@ -152,9 +152,9 @@ class PoolTest(unittest.TestCase):
         self.cli("pool", "assign", "--asset-id", "K2-20261223-DEMO-01", "--rename-dir", finals, *FULL)
         folder = finals / "19431U01"
         self.assertEqual(sorted(p.name for p in folder.iterdir()), [
-            "KOA_19431U01_11_EN_ZHY^WW_20261207_FP_突围.mp4",
-            "KOA_19431U01_169_EN_ZHY^WW_20261207_FP_突围.mp4",
-            "KOA_19431U01_916_EN_ZHY^WW_20261207_FP_突围.mp4"])
+            "KOA_19431U01_11_EN_ZHY^WW_20261207_AI&agent_突围.mp4",
+            "KOA_19431U01_169_EN_ZHY^WW_20261207_AI&agent_突围.mp4",
+            "KOA_19431U01_916_EN_ZHY^WW_20261207_AI&agent_突围.mp4"])
         self.assertTrue((finals / "final_9x16.mp4").exists())
         self.assertIn("不覆盖", self.cli("pool", "assign", "--asset-id", "K2-20261223-DEMO-01", "--rename-dir", finals, rc=2))
 

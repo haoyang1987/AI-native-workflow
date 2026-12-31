@@ -45,6 +45,8 @@ PIXEL_SIZES = {
     "10801920": "9x16", "19201080": "16x9", "10801080": "1x1", "480480": "1x1",
 }
 TOKEN = re.compile(r"[A-Za-z0-9^]+")
+DEFAULT_PRODUCER = "AI&agent"
+LEGACY_DEFAULT_PRODUCER = "FP"
 EXT = re.compile(r"\.[A-Za-z0-9]{2,4}\Z")
 BAD_NAME = re.compile(r'[\\/:*?"<>|\s]')
 
@@ -70,7 +72,7 @@ def add_arguments(parser, action):
                             help="文件名尺寸段写法：ratio 用比例简称（默认），pixel 用像素尺寸")
         parser.add_argument("--creator", help="制作者缩写，可写成 创意^制作 形式")
         parser.add_argument("--date", help="日期 YYYYMMDD，默认今天")
-        parser.add_argument("--producer", help="外包商简称")
+        parser.add_argument("--producer", help="厂商/外包商简称，AI 自制素材默认 AI&agent；非 AI 素材指定其他厂商时使用")
         parser.add_argument("--type", dest="type_letter", help="制作人确认的素材类型字母，例如 U、A、G；纯数字编号必须提供，不替制作人猜")
         parser.add_argument("--version-no", default=None, help="两位版本号，默认 01；同一数字编号的迭代用 02、03 管理")
         parser.add_argument("--channel", help="PA 素材（类型 P 或 R）的渠道")
@@ -195,12 +197,28 @@ def read_inputs(args):
 
 
 # ---------------------------------------------------------------- 命名
+def valid_producer(value):
+    """仅厂商字段额外允许 AI 自制素材的默认值，其他字段仍按原字符集校验。"""
+    return value == DEFAULT_PRODUCER or bool(TOKEN.fullmatch(value))
+
+
+def uses_default_producer(args, cfg):
+    explicit = getattr(args, "producer", None)
+    if explicit and str(explicit).strip():
+        return False
+    configured = pick(None, cfg, "material_name_producer")
+    return not configured or str(configured).strip() in ("", LEGACY_DEFAULT_PRODUCER, DEFAULT_PRODUCER)
+
+
 def naming_fields(args, cfg):
     fields = {}
     for key, conf in (("creator", "material_name_creator"), ("producer", "material_name_producer"),
                       ("description", "material_name_description")):
         value = getattr(args, key, None) or pick(None, cfg, conf)
         fields[key] = str(value).strip() if value else None
+    # 旧团队配置预填的 FP 在新命名时自动按新默认值处理，不改写本机配置。
+    if uses_default_producer(args, cfg):
+        fields["producer"] = DEFAULT_PRODUCER
     date = getattr(args, "date", None) or datetime.now().strftime("%Y%m%d")
     if not re.fullmatch(r"[0-9]{8}", date):
         raise ValueError("日期应为 YYYYMMDD：" + date)
@@ -211,8 +229,11 @@ def naming_fields(args, cfg):
         fields[key] = str(value).strip() if value else None
     fields["project"] = (fields["project"] or PREFIX).upper()
     for key in ("creator", "producer", "channel", "project", "description"):
-        if fields[key] and key != "description" and not TOKEN.fullmatch(fields[key]):
-            raise ValueError(key + " 只能含字母、数字和 ^：" + fields[key])
+        if fields[key] and key != "description":
+            valid = valid_producer(fields[key]) if key == "producer" else bool(TOKEN.fullmatch(fields[key]))
+            if not valid:
+                allowed = "字母、数字和 ^" + ("，或使用 " + DEFAULT_PRODUCER if key == "producer" else "")
+                raise ValueError(key + " 只能含" + allowed + "：" + fields[key])
     if fields["description"] and BAD_NAME.search(fields["description"]):
         raise ValueError("描述不能含空格或文件名禁用字符：" + fields["description"])
     return fields
@@ -273,6 +294,18 @@ def official_names(material_id, ratios, language, fields, type_letter=None, size
 def name_is_complete(name):
     stem = EXT.sub("", name)
     return len(stem.split("_")) >= 8
+
+
+def stored_producer(files, type_letter):
+    for value in files.values():
+        if not isinstance(value, str):
+            continue
+        parts = value.split("_", 7)
+        if len(parts) == 8:
+            candidate = parts[5] if type_letter in PA_TYPES else parts[6]
+            if candidate and valid_producer(candidate):
+                return candidate
+    return None
 
 
 def missing_tail(fields):
@@ -607,8 +640,13 @@ def _do_assign(args, cfg, path, stack):
                 mid, entry.get("asset_id"), entry.get("variant") or "-", entry.get("language") or "-"))
         reused = entry["status"] == "assigned"
 
-    names, complete = official_names(mid, ratios, language, fields, type_letter, getattr(args, "size_style", "ratio"), args.ratio)
     holder = version_rec if version_rec is not None else entry
+    # 重复执行已完成命名的记录时保留已存厂商，历史 FP 文件不自动改名。
+    if reused and uses_default_producer(args, cfg):
+        previous = stored_producer(holder.get("files") or {}, type_letter)
+        if previous:
+            fields["producer"] = previous
+    names, complete = official_names(mid, ratios, language, fields, type_letter, getattr(args, "size_style", "ratio"), args.ratio)
     if reused and not complete:
         old_files = holder.get("files") or {}
         if any(name_is_complete(v) for v in old_files.values()):

@@ -202,7 +202,7 @@ def parse_name(name, material_id):
     sizes.update({k: v for k, v in pool.PIXEL_SIZES.items() if v in REQUIRED})
     if size not in sizes:
         raise ValueError("只上传 169、11、916 三个尺寸：" + name)
-    if language not in ledger.LANGUAGES or not pool.TOKEN.fullmatch(creator) or not pool.TOKEN.fullmatch(vendor):
+    if language not in ledger.LANGUAGES or not pool.TOKEN.fullmatch(creator) or not pool.valid_producer(vendor):
         raise ValueError(error)
     if not re.fullmatch(r"[0-9]{8}", day):
         raise ValueError(error)
