@@ -5,7 +5,7 @@ description: 团队成员在自己电脑上用 Codex 和 UE 制作 UE 视频素�
 
 # UE 素材制作（团队版）
 
-skill 版本：`0.4.4`
+skill 版本：`0.4.5`
 
 **只认团队包的版本。** 唯一版本源为 `ue_mat_lib/__init__.py` 的 `VERSION`。上方展示行随包同步，`doctor` 与自动测试核对两者。保持公开仓库，真实路径只在本机配置和内部说明里使用。制作流程见 [UE 线](../../../workflow/lines/ue.md) 和 [UE 规格卡模板](../../../workflow/lines/ue-spec-card.md)。每条素材由制作人负责，过程改动自行确认，不加抽查节点。
 
