@@ -33,8 +33,8 @@ class ReviewTest(unittest.TestCase):
         cls.snap = review.load_snapshot(cls.knowledge, "K1")
 
     def test_version_is_shared(self):
-        self.assertEqual(VERSION, "0.4.4")
-        self.assertIn("0.4.4", (SKILL / "SKILL.md").read_text(encoding="utf-8"))
+        self.assertEqual(VERSION, "0.4.5")
+        self.assertIn("0.4.5", (SKILL / "SKILL.md").read_text(encoding="utf-8"))
 
     def test_catalog_reads_confidence_and_tiers(self):
         self.assertGreaterEqual(len(self.rules), 50)
